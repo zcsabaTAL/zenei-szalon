@@ -6,6 +6,8 @@ import {
   Headphones,
   Library,
   Music2,
+  Search,
+  X,
 } from 'lucide-react';
 import { getComposerById, getWorkById } from '../../data/salonCatalog';
 import {
@@ -14,6 +16,7 @@ import {
   KNOWLEDGE_PILLARS,
   LITERATURE_CITATIONS,
 } from '../../data/salonKnowledgeGraph';
+import { normalizeGlobalSearchText } from '../../services/globalSearch';
 import { resolveRecordingEffectiveState } from '../../services/structureSync';
 import type { OpenWorkInPlayerOptions } from '../../state/SalonStateContext';
 import type { ListenerState } from '../../types/listenerState';
@@ -43,6 +46,13 @@ const CITATION_BY_ID = new Map(
   LITERATURE_CITATIONS.map((citation) => [citation.id, citation]),
 );
 
+const PILLAR_SHORT_LABELS: Readonly<Record<KnowledgePillarId, string>> = {
+  'form-architecture': 'Forma',
+  'harmony-tonality': 'Harmónia',
+  'performance-practice': 'Előadás',
+  'historical-context': 'Történet',
+};
+
 export function ConceptsPillar({
   selectedConceptId,
   showLaymanLayer,
@@ -55,6 +65,7 @@ export function ConceptsPillar({
   const [pillarFilter, setPillarFilter] = useState<'all' | KnowledgePillarId>(
     'all',
   );
+  const [searchQuery, setSearchQuery] = useState('');
   const previousSelectedConceptIdRef = useRef(selectedConceptId);
 
   const activeConcept =
@@ -79,31 +90,100 @@ export function ConceptsPillar({
         ? 'all'
         : currentFilter,
     );
+    setSearchQuery((currentQuery) => {
+      const normalized = normalizeGlobalSearchText(currentQuery);
+      if (!normalized) {
+        return currentQuery;
+      }
+      const tokens = normalized.split(/\s+/).filter(Boolean);
+      const haystack = normalizeGlobalSearchText(
+        `${nextConcept.title} ${nextConcept.summary} ${nextConcept.deepExplanation} ${nextConcept.laymanExplanation}`,
+      );
+      return tokens.every((token) => haystack.includes(token))
+        ? currentQuery
+        : '';
+    });
   }, [selectedConceptId]);
+
+  const filteredNodes = useMemo(() => {
+    const byPillar =
+      pillarFilter === 'all'
+        ? KNOWLEDGE_NODES
+        : KNOWLEDGE_NODES.filter((node) => node.pillarId === pillarFilter);
+
+    const normalizedQuery = normalizeGlobalSearchText(searchQuery);
+    if (!normalizedQuery) {
+      return byPillar;
+    }
+
+    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+    return byPillar.filter((node) => {
+      const haystack = normalizeGlobalSearchText(
+        `${node.title} ${node.summary} ${node.deepExplanation} ${node.laymanExplanation}`,
+      );
+      return tokens.every((token) => haystack.includes(token));
+    });
+  }, [pillarFilter, searchQuery]);
 
   const handleSelectPillarFilter = (nextFilter: 'all' | KnowledgePillarId) => {
     setPillarFilter(nextFilter);
+    const byPillar =
+      nextFilter === 'all'
+        ? KNOWLEDGE_NODES
+        : KNOWLEDGE_NODES.filter((node) => node.pillarId === nextFilter);
+    const normalizedQuery = normalizeGlobalSearchText(searchQuery);
+    const tokens = normalizedQuery
+      ? normalizedQuery.split(/\s+/).filter(Boolean)
+      : [];
+    const nextList =
+      tokens.length === 0
+        ? byPillar
+        : byPillar.filter((node) => {
+            const haystack = normalizeGlobalSearchText(
+              `${node.title} ${node.summary} ${node.deepExplanation} ${node.laymanExplanation}`,
+            );
+            return tokens.every((token) => haystack.includes(token));
+          });
+
     if (
-      nextFilter !== 'all' &&
       activeConcept &&
-      activeConcept.pillarId !== nextFilter
+      !nextList.some((node) => node.id === activeConcept.id) &&
+      nextList[0]
     ) {
-      const firstInPillar = KNOWLEDGE_NODES.find(
-        (node) => node.pillarId === nextFilter,
-      );
-      if (firstInPillar) {
-        previousSelectedConceptIdRef.current = firstInPillar.id;
-        onSelectConcept(firstInPillar.id);
-      }
+      previousSelectedConceptIdRef.current = nextList[0].id;
+      onSelectConcept(nextList[0].id);
     }
   };
 
-  const filteredNodes = useMemo(() => {
-    if (pillarFilter === 'all') {
-      return KNOWLEDGE_NODES;
+  const handleSearchChange = (nextValue: string) => {
+    setSearchQuery(nextValue);
+    const byPillar =
+      pillarFilter === 'all'
+        ? KNOWLEDGE_NODES
+        : KNOWLEDGE_NODES.filter((node) => node.pillarId === pillarFilter);
+    const normalizedQuery = normalizeGlobalSearchText(nextValue);
+    const tokens = normalizedQuery
+      ? normalizedQuery.split(/\s+/).filter(Boolean)
+      : [];
+    const nextList =
+      tokens.length === 0
+        ? byPillar
+        : byPillar.filter((node) => {
+            const haystack = normalizeGlobalSearchText(
+              `${node.title} ${node.summary} ${node.deepExplanation} ${node.laymanExplanation}`,
+            );
+            return tokens.every((token) => haystack.includes(token));
+          });
+
+    if (
+      activeConcept &&
+      !nextList.some((node) => node.id === activeConcept.id) &&
+      nextList[0]
+    ) {
+      previousSelectedConceptIdRef.current = nextList[0].id;
+      onSelectConcept(nextList[0].id);
     }
-    return KNOWLEDGE_NODES.filter((node) => node.pillarId === pillarFilter);
-  }, [pillarFilter]);
+  };
 
   if (!activeConcept) {
     return null;
@@ -123,51 +203,100 @@ export function ConceptsPillar({
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
-    <div className="knowledge-concepts-container">
-      <div
-        className="knowledge-subfilter-bar"
-        role="group"
-        aria-label="Fogalmak szűrése tematikus pillér szerint"
-      >
-        <button
-          type="button"
-          data-testid="concept-pillar-filter-all"
-          className={`knowledge-subfilter-btn${pillarFilter === 'all' ? ' knowledge-subfilter-btn--active' : ''}`}
-          aria-pressed={pillarFilter === 'all'}
-          onClick={() => handleSelectPillarFilter('all')}
+    <div className="knowledge-concepts-container knowledge-editorial-layout">
+      <div className="knowledge-concepts-controls">
+        <div
+          className="knowledge-subfilter-bar"
+          role="group"
+          aria-label="Fogalmak szűrése tematikus pillér szerint"
         >
-          Összes fogalom ({KNOWLEDGE_NODES.length})
-        </button>
-        {KNOWLEDGE_PILLARS.map((pillar) => {
-          const isActive = pillarFilter === pillar.id;
-          const count = KNOWLEDGE_NODES.filter(
-            (node) => node.pillarId === pillar.id,
-          ).length;
+          <button
+            type="button"
+            data-testid="concept-pillar-filter-all"
+            className={`knowledge-subfilter-btn${pillarFilter === 'all' ? ' knowledge-subfilter-btn--active' : ''}`}
+            aria-pressed={pillarFilter === 'all'}
+            onClick={() => handleSelectPillarFilter('all')}
+          >
+            Összes fogalom ({KNOWLEDGE_NODES.length})
+          </button>
+          {KNOWLEDGE_PILLARS.map((pillar) => {
+            const isActive = pillarFilter === pillar.id;
+            const count = KNOWLEDGE_NODES.filter(
+              (node) => node.pillarId === pillar.id,
+            ).length;
 
-          return (
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                data-testid={`concept-pillar-filter-${pillar.id}`}
+                className={`knowledge-subfilter-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
+                aria-pressed={isActive}
+                onClick={() => handleSelectPillarFilter(pillar.id)}
+              >
+                {pillar.title} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="knowledge-inline-filter">
+          <Search
+            size={16}
+            aria-hidden="true"
+            className="knowledge-inline-filter__icon"
+          />
+          <input
+            type="text"
+            data-testid="concepts-filter-input"
+            className="salon-input knowledge-inline-filter__input"
+            aria-label="Fogalmak szűrése kulcsszóra"
+            placeholder="Fogalom gyorskeresése (pl. fúga, fríg, rubato)..."
+            value={searchQuery}
+            onChange={(event) => handleSearchChange(event.target.value)}
+          />
+          {searchQuery.length > 0 && (
             <button
-              key={pillar.id}
               type="button"
-              data-testid={`concept-pillar-filter-${pillar.id}`}
-              className={`knowledge-subfilter-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
-              aria-pressed={isActive}
-              onClick={() => handleSelectPillarFilter(pillar.id)}
+              data-testid="concepts-filter-clear-btn"
+              className="knowledge-inline-filter__clear-btn"
+              aria-label="Fogalomszűrő törlése"
+              onClick={() => handleSearchChange('')}
             >
-              {pillar.title} ({count})
+              <X size={16} aria-hidden="true" />
             </button>
-          );
-        })}
+          )}
+        </div>
       </div>
 
-      <div className="knowledge-master-detail">
+      {filteredNodes.length === 0 ? (
         <div
-          className="knowledge-master-list"
+          data-testid="concepts-empty-state"
+          className="knowledge-concepts-empty"
+        >
+          <p className="knowledge-concepts-empty__text">
+            Nincs a keresésnek megfelelő zenei fogalom.
+          </p>
+          <button
+            type="button"
+            className="salon-btn"
+            onClick={() => {
+              setPillarFilter('all');
+              setSearchQuery('');
+            }}
+          >
+            Szűrés törlése
+          </button>
+        </div>
+      ) : (
+        <div
+          className="knowledge-concept-chip-ribbon"
           role="region"
           aria-label="Zenei fogalmak listája"
         >
           {filteredNodes.map((node) => {
             const isSelected = node.id === activeConcept.id;
-            const nodePillar = PILLAR_BY_ID.get(node.pillarId);
+            const shortPillarLabel = PILLAR_SHORT_LABELS[node.pillarId];
 
             return (
               <button
@@ -177,31 +306,29 @@ export function ConceptsPillar({
                 data-concept-id={node.id}
                 data-active={String(isSelected)}
                 aria-pressed={isSelected}
-                className={`knowledge-list-card${isSelected ? ' knowledge-list-card--active' : ''}`}
-                onClick={() => onSelectConcept(node.id)}
+                className={`knowledge-concept-chip${isSelected ? ' knowledge-concept-chip--active' : ''}`}
+                onClick={() => {
+                  previousSelectedConceptIdRef.current = node.id;
+                  onSelectConcept(node.id);
+                }}
               >
-                <div className="knowledge-list-card__top">
-                  {nodePillar && (
-                    <span className="salon-badge salon-badge--genre">
-                      {nodePillar.title}
-                    </span>
-                  )}
-                  <span className="knowledge-list-card__meta">
-                    {node.relatedWorkIds.length} mű
-                  </span>
-                </div>
-                <h3 className="knowledge-list-card__title">{node.title}</h3>
-                <p className="knowledge-list-card__excerpt">{node.summary}</p>
+                <span className="knowledge-concept-chip__pillar">
+                  {shortPillarLabel}
+                </span>
+                <span className="knowledge-concept-chip__title">
+                  {node.title}
+                </span>
               </button>
             );
           })}
         </div>
+      )}
 
-        <article
-          data-testid="concept-detail-panel"
-          className="knowledge-detail-panel"
-          aria-labelledby="concept-detail-heading"
-        >
+      <article
+        data-testid="concept-detail-panel"
+        className="knowledge-detail-panel knowledge-detail-panel--full"
+        aria-labelledby="concept-detail-heading"
+      >
           <header className="knowledge-detail-panel__header">
             {activePillarMeta && (
               <div className="knowledge-detail-panel__badges">
@@ -416,7 +543,6 @@ export function ConceptsPillar({
             </section>
           )}
         </article>
-      </div>
     </div>
   );
 }

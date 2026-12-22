@@ -163,9 +163,17 @@ export const BARTOK_SZ106: MusicalWork = {
   knowledgeNodeIds: [
     'node-arch-form-bartok',
     'node-double-fugue-permutation',
+    'node-double-function-sonata',
     'node-axis-system-chromatic-diatonic',
     'node-antiphonal-spatial-orchestra',
     'node-basel-1936-night-music',
+    'node-liszt-academy-tradition',
+    'node-fugue-architecture',
+    'node-modal-scales-phrygian-acoustic',
+    'node-chromaticism-enharmony-tritone',
+    'node-hemiola-polyrhythm',
+    'node-string-techniques',
+    'node-ethnomusicology-folk-research',
   ],
   citationIds: ['lendvai-1955', 'kroo-1980', 'somfai-1996', 'kovacs-2013'],
 };

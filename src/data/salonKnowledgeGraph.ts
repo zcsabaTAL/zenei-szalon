@@ -61,6 +61,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-arch-form-bartok',
       'node-axis-system-chromatic-diatonic',
       'node-double-fugue-permutation',
+      'node-fugue-architecture',
+      'node-modal-scales-phrygian-acoustic',
+      'node-chromaticism-enharmony-tritone',
     ],
   },
   {
@@ -84,6 +87,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-antiphonal-spatial-orchestra',
       'node-basel-1936-night-music',
       'node-liszt-academy-tradition',
+      'node-modal-scales-phrygian-acoustic',
+      'node-ethnomusicology-folk-research',
     ],
   },
   {
@@ -104,6 +109,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-arch-form-bartok',
       'node-antiphonal-spatial-orchestra',
       'node-basel-1936-night-music',
+      'node-hemiola-polyrhythm',
+      'node-string-techniques',
+      'node-ethnomusicology-folk-research',
     ],
   },
   {
@@ -128,6 +136,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-third-relations-pedal',
       'node-symphonic-tempo-dramaturgy',
       'node-vienna-1812-apotheosis',
+      'node-sonata-form-architecture',
+      'node-scherzo-trio-landler',
+      'node-hemiola-polyrhythm',
     ],
   },
   {
@@ -174,6 +185,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-symphonic-passacaglia-variation',
       'node-historic-organ-registration',
       'node-raison-weimar-organ',
+      'node-fugue-architecture',
+      'node-chaconne-vs-passacaglia',
+      'node-chromaticism-enharmony-tritone',
     ],
   },
   {
@@ -195,6 +209,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-arch-form-bartok',
       'node-antiphonal-spatial-orchestra',
       'node-basel-1936-night-music',
+      'node-string-techniques',
     ],
   },
   {
@@ -218,6 +233,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-double-fugue-permutation',
       'node-historic-organ-registration',
       'node-raison-weimar-organ',
+      'node-fugue-architecture',
+      'node-chaconne-vs-passacaglia',
     ],
   },
   {
@@ -241,6 +258,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-symphonic-tempo-dramaturgy',
       'node-sonata-slow-intro',
       'node-late-romantic-polyphony-adagietto',
+      'node-rubato-agogics',
     ],
   },
   {
@@ -260,6 +278,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedConceptIds: [
       'node-double-function-sonata',
       'node-liszt-academy-tradition',
+      'node-sonata-form-architecture',
+      'node-chromaticism-enharmony-tritone',
+      'node-war-of-romantics',
     ],
   },
   {
@@ -280,6 +301,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedConceptIds: [
       'node-double-function-sonata',
       'node-liszt-academy-tradition',
+      'node-fugue-architecture',
+      'node-rubato-agogics',
+      'node-war-of-romantics',
     ],
   },
   {
@@ -301,6 +325,12 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-symphonic-passacaglia-variation',
       'node-passacaglia-ostinato',
       'node-third-relations-pedal',
+      'node-sonata-form-architecture',
+      'node-chaconne-vs-passacaglia',
+      'node-scherzo-trio-landler',
+      'node-modal-scales-phrygian-acoustic',
+      'node-hemiola-polyrhythm',
+      'node-war-of-romantics',
     ],
   },
   {
@@ -320,6 +350,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedConceptIds: [
       'node-late-romantic-polyphony-adagietto',
       'node-symphonic-tempo-dramaturgy',
+      'node-scherzo-trio-landler',
+      'node-chromaticism-enharmony-tritone',
     ],
   },
   {
@@ -359,7 +391,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     laymanSummary:
       'Rávilágít arra, mennyire szerette Brahms az 1700 előtti régi zenét és az ódon egyházi énekeket, és hogyan olvasztotta be ezek archaikus skáláit saját romantikus világába, többek között a IV. szimfónia második tételének kürtnyitányába.',
     relatedWorkIds: ['brahms-sym4'],
-    relatedConceptIds: ['node-symphonic-passacaglia-variation'],
+    relatedConceptIds: [
+      'node-symphonic-passacaglia-variation',
+      'node-modal-scales-phrygian-acoustic',
+      'node-ethnomusicology-folk-research',
+    ],
   },
   {
     id: 'zychowicz-2011',
@@ -378,7 +414,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     laymanSummary:
       'Érthetően foglalja össze, hogyan formálódott Mahler zenéjének előadása az elmúlt száz évben, és miért döntenek a kottán túlmutató apró részletek, mint a vonósok vibratója, a hangok közötti finom csúsztatás (portamento) vagy a dinamikai és hangszínárnyalatok.',
     relatedWorkIds: ['mahler-sym5'],
-    relatedConceptIds: ['node-late-romantic-polyphony-adagietto'],
+    relatedConceptIds: [
+      'node-late-romantic-polyphony-adagietto',
+      'node-rubato-agogics',
+      'node-string-techniques',
+    ],
   },
 ];
 
@@ -655,6 +695,187 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106'],
     relatedSectionIds: ['liszt-s178-expo', 'liszt-s178-fugato-coda', 'sz106-mvt1'],
     citationIds: ['hamburger-1986', 'walker-1989', 'kroo-1980', 'merrick-2011'],
+  },
+  {
+    id: 'node-sonata-form-architecture',
+    pillarId: 'form-architecture',
+    title: 'Szonátaforma: expozíció, kidolgozás, visszatérés és kóda',
+    summary:
+      'A klasszikus és romantikus hangszeres zene legfőbb drámai nagyformája, amely hangnemi feszültségből és tematikus párbeszédből épít teljes dramaturgiai ívet.',
+    deepExplanation:
+      'A szonátaforma (Charles Rosen, 1977) lényege nem merev tankönyvi séma, hanem dinamikus tonális polaritás. Az expozíció az alaphangnemű főtémával szembeállít egy kontrasztáló melléktémát új hangnemi térségben (dúrban leggyakrabban dominánson, mollban párhuzamos dúrban vagy domináns mollban). A kidolgozás (Durchführung) szétbontja, modulációkon és kontrapunktikus sűrítéseken hajszolja át a motivikus magokat, míg a visszatérés (repríz) az alaphangnemben oldja fel a feszültséget. Beethoven VII. szimfóniájában a kóda második kidolgozássá és súlyponttá nő, Liszt h-moll szonátájában a teljes négytételes ciklus egyetlen szonátaformába sűrűsödik (Hamburger Klára, 1986), Brahms IV. szimfóniájának I. tétele pedig lassított, álomszerű repríz-belépéssel és tragikus kódával újítja meg a modellt (Walter Frisch, 2003).',
+    laymanExplanation:
+      'A szonátaforma úgy működik, mint egy jól felépített dráma vagy regény: az expozícióban megismered a főszereplőket és a köztük lévő feszültséget, a kidolgozásban kalandokon és viharokon mennek keresztül, a visszatérésben hazaérkeznek, a kóda pedig felteszi a pontot a történet végére.',
+    relatedWorkIds: ['beethoven-sym7', 'liszt-sonata-bminor', 'brahms-sym4'],
+    relatedSectionIds: [
+      'sym7-mvt1',
+      'sym7-mvt4',
+      'liszt-s178-expo',
+      'liszt-s178-fugato-coda',
+      'brahms4-mvt1',
+    ],
+    citationIds: ['rosen-1977', 'hamburger-1986', 'frisch-2003'],
+  },
+  {
+    id: 'node-fugue-architecture',
+    pillarId: 'form-architecture',
+    title: 'Fúga építészete: dux, comes, kontraszubjektum és stretto',
+    summary:
+      'A többszólamú imitációs szerkesztés csúcsformája, amelyben a vezető téma, válaszszólama, ellentémája és torlódó belépései önálló logikával építenek feszültséget.',
+    deepExplanation:
+      'A fúga expozíciójában az elsőként megszólaló vezető szólam (dux) bemutatja a fúgatémát az alaphangnemben, amelyre a második szólam (comes) kvinttel feljebb, tonális vagy reális válasszal felel, miközben az első szólam önálló, visszatérő ellentémát (kontraszubjektum) sző mellé. A kidolgozó közjátékok (epizódok) után a drámai fokozás egyik legerősebb eszköze a stretto (torlódás), amikor a következő szólam már azelőtt belép a témával, hogy az előző befejezte volna. Bach BWV 582-es kettősfúgájában két állandó kontraszubjektum forog háromszoros fordítható kontrapunktban (Peter Williams, 2003; George B. Stauffer, 2024), Liszt h-moll szonátájában szarkasztikus b-moll fúga indítja a visszatérést (Alan Walker, 1989), Bartók Sz. 106-os nyitótétele pedig a kvintkör két irányába nyíló, majd tükörfordításban záruló legyező-fúgával újítja meg a barokk hagyományt (Lendvai Ernő, 1955).',
+    laymanExplanation:
+      'A fúga egy fegyelmezett, mégis izgalmas zenei beszélgetés: először egyetlen hang mond ki egy jellegzetes dallamot (dux), majd a többi szólam egymás után átveszi ugyanezt (comes), miközben az első már egy kísérő ellendallammal válaszol. A csúcspont közelében a belépések össze is torlódhatnak (stretto), mintha a szereplők izgatottan egymás szavába vágnának.',
+    relatedWorkIds: ['bach-bwv582', 'liszt-sonata-bminor', 'bartok-sz106'],
+    relatedSectionIds: ['bwv582-fuga', 'liszt-s178-fugato-coda', 'sz106-mvt1'],
+    citationIds: ['williams-2003', 'stauffer-2024', 'walker-1989', 'lendvai-1955'],
+  },
+  {
+    id: 'node-chaconne-vs-passacaglia',
+    pillarId: 'form-architecture',
+    title: 'Chaconne és Passacaglia: rokon variációs nagyformák',
+    summary:
+      'Két közeli rokon barokk variációs típus: a visszatérő basszusdallamra épülő passacaglia és a visszatérő akkordmenetre támaszkodó chaconne találkozása Bach és Brahms műveiben.',
+    deepExplanation:
+      'A 17-18. századi gyakorlatban a passacaglia és a chaconne határai gyakran összemosódtak, de a zenetudomány hasznos különbséget tesz: a passacaglia jellemzően karakteres, önállóan is felismerhető basszusdallamra (basso ostinato) épül, míg a chaconne inkább ismétlődő, hármas lüktetésű harmóniai menetre (akkordvázra) fűzi variációit. Bach BWV 582-es orgonaműve a francia és északnémet passacaglia-hagyomány monumentális összegzése (Peter Williams, 2003; George B. Stauffer, 2024), míg Brahms IV. szimfóniájának zárótétele Bach 150. kantátájának chaconne-témáját emeli be a szimfonikus zenekarba: az első nyolc ütemben a dallam legfelül, a fúvósok akkordos plénumában szólal meg, és csak később költözik le a basszusba, egyesítve a chaconne harmonikus és a passacaglia melodikus elvét (Walter Frisch, 2003).',
+    laymanExplanation:
+      'A passacaglia és a chaconne olyanok, mint két testvér: mindkettőben ugyanaz a rövid alapismétlődés fut végig megállás nélkül, csak a passacagliában egy markáns mély dallamot hallasz újra és újra, a chaconne-ban pedig inkább ugyanaz az akkordsor ismétlődik. Bach orgonaművében és Brahms negyedik szimfóniájának zárótételében gyönyörűen összehasonlíthatod ezt a két rokon világot.',
+    relatedWorkIds: ['bach-bwv582', 'brahms-sym4'],
+    relatedSectionIds: ['bwv582-passacaglia', 'brahms4-mvt4'],
+    citationIds: ['williams-2003', 'stauffer-2024', 'frisch-2003'],
+  },
+  {
+    id: 'node-scherzo-trio-landler',
+    pillarId: 'form-architecture',
+    title: 'Scherzo, Trió és Ländler dramaturgia',
+    summary:
+      'A klasszikus menüett helyére lépő lendületes, gyakran humoros vagy démonikus harmadik tétel fejlődése Beethoven ötrészes scherzójától Brahms szonáta-scherzóján át Mahler Ländler-világáig.',
+    deepExplanation:
+      'Beethoven az udvari menüettet robbanékony, gyors hármas lüktetésű scherzóvá (olaszul tréfa) alakította, amelynek középső, kontrasztáló szakasza a trió (Charles Rosen, 1977). A VII. szimfóniában a hagyományos ABA rendet ötrészes ABABA ívvé tágítja, majd a kódában tréfásan harmadszor is felvillantja a D-dúr triót. Brahms a IV. szimfóniában tudatosan eltér a trió-sémától, és feszes 2/4-es C-dúr szonáta-scherzót ír kontrafagottal, pikolóval és háromszöggel (Walter Frisch, 2003). Mahler az V. szimfóniában önálló második résszé növeszti a Scherzót: itt az osztrák-bajor népi tánc, a nehézkesen lépdelő Ländler találkozik a bécsi keringővel, az obligát szólókürt álomszerű trióival és sűrű kontrapunkttal (Theodor W. Adorno, 1960).',
+    laymanExplanation:
+      'A szimfóniák harmadik tétele eredetileg táncos pihenő volt, de Beethoven óta igazi energiabomba lett belőle: a fürge főrész (scherzo) és a nyugodtabb középrész (trió) egymást ugratva váltakozik. Mahler kezében ehhez az osztrák falusi tánc, a Ländler karaktere is társul, néhol jókedvűen, néhol álomszerű nosztalgiával.',
+    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5'],
+    relatedSectionIds: ['sym7-mvt3', 'brahms4-mvt3', 'mahler5-mvt3'],
+    citationIds: ['rosen-1977', 'frisch-2003', 'adorno-1960'],
+  },
+  {
+    id: 'node-modal-scales-phrygian-acoustic',
+    pillarId: 'harmony-tonality',
+    title: 'Modális hangsorok: fríg, dór, líd és akusztikus skála',
+    summary:
+      'A dúr-moll rendszeren túli ősi egyházi és népzenei hangsorok, amelyek Brahms archaikus e-fríg kürtnyitányában és Bartók líd-mixolíd fináléjában egyaránt sajátos fényt adnak.',
+    deepExplanation:
+      'A modális hangsorok (egyházi és népi móduszok) az egész- és félhanglépések eltérő elrendezésével teremtenek egyedi hangulatot a szokásos dúr és moll mellett. A fríg hangsor meghatározó vonása a tonika fölötti leszállított kis szekund (e-f): pontosan erre az archaikus e-fríg színre épül Brahms IV. szimfóniájának II. tétele, amelyben Natasha Loges (2012) és Walter Frisch (2003) Brahms 1700 előtti régi zene és egyházi énekek iránti mély vonzódását mutatta ki. A 20. században Bartók a kelet-európai parasztzene dór, líd (bővített kvartos) és mixolíd (kis szeptimes) móduszait egyesítette az úgynevezett akusztikus skálában (a felhangsor 8-14. hangjait tükröző líd-mixolíd hangsorban, Lendvai Ernő, 1955; Kroó György, 1980), amely az Sz. 106 IV. tételének felszabadult rondótémáját is áthatja.',
+    laymanExplanation:
+      'A megszokott vidám dúr és szomorú moll mellett léteznek ősibb, különleges hangzású skálák is. A fríg skála az első lépésének sötét félhangjával ódon, legendás hangulatot kelt Brahms második tételének kürtnyitányában, míg Bartók zárótételében a népdalokból ismert líd és akusztikus skálák adnak friss, szikrázó szabadságérzetet.',
+    relatedWorkIds: ['brahms-sym4', 'bartok-sz106'],
+    relatedSectionIds: ['brahms4-mvt2', 'sz106-mvt4'],
+    citationIds: ['loges-2012', 'frisch-2003', 'lendvai-1955', 'kroo-1980'],
+  },
+  {
+    id: 'node-chromaticism-enharmony-tritone',
+    pillarId: 'harmony-tonality',
+    title: 'Kromatika, enharmónia és tritonusz',
+    summary:
+      'A félhangos sűrítés, az azonos hangzású akkordok váratlan átértelmezése és az oktávot pontosan felező bővített kvart feszültségteremtő ereje.',
+    deepExplanation:
+      'A kromatika (a tizenkét fokú félhangrendszer használata), az enharmónia (például egy cisz hang deszként való újraértelmezése távoli hangnembe lépéshez) és a tritonusz (három egészhangnyi távolság, az oktáv szimmetrikus felezője) a nyugati harmóniatörténet legerősebb feszültséghordozói. Bach c-moll fúgájában a kromatikus átmenő hangok és a nápolyi szext megtorpanása drámai súlyt ad a barokk polifóniának (Peter Williams, 2003). Liszt h-moll szonátájában a nyitó szűkített szeptimakkordok és enharmonikus váltások már a késő romantikus tonalitás határát feszegetik (Hamburger Klára, 1986), Mahler Adagiettójában a kromatikus szuszpenziók végtelen sóvárgást teremtenek (Theodor W. Adorno, 1960), Bartók Sz. 106-os nyitótételében pedig az A és Esz közötti tritonusz-tengely egyenesen a teljes tétel csúcspontját jelöli ki (Lendvai Ernő, 1955).',
+    laymanExplanation:
+      'Ha a dallam szorosan, félhangonként kúszik (kromatika), vagy egy akkord váratlanul egészen új irányba kanyarodik (enharmónia), azonnal megérzed a növekvő feszültséget. A tritonusz, az oktáv pontos közepe pedig olyan, mint egy pengeélen billegő hangköz, amely szinte kiált a feloldásért: Liszt viharos nyitányában és Bartók fúgájának csúcspontján különösen erősen hallhatod.',
+    relatedWorkIds: [
+      'bach-bwv582',
+      'liszt-sonata-bminor',
+      'mahler-sym5',
+      'bartok-sz106',
+    ],
+    relatedSectionIds: [
+      'bwv582-fuga',
+      'liszt-s178-expo',
+      'mahler5-mvt4',
+      'sz106-mvt1',
+    ],
+    citationIds: ['williams-2003', 'hamburger-1986', 'adorno-1960', 'lendvai-1955'],
+  },
+  {
+    id: 'node-hemiola-polyrhythm',
+    pillarId: 'harmony-tonality',
+    title: 'Hemiola, keresztritmus és metrikus feszültség',
+    summary:
+      'Amikor a hármas és kettes lüktetés egymásnak feszül vagy a hangsúlyok eltolódnak az ütemvonalhoz képest, ellenállhatatlan kinetikus energiát gerjesztve.',
+    deepExplanation:
+      'A hemiola (3:2 arányú metrikus átcsoportosítás, amikor két 3/4-es ütem ideiglenesen három 2/4-es egységgé áll össze) és a keresztritmus (eltérő lüktetések egyidejű megszólalása) a hangszeres zene legfontosabb ritmikai feszültségforrásai. Beethoven VII. szimfóniájának fináléjában a gyenge ütemrészekre helyezett akcentusok állandó metrikus súrlódást tartanak fenn (Charles Rosen, 1977). Brahms IV. szimfóniájában a hemiolák, szinkópák és 3:2 keresztritmusok szerves részét képezik a fejlesztő variálásnak, különösen az I. tétel csúcspontjain és a passacaglia-finálé fokozásaiban (Walter Frisch, 2003). Bartók Sz. 106-os művének II. tételében a váltakozó ütemmutatók és a kelet-európai (bolgár jellegű) aszimmetrikus ritmusképletek emelik még magasabbra a két vonóskar közötti ritmikai párbeszédet (Somfai László, 1996).',
+    laymanExplanation:
+      'Képzeld el, hogy háromra számolsz, de a zene hirtelen kettesével kezdi adni a hangsúlyokat, vagy az egyik hangszercsoport máshova teszi a súlyt, mint a másik. Ettől a láthatatlan billegéstől a zene izgalmasan előrelendül, mintha hirtelen megbillenne alattad a táncparkett.',
+    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'bartok-sz106'],
+    relatedSectionIds: [
+      'sym7-mvt4',
+      'brahms4-mvt1',
+      'brahms4-mvt4',
+      'sz106-mvt2',
+    ],
+    citationIds: ['rosen-1977', 'frisch-2003', 'somfai-1996'],
+  },
+  {
+    id: 'node-rubato-agogics',
+    pillarId: 'performance-practice',
+    title: 'Rubato, agogika és kifejező időkezelés',
+    summary:
+      'A kotta mögötti élő zenei lélegzés: miért nem mechanikus metronóm a nagy előadóművészet, és hogyan tagolja az idő rugalmassága a zenei szerkezetet.',
+    deepExplanation:
+      'Az agogika a tempó és a hanghosszúság finom, szerkezetet tagoló rugalmasságát jelenti, míg a rubato (olaszul elrabolt idő) a dallam szabadabb időbeli hajlékonyságát írja le egy szilárd belső pulzus felett. Bruno H. Repp (1990) empirikus oszcillogram-elemzései bizonyították, hogy a nagy Beethoven-előadók kifejező időkezelése nem önkényes, hanem a frázishatárok és harmóniai feszültségpontok pontos akusztikai kijelölése. Liszt weimari tanítványi hagyományában (Alan Walker, 1989) a h-moll szonáta Fisz-dúr Andante sostenuto szakaszának lélegző agogikája dönti el, hogy Arrau filozofikus tágassága vagy Horowitz izzó feszültsége érvényesül-e. Mahler V. szimfóniájának előadástörténetében (James L. Zychowicz, 2011) a kottán túlmutató tempórugalmasság és a frázisok megnyújtása az Adagietto karakterét is gyökeresen átalakítja.',
+    laymanExplanation:
+      'Ha egy verset gépiesen, egyenletes ütemben olvasnál fel, elveszne belőle minden érzelem. A zenében ugyanezt az élő lélegzést adja a rubato és az agogika: az előadó egy leheletnyit visszatart a legszebb fordulat előtt, majd újra megindítja a dallamot, és pontosan ettől válik emberivé két karmester vagy zongorista játéka.',
+    relatedWorkIds: ['beethoven-sym7', 'liszt-sonata-bminor', 'mahler-sym5'],
+    relatedSectionIds: ['sym7-mvt2', 'liszt-s178-andante', 'mahler5-mvt4'],
+    citationIds: ['repp-1990', 'walker-1989', 'zychowicz-2011'],
+  },
+  {
+    id: 'node-string-techniques',
+    pillarId: 'performance-practice',
+    title: 'Vonós játékmódok: pizzicato, sordino, sul ponticello, col legno',
+    summary:
+      'A vonóskar hangszínpalettájának speciális technikai eszközei a pengetéstől és tompítástól az üveges lábhúzásig és a fával való ütögetésig.',
+    deepExplanation:
+      'A 19. század végétől és a 20. században a vonós hangszíntechnika önálló szerkezetalkotó dimenzióvá vált. A pizzicato (pengetés) ritmikai élességet és levegőt ad a szövetnek, a con sordino (hangtompítóval játszott) hangzás fátyolos, távoli fényt hoz létre, a sul ponticello (közvetlenül a húrláb mellett húzott vonó) fémes, fagyos felhangokat szólaltat meg, a col legno (a vonó fájával történő megütés vagy húzás) pedig száraz, ütőhangszeres zörejt teremt. Mahler V. szimfóniájában a tompított vonósok, a III. tétel álomszerű pizzicato-triója és a vonós portamento-hagyomány (James L. Zychowicz, 2011) alapvető dramaturgiai szerepet kap. Bartók Sz. 106-os művében pedig a nyitófúga végig szordínós indításától a csúcspont tompítólevételén és a II. tétel csattanó Bartók-pizzicatóin át a III. tétel éjszakai tremolóiig és glissandóiig ezek a játékmódok építik fel a mű teljes hangszín-architektúráját (Somfai László, 1996; Kovács Sándor, 2013).',
+    laymanExplanation:
+      'Egy hegedű vagy cselló messze nem csak egyetlen módon tud szólni: ha az ujjal megpengetik (pizzicato), pattogó ritmust ad; ha apró fésűszerű tompítót tesznek a húrlábra (sordino), titokzatosan suttog; a húrláb mellé csúsztatott vonó (sul ponticello) borzongatóan üveges hangot ad, a vonó fájával való kopogtatás (col legno) pedig száraz ütőhangszerré varázsolja a vonóst.',
+    relatedWorkIds: ['mahler-sym5', 'bartok-sz106'],
+    relatedSectionIds: [
+      'mahler5-mvt1',
+      'mahler5-mvt3',
+      'sz106-mvt1',
+      'sz106-mvt2',
+      'sz106-mvt3',
+    ],
+    citationIds: ['zychowicz-2011', 'somfai-1996', 'kovacs-2013'],
+  },
+  {
+    id: 'node-war-of-romantics',
+    pillarId: 'historical-context',
+    title: 'A romantikusok háborúja: Újnémet iskola és abszolút zene',
+    summary:
+      'A 19. század közepének nagy esztétikai vitája Liszt és Wagner programzenei forradalma, valamint Brahms és Hanslick abszolút zenei hagyománya között.',
+    deepExplanation:
+      'Az 1850-es és 1860-as években az európai zeneélet két táborra szakadt: a weimari Újnémet iskola (Liszt Ferenc, Richard Wagner és köre, Alan Walker, 1989) a költői eszme által vezérelt programzenét, a szimfonikus költeményt és az egytételes formai megújulást hirdette, míg a lipcsei-bécsi konzervatív kör (Johannes Brahms, Joseph Joachim és Eduard Hanslick kritikus) a tisztán hangszeres, önmagában megálló abszolút zene és a klasszikus-barokk formai fegyelem mellett állt ki. Az 1860-as hírhedt kiáltvány nyílt szakítást hozott, mégis a Szalon két mesterműve bizonyítja, milyen termékeny volt mindkét út: Liszt h-moll szonátája programcím nélkül is lenyűgöző formai szigorral egyesíti a szonátát és a ciklust (Hamburger Klára, 1986), Brahms IV. szimfóniája pedig történelmi formákban (szonáta, fríg modalitás, bachi passacaglia) valósít meg mélyen modern motivikus fejlesztést (Walter Frisch, 2003).',
+    laymanExplanation:
+      'A 19. században heves vita folyt arról, merre haladjon tovább a zene: Liszték szerint merész, új formákra és irodalmi-költői ihletésre volt szükség, míg Brahmsék a régi nagy mesterek (Bach és Beethoven) tiszta hangszeres rendjét akarták továbbvinni. Ma már látod, hogy mindkét tábor halhatatlan remekműveket adott, és a Szalonban közvetlenül egymás mellett hallgathatod meg a két irányzat csúcspontját.',
+    relatedWorkIds: ['liszt-sonata-bminor', 'brahms-sym4'],
+    relatedSectionIds: ['liszt-s178-expo', 'brahms4-mvt1', 'brahms4-mvt4'],
+    citationIds: ['walker-1989', 'hamburger-1986', 'frisch-2003'],
+  },
+  {
+    id: 'node-ethnomusicology-folk-research',
+    pillarId: 'historical-context',
+    title: 'Népzenekutatás és etnomuzikológia',
+    summary:
+      'A fonográfos terepgyűjtéstől az összehasonlító zenetudományig: hogyan formálta át a parasztzene tudományos feltárása Bartók modern stílusát és Brahms forrásszemléletét.',
+    deepExplanation:
+      'Az etnomuzikológia (összehasonlító népzenekutatás) a 20. század elején vált önálló tudományággá, amelyben Bartók Béla és Kodály Zoltán 1905-től végzett fonográfos gyűjtőútjai világtörténelmi fordulatot hoztak (Kroó György, 1980; Somfai László, 1996). Bartók nem egzotikus díszítésként idézett népdalokat, hanem a magyar, román, szlovák, délszláv és észak-afrikai parasztzene belső szerkezeti törvényeit (pentatónia, modális hangsorok, aszimmetrikus ritmusok, parlando-rubato előadásmód) emelte be saját magas műzenei nyelvébe, ami az Sz. 106 II. és IV. tételének ritmikai és modális világában is tisztán hallható. Előzményként már a 19. században Brahms is mély filológiai érdeklődéssel kutatta a régi német népdalokat (Volkslieder) és kora újkori énekforrásokat, amelyeket Natasha Loges (2012) elemzése szerint alkotói módszerének szerves részévé tett.',
+    laymanExplanation:
+      'Bartók fonográffal a hátán járta a falvakat, hogy lejegyezze az eredeti, régi parasztdalokat, mielőtt eltűnnének. Ebből született a modern népzenekutatás, és ebből a friss, őszinte forrásból merítve újította meg a 20. századi komolyzenét, folytatva azt a kíváncsi hagyománykutatást, amely már Brahms műhelyében is elkezdődött.',
+    relatedWorkIds: ['bartok-sz106', 'brahms-sym4'],
+    relatedSectionIds: ['sz106-mvt2', 'sz106-mvt4', 'brahms4-mvt2'],
+    citationIds: ['kroo-1980', 'somfai-1996', 'loges-2012'],
   },
 ];
 

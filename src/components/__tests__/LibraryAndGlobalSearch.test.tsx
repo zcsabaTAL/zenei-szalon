@@ -1,0 +1,251 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../../App';
+import {
+  createManualOnlyPlayerController,
+  type PlayerControllerFactory,
+} from '../../services/youtubePlayerAdapter';
+
+const manualPlayerFactory: PlayerControllerFactory = (options) =>
+  createManualOnlyPlayerController(options);
+
+describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (LibraryView)', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('GlobalSearchBar 1 kattintással ugrik fogalomra, zeneszerzőre és Könyvtár tételre, Escape-re bezárul', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    const searchInput = screen.getByTestId('global-search-input');
+
+    // 1. Search "fríg" and jump directly to concept node-modal-scales-phrygian-acoustic
+    await user.type(searchInput, 'fríg');
+    const resultsPanel = screen.getByTestId('global-search-results');
+    expect(resultsPanel).toBeInTheDocument();
+
+    const conceptMatch = within(resultsPanel)
+      .getAllByTestId('global-search-result-item')
+      .find(
+        (btn) =>
+          btn.getAttribute('data-category') === 'concepts' &&
+          btn.getAttribute('data-item-id') ===
+            'node-modal-scales-phrygian-acoustic',
+      );
+    expect(conceptMatch).toBeDefined();
+    await user.click(conceptMatch!);
+
+    expect(
+      screen.queryByTestId('global-search-results'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('concept-detail-panel')).toHaveTextContent(
+      'Modális hangsorok: fríg, dór, líd és akusztikus skála',
+    );
+
+    // 2. Clear via X button, search "Weimar", and jump to composer Liszt
+    await user.click(screen.getByTestId('global-search-clear-btn'));
+    expect(searchInput).toHaveValue('');
+
+    await user.type(searchInput, 'Weimar');
+    const weimarPanel = screen.getByTestId('global-search-results');
+    const lisztMatch = within(weimarPanel)
+      .getAllByTestId('global-search-result-item')
+      .find(
+        (btn) =>
+          btn.getAttribute('data-category') === 'composers' &&
+          btn.getAttribute('data-item-id') === 'liszt',
+      );
+    expect(lisztMatch).toBeDefined();
+    await user.click(lisztMatch!);
+
+    expect(screen.getByTestId('pillar-tab-composers')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
+      'Liszt Ferenc',
+    );
+
+    // 3. Search "Merrick" and jump directly to Library item merrick-2011
+    await user.click(screen.getByTestId('global-search-clear-btn'));
+    await user.type(searchInput, 'Merrick');
+    const merrickPanel = screen.getByTestId('global-search-results');
+    const merrickMatch = within(merrickPanel)
+      .getAllByTestId('global-search-result-item')
+      .find(
+        (btn) =>
+          btn.getAttribute('data-category') === 'library' &&
+          btn.getAttribute('data-item-id') === 'merrick-2011',
+      );
+    expect(merrickMatch).toBeDefined();
+    await user.click(merrickMatch!);
+
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-library')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    const merrickCard = screen
+      .getAllByTestId('library-card')
+      .find((card) => card.getAttribute('data-library-id') === 'merrick-2011');
+    expect(merrickCard).toBeDefined();
+    expect(merrickCard).toHaveAttribute('data-active', 'true');
+
+    // 4. Typing a non-matching query shows empty message and Escape closes the panel
+    await user.click(screen.getByTestId('global-search-clear-btn'));
+    await user.type(searchInput, 'nincsilyen999');
+    expect(screen.getByTestId('global-search-empty')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByTestId('global-search-results'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('4. Könyvtár nézet polcszűrése, helyi keresése és hitelesített DOI / Wikipédia / IMSLP külső linkjei', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-library'));
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(screen.getByTestId('library-source-notice')).toHaveTextContent(
+      'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
+    );
+
+    // All 39 items initially
+    expect(screen.getAllByTestId('library-card')).toHaveLength(39);
+    expect(screen.getByTestId('library-results-count')).toHaveTextContent(
+      '39 / 39 forrás',
+    );
+
+    // Shelf: Szakfolyóirat-cikkek (6) with verified DOI / MTA REAL-J links
+    await user.click(screen.getByTestId('library-shelf-filter-journals'));
+    const journalCards = screen.getAllByTestId('library-card');
+    expect(journalCards).toHaveLength(6);
+
+    const reppCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'repp-1990',
+    )!;
+    const reppLink = within(reppCard).getByTestId('library-external-link');
+    expect(reppLink).toHaveAttribute('href', 'https://doi.org/10.1121/1.399766');
+    expect(reppLink).toHaveAttribute('target', '_blank');
+    expect(reppLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const kovacsCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'kovacs-2013',
+    )!;
+    const kovacsLinks = within(kovacsCard).getAllByTestId('library-external-link');
+    expect(kovacsLinks[0]).toHaveAttribute(
+      'href',
+      'https://real-j.mtak.hu/view/journal/Magyar_Zene.html',
+    );
+
+    // Shelf: Monográfiák (10)
+    await user.click(screen.getByTestId('library-shelf-filter-monographs'));
+    expect(screen.getAllByTestId('library-card')).toHaveLength(10);
+
+    // Shelf: Wikipédia EN/HU (17)
+    await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
+    const wikiCards = screen.getAllByTestId('library-card');
+    expect(wikiCards).toHaveLength(17);
+
+    const bartokWikiCard = wikiCards.find(
+      (c) => c.getAttribute('data-library-id') === 'wiki-work-bartok-sz106',
+    )!;
+    const bartokWikiLinks = within(bartokWikiCard).getAllByTestId(
+      'library-external-link',
+    );
+    expect(bartokWikiLinks).toHaveLength(2);
+    expect(bartokWikiLinks[0]).toHaveAttribute(
+      'href',
+      'https://hu.wikipedia.org/wiki/Zene_h%C3%BAros_hangszerekre,_%C3%BCt%C5%91kre_%C3%A9s_cseleszt%C3%A1ra',
+    );
+    expect(bartokWikiLinks[1]).toHaveAttribute(
+      'href',
+      'https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta',
+    );
+
+    // Shelf: IMSLP Partitúrák (6)
+    await user.click(screen.getByTestId('library-shelf-filter-scores'));
+    const scoreCards = screen.getAllByTestId('library-card');
+    expect(scoreCards).toHaveLength(6);
+
+    const bachScoreCard = scoreCards.find(
+      (c) => c.getAttribute('data-library-id') === 'imslp-bach-bwv582',
+    )!;
+    const bachImslpLink = within(bachScoreCard).getByTestId(
+      'library-external-link',
+    );
+    expect(bachImslpLink).toHaveAttribute(
+      'href',
+      'https://imslp.org/wiki/Passacaglia_in_C_minor,_BWV_582_(Bach,_Johann_Sebastian)',
+    );
+    expect(bachImslpLink).toHaveAttribute('target', '_blank');
+
+    // Local search inside LibraryView
+    const libSearch = screen.getByTestId('library-search-input');
+    await user.type(libSearch, 'Mahler');
+    expect(screen.getAllByTestId('library-card')).toHaveLength(1);
+    expect(screen.getByTestId('library-card')).toHaveAttribute(
+      'data-library-id',
+      'imslp-mahler-sym5',
+    );
+
+    // Internal jump from IMSLP card directly to PlayerView
+    const jumpWorkBtn = within(screen.getByTestId('library-card')).getByTestId(
+      'library-work-jump-btn',
+    );
+    await user.click(jumpWorkBtn);
+    expect(screen.getByTestId('player-view')).toHaveTextContent(
+      'V. (cisz-moll) szimfónia',
+    );
+  });
+
+  it('W12-01 regresszió: korábbi Könyvtár keresőszűrő után a GlobalSearchBar ugrása tiszta szűrővel mutatja a célkártyát', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    // 1. Open Library and filter by "Mahler"
+    await user.click(screen.getByTestId('nav-library'));
+    const libSearch = screen.getByTestId('library-search-input');
+    await user.type(libSearch, 'Mahler');
+    expect(libSearch).toHaveValue('Mahler');
+    expect(
+      screen
+        .getAllByTestId('library-card')
+        .every((card) => card.getAttribute('data-library-id') !== 'merrick-2011'),
+    ).toBe(true);
+
+    // 2. Switch back to 1. Művek
+    await user.click(screen.getByTestId('nav-catalog'));
+    expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
+
+    // 3. Search "Merrick" in GlobalSearchBar and click merrick-2011
+    await user.type(screen.getByTestId('global-search-input'), 'Merrick');
+    const merrickItem = within(screen.getByTestId('global-search-results'))
+      .getAllByTestId('global-search-result-item')
+      .find(
+        (btn) =>
+          btn.getAttribute('data-category') === 'library' &&
+          btn.getAttribute('data-item-id') === 'merrick-2011',
+      );
+    expect(merrickItem).toBeDefined();
+    await user.click(merrickItem!);
+
+    // 4. LibraryView opens with cleared search input and merrick-2011 card visible and active
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(screen.getByTestId('library-search-input')).toHaveValue('');
+    const merrickCard = screen
+      .getAllByTestId('library-card')
+      .find((card) => card.getAttribute('data-library-id') === 'merrick-2011');
+    expect(merrickCard).toBeDefined();
+    expect(merrickCard).toHaveAttribute('data-active', 'true');
+  });
+});

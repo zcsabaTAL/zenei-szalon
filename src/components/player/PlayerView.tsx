@@ -128,7 +128,7 @@ export function PlayerView({
           }
         >
           <Network size={18} aria-hidden="true" />
-          <span>Portrék és Tudástár</span>
+          <span>Portrék és Fogalmak</span>
         </button>
       </div>
 

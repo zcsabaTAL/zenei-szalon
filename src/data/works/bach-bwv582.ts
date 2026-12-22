@@ -117,8 +117,12 @@ export const BACH_BWV582: MusicalWork = {
     'node-passacaglia-ostinato',
     'node-double-fugue-permutation',
     'node-neapolitan-picardy',
+    'node-symphonic-passacaglia-variation',
     'node-historic-organ-registration',
     'node-raison-weimar-organ',
+    'node-fugue-architecture',
+    'node-chaconne-vs-passacaglia',
+    'node-chromaticism-enharmony-tritone',
   ],
   citationIds: ['williams-2003', 'stauffer-2024', 'harnoncourt-1989'],
 };

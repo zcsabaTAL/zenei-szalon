@@ -171,6 +171,11 @@ export const LISZT_SONATA_BMINOR: MusicalWork = {
     'node-double-function-sonata',
     'node-double-fugue-permutation',
     'node-liszt-academy-tradition',
+    'node-sonata-form-architecture',
+    'node-fugue-architecture',
+    'node-chromaticism-enharmony-tritone',
+    'node-rubato-agogics',
+    'node-war-of-romantics',
   ],
   citationIds: ['hamburger-1986', 'walker-1989', 'merrick-2011'],
 };

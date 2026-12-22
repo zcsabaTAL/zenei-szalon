@@ -62,13 +62,13 @@ const PILLAR_TABS: readonly PillarTabDefinition[] = [
 
 const KNOWLEDGE_USAGE_CUES: Readonly<Record<KnowledgePillarTab, string>> = {
   composers:
-    'Válassz egy zeneszerzőt a listából a teljes életrajz, az alkotói idővonal és a művek megnyitásához.',
+    'Válassz egy zeneszerzőt a fenti portrésávból a teljes életrajz, az alkotói idővonal és a művek megnyitásához.',
   concepts:
-    'Válassz egy zenei fogalmat a listából a részletes magyarázat és a kattintható hangzó példák megtekintéséhez.',
+    'Szűrd vagy válassz egy zenei fogalmat a fenti fogalomsávból a részletes magyarázat és a kattintható hangzó példák megtekintéséhez.',
   performers:
-    'Válassz egy karmestert vagy előadót a listából a pályakép és a felvételek elindításához.',
+    'Szűrd szerepkör szerint vagy válassz egy karmestert, előadót a fenti portrésávból a pályakép és a felvételek elindításához.',
   literature:
-    'Szűkítsd a listát művek szerint, vagy kattints a szakirodalmi kártyák alatti gombokra a kapcsolódó művek megnyitásához.',
+    'Szűkítsd a listát művek szerint, kattints a szakirodalmi kártyák alatti gombokra, vagy nyisd meg a teljes Könyvtárat a Wikipédia-szócikkekkel és IMSLP partitúrákkal.',
 };
 
 function renderTabIcon(tabId: KnowledgePillarTab) {
@@ -92,6 +92,7 @@ export function KnowledgeGraphView() {
     knowledgeFocus,
     openWorkInPlayer,
     openKnowledgeGraph,
+    openLibrary,
   } = useSalonState();
 
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -358,6 +359,7 @@ export function KnowledgeGraphView() {
                 entityId: conceptId,
               })
             }
+            onOpenLibrary={() => openLibrary()}
           />
         )}
       </div>

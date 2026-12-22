@@ -720,14 +720,16 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // 1. Numbered top navigation labels and layman toggle BE/KI pill
+    // 1. Numbered top navigation labels (4 views), GlobalSearchBar and layman toggle BE/KI pill
     expect(screen.getByTestId('nav-catalog')).toHaveTextContent('1. Művek');
     expect(screen.getByTestId('nav-player')).toHaveTextContent(
       '2. Hallgatóterem',
     );
     expect(screen.getByTestId('nav-knowledge-graph')).toHaveTextContent(
-      '3. Portrék és Tudástár',
+      '3. Portrék és Fogalmak',
     );
+    expect(screen.getByTestId('nav-library')).toHaveTextContent('4. Könyvtár');
+    expect(screen.getByTestId('global-search-input')).toBeInTheDocument();
 
     const laymanToggle = screen.getByTestId('layman-layer-toggle');
     expect(laymanToggle).toHaveTextContent('Közérthető magyarázat');

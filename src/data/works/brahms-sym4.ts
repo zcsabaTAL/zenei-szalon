@@ -172,6 +172,13 @@ export const BRAHMS_SYM4: MusicalWork = {
     'node-passacaglia-ostinato',
     'node-third-relations-pedal',
     'node-symphonic-tempo-dramaturgy',
+    'node-sonata-form-architecture',
+    'node-chaconne-vs-passacaglia',
+    'node-scherzo-trio-landler',
+    'node-modal-scales-phrygian-acoustic',
+    'node-hemiola-polyrhythm',
+    'node-war-of-romantics',
+    'node-ethnomusicology-folk-research',
   ],
   citationIds: ['frisch-2003', 'williams-2003', 'loges-2012'],
 };

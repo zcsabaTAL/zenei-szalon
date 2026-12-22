@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CatalogView } from './components/catalog/CatalogView';
 import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
 import { AppShell } from './components/layout/AppShell';
+import { LibraryView } from './components/library/LibraryView';
 import { PlayerView } from './components/player/PlayerView';
 import { SALON_WORKS, getWorkById } from './data/salonCatalog';
 import type { PlayerControllerFactory } from './services/youtubePlayerAdapter';
@@ -48,6 +49,8 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
       )}
 
       {activeView === 'knowledge-graph' && <KnowledgeGraphView />}
+
+      {activeView === 'library' && <LibraryView />}
     </AppShell>
   );
 }

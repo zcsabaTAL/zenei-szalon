@@ -2,6 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  CITATION_SOURCE_LINKS,
+  IMSLP_SCORE_ITEMS,
+  JOURNAL_LIBRARY_ITEMS,
+  LIBRARY_SOURCES,
+  MONOGRAPH_LIBRARY_ITEMS,
+  WIKIPEDIA_LIBRARY_ITEMS,
+} from '../librarySources';
+import {
   COMPOSERS,
   PERFORMERS,
   SALON_WORKS,
@@ -199,8 +207,14 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'historical-context',
     ]);
 
+    expect(KNOWLEDGE_NODES).toHaveLength(28);
+    expect(getNodesByPillar('form-architecture')).toHaveLength(9);
+    expect(getNodesByPillar('harmony-tonality')).toHaveLength(7);
+    expect(getNodesByPillar('performance-practice')).toHaveLength(6);
+    expect(getNodesByPillar('historical-context')).toHaveLength(6);
+
     for (const pillar of KNOWLEDGE_PILLARS) {
-      expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(4);
+      expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(6);
     }
 
     expect(LITERATURE_CITATIONS).toHaveLength(16);
@@ -344,6 +358,79 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         expect(node?.citationIds).toContain(citation.id);
       }
     }
+
+    // Strict bidirectional symmetry between works and knowledge nodes
+    for (const node of KNOWLEDGE_NODES) {
+      for (const workId of node.relatedWorkIds) {
+        const work = worksById.get(workId);
+        expect(work).toBeDefined();
+        expect(work?.knowledgeNodeIds).toContain(node.id);
+      }
+    }
+
+    for (const work of SALON_WORKS) {
+      for (const nodeId of work.knowledgeNodeIds) {
+        const node = nodesById.get(nodeId);
+        expect(node).toBeDefined();
+        expect(node?.relatedWorkIds).toContain(work.id);
+      }
+    }
+  });
+
+  it('validates Wave 6 LIBRARY_SOURCES URL integrity (6 journals, 10 monographs, 17 Wikipedia, 6 IMSLP scores, zero Fanfare URLs)', () => {
+    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(6);
+    expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(10);
+    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(17);
+    expect(IMSLP_SCORE_ITEMS).toHaveLength(6);
+    expect(LIBRARY_SOURCES).toHaveLength(39);
+
+    const workIds = new Set(SALON_WORKS.map((w) => w.id));
+    const composerIds = new Set(COMPOSERS.map((c) => c.id));
+    const nodeIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
+    const seenLibraryIds = new Set<string>();
+
+    const allowedUrlPattern =
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|search\.worldcat\.org\/search\?q=|(en|hu)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/)/;
+
+    for (const item of LIBRARY_SOURCES) {
+      expect(seenLibraryIds.has(item.id)).toBe(false);
+      seenLibraryIds.add(item.id);
+      expect(item.externalLinks.length).toBeGreaterThan(0);
+
+      for (const link of item.externalLinks) {
+        expect(link.url).toMatch(allowedUrlPattern);
+        expect(link.url.toLowerCase()).not.toContain('fanfare');
+      }
+
+      if (item.relatedComposerId) {
+        expect(composerIds.has(item.relatedComposerId)).toBe(true);
+      }
+      for (const workId of item.relatedWorkIds) {
+        expect(workIds.has(workId)).toBe(true);
+      }
+      for (const conceptId of item.relatedConceptIds) {
+        expect(nodeIds.has(conceptId)).toBe(true);
+      }
+    }
+
+    // Verify every citation has external links
+    for (const citation of LITERATURE_CITATIONS) {
+      expect(CITATION_SOURCE_LINKS[citation.id]?.length).toBeGreaterThan(0);
+    }
+
+    // Verify exact Hungarian Wikipedia absences (no guessed HU links)
+    const bachWiki = WIKIPEDIA_LIBRARY_ITEMS.find(
+      (i) => i.id === 'wiki-work-bach-bwv582',
+    );
+    const mahlerWiki = WIKIPEDIA_LIBRARY_ITEMS.find(
+      (i) => i.id === 'wiki-work-mahler-sym5',
+    );
+    const warWiki = WIKIPEDIA_LIBRARY_ITEMS.find(
+      (i) => i.id === 'wiki-concept-war-of-the-romantics',
+    );
+    expect(bachWiki?.externalLinks).toHaveLength(1);
+    expect(mahlerWiki?.externalLinks).toHaveLength(1);
+    expect(warWiki?.externalLinks).toHaveLength(1);
   });
 
   it('validates Wave 3 composer and performer biographies, verified portraits (15 files), and Commons/Wikipedia attribution', () => {
@@ -442,7 +529,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(composerPortraitCount + performerPortraitCount).toBe(15);
   });
 
-  it('contains zero em-dashes or en-dashes across all catalog and knowledge texts', () => {
+  it('contains zero em-dashes or en-dashes across all catalog, knowledge, and library texts', () => {
     const serializedData = JSON.stringify({
       COMPOSERS,
       PERFORMERS,
@@ -451,6 +538,8 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       KNOWLEDGE_NODES,
       KNOWLEDGE_EDGES,
       LITERATURE_CITATIONS,
+      CITATION_SOURCE_LINKS,
+      LIBRARY_SOURCES,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
   });

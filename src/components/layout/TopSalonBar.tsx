@@ -1,5 +1,6 @@
 import type { RefObject } from 'react';
 import {
+  BookMarked,
   BookOpen,
   Headphones,
   Library,
@@ -9,6 +10,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { useSalonState } from '../../state/SalonStateContext';
+import { GlobalSearchBar } from './GlobalSearchBar';
 
 export interface TopSalonBarProps {
   readonly isSettingsOpen: boolean;
@@ -30,6 +32,7 @@ export function TopSalonBar({
     openCatalog,
     openWorkInPlayer,
     openKnowledgeGraph,
+    openLibrary,
   } = useSalonState();
 
   const isParchment = state.theme === 'parchment';
@@ -86,7 +89,19 @@ export function TopSalonBar({
             onClick={() => openKnowledgeGraph()}
           >
             <Network size={18} aria-hidden="true" />
-            <span>3. Portrék és Tudástár</span>
+            <span>3. Portrék és Fogalmak</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="nav-library"
+            className="salon-nav-btn"
+            data-active={String(activeView === 'library')}
+            aria-current={activeView === 'library' ? 'page' : undefined}
+            onClick={() => openLibrary()}
+          >
+            <BookMarked size={18} aria-hidden="true" />
+            <span>4. Könyvtár</span>
           </button>
         </nav>
 
@@ -139,6 +154,10 @@ export function TopSalonBar({
             <span>Beállítások</span>
           </button>
         </div>
+      </div>
+
+      <div className="top-salon-bar__search-row">
+        <GlobalSearchBar />
       </div>
     </header>
   );

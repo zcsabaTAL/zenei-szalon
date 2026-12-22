@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Headphones, Library, Network } from 'lucide-react';
+import {
+  BookMarked,
+  BookOpen,
+  ExternalLink,
+  Headphones,
+  Library,
+  Network,
+} from 'lucide-react';
+import { CITATION_SOURCE_LINKS } from '../../data/librarySources';
 import { SALON_WORKS, getWorkById } from '../../data/salonCatalog';
 import {
   KNOWLEDGE_NODES,
@@ -12,6 +20,7 @@ export interface LiteraturePillarProps {
   readonly onSelectCitation: (citationId: string) => void;
   readonly onOpenWork: (workId: string) => void;
   readonly onOpenConcept: (conceptId: string) => void;
+  readonly onOpenLibrary?: () => void;
 }
 
 const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
@@ -22,6 +31,7 @@ export function LiteraturePillar({
   onSelectCitation,
   onOpenWork,
   onOpenConcept,
+  onOpenLibrary,
 }: LiteraturePillarProps) {
   const [workFilter, setWorkFilter] = useState<'all' | string>('all');
   const previousFocusedCitationIdRef = useRef(focusedCitationId);
@@ -61,6 +71,25 @@ export function LiteraturePillar({
 
   return (
     <div className="knowledge-literature-container">
+      {onOpenLibrary && (
+        <div className="knowledge-literature-banner">
+          <p className="knowledge-literature-banner__text">
+            A szakfolyóirat-cikkek DOI linkjei, az angol és magyar
+            Wikipédia-szócikkek és az IMSLP közkincs partitúrák a teljes
+            Könyvtárban is elérhetők.
+          </p>
+          <button
+            type="button"
+            data-testid="literature-open-library-btn"
+            className="salon-btn salon-btn--primary"
+            onClick={onOpenLibrary}
+          >
+            <BookMarked size={16} aria-hidden="true" />
+            <span>Megnyitás a teljes Könyvtárban (Wikipédia + kották)</span>
+          </button>
+        </div>
+      )}
+
       <div
         className="knowledge-subfilter-bar"
         role="group"
@@ -167,6 +196,23 @@ export function LiteraturePillar({
                   <p className="knowledge-layman-callout__text">
                     {citation.laymanSummary}
                   </p>
+                </div>
+              )}
+
+              {(CITATION_SOURCE_LINKS[citation.id]?.length ?? 0) > 0 && (
+                <div className="knowledge-lit-card__external">
+                  {CITATION_SOURCE_LINKS[citation.id]?.map((sourceLink) => (
+                    <a
+                      key={`${citation.id}-${sourceLink.url}`}
+                      href={sourceLink.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="knowledge-wiki-footer__link"
+                    >
+                      <span>{sourceLink.label}</span>
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
               )}
 

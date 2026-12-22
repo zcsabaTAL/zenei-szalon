@@ -1,0 +1,481 @@
+import { useEffect, useMemo, useRef } from 'react';
+import {
+  BookMarked,
+  BookOpen,
+  ExternalLink,
+  FileMusic,
+  Globe,
+  Headphones,
+  Info,
+  Library,
+  Network,
+  Search,
+  User,
+  X,
+} from 'lucide-react';
+import {
+  IMSLP_SCORE_ITEMS,
+  JOURNAL_LIBRARY_ITEMS,
+  LIBRARY_SOURCES,
+  MONOGRAPH_LIBRARY_ITEMS,
+  WIKIPEDIA_LIBRARY_ITEMS,
+  type LibraryShelfId,
+} from '../../data/librarySources';
+import {
+  SALON_WORKS,
+  getComposerById,
+  getWorkById,
+} from '../../data/salonCatalog';
+import { KNOWLEDGE_NODES } from '../../data/salonKnowledgeGraph';
+import { normalizeGlobalSearchText } from '../../services/globalSearch';
+import { useSalonState } from '../../state/SalonStateContext';
+
+interface ShelfFilterDef {
+  readonly id: LibraryShelfId;
+  readonly label: string;
+  readonly count: number;
+}
+
+const SHELF_FILTERS: readonly ShelfFilterDef[] = [
+  {
+    id: 'all',
+    label: 'Összes forrás',
+    count: LIBRARY_SOURCES.length,
+  },
+  {
+    id: 'journals',
+    label: 'Szakfolyóirat-cikkek',
+    count: JOURNAL_LIBRARY_ITEMS.length,
+  },
+  {
+    id: 'monographs',
+    label: 'Monográfiák',
+    count: MONOGRAPH_LIBRARY_ITEMS.length,
+  },
+  {
+    id: 'wikipedia',
+    label: 'Wikipédia EN/HU',
+    count: WIKIPEDIA_LIBRARY_ITEMS.length,
+  },
+  {
+    id: 'scores',
+    label: 'IMSLP Partitúrák',
+    count: IMSLP_SCORE_ITEMS.length,
+  },
+];
+
+const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
+
+function renderShelfIcon(shelfId: LibraryShelfId) {
+  switch (shelfId) {
+    case 'all':
+      return <Library size={16} aria-hidden="true" />;
+    case 'journals':
+      return <BookMarked size={16} aria-hidden="true" />;
+    case 'monographs':
+      return <BookOpen size={16} aria-hidden="true" />;
+    case 'wikipedia':
+      return <Globe size={16} aria-hidden="true" />;
+    case 'scores':
+      return <FileMusic size={16} aria-hidden="true" />;
+  }
+}
+
+export function LibraryView() {
+  const {
+    state,
+    selectedWorkId,
+    libraryFocusId,
+    libraryShelf,
+    libraryQuery,
+    setLibraryShelf,
+    setLibraryQuery,
+    openWorkInPlayer,
+    openKnowledgeGraph,
+    openLibrary,
+  } = useSalonState();
+
+  const previousFocusIdRef = useRef<string | null>(libraryFocusId);
+  const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
+
+  useEffect(() => {
+    if (previousFocusIdRef.current === libraryFocusId) {
+      return;
+    }
+    previousFocusIdRef.current = libraryFocusId;
+    if (!libraryFocusId) {
+      return;
+    }
+    const targetItem = LIBRARY_SOURCES.find(
+      (item) => item.id === libraryFocusId,
+    );
+    if (!targetItem) {
+      return;
+    }
+    if (libraryShelf !== 'all' && libraryShelf !== targetItem.shelf) {
+      setLibraryShelf(targetItem.shelf);
+    }
+    if (libraryQuery.trim().length > 0) {
+      setLibraryQuery('');
+    }
+  }, [
+    libraryFocusId,
+    libraryShelf,
+    libraryQuery,
+    setLibraryShelf,
+    setLibraryQuery,
+  ]);
+
+  const filteredItems = useMemo(() => {
+    const byShelf =
+      libraryShelf === 'all'
+        ? LIBRARY_SOURCES
+        : LIBRARY_SOURCES.filter((item) => item.shelf === libraryShelf);
+
+    const normalizedQuery = normalizeGlobalSearchText(libraryQuery);
+    if (!normalizedQuery) {
+      return byShelf;
+    }
+
+    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+    return byShelf.filter((item) => {
+      const haystack = normalizeGlobalSearchText(
+        [
+          item.title,
+          item.subtitle,
+          item.categoryBadge,
+          item.formattedCitation ?? '',
+          item.summary,
+          item.laymanSummary ?? '',
+          item.externalLinks.map((link) => link.label).join(' '),
+        ].join(' '),
+      );
+      return tokens.every((token) => haystack.includes(token));
+    });
+  }, [libraryShelf, libraryQuery]);
+
+  return (
+    <section
+      data-testid="library-view"
+      className="library-view"
+      aria-labelledby="library-view-heading"
+    >
+      <header className="knowledge-view__header">
+        <div className="knowledge-view__intro">
+          <span className="salon-kicker">
+            Hitelesített szakirodalom, enciklopédia és kottatár
+          </span>
+          <h2 id="library-view-heading" className="knowledge-view__title">
+            Könyvtár
+          </h2>
+          <p className="knowledge-view__lead">
+            Szakfolyóirat-cikkek DOI-hivatkozásai, kanonikus monográfiák, angol
+            és magyar Wikipédia-szócikkek, valamint szabadon hozzáférhető IMSLP
+            partitúrák egyetlen rendezett polcon.
+          </p>
+        </div>
+
+        {selectedWork && (
+          <div className="knowledge-view__active-work">
+            <div className="knowledge-view__active-work-meta">
+              <span className="knowledge-layer-label">
+                Aktív mű a Hallgatóteremben
+              </span>
+              <strong className="knowledge-view__active-work-title">
+                {selectedWork.title}
+              </strong>
+            </div>
+            <button
+              type="button"
+              className="salon-btn"
+              onClick={() => openWorkInPlayer(selectedWork.id)}
+            >
+              <Headphones size={16} aria-hidden="true" />
+              <span>Vissza a Hallgatóterembe</span>
+            </button>
+          </div>
+        )}
+      </header>
+
+      <p
+        data-testid="library-source-notice"
+        className="knowledge-usage-cue"
+      >
+        <Info
+          size={18}
+          aria-hidden="true"
+          className="knowledge-usage-cue__icon"
+        />
+        <span>
+          Az előfizetéses szakfolyóirat-cikkekhez a hivatalos kiadói/DOI vagy
+          archívumi linket adjuk meg a Szalon saját, részletes magyar elemzésével
+          együtt; a Wikipédia-szócikkek és az IMSLP közkincs partitúrák
+          közvetlenül, szabadon olvashatók.
+        </span>
+      </p>
+
+      <div className="library-controls-card">
+        <div
+          className="knowledge-subfilter-bar"
+          role="group"
+          aria-label="Könyvtári polcok szűrése"
+        >
+          {SHELF_FILTERS.map((shelf) => {
+            const isActive = libraryShelf === shelf.id;
+            return (
+              <button
+                key={shelf.id}
+                type="button"
+                data-testid={`library-shelf-filter-${shelf.id}`}
+                className={`knowledge-subfilter-btn library-shelf-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
+                aria-pressed={isActive}
+                onClick={() => setLibraryShelf(shelf.id)}
+              >
+                {renderShelfIcon(shelf.id)}
+                <span>
+                  {shelf.label} ({shelf.count})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="library-search-row">
+          <div className="library-search-input-wrap">
+            <Search
+              size={18}
+              aria-hidden="true"
+              className="library-search-input-wrap__icon"
+            />
+            <input
+              type="text"
+              data-testid="library-search-input"
+              className="salon-input library-search-input-wrap__input"
+              aria-label="Keresés a Könyvtár forrásai között"
+              placeholder="Szűrés szerzőre, címre, DOI-ra, témára (pl. Merrick, celesta, passacaglia, IMSLP)..."
+              value={libraryQuery}
+              onChange={(event) => setLibraryQuery(event.target.value)}
+            />
+            {libraryQuery.length > 0 && (
+              <button
+                type="button"
+                data-testid="library-search-clear-btn"
+                className="library-search-clear-btn"
+                aria-label="Könyvtári szűrő törlése"
+                onClick={() => setLibraryQuery('')}
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <p
+            data-testid="library-results-count"
+            className="catalog-view__results-count tabular-nums"
+            aria-live="polite"
+          >
+            {filteredItems.length} / {LIBRARY_SOURCES.length} forrás
+          </p>
+        </div>
+      </div>
+
+      {filteredItems.length === 0 ? (
+        <div
+          data-testid="library-empty-state"
+          className="catalog-empty-state"
+        >
+          <h3 className="catalog-empty-state__title">
+            Nincs a szűrésnek megfelelő forrás
+          </h3>
+          <p className="catalog-empty-state__desc">
+            Próbálj meg másik kulcsszót, vagy válts vissza az összes könyvtári
+            polcra.
+          </p>
+          <button
+            type="button"
+            data-testid="library-reset-filters-btn"
+            className="salon-btn salon-btn--primary"
+            onClick={() => {
+              setLibraryShelf('all');
+              setLibraryQuery('');
+            }}
+          >
+            Összes forrás megjelenítése
+          </button>
+        </div>
+      ) : (
+        <div
+          className="library-grid"
+          role="region"
+          aria-label="Könyvtári források listája"
+        >
+          {filteredItems.map((item) => {
+            const isFocused = item.id === libraryFocusId;
+            const relatedComposer = item.relatedComposerId
+              ? getComposerById(item.relatedComposerId)
+              : undefined;
+
+            return (
+              <article
+                key={item.id}
+                data-testid="library-card"
+                data-library-id={item.id}
+                data-shelf={item.shelf}
+                data-active={String(isFocused)}
+                className={`knowledge-lit-card library-card${isFocused ? ' knowledge-lit-card--active' : ''}`}
+              >
+                <header className="knowledge-lit-card__header">
+                  <div className="knowledge-lit-card__top-row">
+                    <div className="knowledge-lit-card__badges">
+                      <span className="salon-badge salon-badge--era">
+                        {item.categoryBadge}
+                      </span>
+                      {item.yearLabel && (
+                        <span className="salon-badge salon-badge--genre tabular-nums">
+                          {item.yearLabel}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      data-testid="library-focus-btn"
+                      data-library-id={item.id}
+                      aria-pressed={isFocused}
+                      className={`knowledge-lit-card__focus-btn${isFocused ? ' knowledge-lit-card__focus-btn--active' : ''}`}
+                      onClick={() =>
+                        openLibrary({
+                          shelf: libraryShelf,
+                          itemId: isFocused ? '' : item.id,
+                        })
+                      }
+                    >
+                      {isFocused ? 'Kiemelt tétel' : 'Kiemelés'}
+                    </button>
+                  </div>
+
+                  <h3 className="library-card__title">{item.title}</h3>
+                  <p className="library-card__subtitle">{item.subtitle}</p>
+                  {item.formattedCitation && (
+                    <p
+                      data-testid="library-citation"
+                      className="library-card__citation"
+                    >
+                      {item.formattedCitation}
+                    </p>
+                  )}
+                </header>
+
+                <div className="knowledge-lit-card__body">
+                  <p className="essay-prose knowledge-lit-card__abstract">
+                    {item.summary}
+                  </p>
+                </div>
+
+                {state.showLaymanLayer && item.laymanSummary && (
+                  <div
+                    data-testid="layman-callout"
+                    className="knowledge-layman-callout"
+                  >
+                    <div className="knowledge-layman-callout__header">
+                      <BookOpen size={17} aria-hidden="true" />
+                      <span>Közérthető összefoglaló</span>
+                    </div>
+                    <p className="knowledge-layman-callout__text">
+                      {item.laymanSummary}
+                    </p>
+                  </div>
+                )}
+
+                <div className="library-card__external-actions">
+                  {item.externalLinks.map((link) => (
+                    <a
+                      key={`${item.id}-${link.url}`}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="library-external-link"
+                      data-link-kind={link.kind}
+                      className="salon-btn salon-btn--primary library-external-btn"
+                    >
+                      <span>{link.label}</span>
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+
+                <div className="knowledge-lit-card__links">
+                  <span className="knowledge-layer-label">
+                    Ugrás a Szalonban
+                  </span>
+                  <div className="knowledge-chip-group">
+                    {relatedComposer && (
+                      <button
+                        type="button"
+                        data-testid="library-composer-jump-btn"
+                        data-composer-id={relatedComposer.id}
+                        className="knowledge-chip-btn"
+                        onClick={() =>
+                          openKnowledgeGraph({
+                            pillarTab: 'composers',
+                            entityId: relatedComposer.id,
+                          })
+                        }
+                      >
+                        <User size={14} aria-hidden="true" />
+                        <span>{relatedComposer.shortName}</span>
+                      </button>
+                    )}
+
+                    {item.relatedWorkIds.map((workId) => {
+                      const work = getWorkById(workId);
+                      if (!work) {
+                        return null;
+                      }
+                      return (
+                        <button
+                          key={work.id}
+                          type="button"
+                          data-testid="library-work-jump-btn"
+                          data-work-id={work.id}
+                          className="knowledge-chip-btn knowledge-chip-btn--work"
+                          onClick={() => openWorkInPlayer(work.id)}
+                        >
+                          <Headphones size={14} aria-hidden="true" />
+                          <span>{work.shortTitle}</span>
+                        </button>
+                      );
+                    })}
+
+                    {item.relatedConceptIds.slice(0, 3).map((conceptId) => {
+                      const concept = NODE_BY_ID.get(conceptId);
+                      if (!concept) {
+                        return null;
+                      }
+                      return (
+                        <button
+                          key={concept.id}
+                          type="button"
+                          data-testid="library-concept-jump-btn"
+                          data-concept-id={concept.id}
+                          className="knowledge-chip-btn"
+                          onClick={() =>
+                            openKnowledgeGraph({
+                              pillarTab: 'concepts',
+                              entityId: concept.id,
+                            })
+                          }
+                        >
+                          <Network size={14} aria-hidden="true" />
+                          <span>{concept.title}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -12,9 +13,40 @@ import {
   SALON_WORKS,
   getComposerById,
 } from '../../data/salonCatalog';
-import type { MusicalWork, Recording } from '../../types/musicology';
+import type {
+  MusicalWork,
+  PerformerProfile,
+  Recording,
+} from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+
+type PerformerRoleFilter = 'all' | PerformerProfile['role'];
+
+interface RoleFilterOption {
+  readonly id: PerformerRoleFilter;
+  readonly testId: string;
+  readonly label: string;
+}
+
+const PERFORMER_ROLE_FILTERS: readonly RoleFilterOption[] = [
+  { id: 'all', testId: 'performer-role-filter-all', label: 'Összes' },
+  {
+    id: 'karmester',
+    testId: 'performer-role-filter-karmester',
+    label: 'Karmester',
+  },
+  {
+    id: 'zongoraművész',
+    testId: 'performer-role-filter-zongoramuvesz',
+    label: 'Zongoraművész',
+  },
+  {
+    id: 'orgonaművész',
+    testId: 'performer-role-filter-orgonamuvesz',
+    label: 'Orgonaművész',
+  },
+];
 
 export interface PerformersPillarProps {
   readonly selectedPerformerId: string;
@@ -52,9 +84,56 @@ export function PerformersPillar({
   onSelectPerformer,
   onOpenRecording,
 }: PerformersPillarProps) {
+  const [roleFilter, setRoleFilter] = useState<PerformerRoleFilter>('all');
+  const previousSelectedIdRef = useRef(selectedPerformerId);
+
+  useEffect(() => {
+    if (previousSelectedIdRef.current === selectedPerformerId) {
+      return;
+    }
+    previousSelectedIdRef.current = selectedPerformerId;
+
+    const targetPerformer = PERFORMERS.find(
+      (performer) => performer.id === selectedPerformerId,
+    );
+    if (!targetPerformer) {
+      return;
+    }
+    setRoleFilter((currentFilter) =>
+      currentFilter !== 'all' && targetPerformer.role !== currentFilter
+        ? 'all'
+        : currentFilter,
+    );
+  }, [selectedPerformerId]);
+
+  const filteredPerformers = useMemo(() => {
+    if (roleFilter === 'all') {
+      return PERFORMERS;
+    }
+    return PERFORMERS.filter((performer) => performer.role === roleFilter);
+  }, [roleFilter]);
+
   const activePerformer =
-    PERFORMERS.find((performer) => performer.id === selectedPerformerId) ??
+    filteredPerformers.find(
+      (performer) => performer.id === selectedPerformerId,
+    ) ??
+    filteredPerformers[0] ??
     PERFORMERS[0];
+
+  const handleSelectRoleFilter = (nextRole: PerformerRoleFilter) => {
+    setRoleFilter(nextRole);
+    const nextList =
+      nextRole === 'all'
+        ? PERFORMERS
+        : PERFORMERS.filter((performer) => performer.role === nextRole);
+    const stillVisible = nextList.some(
+      (performer) => performer.id === selectedPerformerId,
+    );
+    if (!stillVisible && nextList[0]) {
+      previousSelectedIdRef.current = nextList[0].id;
+      onSelectPerformer(nextList[0].id);
+    }
+  };
 
   if (!activePerformer) {
     return null;
@@ -63,15 +142,41 @@ export function PerformersPillar({
   const activeRecordings = getRecordingsForPerformer(activePerformer.id);
 
   return (
-    <div className="knowledge-master-detail">
+    <div className="knowledge-editorial-layout">
       <div
-        className="knowledge-master-list"
+        className="knowledge-subfilter-bar"
+        role="group"
+        aria-label="Előadók szűrése szerepkör szerint"
+      >
+        {PERFORMER_ROLE_FILTERS.map((option) => {
+          const isActive = roleFilter === option.id;
+          const count =
+            option.id === 'all'
+              ? PERFORMERS.length
+              : PERFORMERS.filter((p) => p.role === option.id).length;
+
+          return (
+            <button
+              key={option.id}
+              type="button"
+              data-testid={option.testId}
+              className={`knowledge-subfilter-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
+              aria-pressed={isActive}
+              onClick={() => handleSelectRoleFilter(option.id)}
+            >
+              {option.label} ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="knowledge-selector-ribbon knowledge-selector-ribbon--performers"
         role="region"
         aria-label="Karmesterek és előadók listája"
       >
-        {PERFORMERS.map((performer) => {
+        {filteredPerformers.map((performer) => {
           const isSelected = performer.id === activePerformer.id;
-          const recordingCount = getRecordingsForPerformer(performer.id).length;
 
           return (
             <button
@@ -81,38 +186,21 @@ export function PerformersPillar({
               data-performer-id={performer.id}
               data-active={String(isSelected)}
               aria-pressed={isSelected}
-              className={`knowledge-list-card${isSelected ? ' knowledge-list-card--active' : ''}`}
+              className={`knowledge-ribbon-btn${isSelected ? ' knowledge-ribbon-btn--active' : ''}`}
               onClick={() => onSelectPerformer(performer.id)}
             >
-              <div className="knowledge-list-card__media-row">
-                <PortraitAvatar
-                  name={performer.name}
-                  portrait={performer.portrait}
-                  size="md"
-                />
-                <div className="knowledge-list-card__media-body">
-                  <div className="knowledge-list-card__top">
-                    <span className="salon-badge salon-badge--era">
-                      {performer.role}
-                    </span>
-                    <span className="knowledge-list-card__meta tabular-nums">
-                      {formatPerformerYears(
-                        performer.birthYear,
-                        performer.deathYear,
-                      )}
-                    </span>
-                  </div>
-                  <h3 className="knowledge-list-card__title">
-                    {performer.name}
-                  </h3>
-                </div>
-              </div>
-              <p className="knowledge-list-card__excerpt">
-                {performer.activeTradition}
-              </p>
-              <span className="knowledge-list-card__footer">
-                <Disc3 size={14} aria-hidden="true" />
-                <span>{recordingCount} felvétel az Interpretációs laborban</span>
+              <PortraitAvatar
+                name={performer.name}
+                portrait={performer.portrait}
+                size="sm"
+              />
+              <span className="knowledge-ribbon-btn__text">
+                <span className="knowledge-ribbon-btn__name">
+                  {performer.name}
+                </span>
+                <span className="knowledge-ribbon-btn__meta">
+                  {performer.role}
+                </span>
               </span>
             </button>
           );
@@ -121,7 +209,7 @@ export function PerformersPillar({
 
       <article
         data-testid="performer-detail-panel"
-        className="knowledge-detail-panel"
+        className="knowledge-detail-panel knowledge-detail-panel--full"
         aria-labelledby="performer-detail-heading"
       >
         <header className="knowledge-detail-panel__header knowledge-detail-panel__header--with-portrait">

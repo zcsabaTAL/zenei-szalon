@@ -9,7 +9,6 @@ import {
   Music,
   Network,
   Sparkles,
-  User,
 } from 'lucide-react';
 import {
   COMPOSERS,
@@ -74,17 +73,14 @@ export function ComposersPillar({
     .filter((paragraph) => paragraph.length > 0);
 
   return (
-    <div className="knowledge-master-detail">
+    <div className="knowledge-editorial-layout">
       <div
-        className="knowledge-master-list"
+        className="knowledge-selector-ribbon"
         role="region"
         aria-label="Zeneszerzők listája"
       >
         {COMPOSERS.map((composer) => {
           const isSelected = composer.id === activeComposer.id;
-          const workCount = SALON_WORKS.filter(
-            (work) => work.composerId === composer.id,
-          ).length;
 
           return (
             <button
@@ -94,35 +90,21 @@ export function ComposersPillar({
               data-composer-id={composer.id}
               data-active={String(isSelected)}
               aria-pressed={isSelected}
-              className={`knowledge-list-card${isSelected ? ' knowledge-list-card--active' : ''}`}
+              className={`knowledge-ribbon-btn${isSelected ? ' knowledge-ribbon-btn--active' : ''}`}
               onClick={() => onSelectComposer(composer.id)}
             >
-              <div className="knowledge-list-card__media-row">
-                <PortraitAvatar
-                  name={composer.fullName}
-                  portrait={composer.portrait}
-                  size="md"
-                />
-                <div className="knowledge-list-card__media-body">
-                  <div className="knowledge-list-card__top">
-                    <span className="salon-badge salon-badge--era">
-                      {ERA_LABELS[composer.era]}
-                    </span>
-                    <span className="knowledge-list-card__meta tabular-nums">
-                      {composer.birthYear} - {composer.deathYear}
-                    </span>
-                  </div>
-                  <h3 className="knowledge-list-card__title">
-                    {composer.fullName}
-                  </h3>
-                </div>
-              </div>
-              <p className="knowledge-list-card__excerpt">
-                {composer.portraitSummary}
-              </p>
-              <span className="knowledge-list-card__footer">
-                <User size={14} aria-hidden="true" />
-                <span>{workCount} kanonikus mű a Szalonban</span>
+              <PortraitAvatar
+                name={composer.fullName}
+                portrait={composer.portrait}
+                size="sm"
+              />
+              <span className="knowledge-ribbon-btn__text">
+                <span className="knowledge-ribbon-btn__name">
+                  {composer.shortName}
+                </span>
+                <span className="knowledge-ribbon-btn__meta tabular-nums">
+                  {composer.birthYear} - {composer.deathYear}
+                </span>
               </span>
             </button>
           );
@@ -131,7 +113,7 @@ export function ComposersPillar({
 
       <article
         data-testid="composer-detail-panel"
-        className="knowledge-detail-panel"
+        className="knowledge-detail-panel knowledge-detail-panel--full"
         aria-labelledby="composer-detail-heading"
       >
         <header className="knowledge-detail-panel__header knowledge-detail-panel__header--with-portrait">

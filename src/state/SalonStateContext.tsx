@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { SALON_WORKS, getWorkById } from '../data/salonCatalog';
+import type { LibraryShelfId } from '../data/librarySources';
 import {
   addCustomProfile,
   clearCustomTimingOverride,
@@ -39,7 +40,8 @@ import type {
 } from '../types/listenerState';
 import type { SectionTiming } from '../types/musicology';
 
-export type SalonViewId = 'catalog' | 'player' | 'knowledge-graph';
+export type SalonView = 'catalog' | 'player' | 'knowledge-graph' | 'library';
+export type SalonViewId = SalonView;
 
 export type KnowledgePillarTab =
   | 'composers'
@@ -60,6 +62,12 @@ export interface OpenWorkInPlayerOptions {
 export interface OpenKnowledgeGraphOptions {
   readonly pillarTab?: KnowledgePillarTab;
   readonly entityId?: string;
+}
+
+export interface OpenLibraryOptions {
+  readonly shelf?: LibraryShelfId;
+  readonly itemId?: string;
+  readonly query?: string;
 }
 
 export type ImportStateResult =
@@ -100,6 +108,11 @@ export interface SalonStateContextValue {
   readonly pendingSeekSec: number | null;
   readonly clearPendingSeek: () => void;
   readonly knowledgeFocus: KnowledgeFocus;
+  readonly libraryFocusId: string | null;
+  readonly libraryShelf: LibraryShelfId;
+  readonly libraryQuery: string;
+  readonly setLibraryShelf: (shelf: LibraryShelfId) => void;
+  readonly setLibraryQuery: (query: string) => void;
   readonly selectRecording: (recordingId: string | null) => void;
   readonly openCatalog: () => void;
   readonly openWorkInPlayer: (
@@ -107,6 +120,7 @@ export interface SalonStateContextValue {
     options?: OpenWorkInPlayerOptions,
   ) => void;
   readonly openKnowledgeGraph: (options?: OpenKnowledgeGraphOptions) => void;
+  readonly openLibrary: (options?: OpenLibraryOptions) => void;
 }
 
 const SalonStateContext = createContext<SalonStateContextValue | null>(null);
@@ -145,6 +159,9 @@ export function SalonStateProvider({
     pillarTab: 'composers',
     entityId: null,
   });
+  const [libraryFocusId, setLibraryFocusId] = useState<string | null>(null);
+  const [libraryShelf, setLibraryShelf] = useState<LibraryShelfId>('all');
+  const [libraryQuery, setLibraryQuery] = useState<string>('');
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -396,6 +413,21 @@ export function SalonStateProvider({
     [],
   );
 
+  const openLibrary = useCallback((options?: OpenLibraryOptions) => {
+    if (options?.shelf !== undefined) {
+      setLibraryShelf(options.shelf);
+    }
+    if (options?.itemId !== undefined) {
+      setLibraryFocusId(options.itemId || null);
+    }
+    if (options?.query !== undefined) {
+      setLibraryQuery(options.query);
+    } else if (options?.itemId) {
+      setLibraryQuery('');
+    }
+    setActiveView('library');
+  }, []);
+
   const contextValue = useMemo<SalonStateContextValue>(
     () => ({
       state,
@@ -428,10 +460,16 @@ export function SalonStateProvider({
       pendingSeekSec,
       clearPendingSeek,
       knowledgeFocus,
+      libraryFocusId,
+      libraryShelf,
+      libraryQuery,
+      setLibraryShelf,
+      setLibraryQuery,
       selectRecording,
       openCatalog,
       openWorkInPlayer,
       openKnowledgeGraph,
+      openLibrary,
     }),
     [
       state,
@@ -464,10 +502,14 @@ export function SalonStateProvider({
       pendingSeekSec,
       clearPendingSeek,
       knowledgeFocus,
+      libraryFocusId,
+      libraryShelf,
+      libraryQuery,
       selectRecording,
       openCatalog,
       openWorkInPlayer,
       openKnowledgeGraph,
+      openLibrary,
     ],
   );
 

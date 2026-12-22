@@ -198,6 +198,10 @@ export const MAHLER_SYM5: MusicalWork = {
     'node-late-romantic-polyphony-adagietto',
     'node-double-fugue-permutation',
     'node-symphonic-tempo-dramaturgy',
+    'node-scherzo-trio-landler',
+    'node-chromaticism-enharmony-tritone',
+    'node-rubato-agogics',
+    'node-string-techniques',
   ],
   citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011'],
 };

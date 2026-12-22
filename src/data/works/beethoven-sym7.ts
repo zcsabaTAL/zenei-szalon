@@ -186,9 +186,15 @@ export const BEETHOVEN_SYM7: MusicalWork = {
   knowledgeNodeIds: [
     'node-sonata-slow-intro',
     'node-passacaglia-ostinato',
+    'node-double-fugue-permutation',
     'node-third-relations-pedal',
     'node-symphonic-tempo-dramaturgy',
+    'node-late-romantic-polyphony-adagietto',
     'node-vienna-1812-apotheosis',
+    'node-sonata-form-architecture',
+    'node-scherzo-trio-landler',
+    'node-hemiola-polyrhythm',
+    'node-rubato-agogics',
   ],
   citationIds: ['rosen-1977', 'harnoncourt-1989', 'repp-1990'],
 };

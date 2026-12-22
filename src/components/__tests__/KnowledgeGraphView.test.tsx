@@ -700,4 +700,67 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
     expect(usageCue).toHaveTextContent('szakirodalmi kártyák');
   });
+
+  it('Wave 6: teljes szélességű felső választósáv, 28 zenei fogalom inline szűrővel, előadói szerepkör-szűrő és Könyvtár gomb', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    // Composers pillar uses full-width editorial layout with top selector ribbon
+    expect(document.querySelector('.knowledge-editorial-layout')).not.toBeNull();
+    expect(document.querySelector('.knowledge-selector-ribbon')).not.toBeNull();
+    expect(screen.getByTestId('composer-detail-panel')).toHaveClass(
+      'knowledge-detail-panel--full',
+    );
+
+    // Concepts pillar shows all 28 concepts and supports inline accent-insensitive filtering
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('28');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(28);
+    expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
+      'knowledge-detail-panel--full',
+    );
+
+    const conceptsFilterInput = screen.getByTestId('concepts-filter-input');
+    await user.type(conceptsFilterInput, 'frig');
+    const frigCards = screen.getAllByTestId('concept-card');
+    expect(frigCards.length).toBeGreaterThanOrEqual(1);
+    const modalCard = frigCards.find(
+      (card) =>
+        card.getAttribute('data-concept-id') ===
+        'node-modal-scales-phrygian-acoustic',
+    );
+    expect(modalCard).toBeDefined();
+    await user.click(modalCard!);
+    expect(screen.getByTestId('concept-detail-panel')).toHaveTextContent(
+      'Modális hangsorok',
+    );
+
+    await user.click(screen.getByTestId('concepts-filter-clear-btn'));
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(28);
+
+    // Performers pillar role filter auto-switches active performer when current performer is filtered out
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+    expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
+      'Reitze Smits',
+    );
+
+    await user.click(screen.getByTestId('performer-role-filter-zongoramuvesz'));
+    const pianistCards = screen.getAllByTestId('performer-card');
+    expect(pianistCards).toHaveLength(3);
+    expect(pianistCards[0]).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
+      'Vladimir Horowitz',
+    );
+
+    // Literature pillar keeps backwards compatibility and provides direct jump to full LibraryView
+    await user.click(screen.getByTestId('pillar-tab-literature'));
+    const openLibBtn = screen.getByTestId('literature-open-library-btn');
+    expect(openLibBtn).toHaveTextContent(
+      'Megnyitás a teljes Könyvtárban (Wikipédia + kották)',
+    );
+    await user.click(openLibBtn);
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+  });
 });

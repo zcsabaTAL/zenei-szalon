@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import {
+  normalizeGlobalSearchText,
+  searchSalonGlobal,
+} from '../globalSearch';
+
+describe('Wave 6: globalSearch ékezetfüggetlen többkategóriás kereső', () => {
+  it('normalizálja az ékezeteket és kisbetűsít', () => {
+    expect(normalizeGlobalSearchText('  Fúga és Fríg  ')).toBe('fuga es frig');
+    expect(normalizeGlobalSearchText('Bartók Béla')).toBe('bartok bela');
+  });
+
+  it('2 karakternél rövidebb vagy üres keresésre nem ad találatot', () => {
+    expect(searchSalonGlobal('').totalCount).toBe(0);
+    expect(searchSalonGlobal('   ').totalCount).toBe(0);
+    expect(searchSalonGlobal('a').totalCount).toBe(0);
+  });
+
+  it('ékezet nélkül is több kategóriában megtalálja a "fuga" kulcsszót', () => {
+    const res = searchSalonGlobal('fuga');
+    expect(res.totalCount).toBeGreaterThan(0);
+
+    const categories = res.groups.map((g) => g.category);
+    expect(categories).toContain('works');
+    expect(categories).toContain('concepts');
+    expect(categories).toContain('library');
+
+    const conceptIds =
+      res.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((item) => item.targetId) ?? [];
+    expect(conceptIds).toContain('node-fugue-architecture');
+    expect(conceptIds).toContain('node-double-fugue-permutation');
+  });
+
+  it('megtalálja a "celesta" kulcsszót a művek, fogalmak és Könyvtár források között', () => {
+    const res = searchSalonGlobal('celesta');
+    const workIds =
+      res.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId) ?? [];
+    const libraryIds =
+      res.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId) ?? [];
+
+    expect(workIds).toContain('bartok-sz106');
+    expect(libraryIds).toContain('kovacs-2013');
+  });
+
+  it('megtalálja a "Merrick" szerzőt a Könyvtárban (szakfolyóirat-cikk)', () => {
+    const res = searchSalonGlobal('Merrick');
+    const libraryItems =
+      res.groups.find((g) => g.category === 'library')?.items ?? [];
+    expect(libraryItems.some((item) => item.targetId === 'merrick-2011')).toBe(
+      true,
+    );
+  });
+
+  it('ékezettel ("fríg") megtalálja Brahms IV. szimfóniáját és az új modális hangsorok fogalmat', () => {
+    const res = searchSalonGlobal('fríg');
+    const workIds =
+      res.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId) ?? [];
+    const conceptIds =
+      res.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((i) => i.targetId) ?? [];
+
+    expect(workIds).toContain('brahms-sym4');
+    expect(conceptIds).toContain('node-modal-scales-phrygian-acoustic');
+  });
+
+  it('megtalálja a "Weimar" helyszínt zeneszerzőknél (Bach, Liszt), előadóknál (Arrau) és forrásoknál (Walker 1989)', () => {
+    const res = searchSalonGlobal('Weimar');
+    const composerIds =
+      res.groups
+        .find((g) => g.category === 'composers')
+        ?.items.map((i) => i.targetId) ?? [];
+    const performerIds =
+      res.groups
+        .find((g) => g.category === 'performers')
+        ?.items.map((i) => i.targetId) ?? [];
+    const libraryIds =
+      res.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId) ?? [];
+
+    expect(composerIds).toContain('bach');
+    expect(composerIds).toContain('liszt');
+    expect(performerIds).toContain('claudio-arrau');
+    expect(libraryIds).toContain('walker-1989');
+  });
+
+  it('nem létező kifejezésre 0 találatot ad vissza', () => {
+    const res = searchSalonGlobal('nemletezokifejezes999');
+    expect(res.totalCount).toBe(0);
+    expect(res.groups).toHaveLength(0);
+  });
+});
