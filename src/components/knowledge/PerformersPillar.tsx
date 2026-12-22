@@ -1,4 +1,12 @@
-import { BookOpen, Clock, Disc3, Headphones, UserCheck } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Clock,
+  Disc3,
+  ExternalLink,
+  Headphones,
+  UserCheck,
+} from 'lucide-react';
 import {
   PERFORMERS,
   SALON_WORKS,
@@ -6,6 +14,7 @@ import {
 } from '../../data/salonCatalog';
 import type { MusicalWork, Recording } from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
+import { PortraitAvatar } from '../common/PortraitAvatar';
 
 export interface PerformersPillarProps {
   readonly selectedPerformerId: string;
@@ -31,6 +40,10 @@ function getRecordingsForPerformer(
     }
   }
   return items;
+}
+
+function formatPerformerYears(birthYear: number, deathYear?: number): string {
+  return deathYear ? `${birthYear} - ${deathYear}` : `${birthYear} -`;
 }
 
 export function PerformersPillar({
@@ -71,18 +84,36 @@ export function PerformersPillar({
               className={`knowledge-list-card${isSelected ? ' knowledge-list-card--active' : ''}`}
               onClick={() => onSelectPerformer(performer.id)}
             >
-              <div className="knowledge-list-card__top">
-                <span className="salon-badge salon-badge--era">
-                  {performer.role}
-                </span>
-                <span className="knowledge-list-card__meta">
-                  {recordingCount} felvétel
-                </span>
+              <div className="knowledge-list-card__media-row">
+                <PortraitAvatar
+                  name={performer.name}
+                  portrait={performer.portrait}
+                  size="md"
+                />
+                <div className="knowledge-list-card__media-body">
+                  <div className="knowledge-list-card__top">
+                    <span className="salon-badge salon-badge--era">
+                      {performer.role}
+                    </span>
+                    <span className="knowledge-list-card__meta tabular-nums">
+                      {formatPerformerYears(
+                        performer.birthYear,
+                        performer.deathYear,
+                      )}
+                    </span>
+                  </div>
+                  <h3 className="knowledge-list-card__title">
+                    {performer.name}
+                  </h3>
+                </div>
               </div>
-              <h3 className="knowledge-list-card__title">{performer.name}</h3>
               <p className="knowledge-list-card__excerpt">
                 {performer.activeTradition}
               </p>
+              <span className="knowledge-list-card__footer">
+                <Disc3 size={14} aria-hidden="true" />
+                <span>{recordingCount} felvétel az Interpretációs laborban</span>
+              </span>
             </button>
           );
         })}
@@ -93,22 +124,54 @@ export function PerformersPillar({
         className="knowledge-detail-panel"
         aria-labelledby="performer-detail-heading"
       >
-        <header className="knowledge-detail-panel__header">
-          <div className="knowledge-detail-panel__badges">
-            <span className="salon-badge salon-badge--era">
-              {activePerformer.role}
-            </span>
+        <header className="knowledge-detail-panel__header knowledge-detail-panel__header--with-portrait">
+          <div className="knowledge-detail-hero">
+            <PortraitAvatar
+              name={activePerformer.name}
+              portrait={activePerformer.portrait}
+              size="lg"
+              showCaption
+              className="knowledge-detail-hero__portrait"
+            />
+            <div className="knowledge-detail-hero__meta">
+              <div className="knowledge-detail-panel__badges">
+                <span className="salon-badge salon-badge--era">
+                  {activePerformer.role}
+                </span>
+                <span className="salon-badge salon-badge--genre tabular-nums">
+                  {formatPerformerYears(
+                    activePerformer.birthYear,
+                    activePerformer.deathYear,
+                  )}
+                </span>
+              </div>
+              <h3
+                id="performer-detail-heading"
+                className="knowledge-detail-panel__title"
+              >
+                {activePerformer.name}
+              </h3>
+              <p className="knowledge-detail-panel__tradition">
+                <UserCheck size={16} aria-hidden="true" />
+                <span>{activePerformer.activeTradition}</span>
+              </p>
+              <dl className="knowledge-bio-facts knowledge-bio-facts--compact">
+                <div className="knowledge-bio-facts__item">
+                  <dt>Származás</dt>
+                  <dd>{activePerformer.nationalityOrOrigin}</dd>
+                </div>
+                <div className="knowledge-bio-facts__item">
+                  <dt>Életévek</dt>
+                  <dd className="tabular-nums">
+                    {formatPerformerYears(
+                      activePerformer.birthYear,
+                      activePerformer.deathYear,
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <h3
-            id="performer-detail-heading"
-            className="knowledge-detail-panel__title"
-          >
-            {activePerformer.name}
-          </h3>
-          <p className="knowledge-detail-panel__tradition">
-            <UserCheck size={16} aria-hidden="true" />
-            <span>{activePerformer.activeTradition}</span>
-          </p>
         </header>
 
         <section className="knowledge-detail-section">
@@ -132,6 +195,21 @@ export function PerformersPillar({
             </p>
           </div>
         )}
+
+        <section
+          data-testid="performer-career-highlights"
+          className="knowledge-detail-section"
+        >
+          <h4 className="knowledge-subheading">
+            <Award size={16} aria-hidden="true" />
+            <span>Pályafutás és művészi állomások</span>
+          </h4>
+          <ul className="knowledge-bullet-list">
+            {activePerformer.careerHighlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        </section>
 
         <section className="knowledge-detail-section">
           <h4 className="knowledge-subheading">
@@ -189,6 +267,28 @@ export function PerformersPillar({
             })}
           </div>
         </section>
+
+        <footer
+          data-testid="performer-wikipedia-attribution"
+          className="knowledge-wiki-footer"
+        >
+          <div className="knowledge-wiki-footer__info">
+            <Award size={16} aria-hidden="true" />
+            <span>
+              Életrajzi adatok forrása: Wikipédia (CC BY-SA 4.0)
+            </span>
+          </div>
+          <a
+            href={activePerformer.wikipediaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="performer-wikipedia-link"
+            className="knowledge-wiki-footer__link"
+          >
+            <span>Wikipédia szócikk</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </footer>
       </article>
     </div>
   );

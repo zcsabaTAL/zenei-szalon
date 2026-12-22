@@ -19,6 +19,30 @@ export type KnowledgePillarId =
   | 'performance-practice'
   | 'historical-context';
 
+export interface PortraitMedia {
+  readonly fileName: string;
+  readonly altText: string;
+  readonly caption: string;
+  readonly creator: string;
+  readonly license: string;
+  readonly commonsUrl: string;
+  readonly objectPosition?: string;
+}
+
+export interface BiographyMilestone {
+  readonly period: string;
+  readonly place: string;
+  readonly title: string;
+  readonly detail: string;
+  readonly highlightsSalonWorkId?: string;
+}
+
+export interface KeyWorkReference {
+  readonly title: string;
+  readonly catalogOrYear: string;
+  readonly significance: string;
+}
+
 export interface ComposerProfile {
   readonly id: string;
   readonly fullName: string;
@@ -29,6 +53,18 @@ export interface ComposerProfile {
   readonly portraitSummary: string;
   readonly laymanSummary: string;
   readonly stylisticHallmarks: readonly string[];
+  readonly portrait?: PortraitMedia;
+  readonly birthDateAndPlace: string;
+  readonly deathDateAndPlace: string;
+  readonly nationalityOrOrigin: string;
+  readonly majorCenters: readonly string[];
+  readonly biographyNarrative: string;
+  readonly biographyTimeline: readonly BiographyMilestone[];
+  readonly historicalInfluences: readonly string[];
+  readonly historicalLegacy: string;
+  readonly keyWorks: readonly KeyWorkReference[];
+  readonly wikipediaUrl: string;
+  readonly wikipediaAttribution: string;
 }
 
 export interface PerformerProfile {
@@ -38,6 +74,12 @@ export interface PerformerProfile {
   readonly activeTradition: string;
   readonly artisticProfile: string;
   readonly laymanProfile: string;
+  readonly portrait?: PortraitMedia;
+  readonly birthYear: number;
+  readonly deathYear?: number;
+  readonly nationalityOrOrigin: string;
+  readonly careerHighlights: readonly string[];
+  readonly wikipediaUrl: string;
 }
 
 export interface FormalSection {

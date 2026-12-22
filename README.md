@@ -12,6 +12,7 @@ A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zen
 - **Ellenőrzött YouTube fejezet-időbélyegek:** A beépített Hallgatóterem szinkronizált formatérképe a felvételek pontos szakaszhatáraira ugrik (`youtube-nocookie.com` beágyazással).
 - **A/B karmester- és előadó-összehasonlító:** Egyetlen kattintással válthat ugyanazon mű különböző előadásai között, megőrizve a szakaszszintű tájékozódást.
 - **4 pilléres tudásgráf és 16 ellenőrzött szakirodalmi tétel:** A fogalmi tudásgráf négy fő pillérre épül (*Formai építészet és dramaturgia*, *Hangrendszer, harmónia és tonalitás*, *Előadói gyakorlat és hangszertörténet*, *Zenetörténeti műhely és esztétika*), és 16 ellenőrzött zenetudományi forrással kapcsolja össze a műveket (többek között Hamburger Klára 1986, Alan Walker 1989, Paul Merrick 2011, Walter Frisch 2003, Natasha Loges 2012, Theodor W. Adorno 1960 és James L. Zychowicz 2011 munkáival).
+- **Szabad licencű portrégaléria és Wikipédia életrajzok (Wave 3):** Mind a 6 zeneszerző (6/6 közkincs festmény vagy archív fotó) és 9/11 előadó szabad licencű Wikimedia Commons portréval (összesen 15 helyben optimalizált kép a `public/portraits/` mappában, szerzői és licenc-attribúcióval), a fennmaradó 2 orgonaművész (Reitze Smits, David Goode) pedig tipográfiai monogram-medállal és automatikus hiba-fallbackkel jelenik meg. A zeneszerzői életrajzok, alkotói idővonalak, örökség-áttekintések, kulcsművek és az előadói pályamérföldkövek ellenőrzött angol és holland Wikipédia adatokra (CC BY-SA 4.0) épülnek.
 - **Kétrétegű nyelvezet:** A szerzői portrék, műelemzések, formatérképek és szakirodalmi összefoglalók párhuzamosan érhetők el *közérthető* és *zenetudományi* olvasatban.
 - **Eszközszintű meghallgatottság-követés:** A meghallgatott művek, lejátszási pozíciók, könyvjelzők és jegyzetek helyben, a böngésző `localStorage` tárhelyében maradnak, közös családi eszközön külön hallgatói profilokkal is kezelhetők.
 
@@ -67,7 +68,7 @@ npm run dev
 # TypeScript típusellenőrzés
 npm run typecheck
 
-# Egység- és integrációs tesztek futtatása (66 zöld teszt)
+# Egység- és integrációs tesztek futtatása
 npm test
 
 # Produkciós build készítése (dist/ mappa)

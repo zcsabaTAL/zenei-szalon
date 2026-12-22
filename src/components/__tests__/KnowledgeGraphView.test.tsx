@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../../App';
@@ -529,5 +529,156 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.keyboard('{Home}');
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
     expect(composersTab).toHaveFocus();
+  });
+
+  it('Wave 3: megjeleníti a zeneszerzői portrégalériát, életrajzi idővonalat, örökséget, kulcsműveket, Wikipédia attribúciót és idővonal-ugrást', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    const detailPanel = screen.getByTestId('composer-detail-panel');
+    const figure = within(detailPanel).getByTestId('portrait-gallery-figure');
+    const portraitImg = within(figure).getByRole('img');
+    expect(portraitImg).toHaveAttribute(
+      'alt',
+      expect.stringContaining('Johann Sebastian Bach'),
+    );
+    expect(portraitImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/bach.jpg'),
+    );
+
+    const commonsLink = within(figure).getByTestId('portrait-commons-link');
+    expect(commonsLink).toHaveAttribute(
+      'href',
+      'https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg',
+    );
+    expect(commonsLink).toHaveAttribute('target', '_blank');
+    expect(commonsLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(
+      within(detailPanel).getByTestId('composer-biography-facts'),
+    ).toHaveTextContent('1685. március 31.');
+    expect(
+      within(detailPanel).getByTestId('composer-biography-narrative'),
+    ).toHaveTextContent('Tamás-templom');
+    expect(
+      within(detailPanel).getByTestId('composer-legacy-section'),
+    ).toHaveTextContent('Mendelssohn');
+    expect(
+      within(detailPanel).getByTestId('composer-key-works'),
+    ).toHaveTextContent('Brandenburgi versenyek');
+
+    const wikiLink = within(detailPanel).getByTestId('composer-wikipedia-link');
+    expect(wikiLink).toHaveAttribute(
+      'href',
+      'https://en.wikipedia.org/wiki/Johann_Sebastian_Bach',
+    );
+    expect(
+      within(detailPanel).getByTestId('composer-wikipedia-attribution'),
+    ).toHaveTextContent('CC BY-SA 4.0');
+
+    // Timeline highlighted work jump button opens Bach BWV 582 in PlayerView
+    const timelineOpenBtn = within(detailPanel).getByTestId(
+      'timeline-open-work-btn',
+    );
+    expect(timelineOpenBtn).toHaveAttribute('data-work-id', 'bach-bwv582');
+    await user.click(timelineOpenBtn);
+    expect(screen.getByTestId('player-view')).toHaveTextContent(
+      'c-moll passacaglia és fúga, BWV 582',
+    );
+  });
+
+  it('Wave 3: megjeleníti az előadói portrékat, pályamérföldköveket, monogram fallbacket (Reitze Smits, David Goode) és hibás kép onError fallbacket', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+
+    // Default first performer is Reitze Smits (no portrait -> monogram RS)
+    const detailPanel = screen.getByTestId('performer-detail-panel');
+    expect(detailPanel).toHaveTextContent('Reitze Smits');
+    const smitsFallback = within(detailPanel).getByTestId('portrait-fallback');
+    expect(smitsFallback).toHaveTextContent('RS');
+    expect(
+      within(detailPanel).getByTestId('performer-career-highlights'),
+    ).toHaveTextContent('All of Bach');
+    expect(
+      within(detailPanel).getByTestId('performer-wikipedia-link'),
+    ).toHaveAttribute('href', 'https://nl.wikipedia.org/wiki/Reitze_Smits');
+
+    // Switch to David Goode -> monogram DG
+    const goodeCard = screen
+      .getAllByTestId('performer-card')
+      .find((card) => card.getAttribute('data-performer-id') === 'david-goode');
+    expect(goodeCard).toBeDefined();
+    await user.click(goodeCard!);
+    expect(
+      within(detailPanel).getByTestId('portrait-fallback'),
+    ).toHaveTextContent('DG');
+
+    // Switch to Vasily Petrenko -> real portrait with 68% 18% objectPosition + Commons link
+    const petrenkoCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'vasily-petrenko',
+      );
+    expect(petrenkoCard).toBeDefined();
+    await user.click(petrenkoCard!);
+
+    const petrenkoFigure = within(detailPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    const petrenkoImg = within(petrenkoFigure).getByRole('img');
+    expect(petrenkoImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/vasily-petrenko.jpg'),
+    );
+    expect(petrenkoImg).toHaveStyle({ objectPosition: '68% 18%' });
+    expect(
+      within(petrenkoFigure).getByTestId('portrait-commons-link'),
+    ).toHaveAttribute(
+      'href',
+      'https://commons.wikimedia.org/wiki/File:Vasily_Eduardovich_Petrenko.jpg',
+    );
+
+    // Simulate image load error -> gracefully falls back to VP monogram medallion
+    fireEvent.error(petrenkoImg);
+    expect(
+      within(petrenkoFigure).getByTestId('portrait-fallback'),
+    ).toHaveTextContent('VP');
+
+    // W6-02 regression: switching A -> B -> A resets failedFileName so image retries on return
+    const haitinkCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'bernard-haitink',
+      );
+    expect(haitinkCard).toBeDefined();
+    await user.click(haitinkCard!);
+
+    const haitinkImg = within(
+      within(detailPanel).getByTestId('portrait-gallery-figure'),
+    ).getByRole('img');
+    expect(haitinkImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/bernard-haitink.jpg'),
+    );
+
+    await user.click(petrenkoCard!);
+    const retriedPetrenkoFigure = within(detailPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    expect(
+      within(retriedPetrenkoFigure).queryByTestId('portrait-fallback'),
+    ).not.toBeInTheDocument();
+    expect(
+      within(retriedPetrenkoFigure).getByRole('img'),
+    ).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/vasily-petrenko.jpg'),
+    );
   });
 });

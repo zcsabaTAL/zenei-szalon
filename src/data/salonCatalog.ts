@@ -13,6 +13,10 @@ import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
 import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
+import {
+  COMPOSER_BIOGRAPHIES,
+  PERFORMER_BIOGRAPHIES,
+} from './composerBiographies';
 
 export const ERA_LABELS: Readonly<Record<EraId, string>> = {
   barokk: 'Barokk',
@@ -53,6 +57,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Ostinato formák drámai variációs kitágítása',
       'Retorikai figurák és merész kromatikus zárlati fordulatok',
     ],
+    ...COMPOSER_BIOGRAPHIES.bach!,
   },
   {
     id: 'beethoven',
@@ -70,6 +75,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Metrikus-ritmikus ostinatók mint formateremtő erők',
       'Terc-rokonságú hangnemi távlatok és orgonapontos fokozások',
     ],
+    ...COMPOSER_BIOGRAPHIES.beethoven!,
   },
   {
     id: 'liszt',
@@ -87,6 +93,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Szimfonikus léptékű romantikus zongoratechnika és hangszínfestészet',
       'Merész, tonalitást tágító harmóniai és skála-újítások',
     ],
+    ...COMPOSER_BIOGRAPHIES.liszt!,
   },
   {
     id: 'brahms',
@@ -104,6 +111,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Barokk ostinato és passacaglia-formák szimfonikus újjáteremtése',
       'Hemiolák, keresztritmusok és meleg, komor réz-fafúvós hangszínvilág',
     ],
+    ...COMPOSER_BIOGRAPHIES.brahms!,
   },
   {
     id: 'mahler',
@@ -121,6 +129,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Kamarazenei átlátszóságú késő romantikus lineáris polifónia',
       'Irónia, népi Ländler-toposzok és katartikus rézfúvós korál-áttörések',
     ],
+    ...COMPOSER_BIOGRAPHIES.mahler!,
   },
   {
     id: 'bartok',
@@ -138,6 +147,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Poláris tengelytonalitás, kromatika és diatónia szintézise',
       'Éjszaka zenéje hangszínköltészet és antifonális térszervezés',
     ],
+    ...COMPOSER_BIOGRAPHIES.bartok!,
   },
 ];
 
@@ -151,6 +161,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Orgonaművész, csembalista és zeneszerző, aki a holland történeti orgonák regisztrációs gazdagságát retorikailag beszédes, rugalmas barokk tagolással szólaltatja meg.',
     laymanProfile:
       'Holland orgonaművész, aki évszázados templomi orgonákon úgy szólaltatja meg Bach zenéjét, mintha élő emberi beszédet és lélegző kamaramuzsikát hallanánk.',
+    ...PERFORMER_BIOGRAPHIES['reitze-smits']!,
   },
   {
     id: 'david-goode',
@@ -161,6 +172,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Világos polifonikus vonalvezetéséről és nagy ívű szerkezeti egyensúlyáról ismert orgonaművész, aki Bach nagyformáiban a kontrapunktikus tisztaságot állítja középpontba.',
     laymanProfile:
       'Brit orgonaművész, akinek játékában még a legsűrűbb, legtöbb szólamú orgonaszövet is átlátható, nyugodt és követhető marad.',
+    ...PERFORMER_BIOGRAPHIES['david-goode']!,
   },
   {
     id: 'carlos-kleiber',
@@ -171,6 +183,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Legendásan ritka felvételein az autográf források aprólékos tanulmányozását villamos feszültségű, kamarazeneien ruganyos zenekari játékkal párosította.',
     laymanProfile:
       'A huszadik század egyik legkülönlegesebb karmesterlegendája: nagyon kevés felvételt készített, de mindegyik szikrázó energiával és táncos könnyedséggel ragadja magával a hallgatót.',
+    ...PERFORMER_BIOGRAPHIES['carlos-kleiber']!,
   },
   {
     id: 'bernard-haitink',
@@ -181,6 +194,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'A külsőséges gesztusoktól mentes, nemes építészeti arányérzék és a természetes zenekari hangszínegyensúly egyik legnagyobb mestere.',
     laymanProfile:
       'Holland karmesteróriás, aki soha nem sietteti a zenét: meleg hangzással és bölcs nyugalommal engedi kibontakozni a szimfóniák nagy íveit.',
+    ...PERFORMER_BIOGRAPHIES['bernard-haitink']!,
   },
   {
     id: 'andres-orozco-estrada',
@@ -191,6 +205,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Bécsben képzett kolumbiai-osztrák karmester, aki a frankfurti hr-Sinfonieorchester élén Beethoven, Brahms és Mahler szimfóniáiban élénk ritmikai kontúrokat, áttetsző textúrákat és közvetlen koncerttermi energiát teremt.',
     laymanProfile:
       'Lendületes kortárs karmester, akinek koncertjein szinte láthatóvá válik a hangszercsoportok közötti élő, örömteli párbeszéd.',
+    ...PERFORMER_BIOGRAPHIES['andres-orozco-estrada']!,
   },
   {
     id: 'vladimir-horowitz',
@@ -201,6 +216,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'A huszadik század egyik legnagyobb hatású zongoraművésze, akinek 1932-es Liszt h-moll szonáta felvétele félelmetes oktávtechnikával, villamos drámai feszültséggel és szikrázó hangszínpalettával teremtett etalont.',
     laymanProfile:
       'Legendás virtuóz zongoraművész, akinek keze alatt a zongora szinte egész zenekarként villámlik és suttog: 1932-es Liszt-felvétele ma is lélegzetelállító élmény.',
+    ...PERFORMER_BIOGRAPHIES['vladimir-horowitz']!,
   },
   {
     id: 'emil-gilels',
@@ -211,6 +227,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Monumentális, aranyfényű zongorahangjáról és klasszikus építészeti fegyelméről híres művész, aki Liszt szonátájában a virtuozitást mindvégig a nagyformai arányok szolgálatába állítja.',
     laymanProfile:
       'A huszadik századi orosz zongoraiskola egyik legnemesebb mestere, akinek játékában a hatalmas hangerő és az éneklő szépség mindig kristálytiszta egyensúlyban marad.',
+    ...PERFORMER_BIOGRAPHIES['emil-gilels']!,
   },
   {
     id: 'claudio-arrau',
@@ -221,6 +238,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Martin Krause tanítványaként közvetlen örököse a weimari Liszt-iskolának; játékát mély, súlyos karbillentés, gazdag harmóniai hangzásrétegek és filozofikus formai tágasság jellemzi.',
     laymanProfile:
       'Chilei születésű, Németországban Liszt egyik közvetlen tanítványánál nevelkedett zongoraművész, aki elmélyült, súlyos, szinte filozofikus nyugalommal bontja ki a romantikus mesterműveket.',
+    ...PERFORMER_BIOGRAPHIES['claudio-arrau']!,
   },
   {
     id: 'simon-rattle',
@@ -231,6 +249,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'A Berliner Philharmoniker egykori vezető karmestere, akinek Brahms- és Mahler-interpretációit rendkívüli polifonikus részletgazdagság, rugalmas agogika és izzó nagyzenekari intenzitás határozza meg.',
     laymanProfile:
       'Világhírű brit karmester, aki a Berlini Filharmonikusok élén lenyűgöző lendülettel, ragyogó részletességgel és szuggesztív drámai erővel kelti életre Brahms és Mahler világát.',
+    ...PERFORMER_BIOGRAPHIES['simon-rattle']!,
   },
   {
     id: 'fritz-reiner',
@@ -241,6 +260,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Bartók egykori budapesti kortársa és fáradhatatlan amerikai népszerűsítője, aki a Chicago Symphony Orchestra élén mérnöki pontosságú és drámai erejű referencia-felvételeket hagyott hátra.',
     laymanProfile:
       'Budapesten született világhírű karmester, Bartók személyes pályatársa és barátja, aki Chicagóban páratlan pontossággal és tűzzel vette lemezre Bartók műveit.',
+    ...PERFORMER_BIOGRAPHIES['fritz-reiner']!,
   },
   {
     id: 'vasily-petrenko',
@@ -251,6 +271,7 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Analitikus tisztaságú, mégis gazdag hangszínfantáziájú karmester, aki Bartók zenekari szövetében a finom pianissimo rétegeket és a térbeli arányokat hangsúlyozza.',
     laymanProfile:
       'Érzékeny fülű mai karmester, aki különös gonddal emeli ki a halk, titokzatos hangszíneket és a színpadi tér hatását.',
+    ...PERFORMER_BIOGRAPHIES['vasily-petrenko']!,
   },
 ];
 

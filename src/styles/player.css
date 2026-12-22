@@ -33,6 +33,31 @@
   gap: var(--space-2);
 }
 
+.player-header__composer-row {
+  display: flex;
+  align-items: center;
+}
+
+.player-header__composer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target-min);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background-color: transparent;
+  text-align: left;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.player-header__composer-btn:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface-muted);
+}
+
 .player-header__composer {
   margin: 0;
   color: var(--accent-brass);

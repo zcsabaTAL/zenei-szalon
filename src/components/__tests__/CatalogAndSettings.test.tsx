@@ -662,4 +662,45 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(salonShell).toHaveAttribute('aria-hidden', 'false');
     expect(salonShell).not.toHaveAttribute('inert');
   });
+
+  it('Wave 3: a WorkCard és a PlayerView fejléc megjeleníti a kisméretű zeneszerző-portrét, a PlayerView portré gombja pedig a szerző életrajzára ugrik', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const lisztCard = screen
+      .getAllByTestId('work-card')
+      .find(
+        (card) => card.getAttribute('data-work-id') === 'liszt-sonata-bminor',
+      );
+    expect(lisztCard).toBeDefined();
+
+    const smallAvatar = within(lisztCard!).getByTestId('portrait-avatar-sm');
+    const avatarImg = within(smallAvatar).getByRole('img');
+    expect(avatarImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/liszt.jpg'),
+    );
+    expect(avatarImg).toHaveAttribute(
+      'alt',
+      expect.stringContaining('Liszt Ferenc'),
+    );
+
+    // Open Liszt Sonata in PlayerView and verify small portrait button
+    await user.click(within(lisztCard!).getByTestId('work-card-open-btn'));
+    const playerPortraitBtn = screen.getByTestId('player-composer-portrait-btn');
+    expect(
+      within(playerPortraitBtn).getByRole('img'),
+    ).toHaveAttribute('src', expect.stringContaining('portraits/liszt.jpg'));
+
+    // Clicking the composer portrait in PlayerView opens Liszt's full biography in ComposersPillar
+    await user.click(playerPortraitBtn);
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-composers')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
+      'Doborján',
+    );
+  });
 });

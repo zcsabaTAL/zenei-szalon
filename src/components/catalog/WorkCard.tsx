@@ -7,6 +7,7 @@ import {
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
 import { formatMinutesHu } from '../../utils/formatTime';
+import { PortraitAvatar } from '../common/PortraitAvatar';
 
 export interface WorkCardProps {
   readonly work: MusicalWork;
@@ -52,9 +53,16 @@ export function WorkCard({ work }: WorkCardProps) {
 
       <div className="work-card__heading-group">
         {composer && (
-          <p className="work-card__composer">
-            {composer.fullName} ({work.compositionYear})
-          </p>
+          <div className="work-card__composer-row">
+            <PortraitAvatar
+              name={composer.fullName}
+              portrait={composer.portrait}
+              size="sm"
+            />
+            <p className="work-card__composer">
+              {composer.fullName} ({work.compositionYear})
+            </p>
+          </div>
         )}
         <h3 data-testid="work-card-title" className="work-card__title">
           {work.title}

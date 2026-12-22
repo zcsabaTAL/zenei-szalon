@@ -14,6 +14,7 @@ import { FormMapTimeline } from './FormMapTimeline';
 import { InterpretationLab } from './InterpretationLab';
 import { ResumePlaybackBanner } from './ResumePlaybackBanner';
 import { YoutubeEmbedStage } from './YoutubeEmbedStage';
+import { PortraitAvatar } from '../common/PortraitAvatar';
 
 export interface PlayerViewProps {
   readonly work: MusicalWork;
@@ -109,9 +110,28 @@ export function PlayerView({
         </div>
 
         {composer && (
-          <p className="player-header__composer">
-            {composer.fullName} ({composer.birthYear} - {composer.deathYear})
-          </p>
+          <div className="player-header__composer-row">
+            <button
+              type="button"
+              data-testid="player-composer-portrait-btn"
+              className="player-header__composer-btn"
+              onClick={() =>
+                openKnowledgeGraph({
+                  pillarTab: 'composers',
+                  entityId: work.composerId,
+                })
+              }
+            >
+              <PortraitAvatar
+                name={composer.fullName}
+                portrait={composer.portrait}
+                size="sm"
+              />
+              <span className="player-header__composer">
+                {composer.fullName} ({composer.birthYear} - {composer.deathYear})
+              </span>
+            </button>
+          </div>
         )}
 
         <h2 id="player-work-title" className="player-header__title">

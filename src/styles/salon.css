@@ -381,7 +381,13 @@
 .work-card__heading-group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
+}
+
+.work-card__composer-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .work-card__composer {
