@@ -1,4 +1,7 @@
 export type LabExperimentId =
+  | 'foundations-staff'
+  | 'foundations-chords'
+  | 'foundations-scales'
   | 'bach-layers'
   | 'bach-stretto'
   | 'mahler-tempo'
@@ -9,6 +12,7 @@ export type LabExperimentId =
   | 'bartok-xray';
 
 export type LabBadgeId =
+  | 'badge-foundations'
   | 'fuga-epitesz'
   | 'ido-karmester'
   | 'tema-magus'
@@ -18,7 +22,54 @@ export interface LabBadgeDef {
   readonly id: LabBadgeId;
   readonly label: string;
   readonly moduleAnchor: string;
-  readonly requiredExperiments: readonly [LabExperimentId, LabExperimentId];
+  readonly requiredExperiments: readonly LabExperimentId[];
+}
+
+export interface StaffNoteDef {
+  readonly id: string;
+  readonly label: string;
+  readonly buttonLabel: string;
+  readonly noteName: string;
+  readonly solfege: string;
+  readonly freqHz: number;
+  readonly staffStep: number;
+  readonly positionLabel: string;
+  readonly needsLedgerLine: boolean;
+  readonly stemUp: boolean;
+  readonly hint: string;
+}
+
+export interface FoundationChordNote {
+  readonly name: string;
+  readonly shortName: string;
+  readonly staffY: number;
+  readonly freqHz: number;
+  readonly accidental: '♭' | null;
+  readonly isAltered: boolean;
+}
+
+export interface FoundationChordDef {
+  readonly id: 'c-major' | 'c-minor' | 'c-dim' | 'c-dom7';
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly moodLabel: string;
+  readonly moodAngleDeg: number;
+  readonly colorVar: string;
+  readonly notes: readonly FoundationChordNote[];
+  readonly freqsHz: readonly number[];
+  readonly intervalHint: string;
+}
+
+export interface FoundationScaleDef {
+  readonly id: 'c-major' | 'a-minor' | 'pentatonic';
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly colorVar: string;
+  readonly noteNames: readonly string[];
+  readonly freqsHz: readonly number[];
+  readonly semitonePositions: readonly number[];
+  readonly stepLabels: readonly ('1' | '1/2' | '1,5')[];
+  readonly explanation: string;
 }
 
 export interface ModalScaleDef {
@@ -56,6 +107,9 @@ export interface LabQuizQuestion {
 export const LAB_PROGRESS_STORAGE_KEY = 'zenei-szalon:v1:lab-progress' as const;
 
 export const ALL_LAB_EXPERIMENTS: readonly LabExperimentId[] = [
+  'foundations-staff',
+  'foundations-chords',
+  'foundations-scales',
   'bach-layers',
   'bach-stretto',
   'mahler-tempo',
@@ -67,6 +121,16 @@ export const ALL_LAB_EXPERIMENTS: readonly LabExperimentId[] = [
 ];
 
 export const LAB_BADGES: readonly LabBadgeDef[] = [
+  {
+    id: 'badge-foundations',
+    label: 'Hang-felfedező',
+    moduleAnchor: 'lab-module-foundations',
+    requiredExperiments: [
+      'foundations-staff',
+      'foundations-chords',
+      'foundations-scales',
+    ],
+  },
   {
     id: 'fuga-epitesz',
     label: 'Fúga-építész',
@@ -94,6 +158,7 @@ export const LAB_BADGES: readonly LabBadgeDef[] = [
 ];
 
 export const LAB_QUICK_JUMPS = [
+  { id: 'lab-module-foundations', label: '0. Alapok' },
   { id: 'lab-module-bach', label: '1. Bach' },
   { id: 'lab-module-rhythm', label: '2. Tempó' },
   { id: 'lab-module-melody', label: '3. Liszt' },
@@ -101,6 +166,220 @@ export const LAB_QUICK_JUMPS = [
   { id: 'lab-myths', label: 'Mítoszok' },
   { id: 'lab-quiz', label: 'Kvíz' },
 ] as const;
+
+export const FOUNDATIONS_STAFF_NOTES: readonly StaffNoteDef[] = [
+  {
+    id: 'c4',
+    label: 'C4 (dó)',
+    buttonLabel: 'C / dó',
+    noteName: 'C4',
+    solfege: 'dó',
+    freqHz: 261.63,
+    staffStep: 0,
+    positionLabel: 'alsó segédvonalon',
+    needsLedgerLine: true,
+    stemUp: true,
+    hint: 'A C4 saját kis segédvonalon ül az 5 vonal alatt, mint a földszinti lépcsőfok.',
+  },
+  {
+    id: 'd4',
+    label: 'D4 (ré)',
+    buttonLabel: 'D / ré',
+    noteName: 'D4',
+    solfege: 'ré',
+    freqHz: 293.66,
+    staffStep: 1,
+    positionLabel: '1. vonal alatt',
+    needsLedgerLine: false,
+    stemUp: true,
+    hint: 'Közvetlenül a legalsó kottavonal alá bújik be, már egy emelettel feljebb.',
+  },
+  {
+    id: 'e4',
+    label: 'E4 (mi)',
+    buttonLabel: 'E / mi',
+    noteName: 'E4',
+    solfege: 'mi',
+    freqHz: 329.63,
+    staffStep: 2,
+    positionLabel: '1. vonalon',
+    needsLedgerLine: false,
+    stemUp: true,
+    hint: 'Az ötemeletes kottaház legalsó, 1. vonalán áll meg.',
+  },
+  {
+    id: 'f4',
+    label: 'F4 (fá)',
+    buttonLabel: 'F / fá',
+    noteName: 'F4',
+    solfege: 'fá',
+    freqHz: 349.23,
+    staffStep: 3,
+    positionLabel: '1. vonalközben',
+    needsLedgerLine: false,
+    stemUp: true,
+    hint: 'Az 1. és a 2. vonal közötti ablakban, az 1. vonalközben lakik.',
+  },
+  {
+    id: 'g4',
+    label: 'G4 (szó)',
+    buttonLabel: 'G / szó',
+    noteName: 'G4',
+    solfege: 'szó',
+    freqHz: 392.0,
+    staffStep: 4,
+    positionLabel: '2. vonalon',
+    needsLedgerLine: false,
+    stemUp: true,
+    hint: 'A violinkulcs csigája pont erre a 2. vonalra tekeredik, ezért hívják G-kulcsnak is!',
+  },
+  {
+    id: 'a4',
+    label: 'A4 (lá)',
+    buttonLabel: 'A / lá',
+    noteName: 'A4',
+    solfege: 'lá',
+    freqHz: 440.0,
+    staffStep: 5,
+    positionLabel: '2. vonalközben',
+    needsLedgerLine: false,
+    stemUp: true,
+    hint: 'Ez a híres 440 Hz-es hangolóhang: koncert előtt ehhez igazodik az egész zenekar!',
+  },
+  {
+    id: 'h4',
+    label: 'H4 (ti)',
+    buttonLabel: 'H / ti',
+    noteName: 'H4',
+    solfege: 'ti',
+    freqHz: 493.88,
+    staffStep: 6,
+    positionLabel: '3. (középső) vonalon',
+    needsLedgerLine: false,
+    stemUp: false,
+    hint: 'A 3. vonaltól felfelé a hangjegy szára már lefelé fordul, hogy ne lógjon ki a kottából.',
+  },
+  {
+    id: 'c5',
+    label: 'C5 (dó)',
+    buttonLabel: 'C5 / dó',
+    noteName: 'C5',
+    solfege: 'dó',
+    freqHz: 523.25,
+    staffStep: 7,
+    positionLabel: '3. vonalközben',
+    needsLedgerLine: false,
+    stemUp: false,
+    hint: 'Teljes oktávot tettél meg: a C5 pontosan kétszer olyan gyorsan rezeg, mint a C4!',
+  },
+];
+
+export const FOUNDATIONS_CHORDS: readonly FoundationChordDef[] = [
+  {
+    id: 'c-major',
+    label: 'C-dúr (Napsütéses)',
+    shortLabel: 'C-dúr',
+    moodLabel: 'Napsütéses, nyitott',
+    moodAngleDeg: -46,
+    colorVar: 'var(--lab-amber)',
+    notes: [
+      { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
+      { name: 'E4', shortName: 'E', staffY: 96, freqHz: 329.63, accidental: null, isAltered: false },
+      { name: 'G4', shortName: 'G', staffY: 80, freqHz: 392.0, accidental: null, isAltered: false },
+    ],
+    freqsHz: [261.63, 329.63, 392.0],
+    intervalHint:
+      'Alul nagy terc (4 félhang), felül kis terc (3 félhang): tiszta, napfényes, magabiztos hangulat.',
+  },
+  {
+    id: 'c-minor',
+    label: 'c-moll (Töprengő)',
+    shortLabel: 'c-moll',
+    moodLabel: 'Töprengő, mély',
+    moodAngleDeg: -10,
+    colorVar: 'var(--lab-teal)',
+    notes: [
+      { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
+      { name: 'Esz4', shortName: 'Esz', staffY: 100, freqHz: 311.13, accidental: '♭', isAltered: true },
+      { name: 'G4', shortName: 'G', staffY: 80, freqHz: 392.0, accidental: null, isAltered: false },
+    ],
+    freqsHz: [261.63, 311.13, 392.0],
+    intervalHint:
+      'Csak a középső hang csúszik fél hanggal lejjebb (E helyett Esz, ♭ előjegyzéssel), és máris elmélyül az egész akkord!',
+  },
+  {
+    id: 'c-dim',
+    label: 'Szűkített (Feszült)',
+    shortLabel: 'Szűkített',
+    moodLabel: 'Feszült, sejtelmes',
+    moodAngleDeg: 48,
+    colorVar: 'var(--lab-terracotta)',
+    notes: [
+      { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
+      { name: 'Esz4', shortName: 'Esz', staffY: 100, freqHz: 311.13, accidental: '♭', isAltered: true },
+      { name: 'Gesz4', shortName: 'Gesz', staffY: 84, freqHz: 369.99, accidental: '♭', isAltered: true },
+    ],
+    freqsHz: [261.63, 311.13, 369.99],
+    intervalHint:
+      'A középső (Esz) és a felső hang (Gesz) is lejjebb lép: két kis terc feszül egymásnak, mint egy krimijelenetben!',
+  },
+  {
+    id: 'c-dom7',
+    label: 'C7 Szeptim (Továbbhúzó)',
+    shortLabel: 'C7 Szeptim',
+    moodLabel: 'Továbbhúzó, várakozó',
+    moodAngleDeg: 22,
+    colorVar: 'var(--lab-emerald)',
+    notes: [
+      { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
+      { name: 'E4', shortName: 'E', staffY: 96, freqHz: 329.63, accidental: null, isAltered: false },
+      { name: 'G4', shortName: 'G', staffY: 80, freqHz: 392.0, accidental: null, isAltered: false },
+      { name: 'B4', shortName: 'B', staffY: 67, freqHz: 466.16, accidental: '♭', isAltered: true },
+    ],
+    freqsHz: [261.63, 329.63, 392.0, 466.16],
+    intervalHint:
+      'A 4. hang (B / Bb) kérdőjelet tesz a hármashangzat tetejére: lendületesen húzza tovább a zenét a következő akkordba!',
+  },
+];
+
+export const FOUNDATIONS_SCALES: readonly FoundationScaleDef[] = [
+  {
+    id: 'c-major',
+    label: 'C-dúr (2-2-1-2-2-2-1)',
+    shortLabel: 'C-dúr',
+    colorVar: 'var(--lab-teal)',
+    noteNames: ['C', 'D', 'E', 'F', 'G', 'A', 'H', 'C'],
+    freqsHz: [261.63, 293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25],
+    semitonePositions: [0, 2, 4, 5, 7, 9, 11, 12],
+    stepLabels: ['1', '1', '1/2', '1', '1', '1', '1/2'],
+    explanation:
+      'Ahol nagy (1) lépést látsz, ott egy fekete billentyű bújik meg a két fehér között. Az E-F és a H-C között eleve csak kis (1/2) lépés van, ezért ott nincs fekete billentyű!',
+  },
+  {
+    id: 'a-minor',
+    label: 'a-moll (2-1-2-2-1-2-2)',
+    shortLabel: 'a-moll',
+    colorVar: 'var(--lab-amber)',
+    noteNames: ['A', 'H', 'C', 'D', 'E', 'F', 'G', 'A'],
+    freqsHz: [220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0, 440.0],
+    semitonePositions: [0, 2, 3, 5, 7, 8, 10, 12],
+    stepLabels: ['1', '1/2', '1', '1', '1/2', '1', '1'],
+    explanation:
+      'Ugyanazok a fehér billentyűk, csak A hangról indulva! Mivel a két 1/2-es kisfok már előrébb kerül (H-C és E-F), a lépcső azonnal komolyabb moll színt kap.',
+  },
+  {
+    id: 'pentatonic',
+    label: 'Népdal-pentaton (5 hang)',
+    shortLabel: 'Népdal-pentaton',
+    colorVar: 'var(--lab-emerald)',
+    noteNames: ['A', 'C', 'D', 'E', 'G', 'A'],
+    freqsHz: [220.0, 261.63, 293.66, 329.63, 392.0, 440.0],
+    semitonePositions: [0, 3, 5, 7, 10, 12],
+    stepLabels: ['1,5', '1', '1', '1,5', '1'],
+    explanation:
+      'A magyar népdalok 5 hangos pentaton lépcsőjében nincsenek is félhang-lépések (1/2)! Ezért hangzik minden népdal olyan nyitottan és természetesen.',
+  },
+];
 
 export const MODAL_SCALES: readonly ModalScaleDef[] = [
   {

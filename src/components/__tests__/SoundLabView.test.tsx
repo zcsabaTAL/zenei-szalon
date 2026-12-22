@@ -76,7 +76,7 @@ function createMockYoutubeFactory() {
   return { factory, players };
 }
 
-describe('Wave 7: 5. Hanglabor (Web Audio + SVG okoslabor, jelvények, mítosz kártyák, mester-kvíz)', () => {
+describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet, 5 jelvény, mítosz kártyák, mester-kvíz)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
@@ -84,103 +84,162 @@ describe('Wave 7: 5. Hanglabor (Web Audio + SVG okoslabor, jelvények, mítosz k
     labAudioEngine.stopAll();
   });
 
-  it('megnyitja a 5. Hanglabor nézetet, 0 / 8 HUD-ról növeli a haladást, feloldja a jelvényeket és kezeli a Hang BE/KI kapcsolót', async () => {
+  it('megnyitja az 5. Hanglabor nézetet, 0 / 11 HUD-ról feloldja a Hang-felfedező és a további 4 jelvényt (11 / 11) 0 console.error mellett', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
     try {
-    const user = userEvent.setup();
-    render(<App playerControllerFactory={manualPlayerFactory} />);
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
 
-    const navLab = screen.getByTestId('nav-lab');
-    expect(navLab).toHaveTextContent('5. Hanglabor');
-    await user.click(navLab);
+      const navLab = screen.getByTestId('nav-lab');
+      expect(navLab).toHaveTextContent('5. Hanglabor');
+      await user.click(navLab);
 
-    expect(screen.getByTestId('sound-lab-view')).toBeInTheDocument();
-    expect(navLab).toHaveAttribute('aria-current', 'page');
+      expect(screen.getByTestId('sound-lab-view')).toBeInTheDocument();
+      expect(navLab).toHaveAttribute('aria-current', 'page');
 
-    const hud = screen.getByTestId('lab-hud');
-    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-      'Felfedezve: 0 / 8 kísérlet',
-    );
-    expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
-      'data-unlocked',
-      'false',
-    );
+      const hud = screen.getByTestId('lab-hud');
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 0 / 11 kísérlet',
+      );
+      expect(
+        within(hud).getByTestId('lab-jump-lab-module-foundations'),
+      ).toHaveTextContent('0. Alapok');
+      expect(
+        within(hud).getByTestId('lab-badge-badge-foundations'),
+      ).toHaveAttribute('data-unlocked', 'false');
+      expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
+        'data-unlocked',
+        'false',
+      );
 
-    // Mute toggle switches between Hang BE and Hang KI
-    const muteBtn = within(hud).getByTestId('lab-mute-toggle');
-    expect(muteBtn).toHaveTextContent('Hang BE');
-    expect(muteBtn).toHaveAttribute('aria-pressed', 'true');
-    await user.click(muteBtn);
-    expect(muteBtn).toHaveTextContent('Hang KI');
-    expect(muteBtn).toHaveAttribute('aria-pressed', 'false');
-    await user.click(muteBtn);
-    expect(muteBtn).toHaveTextContent('Hang BE');
+      // Mute toggle switches between Hang BE and Hang KI
+      const muteBtn = within(hud).getByTestId('lab-mute-toggle');
+      expect(muteBtn).toHaveTextContent('Hang BE');
+      expect(muteBtn).toHaveAttribute('aria-pressed', 'true');
+      await user.click(muteBtn);
+      expect(muteBtn).toHaveTextContent('Hang KI');
+      expect(muteBtn).toHaveAttribute('aria-pressed', 'false');
+      await user.click(muteBtn);
+      expect(muteBtn).toHaveTextContent('Hang BE');
 
-    // Module 1: Bach experiments (2/8 -> unlocks Fúga-építész badge)
-    await user.click(screen.getByTestId('bach-layer-toggle-harmony'));
-    expect(screen.getByTestId('lab-done-bach-layers')).toHaveTextContent(
-      'Teljesítve',
-    );
-    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-      'Felfedezve: 1 / 8 kísérlet',
-    );
+      // Module 0: Foundations (3/11 -> unlocks Hang-felfedező badge)
+      expect(screen.getByTestId('lab-module-foundations')).toBeInTheDocument();
+      expect(screen.getByTestId('staff-ledger-line')).toBeInTheDocument();
 
-    fireEvent.change(screen.getByTestId('bach-stretto-slider'), {
-      target: { value: '2' },
-    });
-    expect(screen.getByTestId('lab-done-bach-stretto')).toBeInTheDocument();
-    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-      'Felfedezve: 2 / 8 kísérlet',
-    );
-    expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
-      'data-unlocked',
-      'true',
-    );
+      fireEvent.change(screen.getByTestId('staff-note-slider'), {
+        target: { value: '4' },
+      });
+      expect(screen.getByTestId('staff-position-readout')).toHaveTextContent(
+        '2. vonalon',
+      );
+      expect(screen.queryByTestId('staff-ledger-line')).not.toBeInTheDocument();
+      expect(screen.getByTestId('lab-done-foundations-staff')).toHaveTextContent(
+        'Teljesítve',
+      );
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 1 / 11 kísérlet',
+      );
 
-    // Module 2: Mahler tempo + Brahms hemiola (4/8 -> unlocks Idő-karmester)
-    await user.click(screen.getByTestId('mahler-preset-orozco'));
-    expect(screen.getByTestId('mahler-tempo-readout')).toHaveTextContent('10:34');
-    await user.click(screen.getByTestId('hemiola-mode-hemiola'));
-    expect(screen.getByTestId('hemiola-svg-active')).toBeInTheDocument();
-    expect(within(hud).getByTestId('lab-badge-ido-karmester')).toHaveAttribute(
-      'data-unlocked',
-      'true',
-    );
+      await user.click(screen.getByTestId('staff-note-btn-0'));
+      expect(screen.getByTestId('staff-ledger-line')).toBeInTheDocument();
 
-    // Module 3: Liszt transformation + Modal piano (6/8 -> unlocks Téma-mágus)
-    await user.click(screen.getByTestId('liszt-char-lyrical'));
-    await user.click(screen.getByTestId('modal-scale-acoustic'));
-    await user.click(screen.getByTestId('modal-piano-key-3'));
-    expect(within(hud).getByTestId('lab-badge-tema-magus')).toHaveAttribute(
-      'data-unlocked',
-      'true',
-    );
+      const majorAngle = screen
+        .getByTestId('chord-mood-needle')
+        .getAttribute('data-angle');
+      await user.click(screen.getByTestId('chord-select-c-minor'));
+      expect(screen.getByTestId('chord-accidental-1')).toHaveTextContent('♭');
+      expect(
+        screen.getByTestId('chord-mood-needle').getAttribute('data-angle'),
+      ).not.toBe(majorAngle);
+      await user.click(screen.getByTestId('chord-play-arpeggio-btn'));
+      await user.click(screen.getByTestId('chord-play-block-btn'));
+      expect(
+        screen.getByTestId('lab-done-foundations-chords'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 2 / 11 kísérlet',
+      );
 
-    // Module 4: Bartok mirror bridge + X-ray lens (8/8 -> unlocks Tükör-kutató)
-    fireEvent.change(screen.getByTestId('bartok-arch-slider-a'), {
-      target: { value: '4' },
-    });
-    expect(screen.getByTestId("bartok-pillar-A'")).toHaveAttribute(
-      'height',
-      screen.getByTestId('bartok-pillar-A').getAttribute('height'),
-    );
-    await user.click(screen.getByTestId('bartok-lens-right'));
-    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-      'Felfedezve: 8 / 8 kísérlet',
-    );
-    expect(within(hud).getByTestId('lab-badge-tukor-kutato')).toHaveAttribute(
-      'data-unlocked',
-      'true',
-    );
+      await user.click(screen.getByTestId('foundations-scale-pentatonic'));
+      await user.click(screen.getByTestId('scale-step-btn-2'));
+      await user.click(screen.getByTestId('scale-play-btn'));
+      expect(
+        screen.getByTestId('lab-done-foundations-scales'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 3 / 11 kísérlet',
+      );
+      expect(
+        within(hud).getByTestId('lab-badge-badge-foundations'),
+      ).toHaveAttribute('data-unlocked', 'true');
 
-    // Progress persisted to localStorage
-    const stored = JSON.parse(
-      window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY) ?? '[]',
-    );
-    expect(stored).toHaveLength(8);
-    expect(consoleErrorSpy).not.toHaveBeenCalled();
+      // Module 1: Bach experiments (5/11 -> unlocks Fúga-építész badge)
+      await user.click(screen.getByTestId('bach-layer-toggle-harmony'));
+      expect(screen.getByTestId('lab-done-bach-layers')).toHaveTextContent(
+        'Teljesítve',
+      );
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 4 / 11 kísérlet',
+      );
+
+      fireEvent.change(screen.getByTestId('bach-stretto-slider'), {
+        target: { value: '2' },
+      });
+      expect(screen.getByTestId('lab-done-bach-stretto')).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 5 / 11 kísérlet',
+      );
+      expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
+        'data-unlocked',
+        'true',
+      );
+
+      // Module 2: Mahler tempo + Brahms hemiola (7/11 -> unlocks Idő-karmester)
+      await user.click(screen.getByTestId('mahler-preset-orozco'));
+      expect(screen.getByTestId('mahler-tempo-readout')).toHaveTextContent(
+        '10:34',
+      );
+      await user.click(screen.getByTestId('hemiola-mode-hemiola'));
+      expect(screen.getByTestId('hemiola-svg-active')).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-badge-ido-karmester')).toHaveAttribute(
+        'data-unlocked',
+        'true',
+      );
+
+      // Module 3: Liszt transformation + Modal piano (9/11 -> unlocks Téma-mágus)
+      await user.click(screen.getByTestId('liszt-char-lyrical'));
+      await user.click(screen.getByTestId('modal-scale-acoustic'));
+      await user.click(screen.getByTestId('modal-piano-key-3'));
+      expect(within(hud).getByTestId('lab-badge-tema-magus')).toHaveAttribute(
+        'data-unlocked',
+        'true',
+      );
+
+      // Module 4: Bartok mirror bridge + X-ray lens (11/11 -> unlocks Tükör-kutató)
+      fireEvent.change(screen.getByTestId('bartok-arch-slider-a'), {
+        target: { value: '4' },
+      });
+      expect(screen.getByTestId("bartok-pillar-A'")).toHaveAttribute(
+        'height',
+        screen.getByTestId('bartok-pillar-A').getAttribute('height'),
+      );
+      await user.click(screen.getByTestId('bartok-lens-right'));
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 11 / 11 kísérlet',
+      );
+      expect(within(hud).getByTestId('lab-badge-tukor-kutato')).toHaveAttribute(
+        'data-unlocked',
+        'true',
+      );
+
+      // Progress persisted to localStorage (all 11 experiments)
+      const stored = JSON.parse(
+        window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY) ?? '[]',
+      );
+      expect(stored).toHaveLength(11);
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
     } finally {
       consoleErrorSpy.mockRestore();
     }

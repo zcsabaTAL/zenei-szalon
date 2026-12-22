@@ -289,6 +289,10 @@
   color: var(--lab-emerald);
 }
 
+.lab-module-card--foundations {
+  border-color: var(--lab-amber);
+}
+
 .lab-experiments-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -298,6 +302,10 @@
 @media (min-width: 960px) {
   .lab-experiments-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-experiment-box--wide {
+    grid-column: 1 / -1;
   }
 }
 
@@ -649,6 +657,35 @@
   border-color: var(--lab-teal);
   border-bottom-color: var(--lab-teal-depth);
   color: var(--lab-on-accent);
+}
+
+/* Module 0: Foundations controls */
+.lab-staff-note-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 720px) {
+  .lab-staff-note-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.lab-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lab-btn-row .lab-btn {
+  flex: 1 1 150px;
+}
+
+.lab-scale-keys-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: var(--space-1);
 }
 
 /* Myth vs. Reality flip cards */

@@ -11,6 +11,7 @@ import { labAudioEngine } from '../../services/labAudioEngine';
 import { useSalonState } from '../../state/SalonStateContext';
 import { BachCathedralModule } from './BachCathedralModule';
 import { BartokMirrorModule } from './BartokMirrorModule';
+import { FoundationsModule } from './FoundationsModule';
 import { LabHud } from './LabHud';
 import { LabMasteryQuiz } from './LabMasteryQuiz';
 import { MelodyModalModule } from './MelodyModalModule';
@@ -172,9 +173,9 @@ export function SoundLabView() {
           Hanglabor: próbáld ki, hogyan épül fel a zene!
         </h2>
         <p className="lab-micro-text lab-hero__lead">
-          Itt nincs száraz tankönyv: húzd a csúszkákat, kapcsolgasd a szólamokat,
-          és <strong>hallgasd meg élőben</strong>, mitől működik Bach, Mahler,
-          Brahms, Liszt és Bartók varázslata!
+          Itt nincs száraz tankönyv: indulj a kotta és az akkordok alapjaitól,
+          húzd a csúszkákat, és <strong>hallgasd meg élőben</strong>, mitől
+          működik Bach, Mahler, Brahms, Liszt és Bartók varázslata!
         </p>
       </header>
 
@@ -198,6 +199,12 @@ export function SoundLabView() {
       )}
 
       <div className="lab-modules-stack">
+        <FoundationsModule
+          completedExperiments={completedExperiments}
+          onCompleteExperiment={handleCompleteExperiment}
+          onBeforePlaySound={handleBeforePlaySound}
+        />
+
         <BachCathedralModule
           completedExperiments={completedExperiments}
           onCompleteExperiment={handleCompleteExperiment}

@@ -7,6 +7,8 @@ export interface PassacagliaPlayOptions {
 
 export type LisztCharacterId = 'stormy' | 'lyrical' | 'triumphant';
 
+export type ChordPlayMode = 'block' | 'arpeggio';
+
 export type FeedbackChimeKind = 'badge' | 'correct' | 'gentle';
 
 type WindowWithWebkitAudio = Window & {
@@ -219,6 +221,84 @@ class SoundLabAudioEngine {
       wave: 'sine',
       attackSec: 0.05,
       releaseSec: 0.09,
+    });
+  }
+
+  private schedulePianoVoice(
+    ctx: AudioContext,
+    freqHz: number,
+    startAt: number,
+    durationSec: number,
+    peakGain: number,
+  ): void {
+    // Warm acoustic piano-like envelope: fundamental triangle + soft body sine + gentle 2nd harmonic
+    const safeDuration = Math.max(0.18, durationSec);
+    this.scheduleTone(ctx, {
+      freqHz,
+      startAt,
+      durationSec: safeDuration,
+      peakGain: peakGain * 0.72,
+      wave: 'triangle',
+      attackSec: 0.012,
+      releaseSec: safeDuration * 0.48,
+    });
+    this.scheduleTone(ctx, {
+      freqHz,
+      startAt,
+      durationSec: safeDuration * 0.92,
+      peakGain: peakGain * 0.42,
+      wave: 'sine',
+      attackSec: 0.016,
+      releaseSec: safeDuration * 0.46,
+    });
+    this.scheduleTone(ctx, {
+      freqHz: freqHz * 2,
+      startAt,
+      durationSec: safeDuration * 0.55,
+      peakGain: peakGain * 0.16,
+      wave: 'sine',
+      attackSec: 0.01,
+      releaseSec: safeDuration * 0.26,
+    });
+  }
+
+  playPianoNote(freqHz: number, durationSec = 0.65): void {
+    const ctx = this.ensureContext();
+    if (!ctx || !Number.isFinite(freqHz) || freqHz <= 0) {
+      return;
+    }
+
+    this.stopAll();
+    const startAt = ctx.currentTime + 0.015;
+    this.schedulePianoVoice(ctx, freqHz, startAt, durationSec, 0.16);
+  }
+
+  playChord(freqsHz: readonly number[], mode: ChordPlayMode): void {
+    const ctx = this.ensureContext();
+    const validFreqs = freqsHz.filter((f) => Number.isFinite(f) && f > 0);
+    if (!ctx || validFreqs.length === 0) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+    const perNoteGain = Math.min(0.105, 0.27 / validFreqs.length);
+
+    if (mode === 'block') {
+      validFreqs.forEach((freq, idx) => {
+        // Tiny 5ms acoustic micro-spread prevents phase spikes and sounds warm
+        this.schedulePianoVoice(ctx, freq, base + idx * 0.005, 1.05, perNoteGain);
+      });
+      return;
+    }
+
+    // Arpeggio mode: notes bloom ~180ms apart and sustain together cleanly
+    const stepSec = 0.18;
+    const totalSpan = (validFreqs.length - 1) * stepSec;
+    validFreqs.forEach((freq, idx) => {
+      const startAt = base + idx * stepSec;
+      const sustainRemaining = totalSpan - idx * stepSec + 0.68;
+      this.schedulePianoVoice(ctx, freq, startAt, sustainRemaining, perNoteGain);
     });
   }
 

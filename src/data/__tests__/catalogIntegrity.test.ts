@@ -13,6 +13,9 @@ import {
 } from '../librarySources';
 import {
   ALL_LAB_EXPERIMENTS,
+  FOUNDATIONS_CHORDS,
+  FOUNDATIONS_SCALES,
+  FOUNDATIONS_STAFF_NOTES,
   LAB_BADGES,
   LAB_QUIZ_QUESTIONS,
   MODAL_SCALES,
@@ -593,6 +596,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       LIBRARY_SOURCES,
       CONCEPT_WIKIPEDIA_LINKS,
       ALL_LAB_EXPERIMENTS,
+      FOUNDATIONS_STAFF_NOTES,
+      FOUNDATIONS_CHORDS,
+      FOUNDATIONS_SCALES,
       LAB_BADGES,
       MODAL_SCALES,
       MYTH_CARDS,
