@@ -36,10 +36,13 @@ const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 const FABRICATED_PAGE_PATTERN = /\b(p\.|pp\.|oldal|o\.)\s*\d+/i;
 
 describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
-  it('contains the exact 3 verified canonical works with dual-layer musicological and layman texts', () => {
+  it('contains the exact 6 verified canonical works with dual-layer musicological and layman texts', () => {
     expect(SALON_WORKS.map((w) => w.id)).toEqual([
       'bach-bwv582',
       'beethoven-sym7',
+      'liszt-sonata-bminor',
+      'brahms-sym4',
+      'mahler-sym5',
       'bartok-sz106',
     ]);
 
@@ -65,21 +68,86 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates all 7 verified YouTube recordings and exact section timings', () => {
+  it('validates all 14 verified YouTube recordings (11 embeddable + 3 embedRestricted) and exact section timings', () => {
     const expectedRecordings: Record<
       string,
-      { videoId: string; durationSec: number }
+      { videoId: string; durationSec: number; embedRestricted: boolean }
     > = {
-      'bach-bwv582-smits': { videoId: 'zzBXZ__LN_M', durationSec: 761 },
-      'bach-bwv582-goode': { videoId: 'BVGHaffwJJs', durationSec: 793 },
-      'beethoven-sym7-kleiber': { videoId: 'QYVHvaFI6LM', durationSec: 2317 },
-      'beethoven-sym7-haitink': { videoId: 'Rd0HnxWm5CY', durationSec: 2511 },
-      'beethoven-sym7-orozco': { videoId: 'fWGCB81TFPQ', durationSec: 2708 },
-      'bartok-sz106-reiner': { videoId: 'QElT9KD4uX8', durationSec: 1680 },
-      'bartok-sz106-petrenko': { videoId: '2EsNGS9vYe8', durationSec: 2054 },
+      'bach-bwv582-smits': {
+        videoId: 'zzBXZ__LN_M',
+        durationSec: 761,
+        embedRestricted: false,
+      },
+      'bach-bwv582-goode': {
+        videoId: 'BVGHaffwJJs',
+        durationSec: 793,
+        embedRestricted: false,
+      },
+      'beethoven-sym7-kleiber': {
+        videoId: 'QYVHvaFI6LM',
+        durationSec: 2317,
+        embedRestricted: false,
+      },
+      'beethoven-sym7-haitink': {
+        videoId: 'Rd0HnxWm5CY',
+        durationSec: 2511,
+        embedRestricted: false,
+      },
+      'beethoven-sym7-orozco': {
+        videoId: 'fWGCB81TFPQ',
+        durationSec: 2708,
+        embedRestricted: false,
+      },
+      'liszt-s178-horowitz': {
+        videoId: 'B4IXh4m7Jmg',
+        durationSec: 1624,
+        embedRestricted: false,
+      },
+      'liszt-s178-gilels': {
+        videoId: 'ONVU-AWtWEo',
+        durationSec: 1798,
+        embedRestricted: false,
+      },
+      'liszt-s178-arrau': {
+        videoId: 'y-qPD33JGns',
+        durationSec: 1942,
+        embedRestricted: true,
+      },
+      'brahms-sym4-orozco': {
+        videoId: 'o69YVL_XKJo',
+        durationSec: 2625,
+        embedRestricted: false,
+      },
+      'brahms-sym4-rattle': {
+        videoId: 'VqeqZXlbfhU',
+        durationSec: 2548,
+        embedRestricted: true,
+      },
+      'mahler-sym5-orozco': {
+        videoId: 'fEGNNuEM3Fc',
+        durationSec: 4598,
+        embedRestricted: false,
+      },
+      'mahler-sym5-rattle': {
+        videoId: 'mVjHOp2SFfU',
+        durationSec: 4144,
+        embedRestricted: true,
+      },
+      'bartok-sz106-reiner': {
+        videoId: 'QElT9KD4uX8',
+        durationSec: 1680,
+        embedRestricted: false,
+      },
+      'bartok-sz106-petrenko': {
+        videoId: '2EsNGS9vYe8',
+        durationSec: 2054,
+        embedRestricted: false,
+      },
     };
 
     const seenRecordingIds = new Set<string>();
+    let embeddableCount = 0;
+    let restrictedCount = 0;
 
     for (const work of SALON_WORKS) {
       for (const recording of work.recordings) {
@@ -91,9 +159,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         expect(recording.youtubeVideoId).toBe(expected?.videoId);
         expect(recording.totalDurationSec).toBe(expected?.durationSec);
         expect(isValidYoutubeVideoId(recording.youtubeVideoId)).toBe(true);
-        expect(recording.embedVerified).toBe(true);
-        expect(recording.embedRestricted).toBe(false);
+        expect(recording.embedRestricted).toBe(expected?.embedRestricted);
+        expect(recording.embedVerified).toBe(!expected?.embedRestricted);
         expect(recording.timingSource).toBe('youtube-chapters');
+
+        if (recording.embedRestricted) {
+          restrictedCount += 1;
+        } else {
+          embeddableCount += 1;
+        }
 
         for (const performerId of recording.performerIds) {
           expect(getPerformerById(performerId)).toBeDefined();
@@ -109,10 +183,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    expect(seenRecordingIds.size).toBe(7);
+    expect(seenRecordingIds.size).toBe(14);
+    expect(embeddableCount).toBe(11);
+    expect(restrictedCount).toBe(3);
   });
 
-  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 9 bibliography citations', () => {
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 16 bibliography citations', () => {
     expect(KNOWLEDGE_PILLARS).toHaveLength(4);
     expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
       'form-architecture',
@@ -122,10 +198,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     ]);
 
     for (const pillar of KNOWLEDGE_PILLARS) {
-      expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(3);
+      expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(4);
     }
 
-    expect(LITERATURE_CITATIONS).toHaveLength(9);
+    expect(LITERATURE_CITATIONS).toHaveLength(16);
     expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
       'lendvai-1955',
       'kroo-1980',
@@ -136,6 +212,13 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'kovacs-2013',
       'stauffer-2024',
       'repp-1990',
+      'hamburger-1986',
+      'walker-1989',
+      'frisch-2003',
+      'adorno-1960',
+      'merrick-2011',
+      'loges-2012',
+      'zychowicz-2011',
     ]);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
@@ -196,11 +279,68 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getWorkById('bartok-sz106')?.citationIds).toContain('kovacs-2013');
     expect(getWorkById('bach-bwv582')?.citationIds).toContain('stauffer-2024');
     expect(getWorkById('beethoven-sym7')?.citationIds).toContain('repp-1990');
+    expect(getWorkById('liszt-sonata-bminor')?.citationIds).toContain(
+      'hamburger-1986',
+    );
+    expect(getWorkById('liszt-sonata-bminor')?.citationIds).toContain(
+      'walker-1989',
+    );
+    expect(getWorkById('liszt-sonata-bminor')?.citationIds).toContain(
+      'merrick-2011',
+    );
+    expect(getWorkById('brahms-sym4')?.citationIds).toContain('frisch-2003');
+    expect(getWorkById('brahms-sym4')?.citationIds).toContain('loges-2012');
+    expect(getWorkById('mahler-sym5')?.citationIds).toContain('adorno-1960');
+    expect(getWorkById('mahler-sym5')?.citationIds).toContain('zychowicz-2011');
+
+    for (const section of getWorkById('mahler-sym5')!.formalSections) {
+      expect(section.listeningFocus.length).toBeGreaterThanOrEqual(5);
+    }
 
     for (const edge of KNOWLEDGE_EDGES) {
       expect(workIds.has(edge.sourceWorkId)).toBe(true);
       expect(workIds.has(edge.targetWorkId)).toBe(true);
       expect(nodeIds.has(edge.bridgeNodeId)).toBe(true);
+    }
+  });
+
+  it('enforces strict bidirectional citation symmetry for works and knowledge nodes', () => {
+    const citationsById = new Map(
+      LITERATURE_CITATIONS.map((citation) => [citation.id, citation]),
+    );
+    const worksById = new Map(SALON_WORKS.map((work) => [work.id, work]));
+    const nodesById = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
+
+    for (const work of SALON_WORKS) {
+      for (const citationId of work.citationIds) {
+        const citation = citationsById.get(citationId);
+        expect(citation).toBeDefined();
+        expect(citation?.relatedWorkIds).toContain(work.id);
+      }
+    }
+
+    for (const citation of LITERATURE_CITATIONS) {
+      for (const workId of citation.relatedWorkIds) {
+        const work = worksById.get(workId);
+        expect(work).toBeDefined();
+        expect(work?.citationIds).toContain(citation.id);
+      }
+    }
+
+    for (const node of KNOWLEDGE_NODES) {
+      for (const citationId of node.citationIds) {
+        const citation = citationsById.get(citationId);
+        expect(citation).toBeDefined();
+        expect(citation?.relatedConceptIds).toContain(node.id);
+      }
+    }
+
+    for (const citation of LITERATURE_CITATIONS) {
+      for (const conceptId of citation.relatedConceptIds) {
+        const node = nodesById.get(conceptId);
+        expect(node).toBeDefined();
+        expect(node?.citationIds).toContain(citation.id);
+      }
     }
   });
 

@@ -44,16 +44,30 @@ describe('catalogFilter service', () => {
     ).toEqual(['bach-bwv582']);
 
     expect(
+      filterCatalogWorks(SALON_WORKS, { era: 'romantika' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['liszt-sonata-bminor', 'brahms-sym4', 'mahler-sym5']);
+
+    expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'szimfonia' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['beethoven-sym7']);
+    ).toEqual(['beethoven-sym7', 'brahms-sym4', 'mahler-sym5']);
+
+    expect(
+      filterCatalogWorks(
+        SALON_WORKS,
+        { genre: 'zongoraszonata' },
+        COMPOSERS,
+      ).map((w) => w.id),
+    ).toEqual(['liszt-sonata-bminor']);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { maxDurationMin: 32 }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['bach-bwv582', 'bartok-sz106']);
+    ).toEqual(['bach-bwv582', 'liszt-sonata-bminor', 'bartok-sz106']);
 
     expect(
       filterCatalogWorks(
@@ -74,6 +88,8 @@ describe('catalogFilter service', () => {
     expect(fugueConceptWorks.map((w) => w.id)).toEqual([
       'bach-bwv582',
       'beethoven-sym7',
+      'liszt-sonata-bminor',
+      'mahler-sym5',
       'bartok-sz106',
     ]);
 
@@ -125,7 +141,7 @@ describe('catalogFilter service', () => {
         },
         COMPOSERS,
       ).map((w) => w.id),
-    ).toEqual(['beethoven-sym7']);
+    ).toEqual(['beethoven-sym7', 'brahms-sym4']);
 
     expect(
       filterCatalogWorks(
@@ -137,7 +153,7 @@ describe('catalogFilter service', () => {
         },
         COMPOSERS,
       ).map((w) => w.id),
-    ).toEqual(['bach-bwv582', 'beethoven-sym7']);
+    ).toEqual(['bach-bwv582', 'beethoven-sym7', 'brahms-sym4']);
   });
 
   it('sorts catalog works deterministically by chronological, duration, and title order', () => {
@@ -147,7 +163,14 @@ describe('catalogFilter service', () => {
         { sortBy: 'duration-desc' },
         COMPOSERS,
       ).map((w) => w.id),
-    ).toEqual(['beethoven-sym7', 'bartok-sz106', 'bach-bwv582']);
+    ).toEqual([
+      'mahler-sym5',
+      'brahms-sym4',
+      'beethoven-sym7',
+      'liszt-sonata-bminor',
+      'bartok-sz106',
+      'bach-bwv582',
+    ]);
 
     expect(
       filterCatalogWorks(
@@ -155,7 +178,14 @@ describe('catalogFilter service', () => {
         { sortBy: 'duration-asc' },
         COMPOSERS,
       ).map((w) => w.id),
-    ).toEqual(['bach-bwv582', 'bartok-sz106', 'beethoven-sym7']);
+    ).toEqual([
+      'bach-bwv582',
+      'liszt-sonata-bminor',
+      'bartok-sz106',
+      'beethoven-sym7',
+      'brahms-sym4',
+      'mahler-sym5',
+    ]);
   });
 
   it('computes accurate era, genre, and composer facets', () => {
@@ -163,11 +193,15 @@ describe('catalogFilter service', () => {
     expect(facets.eras).toEqual([
       { id: 'barokk', count: 1 },
       { id: 'klasszika', count: 1 },
+      { id: 'romantika', count: 3 },
       { id: 'huszadik-szazad', count: 1 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
       'bach',
       'beethoven',
+      'liszt',
+      'brahms',
+      'mahler',
       'bartok',
     ]);
   });

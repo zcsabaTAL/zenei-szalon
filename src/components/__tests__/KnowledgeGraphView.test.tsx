@@ -41,7 +41,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(3);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(6);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -74,7 +74,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(7);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(11);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -82,8 +82,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(9);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(9);
+    expect(litCards).toHaveLength(16);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(16);
 
     // Turn off layman layer -> all layman callouts disappear
     await user.click(screen.getByTestId('layman-layer-toggle'));
@@ -184,7 +184,52 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(9);
+    expect(litCards).toHaveLength(16);
+
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'hamburger-1986',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'walker-1989',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'frisch-2003',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'adorno-1960',
+      ),
+    ).toBeDefined();
+
+    const merrickCard = litCards.find(
+      (card) => card.getAttribute('data-citation-id') === 'merrick-2011',
+    );
+    const logesCard = litCards.find(
+      (card) => card.getAttribute('data-citation-id') === 'loges-2012',
+    );
+    const zychowiczCard = litCards.find(
+      (card) => card.getAttribute('data-citation-id') === 'zychowicz-2011',
+    );
+
+    expect(merrickCard).toBeDefined();
+    expect(logesCard).toBeDefined();
+    expect(zychowiczCard).toBeDefined();
+
+    expect(
+      within(merrickCard!).getByTestId('literature-citation'),
+    ).toHaveTextContent('Paul Merrick (2011)');
+    expect(
+      within(logesCard!).getByTestId('literature-citation'),
+    ).toHaveTextContent('Natasha Loges (2012)');
+    expect(
+      within(zychowiczCard!).getByTestId('literature-citation'),
+    ).toHaveTextContent('James L. Zychowicz (2011)');
 
     const kovacsCard = litCards.find(
       (card) => card.getAttribute('data-citation-id') === 'kovacs-2013',
@@ -375,7 +420,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(9);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(16);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -391,7 +436,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(bachFilterBtn).toHaveAttribute('aria-pressed', 'true');
     const filteredLitCards = screen.getAllByTestId('literature-card');
     expect(filteredLitCards.length).toBeGreaterThan(0);
-    expect(filteredLitCards.length).toBeLessThan(9);
+    expect(filteredLitCards.length).toBeLessThan(16);
     expect(
       filteredLitCards.some(
         (card) => card.getAttribute('data-citation-id') === 'kovacs-2013',

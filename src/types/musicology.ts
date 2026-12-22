@@ -3,6 +3,7 @@ export type EraId = 'barokk' | 'klasszika' | 'romantika' | 'huszadik-szazad';
 export type GenreId =
   | 'billentyus-variacio'
   | 'szimfonia'
+  | 'zongoraszonata'
   | 'zenekari-mu'
   | 'versenymu'
   | 'kamarazene';
@@ -33,7 +34,7 @@ export interface ComposerProfile {
 export interface PerformerProfile {
   readonly id: string;
   readonly name: string;
-  readonly role: 'orgonaművész' | 'karmester';
+  readonly role: 'orgonaművész' | 'karmester' | 'zongoraművész';
   readonly activeTradition: string;
   readonly artisticProfile: string;
   readonly laymanProfile: string;

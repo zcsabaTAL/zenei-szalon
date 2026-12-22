@@ -311,56 +311,27 @@ describe('listenerStorage P1 schema-validated persistence', () => {
     expect(() => clearListenerState(brokenStorage)).not.toThrow();
   });
 
-  it('W-04 regresszió: kiszűri a __proto__, constructor és prototype kulcsokat és 100 bejegyzésben korlátozza a Record mezőket', () => {
-    const rawJson = JSON.stringify({
-      schemaVersion: 1,
-      theme: 'parchment',
-      activeProfileId: 'default',
-      profiles: [
-        {
-          id: 'default',
-          workNotes: {
-            __proto__: 'polluted',
-            constructor: 'polluted',
-            prototype: 'polluted',
-            'bach-bwv582': 'Érvényes jegyzet',
-          },
-          playbackPositions: {
-            __proto__: {
-              workId: 'bach-bwv582',
-              recordingId: '__proto__',
-              positionSec: 12,
-              durationSec: 100,
-              updatedAtIso: '2026-12-22T18:00:00.000Z',
-            },
-            constructor: {
-              workId: 'bach-bwv582',
-              recordingId: 'constructor',
-              positionSec: 12,
-              durationSec: 100,
-              updatedAtIso: '2026-12-22T18:00:00.000Z',
-            },
-            'bach-bwv582-smits': {
-              workId: 'bach-bwv582',
-              recordingId: 'bach-bwv582-smits',
-              positionSec: 120,
-              durationSec: 761,
-              updatedAtIso: '2026-12-22T18:00:00.000Z',
-            },
-          },
-        },
-      ],
-      customTimingOverrides: {
-        __proto__: [{ sectionId: 's1', startSec: 0, endSec: 100 }],
-        prototype: [{ sectionId: 's1', startSec: 0, endSec: 100 }],
-        'bach-bwv582-smits': [{ sectionId: 's1', startSec: 0, endSec: 100 }],
-      },
-      customVideoOverrides: {
-        __proto__: 'zzBXZ__LN_M',
-        constructor: 'zzBXZ__LN_M',
-        'bach-bwv582-smits': 'zzBXZ__LN_M',
-      },
-    });
+  it('W-04 / S2-02 regresszió: nyers JSON.parse útvonalon is kiszűri a __proto__, constructor és prototype kulcsokat és 100 bejegyzésben korlátozza a Record mezőket', () => {
+    const rawJson =
+      '{"schemaVersion":1,"theme":"parchment","activeProfileId":"default","profiles":[{"id":"default","workNotes":{"__proto__":"polluted","constructor":"polluted","prototype":"polluted","bach-bwv582":"Érvényes jegyzet"},"playbackPositions":{"__proto__":{"workId":"bach-bwv582","recordingId":"__proto__","positionSec":12,"durationSec":100,"updatedAtIso":"2026-12-22T18:00:00.000Z"},"constructor":{"workId":"bach-bwv582","recordingId":"constructor","positionSec":12,"durationSec":100,"updatedAtIso":"2026-12-22T18:00:00.000Z"},"bach-bwv582-smits":{"workId":"bach-bwv582","recordingId":"bach-bwv582-smits","positionSec":120,"durationSec":761,"updatedAtIso":"2026-12-22T18:00:00.000Z"}}}],"customTimingOverrides":{"__proto__":[{"sectionId":"s1","startSec":0,"endSec":100}],"prototype":[{"sectionId":"s1","startSec":0,"endSec":100}],"bach-bwv582-smits":[{"sectionId":"s1","startSec":0,"endSec":100}]},"customVideoOverrides":{"__proto__":"zzBXZ__LN_M","constructor":"zzBXZ__LN_M","bach-bwv582-smits":"zzBXZ__LN_M"}}';
+
+    // Confirm raw JSON.parse genuinely produces own __proto__ properties before sanitization
+    const parsedProbe = JSON.parse(rawJson) as {
+      profiles: Array<{ workNotes: Record<string, unknown> }>;
+      customVideoOverrides: Record<string, unknown>;
+    };
+    expect(
+      Object.prototype.hasOwnProperty.call(
+        parsedProbe.profiles[0]!.workNotes,
+        '__proto__',
+      ),
+    ).toBe(true);
+    expect(
+      Object.prototype.hasOwnProperty.call(
+        parsedProbe.customVideoOverrides,
+        '__proto__',
+      ),
+    ).toBe(true);
 
     const imported = importListenerStateJson(rawJson);
     expect(imported.ok).toBe(true);
@@ -373,6 +344,24 @@ describe('listenerStorage P1 schema-validated persistence', () => {
     expect(
       Object.prototype.hasOwnProperty.call(
         defaultProfile.workNotes,
+        '__proto__',
+      ),
+    ).toBe(false);
+    expect(
+      Object.prototype.hasOwnProperty.call(
+        defaultProfile.playbackPositions,
+        '__proto__',
+      ),
+    ).toBe(false);
+    expect(
+      Object.prototype.hasOwnProperty.call(
+        imported.state.customTimingOverrides,
+        '__proto__',
+      ),
+    ).toBe(false);
+    expect(
+      Object.prototype.hasOwnProperty.call(
+        imported.state.customVideoOverrides,
         '__proto__',
       ),
     ).toBe(false);

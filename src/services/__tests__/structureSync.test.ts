@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { BACH_BWV582 } from '../../data/works/bach-bwv582';
 import { BARTOK_SZ106 } from '../../data/works/bartok-sz106';
 import { BEETHOVEN_SYM7 } from '../../data/works/beethoven-sym7';
+import { BRAHMS_SYM4 } from '../../data/works/brahms-sym4';
+import { MAHLER_SYM5 } from '../../data/works/mahler-sym5';
 import {
   computeStructureSyncTarget,
   findActiveSectionAtTime,
@@ -187,5 +189,68 @@ describe('structureSync service', () => {
       761,
     );
     expect(overlapping.valid).toBe(false);
+  });
+
+  it('handles 0:10 concert applause-offset A/B sync cleanly on Mahler 5 and Brahms 4', () => {
+    const mahlerOrozco = MAHLER_SYM5.recordings[0]!;
+    const mahlerRattle = MAHLER_SYM5.recordings[1]!;
+
+    // At 0:10 inside Orozco-Estrada's 33s applause intro, phase is pre-performance
+    const applauseSnapshot = findActiveSectionAtTime(
+      MAHLER_SYM5,
+      mahlerOrozco,
+      10,
+    );
+    expect(applauseSnapshot.phase).toBe('pre-performance');
+    expect(applauseSnapshot.activeSection).toBeNull();
+    expect(applauseSnapshot.nextSection?.id).toBe('mahler5-mvt1');
+
+    // Switching from Orozco-Estrada (10s < 33s) to Rattle (startSec: 0) lands cleanly on mahler5-mvt1 at 0s
+    const toRattle = computeStructureSyncTarget(mahlerOrozco, mahlerRattle, 10);
+    expect(toRattle).not.toBeNull();
+    expect(toRattle?.sectionId).toBe('mahler5-mvt1');
+    expect(toRattle?.relativeProgress).toBe(0);
+    expect(toRattle?.targetTimeSec).toBe(0);
+    expect(
+      findActiveSectionAtTime(
+        MAHLER_SYM5,
+        mahlerRattle,
+        toRattle!.targetTimeSec,
+      ).activeSection?.id,
+    ).toBe('mahler5-mvt1');
+
+    // Reverse direction: switching from Rattle at 0s to Orozco-Estrada skips the 33s applause intro directly to 33s
+    const toOrozco = computeStructureSyncTarget(mahlerRattle, mahlerOrozco, 0);
+    expect(toOrozco).not.toBeNull();
+    expect(toOrozco?.sectionId).toBe('mahler5-mvt1');
+    expect(toOrozco?.relativeProgress).toBe(0);
+    expect(toOrozco?.targetTimeSec).toBe(33);
+    expect(
+      findActiveSectionAtTime(
+        MAHLER_SYM5,
+        mahlerOrozco,
+        toOrozco!.targetTimeSec,
+      ).activeSection?.id,
+    ).toBe('mahler5-mvt1');
+
+    // Adagietto tempo-contrast proportional sync: midpoint of Orozco 10:34 (2779..3413 -> 3096s) maps to midpoint of Rattle 9:33 (2673..3246 -> 2959.5s)
+    const adagiettoMid = computeStructureSyncTarget(
+      mahlerOrozco,
+      mahlerRattle,
+      3096,
+    );
+    expect(adagiettoMid?.sectionId).toBe('mahler5-mvt4');
+    expect(adagiettoMid?.relativeProgress).toBeCloseTo(0.5, 5);
+    expect(adagiettoMid?.targetTimeSec).toBeCloseTo(2959.5, 5);
+
+    // Same applause-offset guarantee for Brahms 4 (Orozco startSec: 24 vs Rattle startSec: 0)
+    const brahmsOrozco = BRAHMS_SYM4.recordings[0]!;
+    const brahmsRattle = BRAHMS_SYM4.recordings[1]!;
+    expect(
+      computeStructureSyncTarget(brahmsOrozco, brahmsRattle, 10)?.targetTimeSec,
+    ).toBe(0);
+    expect(
+      computeStructureSyncTarget(brahmsRattle, brahmsOrozco, 0)?.targetTimeSec,
+    ).toBe(24);
   });
 });

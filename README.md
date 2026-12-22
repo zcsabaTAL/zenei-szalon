@@ -11,7 +11,7 @@ A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zen
 - **Teljes tételek és teljes művek:** Minden felvétel vágatlan koncert- vagy stúdiófelvételre épül, a formai ív megszakítása nélkül.
 - **Ellenőrzött YouTube fejezet-időbélyegek:** A beépített Hallgatóterem szinkronizált formatérképe a felvételek pontos szakaszhatáraira ugrik (`youtube-nocookie.com` beágyazással).
 - **A/B karmester- és előadó-összehasonlító:** Egyetlen kattintással válthat ugyanazon mű különböző előadásai között, megőrizve a szakaszszintű tájékozódást.
-- **4 pilléres tudásgráf és 9 ellenőrzött szakirodalmi tétel:** A fogalmi tudásgráf négy fő pillérre épül (*Formai építészet és dramaturgia*, *Hangrendszer, harmónia és tonalitás*, *Előadói gyakorlat és hangszertörténet*, *Zenetörténeti műhely és esztétika*), és 9 ellenőrzött zenetudományi forrással kapcsolja össze a műveket.
+- **4 pilléres tudásgráf és 16 ellenőrzött szakirodalmi tétel:** A fogalmi tudásgráf négy fő pillérre épül (*Formai építészet és dramaturgia*, *Hangrendszer, harmónia és tonalitás*, *Előadói gyakorlat és hangszertörténet*, *Zenetörténeti műhely és esztétika*), és 16 ellenőrzött zenetudományi forrással kapcsolja össze a műveket (többek között Hamburger Klára 1986, Alan Walker 1989, Paul Merrick 2011, Walter Frisch 2003, Natasha Loges 2012, Theodor W. Adorno 1960 és James L. Zychowicz 2011 munkáival).
 - **Kétrétegű nyelvezet:** A szerzői portrék, műelemzések, formatérképek és szakirodalmi összefoglalók párhuzamosan érhetők el *közérthető* és *zenetudományi* olvasatban.
 - **Eszközszintű meghallgatottság-követés:** A meghallgatott művek, lejátszási pozíciók, könyvjelzők és jegyzetek helyben, a böngésző `localStorage` tárhelyében maradnak, közös családi eszközön külön hallgatói profilokkal is kezelhetők.
 
@@ -21,9 +21,9 @@ A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zen
 - Az alkalmazás nem tárol és nem továbbít személyes adatokat külső szerverre.
 - A felvételek nem saját szerverről streamelt hangfájlok, hanem beágyazott YouTube-videók.
 
-## 2. Induló repertoár
+## 2. Repertoár (6 mestermű, 14 élőben ellenőrzött felvétel)
 
-Az alkalmazás három nagyívű mesterművel és hét hitelesített felvétellel indul (a `src/data/salonCatalog.ts` és a `src/data/works/*.ts` fájlokban):
+Az alkalmazás 6 teljes mesterművel és 14 hitelesített YouTube-felvétellel rendelkezik (a `src/data/salonCatalog.ts` és a `src/data/works/*.ts` fájlokban):
 
 1. **Johann Sebastian Bach: c-moll passacaglia és fúga, BWV 582** (`src/data/works/bach-bwv582.ts`)
    - Reitze Smits (Netherlands Bach Society, Bätz-orgona, Domkerk, Utrecht, 2016)
@@ -32,7 +32,17 @@ Az alkalmazás három nagyívű mesterművel és hét hitelesített felvétellel
    - Carlos Kleiber és a Bécsi Filharmonikusok (Wiener Philharmoniker, 1976)
    - Bernard Haitink és a Royal Concertgebouw Orchestra (Amszterdam, 2012)
    - Andrés Orozco-Estrada és a hr-Sinfonieorchester (Alte Oper Frankfurt, 2016)
-3. **Bartók Béla: Zene húros hangszerekre, ütőhangszerekre és celestára, Sz. 106 / BB 114** (`src/data/works/bartok-sz106.ts`)
+3. **Liszt Ferenc: h-moll zongoraszonáta, S. 178** (`src/data/works/liszt-sonata-bminor.ts`)
+   - Vladimir Horowitz (1932, HMV / Abbey Road Studios, London)
+   - Emil Gilels (1964, Town Hall, New York, szinkronizált partitúrával)
+   - Claudio Arrau (1970, Philips felvétel, Liszt autográf kéziratos kottával)
+4. **Johannes Brahms: IV. (e-moll) szimfónia, op. 98** (`src/data/works/brahms-sym4.ts`)
+   - Andrés Orozco-Estrada és a hr-Sinfonieorchester (Alte Oper Frankfurt, 2015)
+   - Sir Simon Rattle és a Berliner Philharmoniker (2008, szinkronizált partitúrával)
+5. **Gustav Mahler: V. (cisz-moll) szimfónia, benne a IV. Adagietto tétellel** (`src/data/works/mahler-sym5.ts`)
+   - Andrés Orozco-Estrada és a hr-Sinfonieorchester (Alte Oper Frankfurt, 2017)
+   - Sir Simon Rattle és a Berliner Philharmoniker (2002, szinkronizált partitúrával)
+6. **Bartók Béla: Zene húros hangszerekre, ütőhangszerekre és celestára, Sz. 106 / BB 114** (`src/data/works/bartok-sz106.ts`)
    - Fritz Reiner és a Chicago Symphony Orchestra (partitúrával, 1958)
    - Vasily Petrenko és az Oslo Philharmonic (Oslo Concert Hall, 2021)
 
@@ -57,7 +67,7 @@ npm run dev
 # TypeScript típusellenőrzés
 npm run typecheck
 
-# Egység- és integrációs tesztek futtatása
+# Egység- és integrációs tesztek futtatása (66 zöld teszt)
 npm test
 
 # Produkciós build készítése (dist/ mappa)
@@ -98,4 +108,4 @@ A projekt tartalmazza a kész `.github/workflows/deploy-pages.yml` munkafolyamat
 
 - **Helyi tárolás (`localStorage`):** A hallgatói profilok, meghallgatottként jelölt művek, utolsó lejátszási pozíciók, könyvjelzők, jegyzetek és egyéni kurátori időbélyegek kizárólag a böngészőben tárolódnak a `zenei-szalon:v1:state` kulcs alatt.
 - **JSON export és import:** A Beállítások panelen a teljes helyi állapot egyetlen JSON fájlba exportálható biztonsági mentésként, majd egy másik böngészőben vagy eszközön visszaimportálható.
-- **Adatvédelmi YouTube-beágyazás és fallback mód:** A videók a `youtube-nocookie.com` tartományról töltődnek be. Ha egy felvétel beágyazása korlátozott vagy lejátszási hibába ütközik (például YouTube Error 101 vagy 150), az alkalmazás automatikusan egy tartalék panelt jelenít meg közvetlen YouTube-megnyitási gombbal, illetve egyéni videóhivatkozás megadási lehetőséggel.
+- **Adatvédelmi YouTube-beágyazás és fallback mód:** A videók a `youtube-nocookie.com` tartományról töltődnek be (11 közvetlenül beágyazható és 3 jogtulajdonosi beágyazási korlátozású archív/kottás felvétel: Arrau Liszt, Rattle Brahms, Rattle Mahler). A 3 előre jelölt (`embedRestricted: true`) archív felvétel hiba-villanás nélkül azonnal az R3 tartalék panelen (`EmbedFallbackPanel`) nyílik meg időbélyeges közvetlen YouTube-hivatkozással és kézi szinkron-időzítővel (`ManualSyncTimer`), valamint bármely váratlan lejátszási hiba (például YouTube Error 101 vagy 150) esetén is automatikusan ugyanez a tartalék mód lép életbe egyéni videóhivatkozás megadási lehetőséggel.

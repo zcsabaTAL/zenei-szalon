@@ -77,9 +77,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     render(<App />);
 
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '3 / 3 mű',
+      '6 / 6 mű',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(3);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
 
     // Check exact option texts on listened-status filter
     const listenedSelect = screen.getByTestId(
@@ -94,15 +94,15 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'listened:Már meghallgatott',
     ]);
 
-    // Filter by shared concept (Ostinato -> Bach + Beethoven = 2 works)
+    // Filter by shared concept (Ostinato -> Bach + Beethoven + Brahms = 3 works)
     await user.selectOptions(
       screen.getByTestId('filter-concept'),
       'node-passacaglia-ostinato',
     );
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '2 / 3 mű',
+      '3 / 6 mű',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(2);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(3);
 
     // Narrow further with performer (Carlos Kleiber -> Beethoven only = 1 work)
     await user.selectOptions(
@@ -110,7 +110,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'carlos-kleiber',
     );
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 3 mű',
+      '1 / 6 mű',
     );
     expect(screen.getByTestId('work-card-title')).toHaveTextContent(
       'VII. (A-dúr) szimfónia, op. 92',
@@ -129,15 +129,15 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     // Conflicting filter triggers empty state
     await user.selectOptions(screen.getByTestId('filter-composer'), 'bach');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '0 / 3 mű',
+      '0 / 6 mű',
     );
     const emptyState = screen.getByTestId('catalog-empty-state');
     expect(emptyState).toBeInTheDocument();
 
-    // Reset via filter-reset-btn restores all 3 works and clears inputs
+    // Reset via filter-reset-btn restores all 6 works and clears inputs
     await user.click(screen.getByTestId('filter-reset-btn'));
     expect(screen.queryByTestId('catalog-empty-state')).not.toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(3);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
     expect(screen.getByTestId('catalog-search-input')).toHaveValue('');
     expect(screen.getByTestId('filter-composer')).toHaveValue('all');
     expect(screen.getByTestId('filter-era')).toHaveValue('all');
@@ -174,7 +174,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'data-active',
       'true',
     );
-    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(3);
+    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(6);
 
     const themeBtn = screen.getByTestId('theme-toggle');
     expect(themeBtn).toHaveTextContent('Sötét szalon');
@@ -217,7 +217,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       screen.getByTestId('filter-listened-status'),
       'unlistened',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(2);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(5);
 
     // Simulate full browser reload by unmounting and mounting a fresh <App />
     unmount();
@@ -231,7 +231,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'aria-pressed',
       'true',
     );
-    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(3);
+    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(6);
 
     const reloadedBachCard = screen
       .getAllByTestId('work-card')

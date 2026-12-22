@@ -11,33 +11,33 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     id: 'form-architecture',
     order: 1,
     title: 'Formai építészet és dramaturgia',
-    subtitle: 'Ostinato, fúga, szonáta és hídforma',
+    subtitle: 'Ostinato, fúga, kettős funkciójú szonáta és hídforma',
     description:
-      'Hogyan épül fel több száz ütemnyi zenei idő egyetlen magból: a barokk variációsorozattól és kettősfúgától a klasszikus szonátán át Bartók tükörszimmetrikus hídformájáig.',
+      'Hogyan épül fel több száz ütemnyi zenei idő egyetlen magból: Bach barokk passacagliájától és Beethoven szonátájától Liszt egytételes szonátáján, Brahms szimfonikus chaconne-ján és Mahler ciklikus dramaturgiáján át Bartók tükörszimmetrikus hídformájáig.',
   },
   {
     id: 'harmony-tonality',
     order: 2,
     title: 'Hangrendszer, harmónia és tonalitás',
-    subtitle: 'Nápolyi szext, terc-rokonság és tengelyrendszer',
+    subtitle: 'Nápolyi szext, terc-rokonság, fejlesztő variálás és tengelyrendszer',
     description:
-      'A harmonikus feszültségteremtés és feloldás nyelve: barokk retorikai akkordmegállások, Beethoven távoli hangnemi szigetei és Bartók poláris tengelyszintézise.',
+      'A harmonikus feszültségteremtés és feloldás nyelve: barokk retorikai akkordmegállások, Beethoven és Brahms terc-láncolatai, Mahler progresszív tonalitása és Bartók poláris tengelyszintézise.',
   },
   {
     id: 'performance-practice',
     order: 3,
     title: 'Előadói gyakorlat és hangszertörténet',
-    subtitle: 'Orgonaregisztráció, karmesteri tempó és térszimmetria',
+    subtitle: 'Orgonaregisztráció, zongoraiskolák, karmesteri agogika és térszimmetria',
     description:
-      'Miért szól alapvetően másként ugyanaz a partitúra különböző kezekben és terekben: historikus orgonák, zenekari artikuláció és színpadi sztereofónia.',
+      'Miért szól alapvetően másként ugyanaz a partitúra különböző kezekben és terekben: historikus orgonák, a weimari Liszt-iskola zongoristái, az Adagietto-tempóvita és a színpadi sztereofónia.',
   },
   {
     id: 'historical-context',
     order: 4,
     title: 'Zenetörténeti műhely és esztétika',
-    subtitle: 'Weimar 1710, Bécs 1812, Bázel 1936',
+    subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A három mestermű szellemi háttere, előképei és utóélete az európai zenekultúrában.',
+      'A hat mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -79,9 +79,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedWorkIds: ['bartok-sz106'],
     relatedConceptIds: [
       'node-arch-form-bartok',
+      'node-double-function-sonata',
       'node-axis-system-chromatic-diatonic',
       'node-antiphonal-spatial-orchestra',
       'node-basel-1936-night-music',
+      'node-liszt-academy-tradition',
     ],
   },
   {
@@ -164,11 +166,12 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Mérvadó zenetudományi kézikönyv Bach orgonaműveinek forrásairól, a BWV 582 Raison-kapcsolatáról, variációs csoportosításáról és a Thema fugatum kontrapunktikus szerkezetéről.',
     laymanSummary:
       'Részletes kalauz Bach összes orgonaművéhez: bemutatja a passacaglia francia gyökereit és a húsz variáció egymásra épülő történetét.',
-    relatedWorkIds: ['bach-bwv582'],
+    relatedWorkIds: ['bach-bwv582', 'brahms-sym4'],
     relatedConceptIds: [
       'node-passacaglia-ostinato',
       'node-double-fugue-permutation',
       'node-neapolitan-picardy',
+      'node-symphonic-passacaglia-variation',
       'node-historic-organ-registration',
       'node-raison-weimar-organ',
     ],
@@ -233,11 +236,149 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Tizenkilenc híres Beethoven-előadás oszcillogramos vizsgálata cáfolta a mechanikusan állandó felszíni Beethoven-pulzus feltételezését: az előadók agogikai időkezelése a zenei szerkezetet (frázishatárok nyújtása, harmóniai és dallami feszültségpontok) hangsúlyozza, a képzett hallgatók pedig négy dimenzióban (erő, egyéniség, mélység, tempó) értékelik az interpretációkat.',
     laymanSummary:
       'Pontos hanghullám-mérésekkel mutatja meg, hogy a nagy Beethoven-előadók nem gépies metronómként játszanak, hanem finom időbeli rugalmassággal emelik ki a dallamíveket, a hallgatók pedig erő, egyéniség, mélység és tempó mentén érzékelik a különbségeket.',
-    relatedWorkIds: ['beethoven-sym7'],
+    relatedWorkIds: ['beethoven-sym7', 'mahler-sym5'],
     relatedConceptIds: [
       'node-symphonic-tempo-dramaturgy',
       'node-sonata-slow-intro',
+      'node-late-romantic-polyphony-adagietto',
     ],
+  },
+  {
+    id: 'hamburger-1986',
+    author: 'Hamburger Klára',
+    year: 1986,
+    title: 'Liszt kalauz.',
+    publisher: 'Zeneműkiadó',
+    city: 'Budapest',
+    formattedCitation:
+      'Hamburger Klára (1986): Liszt kalauz. Zeneműkiadó, Budapest, 1986.',
+    relevanceSummary:
+      'A magyar Liszt-kutatás alapvető kézikönyve: részletesen elemzi a h-moll zongoraszonáta kettős funkciójú nagyformáját, öt motivikus alapsejtjét, tematikus transzformációs hálóját és esztétikai utóéletét.',
+    laymanSummary:
+      'Világos, élvezetes magyar nyelvű kalauz Liszt Ferenc életművéhez, amely érthetően mutatja meg a h-moll szonáta rejtett témaátváltozásait és drámai felépítését.',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: [
+      'node-double-function-sonata',
+      'node-liszt-academy-tradition',
+    ],
+  },
+  {
+    id: 'walker-1989',
+    author: 'Alan Walker',
+    year: 1989,
+    title: 'Franz Liszt: The Weimar Years, 1848-1861.',
+    translatorOrEditionNote: 'papírkötésű kiadás: Cornell University Press',
+    publisher: 'Alfred A. Knopf',
+    city: 'New York',
+    formattedCitation:
+      'Alan Walker (1989): Franz Liszt: The Weimar Years, 1848-1861. Alfred A. Knopf, New York, 1989 (papírkötésű kiadás: Cornell University Press).',
+    relevanceSummary:
+      'Mérvadó forrás- és műhelymonográfia Liszt weimari éveiről: dokumentálja az 1852-1853-as h-moll szonáta keletkezéstörténetét, autográf kéziratának javításait (beleértve a zárókóda átdolgozását) és a weimari tanítványi kör előadói hagyományát.',
+    laymanSummary:
+      'Lendületes, dokumentumokban gazdag életrajzi és zenetörténeti könyv Liszt weimari alkotóműhelyéről, ahol a h-moll szonáta megszületett és megújította a romantikus zongorazenét.',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: [
+      'node-double-function-sonata',
+      'node-liszt-academy-tradition',
+    ],
+  },
+  {
+    id: 'frisch-2003',
+    author: 'Walter Frisch',
+    year: 2003,
+    title: 'Brahms: The Four Symphonies.',
+    publisher: 'Yale University Press',
+    city: 'New Haven',
+    originalPublicationNote: 'eredeti kiadás: Schirmer Books, 1996',
+    formattedCitation:
+      'Walter Frisch (2003): Brahms: The Four Symphonies. Yale University Press, New Haven, 2003 (eredeti kiadás: Schirmer Books, 1996).',
+    relevanceSummary:
+      'A Brahms-szimfóniák modern standard elemzése: pontosan tárja fel a IV. (e-moll) szimfónia terc-láncos fejlesztő variálását, a II. tétel fríg modalitását és a záró passacaglia Bach BWV 150-es kantátájához fűződő szerkezeti viszonyát.',
+    laymanSummary:
+      'Szakszerű, mégis jól követhető útmutató Brahms négy szimfóniájához, amely megmutatja, hogyan köt össze a IV. szimfónia modern romantikus érzelmeket Bach barokk variációs rendjével.',
+    relatedWorkIds: ['brahms-sym4'],
+    relatedConceptIds: [
+      'node-symphonic-passacaglia-variation',
+      'node-passacaglia-ostinato',
+      'node-third-relations-pedal',
+    ],
+  },
+  {
+    id: 'adorno-1960',
+    author: 'Theodor W. Adorno',
+    year: 1960,
+    title: 'Mahler. Eine musikalische Physiognomik.',
+    publisher: 'Suhrkamp Verlag',
+    city: 'Frankfurt am Main',
+    formattedCitation:
+      'Theodor W. Adorno (1960): Mahler. Eine musikalische Physiognomik. Suhrkamp Verlag, Frankfurt am Main, 1960.',
+    relevanceSummary:
+      'A huszadik századi Mahler-értelmezés meghatározó filozófiai és formatani esszékötete: fogalmi keretet ad a mahleri áttörés (Durchbruch, például az V. szimfónia II. tételének korálja), a szimfonikus regényforma és a lineáris polifónia megértéséhez.',
+    laymanSummary:
+      'Klasszikus zeneesztétikai mű arról, miért hatnak Mahler szimfóniái nagy regényekként, ahol a fennkölt korálok, a hétköznapi táncok és a mély emberi fájdalom egyetlen drámai történetben találkoznak.',
+    relatedWorkIds: ['mahler-sym5'],
+    relatedConceptIds: [
+      'node-late-romantic-polyphony-adagietto',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'merrick-2011',
+    author: 'Paul Merrick',
+    year: 2011,
+    title: '„Liszt ‚kereszt’-motívuma és a h-moll szonáta”.',
+    translatorOrEditionNote: 'Magyar Zene, 2011. február',
+    publisher: 'Magyar Zenetudományi és Zenekritikai Társaság',
+    city: 'Budapest',
+    formattedCitation:
+      'Paul Merrick (2011): „Liszt ‚kereszt’-motívuma és a h-moll szonáta”. Magyar Zene (Magyar Zenetudományi és Zenekritikai Társaság), 2011. február.',
+    relevanceSummary:
+      'Liszt h-moll szonátájának poétikai-szimbolikus rétegét és a zeneszerző életművén átívelő „kereszt”-motívum dramaturgiai szerepét vizsgálja a magyar zenetudományi diskurzusban, rámutatva a szonáta motivikus szerkezete és szellemi szimbolikája közötti belső összefüggésre.',
+    laymanSummary:
+      'Megmutatja, hogyan rejlik Liszt h-moll szonátájának szikrázó zongorazenéje mögött egy mély, jelképes szál: a zeneszerző több alkotásában is felbukkanó „kereszt”-motívum, amely lelki értelmet ad a mű drámai fordulatainak.',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: [
+      'node-double-function-sonata',
+      'node-liszt-academy-tradition',
+    ],
+  },
+  {
+    id: 'loges-2012',
+    author: 'Natasha Loges',
+    year: 2012,
+    title:
+      '„How to Make a ‚Volkslied’: Early Models in the Songs of Johannes Brahms”.',
+    translatorOrEditionNote:
+      'Music & Letters, 93. évf., 3. sz. (2012. augusztus), 316-349. o.',
+    publisher: 'Oxford University Press',
+    city: 'Oxford',
+    formattedCitation:
+      'Natasha Loges (2012): „How to Make a ‚Volkslied’: Early Models in the Songs of Johannes Brahms”. Music & Letters, 93. évf., 3. sz. (2012. augusztus), 316-349. o., Oxford University Press.',
+    relevanceSummary:
+      'Feltárja Brahms mély vonzódását az 1700 előtti régi zenéhez, az egyházi énekekhez (Kirchenlieder) és a moll-modális hangnemekhez, megmutatva, hogyan vált az archaikus modalitás és a történeti forrásanyag Brahms egyéni alkotói nyelvének szerves részévé, amely a IV. szimfónia II. tételének e-fríg nyitányában és a bachi passacaglia-fináléban is tovább él.',
+    laymanSummary:
+      'Rávilágít arra, mennyire szerette Brahms az 1700 előtti régi zenét és az ódon egyházi énekeket, és hogyan olvasztotta be ezek archaikus skáláit saját romantikus világába, többek között a IV. szimfónia második tételének kürtnyitányába.',
+    relatedWorkIds: ['brahms-sym4'],
+    relatedConceptIds: ['node-symphonic-passacaglia-variation'],
+  },
+  {
+    id: 'zychowicz-2011',
+    author: 'James L. Zychowicz',
+    year: 2011,
+    title:
+      "„Gustav Mahler's Second Century: Achievements in Scholarship and Challenges for Research”.",
+    translatorOrEditionNote:
+      'Notes, 67. évf., 3. sz. (2011. március), 457-482. o.',
+    publisher: 'Music Library Association',
+    city: 'Middleton, WI',
+    formattedCitation:
+      "James L. Zychowicz (2011): „Gustav Mahler's Second Century: Achievements in Scholarship and Challenges for Research”. Notes (Music Library Association), 67. évf., 3. sz. (2011. március), 457-482. o.",
+    relevanceSummary:
+      'Áttekinti a modern Mahler-kutatást, a Gesamtausgabe kottakiadási kérdéseit, valamint Mahler élő előadói hagyományát Bruno Waltertől Leonard Bernsteinig, kiemelve a kottában nem teljesen rögzíthető előadói rétegeket (az 1920-as évektől elterjedő állandó vonós vibrato és a kifejező portamento aránya) és a másodlagos paraméterek (dinamika, artikuláció, hangszín) szerkezetalkotó erejét.',
+    laymanSummary:
+      'Érthetően foglalja össze, hogyan formálódott Mahler zenéjének előadása az elmúlt száz évben, és miért döntenek a kottán túlmutató apró részletek, mint a vonósok vibratója, a hangok közötti finom csúsztatás (portamento) vagy a dinamikai és hangszínárnyalatok.',
+    relatedWorkIds: ['mahler-sym5'],
+    relatedConceptIds: ['node-late-romantic-polyphony-adagietto'],
   },
 ];
 
@@ -252,9 +393,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az ostinato (olaszul makacs) elve egyszerre teremt kiszámíthatóságot és kumulatív feszültséget. Bach BWV 582-es művében a nyolcütemes melodikus basszus húsz variáción át marad érintetlen formai egység, még akkor is, amikor regisztert vált vagy arpeggióba rejtőzik. Beethoven VII. szimfóniájának a-moll Allegretto tételében ugyanez az építőelv már nemcsak melodikus basszusként, hanem állandósult daktilikus-spondeusi ritmusképletként szervez meg egy teljes szimfonikus tételt.',
     laymanExplanation:
       'Az ostinato olyan, mint egy rendíthetetlen pillérsor: ugyanaz a basszus- vagy ritmuslépés tér vissza újra és újra, miközben körülötte minden emeleten egyre gazdagabb díszítés és erősebb érzelmi hullámzás épül fel.',
-    relatedWorkIds: ['bach-bwv582', 'beethoven-sym7'],
-    relatedSectionIds: ['bwv582-passacaglia', 'sym7-mvt2'],
-    citationIds: ['williams-2003', 'stauffer-2024', 'rosen-1977'],
+    relatedWorkIds: ['bach-bwv582', 'beethoven-sym7', 'brahms-sym4'],
+    relatedSectionIds: ['bwv582-passacaglia', 'sym7-mvt2', 'brahms4-mvt4'],
+    citationIds: ['williams-2003', 'stauffer-2024', 'rosen-1977', 'frisch-2003'],
   },
   {
     id: 'node-double-fugue-permutation',
@@ -263,11 +404,23 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'Egyenrangú szólamok szigorú imitációs szövete, amelyben a téma és ellentémái helyet cserélve világítják meg egymást.',
     deepExplanation:
-      'Bach Thema fugatum tételében az ostinato első fele főtémává alakul, és két állandó ellentémával hármas fordítható kontrapunktot alkot: bármelyik szólam kerülhet alulra vagy felülre harmonikus hiba nélkül. Beethoven a VII. szimfónia Allegretto tételének közepén pianissimo vonós fugatóval sűríti a drámát, míg Bartók az Sz. 106 nyitótételében a fúgaelv huszadik századi megújításaként a kvintkör két irányába nyíló, majd tükörfordításban záródó legyező-fúgát szerkeszt.',
+      'Bach Thema fugatum tételében az ostinato első fele főtémává alakul, és két állandó ellentémával hármas fordítható kontrapunktot alkot: bármelyik szólam kerülhet alulra vagy felülre harmonikus hiba nélkül. Beethoven a VII. szimfónia Allegretto tételének közepén pianissimo vonós fugatóval sűríti a drámát, Liszt a h-moll szonáta III. pillérében szarkasztikus b-moll fúgával indítja a visszatérést, Mahler az V. szimfónia Rondo-Finale tételében kettős fúga-epizódokkal fokozza a diadalt, Bartók pedig az Sz. 106 nyitótételében a kvintkör két irányába nyíló legyező-fúgát szerkeszt.',
     laymanExplanation:
       'A fúgában nem egyetlen főszólamot kísérnek a többiek, hanem minden szólam önálló szereplőként adja tovább ugyanazt a gondolatot, mint egy fegyelmezett, egyre sűrűsödő beszélgetésben.',
-    relatedWorkIds: ['bach-bwv582', 'beethoven-sym7', 'bartok-sz106'],
-    relatedSectionIds: ['bwv582-fuga', 'sym7-mvt2', 'sz106-mvt1'],
+    relatedWorkIds: [
+      'bach-bwv582',
+      'beethoven-sym7',
+      'liszt-sonata-bminor',
+      'mahler-sym5',
+      'bartok-sz106',
+    ],
+    relatedSectionIds: [
+      'bwv582-fuga',
+      'sym7-mvt2',
+      'liszt-s178-fugato-coda',
+      'mahler5-mvt5',
+      'sz106-mvt1',
+    ],
     citationIds: ['williams-2003', 'stauffer-2024', 'lendvai-1955'],
   },
   {
@@ -299,6 +452,25 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     citationIds: ['lendvai-1955', 'kroo-1980', 'somfai-1996', 'kovacs-2013'],
   },
   {
+    id: 'node-double-function-sonata',
+    pillarId: 'form-architecture',
+    title: 'Kettős funkciójú szonátaforma és tematikus transzformáció',
+    summary:
+      'A négytételes ciklus és az egytételes szonátaforma egyesítése, néhány apró motivikus mag karakterváltó átváltoztatásával.',
+    deepExplanation:
+      'Liszt Ferenc h-moll zongoraszonátája (S. 178) a kettős funkciójú forma (William S. Newman és Hamburger Klára, 1986 nyomán) legnagyobb alkotása: a megszakítás nélküli félórás mű egyszerre egyetlen szonátaforma (expozíció, kidolgozás, repríz, kóda) és egy teljes négytételes ciklus (nyitó Allegro, Fisz-dúr Andante sostenuto lassú tétel, b-moll fugato-scherzo és Presto finálé). Ennek motorja a tematikus transzformáció: a mély basszus fenyegető kalapácsütés-témája lírai szerelmi vallomássá, majd fúga-ellentémává alakul át, miközben Paul Merrick (2011) a poétikai-szimbolikus rétegben a Liszt életművén átívelő „kereszt”-motívum dramaturgiai jelenlétét is feltárja. Ugyanez a ciklikus metamorfózis-elv él tovább Bartók Sz. 106-os művének fináléjában, ahol a szűk kromatikus nyitófúga diatonikus himnusszá tágul.',
+    laymanExplanation:
+      'Liszt egyetlen összefüggő darabba sűrített négy külön tételt, és olyan zenei szereplőket teremtett, amelyek menet közben teljesen megváltoztatják a karakterüket: a sötét, viharos motívumból később gyengéd, szerelmes ének, majd szikrázó fúga lesz.',
+    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106'],
+    relatedSectionIds: [
+      'liszt-s178-expo',
+      'liszt-s178-andante',
+      'liszt-s178-fugato-coda',
+      'sz106-mvt4',
+    ],
+    citationIds: ['hamburger-1986', 'walker-1989', 'kroo-1980', 'merrick-2011'],
+  },
+  {
     id: 'node-neapolitan-picardy',
     pillarId: 'harmony-tonality',
     title: 'Nápolyi szext csúcspont és picardiai terc',
@@ -322,9 +494,29 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Charles Rosen elemzései mutattak rá, hogy Beethoven a klasszikus kvintviszonyok mellé egyenrangú formateremtő erőként emelte a terc-rokonságokat: az A-dúr szimfóniában a C-dúr és F-dúr távlatok merész színváltást hoznak. Ezt egészítik ki a hatalmas orgonapontok, különösen a III. tétel triójának magasan kitartott a hangja és a IV. tétel kódájának mélyben őrlődő e-disz basszus-hullámzása.',
     laymanExplanation:
       'Az orgonapont azt jelenti, hogy egyetlen mély vagy magas hang hosszan, mozdulatlanul szól a háttérben, miközben felette a harmóniák egyre nagyobb feszültséggel torlódnak egymásra a végső kitörésig.',
-    relatedWorkIds: ['beethoven-sym7'],
-    relatedSectionIds: ['sym7-mvt1', 'sym7-mvt3', 'sym7-mvt4'],
-    citationIds: ['rosen-1977'],
+    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4'],
+    relatedSectionIds: [
+      'sym7-mvt1',
+      'sym7-mvt3',
+      'sym7-mvt4',
+      'brahms4-mvt1',
+      'brahms4-mvt2',
+    ],
+    citationIds: ['rosen-1977', 'frisch-2003'],
+  },
+  {
+    id: 'node-symphonic-passacaglia-variation',
+    pillarId: 'harmony-tonality',
+    title: 'Szimfonikus passacaglia és fejlesztő variálás',
+    summary:
+      'Bach barokk chaconne-basszusának nagyzenekari újjáteremtése és a terc-láncokból burjánzó brahmsi motivikus logika.',
+    deepExplanation:
+      'Brahms IV. (e-moll) szimfóniájában két nagy történelmi elv találkozik (Walter Frisch, 2003; Natasha Loges, 2012). Az I. tételben a fejlesztő variálás (developing variation) módszere néhány ereszkedő és fordított terclépésből (h-g-e-c-a-fisz-disz-h) generál teljes szimfonikus témahálót, miközben Brahms 1700 előtti régi zene, egyházi énekek (Kirchenlieder) és moll-modális hangnemek iránti mély vonzódása a II. tétel e-fríg nyitányában is saját alkotói nyelvének szerves részévé válik. A IV. tételben pedig Brahms Bach 150. kantátájának nyolcütemes chaconne-témáját kromatikus aisz emeléssel feszíti meg, és 30 megszakítás nélküli variáción át úgy szervezi szimfonikus ívvé, hogy közben egy lassú középrészt (fuvolaszóló, harsonakorál) és tragikus reprízt is beépít a szigorú ostinato-rendbe.',
+    laymanExplanation:
+      'Brahms egyszerre tekint hátra Bach barokk rendjére és előre a modern zenére: az első tételben egyetlen sóhajszerű kéthangos lépésből növeszt ki egész drámát, a zárótételben pedig harminc változatot épít ugyanarra a nyolc fúvósakkordra.',
+    relatedWorkIds: ['brahms-sym4', 'bach-bwv582'],
+    relatedSectionIds: ['brahms4-mvt1', 'brahms4-mvt4', 'bwv582-passacaglia'],
+    citationIds: ['frisch-2003', 'williams-2003', 'loges-2012'],
   },
   {
     id: 'node-axis-system-chromatic-diatonic',
@@ -364,9 +556,35 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Beethoven VII. szimfóniája próbakő minden karmester számára: az Allegretto például nem lassú Adagio, mégis évtizedeken át túl súlyosan játszották. Bruno H. Repp (1990) oszcillogramos előadásvizsgálata is rávilágított, hogy a meggyőző Beethoven-interpretáció nem mechanikusan állandó felszíni pulzusra épül, hanem szerkezetet tagoló agogikai rugalmasságra, amelyet a hallgatók erő, egyéniség, mélység és tempó dimenzióiban értékelnek. Carlos Kleiber feszes, ruganyos alaplüktetéssel és megosztott hegedűszólamokkal hozza felszínre a belső feszültséget; Bernard Haitink szélesebb építészeti nyugalommal világítja meg a harmóniai átmeneteket; Andrés Orozco-Estrada pedig a historikus előadói gyakorlat karcsúbb, vibratószelektív vonóshangját ülteti át modern rádiózenekarra.',
     laymanExplanation:
       'Ugyanaz a kotta egészen más arcát mutatja három nagy karmester kezében: az egyik szikrázó táncos drámát, a másik nemes katedrális-arányokat, a harmadik kamarazenei átláthatóságot emel ki belőle.',
-    relatedWorkIds: ['beethoven-sym7'],
-    relatedSectionIds: ['sym7-mvt2', 'sym7-mvt3', 'sym7-mvt4'],
-    citationIds: ['harnoncourt-1989', 'rosen-1977', 'repp-1990'],
+    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5'],
+    relatedSectionIds: [
+      'sym7-mvt2',
+      'sym7-mvt3',
+      'sym7-mvt4',
+      'brahms4-mvt4',
+      'mahler5-mvt1',
+      'mahler5-mvt4',
+    ],
+    citationIds: ['harnoncourt-1989', 'rosen-1977', 'repp-1990', 'adorno-1960'],
+  },
+  {
+    id: 'node-late-romantic-polyphony-adagietto',
+    pillarId: 'performance-practice',
+    title: 'Késő romantikus polifónia és Adagietto-agogika',
+    summary:
+      'Mahler áttetsző, kamarazenei nagyzenekari kontrapunktja és az V. szimfónia Adagietto tételének híres tempóvitája.',
+    deepExplanation:
+      'Az V. szimfóniától Mahler szakít a tömbszerű késő romantikus hangzással, és minden hangszercsoportot önálló lineáris szólamként kezel (Theodor W. Adorno, 1960): a III. tétel Ländler-polifóniája és az V. tétel kettős fúga-epizódjai kamarazenei pontosságot követelnek hatalmas apparátustól. James L. Zychowicz (2011) a modern Mahler-kutatás és a Gesamtausgabe kottakiadások áttekintése mellett arra is rámutat, hogy a Bruno Waltertől Leonard Bernsteinig ívelő élő előadói hagyományban a kottában nem teljesen rögzíthető rétegek (az 1920-as évektől elterjedő állandó vonós vibrato, a kifejező portamento aránya) és a másodlagos paraméterek (dinamika, artikuláció, hangszín) szerkezetalkotó szerepet játszanak. A IV. tétel F-dúr Adagietto az előadástörténet egyik leghíresebb tempóvitájának középpontja: Alma Mahlernek szánt szerelmi vallomásként Mahler és Mengelberg 7-9 perces, folyékony tempóban játszotta, míg a későbbi hagyomány gyakran lassú gyászzenévé tágította. Orozco-Estrada (10:34) és Rattle (9:33) bő egyperces különbsége élőben mutatja meg, hogyan változtatja meg az agogika a tétel karakterét.',
+    laymanExplanation:
+      'Mahler óriási zenekara mégis úgy szól, mintha kamaramuzsikusok beszélgetnének egymással, a híres Adagietto vonós-hárfa tételében pedig már egyetlen perc tempókülönbség is egészen más érzelmi színt ad: elmélyült búcsút vagy áramló szerelmi vallomást.',
+    relatedWorkIds: ['mahler-sym5', 'beethoven-sym7'],
+    relatedSectionIds: [
+      'mahler5-mvt3',
+      'mahler5-mvt4',
+      'mahler5-mvt5',
+      'sym7-mvt2',
+    ],
+    citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011'],
   },
   {
     id: 'node-antiphonal-spatial-orchestra',
@@ -424,6 +642,20 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     relatedSectionIds: ['sz106-mvt3', 'sz106-mvt4'],
     citationIds: ['kroo-1980', 'somfai-1996', 'kovacs-2013'],
   },
+  {
+    id: 'node-liszt-academy-tradition',
+    pillarId: 'historical-context',
+    title: 'A Liszt-féle Zeneakadémia előadói hagyománya',
+    summary:
+      'A weimari Liszt-iskolától a budapesti Zeneakadémián át Bartók Béla és Fritz Reiner generációjáig ívelő magyar szellemi lánc.',
+    deepExplanation:
+      'Liszt Ferenc nemcsak a weimari Altenburgban alakította ki modern európai zongoraiskoláját (amelynek tanítványi láncolata Martin Krausén keresztül közvetlenül Claudio Arrau 1970-es felvételéig vezet, Alan Walker, 1989), hanem 1875-ben megalapította a budapesti Zeneakadémiát is. Ebben az intézményben nevelkedett a huszadik századi magyar zene teljes élvonala, köztük Bartók Béla (Liszt-tanítvány Thomán István növendéke) és karmester-pályatársa, Fritz Reiner. A h-moll szonáta formai szigora, poétikai-szimbolikus „kereszt”-motívumának magyar zenetudományi vizsgálata (Paul Merrick, 2011) és a magyar zeneakadémiai iskola szöveghű, intellektuálisan fegyelmezett, mégis izzó előadói etosza szoros szellemi hidat képez Liszt és Bartók között (Hamburger Klára, 1986).',
+    laymanExplanation:
+      'Közvetlen szellemi és tanári láncolat köti össze Liszt Ferenc weimari és budapesti műhelyét Bartók Bélával és a nagy magyar előadóművészekkel: a Zeneakadémia alapítása óta ez a hagyomány egyszerre jelenti a ragyogó hangszeres tudást és a partitúra mély tiszteletét.',
+    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106'],
+    relatedSectionIds: ['liszt-s178-expo', 'liszt-s178-fugato-coda', 'sz106-mvt1'],
+    citationIds: ['hamburger-1986', 'walker-1989', 'kroo-1980', 'merrick-2011'],
+  },
 ];
 
 export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
@@ -466,6 +698,36 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Beszédszerű artikuláció és retorikai csendek',
     explanation:
       'Harnoncourt alapvető felismerése szerint mind Bach barokk orgonaműveiben, mind Beethoven klasszikus szimfóniáiban a beszédszerű tagolás, a hangsúlyok és a drámai megállások hordozzák a zenei jelentést.',
+  },
+  {
+    id: 'edge-bach-brahms-ostinato',
+    sourceWorkId: 'bach-bwv582',
+    targetWorkId: 'brahms-sym4',
+    relationType: 'ostinato-rokonsag',
+    bridgeNodeId: 'node-symphonic-passacaglia-variation',
+    label: 'Barokk orgona-passacaglia és szimfonikus chaconne',
+    explanation:
+      'Brahms IV. szimfóniájának harminc variációból álló zárótétele közvetlenül Bach barokk ostinato-hagyományát (BWV 582 és BWV 150) emeli át a nagyromantikus szimfonikus zenekarra, nyolcütemes alaptémára építve a teljes drámai ívet.',
+  },
+  {
+    id: 'edge-liszt-bartok-cyclic',
+    sourceWorkId: 'liszt-sonata-bminor',
+    targetWorkId: 'bartok-sz106',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-double-function-sonata',
+    label: 'Ciklikus tématranszformáció és zeneakadémiai örökség',
+    explanation:
+      'Liszt h-moll szonátájának tematikus transzformációja (ahol a sötét alapsejtek lírai dallammá és fúgává lényegülnek át) közvetlenül előlegezi meg Bartók Sz. 106-os művének ciklikus dramaturgiáját, amelyben a zárt kromatikus fúgatéma a fináléban diatonikus himnusszá tágul.',
+  },
+  {
+    id: 'edge-beethoven-mahler-dramaturgy',
+    sourceWorkId: 'beethoven-sym7',
+    targetWorkId: 'mahler-sym5',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-late-romantic-polyphony-adagietto',
+    label: 'Szimfonikus dramaturgia, korál-áttörés és agogika',
+    explanation:
+      'Beethoven VII. szimfóniájának gyászmenet-karakterű Allegrettójától és ritmikai katarzisától egyenes út vezet Mahler V. szimfóniájának Trauermarsch-nyitányáig, korál-áttöréséig és az Adagietto előadói tempóvitájáig.',
   },
 ];
 

@@ -10,6 +10,9 @@ import type {
 import { BACH_BWV582 } from './works/bach-bwv582';
 import { BARTOK_SZ106 } from './works/bartok-sz106';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
+import { BRAHMS_SYM4 } from './works/brahms-sym4';
+import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
+import { MAHLER_SYM5 } from './works/mahler-sym5';
 
 export const ERA_LABELS: Readonly<Record<EraId, string>> = {
   barokk: 'Barokk',
@@ -21,6 +24,7 @@ export const ERA_LABELS: Readonly<Record<EraId, string>> = {
 export const GENRE_LABELS: Readonly<Record<GenreId, string>> = {
   'billentyus-variacio': 'Orgonamű / variáció és fúga',
   szimfonia: 'Szimfónia',
+  zongoraszonata: 'Zongoraszonáta',
   'zenekari-mu': 'Zenekari mű',
   versenymu: 'Versenymű',
   kamarazene: 'Kamarazene',
@@ -65,6 +69,57 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Monumentális lassú bevezetések és súlyponti kódák',
       'Metrikus-ritmikus ostinatók mint formateremtő erők',
       'Terc-rokonságú hangnemi távlatok és orgonapontos fokozások',
+    ],
+  },
+  {
+    id: 'liszt',
+    fullName: 'Liszt Ferenc',
+    shortName: 'Liszt Ferenc',
+    birthYear: 1811,
+    deathYear: 1886,
+    era: 'romantika',
+    portraitSummary:
+      'A romantikus zongoraművészet forradalmasítója, a szimfonikus költemény és a kettős funkciójú szonátaforma megteremtője, valamint a budapesti Zeneakadémia alapítója, aki a tematikus transzformációval utat nyitott a huszadik század felé.',
+    laymanSummary:
+      'A zongora mágusa és a magyar zenekultúra egyik legnagyobb alapítója: nemcsak elképesztő virtuozitással újította meg hangszerét, hanem olyan formákat teremtett, amelyekben ugyanaz a néhány hang képes viharos drámává és gyengéd szerelmi énekké is átváltozni.',
+    stylisticHallmarks: [
+      'Tematikus transzformáció és kettős funkciójú egytételes nagyforma',
+      'Szimfonikus léptékű romantikus zongoratechnika és hangszínfestészet',
+      'Merész, tonalitást tágító harmóniai és skála-újítások',
+    ],
+  },
+  {
+    id: 'brahms',
+    fullName: 'Johannes Brahms',
+    shortName: 'Brahms',
+    birthYear: 1833,
+    deathYear: 1897,
+    era: 'romantika',
+    portraitSummary:
+      'A romantikus szimfónia és kamarazene klasszikus arányőrzője és belső megújítója, aki Bach kontrapunktját, Beethoven szonátadramaturgiáját és a fejlesztő variálás sűrű motivikus hálóját forrasztotta egybe.',
+    laymanSummary:
+      'A nagy romantikus mester, aki a régi korok (Bach és Beethoven) szilárd építészetét mély, őszi romantikus szenvedéllyel töltötte meg: zenéjében minden apró dallammagból gazdag, összefüggő világ nő ki.',
+    stylisticHallmarks: [
+      'Fejlesztő variálás és sűrű motivikus szövés (terc-láncok)',
+      'Barokk ostinato és passacaglia-formák szimfonikus újjáteremtése',
+      'Hemiolák, keresztritmusok és meleg, komor réz-fafúvós hangszínvilág',
+    ],
+  },
+  {
+    id: 'mahler',
+    fullName: 'Gustav Mahler',
+    shortName: 'Mahler',
+    birthYear: 1860,
+    deathYear: 1911,
+    era: 'romantika',
+    portraitSummary:
+      'A késő romantikus szimfónia és karmesteri művészet látnoka, akinél a szimfónia egész világot átfogó drámai regénnyé, lineáris polifóniával és progresszív tonalitással szervezett kozmosszá tágult.',
+    laymanSummary:
+      'Az utolsó nagy bécsi romantikus szimfonikus, aki szerint egy szimfóniának az egész világot magában kell foglalnia: a gyászindulótól és a népi osztrák táncoktól a legintimebb vonós vallomásig és a diadalmas katarzisig.',
+    stylisticHallmarks: [
+      'Progresszív tonalitás (cisz-molltól D-dúrig ívelő szimfonikus út)',
+      'Kamarazenei átlátszóságú késő romantikus lineáris polifónia',
+      'Irónia, népi Ländler-toposzok és katartikus rézfúvós korál-áttörések',
     ],
   },
   {
@@ -133,9 +188,49 @@ export const PERFORMERS: readonly PerformerProfile[] = [
     role: 'karmester',
     activeTradition: 'Bécsi karmesteriskola kortárs dinamizmussal',
     artisticProfile:
-      'Bécsben képzett kolumbiai-osztrák karmester, akinek Beethoven-tolmácsolásait élénk ritmikai kontúrok, áttetsző textúrák és közvetlen koncerttermi energia jellemzik.',
+      'Bécsben képzett kolumbiai-osztrák karmester, aki a frankfurti hr-Sinfonieorchester élén Beethoven, Brahms és Mahler szimfóniáiban élénk ritmikai kontúrokat, áttetsző textúrákat és közvetlen koncerttermi energiát teremt.',
     laymanProfile:
       'Lendületes kortárs karmester, akinek koncertjein szinte láthatóvá válik a hangszercsoportok közötti élő, örömteli párbeszéd.',
+  },
+  {
+    id: 'vladimir-horowitz',
+    name: 'Vladimir Horowitz',
+    role: 'zongoraművész',
+    activeTradition: 'Kijevi és nagyromantikus virtuóz zongoraiskola',
+    artisticProfile:
+      'A huszadik század egyik legnagyobb hatású zongoraművésze, akinek 1932-es Liszt h-moll szonáta felvétele félelmetes oktávtechnikával, villamos drámai feszültséggel és szikrázó hangszínpalettával teremtett etalont.',
+    laymanProfile:
+      'Legendás virtuóz zongoraművész, akinek keze alatt a zongora szinte egész zenekarként villámlik és suttog: 1932-es Liszt-felvétele ma is lélegzetelállító élmény.',
+  },
+  {
+    id: 'emil-gilels',
+    name: 'Emil Gilels',
+    role: 'zongoraművész',
+    activeTradition: 'Odesszai és moszkvai (Heinrich Neuhaus) zongoraiskola',
+    artisticProfile:
+      'Monumentális, aranyfényű zongorahangjáról és klasszikus építészeti fegyelméről híres művész, aki Liszt szonátájában a virtuozitást mindvégig a nagyformai arányok szolgálatába állítja.',
+    laymanProfile:
+      'A huszadik századi orosz zongoraiskola egyik legnemesebb mestere, akinek játékában a hatalmas hangerő és az éneklő szépség mindig kristálytiszta egyensúlyban marad.',
+  },
+  {
+    id: 'claudio-arrau',
+    name: 'Claudio Arrau',
+    role: 'zongoraművész',
+    activeTradition: 'Közvetlen weimari Liszt-hagyomány (Martin Krause iskolája)',
+    artisticProfile:
+      'Martin Krause tanítványaként közvetlen örököse a weimari Liszt-iskolának; játékát mély, súlyos karbillentés, gazdag harmóniai hangzásrétegek és filozofikus formai tágasság jellemzi.',
+    laymanProfile:
+      'Chilei születésű, Németországban Liszt egyik közvetlen tanítványánál nevelkedett zongoraművész, aki elmélyült, súlyos, szinte filozofikus nyugalommal bontja ki a romantikus mesterműveket.',
+  },
+  {
+    id: 'simon-rattle',
+    name: 'Sir Simon Rattle',
+    role: 'karmester',
+    activeTradition: 'Brit és berlini filharmonikus szimfonikus tradíció',
+    artisticProfile:
+      'A Berliner Philharmoniker egykori vezető karmestere, akinek Brahms- és Mahler-interpretációit rendkívüli polifonikus részletgazdagság, rugalmas agogika és izzó nagyzenekari intenzitás határozza meg.',
+    laymanProfile:
+      'Világhírű brit karmester, aki a Berlini Filharmonikusok élén lenyűgöző lendülettel, ragyogó részletességgel és szuggesztív drámai erővel kelti életre Brahms és Mahler világát.',
   },
   {
     id: 'fritz-reiner',
@@ -162,6 +257,9 @@ export const PERFORMERS: readonly PerformerProfile[] = [
 export const SALON_WORKS: readonly MusicalWork[] = [
   BACH_BWV582,
   BEETHOVEN_SYM7,
+  LISZT_SONATA_BMINOR,
+  BRAHMS_SYM4,
+  MAHLER_SYM5,
   BARTOK_SZ106,
 ];
 
