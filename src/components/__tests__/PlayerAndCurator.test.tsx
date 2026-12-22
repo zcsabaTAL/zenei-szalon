@@ -456,7 +456,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       screen.queryByTestId('curator-calibrator-panel'),
     ).not.toBeInTheDocument();
 
-    // Enable curator mode via SettingsDrawer
+    // Enable curator mode via ProfileMenu -> SettingsDrawer
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
     await user.click(screen.getByTestId('curator-mode-toggle'));
     await user.click(screen.getByTestId('settings-close-btn'));
@@ -544,6 +545,7 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     });
 
     // Switch profile to 'edesapa' while PlayerView stays mounted
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
     await user.selectOptions(screen.getByTestId('profile-selector'), 'edesapa');
     await user.click(screen.getByTestId('settings-close-btn'));

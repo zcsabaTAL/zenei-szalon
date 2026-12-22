@@ -29,7 +29,12 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const shell = screen.getByTestId('app-shell');
     expect(shell).toHaveAttribute('data-theme', 'parchment');
 
-    // Noise-free TopSalonBar: profile selector and JSON backup controls must not be in the header
+    // Noise-free TopSalonBar: layman toggle & profile trigger are visible, while theme & settings live inside profile-menu-panel
+    expect(screen.getByTestId('layman-layer-toggle')).toBeInTheDocument();
+    expect(screen.getByTestId('profile-menu-trigger')).toBeInTheDocument();
+    expect(screen.queryByTestId('profile-menu-panel')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('theme-toggle')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('settings-toggle-btn')).not.toBeInTheDocument();
     expect(screen.queryByTestId('profile-selector')).not.toBeInTheDocument();
     expect(screen.queryByTestId('state-export-btn')).not.toBeInTheDocument();
     expect(screen.queryByTestId('state-import-input')).not.toBeInTheDocument();
@@ -182,7 +187,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     );
     expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(6);
 
-    const themeBtn = screen.getByTestId('theme-toggle');
+    await user.click(screen.getByTestId('profile-menu-trigger'));
+    const profilePanel = screen.getByTestId('profile-menu-panel');
+    const themeBtn = within(profilePanel).getByTestId('theme-toggle');
     expect(themeBtn).toHaveTextContent('Sötét szalon');
     await user.click(themeBtn);
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
@@ -190,6 +197,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'dark-salon',
     );
     expect(themeBtn).toHaveTextContent('Meleg pergamen');
+    await user.keyboard('{Escape}');
 
     // Mark Bach BWV 582 as listened
     const bachCard = screen
@@ -255,13 +263,17 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const settingsBtn = screen.getByTestId('settings-toggle-btn');
-    expect(settingsBtn).toHaveAttribute('aria-expanded', 'false');
+    const profileTrigger = screen.getByTestId('profile-menu-trigger');
     expect(screen.queryByTestId('settings-drawer')).not.toBeInTheDocument();
 
-    // Open drawer
+    // Open ProfileMenu, then open SettingsDrawer
+    await user.click(profileTrigger);
+    const settingsBtn = within(screen.getByTestId('profile-menu-panel')).getByTestId(
+      'settings-toggle-btn',
+    );
+    expect(settingsBtn).toHaveAttribute('aria-expanded', 'false');
     await user.click(settingsBtn);
-    expect(settingsBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.queryByTestId('profile-menu-panel')).not.toBeInTheDocument();
     const drawer = screen.getByTestId('settings-drawer');
     expect(drawer).toHaveAttribute('role', 'dialog');
     expect(drawer).toHaveAttribute('aria-modal', 'true');
@@ -283,10 +295,10 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     // Close with Escape
     await user.keyboard('{Escape}');
     expect(screen.queryByTestId('settings-drawer')).not.toBeInTheDocument();
-    expect(settingsBtn).toHaveAttribute('aria-expanded', 'false');
 
-    // Reopen and verify curator mode stayed active, then close via settings-close-btn
-    await user.click(settingsBtn);
+    // Reopen via ProfileMenu and verify curator mode stayed active, then close via settings-close-btn
+    await user.click(profileTrigger);
+    await user.click(screen.getByTestId('settings-toggle-btn'));
     expect(screen.getByTestId('curator-mode-toggle')).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -316,7 +328,8 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       ),
     ).toBeInTheDocument();
 
-    // Open SettingsDrawer and verify local-only notice
+    // Open SettingsDrawer via ProfileMenu and verify local-only notice
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
     expect(
       screen.getByText(
@@ -395,6 +408,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       within(beethovenCard).getByTestId('work-card-listened-toggle'),
     );
 
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
 
     // 0a. Export works safely even when URL.createObjectURL is absent in jsdom
@@ -641,7 +655,8 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(salonShell).toHaveAttribute('aria-hidden', 'false');
     expect(salonShell).not.toHaveAttribute('inert');
 
-    // Open SettingsDrawer
+    // Open SettingsDrawer via ProfileMenu
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
     expect(salonShell).toHaveAttribute('aria-hidden', 'true');
     expect(salonShell).toHaveAttribute('inert');

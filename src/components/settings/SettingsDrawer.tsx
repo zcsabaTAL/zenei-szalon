@@ -59,6 +59,7 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
   const {
     state,
     activeProfile,
+    cloudUser,
     toggleCuratorMode,
     selectProfile,
     createCustomProfile,
@@ -341,6 +342,17 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
               Csak akkor érdemes váltani, ha többen használtok egy közös gépet
               vagy tabletet.
             </p>
+
+            {cloudUser && (
+              <p
+                data-testid="settings-cloud-profile-note"
+                className="settings-inline-note"
+              >
+                Bejelentkezve Google-fiókkal ({cloudUser.displayName}): a felhő
+                a bejelentkezéskor aktív profilod adatait szinkronizálja, más
+                helyi profilra váltáskor nem írja felül a felhős mentésedet.
+              </p>
+            )}
 
             <div className="salon-field">
               <label htmlFor={profileSelectId} className="salon-field__label">

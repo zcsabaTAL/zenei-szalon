@@ -156,6 +156,10 @@
 }
 
 :root {
+  /* Theme preview swatches */
+  --swatch-parchment: #F7F2E7;
+  --swatch-dark-salon: #161210;
+
   /* Ergonomics and accessibility */
   --tap-target-min: 44px;
 

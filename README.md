@@ -19,12 +19,12 @@ A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zen
 - **Szabad licencű portrégaléria és Wikipédia életrajzok (Wave 3):** Mind a 6 zeneszerző (6/6 közkincs festmény vagy archív fotó) és 9/11 előadó szabad licencű Wikimedia Commons portréval (összesen 15 helyben optimalizált kép a `public/portraits/` mappában, szerzői és licenc-attribúcióval), a fennmaradó 2 orgonaművész (Reitze Smits, David Goode) pedig tipográfiai monogram-medállal és automatikus hiba-fallbackkel jelenik meg. A zeneszerzői életrajzok, alkotói idővonalak, örökség-áttekintések, kulcsművek és az előadói pályamérföldkövek ellenőrzött angol és holland Wikipédia adatokra (CC BY-SA 4.0) épülnek.
 - **Irányított vizuális UX, lépés-hierarchia és egységes tegező hangnem (Wave 4-7):** A kezdőlapon kompakt, 3 lépéses használati sáv (*Így használd a Szalont*), 1 kattintásos portrés zeneszerző gyorsválasztó és alapértelmezetten összecsukott részletes szűrőpanel fogad, így az első műkártyák görgetés nélkül látszanak. A felső menü öt számozott nézetet kínál (`1. Művek`, `2. Hallgatóterem`, `3. Portrék és Fogalmak`, `4. Könyvtár`, `5. Hanglabor`), a *Közérthető magyarázat* gomb `BE`/`KI` állapotjelvényt kapott, a Hallgatóteremben `1. lépés`, `2. lépés` és `3. lépés` iránymutatások, a Tudástárban pedig fülhöz igazodó olvasási sáv segíti a tájékozódást barátságos, tegező stílusban.
 - **Kétrétegű nyelvezet:** A szerzői portrék, műelemzések, formatérképek és szakirodalmi összefoglalók párhuzamosan érhetők el *közérthető* és *zenetudományi* olvasatban.
-- **Eszközszintű meghallgatottság-követés:** A meghallgatott művek, lejátszási pozíciók, könyvjelzők és jegyzetek helyben, a böngésző `localStorage` tárhelyében maradnak, közös családi eszközön külön hallgatói profilokkal is kezelhetők.
+- **Eszközszintű meghallgatottság-követés és opcionális felhős Profil menü (Wave 8B):** Alapértelmezés szerint minden adat vendég módban, helyben (`localStorage`) marad, közös családi eszközön külön hallgatói profilokkal is. A jobb felső sarokban nyíló **Profil menüben** (`Profil`) egyetlen helyen találod az opcionális Google-bejelentkezést, a színválasztót (*Meleg pergamen* / *Sötét szalon*) és a *Beállítások* panelt. Google-belépéssel a meghallgatott műveid, lejátszási pozícióid, megjelenítési beállításaid és a Hanglabor-jelvényeid veszteségmentesen összefésülve szinkronizálódnak a privát Firebase Cloud Firestore (`/users/{uid}`, `zenei-szalon-csalad` projekt) tárhelyeddel.
 
 ### Tudatos határvonalak (Out-of-Scope)
 
-- Nincs szerveroldali adatbázis, regisztráció, felhős szinkronizáció vagy mesterségesintelligencia-alapú ajánlórendszer.
-- Az alkalmazás nem tárol és nem továbbít személyes adatokat külső szerverre.
+- Nincs nyilvános közösségi adatbázis, toplista, e-mail hírlevél vagy mesterségesintelligencia-alapú ajánlórendszer.
+- A Firestore-ba kizárólag a saját, `request.auth.uid == uid` szabályú privát `/users/{uid}` dokumentumod kerül (`firestore.rules` védelemmel), e-mail cím (`email` mező) tárolása nélkül.
 - A felvételek nem saját szerverről streamelt hangfájlok, hanem beágyazott YouTube-videók.
 
 ## 2. Repertoár (6 mestermű, 14 élőben ellenőrzött felvétel)
@@ -59,6 +59,7 @@ Az alkalmazás 6 teljes mesterművel és 14 hitelesített YouTube-felvétellel r
 - **Keretrendszer és nyelv:** React 19, TypeScript 5.7 (`tsc -b`)
 - **Build rendszer:** Vite 6 (`base: './'` beállítással a `vite.config.ts`-ben)
 - **Ikonkészlet:** `lucide-react`
+- **Opcionális felhős szinkron:** Firebase Web SDK v13 (Google Auth + Cloud Firestore `/users/{uid}`, szigorú `firestore.rules` védelemmel)
 - **Tesztelés:** Vitest 3 (`jsdom` környezet, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`)
 
 ### Napi parancsok
@@ -112,6 +113,6 @@ A projekt tartalmazza a kész `.github/workflows/deploy-pages.yml` munkafolyamat
 
 ## 7. Adattárolás és adatvédelem (`P1`)
 
-- **Helyi tárolás (`localStorage`):** A hallgatói profilok, meghallgatottként jelölt művek, utolsó lejátszási pozíciók, könyvjelzők, jegyzetek és egyéni kurátori időbélyegek kizárólag a böngészőben tárolódnak a `zenei-szalon:v1:state` kulcs alatt (amelyet a JSON export/import mentés is kezel). Az `5. Hanglabor` eszközszintű felfedezési haladása és feloldott jelvényei külön, a `zenei-szalon:v1:lab-progress` kulcs alatt maradnak meg helyben a böngészőben.
+- **Helyi tárolás (`localStorage`) és opcionális Google-felhő (`zenei-szalon-csalad`):** Vendég módban a hallgatói profilok, meghallgatottként jelölt művek, utolsó lejátszási pozíciók, könyvjelzők, jegyzetek és egyéni kurátori időbélyegek kizárólag a böngészőben tárolódnak a `zenei-szalon:v1:state` kulcs alatt (amelyet a JSON export/import mentés is kezel), az `5. Hanglabor` felfedezési haladása és feloldott jelvényei pedig a `zenei-szalon:v1:lab-progress` kulcs alatt. Ha a jobb felső **Profil menüben** bejelentkezel Google-fiókkal, a rendszer veszteségmentesen összefésüli és a saját privát Firestore dokumentumodba (`/users/{uid}`, `firestore.rules` által kényszerített 10 kulcsos séma, e-mail PII nélkül) menti a meghallgatott műveket, lejátszási pozíciókat, témát, közérthető réteg állapotát és Hanglabor-haladást.
 - **JSON export és import:** A Beállítások panelen a teljes helyi állapot egyetlen JSON fájlba exportálható biztonsági mentésként, majd egy másik böngészőben vagy eszközön visszaimportálható.
 - **YouTube-beágyazás (YouTube Premium támogatás) és fallback mód:** A videók a normál `https://www.youtube.com` tartományról töltődnek be (11 közvetlenül beágyazható és 3 jogtulajdonosi beágyazási korlátozású archív/kottás felvétel: Arrau Liszt, Rattle Brahms, Rattle Mahler), így a böngésződben aktív YouTube Premium-előfizetéses Google/Gmail munkamenettel (engedélyezett sütik mellett) reklámmentesen szól a zene. A 3 előre jelölt (`embedRestricted: true`) archív felvétel hiba-villanás nélkül azonnal az R3 tartalék panelen (`EmbedFallbackPanel`) nyílik meg időbélyeges közvetlen YouTube-hivatkozással és kézi szinkron-időzítővel (`ManualSyncTimer`), valamint bármely váratlan lejátszási hiba (például YouTube Error 101 vagy 150) esetén is automatikusan ugyanez a tartalék mód lép életbe egyéni videóhivatkozás megadási lehetőséggel.

@@ -1,0 +1,176 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Application: Zenei Szalon (family classical music and Sound Lab web app)
+// Firebase Project: zenei-szalon-csalad
+// Firestore Database: (default), Standard edition
+//
+// This security rules file enforces a single private top-level collection
+// and denies all other collections and subcollections by default.
+//
+// Collection: /users/{uid}
+// Document ID: {uid} (Firebase Auth UID of the authenticated owner)
+// Access: Strictly private to the authenticated owner for read, create,
+//         update, and delete. Never publicly readable or accessible to
+//         any other authenticated user.
+// PII Policy: Zero email PII is stored in Firestore ('email' key is
+//             explicitly forbidden as defense-in-depth).
+// Exact Allowed and Required Fields (10 keys total):
+//   - version: int (required, must equal 1 on create, immutable on update)
+//   - displayName: string (required, 1..60 characters)
+//   - photoURL: null or string (required key, if string <= 512 chars and
+//               must match ^https://.*)
+//   - theme: string (required, enum: 'parchment' or 'dark-salon')
+//   - showLaymanLayer: bool (required)
+//   - listenedWorkIds: list (required, <= 100 entries)
+//   - listenedRecordingIds: list (required, <= 200 entries)
+//   - playbackPositions: map (required, <= 100 entries; keys are recording
+//                        IDs, values are playback position objects)
+//   - labCompletedExperiments: list (required, <= 50 entries)
+//   - updatedAt: timestamp or ISO 8601 string (required; if string, 1..40
+//                chars matching strict ISO 8601 format; note that regex
+//                checks format only and not calendar date logic)
+//
+// Note on CEL limits: Firestore Security Rules v2 does not support
+// iterating over dynamic list elements or arbitrary map keys. Collection
+// size bounds are enforced here, and element-level sanitization is
+// enforced by the application storage layer.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated Firebase Auth user.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the target document ID.
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Validate that all required keys exist on the document map.
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that no extraneous keys exist on the document map.
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields are not modified on update.
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string type and inclusive character length bounds.
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate an HTTPS URL string with a maximum length bound.
+    function isValidHttpsUrl(url, maxLen) {
+      return url is string &&
+             url.size() <= maxLen &&
+             url.matches('^https://.*');
+    }
+
+    // Validate list type and maximum entry count.
+    function isValidList(listData, maxSize) {
+      return listData is list && listData.size() <= maxSize;
+    }
+
+    // Validate map type and maximum key-value entry count.
+    function isValidMapSize(mapData, maxSize) {
+      return mapData is map && mapData.size() <= maxSize;
+    }
+
+    // Validate strict ISO 8601 timestamp string format (1..40 chars).
+    // Validates format only; prefer Firestore timestamp values where possible.
+    function isValidIsoTimestampString(value) {
+      return value is string &&
+             value.size() >= 1 &&
+             value.size() <= 40 &&
+             value.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2})$');
+    }
+
+    // Validate updatedAt as either a native Firestore timestamp or ISO 8601 string.
+    function isValidUpdatedAt(value) {
+      return value is timestamp || isValidIsoTimestampString(value);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function userProfileFields() {
+      return [
+        'version',
+        'displayName',
+        'photoURL',
+        'theme',
+        'showLaymanLayer',
+        'listenedWorkIds',
+        'listenedRecordingIds',
+        'playbackPositions',
+        'labCompletedExperiments',
+        'updatedAt'
+      ];
+    }
+
+    function isValidUserProfile(data) {
+      return !('email' in data) &&
+             hasOnlyAllowedFields(data, userProfileFields()) &&
+             hasRequiredFields(data, userProfileFields()) &&
+             data.version is int &&
+             data.version == 1 &&
+             validStringLength(data.displayName, 1, 60) &&
+             (data.photoURL == null || isValidHttpsUrl(data.photoURL, 512)) &&
+             data.theme is string &&
+             data.theme in ['parchment', 'dark-salon'] &&
+             data.showLaymanLayer is bool &&
+             isValidList(data.listenedWorkIds, 100) &&
+             isValidList(data.listenedRecordingIds, 200) &&
+             isValidMapSize(data.playbackPositions, 100) &&
+             isValidList(data.labCompletedExperiments, 50) &&
+             isValidUpdatedAt(data.updatedAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Private per-user listener profile and Sound Lab progress.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid) &&
+                       isValidUserProfile(request.resource.data) &&
+                       request.resource.data.version == 1;
+
+      allow update: if isOwner(uid) &&
+                       isValidUserProfile(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['version']) &&
+                       request.resource.data.version == resource.data.version;
+
+      allow delete: if isOwner(uid);
+    }
+
+    // Default deny for all other top-level collections and subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

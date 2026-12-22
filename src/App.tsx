@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { CloudSyncAdapter } from './cloud/cloudService';
 import { CatalogView } from './components/catalog/CatalogView';
 import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
 import { SoundLabView } from './components/lab/SoundLabView';
@@ -15,6 +16,7 @@ import './styles/lab.css';
 
 export interface AppProps {
   readonly playerControllerFactory?: PlayerControllerFactory;
+  readonly cloudAdapter?: CloudSyncAdapter;
 }
 
 interface SalonWorkspaceProps {
@@ -59,9 +61,9 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
   );
 }
 
-export function App({ playerControllerFactory }: AppProps = {}) {
+export function App({ playerControllerFactory, cloudAdapter }: AppProps = {}) {
   return (
-    <SalonStateProvider>
+    <SalonStateProvider cloudAdapter={cloudAdapter}>
       <SalonWorkspace playerControllerFactory={playerControllerFactory} />
     </SalonStateProvider>
   );

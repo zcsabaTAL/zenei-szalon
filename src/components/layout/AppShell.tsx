@@ -14,7 +14,7 @@ export function AppShell({
 }: AppShellProps) {
   const { state } = useSalonState();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const settingsTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const profileTriggerRef = useRef<HTMLButtonElement | null>(null);
   const salonShellRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function AppShell({
   const handleCloseSettings = useCallback(() => {
     setIsSettingsOpen(false);
     requestAnimationFrame(() => {
-      settingsTriggerRef.current?.focus();
+      profileTriggerRef.current?.focus();
     });
   }, []);
 
@@ -62,7 +62,7 @@ export function AppShell({
         <TopSalonBar
           isSettingsOpen={isSettingsOpen}
           onToggleSettings={handleToggleSettings}
-          settingsTriggerRef={settingsTriggerRef}
+          profileTriggerRef={profileTriggerRef}
         />
 
         <main

@@ -300,7 +300,7 @@ export const FOUNDATIONS_CHORDS: readonly FoundationChordDef[] = [
     colorVar: 'var(--lab-teal)',
     notes: [
       { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
-      { name: 'Esz4', shortName: 'Esz', staffY: 100, freqHz: 311.13, accidental: '♭', isAltered: true },
+      { name: 'Esz4', shortName: 'Esz', staffY: 96, freqHz: 311.13, accidental: '♭', isAltered: true },
       { name: 'G4', shortName: 'G', staffY: 80, freqHz: 392.0, accidental: null, isAltered: false },
     ],
     freqsHz: [261.63, 311.13, 392.0],
@@ -316,8 +316,8 @@ export const FOUNDATIONS_CHORDS: readonly FoundationChordDef[] = [
     colorVar: 'var(--lab-terracotta)',
     notes: [
       { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
-      { name: 'Esz4', shortName: 'Esz', staffY: 100, freqHz: 311.13, accidental: '♭', isAltered: true },
-      { name: 'Gesz4', shortName: 'Gesz', staffY: 84, freqHz: 369.99, accidental: '♭', isAltered: true },
+      { name: 'Esz4', shortName: 'Esz', staffY: 96, freqHz: 311.13, accidental: '♭', isAltered: true },
+      { name: 'Gesz4', shortName: 'Gesz', staffY: 80, freqHz: 369.99, accidental: '♭', isAltered: true },
     ],
     freqsHz: [261.63, 311.13, 369.99],
     intervalHint:
@@ -334,7 +334,7 @@ export const FOUNDATIONS_CHORDS: readonly FoundationChordDef[] = [
       { name: 'C4', shortName: 'C', staffY: 112, freqHz: 261.63, accidental: null, isAltered: false },
       { name: 'E4', shortName: 'E', staffY: 96, freqHz: 329.63, accidental: null, isAltered: false },
       { name: 'G4', shortName: 'G', staffY: 80, freqHz: 392.0, accidental: null, isAltered: false },
-      { name: 'B4', shortName: 'B', staffY: 67, freqHz: 466.16, accidental: '♭', isAltered: true },
+      { name: 'B4', shortName: 'B', staffY: 64, freqHz: 466.16, accidental: '♭', isAltered: true },
     ],
     freqsHz: [261.63, 329.63, 392.0, 466.16],
     intervalHint:

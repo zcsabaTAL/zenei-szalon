@@ -8,8 +8,25 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { SALON_WORKS, getWorkById } from '../data/salonCatalog';
+import {
+  buildCloudUserProfileDoc,
+  mergeLocalAndCloudSalonData,
+  serializeCloudDocForDiff,
+  type CloudAuthUser,
+} from '../cloud/cloudMerge';
+import {
+  createNoopGuestCloudAdapter,
+  defaultCloudAdapter,
+  mapCloudErrorMessage,
+  type CloudSyncAdapter,
+} from '../cloud/cloudService';
 import type { LibraryShelfId } from '../data/librarySources';
+import { SALON_WORKS, getWorkById } from '../data/salonCatalog';
+import {
+  ALL_LAB_EXPERIMENTS,
+  LAB_PROGRESS_STORAGE_KEY,
+  type LabExperimentId,
+} from '../data/soundLabContent';
 import {
   addCustomProfile,
   clearCustomTimingOverride,
@@ -48,6 +65,13 @@ export type SalonView =
   | 'lab';
 export type SalonViewId = SalonView;
 
+export type CloudSyncStatus =
+  | 'guest'
+  | 'signing-in'
+  | 'syncing'
+  | 'synced'
+  | 'error';
+
 export type KnowledgePillarTab =
   | 'composers'
   | 'concepts'
@@ -79,6 +103,67 @@ export type ImportStateResult =
   | { readonly ok: true; readonly state: ListenerState }
   | { readonly ok: false; readonly error: string };
 
+const CLOUD_SAVE_DEBOUNCE_MS = 700;
+const VALID_LAB_EXPERIMENT_SET = new Set<string>(ALL_LAB_EXPERIMENTS);
+
+function resolveLabStorage(storage?: Storage | null): Storage | null {
+  if (storage !== undefined) {
+    return storage;
+  }
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function loadLabCompletedExperiments(
+  storage?: Storage | null,
+): ReadonlySet<LabExperimentId> {
+  const targetStorage = resolveLabStorage(storage);
+  if (!targetStorage) {
+    return new Set();
+  }
+  try {
+    const raw = targetStorage.getItem(LAB_PROGRESS_STORAGE_KEY);
+    if (!raw) {
+      return new Set();
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return new Set();
+    }
+    const valid = parsed.filter(
+      (item): item is LabExperimentId =>
+        typeof item === 'string' && VALID_LAB_EXPERIMENT_SET.has(item),
+    );
+    return new Set(valid);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveLabCompletedExperiments(
+  completed: ReadonlySet<LabExperimentId>,
+  storage?: Storage | null,
+): void {
+  const targetStorage = resolveLabStorage(storage);
+  if (!targetStorage) {
+    return;
+  }
+  try {
+    targetStorage.setItem(
+      LAB_PROGRESS_STORAGE_KEY,
+      JSON.stringify(Array.from(completed)),
+    );
+  } catch {
+    // Ignore storage quota or private-mode errors safely.
+  }
+}
+
 export interface SalonStateContextValue {
   readonly state: ListenerState;
   readonly activeProfile: ListenerProfile;
@@ -107,6 +192,14 @@ export interface SalonStateContextValue {
   readonly resetCustomVideo: (recordingId: string) => void;
   readonly exportStateJson: () => string;
   readonly importStateJsonText: (jsonText: string) => ImportStateResult;
+  readonly labCompletedExperiments: ReadonlySet<LabExperimentId>;
+  readonly completeLabExperiment: (expId: LabExperimentId) => void;
+  readonly cloudUser: CloudAuthUser | null;
+  readonly cloudStatus: CloudSyncStatus;
+  readonly cloudError: string | null;
+  readonly signInWithGoogle: () => Promise<void>;
+  readonly signOutFromCloud: () => Promise<void>;
+  readonly clearCloudError: () => void;
   readonly activeView: SalonViewId;
   readonly selectedWorkId: string;
   readonly selectedRecordingId: string | null;
@@ -136,6 +229,7 @@ const SalonStateContext = createContext<SalonStateContextValue | null>(null);
 export interface SalonStateProviderProps {
   readonly children: ReactNode;
   readonly storage?: Storage | null;
+  readonly cloudAdapter?: CloudSyncAdapter;
   readonly initialView?: SalonViewId;
   readonly initialWorkId?: string;
 }
@@ -143,6 +237,7 @@ export interface SalonStateProviderProps {
 export function SalonStateProvider({
   children,
   storage,
+  cloudAdapter,
   initialView = 'catalog',
   initialWorkId,
 }: SalonStateProviderProps) {
@@ -151,11 +246,44 @@ export function SalonStateProvider({
   const fallbackWorkId = defaultWork?.id ?? 'bach-bwv582';
   const fallbackRecordingId = defaultWork?.recordings[0]?.id ?? null;
 
+  const resolvedCloudAdapter = useMemo<CloudSyncAdapter>(() => {
+    if (cloudAdapter) {
+      return cloudAdapter;
+    }
+    if (import.meta.env.MODE === 'test') {
+      return createNoopGuestCloudAdapter();
+    }
+    return defaultCloudAdapter;
+  }, [cloudAdapter]);
+
   const [state, setState] = useState<ListenerState>(() =>
     loadListenerState(storage),
   );
   const stateRef = useRef<ListenerState>(state);
   stateRef.current = state;
+
+  const [labCompletedExperiments, setLabCompletedExperiments] = useState<
+    ReadonlySet<LabExperimentId>
+  >(() => loadLabCompletedExperiments(storage));
+  const labCompletedRef = useRef<ReadonlySet<LabExperimentId>>(
+    labCompletedExperiments,
+  );
+  labCompletedRef.current = labCompletedExperiments;
+
+  const [cloudUser, setCloudUser] = useState<CloudAuthUser | null>(null);
+  const cloudUserRef = useRef<CloudAuthUser | null>(null);
+  cloudUserRef.current = cloudUser;
+
+  const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus>('guest');
+  const [cloudError, setCloudError] = useState<string | null>(null);
+
+  const cloudHydratedUidRef = useRef<string | null>(null);
+  const cloudBoundProfileIdRef = useRef<string | null>(null);
+  const lastSyncedPayloadJsonRef = useRef<string | null>(null);
+  const hydrationGenerationRef = useRef<number>(0);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const skipNextDebouncedSaveRef = useRef<boolean>(false);
+  const isMountedRef = useRef<boolean>(true);
 
   const [activeView, setActiveView] = useState<SalonViewId>(initialView);
   const [selectedWorkId, setSelectedWorkId] = useState<string>(fallbackWorkId);
@@ -178,6 +306,214 @@ export function SalonStateProvider({
     }
   }, [state.theme]);
 
+  // Subscribe to Firebase Auth state and hydrate/merge private /users/{uid} doc safely.
+  useEffect(() => {
+    isMountedRef.current = true;
+    const unsubscribe = resolvedCloudAdapter.subscribeAuthState((user) => {
+      hydrationGenerationRef.current += 1;
+      const currentGen = hydrationGenerationRef.current;
+
+      if (saveTimerRef.current !== null) {
+        clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+
+      if (!user) {
+        cloudHydratedUidRef.current = null;
+        cloudBoundProfileIdRef.current = null;
+        lastSyncedPayloadJsonRef.current = null;
+        cloudUserRef.current = null;
+        setCloudUser(null);
+        setCloudStatus('guest');
+        return;
+      }
+
+      cloudHydratedUidRef.current = null;
+      cloudBoundProfileIdRef.current = null;
+      lastSyncedPayloadJsonRef.current = null;
+      cloudUserRef.current = user;
+      setCloudUser(user);
+      setCloudStatus('syncing');
+      setCloudError(null);
+
+      void (async () => {
+        try {
+          const cloudDoc = await resolvedCloudAdapter.loadUserProfile(user.uid);
+          if (
+            !isMountedRef.current ||
+            hydrationGenerationRef.current !== currentGen
+          ) {
+            return;
+          }
+
+          const merged = mergeLocalAndCloudSalonData(
+            stateRef.current,
+            Array.from(labCompletedRef.current),
+            cloudDoc,
+          );
+          const nextLabSet: ReadonlySet<LabExperimentId> = new Set(
+            merged.nextLabCompleted,
+          );
+          const boundProfileId = merged.nextState.activeProfileId;
+
+          stateRef.current = merged.nextState;
+          saveListenerState(merged.nextState, storage);
+          labCompletedRef.current = nextLabSet;
+          saveLabCompletedExperiments(nextLabSet, storage);
+
+          const docToSave = buildCloudUserProfileDoc(
+            merged.nextState,
+            merged.nextLabCompleted,
+            {
+              displayName: user.displayName,
+              photoURL: user.photoURL,
+            },
+            undefined,
+            boundProfileId,
+          );
+
+          skipNextDebouncedSaveRef.current = true;
+          cloudHydratedUidRef.current = user.uid;
+          cloudBoundProfileIdRef.current = boundProfileId;
+          lastSyncedPayloadJsonRef.current = serializeCloudDocForDiff(docToSave);
+          setState(merged.nextState);
+          setLabCompletedExperiments(nextLabSet);
+
+          await resolvedCloudAdapter.saveUserProfile(user.uid, docToSave);
+
+          if (
+            !isMountedRef.current ||
+            hydrationGenerationRef.current !== currentGen
+          ) {
+            return;
+          }
+          setCloudStatus('synced');
+        } catch (error) {
+          if (
+            !isMountedRef.current ||
+            hydrationGenerationRef.current !== currentGen
+          ) {
+            return;
+          }
+          lastSyncedPayloadJsonRef.current = null;
+          setCloudStatus('error');
+          setCloudError(mapCloudErrorMessage(error));
+        }
+      })();
+    });
+
+    return () => {
+      isMountedRef.current = false;
+      hydrationGenerationRef.current += 1;
+      if (saveTimerRef.current !== null) {
+        clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+      unsubscribe();
+    };
+  }, [resolvedCloudAdapter, storage]);
+
+  // Debounced cloud sync whenever bound profile, display preferences, or Sound Lab progress changes after hydration.
+  useEffect(() => {
+    const boundProfileId = cloudBoundProfileIdRef.current;
+    if (
+      !cloudUser ||
+      cloudHydratedUidRef.current !== cloudUser.uid ||
+      !boundProfileId
+    ) {
+      return;
+    }
+    if (skipNextDebouncedSaveRef.current) {
+      skipNextDebouncedSaveRef.current = false;
+      return;
+    }
+    if (!stateRef.current.profiles.some((p) => p.id === boundProfileId)) {
+      return;
+    }
+
+    const identity = {
+      displayName: cloudUser.displayName,
+      photoURL: cloudUser.photoURL,
+    };
+    const previewDoc = buildCloudUserProfileDoc(
+      stateRef.current,
+      Array.from(labCompletedRef.current),
+      identity,
+      undefined,
+      boundProfileId,
+    );
+    if (
+      serializeCloudDocForDiff(previewDoc) === lastSyncedPayloadJsonRef.current
+    ) {
+      return;
+    }
+
+    if (saveTimerRef.current !== null) {
+      clearTimeout(saveTimerRef.current);
+    }
+
+    const targetUid = cloudUser.uid;
+    const currentGen = hydrationGenerationRef.current;
+
+    saveTimerRef.current = setTimeout(() => {
+      saveTimerRef.current = null;
+      if (
+        !isMountedRef.current ||
+        cloudHydratedUidRef.current !== targetUid ||
+        cloudBoundProfileIdRef.current !== boundProfileId ||
+        hydrationGenerationRef.current !== currentGen ||
+        !stateRef.current.profiles.some((p) => p.id === boundProfileId)
+      ) {
+        return;
+      }
+
+      const docToSave = buildCloudUserProfileDoc(
+        stateRef.current,
+        Array.from(labCompletedRef.current),
+        identity,
+        undefined,
+        boundProfileId,
+      );
+      const nextDiffKey = serializeCloudDocForDiff(docToSave);
+      if (nextDiffKey === lastSyncedPayloadJsonRef.current) {
+        return;
+      }
+
+      setCloudStatus('syncing');
+
+      void resolvedCloudAdapter
+        .saveUserProfile(targetUid, docToSave)
+        .then(() => {
+          if (
+            isMountedRef.current &&
+            cloudHydratedUidRef.current === targetUid &&
+            hydrationGenerationRef.current === currentGen
+          ) {
+            lastSyncedPayloadJsonRef.current = nextDiffKey;
+            setCloudStatus('synced');
+            setCloudError(null);
+          }
+        })
+        .catch((error: unknown) => {
+          if (
+            isMountedRef.current &&
+            cloudHydratedUidRef.current === targetUid &&
+            hydrationGenerationRef.current === currentGen
+          ) {
+            setCloudStatus('error');
+            setCloudError(mapCloudErrorMessage(error));
+          }
+        });
+    }, CLOUD_SAVE_DEBOUNCE_MS);
+
+    return () => {
+      if (saveTimerRef.current !== null) {
+        clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+    };
+  }, [state, labCompletedExperiments, cloudUser, resolvedCloudAdapter]);
+
   const commitState = useCallback(
     (updater: (prev: ListenerState) => ListenerState): ListenerState => {
       const next = updater(stateRef.current);
@@ -188,6 +524,95 @@ export function SalonStateProvider({
     },
     [storage],
   );
+
+  const completeLabExperiment = useCallback(
+    (expId: LabExperimentId) => {
+      const prev = labCompletedRef.current;
+      if (prev.has(expId) || !VALID_LAB_EXPERIMENT_SET.has(expId)) {
+        return;
+      }
+      const next = new Set(prev);
+      next.add(expId);
+      labCompletedRef.current = next;
+      saveLabCompletedExperiments(next, storage);
+      setLabCompletedExperiments(next);
+    },
+    [storage],
+  );
+
+  const signInWithGoogle = useCallback(async () => {
+    setCloudError(null);
+    setCloudStatus('signing-in');
+    try {
+      await resolvedCloudAdapter.signInWithGoogle();
+    } catch (error) {
+      if (isMountedRef.current) {
+        setCloudStatus(cloudUserRef.current ? 'synced' : 'guest');
+        setCloudError(mapCloudErrorMessage(error));
+      }
+    }
+  }, [resolvedCloudAdapter]);
+
+  const signOutFromCloud = useCallback(async () => {
+    setCloudError(null);
+    const hadPendingSave = saveTimerRef.current !== null;
+    if (saveTimerRef.current !== null) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+
+    const currentUser = cloudUserRef.current;
+    const hydratedUid = cloudHydratedUidRef.current;
+    const boundProfileId = cloudBoundProfileIdRef.current;
+
+    // Invalidate any in-flight hydration or debounced save immediately before awaiting sign-out.
+    hydrationGenerationRef.current += 1;
+    cloudHydratedUidRef.current = null;
+    cloudBoundProfileIdRef.current = null;
+    lastSyncedPayloadJsonRef.current = null;
+
+    if (
+      hadPendingSave &&
+      currentUser &&
+      hydratedUid === currentUser.uid &&
+      boundProfileId &&
+      stateRef.current.profiles.some((p) => p.id === boundProfileId)
+    ) {
+      const flushDoc = buildCloudUserProfileDoc(
+        stateRef.current,
+        Array.from(labCompletedRef.current),
+        {
+          displayName: currentUser.displayName,
+          photoURL: currentUser.photoURL,
+        },
+        undefined,
+        boundProfileId,
+      );
+      try {
+        await resolvedCloudAdapter.saveUserProfile(currentUser.uid, flushDoc);
+      } catch {
+        // Never block sign-out if a final flush fails.
+      }
+    }
+
+    try {
+      await resolvedCloudAdapter.signOut();
+      if (isMountedRef.current) {
+        cloudUserRef.current = null;
+        setCloudUser(null);
+        setCloudStatus('guest');
+      }
+    } catch (error) {
+      if (isMountedRef.current) {
+        setCloudError(mapCloudErrorMessage(error));
+        setCloudStatus('error');
+      }
+    }
+  }, [resolvedCloudAdapter]);
+
+  const clearCloudError = useCallback(() => {
+    setCloudError(null);
+  }, []);
 
   const activeProfile = useMemo(() => getActiveProfile(state), [state]);
 
@@ -471,6 +896,14 @@ export function SalonStateProvider({
       resetCustomVideo,
       exportStateJson,
       importStateJsonText,
+      labCompletedExperiments,
+      completeLabExperiment,
+      cloudUser,
+      cloudStatus,
+      cloudError,
+      signInWithGoogle,
+      signOutFromCloud,
+      clearCloudError,
       activeView,
       selectedWorkId,
       selectedRecordingId,
@@ -516,6 +949,14 @@ export function SalonStateProvider({
       resetCustomVideo,
       exportStateJson,
       importStateJsonText,
+      labCompletedExperiments,
+      completeLabExperiment,
+      cloudUser,
+      cloudStatus,
+      cloudError,
+      signInWithGoogle,
+      signOutFromCloud,
+      clearCloudError,
       activeView,
       selectedWorkId,
       selectedRecordingId,

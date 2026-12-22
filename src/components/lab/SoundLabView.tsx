@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AudioWaveform } from 'lucide-react';
 import {
-  ALL_LAB_EXPERIMENTS,
   LAB_BADGES,
-  LAB_PROGRESS_STORAGE_KEY,
   type LabBadgeId,
   type LabExperimentId,
 } from '../../data/soundLabContent';
@@ -18,45 +16,6 @@ import { MelodyModalModule } from './MelodyModalModule';
 import { MythBusterCards } from './MythBusterCards';
 import { RhythmTempoModule } from './RhythmTempoModule';
 
-const VALID_EXPERIMENT_SET = new Set<string>(ALL_LAB_EXPERIMENTS);
-
-function loadCompletedExperiments(): ReadonlySet<LabExperimentId> {
-  if (typeof window === 'undefined') {
-    return new Set();
-  }
-  try {
-    const raw = window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY);
-    if (!raw) {
-      return new Set();
-    }
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return new Set();
-    }
-    const valid = parsed.filter(
-      (item): item is LabExperimentId =>
-        typeof item === 'string' && VALID_EXPERIMENT_SET.has(item),
-    );
-    return new Set(valid);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveCompletedExperiments(completed: ReadonlySet<LabExperimentId>): void {
-  if (typeof window === 'undefined') {
-    return;
-  }
-  try {
-    window.localStorage.setItem(
-      LAB_PROGRESS_STORAGE_KEY,
-      JSON.stringify(Array.from(completed)),
-    );
-  } catch {
-    // Ignore storage quota or private-mode errors safely.
-  }
-}
-
 function computeUnlockedBadges(
   completed: ReadonlySet<LabExperimentId>,
 ): ReadonlySet<LabBadgeId> {
@@ -70,10 +29,12 @@ function computeUnlockedBadges(
 }
 
 export function SoundLabView() {
-  const { openWorkInPlayer, requestPauseBackgroundPlayer } = useSalonState();
-  const [completedExperiments, setCompletedExperiments] = useState<
-    ReadonlySet<LabExperimentId>
-  >(() => loadCompletedExperiments());
+  const {
+    labCompletedExperiments: completedExperiments,
+    completeLabExperiment,
+    openWorkInPlayer,
+    requestPauseBackgroundPlayer,
+  } = useSalonState();
   const completedRef = useRef<ReadonlySet<LabExperimentId>>(completedExperiments);
   completedRef.current = completedExperiments;
 
@@ -106,31 +67,33 @@ export function SoundLabView() {
     requestPauseBackgroundPlayer();
   }, [requestPauseBackgroundPlayer]);
 
-  const handleCompleteExperiment = useCallback((expId: LabExperimentId) => {
-    const prev = completedRef.current;
-    if (prev.has(expId)) {
-      return;
-    }
-
-    const next = new Set(prev);
-    next.add(expId);
-    completedRef.current = next;
-    setCompletedExperiments(next);
-    saveCompletedExperiments(next);
-
-    const prevBadges = computeUnlockedBadges(prev);
-    const nextBadges = computeUnlockedBadges(next);
-    let newlyUnlockedLabel: string | null = null;
-    for (const badge of LAB_BADGES) {
-      if (nextBadges.has(badge.id) && !prevBadges.has(badge.id)) {
-        newlyUnlockedLabel = badge.label;
+  const handleCompleteExperiment = useCallback(
+    (expId: LabExperimentId) => {
+      const prev = completedRef.current;
+      if (prev.has(expId)) {
+        return;
       }
-    }
-    if (newlyUnlockedLabel) {
-      setBadgeAnnouncement(`Új jelvény feloldva: ${newlyUnlockedLabel}!`);
-      labAudioEngine.playFeedbackChime('badge');
-    }
-  }, []);
+
+      const next = new Set(prev);
+      next.add(expId);
+      completedRef.current = next;
+      completeLabExperiment(expId);
+
+      const prevBadges = computeUnlockedBadges(prev);
+      const nextBadges = computeUnlockedBadges(next);
+      let newlyUnlockedLabel: string | null = null;
+      for (const badge of LAB_BADGES) {
+        if (nextBadges.has(badge.id) && !prevBadges.has(badge.id)) {
+          newlyUnlockedLabel = badge.label;
+        }
+      }
+      if (newlyUnlockedLabel) {
+        setBadgeAnnouncement(`Új jelvény feloldva: ${newlyUnlockedLabel}!`);
+        labAudioEngine.playFeedbackChime('badge');
+      }
+    },
+    [completeLabExperiment],
+  );
 
   const handleJumpToSection = useCallback((sectionId: string) => {
     if (typeof document === 'undefined') {

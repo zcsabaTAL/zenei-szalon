@@ -448,8 +448,9 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       'parchment',
     );
 
-    // Enable layman layer and dark-salon theme
+    // Enable layman layer and dark-salon theme (via ProfileMenu)
     await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('theme-toggle'));
 
     expect(screen.getAllByTestId('layman-callout').length).toBeGreaterThan(0);
@@ -486,7 +487,8 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       screen.queryByTestId('curator-calibrator-panel'),
     ).not.toBeInTheDocument();
 
-    // Open SettingsDrawer, select 'edesapa' profile, enable curator mode, and close
+    // Open SettingsDrawer via ProfileMenu, select 'edesapa' profile, enable curator mode, and close
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
     expect(screen.getByTestId('settings-drawer')).toBeInTheDocument();
 
@@ -518,7 +520,8 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       { sectionId: 'bwv582-fuga', startSec: 470, endSec: 761 },
     ]);
 
-    // Reopen SettingsDrawer and export current state JSON by capturing the generated Blob
+    // Reopen SettingsDrawer via ProfileMenu and export current state JSON by capturing the generated Blob
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
 
     let capturedBlob: Blob | null = null;
