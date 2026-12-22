@@ -127,6 +127,27 @@
   color: var(--text-on-accent);
 }
 
+.knowledge-usage-cue {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-brass);
+  background-color: var(--accent-brass-soft);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.knowledge-usage-cue__icon {
+  color: var(--accent-brass);
+  flex-shrink: 0;
+}
+
 .knowledge-tabpanel {
   display: flex;
   flex-direction: column;

@@ -86,7 +86,7 @@ export function PlayerView({
           }
         >
           <Network size={18} aria-hidden="true" />
-          <span>Tudásgráf és források</span>
+          <span>Portrék és Tudástár</span>
         </button>
       </div>
 
@@ -169,18 +169,27 @@ export function PlayerView({
 
       <div className="player-layout">
         <div className="player-layout__primary">
-          <YoutubeEmbedStage
-            stageContainerRef={stageContainerRef}
-            recording={activeRecording}
-            workTitle={work.title}
-            composerName={composer?.fullName ?? ''}
-            snapshot={snapshot}
-            effectiveDurationSec={effectiveDurationSec}
-            onTogglePlay={togglePlay}
-            onSeek={seekTo}
-            onSaveCustomVideo={saveCustomVideoUrl}
-            onResetCustomVideo={resetCustomVideoUrl}
-          />
+          <div className="player-stage-group">
+            <p data-testid="player-step-1-cue" className="player-step-cue">
+              <span className="player-step-cue__badge">1. lépés</span>
+              <span className="player-step-cue__text">
+                Indítsa el a lejátszást a videón, vagy az alatta lévő gombbal
+              </span>
+            </p>
+
+            <YoutubeEmbedStage
+              stageContainerRef={stageContainerRef}
+              recording={activeRecording}
+              workTitle={work.title}
+              composerName={composer?.fullName ?? ''}
+              snapshot={snapshot}
+              effectiveDurationSec={effectiveDurationSec}
+              onTogglePlay={togglePlay}
+              onSeek={seekTo}
+              onSaveCustomVideo={saveCustomVideoUrl}
+              onResetCustomVideo={resetCustomVideoUrl}
+            />
+          </div>
 
           <FormMapTimeline
             formalSections={work.formalSections}

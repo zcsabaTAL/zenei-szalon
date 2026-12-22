@@ -576,4 +576,44 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       screen.queryByTestId('custom-video-url-feedback'),
     ).not.toBeInTheDocument();
   });
+
+  it('Wave 4: a Hallgatóterem megjeleníti az 1., 2. és 3. lépés útmutatóit és az előadóváltó egyértelmű feliratait', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'beethoven-sym7');
+
+    const step1 = screen.getByTestId('player-step-1-cue');
+    expect(step1).toHaveTextContent('1. lépés');
+    expect(step1).toHaveTextContent(
+      'Indítsa el a lejátszást a videón, vagy az alatta lévő gombbal',
+    );
+
+    const step2 = screen.getByTestId('player-step-2-cue');
+    expect(step2).toHaveTextContent('2. lépés');
+    expect(step2).toHaveTextContent(
+      'Kattintson bármelyik tételre vagy szakaszra az azonnali ugráshoz',
+    );
+
+    const step3 = screen.getByTestId('player-step-3-cue');
+    expect(step3).toHaveTextContent('3. lépés');
+    expect(step3).toHaveTextContent(
+      'Válasszon másik előadót az összehasonlításhoz: a zene ugyanott folytatódik',
+    );
+
+    const recordingOptions = screen.getAllByTestId('recording-option');
+    expect(recordingOptions[0]).toHaveTextContent('Jelenleg ez szól');
+    expect(recordingOptions[1]).toHaveTextContent(
+      'Hallgatás ezzel az előadóval',
+    );
+
+    // Switching recording swaps the everyday labels cleanly
+    await user.click(recordingOptions[1]!);
+    expect(recordingOptions[1]).toHaveTextContent('Jelenleg ez szól');
+    expect(recordingOptions[0]).toHaveTextContent(
+      'Hallgatás ezzel az előadóval',
+    );
+  });
 });

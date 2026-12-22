@@ -1,4 +1,11 @@
-import { BookOpen, CheckCircle2, Circle, Disc3, Play } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Circle,
+  Disc3,
+  Play,
+} from 'lucide-react';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -122,8 +129,9 @@ export function WorkCard({ work }: WorkCardProps) {
           className="salon-btn salon-btn--primary work-card__open-btn"
           onClick={() => openWorkInPlayer(work.id)}
         >
-          <Play size={18} aria-hidden="true" />
-          <span>Megnyitás a Hallgatóteremben</span>
+          <Play size={19} aria-hidden="true" />
+          <span>Hallgatás és elemzés indítása</span>
+          <ArrowRight size={18} aria-hidden="true" />
         </button>
 
         <button

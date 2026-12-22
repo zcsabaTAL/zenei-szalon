@@ -31,15 +31,27 @@ export function FormMapTimeline({
       aria-label="Formai térkép és szakasznavigáció"
     >
       <div className="form-map__header">
-        <div>
-          <span className="salon-kicker">Formai térkép</span>
-          <h3 className="form-map__title">
-            Tételek és szerkezeti szakaszok ({formalSections.length})
-          </h3>
+        <div className="form-map__header-top">
+          <div>
+            <span className="salon-kicker">Formai térkép</span>
+            <h3 className="form-map__title">
+              Tételek és szerkezeti szakaszok ({formalSections.length})
+            </h3>
+          </div>
+          <span className="form-map__progress-label tabular-nums">
+            Összesített haladás: {Math.round(sectionSync.overallProgressRatio * 100)}%
+          </span>
         </div>
-        <span className="form-map__progress-label tabular-nums">
-          Összesített haladás: {Math.round(sectionSync.overallProgressRatio * 100)}%
-        </span>
+
+        <p
+          data-testid="player-step-2-cue"
+          className="player-step-cue player-step-cue--inline"
+        >
+          <span className="player-step-cue__badge">2. lépés</span>
+          <span className="player-step-cue__text">
+            Kattintson bármelyik tételre vagy szakaszra az azonnali ugráshoz
+          </span>
+        </p>
       </div>
 
       <div className="form-map__pills" role="group" aria-label="Formai szakaszok">

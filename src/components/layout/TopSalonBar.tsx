@@ -62,7 +62,7 @@ export function TopSalonBar({
             onClick={openCatalog}
           >
             <Library size={18} aria-hidden="true" />
-            <span>Műtár és Katalógus</span>
+            <span>1. Művek</span>
           </button>
 
           <button
@@ -74,7 +74,7 @@ export function TopSalonBar({
             onClick={() => openWorkInPlayer(selectedWorkId)}
           >
             <Headphones size={18} aria-hidden="true" />
-            <span>Hallgatóterem</span>
+            <span>2. Hallgatóterem</span>
           </button>
 
           <button
@@ -86,7 +86,7 @@ export function TopSalonBar({
             onClick={() => openKnowledgeGraph()}
           >
             <Network size={18} aria-hidden="true" />
-            <span>Tudásgráf és Szakirodalom</span>
+            <span>3. Portrék és Tudástár</span>
           </button>
         </nav>
 
@@ -100,7 +100,10 @@ export function TopSalonBar({
             onClick={toggleShowLaymanLayer}
           >
             <BookOpen size={18} aria-hidden="true" />
-            <span>Közérthető réteg</span>
+            <span>Közérthető magyarázat</span>
+            <span className="salon-toggle-pill">
+              {state.showLaymanLayer ? 'BE' : 'KI'}
+            </span>
           </button>
 
           <button

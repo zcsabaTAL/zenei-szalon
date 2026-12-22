@@ -81,6 +81,12 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(6);
 
+    // Open advanced filters (collapsed by default in Wave 4)
+    expect(
+      screen.queryByTestId('catalog-search-input'),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
+
     // Check exact option texts on listened-status filter
     const listenedSelect = screen.getByTestId(
       'filter-listened-status',
@@ -203,7 +209,8 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       within(bachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
 
-    // Filter by listened / unlistened
+    // Open advanced filters and filter by listened / unlistened
+    await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
     await user.selectOptions(
       screen.getByTestId('filter-listened-status'),
       'listened',
@@ -702,5 +709,123 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
       'Doborján',
     );
+  });
+
+  it('Wave 4: számozott fő navigáció, BE/KI jelvény, 3 lépéses útmutató, portrés gyorsválasztó (csak szűr) és összecsukható részletes szűrők', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // 1. Numbered top navigation labels and layman toggle BE/KI pill
+    expect(screen.getByTestId('nav-catalog')).toHaveTextContent('1. Művek');
+    expect(screen.getByTestId('nav-player')).toHaveTextContent(
+      '2. Hallgatóterem',
+    );
+    expect(screen.getByTestId('nav-knowledge-graph')).toHaveTextContent(
+      '3. Portrék és Tudástár',
+    );
+
+    const laymanToggle = screen.getByTestId('layman-layer-toggle');
+    expect(laymanToggle).toHaveTextContent('Közérthető magyarázat');
+    expect(laymanToggle).toHaveTextContent('KI');
+    await user.click(laymanToggle);
+    expect(laymanToggle).toHaveTextContent('BE');
+    await user.click(laymanToggle);
+    expect(laymanToggle).toHaveTextContent('KI');
+
+    // 2. Always-visible 3-step how-to guide (<ol> with 3 items)
+    const howToGuide = screen.getByTestId('salon-how-to-guide');
+    expect(howToGuide).toHaveTextContent('Így használja a Szalont');
+    const stepList = within(howToGuide).getByRole('list');
+    expect(stepList.tagName).toBe('OL');
+    expect(within(stepList).getAllByRole('listitem')).toHaveLength(3);
+    expect(howToGuide).toHaveTextContent('Válasszon egy művet');
+    expect(howToGuide).toHaveTextContent('Hallgatás és elemzés indítása');
+    expect(howToGuide).toHaveTextContent('Indítsa el a felvételt');
+    expect(howToGuide).toHaveTextContent('Kövesse az élő elemzést');
+
+    // 3. Portrait quick-filter has "Összes mű (6)" + 6 composer portrait buttons
+    const quickFilter = screen.getByTestId('composer-quick-filter');
+    const allBtn = within(quickFilter).getByTestId('composer-quick-filter-all');
+    expect(allBtn).toHaveTextContent('Összes mű (6)');
+    expect(allBtn).toHaveAttribute('aria-pressed', 'true');
+
+    const composerBtns = within(quickFilter).getAllByTestId(
+      'composer-quick-filter-btn',
+    );
+    expect(composerBtns).toHaveLength(6);
+
+    // Advanced filter bar is collapsed by default
+    const filtersToggle = screen.getByTestId('catalog-filters-toggle-btn');
+    expect(filtersToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(filtersToggle).toHaveAttribute(
+      'aria-controls',
+      'catalog-advanced-filters',
+    );
+    expect(
+      screen.queryByTestId('catalog-search-input'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId('catalog-quick-reset-btn'),
+    ).not.toBeInTheDocument();
+
+    // Clicking Liszt quick-filter ONLY filters (1 / 6 mű) and does NOT open PlayerView
+    const lisztBtn = composerBtns.find(
+      (btn) => btn.getAttribute('data-composer-id') === 'liszt',
+    );
+    expect(lisztBtn).toBeDefined();
+    expect(lisztBtn).toHaveTextContent('Liszt Ferenc');
+    expect(within(lisztBtn!).getByRole('img')).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/liszt.jpg'),
+    );
+
+    await user.click(lisztBtn!);
+    expect(screen.queryByTestId('player-view')).not.toBeInTheDocument();
+    expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
+    expect(lisztBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(allBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '1 / 6 mű',
+    );
+    expect(screen.getAllByTestId('work-card')).toHaveLength(1);
+    expect(screen.getByTestId('work-card-title')).toHaveTextContent(
+      'h-moll zongoraszonáta, S. 178',
+    );
+    expect(screen.getByTestId('catalog-active-filters-badge')).toHaveTextContent(
+      '1 aktív szűrő',
+    );
+    expect(screen.getByTestId('catalog-quick-reset-btn')).toBeInTheDocument();
+
+    // Clicking the active Liszt button again restores 6 / 6 mű
+    await user.click(lisztBtn!);
+    expect(lisztBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(allBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '6 / 6 mű',
+    );
+    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
+
+    // Filter to Bach, then restore via "Összes mű (6)"
+    const bachBtn = composerBtns.find(
+      (btn) => btn.getAttribute('data-composer-id') === 'bach',
+    )!;
+    await user.click(bachBtn);
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '1 / 6 mű',
+    );
+    await user.click(allBtn);
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '6 / 6 mű',
+    );
+
+    // Expand advanced filters via toggle button
+    await user.click(filtersToggle);
+    expect(filtersToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('catalog-search-input')).toBeInTheDocument();
+    expect(screen.getByTestId('filter-composer')).toBeInTheDocument();
+
+    // WorkCard primary CTA uses clear action-oriented wording
+    const openBtns = screen.getAllByTestId('work-card-open-btn');
+    expect(openBtns[0]).toHaveTextContent('Hallgatás és elemzés indítása');
   });
 });

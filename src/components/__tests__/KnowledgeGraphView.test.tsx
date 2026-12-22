@@ -681,4 +681,23 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       expect.stringContaining('portraits/vasily-petrenko.jpg'),
     );
   });
+
+  it('Wave 4: a Tudástár irányított olvasási sávja (knowledge-usage-cue) fülváltásra dinamikusan frissül', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    const usageCue = screen.getByTestId('knowledge-usage-cue');
+    expect(usageCue).toHaveTextContent('zeneszerzőt');
+
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    expect(usageCue).toHaveTextContent('zenei fogalmat');
+
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+    expect(usageCue).toHaveTextContent('karmestert');
+
+    await user.click(screen.getByTestId('pillar-tab-literature'));
+    expect(usageCue).toHaveTextContent('szakirodalmi kártyák');
+  });
 });

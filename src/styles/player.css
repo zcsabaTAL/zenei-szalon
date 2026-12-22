@@ -187,6 +187,53 @@
   min-width: 0;
 }
 
+.player-stage-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Numbered step cues in PlayerView, FormMapTimeline, and InterpretationLab */
+.player-step-cue {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-brass);
+  background-color: var(--accent-brass-soft);
+  color: var(--text-primary);
+}
+
+.player-step-cue--inline {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.player-step-cue__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-brass);
+  color: var(--text-on-accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.player-step-cue__text {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
 /* YouTube embed stage */
 .youtube-stage {
   display: flex;
@@ -440,6 +487,12 @@
 }
 
 .form-map__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-map__header-top {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;

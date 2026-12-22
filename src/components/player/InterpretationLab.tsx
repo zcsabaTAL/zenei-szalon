@@ -65,6 +65,16 @@ export function InterpretationLab({
         >
           Előadások összehasonlítása ({recordings.length} felvétel)
         </h3>
+        <p
+          data-testid="player-step-3-cue"
+          className="player-step-cue player-step-cue--inline"
+        >
+          <span className="player-step-cue__badge">3. lépés</span>
+          <span className="player-step-cue__text">
+            Válasszon másik előadót az összehasonlításhoz: a zene ugyanott
+            folytatódik
+          </span>
+        </p>
       </header>
 
       <div
@@ -164,7 +174,9 @@ export function InterpretationLab({
                 >
                   <Disc3 size={16} aria-hidden="true" />
                   <span>
-                    {isActive ? 'Aktív felvétel' : 'Átváltás szinkronnal'}
+                    {isActive
+                      ? 'Jelenleg ez szól'
+                      : 'Hallgatás ezzel az előadóval'}
                   </span>
                 </button>
 

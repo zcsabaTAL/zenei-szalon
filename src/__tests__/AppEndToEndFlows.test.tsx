@@ -166,7 +166,8 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       within(bachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
 
-    // 2. Filter by "Meg nem hallgatott" (unlistened) -> 2 remaining works
+    // 2. Open advanced filters and filter by "Meg nem hallgatott" (unlistened) -> 5 remaining works
+    await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
     const statusFilter = screen.getByTestId(
       'filter-listened-status',
     ) as HTMLSelectElement;
