@@ -71,7 +71,7 @@ export function InterpretationLab({
         >
           <span className="player-step-cue__badge">3. lépés</span>
           <span className="player-step-cue__text">
-            Válasszon másik előadót az összehasonlításhoz: a zene ugyanott
+            Válassz másik előadót az összehasonlításhoz: a zene ugyanott
             folytatódik
           </span>
         </p>

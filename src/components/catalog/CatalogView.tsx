@@ -80,7 +80,7 @@ export function CatalogView() {
         aria-labelledby="salon-how-to-heading"
       >
         <h2 id="salon-how-to-heading" className="salon-how-to-guide__heading">
-          Így használja a Szalont
+          Így használd a Szalont
         </h2>
         <ol className="salon-how-to-guide__steps">
           <li className="salon-how-to-guide__step">
@@ -92,10 +92,10 @@ export function CatalogView() {
             </span>
             <div className="salon-how-to-guide__body">
               <strong className="salon-how-to-guide__step-title">
-                Válasszon egy művet
+                Válassz egy művet
               </strong>
               <p className="salon-how-to-guide__step-desc">
-                Kattintson alább egy zeneszerző portréjára, vagy a műkártya
+                Kattints alább egy zeneszerző portréjára, vagy a műkártya
                 „Hallgatás és elemzés indítása” gombjára.
               </p>
             </div>
@@ -109,10 +109,10 @@ export function CatalogView() {
             </span>
             <div className="salon-how-to-guide__body">
               <strong className="salon-how-to-guide__step-title">
-                Indítsa el a felvételt
+                Indítsd el a felvételt
               </strong>
               <p className="salon-how-to-guide__step-desc">
-                A Hallgatóteremben nyomja meg a lejátszást, és hallgassa végig a
+                A Hallgatóteremben nyomd meg a lejátszást, és hallgasd végig a
                 művet.
               </p>
             </div>
@@ -126,11 +126,11 @@ export function CatalogView() {
             </span>
             <div className="salon-how-to-guide__body">
               <strong className="salon-how-to-guide__step-title">
-                Kövesse az élő elemzést
+                Kövesd az élő elemzést
               </strong>
               <p className="salon-how-to-guide__step-desc">
-                A zenével együtt frissül a magyarázat, és bármikor válthat másik
-                előadóra.
+                A zenével együtt frissül a magyarázat, és bármikor válthatsz
+                másik előadóra.
               </p>
             </div>
           </li>
@@ -267,7 +267,7 @@ export function CatalogView() {
             Nincs a szűrési feltételeknek megfelelő zenemű
           </h3>
           <p className="catalog-empty-state__desc">
-            Próbáljon tágabb keresőszót választani, vagy állítsa vissza a
+            Próbálj tágabb keresőszót választani, vagy állítsd vissza a
             kombinált szűrőket az alapértelmezett nézethez.
           </p>
           <button

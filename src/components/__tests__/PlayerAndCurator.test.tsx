@@ -139,6 +139,13 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(screen.getByTestId('player-total-duration')).toHaveTextContent(
       '12:41',
     );
+    const directYoutubeLink = screen.getByTestId('youtube-open-direct-link');
+    expect(directYoutubeLink).toHaveTextContent('Megnyitás a YouTube-on');
+    expect(directYoutubeLink).toHaveAttribute('target', '_blank');
+    expect(directYoutubeLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(directYoutubeLink.getAttribute('href')).toContain(
+      'https://www.youtube.com/watch?v=zzBXZ__LN_M',
+    );
     expect(screen.getByTestId('youtube-search-more-link')).toHaveAttribute(
       'target',
       '_blank',
@@ -176,6 +183,9 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(screen.getByTestId('player-current-time')).toHaveTextContent(
       '07:26',
     );
+    expect(
+      screen.getByTestId('youtube-open-direct-link').getAttribute('href'),
+    ).toBe('https://www.youtube.com/watch?v=zzBXZ__LN_M&t=446s');
     expect(pills[1]).toHaveAttribute('data-active', 'true');
     expect(pills[1]).toHaveAttribute('aria-current', 'step');
     expect(pills[0]).toHaveAttribute('data-active', 'false');
@@ -588,19 +598,19 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     const step1 = screen.getByTestId('player-step-1-cue');
     expect(step1).toHaveTextContent('1. lépés');
     expect(step1).toHaveTextContent(
-      'Indítsa el a lejátszást a videón, vagy az alatta lévő gombbal',
+      'Indítsd el a lejátszást a videón, vagy az alatta lévő gombbal',
     );
 
     const step2 = screen.getByTestId('player-step-2-cue');
     expect(step2).toHaveTextContent('2. lépés');
     expect(step2).toHaveTextContent(
-      'Kattintson bármelyik tételre vagy szakaszra az azonnali ugráshoz',
+      'Kattints bármelyik tételre vagy szakaszra az azonnali ugráshoz',
     );
 
     const step3 = screen.getByTestId('player-step-3-cue');
     expect(step3).toHaveTextContent('3. lépés');
     expect(step3).toHaveTextContent(
-      'Válasszon másik előadót az összehasonlításhoz: a zene ugyanott folytatódik',
+      'Válassz másik előadót az összehasonlításhoz: a zene ugyanott folytatódik',
     );
 
     const recordingOptions = screen.getAllByTestId('recording-option');

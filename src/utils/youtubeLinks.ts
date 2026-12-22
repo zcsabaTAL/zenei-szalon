@@ -110,7 +110,7 @@ export function buildYoutubeEmbedUrl(
     throw new Error(`Invalid YouTube video ID: ${videoId}`);
   }
 
-  const url = new URL(`https://www.youtube-nocookie.com/embed/${safeId}`);
+  const url = new URL(`https://www.youtube.com/embed/${safeId}`);
   url.searchParams.set('rel', '0');
   url.searchParams.set('modestbranding', '1');
   url.searchParams.set('playsinline', '1');

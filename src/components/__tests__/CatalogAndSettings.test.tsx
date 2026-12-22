@@ -265,6 +265,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const drawer = screen.getByTestId('settings-drawer');
     expect(drawer).toHaveAttribute('role', 'dialog');
     expect(drawer).toHaveAttribute('aria-modal', 'true');
+    const premiumInfo = within(drawer).getByTestId('youtube-premium-info');
+    expect(premiumInfo).toHaveTextContent(
+      'Reklámmentes hallgatás (YouTube Premium)',
+    );
+    expect(premiumInfo).toHaveTextContent('youtube.com');
 
     // Toggle curator mode inside drawer
     const curatorToggle = screen.getByTestId('curator-mode-toggle');
@@ -734,14 +739,14 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
 
     // 2. Always-visible 3-step how-to guide (<ol> with 3 items)
     const howToGuide = screen.getByTestId('salon-how-to-guide');
-    expect(howToGuide).toHaveTextContent('Így használja a Szalont');
+    expect(howToGuide).toHaveTextContent('Így használd a Szalont');
     const stepList = within(howToGuide).getByRole('list');
     expect(stepList.tagName).toBe('OL');
     expect(within(stepList).getAllByRole('listitem')).toHaveLength(3);
-    expect(howToGuide).toHaveTextContent('Válasszon egy művet');
+    expect(howToGuide).toHaveTextContent('Válassz egy művet');
     expect(howToGuide).toHaveTextContent('Hallgatás és elemzés indítása');
-    expect(howToGuide).toHaveTextContent('Indítsa el a felvételt');
-    expect(howToGuide).toHaveTextContent('Kövesse az élő elemzést');
+    expect(howToGuide).toHaveTextContent('Indítsd el a felvételt');
+    expect(howToGuide).toHaveTextContent('Kövesd az élő elemzést');
 
     // 3. Portrait quick-filter has "Összes mű (6)" + 6 composer portrait buttons
     const quickFilter = screen.getByTestId('composer-quick-filter');

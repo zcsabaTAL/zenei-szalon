@@ -33,6 +33,25 @@
   min-height: 60vh;
 }
 
+.salon-main--with-mini-player {
+  padding-bottom: 7.5rem;
+}
+
+.salon-main--with-mini-player + .salon-footer {
+  margin-top: 0;
+  padding-bottom: 6.5rem;
+}
+
+@media (max-width: 720px) {
+  .salon-main--with-mini-player {
+    padding-bottom: 10rem;
+  }
+
+  .salon-main--with-mini-player + .salon-footer {
+    padding-bottom: 9.5rem;
+  }
+}
+
 .salon-footer {
   margin-top: var(--space-12);
   padding-top: var(--space-6);

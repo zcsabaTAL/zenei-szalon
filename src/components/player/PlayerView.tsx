@@ -1,4 +1,12 @@
-import { ArrowLeft, CheckCircle2, Network } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Headphones,
+  Network,
+  Pause,
+  Play,
+} from 'lucide-react';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -8,6 +16,7 @@ import { useSynchronizedPlayer } from '../../hooks/useSynchronizedPlayer';
 import type { PlayerControllerFactory } from '../../services/youtubePlayerAdapter';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
+import { formatTime } from '../../utils/formatTime';
 import { ActiveSectionCard } from './ActiveSectionCard';
 import { CuratorCalibratorPanel } from './CuratorCalibratorPanel';
 import { FormMapTimeline } from './FormMapTimeline';
@@ -18,11 +27,13 @@ import { PortraitAvatar } from '../common/PortraitAvatar';
 
 export interface PlayerViewProps {
   readonly work: MusicalWork;
+  readonly isVisible?: boolean;
   readonly playerControllerFactory?: PlayerControllerFactory;
 }
 
 export function PlayerView({
   work,
+  isVisible = true,
   playerControllerFactory,
 }: PlayerViewProps) {
   const {
@@ -31,8 +42,28 @@ export function PlayerView({
     isRecordingListened,
     toggleRecordingListened,
     openCatalog,
+    openWorkInPlayer,
     openKnowledgeGraph,
   } = useSalonState();
+
+  const playerSectionRef = useRef<HTMLElement | null>(null);
+  const backToCatalogBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const sectionElement = playerSectionRef.current;
+    if (!sectionElement) {
+      return;
+    }
+    const isBackground = !isVisible;
+    if ('inert' in sectionElement) {
+      (sectionElement as HTMLElement & { inert: boolean }).inert = isBackground;
+    }
+    if (isBackground) {
+      sectionElement.setAttribute('inert', '');
+    } else {
+      sectionElement.removeAttribute('inert');
+    }
+  }, [isVisible]);
 
   const {
     activeRecording,
@@ -57,15 +88,26 @@ export function PlayerView({
 
   const composer = getComposerById(work.composerId);
   const workListened = isWorkListened(work.id);
+  const miniPlayerTitle = work.shortTitle || work.title;
+  const miniPlayerSectionTitle =
+    sectionSync.activeSection?.title ??
+    sectionSync.nextSection?.title ??
+    work.formalSections[0]?.title ??
+    '';
 
   return (
-    <section
-      data-testid="player-view"
-      className="player-view"
-      aria-labelledby="player-work-title"
-    >
+    <>
+      <section
+        ref={playerSectionRef}
+        data-testid="player-view"
+        data-visible={String(isVisible)}
+        aria-hidden={!isVisible}
+        className={`player-view${!isVisible ? ' player-view--background' : ''}`}
+        aria-labelledby="player-work-title"
+      >
       <div className="player-view__top-bar">
         <button
+          ref={backToCatalogBtnRef}
           type="button"
           data-testid="player-back-to-catalog-btn"
           className="salon-btn"
@@ -173,7 +215,7 @@ export function PlayerView({
             <p data-testid="player-step-1-cue" className="player-step-cue">
               <span className="player-step-cue__badge">1. lépés</span>
               <span className="player-step-cue__text">
-                Indítsa el a lejátszást a videón, vagy az alatta lévő gombbal
+                Indítsd el a lejátszást a videón, vagy az alatta lévő gombbal
               </span>
             </p>
 
@@ -239,6 +281,93 @@ export function PlayerView({
           />
         </aside>
       </div>
-    </section>
+      </section>
+
+      {!isVisible && (
+        <aside
+          data-testid="mini-player-dock"
+          className="mini-player-dock"
+          aria-label="Háttérben futó lejátszó"
+        >
+          <div className="mini-player-dock__inner">
+            <div className="mini-player-dock__identity">
+              {composer && (
+                <PortraitAvatar
+                  name={composer.fullName}
+                  portrait={composer.portrait}
+                  size="sm"
+                />
+              )}
+              <div className="mini-player-dock__meta">
+                <div className="mini-player-dock__title-row">
+                  <strong className="mini-player-dock__work">
+                    {miniPlayerTitle}
+                  </strong>
+                  <span className="mini-player-dock__performer">
+                    {activeRecording.performerSummary}
+                  </span>
+                </div>
+                <div className="mini-player-dock__status-row">
+                  <span
+                    className={`mini-player-dock__status-badge${
+                      snapshot.isPlaying
+                        ? ' mini-player-dock__status-badge--playing'
+                        : ' mini-player-dock__status-badge--paused'
+                    }`}
+                  >
+                    {snapshot.isPlaying ? 'Most szól' : 'Szüneteltetve'}
+                  </span>
+                  {miniPlayerSectionTitle && (
+                    <span className="mini-player-dock__section">
+                      {miniPlayerSectionTitle}
+                    </span>
+                  )}
+                  <span className="mini-player-dock__time tabular-nums">
+                    {formatTime(snapshot.currentTimeSec, { padMinutes: true })}{' '}
+                    / {formatTime(effectiveDurationSec, { padMinutes: true })}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mini-player-dock__actions">
+              <button
+                type="button"
+                data-testid="mini-player-toggle-btn"
+                className="salon-btn mini-player-dock__toggle-btn"
+                onClick={togglePlay}
+              >
+                {snapshot.isPlaying ? (
+                  <>
+                    <Pause size={16} aria-hidden="true" />
+                    <span>Szünet</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={16} aria-hidden="true" />
+                    <span>Lejátszás</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                data-testid="mini-player-return-btn"
+                className="salon-btn salon-btn--primary mini-player-dock__return-btn"
+                onClick={() => {
+                  openWorkInPlayer(work.id);
+                  requestAnimationFrame(() => {
+                    backToCatalogBtnRef.current?.focus();
+                  });
+                }}
+              >
+                <Headphones size={16} aria-hidden="true" />
+                <span>Vissza a Hallgatóterembe</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
+    </>
   );
 }

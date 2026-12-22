@@ -118,7 +118,7 @@ describe('youtubePlayerAdapter (R3: YouTube szinkron és fallback időmérő)', 
     vi.useRealTimers();
   });
 
-  it('normál YouTube módban youtube-nocookie.com hosttal tölt be, 250ms-onként pollol és kezeli a seekTo hívást', async () => {
+  it('normál YouTube módban youtube.com hosttal tölt be, 250ms-onként pollol és kezeli a seekTo hívást', async () => {
     const harness = createFakeYtHarness(761);
     const scriptLoader = vi.fn().mockResolvedValue(harness.yt);
     const container = document.createElement('div');
@@ -143,9 +143,7 @@ describe('youtubePlayerAdapter (R3: YouTube szinkron és fallback időmérő)', 
 
     expect(scriptLoader).toHaveBeenCalledTimes(1);
     expect(harness.createdConfigs).toHaveLength(1);
-    expect(harness.createdConfigs[0]?.host).toBe(
-      'https://www.youtube-nocookie.com',
-    );
+    expect(harness.createdConfigs[0]?.host).toBe('https://www.youtube.com');
     expect(harness.createdConfigs[0]?.videoId).toBe('zzBXZ__LN_M');
     expect(harness.createdConfigs[0]?.playerVars?.start).toBe(12);
 

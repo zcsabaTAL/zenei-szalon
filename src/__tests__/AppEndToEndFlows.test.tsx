@@ -16,7 +16,9 @@ interface ControllableYtPlayer extends YTPlayerInstance {
   currentTimeSec: number;
   durationSec: number;
   playerState: number;
+  readonly host?: string;
   readonly seekCalls: number[];
+  readonly destroyCalls: ReturnType<typeof vi.fn>;
   emitReady: () => void;
   emitStateChange: (state: number) => void;
   emitError: (code: number) => void;
@@ -32,11 +34,14 @@ function createMockYoutubeFactory() {
           typeof config.playerVars?.start === 'number'
             ? config.playerVars.start
             : 0;
+        const destroyCalls = vi.fn();
         const player: ControllableYtPlayer = {
           currentTimeSec: startSec,
           durationSec: 0,
           playerState: 5,
+          host: config.host,
           seekCalls: [],
+          destroyCalls,
           playVideo() {
             player.playerState = 1;
           },
@@ -57,7 +62,7 @@ function createMockYoutubeFactory() {
             return player.playerState;
           },
           destroy() {
-            // No-op in test mock
+            destroyCalls();
           },
           emitReady() {
             config.events?.onReady?.({ target: player });
@@ -620,5 +625,142 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
         .textContent ?? '[]',
     );
     expect(restoredTimings).toEqual(stampedTimings);
+  });
+
+  it('Folyamat 6 (Wave 5): folyamatos hatterlejatszas nezetvaltaskor, Mini-lejatszo sav es megszakitas nelkuli visszateres a Hallgatoterembe', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    render(<App playerControllerFactory={mockYt.factory} />);
+
+    // Before opening PlayerView, no YT player or mini-player dock is mounted
+    expect(mockYt.players).toHaveLength(0);
+    expect(screen.queryByTestId('player-view')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('mini-player-dock')).not.toBeInTheDocument();
+
+    // Open Bach BWV 582 in Hallgatóterem
+    await openWorkFromCatalog(user, 'bach-bwv582');
+    await vi.waitFor(() => {
+      expect(mockYt.players).toHaveLength(1);
+    });
+
+    const ytPlayer = mockYt.getLatestPlayer();
+    expect(ytPlayer.host).toBe('https://www.youtube.com');
+
+    // Start playback and advance mock YT player to 120s (02:00, playing)
+    await user.click(screen.getByTestId('player-toggle-play-btn'));
+    act(() => {
+      ytPlayer.currentTimeSec = 120;
+      ytPlayer.emitStateChange(1);
+    });
+    await vi.waitFor(() => {
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '02:00',
+      );
+    });
+    expect(screen.getByTestId('player-toggle-play-btn')).toHaveTextContent(
+      'Szünet',
+    );
+
+    // Switch to 3. Portrék és Tudástár -> Szakirodalom és források tab
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-literature'));
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-literature')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+
+    // YT player MUST NOT be destroyed and MUST stay playing at 120s in background
+    expect(ytPlayer.destroyCalls).not.toHaveBeenCalled();
+    expect(mockYt.players).toHaveLength(1);
+    expect(ytPlayer.playerState).toBe(1);
+    expect(ytPlayer.currentTimeSec).toBe(120);
+
+    const backgroundPlayerView = screen.getByTestId('player-view');
+    expect(backgroundPlayerView).toHaveAttribute('data-visible', 'false');
+    expect(backgroundPlayerView).toHaveAttribute('aria-hidden', 'true');
+    expect(backgroundPlayerView).toHaveAttribute('inert');
+    expect(backgroundPlayerView).toHaveClass('player-view--background');
+    expect(document.querySelector('.salon-main')).toHaveClass(
+      'salon-main--with-mini-player',
+    );
+
+    // Mini-player dock is visible with live status, 02:00, Szünet, and return button
+    const miniDock = screen.getByTestId('mini-player-dock');
+    expect(miniDock).toBeInTheDocument();
+    expect(miniDock).toHaveTextContent('Most szól');
+    expect(miniDock).toHaveTextContent('02:00');
+    expect(miniDock).toHaveTextContent('Reitze Smits');
+    expect(within(miniDock).getByTestId('mini-player-toggle-btn')).toHaveTextContent(
+      'Szünet',
+    );
+    expect(within(miniDock).getByTestId('mini-player-return-btn')).toHaveTextContent(
+      'Vissza a Hallgatóterembe',
+    );
+
+    // Mini-player toggle pauses and resumes without destroying the YT player
+    await user.click(within(miniDock).getByTestId('mini-player-toggle-btn'));
+    expect(miniDock).toHaveTextContent('Szüneteltetve');
+    expect(within(miniDock).getByTestId('mini-player-toggle-btn')).toHaveTextContent(
+      'Lejátszás',
+    );
+    await user.click(within(miniDock).getByTestId('mini-player-toggle-btn'));
+    expect(miniDock).toHaveTextContent('Most szól');
+    expect(within(miniDock).getByTestId('mini-player-toggle-btn')).toHaveTextContent(
+      'Szünet',
+    );
+
+    // Return to Hallgatóterem via mini-player-return-btn
+    await user.click(within(miniDock).getByTestId('mini-player-return-btn'));
+
+    // Focus returns to Hallgatóterem back-to-catalog button so keyboard users do not lose focus
+    await vi.waitFor(() => {
+      expect(screen.getByTestId('player-back-to-catalog-btn')).toHaveFocus();
+    });
+
+    // No new YT.Player instance created; playback continues uninterrupted at 120s (02:00)
+    expect(mockYt.players).toHaveLength(1);
+    expect(ytPlayer.destroyCalls).not.toHaveBeenCalled();
+    expect(ytPlayer.playerState).toBe(1);
+    expect(ytPlayer.currentTimeSec).toBe(120);
+    expect(screen.queryByTestId('mini-player-dock')).not.toBeInTheDocument();
+
+    const visiblePlayerView = screen.getByTestId('player-view');
+    expect(visiblePlayerView).toHaveAttribute('data-visible', 'true');
+    expect(visiblePlayerView).toHaveAttribute('aria-hidden', 'false');
+    expect(visiblePlayerView).not.toHaveAttribute('inert');
+    expect(visiblePlayerView).not.toHaveClass('player-view--background');
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '02:00',
+    );
+    expect(screen.getByTestId('player-toggle-play-btn')).toHaveTextContent(
+      'Szünet',
+    );
+
+    // Jumping from Concepts pillar to a timestamp on the ALREADY loaded recording seeks in-place without recreating YT.Player
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    const doubleFugueCard = screen
+      .getAllByTestId('concept-card')
+      .find(
+        (card) =>
+          card.getAttribute('data-concept-id') ===
+          'node-double-fugue-permutation',
+      );
+    expect(doubleFugueCard).toBeDefined();
+    await user.click(doubleFugueCard!);
+
+    const fugaJumpBtn = screen
+      .getAllByTestId('concept-section-jump-btn')
+      .find((btn) => btn.getAttribute('data-section-id') === 'bwv582-fuga');
+    expect(fugaJumpBtn).toBeDefined();
+    await user.click(fugaJumpBtn!);
+
+    expect(mockYt.players).toHaveLength(1);
+    expect(ytPlayer.destroyCalls).not.toHaveBeenCalled();
+    expect(ytPlayer.seekCalls).toContain(446);
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '07:26',
+    );
   });
 });

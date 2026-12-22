@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { CatalogView } from './components/catalog/CatalogView';
 import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
 import { AppShell } from './components/layout/AppShell';
@@ -19,16 +20,29 @@ interface SalonWorkspaceProps {
 
 function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
   const { activeView, selectedWorkId } = useSalonState();
+  const [hasOpenedPlayer, setHasOpenedPlayer] = useState(
+    () => activeView === 'player',
+  );
+
+  useEffect(() => {
+    if (activeView === 'player') {
+      setHasOpenedPlayer(true);
+    }
+  }, [activeView]);
 
   const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
+  const isPlayerMounted =
+    (hasOpenedPlayer || activeView === 'player') && Boolean(selectedWork);
+  const hasMiniPlayer = isPlayerMounted && activeView !== 'player';
 
   return (
-    <AppShell>
+    <AppShell hasMiniPlayer={hasMiniPlayer}>
       {activeView === 'catalog' && <CatalogView />}
 
-      {activeView === 'player' && selectedWork && (
+      {isPlayerMounted && selectedWork && (
         <PlayerView
           work={selectedWork}
+          isVisible={activeView === 'player'}
           playerControllerFactory={playerControllerFactory}
         />
       )}

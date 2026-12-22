@@ -62,13 +62,13 @@ const PILLAR_TABS: readonly PillarTabDefinition[] = [
 
 const KNOWLEDGE_USAGE_CUES: Readonly<Record<KnowledgePillarTab, string>> = {
   composers:
-    'Válasszon egy zeneszerzőt a listából a teljes életrajz, az alkotói idővonal és a művek megnyitásához.',
+    'Válassz egy zeneszerzőt a listából a teljes életrajz, az alkotói idővonal és a művek megnyitásához.',
   concepts:
-    'Válasszon egy zenei fogalmat a listából a részletes magyarázat és a kattintható hangzó példák megtekintéséhez.',
+    'Válassz egy zenei fogalmat a listából a részletes magyarázat és a kattintható hangzó példák megtekintéséhez.',
   performers:
-    'Válasszon egy karmestert vagy előadót a listából a pályakép és a felvételek elindításához.',
+    'Válassz egy karmestert vagy előadót a listából a pályakép és a felvételek elindításához.',
   literature:
-    'Szűkítse a listát művek szerint, vagy kattintson a szakirodalmi kártyák alatti gombokra a kapcsolódó művek megnyitásához.',
+    'Szűkítsd a listát művek szerint, vagy kattints a szakirodalmi kártyák alatti gombokra a kapcsolódó művek megnyitásához.',
 };
 
 function renderTabIcon(tabId: KnowledgePillarTab) {

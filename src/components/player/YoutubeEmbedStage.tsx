@@ -3,6 +3,7 @@ import { ExternalLink, Link2, Pause, Play, RotateCcw } from 'lucide-react';
 import type { ResolvedRecording } from '../../services/structureSync';
 import type { PlayerSnapshot } from '../../services/youtubePlayerAdapter';
 import { formatTime } from '../../utils/formatTime';
+import { buildYoutubeWatchUrl } from '../../utils/youtubeLinks';
 import { EmbedFallbackPanel } from './EmbedFallbackPanel';
 
 export interface YoutubeEmbedStageProps {
@@ -46,6 +47,15 @@ export function YoutubeEmbedStage({
     `${composerName} ${workTitle} ${recording.performerSummary}`,
   );
   const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${searchQuery}`;
+  let directYoutubeUrl: string;
+  try {
+    directYoutubeUrl = buildYoutubeWatchUrl(
+      recording.youtubeVideoId,
+      snapshot.currentTimeSec,
+    );
+  } catch {
+    directYoutubeUrl = youtubeSearchUrl;
+  }
 
   const handleVideoOverrideSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -53,7 +63,7 @@ export function YoutubeEmbedStage({
     if (!ok) {
       setOverrideFeedback({
         tone: 'error',
-        text: 'Érvénytelen YouTube-hivatkozás vagy videóazonosító. Adjon meg 11 karakteres ID-t vagy youtube.com / youtu.be linket.',
+        text: 'Érvénytelen YouTube-hivatkozás vagy videóazonosító. Adj meg 11 karakteres ID-t vagy youtube.com / youtu.be linket.',
       });
       return;
     }
@@ -105,7 +115,7 @@ export function YoutubeEmbedStage({
             isPlaying={snapshot.isPlaying}
             fallbackMessage={
               snapshot.fallbackMessage ??
-              'A beágyazott videó nem érhető el. Használja a külső YouTube-megnyitást és a kézi időmérőt.'
+              'A beágyazott videó nem érhető el. Használd a külső YouTube-megnyitást és a kézi időmérőt.'
             }
             onTogglePlay={onTogglePlay}
             onSeek={onSeek}
@@ -153,16 +163,29 @@ export function YoutubeEmbedStage({
           </div>
         </div>
 
-        <a
-          data-testid="youtube-search-more-link"
-          href={youtubeSearchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="youtube-stage__search-link"
-        >
-          <ExternalLink size={15} aria-hidden="true" />
-          <span>További előadások a YouTube-on</span>
-        </a>
+        <div className="youtube-stage__links">
+          <a
+            data-testid="youtube-open-direct-link"
+            href={directYoutubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="salon-btn youtube-stage__external-link"
+          >
+            <ExternalLink size={15} aria-hidden="true" />
+            <span>Megnyitás a YouTube-on</span>
+          </a>
+
+          <a
+            data-testid="youtube-search-more-link"
+            href={youtubeSearchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="youtube-stage__search-link"
+          >
+            <ExternalLink size={15} aria-hidden="true" />
+            <span>További előadások a YouTube-on</span>
+          </a>
+        </div>
       </div>
 
       <form

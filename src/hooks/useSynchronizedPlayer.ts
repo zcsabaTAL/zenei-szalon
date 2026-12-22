@@ -240,6 +240,10 @@ export function useSynchronizedPlayer(
     }
 
     const loadKey = `${work.id}:${activeRecording.id}:${activeRecording.youtubeVideoId}:${String(Boolean(activeRecording.embedRestricted))}`;
+    if (loadedRecordingKeyRef.current === loadKey) {
+      return;
+    }
+
     const isSameRecordingVideoSwap =
       loadedRecordingIdRef.current === activeRecording.id &&
       loadedRecordingKeyRef.current !== null &&
@@ -590,7 +594,7 @@ export function useSynchronizedPlayer(
           ok: false,
           message:
             validation.errors[0] ??
-            'Érvénytelen időbélyeg-sorrend: ellenőrizze a szomszédos szakaszhatárokat.',
+            'Érvénytelen időbélyeg-sorrend: ellenőrizd a szomszédos szakaszhatárokat.',
         };
       }
 

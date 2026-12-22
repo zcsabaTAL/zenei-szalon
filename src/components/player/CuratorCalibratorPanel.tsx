@@ -73,7 +73,7 @@ export function CuratorCalibratorPanel({
     } catch {
       setFeedback({
         tone: 'error',
-        text: 'A vágólapra másolás nem engedélyezett, másolja ki a lenti mezőből.',
+        text: 'A vágólapra másolás nem engedélyezett, másold ki a lenti mezőből.',
       });
     }
   };
@@ -107,7 +107,7 @@ export function CuratorCalibratorPanel({
       </header>
 
       <p className="curator-panel__desc">
-        Hallgatás közben egyetlen kattintással rögzítheti az aktuális lejátszási
+        Hallgatás közben egyetlen kattintással rögzítheted az aktuális lejátszási
         pozíciót bármely formai szakasz kezdeteként. A rendszer automatikusan
         hozzáigazítja az előző szakasz végét, és elmenti a helyi böngészőbe.
       </p>

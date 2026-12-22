@@ -494,11 +494,16 @@ describe('Time formatting and YouTube link utilities', () => {
     expect(extractYoutubeVideoId('too-short')).toBeNull();
     expect(extractYoutubeVideoId('')).toBeNull();
 
+    expect(
+      extractYoutubeVideoId(
+        'https://www.youtube-nocookie.com/embed/zzBXZ__LN_M?start=10',
+      ),
+    ).toBe('zzBXZ__LN_M');
     expect(buildYoutubeWatchUrl('zzBXZ__LN_M', 446)).toBe(
       'https://www.youtube.com/watch?v=zzBXZ__LN_M&t=446s',
     );
     expect(
       buildYoutubeEmbedUrl('zzBXZ__LN_M', { startSec: 7, autoplay: true }),
-    ).toContain('https://www.youtube-nocookie.com/embed/zzBXZ__LN_M?');
+    ).toContain('https://www.youtube.com/embed/zzBXZ__LN_M?');
   });
 });

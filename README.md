@@ -9,11 +9,12 @@ A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zen
 ### Fő alapelvek és képességek
 
 - **Teljes tételek és teljes művek:** Minden felvétel vágatlan koncert- vagy stúdiófelvételre épül, a formai ív megszakítása nélkül.
-- **Ellenőrzött YouTube fejezet-időbélyegek:** A beépített Hallgatóterem szinkronizált formatérképe a felvételek pontos szakaszhatáraira ugrik (`youtube-nocookie.com` beágyazással).
-- **A/B karmester- és előadó-összehasonlító:** Egyetlen kattintással válthat ugyanazon mű különböző előadásai között, megőrizve a szakaszszintű tájékozódást.
+- **Ellenőrzött YouTube fejezet-időbélyegek és YouTube Premium felismerés:** A beépített Hallgatóterem szinkronizált formatérképe a felvételek pontos szakaszhatáraira ugrik a normál `youtube.com` beágyazással, így a böngészőben bejelentkezett YouTube Premium-előfizetők reklámmentesen hallgathatják a zenét.
+- **Folyamatos háttérlejátszás és Mini-lejátszó sáv (Wave 5):** Miután elindítottad a lejátszást a Hallgatóteremben, a zene megszakítás nélkül szól tovább akkor is, amikor átlépsz az `1. Művek` vagy a `3. Portrék és Tudástár` nézetre. Ilyenkor egy rögzített alsó Mini-lejátszó sáv mutatja a művet, az aktív szakaszt és a futó időt, közvetlen Lejátszás/Szünet és *Vissza a Hallgatóterembe* gombokkal.
+- **A/B karmester- és előadó-összehasonlító:** Egyetlen kattintással válthatsz ugyanazon mű különböző előadásai között, megőrizve a szakaszszintű tájékozódást.
 - **4 pilléres tudásgráf és 16 ellenőrzött szakirodalmi tétel:** A fogalmi tudásgráf négy fő pillérre épül (*Formai építészet és dramaturgia*, *Hangrendszer, harmónia és tonalitás*, *Előadói gyakorlat és hangszertörténet*, *Zenetörténeti műhely és esztétika*), és 16 ellenőrzött zenetudományi forrással kapcsolja össze a műveket (többek között Hamburger Klára 1986, Alan Walker 1989, Paul Merrick 2011, Walter Frisch 2003, Natasha Loges 2012, Theodor W. Adorno 1960 és James L. Zychowicz 2011 munkáival).
 - **Szabad licencű portrégaléria és Wikipédia életrajzok (Wave 3):** Mind a 6 zeneszerző (6/6 közkincs festmény vagy archív fotó) és 9/11 előadó szabad licencű Wikimedia Commons portréval (összesen 15 helyben optimalizált kép a `public/portraits/` mappában, szerzői és licenc-attribúcióval), a fennmaradó 2 orgonaművész (Reitze Smits, David Goode) pedig tipográfiai monogram-medállal és automatikus hiba-fallbackkel jelenik meg. A zeneszerzői életrajzok, alkotói idővonalak, örökség-áttekintések, kulcsművek és az előadói pályamérföldkövek ellenőrzött angol és holland Wikipédia adatokra (CC BY-SA 4.0) épülnek.
-- **Irányított vizuális UX és lépés-hierarchia (Wave 4):** A kezdőlapon kompakt, 3 lépéses használati sáv (*Így használja a Szalont*), 1 kattintásos portrés zeneszerző gyorsválasztó és alapértelmezetten összecsukott részletes szűrőpanel fogadja a hallgatót, így az első műkártyák görgetés nélkül látszanak. A felső menü számozott (`1. Művek`, `2. Hallgatóterem`, `3. Portrék és Tudástár`), a *Közérthető magyarázat* gomb `BE`/`KI` állapotjelvényt kapott, a Hallgatóteremben `1. lépés`, `2. lépés` és `3. lépés` iránymutatások, a Tudástárban pedig fülhöz igazodó olvasási sáv segíti a tájékozódást.
+- **Irányított vizuális UX, lépés-hierarchia és egységes tegező hangnem (Wave 4 és Wave 5):** A kezdőlapon kompakt, 3 lépéses használati sáv (*Így használd a Szalont*), 1 kattintásos portrés zeneszerző gyorsválasztó és alapértelmezetten összecsukott részletes szűrőpanel fogad, így az első műkártyák görgetés nélkül látszanak. A felső menü számozott (`1. Művek`, `2. Hallgatóterem`, `3. Portrék és Tudástár`), a *Közérthető magyarázat* gomb `BE`/`KI` állapotjelvényt kapott, a Hallgatóteremben `1. lépés`, `2. lépés` és `3. lépés` iránymutatások, a Tudástárban pedig fülhöz igazodó olvasási sáv segíti a tájékozódást barátságos, tegező stílusban.
 - **Kétrétegű nyelvezet:** A szerzői portrék, műelemzések, formatérképek és szakirodalmi összefoglalók párhuzamosan érhetők el *közérthető* és *zenetudományi* olvasatban.
 - **Eszközszintű meghallgatottság-követés:** A meghallgatott művek, lejátszási pozíciók, könyvjelzők és jegyzetek helyben, a böngésző `localStorage` tárhelyében maradnak, közös családi eszközön külön hallgatói profilokkal is kezelhetők.
 
@@ -81,28 +82,28 @@ npm run preview
 
 ## 4. A beépített Kurátor időbélyeg-kalibráló használata
 
-Ha egy felvétel szakaszhatárait pontosítani szeretné, a Hallgatóterembe épített kalibráló eszközzel hallgatás közben, másodpercre pontosan rögzítheti az időbélyegeket:
+Ha egy felvétel szakaszhatárait pontosítani szeretnéd, a Hallgatóterembe épített kalibráló eszközzel hallgatás közben, másodpercre pontosan rögzítheted az időbélyegeket:
 
-1. Nyissa meg a **Beállítások** panelt, és kapcsolja be a **Kurátor és időbélyeg-kalibráló mód** kapcsolót (**Kurátor mód bekapcsolva**).
-2. Lépjen be a kívánt mű és felvétel **Hallgatótermébe**, és indítsa el a lejátszást.
-3. A lejátszó alatt megjelenő **Kurátori műhely / Időbélyeg-kalibráló** panelen hallgatás közben kattintson a megfelelő szakasz mellett a **Kezdet rögzítése itt (...)** gombra. A rendszer rögzíti az aktuális lejátszási pozíciót, automatikusan hozzáigazítja az előző szakasz végét, és elmenti a helyi böngészőbe.
-4. A kalibrálás végeztével kattintson az **Időbélyeg-konfiguráció másolása (TS/JSON)** gombra (vagy másolja ki a panel alján látható `sectionTimings` blokkot).
-5. Illessze be a kimásolt tömböt a megfelelő műfájl (`src/data/works/*.ts`) adott felvételének `sectionTimings` mezőjébe, és szükség esetén frissítse a `timingSource` értékét (`'curator-calibrated'` vagy `'youtube-chapters'`).
+1. Nyisd meg a **Beállítások** panelt, és kapcsold be a **Kurátor és időbélyeg-kalibráló mód** kapcsolót (**Kurátor mód bekapcsolva**).
+2. Lépj be a kívánt mű és felvétel **Hallgatótermébe**, és indítsd el a lejátszást.
+3. A lejátszó alatt megjelenő **Kurátori műhely / Időbélyeg-kalibráló** panelen hallgatás közben kattints a megfelelő szakasz mellett a **Kezdet rögzítése itt (...)** gombra. A rendszer rögzíti az aktuális lejátszási pozíciót, automatikusan hozzáigazítja az előző szakasz végét, és elmenti a helyi böngészőbe.
+4. A kalibrálás végeztével kattints az **Időbélyeg-konfiguráció másolása (TS/JSON)** gombra (vagy másold ki a panel alján látható `sectionTimings` blokkot).
+5. Illeszd be a kimásolt tömböt a megfelelő műfájl (`src/data/works/*.ts`) adott felvételének `sectionTimings` mezőjébe, és szükség esetén frissítsd a `timingSource` értékét (`'curator-calibrated'` vagy `'youtube-chapters'`).
 
 ## 5. Új zenemű hozzáadása a gyűjteményhez
 
 A repertoár modulárisan bővíthető:
 
-1. Hozzon létre egy új fájlt `src/data/works/<uj-mu>.ts` néven (a meglévő `MusicalWork` típusnak megfelelően, `formalSections`, `recordings` és `sectionTimings` adatokkal).
-2. Importálja és adja hozzá az új művet a `SALON_WORKS` tömbhöz a `src/data/salonCatalog.ts` fájlban. Ha új zeneszerzőt vagy előadót vesz fel, vegye fel őket a `COMPOSERS` illetve `PERFORMERS` listába is.
-3. Opcionálisan bővítse a fogalmi csomópontokat vagy a szakirodalmi hivatkozásokat a `src/data/salonKnowledgeGraph.ts` fájlban, és hivatkozza meg az azonosítóikat a mű `knowledgeNodeIds` és `citationIds` tömbjeiben.
-4. Futtassa le a `npm run typecheck` és a `npm test` parancsokat: a tesztkészlet ellenőrzi a katalógus, az időbélyegek és a tudásgráf-hivatkozások integritását.
+1. Hozz létre egy új fájlt `src/data/works/<uj-mu>.ts` néven (a meglévő `MusicalWork` típusnak megfelelően, `formalSections`, `recordings` és `sectionTimings` adatokkal).
+2. Importáld és add hozzá az új művet a `SALON_WORKS` tömbhöz a `src/data/salonCatalog.ts` fájlban. Ha új zeneszerzőt vagy előadót veszel fel, vedd fel őket a `COMPOSERS` illetve `PERFORMERS` listába is.
+3. Opcionálisan bővítsd a fogalmi csomópontokat vagy a szakirodalmi hivatkozásokat a `src/data/salonKnowledgeGraph.ts` fájlban, és hivatkozd meg az azonosítóikat a mű `knowledgeNodeIds` és `citationIds` tömbjeiben.
+4. Futtasd le a `npm run typecheck` és a `npm test` parancsokat: a tesztkészlet ellenőrzi a katalógus, az időbélyegek és a tudásgráf-hivatkozások integritását.
 
 ## 6. Publikálás GitHub Pages-re
 
 A projekt tartalmazza a kész `.github/workflows/deploy-pages.yml` munkafolyamatot, valamint a `vite.config.ts` fájlban beállított `base: './'` relatív útvonalkezelést.
 
-1. A GitHub repository beállításaiban nyissa meg a **Settings -> Pages -> Build and deployment** menüpontot, és állítsa a **Source** értékét **GitHub Actions** opcióra.
+1. A GitHub repository beállításaiban nyisd meg a **Settings -> Pages -> Build and deployment** menüpontot, és állítsd a **Source** értékét **GitHub Actions** opcióra.
 2. A `main` ágra történő `git push` után a workflow automatikusan lefuttatja a `npm ci`, `npm run typecheck`, `npm test` és `npm run build` lépéseket, majd feltölti és publikálja a `./dist` tartalmát GitHub Pages-re.
 3. A workflow kézzel is elindítható a GitHub **Actions** fülön a `workflow_dispatch` segítségével.
 
@@ -110,4 +111,4 @@ A projekt tartalmazza a kész `.github/workflows/deploy-pages.yml` munkafolyamat
 
 - **Helyi tárolás (`localStorage`):** A hallgatói profilok, meghallgatottként jelölt művek, utolsó lejátszási pozíciók, könyvjelzők, jegyzetek és egyéni kurátori időbélyegek kizárólag a böngészőben tárolódnak a `zenei-szalon:v1:state` kulcs alatt.
 - **JSON export és import:** A Beállítások panelen a teljes helyi állapot egyetlen JSON fájlba exportálható biztonsági mentésként, majd egy másik böngészőben vagy eszközön visszaimportálható.
-- **Adatvédelmi YouTube-beágyazás és fallback mód:** A videók a `youtube-nocookie.com` tartományról töltődnek be (11 közvetlenül beágyazható és 3 jogtulajdonosi beágyazási korlátozású archív/kottás felvétel: Arrau Liszt, Rattle Brahms, Rattle Mahler). A 3 előre jelölt (`embedRestricted: true`) archív felvétel hiba-villanás nélkül azonnal az R3 tartalék panelen (`EmbedFallbackPanel`) nyílik meg időbélyeges közvetlen YouTube-hivatkozással és kézi szinkron-időzítővel (`ManualSyncTimer`), valamint bármely váratlan lejátszási hiba (például YouTube Error 101 vagy 150) esetén is automatikusan ugyanez a tartalék mód lép életbe egyéni videóhivatkozás megadási lehetőséggel.
+- **YouTube-beágyazás (YouTube Premium támogatás) és fallback mód:** A videók a normál `https://www.youtube.com` tartományról töltődnek be (11 közvetlenül beágyazható és 3 jogtulajdonosi beágyazási korlátozású archív/kottás felvétel: Arrau Liszt, Rattle Brahms, Rattle Mahler), így a böngésződben aktív YouTube Premium-előfizetéses Google/Gmail munkamenettel (engedélyezett sütik mellett) reklámmentesen szól a zene. A 3 előre jelölt (`embedRestricted: true`) archív felvétel hiba-villanás nélkül azonnal az R3 tartalék panelen (`EmbedFallbackPanel`) nyílik meg időbélyeges közvetlen YouTube-hivatkozással és kézi szinkron-időzítővel (`ManualSyncTimer`), valamint bármely váratlan lejátszási hiba (például YouTube Error 101 vagy 150) esetén is automatikusan ugyanez a tartalék mód lép életbe egyéni videóhivatkozás megadási lehetőséggel.

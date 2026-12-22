@@ -49,7 +49,7 @@ export function FormMapTimeline({
         >
           <span className="player-step-cue__badge">2. lépés</span>
           <span className="player-step-cue__text">
-            Kattintson bármelyik tételre vagy szakaszra az azonnali ugráshoz
+            Kattints bármelyik tételre vagy szakaszra az azonnali ugráshoz
           </span>
         </p>
       </div>

@@ -38,7 +38,7 @@ export function ResumePlaybackBanner({
           <p className="resume-banner__meta">
             Legutóbb a(z){' '}
             <strong className="tabular-nums">{formattedPosition}</strong>{' '}
-            időpontnál állt meg ezen a felvételen.
+            időpontnál álltál meg ezen a felvételen.
           </p>
         </div>
       </div>

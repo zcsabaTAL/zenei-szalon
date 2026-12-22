@@ -6,7 +6,15 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from 'react';
-import { Download, Sliders, Upload, UserPlus, Users, X } from 'lucide-react';
+import {
+  Download,
+  Headphones,
+  Sliders,
+  Upload,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
 import { useSalonState } from '../../state/SalonStateContext';
 
 export interface SettingsDrawerProps {
@@ -150,7 +158,7 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
     event.preventDefault();
     const trimmed = newProfileName.trim();
     if (!trimmed) {
-      setProfileFeedback('Kérjük, adjon meg egy nevet az új hallgatói profilhoz.');
+      setProfileFeedback('Kérlek, adj meg egy nevet az új hallgatói profilhoz.');
       return;
     }
 
@@ -289,8 +297,9 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             </div>
 
             <p className="settings-section__desc">
-              Bekapcsolva a Hallgatóteremben rögzíthetők és vágólapra másolhatók a
-              pontos szakaszhatárok, valamint egyéni videóhivatkozás adható meg.
+              Bekapcsolva a Hallgatóteremben rögzítheted és vágólapra másolhatod
+              a pontos szakaszhatárokat, valamint egyéni videóhivatkozást is
+              megadhatsz.
             </p>
 
             <button
@@ -425,8 +434,8 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             </div>
 
             <p className="settings-section__desc">
-              A meghallgatott művek, könyvjelzők és jegyzetek elmenthetők JSON
-              fájlba, illetve bármikor visszaállíthatók.
+              Elmentheted a meghallgatott műveket, könyvjelzőket és jegyzeteket
+              JSON fájlba, és bármikor vissza is állíthatod őket.
             </p>
 
             <div className="settings-backup-actions">
@@ -472,6 +481,36 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             >
               {importFeedback ? importFeedback.message : ''}
             </div>
+          </section>
+
+          <section
+            data-testid="youtube-premium-info"
+            className="settings-section"
+            aria-labelledby="youtube-premium-heading"
+          >
+            <div className="settings-section__header">
+              <Headphones
+                size={18}
+                aria-hidden="true"
+                className="settings-section__icon"
+              />
+              <h3
+                id="youtube-premium-heading"
+                className="settings-section__title"
+              >
+                Reklámmentes hallgatás (YouTube Premium)
+              </h3>
+            </div>
+
+            <p className="settings-section__desc">
+              A Szalon a normál youtube.com beágyazást használja: ha a
+              böngésződben (például Chrome-ban) be vagy jelentkezve egy YouTube
+              Premium-előfizetéses Google/Gmail-fiókba, és engedélyezettek a
+              YouTube sütik, külön bejelentkezés nélkül, reklámmentesen szól a
+              zene. Safari böngészőben vagy szigorú süti-tiltásnál a videó
+              alatti „Megnyitás a YouTube-on” gomb biztosítja a reklámmentes
+              lejátszást.
+            </p>
           </section>
         </div>
       </div>

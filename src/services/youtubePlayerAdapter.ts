@@ -122,7 +122,7 @@ declare global {
 }
 
 const YOUTUBE_IFRAME_API_SRC = 'https://www.youtube.com/iframe_api';
-const YOUTUBE_NOCOOKIE_HOST = 'https://www.youtube-nocookie.com';
+const YOUTUBE_EMBED_HOST = 'https://www.youtube.com';
 const DEFAULT_POLL_INTERVAL_MS = 250;
 const DEFAULT_API_TIMEOUT_MS = 5000;
 
@@ -167,7 +167,7 @@ export function getFallbackReasonMessage(
 ): string {
   switch (reason) {
     case 'embed-restricted':
-      return 'Ez a felvétel beágyazási korlátozás alatt áll. Nyissa meg a YouTube-on a pontos időbélyeggel, és kövesse a formai térképet a kézi időmérővel.';
+      return 'Ez a felvétel beágyazási korlátozás alatt áll. Nyisd meg a YouTube-on a pontos időbélyeggel, és kövesd a formai térképet a kézi időmérővel.';
     case 'api-load-failed':
       return 'A YouTube lejátszó jelenleg nem érhető el (offline vagy blokkolt kapcsolat). A kézi szinkronizáló időmérővel zavartalanul követhető az elemzés.';
     case 'api-timeout':
@@ -177,13 +177,13 @@ export function getFallbackReasonMessage(
     case 'yt-error-5':
       return 'A HTML5 lejátszó nem tudta elindítani a videót (hibakód: 5). A felvétel külön YouTube lapon nyitható meg, és a kézi időmérővel követhető.';
     case 'yt-error-100':
-      return 'A YouTube videó nem található vagy privátra állították (hibakód: 100). Használja a videócsere mezőt vagy a kézi időmérőt.';
+      return 'A YouTube videó nem található vagy privátra állították (hibakód: 100). Használd a videócsere mezőt vagy a kézi időmérőt.';
     case 'yt-error-101':
-      return 'A jogtulajdonos nem engedélyezi a beágyazott lejátszást (hibakód: 101). Nyissa meg a felvételt a YouTube-on, és kövesse a szakaszokat a kézi időmérővel.';
+      return 'A jogtulajdonos nem engedélyezi a beágyazott lejátszást (hibakód: 101). Nyisd meg a felvételt a YouTube-on, és kövesd a szakaszokat a kézi időmérővel.';
     case 'yt-error-150':
-      return 'A jogtulajdonos letiltotta a beágyazott lejátszást ezen a felületen (hibakód: 150). Nyissa meg a felvételt a YouTube-on, és kövesse a szakaszokat a kézi időmérővel.';
+      return 'A jogtulajdonos letiltotta a beágyazott lejátszást ezen a felületen (hibakód: 150). Nyisd meg a felvételt a YouTube-on, és kövesd a szakaszokat a kézi időmérővel.';
     case 'manual-only':
-      return 'Kézi szinkronizáló mód aktív. Nyissa meg a felvételt külső YouTube lapon, és indítsa el a kézi időmérőt a formai térkép követéséhez.';
+      return 'Kézi szinkronizáló mód aktív. Nyisd meg a felvételt külső YouTube lapon, és indítsd el a kézi időmérőt a formai térkép követéséhez.';
     case 'yt-error-unknown':
     default: {
       const codeText =
@@ -813,7 +813,7 @@ export function createYoutubePlayerController(
           }
 
           ytPlayer = new yt.Player(mountNode, {
-            host: YOUTUBE_NOCOOKIE_HOST,
+            host: YOUTUBE_EMBED_HOST,
             videoId: cleanVideoId,
             width: '100%',
             height: '100%',

@@ -5,9 +5,13 @@ import { TopSalonBar } from './TopSalonBar';
 
 export interface AppShellProps {
   readonly children: ReactNode;
+  readonly hasMiniPlayer?: boolean;
 }
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({
+  children,
+  hasMiniPlayer = false,
+}: AppShellProps) {
   const { state } = useSalonState();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -61,7 +65,10 @@ export function AppShell({ children }: AppShellProps) {
           settingsTriggerRef={settingsTriggerRef}
         />
 
-        <main id="salon-main-content" className="salon-main">
+        <main
+          id="salon-main-content"
+          className={`salon-main${hasMiniPlayer ? ' salon-main--with-mini-player' : ''}`}
+        >
           {children}
         </main>
 
