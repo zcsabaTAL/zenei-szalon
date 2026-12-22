@@ -2,13 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  ExternalLink,
   GitBranch,
+  Globe,
   Headphones,
   Library,
   Music2,
   Search,
   X,
 } from 'lucide-react';
+import { CONCEPT_WIKIPEDIA_LINKS } from '../../data/librarySources';
 import { getComposerById, getWorkById } from '../../data/salonCatalog';
 import {
   KNOWLEDGE_EDGES,
@@ -201,6 +204,8 @@ export function ConceptsPillar({
   const relatedCitations = activeConcept.citationIds
     .map((id) => CITATION_BY_ID.get(id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const conceptWikiLinks = CONCEPT_WIKIPEDIA_LINKS[activeConcept.id] ?? [];
 
   return (
     <div className="knowledge-concepts-container knowledge-editorial-layout">
@@ -541,6 +546,33 @@ export function ConceptsPillar({
                 ))}
               </div>
             </section>
+          )}
+
+          {conceptWikiLinks.length > 0 && (
+            <footer
+              data-testid="concept-wiki-links"
+              className="knowledge-wiki-footer"
+            >
+              <div className="knowledge-wiki-footer__info">
+                <Globe size={16} aria-hidden="true" />
+                <span>További olvasnivaló a Wikipédián (CC BY-SA 4.0)</span>
+              </div>
+              <div className="knowledge-wiki-footer__links">
+                {conceptWikiLinks.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid={`concept-wiki-link-${link.kind}`}
+                    className="knowledge-wiki-footer__link"
+                  >
+                    <span>{link.label}</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </footer>
           )}
         </article>
     </div>

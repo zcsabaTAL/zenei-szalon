@@ -423,16 +423,30 @@ export function ComposersPillar({
             <Award size={16} aria-hidden="true" />
             <span>{activeComposer.wikipediaAttribution}</span>
           </div>
-          <a
-            href={activeComposer.wikipediaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="composer-wikipedia-link"
-            className="knowledge-wiki-footer__link"
-          >
-            <span>Wikipédia szócikk</span>
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
+          <div className="knowledge-wiki-footer__links">
+            {activeComposer.wikipediaHuUrl && (
+              <a
+                href={activeComposer.wikipediaHuUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="composer-wikipedia-hu-link"
+                className="knowledge-wiki-footer__link"
+              >
+                <span>Magyar Wikipédia</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            <a
+              href={activeComposer.wikipediaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="composer-wikipedia-link"
+              className="knowledge-wiki-footer__link"
+            >
+              <span>Angol Wikipédia</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
         </footer>
       </article>
     </div>

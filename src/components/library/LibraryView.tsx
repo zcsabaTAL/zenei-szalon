@@ -24,6 +24,7 @@ import {
 import {
   SALON_WORKS,
   getComposerById,
+  getPerformerById,
   getWorkById,
 } from '../../data/salonCatalog';
 import { KNOWLEDGE_NODES } from '../../data/salonKnowledgeGraph';
@@ -313,6 +314,9 @@ export function LibraryView() {
             const relatedComposer = item.relatedComposerId
               ? getComposerById(item.relatedComposerId)
               : undefined;
+            const relatedPerformer = item.relatedPerformerId
+              ? getPerformerById(item.relatedPerformerId)
+              : undefined;
 
             return (
               <article
@@ -422,6 +426,24 @@ export function LibraryView() {
                       >
                         <User size={14} aria-hidden="true" />
                         <span>{relatedComposer.shortName}</span>
+                      </button>
+                    )}
+
+                    {relatedPerformer && (
+                      <button
+                        type="button"
+                        data-testid="library-performer-jump-btn"
+                        data-performer-id={relatedPerformer.id}
+                        className="knowledge-chip-btn"
+                        onClick={() =>
+                          openKnowledgeGraph({
+                            pillarTab: 'performers',
+                            entityId: relatedPerformer.id,
+                          })
+                        }
+                      >
+                        <User size={14} aria-hidden="true" />
+                        <span>{relatedPerformer.name}</span>
                       </button>
                     )}
 

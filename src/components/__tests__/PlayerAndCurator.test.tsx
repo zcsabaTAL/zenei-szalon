@@ -626,4 +626,75 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       'Hallgatás ezzel az előadóval',
     );
   });
+
+  it('Wave 7: 1 kattintásos Külső YouTube + szinkron időmérő átváltás, visszatérés beágyazott módba, és hitelesített Wikipédia + IMSLP források a fejlécben', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    render(<App playerControllerFactory={mockYt.factory} />);
+
+    // Open Beethoven Sym 7 (has HU + EN Wikipedia + IMSLP score)
+    await openWorkCard(user, 'beethoven-sym7');
+    await vi.waitFor(() => {
+      expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
+    });
+
+    // Verify player-external-sources in header (HU + EN + IMSLP)
+    const externalSources = screen.getByTestId('player-external-sources');
+    expect(
+      within(externalSources).getByTestId('player-external-source-wikipedia-hu'),
+    ).toHaveAttribute(
+      'href',
+      'https://hu.wikipedia.org/wiki/7._szimf%C3%B3nia_(Beethoven)',
+    );
+    expect(
+      within(externalSources).getByTestId('player-external-source-wikipedia-en'),
+    ).toHaveAttribute(
+      'href',
+      'https://en.wikipedia.org/wiki/Symphony_No._7_(Beethoven)',
+    );
+    expect(
+      within(externalSources).getByTestId('player-external-source-imslp'),
+    ).toHaveAttribute(
+      'href',
+      'https://imslp.org/wiki/Symphony_No.7,_Op.92_(Beethoven,_Ludwig_van)',
+    );
+
+    // Advance embedded player to 900s (15:00)
+    const ytPlayer = mockYt.getLatestPlayer();
+    act(() => {
+      ytPlayer.currentTimeSec = 900;
+      ytPlayer.emitStateChange(1);
+    });
+    await vi.waitFor(() => {
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '15:00',
+      );
+    });
+
+    // Click 1-click "Külső YouTube + szinkron időmérő" button
+    const switchManualBtn = screen.getByTestId('youtube-switch-manual-sync-btn');
+    expect(switchManualBtn).toHaveTextContent('Külső YouTube + szinkron időmérő');
+    await user.click(switchManualBtn);
+
+    // Fallback panel opens preserving 15:00 timestamp and offers return-to-embed button
+    const fallbackBanner = await screen.findByTestId('embed-fallback-banner');
+    expect(fallbackBanner).toBeInTheDocument();
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent('15:00');
+    expect(
+      screen.getByTestId('embed-fallback-external-link').getAttribute('href'),
+    ).toContain('t=900s');
+
+    const returnEmbedBtn = screen.getByTestId('return-to-embed-btn');
+    expect(returnEmbedBtn).toHaveTextContent('Vissza a beágyazott lejátszóhoz');
+
+    // Return to embedded player preserves timestamp and recreates YT player
+    await user.click(returnEmbedBtn);
+    await vi.waitFor(() => {
+      expect(
+        screen.queryByTestId('embed-fallback-banner'),
+      ).not.toBeInTheDocument();
+    });
+    expect(mockYt.players.length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent('15:00');
+  });
 });

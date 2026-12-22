@@ -105,6 +105,7 @@ export interface YoutubePlayerController {
   readonly pause: () => void;
   readonly togglePlay: () => void;
   readonly seekTo: (targetSec: number) => void;
+  readonly enterManualSyncMode: () => void;
   readonly getSnapshot: () => PlayerSnapshot;
   readonly subscribe: (listener: (snapshot: PlayerSnapshot) => void) => () => void;
   readonly destroy: () => void;
@@ -1061,6 +1062,18 @@ export function createYoutubePlayerController(
     });
   };
 
+  const enterManualSyncMode = () => {
+    if (destroyed) {
+      return;
+    }
+    loadGeneration += 1;
+    enterFallback(
+      'manual-only',
+      null,
+      readYoutubeTimeSafely() ?? snapshot.currentTimeSec,
+    );
+  };
+
   const getSnapshot = (): PlayerSnapshot => snapshot;
 
   const subscribe = (listener: (next: PlayerSnapshot) => void): (() => void) => {
@@ -1087,6 +1100,7 @@ export function createYoutubePlayerController(
     pause,
     togglePlay,
     seekTo,
+    enterManualSyncMode,
     getSnapshot,
     subscribe,
     destroy,

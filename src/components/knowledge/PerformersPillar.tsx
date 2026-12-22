@@ -366,16 +366,34 @@ export function PerformersPillar({
               Életrajzi adatok forrása: Wikipédia (CC BY-SA 4.0)
             </span>
           </div>
-          <a
-            href={activePerformer.wikipediaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="performer-wikipedia-link"
-            className="knowledge-wiki-footer__link"
-          >
-            <span>Wikipédia szócikk</span>
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
+          <div className="knowledge-wiki-footer__links">
+            {activePerformer.wikipediaHuUrl && (
+              <a
+                href={activePerformer.wikipediaHuUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="performer-wikipedia-hu-link"
+                className="knowledge-wiki-footer__link"
+              >
+                <span>Magyar Wikipédia</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            <a
+              href={activePerformer.wikipediaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="performer-wikipedia-link"
+              className="knowledge-wiki-footer__link"
+            >
+              <span>
+                {activePerformer.wikipediaUrl.includes('nl.wikipedia.org')
+                  ? 'Holland Wikipédia'
+                  : 'Angol Wikipédia'}
+              </span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
         </footer>
       </article>
     </div>

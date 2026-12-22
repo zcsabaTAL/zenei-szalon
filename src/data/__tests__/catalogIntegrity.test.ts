@@ -3,12 +3,21 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   CITATION_SOURCE_LINKS,
+  CONCEPT_WIKIPEDIA_LINKS,
   IMSLP_SCORE_ITEMS,
   JOURNAL_LIBRARY_ITEMS,
   LIBRARY_SOURCES,
   MONOGRAPH_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
+  getWorkExternalSources,
 } from '../librarySources';
+import {
+  ALL_LAB_EXPERIMENTS,
+  LAB_BADGES,
+  LAB_QUIZ_QUESTIONS,
+  MODAL_SCALES,
+  MYTH_CARDS,
+} from '../soundLabContent';
 import {
   COMPOSERS,
   PERFORMERS,
@@ -377,20 +386,21 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 6 LIBRARY_SOURCES URL integrity (6 journals, 10 monographs, 17 Wikipedia, 6 IMSLP scores, zero Fanfare URLs)', () => {
+  it('validates Wave 7 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (6 journals, 10 monographs, 28 Wikipedia, 6 IMSLP scores, 28 concepts)', () => {
     expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(6);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(10);
-    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(17);
+    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(28);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(6);
-    expect(LIBRARY_SOURCES).toHaveLength(39);
+    expect(LIBRARY_SOURCES).toHaveLength(50);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
+    const performerIds = new Set(PERFORMERS.map((p) => p.id));
     const nodeIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|search\.worldcat\.org\/search\?q=|(en|hu)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/)/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/)/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);
@@ -405,12 +415,53 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       if (item.relatedComposerId) {
         expect(composerIds.has(item.relatedComposerId)).toBe(true);
       }
+      if (item.relatedPerformerId) {
+        expect(performerIds.has(item.relatedPerformerId)).toBe(true);
+      }
       for (const workId of item.relatedWorkIds) {
         expect(workIds.has(workId)).toBe(true);
       }
       for (const conceptId of item.relatedConceptIds) {
         expect(nodeIds.has(conceptId)).toBe(true);
       }
+    }
+
+    // Verify all 28 concepts have verified Wikipedia links and no orphan keys exist
+    const conceptLinkKeys = Object.keys(CONCEPT_WIKIPEDIA_LINKS);
+    expect(conceptLinkKeys).toHaveLength(28);
+    for (const node of KNOWLEDGE_NODES) {
+      const links = CONCEPT_WIKIPEDIA_LINKS[node.id];
+      expect(links).toBeDefined();
+      expect(links!.length).toBeGreaterThanOrEqual(1);
+      for (const link of links!) {
+        expect(link.url).toMatch(/^https:\/\/(en|hu)\.wikipedia\.org\/wiki\//);
+      }
+    }
+    for (const key of conceptLinkKeys) {
+      expect(nodeIds.has(key)).toBe(true);
+    }
+
+    // Verify every work has EN Wikipedia + IMSLP links (and 4 works have HU Wikipedia)
+    for (const work of SALON_WORKS) {
+      const workSources = getWorkExternalSources(work.id);
+      expect(workSources.some((l) => l.kind === 'wikipedia-en')).toBe(true);
+      expect(workSources.some((l) => l.kind === 'imslp')).toBe(true);
+    }
+
+    // Verify all 6 composers have verified HU Wikipedia URLs
+    for (const composer of COMPOSERS) {
+      expect(composer.wikipediaHuUrl).toMatch(
+        /^https:\/\/hu\.wikipedia\.org\/wiki\//,
+      );
+    }
+
+    // Verify exact 7 performers with HU Wikipedia URLs
+    const performersWithHu = PERFORMERS.filter((p) => Boolean(p.wikipediaHuUrl));
+    expect(performersWithHu).toHaveLength(7);
+    for (const performer of performersWithHu) {
+      expect(performer.wikipediaHuUrl).toMatch(
+        /^https:\/\/hu\.wikipedia\.org\/wiki\//,
+      );
     }
 
     // Verify every citation has external links
@@ -529,7 +580,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(composerPortraitCount + performerPortraitCount).toBe(15);
   });
 
-  it('contains zero em-dashes or en-dashes across all catalog, knowledge, and library texts', () => {
+  it('contains zero em-dashes or en-dashes across all catalog, knowledge, library, and sound lab texts', () => {
     const serializedData = JSON.stringify({
       COMPOSERS,
       PERFORMERS,
@@ -540,6 +591,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       LITERATURE_CITATIONS,
       CITATION_SOURCE_LINKS,
       LIBRARY_SOURCES,
+      CONCEPT_WIKIPEDIA_LINKS,
+      ALL_LAB_EXPERIMENTS,
+      LAB_BADGES,
+      MODAL_SCALES,
+      MYTH_CARDS,
+      LAB_QUIZ_QUESTIONS,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
   });

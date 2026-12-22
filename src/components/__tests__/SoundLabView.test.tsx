@@ -1,0 +1,301 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../../App';
+import { LAB_PROGRESS_STORAGE_KEY } from '../../data/soundLabContent';
+import { labAudioEngine } from '../../services/labAudioEngine';
+import {
+  createManualOnlyPlayerController,
+  createYoutubePlayerController,
+  type PlayerControllerFactory,
+  type YTNamespace,
+  type YTPlayerConfig,
+  type YTPlayerInstance,
+} from '../../services/youtubePlayerAdapter';
+
+const manualPlayerFactory: PlayerControllerFactory = (options) =>
+  createManualOnlyPlayerController(options);
+
+function createMockYoutubeFactory() {
+  const players: Array<
+    YTPlayerInstance & {
+      currentTimeSec: number;
+      playerState: number;
+      emitStateChange: (state: number) => void;
+    }
+  > = [];
+
+  const yt: YTNamespace = {
+    Player: class {
+      constructor(_element: HTMLElement | string, config: YTPlayerConfig) {
+        const player = {
+          currentTimeSec: 0,
+          playerState: 5,
+          playVideo() {
+            player.playerState = 1;
+          },
+          pauseVideo() {
+            player.playerState = 2;
+          },
+          seekTo(seconds: number) {
+            player.currentTimeSec = seconds;
+          },
+          getCurrentTime() {
+            return player.currentTimeSec;
+          },
+          getDuration() {
+            return 761;
+          },
+          getPlayerState() {
+            return player.playerState;
+          },
+          destroy() {
+            // No-op in mock
+          },
+          emitStateChange(state: number) {
+            player.playerState = state;
+            config.events?.onStateChange?.({ target: player, data: state });
+          },
+        };
+        players.push(player);
+        queueMicrotask(() => {
+          config.events?.onReady?.({ target: player });
+        });
+        return player;
+      }
+    } as unknown as YTNamespace['Player'],
+  };
+
+  const factory: PlayerControllerFactory = (options) =>
+    createYoutubePlayerController({
+      ...options,
+      pollIntervalMs: 50,
+      scriptLoader: () => Promise.resolve(yt),
+    });
+
+  return { factory, players };
+}
+
+describe('Wave 7: 5. Hanglabor (Web Audio + SVG okoslabor, jelvények, mítosz kártyák, mester-kvíz)', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+    labAudioEngine.setMuted(false);
+    labAudioEngine.stopAll();
+  });
+
+  it('megnyitja a 5. Hanglabor nézetet, 0 / 8 HUD-ról növeli a haladást, feloldja a jelvényeket és kezeli a Hang BE/KI kapcsolót', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    const navLab = screen.getByTestId('nav-lab');
+    expect(navLab).toHaveTextContent('5. Hanglabor');
+    await user.click(navLab);
+
+    expect(screen.getByTestId('sound-lab-view')).toBeInTheDocument();
+    expect(navLab).toHaveAttribute('aria-current', 'page');
+
+    const hud = screen.getByTestId('lab-hud');
+    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+      'Felfedezve: 0 / 8 kísérlet',
+    );
+    expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
+      'data-unlocked',
+      'false',
+    );
+
+    // Mute toggle switches between Hang BE and Hang KI
+    const muteBtn = within(hud).getByTestId('lab-mute-toggle');
+    expect(muteBtn).toHaveTextContent('Hang BE');
+    expect(muteBtn).toHaveAttribute('aria-pressed', 'true');
+    await user.click(muteBtn);
+    expect(muteBtn).toHaveTextContent('Hang KI');
+    expect(muteBtn).toHaveAttribute('aria-pressed', 'false');
+    await user.click(muteBtn);
+    expect(muteBtn).toHaveTextContent('Hang BE');
+
+    // Module 1: Bach experiments (2/8 -> unlocks Fúga-építész badge)
+    await user.click(screen.getByTestId('bach-layer-toggle-harmony'));
+    expect(screen.getByTestId('lab-done-bach-layers')).toHaveTextContent(
+      'Teljesítve',
+    );
+    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+      'Felfedezve: 1 / 8 kísérlet',
+    );
+
+    fireEvent.change(screen.getByTestId('bach-stretto-slider'), {
+      target: { value: '2' },
+    });
+    expect(screen.getByTestId('lab-done-bach-stretto')).toBeInTheDocument();
+    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+      'Felfedezve: 2 / 8 kísérlet',
+    );
+    expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
+      'data-unlocked',
+      'true',
+    );
+
+    // Module 2: Mahler tempo + Brahms hemiola (4/8 -> unlocks Idő-karmester)
+    await user.click(screen.getByTestId('mahler-preset-orozco'));
+    expect(screen.getByTestId('mahler-tempo-readout')).toHaveTextContent('10:34');
+    await user.click(screen.getByTestId('hemiola-mode-hemiola'));
+    expect(screen.getByTestId('hemiola-svg-active')).toBeInTheDocument();
+    expect(within(hud).getByTestId('lab-badge-ido-karmester')).toHaveAttribute(
+      'data-unlocked',
+      'true',
+    );
+
+    // Module 3: Liszt transformation + Modal piano (6/8 -> unlocks Téma-mágus)
+    await user.click(screen.getByTestId('liszt-char-lyrical'));
+    await user.click(screen.getByTestId('modal-scale-acoustic'));
+    await user.click(screen.getByTestId('modal-piano-key-3'));
+    expect(within(hud).getByTestId('lab-badge-tema-magus')).toHaveAttribute(
+      'data-unlocked',
+      'true',
+    );
+
+    // Module 4: Bartok mirror bridge + X-ray lens (8/8 -> unlocks Tükör-kutató)
+    fireEvent.change(screen.getByTestId('bartok-arch-slider-a'), {
+      target: { value: '4' },
+    });
+    expect(screen.getByTestId("bartok-pillar-A'")).toHaveAttribute(
+      'height',
+      screen.getByTestId('bartok-pillar-A').getAttribute('height'),
+    );
+    await user.click(screen.getByTestId('bartok-lens-right'));
+    expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+      'Felfedezve: 8 / 8 kísérlet',
+    );
+    expect(within(hud).getByTestId('lab-badge-tukor-kutato')).toHaveAttribute(
+      'data-unlocked',
+      'true',
+    );
+
+    // Progress persisted to localStorage
+    const stored = JSON.parse(
+      window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY) ?? '[]',
+    );
+    expect(stored).toHaveLength(8);
+    expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
+
+  it('megfordítja a Mítosz vs. Valóság kártyát, végigviszi az 5 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-lab'));
+
+    // Myth card flip
+    const reppMythCard = screen.getByTestId('myth-card-myth-repp-beethoven');
+    expect(reppMythCard).toHaveAttribute('data-flipped', 'false');
+    await user.click(reppMythCard);
+    expect(reppMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(reppMythCard).toHaveTextContent('Bruno Repp (1990)');
+
+    // 5-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q5 correctly
+    const quizSection = screen.getByTestId('lab-quiz');
+
+    // Q1: wrong option (index 1) -> gentle warm feedback
+    await user.click(within(quizSection).getByTestId('lab-quiz-option-1'));
+    const q1Feedback = within(quizSection).getByTestId('lab-quiz-feedback');
+    expect(q1Feedback).toHaveTextContent('Jó gondolat');
+    await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
+
+    // Q2..Q5: click whichever option has data-correct="true"
+    for (let step = 0; step < 4; step += 1) {
+      const correctOption = [0, 1, 2]
+        .map((idx) =>
+          within(quizSection).getByTestId(`lab-quiz-option-${idx}`),
+        )
+        .find((btn) => btn.getAttribute('data-correct') === 'true');
+      expect(correctOption).toBeDefined();
+      await user.click(correctOption!);
+      expect(
+        within(quizSection).getByTestId('lab-quiz-feedback'),
+      ).toHaveTextContent('Szuper, pontos válasz!');
+      await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
+    }
+
+    // Summary shows 4 / 5 and retry-missed button
+    const summary = within(quizSection).getByTestId('lab-quiz-summary');
+    expect(summary).toHaveTextContent('4 / 5');
+    const retryMissedBtn = within(summary).getByTestId(
+      'lab-quiz-retry-missed-btn',
+    );
+    await user.click(retryMissedBtn);
+
+    // Retry queue has only Q1 -> now answer correctly (option 0)
+    expect(within(quizSection).getByTestId('lab-quiz-prompt')).toHaveTextContent(
+      'ostinato',
+    );
+    await user.click(within(quizSection).getByTestId('lab-quiz-option-0'));
+    await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
+
+    expect(
+      within(quizSection).getByTestId('lab-quiz-summary'),
+    ).toHaveTextContent('Hibátlan Hanglabor Mester eredmény!');
+    expect(
+      within(quizSection).queryByTestId('lab-quiz-retry-missed-btn'),
+    ).not.toBeInTheDocument();
+
+    // Bridge button jumps directly to Mahler Adagietto on mahler-sym5-orozco (seekSec: 2779 -> 46:19)
+    await user.click(screen.getByTestId('lab-bridge-mahler'));
+    expect(screen.getByTestId('player-view')).toBeInTheDocument();
+    expect(screen.getByTestId('player-view')).toHaveTextContent(
+      'V. (cisz-moll) szimfónia',
+    );
+    const orozcoRecordingOption = screen
+      .getAllByTestId('recording-option')
+      .find(
+        (opt) =>
+          opt.getAttribute('data-recording-id') === 'mahler-sym5-orozco',
+      );
+    expect(orozcoRecordingOption).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent('46:19');
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'IV. Adagietto',
+    );
+  });
+
+  it('a Hanglabor hangindításakor automatikusan szünetelteti a háttérben futó YouTube-lejátszót', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    render(<App playerControllerFactory={mockYt.factory} />);
+
+    // Open Bach in Hallgatóterem and start playing
+    const bachCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+    await user.click(within(bachCard).getByTestId('work-card-open-btn'));
+
+    await vi.waitFor(() => {
+      expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
+    });
+
+    const ytPlayer = mockYt.players[0]!;
+    await user.click(screen.getByTestId('player-toggle-play-btn'));
+    act(() => {
+      ytPlayer.currentTimeSec = 60;
+      ytPlayer.emitStateChange(1);
+    });
+
+    // Switch to 5. Hanglabor -> Mini-player dock shows "Most szól"
+    await user.click(screen.getByTestId('nav-lab'));
+    const miniDock = screen.getByTestId('mini-player-dock');
+    expect(miniDock).toHaveTextContent('Most szól');
+
+    // Trigger Web Audio sound in Sound Lab -> background YT player pauses cleanly
+    await user.click(screen.getByTestId('bach-layers-play-btn'));
+    await vi.waitFor(() => {
+      expect(miniDock).toHaveTextContent('Szüneteltetve');
+    });
+    expect(ytPlayer.playerState).toBe(2);
+  });
+});

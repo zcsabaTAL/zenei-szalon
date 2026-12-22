@@ -2,11 +2,15 @@ import { useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
+  ExternalLink,
+  FileMusic,
+  Globe,
   Headphones,
   Network,
   Pause,
   Play,
 } from 'lucide-react';
+import { getWorkExternalSources } from '../../data/librarySources';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -78,6 +82,8 @@ export function PlayerView({
     seekTo,
     seekToSection,
     switchRecording,
+    switchToManualSyncMode,
+    returnToEmbeddedMode,
     resumePlayback,
     dismissResumeBanner,
     saveCustomVideoUrl,
@@ -88,6 +94,7 @@ export function PlayerView({
 
   const composer = getComposerById(work.composerId);
   const workListened = isWorkListened(work.id);
+  const externalSources = getWorkExternalSources(work.id);
   const miniPlayerTitle = work.shortTitle || work.title;
   const miniPlayerSectionTitle =
     sectionSync.activeSection?.title ??
@@ -198,6 +205,38 @@ export function PlayerView({
             <dd>{work.instrumentationSummary}</dd>
           </div>
         </dl>
+
+        {externalSources.length > 0 && (
+          <div
+            data-testid="player-external-sources"
+            className="player-header__sources"
+            aria-label="További olvasnivaló és kotta"
+          >
+            <span className="player-header__sources-label">
+              További olvasnivaló és kotta:
+            </span>
+            <div className="player-header__sources-links">
+              {externalSources.map((source) => (
+                <a
+                  key={source.url}
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid={`player-external-source-${source.kind}`}
+                  className="player-header__source-link"
+                >
+                  {source.kind === 'imslp' ? (
+                    <FileMusic size={14} aria-hidden="true" />
+                  ) : (
+                    <Globe size={14} aria-hidden="true" />
+                  )}
+                  <span>{source.label}</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {resumeCandidate && (
@@ -228,6 +267,8 @@ export function PlayerView({
               effectiveDurationSec={effectiveDurationSec}
               onTogglePlay={togglePlay}
               onSeek={seekTo}
+              onSwitchToManualSync={switchToManualSyncMode}
+              onReturnToEmbedded={returnToEmbeddedMode}
               onSaveCustomVideo={saveCustomVideoUrl}
               onResetCustomVideo={resetCustomVideoUrl}
             />

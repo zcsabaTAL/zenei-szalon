@@ -16,6 +16,7 @@ export interface ComposerBiographyData {
   readonly historicalLegacy: string;
   readonly keyWorks: readonly KeyWorkReference[];
   readonly wikipediaUrl: string;
+  readonly wikipediaHuUrl?: string;
   readonly wikipediaAttribution: string;
 }
 
@@ -26,6 +27,7 @@ export interface PerformerBiographyData {
   readonly nationalityOrOrigin: string;
   readonly careerHighlights: readonly string[];
   readonly wikipediaUrl: string;
+  readonly wikipediaHuUrl?: string;
 }
 
 export const COMPOSER_BIOGRAPHIES: Readonly<
@@ -120,8 +122,9 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       },
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Johann_Sebastian_Bach',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Johann_Sebastian_Bach',
     wikipediaAttribution:
-      'Életrajzi adatok forrása: angol Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
 
   beethoven: {
@@ -206,8 +209,9 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       },
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Ludwig_van_Beethoven',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Ludwig_van_Beethoven',
     wikipediaAttribution:
-      'Életrajzi adatok forrása: angol Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
 
   liszt: {
@@ -291,8 +295,9 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       },
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Franz_Liszt',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Liszt_Ferenc',
     wikipediaAttribution:
-      'Életrajzi adatok forrása: angol Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
 
   brahms: {
@@ -376,8 +381,9 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       },
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Johannes_Brahms',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Johannes_Brahms',
     wikipediaAttribution:
-      'Életrajzi adatok forrása: angol Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
 
   mahler: {
@@ -461,8 +467,9 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       },
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Gustav_Mahler',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Gustav_Mahler',
     wikipediaAttribution:
-      'Életrajzi adatok forrása: angol Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
 
   bartok: {
@@ -547,8 +554,9 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       },
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/B%C3%A9la_Bart%C3%B3k',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Bart%C3%B3k_B%C3%A9la_(zeneszerz%C5%91)',
     wikipediaAttribution:
-      'Életrajzi adatok forrása: angol Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
 };
 
@@ -605,6 +613,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'Vezénylésében a szikrázó, táncos spontaneitást kíméletlen kottahűséggel ötvözte.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Carlos_Kleiber',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Carlos_Kleiber',
   },
 
   'bernard-haitink': {
@@ -627,6 +636,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'Összesen 90 koncertet vezényelt a londoni BBC Promson (utoljára 2019-ben a Bécsi Filharmonikusokkal), Grammy- és 2015-ös Gramophone életműdíjas.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Bernard_Haitink',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Bernard_Haitink',
   },
 
   'andres-orozco-estrada': {
@@ -650,6 +660,8 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl:
       'https://en.wikipedia.org/wiki/Andr%C3%A9s_Orozco-Estrada',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Andr%C3%A9s_Orozco-Estrada',
   },
 
   'vladimir-horowitz': {
@@ -670,6 +682,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       '1932-es londoni Liszt h-moll szonáta felvétele a hangrögzítés történetének egyik legmeghatározóbb etalonja.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Vladimir_Horowitz',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Vladimir_Horowitz',
   },
 
   'emil-gilels': {
@@ -692,6 +705,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'Klasszikus arányérzéke és nemes, monumentális zongorahangja miatt a 20. század legnagyobb zongoraművészei között tartják számon.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Emil_Gilels',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Emil_Grigorjevics_Gilelsz',
   },
 
   'claudio-arrau': {
@@ -735,6 +749,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       '2023 szeptemberétől a Bajor Rádió Szimfonikus Zenekarának vezető karmestere.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Simon_Rattle',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Simon_Rattle',
   },
 
   'fritz-reiner': {
@@ -756,6 +771,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'Pályája csúcsán, az 1950-es és korai 1960-as években a Chicago Symphony Orchestra zeneigazgatójaként készített ikonikus Bartók-felvételeket.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Fritz_Reiner',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Reiner_Frigyes',
   },
 
   'vasily-petrenko': {

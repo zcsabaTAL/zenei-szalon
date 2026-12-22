@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CatalogView } from './components/catalog/CatalogView';
 import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
+import { SoundLabView } from './components/lab/SoundLabView';
 import { AppShell } from './components/layout/AppShell';
 import { LibraryView } from './components/library/LibraryView';
 import { PlayerView } from './components/player/PlayerView';
@@ -10,6 +11,7 @@ import { SalonStateProvider, useSalonState } from './state/SalonStateContext';
 import './styles/salon.css';
 import './styles/player.css';
 import './styles/knowledge.css';
+import './styles/lab.css';
 
 export interface AppProps {
   readonly playerControllerFactory?: PlayerControllerFactory;
@@ -51,6 +53,8 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
       {activeView === 'knowledge-graph' && <KnowledgeGraphView />}
 
       {activeView === 'library' && <LibraryView />}
+
+      {activeView === 'lab' && <SoundLabView />}
     </AppShell>
   );
 }

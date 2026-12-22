@@ -40,7 +40,12 @@ import type {
 } from '../types/listenerState';
 import type { SectionTiming } from '../types/musicology';
 
-export type SalonView = 'catalog' | 'player' | 'knowledge-graph' | 'library';
+export type SalonView =
+  | 'catalog'
+  | 'player'
+  | 'knowledge-graph'
+  | 'library'
+  | 'lab';
 export type SalonViewId = SalonView;
 
 export type KnowledgePillarTab =
@@ -121,6 +126,9 @@ export interface SalonStateContextValue {
   ) => void;
   readonly openKnowledgeGraph: (options?: OpenKnowledgeGraphOptions) => void;
   readonly openLibrary: (options?: OpenLibraryOptions) => void;
+  readonly openSoundLab: () => void;
+  readonly externalPauseSignal: number;
+  readonly requestPauseBackgroundPlayer: () => void;
 }
 
 const SalonStateContext = createContext<SalonStateContextValue | null>(null);
@@ -162,6 +170,7 @@ export function SalonStateProvider({
   const [libraryFocusId, setLibraryFocusId] = useState<string | null>(null);
   const [libraryShelf, setLibraryShelf] = useState<LibraryShelfId>('all');
   const [libraryQuery, setLibraryQuery] = useState<string>('');
+  const [externalPauseSignal, setExternalPauseSignal] = useState<number>(0);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -428,6 +437,14 @@ export function SalonStateProvider({
     setActiveView('library');
   }, []);
 
+  const openSoundLab = useCallback(() => {
+    setActiveView('lab');
+  }, []);
+
+  const requestPauseBackgroundPlayer = useCallback(() => {
+    setExternalPauseSignal((prev) => prev + 1);
+  }, []);
+
   const contextValue = useMemo<SalonStateContextValue>(
     () => ({
       state,
@@ -470,6 +487,9 @@ export function SalonStateProvider({
       openWorkInPlayer,
       openKnowledgeGraph,
       openLibrary,
+      openSoundLab,
+      externalPauseSignal,
+      requestPauseBackgroundPlayer,
     }),
     [
       state,
@@ -510,6 +530,9 @@ export function SalonStateProvider({
       openWorkInPlayer,
       openKnowledgeGraph,
       openLibrary,
+      openSoundLab,
+      externalPauseSignal,
+      requestPauseBackgroundPlayer,
     ],
   );
 

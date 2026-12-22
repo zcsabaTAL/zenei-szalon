@@ -15,6 +15,7 @@ export type LibraryExternalLinkKind =
   | 'catalog'
   | 'wikipedia-en'
   | 'wikipedia-hu'
+  | 'wikipedia-nl'
   | 'imslp';
 
 export interface LibraryExternalLink {
@@ -37,6 +38,7 @@ export interface LibrarySourceItem {
   readonly citationId?: string;
   readonly relatedWorkIds: readonly string[];
   readonly relatedComposerId?: string;
+  readonly relatedPerformerId?: string;
   readonly relatedConceptIds: readonly string[];
 }
 
@@ -629,6 +631,262 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['bartok-sz106', 'brahms-sym4'],
     relatedConceptIds: ['node-ethnomusicology-folk-research'],
   },
+  // 11 Performers (7 HU+EN, 3 EN, 1 NL)
+  {
+    id: 'wiki-performer-reitze-smits',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Reitze Smits (orgonaművész)',
+    subtitle: 'Holland nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1956 -',
+    summary:
+      'A holland historikus orgonaművész, csembalista és zeneszerző pályafutása, a zaltbommeli és vianeni templomi orgonistai évei, valamint az All of Bach felvételei.',
+    externalLinks: [
+      {
+        label: 'Holland Wikipédia',
+        url: 'https://nl.wikipedia.org/wiki/Reitze_Smits',
+        kind: 'wikipedia-nl',
+      },
+    ],
+    relatedPerformerId: 'reitze-smits',
+    relatedWorkIds: ['bach-bwv582'],
+    relatedConceptIds: ['node-historic-organ-registration'],
+  },
+  {
+    id: 'wiki-performer-david-goode',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'David Goode (orgonaművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (magyar szócikk jelenleg nincs)',
+    yearLabel: '1971 -',
+    summary:
+      'A brit orgonaművész cambridge-i, oxfordi és etoni pályája, valamint Bach teljes orgonaéletművének lemezfelvételei.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/David_Goode_(organist)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'david-goode',
+    relatedWorkIds: ['bach-bwv582'],
+    relatedConceptIds: ['node-historic-organ-registration'],
+  },
+  {
+    id: 'wiki-performer-carlos-kleiber',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Carlos Kleiber (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1930 - 2004',
+    summary:
+      'A 20. század egyik legnagyobb hatású karmesterlegendájának életrajza, próbamódszerei és a Bécsi Filharmonikusokkal készült etalon Beethoven-felvétele.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Carlos_Kleiber',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Carlos_Kleiber',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'carlos-kleiber',
+    relatedWorkIds: ['beethoven-sym7'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-bernard-haitink',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Bernard Haitink (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1929 - 2021',
+    summary:
+      'A holland karmesteróriás pályája az amszterdami Királyi Concertgebouw Zenekar, a London Philharmonic és a Royal Opera House élén.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bernard_Haitink',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Bernard_Haitink',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bernard-haitink',
+    relatedWorkIds: ['beethoven-sym7'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-andres-orozco-estrada',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Andrés Orozco-Estrada (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1977 -',
+    summary:
+      'A Bécsben képzett kolumbiai-osztrák karmester pályafutása a frankfurti hr-Sinfonieorchester, a Houston Symphony és európai zenekarok élén.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Andr%C3%A9s_Orozco-Estrada',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Andr%C3%A9s_Orozco-Estrada',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'andres-orozco-estrada',
+    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-vladimir-horowitz',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Vladimir Horowitz (zongoraművész)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1903 - 1989',
+    summary:
+      'A legendás orosz-amerikai zongoravirtuóz kijevi indulása, amerikai hangversenyévei és 1932-es ikonikus Liszt h-moll szonáta felvétele.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Vladimir_Horowitz',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Vladimir_Horowitz',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'vladimir-horowitz',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: ['node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-performer-emil-gilels',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Emil Gilels (zongoraművész)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1916 - 1985',
+    summary:
+      'Az odesszai és moszkvai zongoraiskola mesterének életrajza, nemzetközi koncertpályája és monumentális romantikus felvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Emil_Grigorjevics_Gilelsz',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Emil_Gilels',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'emil-gilels',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: ['node-double-function-sonata'],
+  },
+  {
+    id: 'wiki-performer-claudio-arrau',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Claudio Arrau (zongoraművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (magyar szócikk jelenleg nincs)',
+    yearLabel: '1903 - 1991',
+    summary:
+      'A chilei-amerikai zongoraművész berlini évei Martin Krause (Liszt tanítványa) mellett és átfogó klasszikus-romantikus lemezéletműve.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Claudio_Arrau',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'claudio-arrau',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: ['node-liszt-academy-tradition'],
+  },
+  {
+    id: 'wiki-performer-simon-rattle',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Sir Simon Rattle (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1955 -',
+    summary:
+      'A brit karmester birminghami, berlini filharmonikus, londoni és müncheni korszakai, valamint jelentős Brahms- és Mahler-interpretációi.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Simon_Rattle',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Simon_Rattle',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'simon-rattle',
+    relatedWorkIds: ['brahms-sym4', 'mahler-sym5'],
+    relatedConceptIds: ['node-late-romantic-polyphony-adagietto'],
+  },
+  {
+    id: 'wiki-performer-fritz-reiner',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Fritz Reiner / Reiner Frigyes (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1888 - 1963',
+    summary:
+      'A Budapesten született, a Zeneakadémián nevelkedett karmester amerikai karrierje és a Chicago Symphony Orchestrával készített Bartók-referenciafelvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Reiner_Frigyes',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Fritz_Reiner',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'fritz-reiner',
+    relatedWorkIds: ['bartok-sz106'],
+    relatedConceptIds: ['node-liszt-academy-tradition'],
+  },
+  {
+    id: 'wiki-performer-vasily-petrenko',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Vasily Petrenko (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (magyar szócikk jelenleg nincs)',
+    yearLabel: '1976 -',
+    summary:
+      'A szentpétervári születésű karmester liverpooli, oslói és londoni (Royal Philharmonic Orchestra) munkássága és 20. századi repertoárja.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Vasily_Petrenko',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'vasily-petrenko',
+    relatedWorkIds: ['bartok-sz106'],
+    relatedConceptIds: ['node-antiphonal-spatial-orchestra'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -777,6 +1035,296 @@ export function getLibraryItemsByShelf(
     return LIBRARY_SOURCES;
   }
   return LIBRARY_SOURCES.filter((item) => item.shelf === shelf);
+}
+
+export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
+  Record<string, readonly LibraryExternalLink[]>
+> = {
+  'node-passacaglia-ostinato': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Ostinato',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Ostinato',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-double-fugue-permutation': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Ellenpont',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Counterpoint',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-sonata-slow-intro': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Szon%C3%A1taforma',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Sonata_form',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-arch-form-bartok': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Arch_form',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-double-function-sonata': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Thematic_transformation',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-symphonic-passacaglia-variation': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Developing_variation',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-neapolitan-picardy': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Neapolitan_chord',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-third-relations-pedal': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Chromatic_mediant',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-axis-system-chromatic-diatonic': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Tengelyrendszer',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Axis_system',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-historic-organ-registration': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Organ_stop',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-symphonic-tempo-dramaturgy': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Temp%C3%B3',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Tempo',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-antiphonal-spatial-orchestra': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Antif%C3%B3na',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Antiphon',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-late-romantic-polyphony-adagietto': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Symphony_No._5_(Mahler)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-raison-weimar-organ': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Andr%C3%A9_Raison',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-vienna-1812-apotheosis': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/7._szimf%C3%B3nia_(Beethoven)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Symphony_No._7_(Beethoven)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-basel-1936-night-music': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Night_music_(Bart%C3%B3k)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-liszt-academy-tradition': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Liszt_Ferenc_Zenem%C5%B1v%C3%A9szeti_Egyetem',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Franz_Liszt_Academy_of_Music',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-sonata-form-architecture': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Szon%C3%A1taforma',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Sonata_form',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-fugue-architecture': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/F%C3%BAga',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Fugue',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-chaconne-vs-passacaglia': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Chaconne',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Chaconne',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-scherzo-trio-landler': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Scherzo',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Scherzo',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-modal-scales-phrygian-acoustic': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Acoustic_scale',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-chromaticism-enharmony-tritone': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Tritone',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-hemiola-polyrhythm': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Hemiola',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-rubato-agogics': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Tempo_rubato',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-string-techniques': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Extended_technique',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-war-of-romantics': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/War_of_the_Romantics',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-ethnomusicology-folk-research': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/N%C3%A9pzenekutat%C3%A1s',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Ethnomusicology',
+      kind: 'wikipedia-en',
+    },
+  ],
+};
+
+export function getWorkExternalSources(
+  workId: string,
+): readonly LibraryExternalLink[] {
+  const wikiWorkItem = WIKIPEDIA_LIBRARY_ITEMS.find(
+    (item) => item.id === `wiki-work-${workId}`,
+  );
+  const imslpItem = IMSLP_SCORE_ITEMS.find(
+    (item) => item.id === `imslp-${workId}`,
+  );
+  const links: LibraryExternalLink[] = [];
+  if (wikiWorkItem) {
+    links.push(...wikiWorkItem.externalLinks);
+  }
+  if (imslpItem) {
+    for (const scoreLink of imslpItem.externalLinks) {
+      links.push({
+        ...scoreLink,
+        label: 'IMSLP Partitúra',
+      });
+    }
+  }
+  return links;
 }
 
 export function getLibraryItemById(

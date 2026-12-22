@@ -64,6 +64,7 @@ export interface ComposerProfile {
   readonly historicalLegacy: string;
   readonly keyWorks: readonly KeyWorkReference[];
   readonly wikipediaUrl: string;
+  readonly wikipediaHuUrl?: string;
   readonly wikipediaAttribution: string;
 }
 
@@ -80,6 +81,7 @@ export interface PerformerProfile {
   readonly nationalityOrOrigin: string;
   readonly careerHighlights: readonly string[];
   readonly wikipediaUrl: string;
+  readonly wikipediaHuUrl?: string;
 }
 
 export interface FormalSection {

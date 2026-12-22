@@ -119,10 +119,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 39 items initially
-    expect(screen.getAllByTestId('library-card')).toHaveLength(39);
+    // All 50 items initially (6 journals + 10 monographs + 28 Wikipedia incl. 11 performers + 6 IMSLP)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(50);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '39 / 39 forrás',
+      '50 / 50 forrás',
     );
 
     // Shelf: Szakfolyóirat-cikkek (6) with verified DOI / MTA REAL-J links
@@ -151,10 +151,27 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     await user.click(screen.getByTestId('library-shelf-filter-monographs'));
     expect(screen.getAllByTestId('library-card')).toHaveLength(10);
 
-    // Shelf: Wikipédia EN/HU (17)
+    // Shelf: Wikipédia EN/HU (28 = 6 composers + 6 works + 5 concepts + 11 performers)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
     const wikiCards = screen.getAllByTestId('library-card');
-    expect(wikiCards).toHaveLength(17);
+    expect(wikiCards).toHaveLength(28);
+
+    const reinerWikiCard = wikiCards.find(
+      (c) => c.getAttribute('data-library-id') === 'wiki-performer-fritz-reiner',
+    )!;
+    expect(reinerWikiCard).toBeDefined();
+    const reinerWikiLinks = within(reinerWikiCard).getAllByTestId(
+      'library-external-link',
+    );
+    expect(reinerWikiLinks).toHaveLength(2);
+    expect(reinerWikiLinks[0]).toHaveAttribute(
+      'href',
+      'https://hu.wikipedia.org/wiki/Reiner_Frigyes',
+    );
+    expect(reinerWikiLinks[1]).toHaveAttribute(
+      'href',
+      'https://en.wikipedia.org/wiki/Fritz_Reiner',
+    );
 
     const bartokWikiCard = wikiCards.find(
       (c) => c.getAttribute('data-library-id') === 'wiki-work-bartok-sz106',

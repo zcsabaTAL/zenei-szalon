@@ -1,5 +1,12 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
-import { ExternalLink, Link2, Pause, Play, RotateCcw } from 'lucide-react';
+import {
+  ExternalLink,
+  Link2,
+  Pause,
+  Play,
+  RotateCcw,
+  Timer,
+} from 'lucide-react';
 import type { ResolvedRecording } from '../../services/structureSync';
 import type { PlayerSnapshot } from '../../services/youtubePlayerAdapter';
 import { formatTime } from '../../utils/formatTime';
@@ -15,6 +22,8 @@ export interface YoutubeEmbedStageProps {
   readonly effectiveDurationSec: number;
   readonly onTogglePlay: () => void;
   readonly onSeek: (targetSec: number) => void;
+  readonly onSwitchToManualSync: () => void;
+  readonly onReturnToEmbedded: () => void;
   readonly onSaveCustomVideo: (urlOrId: string) => boolean;
   readonly onResetCustomVideo: () => void;
 }
@@ -28,6 +37,8 @@ export function YoutubeEmbedStage({
   effectiveDurationSec,
   onTogglePlay,
   onSeek,
+  onSwitchToManualSync,
+  onReturnToEmbedded,
   onSaveCustomVideo,
   onResetCustomVideo,
 }: YoutubeEmbedStageProps) {
@@ -117,8 +128,13 @@ export function YoutubeEmbedStage({
               snapshot.fallbackMessage ??
               'A beágyazott videó nem érhető el. Használd a külső YouTube-megnyitást és a kézi időmérőt.'
             }
+            canReturnToEmbed={
+              snapshot.fallbackReason === 'manual-only' &&
+              !recording.embedRestricted
+            }
             onTogglePlay={onTogglePlay}
             onSeek={onSeek}
+            onReturnToEmbedded={onReturnToEmbedded}
           />
         )}
       </div>
@@ -174,6 +190,18 @@ export function YoutubeEmbedStage({
             <ExternalLink size={15} aria-hidden="true" />
             <span>Megnyitás a YouTube-on</span>
           </a>
+
+          {!isFallback && (
+            <button
+              type="button"
+              data-testid="youtube-switch-manual-sync-btn"
+              className="salon-btn youtube-stage__manual-sync-btn"
+              onClick={onSwitchToManualSync}
+            >
+              <Timer size={15} aria-hidden="true" />
+              <span>Külső YouTube + szinkron időmérő</span>
+            </button>
+          )}
 
           <a
             data-testid="youtube-search-more-link"

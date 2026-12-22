@@ -1,4 +1,11 @@
-import { AlertTriangle, ExternalLink, Pause, Play, RotateCcw } from 'lucide-react';
+import {
+  AlertTriangle,
+  ExternalLink,
+  Pause,
+  Play,
+  RotateCcw,
+  Tv,
+} from 'lucide-react';
 import { formatTime } from '../../utils/formatTime';
 import { buildYoutubeWatchUrl } from '../../utils/youtubeLinks';
 
@@ -8,8 +15,10 @@ export interface EmbedFallbackPanelProps {
   readonly durationSec: number;
   readonly isPlaying: boolean;
   readonly fallbackMessage: string;
+  readonly canReturnToEmbed?: boolean;
   readonly onTogglePlay: () => void;
   readonly onSeek: (targetSec: number) => void;
+  readonly onReturnToEmbedded?: () => void;
 }
 
 function buildWatchUrlWithTimestamp(videoId: string, currentSec: number): string {
@@ -35,8 +44,10 @@ export function EmbedFallbackPanel({
   durationSec,
   isPlaying,
   fallbackMessage,
+  canReturnToEmbed = false,
   onTogglePlay,
   onSeek,
+  onReturnToEmbedded,
 }: EmbedFallbackPanelProps) {
   const safeMax = Math.max(1, Math.floor(durationSec));
   const safeValue = Math.min(safeMax, Math.max(0, Math.floor(currentTimeSec)));
@@ -103,6 +114,18 @@ export function EmbedFallbackPanel({
           <RotateCcw size={15} aria-hidden="true" />
           <span>-15 mp</span>
         </button>
+
+        {canReturnToEmbed && onReturnToEmbedded && (
+          <button
+            type="button"
+            data-testid="return-to-embed-btn"
+            className="salon-btn"
+            onClick={onReturnToEmbedded}
+          >
+            <Tv size={16} aria-hidden="true" />
+            <span>Vissza a beágyazott lejátszóhoz</span>
+          </button>
+        )}
       </div>
 
       <div className="embed-fallback__scrubber">

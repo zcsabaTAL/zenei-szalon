@@ -47,6 +47,34 @@
   --shadow-elevated: 0 10px 28px rgba(35, 28, 22, 0.12);
   --shadow-cta: 0 4px 14px rgba(122, 28, 36, 0.24);
   --shadow-cta-hover: 0 6px 20px rgba(94, 20, 27, 0.34);
+
+  /* Sound Lab (5. Hanglabor) palette: parchment + antique teal, terracotta, amber, emerald */
+  --lab-surface: #FFFDF8;
+  --lab-surface-alt: #F4ECE0;
+  --lab-svg-bg: #FBF6EC;
+  --lab-svg-grid: #DFD2BB;
+  --lab-teal: #0F766E;
+  --lab-teal-hover: #0B5D57;
+  --lab-teal-soft: rgba(15, 118, 110, 0.13);
+  --lab-teal-depth: #094D47;
+  --lab-terracotta: #B84227;
+  --lab-terracotta-hover: #99351E;
+  --lab-terracotta-soft: rgba(184, 66, 39, 0.13);
+  --lab-terracotta-depth: #822C18;
+  --lab-amber: #9E5B08;
+  --lab-amber-hover: #7F4805;
+  --lab-amber-soft: rgba(158, 91, 8, 0.14);
+  --lab-amber-depth: #6E3E04;
+  --lab-emerald: #1B6B46;
+  --lab-emerald-hover: #145537;
+  --lab-emerald-soft: rgba(27, 107, 70, 0.14);
+  --lab-emerald-depth: #11452C;
+  --lab-on-accent: #FFFDF8;
+  --lab-key-white: #FFFDF9;
+  --lab-key-white-active: #D4F0EC;
+  --lab-key-black: #2B2623;
+  --lab-lens-fill: rgba(15, 118, 110, 0.18);
+  --lab-card-shadow: 0 6px 20px rgba(35, 28, 22, 0.08);
 }
 
 [data-theme='dark-salon'] {
@@ -97,6 +125,34 @@
   --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.52);
   --shadow-cta: 0 4px 16px rgba(0, 0, 0, 0.42);
   --shadow-cta-hover: 0 6px 22px rgba(0, 0, 0, 0.56);
+
+  /* Sound Lab (5. Hanglabor) palette: dark slate + glowing teal, terracotta, amber, emerald */
+  --lab-surface: #211C19;
+  --lab-surface-alt: #2C2521;
+  --lab-svg-bg: #171412;
+  --lab-svg-grid: #3F3731;
+  --lab-teal: #2DD4BF;
+  --lab-teal-hover: #5EEAD4;
+  --lab-teal-soft: rgba(45, 212, 191, 0.16);
+  --lab-teal-depth: #0D9488;
+  --lab-terracotta: #F07B5B;
+  --lab-terracotta-hover: #F5967B;
+  --lab-terracotta-soft: rgba(240, 123, 91, 0.18);
+  --lab-terracotta-depth: #B84227;
+  --lab-amber: #F2B544;
+  --lab-amber-hover: #F6C76B;
+  --lab-amber-soft: rgba(242, 181, 68, 0.18);
+  --lab-amber-depth: #B5760D;
+  --lab-emerald: #4ADE80;
+  --lab-emerald-hover: #86EFAC;
+  --lab-emerald-soft: rgba(74, 222, 128, 0.16);
+  --lab-emerald-depth: #15803D;
+  --lab-on-accent: #14110F;
+  --lab-key-white: #EFE7D6;
+  --lab-key-white-active: #145E58;
+  --lab-key-black: #161210;
+  --lab-lens-fill: rgba(45, 212, 191, 0.22);
+  --lab-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 :root {

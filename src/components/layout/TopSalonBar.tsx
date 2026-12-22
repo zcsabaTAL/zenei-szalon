@@ -1,5 +1,6 @@
 import type { RefObject } from 'react';
 import {
+  AudioWaveform,
   BookMarked,
   BookOpen,
   Headphones,
@@ -33,6 +34,7 @@ export function TopSalonBar({
     openWorkInPlayer,
     openKnowledgeGraph,
     openLibrary,
+    openSoundLab,
   } = useSalonState();
 
   const isParchment = state.theme === 'parchment';
@@ -102,6 +104,18 @@ export function TopSalonBar({
           >
             <BookMarked size={18} aria-hidden="true" />
             <span>4. Könyvtár</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="nav-lab"
+            className="salon-nav-btn"
+            data-active={String(activeView === 'lab')}
+            aria-current={activeView === 'lab' ? 'page' : undefined}
+            onClick={openSoundLab}
+          >
+            <AudioWaveform size={18} aria-hidden="true" />
+            <span>5. Hanglabor</span>
           </button>
         </nav>
 

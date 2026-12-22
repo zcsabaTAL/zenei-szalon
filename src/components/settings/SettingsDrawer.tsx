@@ -502,15 +502,22 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
               </h3>
             </div>
 
-            <p className="settings-section__desc">
-              A Szalon a normál youtube.com beágyazást használja: ha a
-              böngésződben (például Chrome-ban) be vagy jelentkezve egy YouTube
-              Premium-előfizetéses Google/Gmail-fiókba, és engedélyezettek a
-              YouTube sütik, külön bejelentkezés nélkül, reklámmentesen szól a
-              zene. Safari böngészőben vagy szigorú süti-tiltásnál a videó
-              alatti „Megnyitás a YouTube-on” gomb biztosítja a reklámmentes
-              lejátszást.
-            </p>
+            <ol className="settings-section__desc settings-premium-list">
+              <li>
+                A Szalon a normál youtube.com beágyazást használja, de a modern
+                böngészők (Chrome, Safari, Firefox) adatvédelmi okból
+                elszigetelik a harmadik feles sütiket a beágyazott videóktól,
+                ezért jelenhet meg reklám akkor is, ha van YouTube Premiumod.
+              </li>
+              <li>
+                Chrome-ban a címsor bal szélén engedélyezheted a harmadik féltől
+                származó sütiket ezen az oldalon. Safariban és minden
+                böngészőben pedig a videó alatti „Megnyitás a YouTube-on” és
+                „Külső YouTube + szinkron időmérő” gombbal a saját,
+                reklámmentes YouTube-fiókodon hallgathatod a zenét az élő
+                elemzés mellett.
+              </li>
+            </ol>
           </section>
         </div>
       </div>

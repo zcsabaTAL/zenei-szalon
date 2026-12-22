@@ -763,4 +763,82 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(openLibBtn);
     expect(screen.getByTestId('library-view')).toBeInTheDocument();
   });
+
+  it('Wave 7: hitelesített Magyar és Angol Wikipédia linkek a Zeneszerzők, Előadók és Fogalmak (28 db) nézetekben', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    // 1. ComposersPillar: Bach has both HU + EN Wikipedia links
+    const composerPanel = screen.getByTestId('composer-detail-panel');
+    expect(
+      within(composerPanel).getByTestId('composer-wikipedia-hu-link'),
+    ).toHaveAttribute(
+      'href',
+      'https://hu.wikipedia.org/wiki/Johann_Sebastian_Bach',
+    );
+    expect(
+      within(composerPanel).getByTestId('composer-wikipedia-link'),
+    ).toHaveAttribute(
+      'href',
+      'https://en.wikipedia.org/wiki/Johann_Sebastian_Bach',
+    );
+
+    // 2. ConceptsPillar: dual-language concept (Fúga) vs EN-only concept (Hídforma)
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    const fugueCard = screen
+      .getAllByTestId('concept-card')
+      .find(
+        (card) =>
+          card.getAttribute('data-concept-id') === 'node-fugue-architecture',
+      )!;
+    await user.click(fugueCard);
+
+    const fugueWikiBox = screen.getByTestId('concept-wiki-links');
+    expect(
+      within(fugueWikiBox).getByTestId('concept-wiki-link-wikipedia-hu'),
+    ).toHaveAttribute('href', 'https://hu.wikipedia.org/wiki/F%C3%BAga');
+    expect(
+      within(fugueWikiBox).getByTestId('concept-wiki-link-wikipedia-en'),
+    ).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Fugue');
+
+    const archCard = screen
+      .getAllByTestId('concept-card')
+      .find(
+        (card) =>
+          card.getAttribute('data-concept-id') === 'node-arch-form-bartok',
+      )!;
+    await user.click(archCard);
+    const archWikiBox = screen.getByTestId('concept-wiki-links');
+    expect(
+      within(archWikiBox).queryByTestId('concept-wiki-link-wikipedia-hu'),
+    ).not.toBeInTheDocument();
+    expect(
+      within(archWikiBox).getByTestId('concept-wiki-link-wikipedia-en'),
+    ).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Arch_form');
+
+    // 3. PerformersPillar: Reitze Smits has only NL link, Fritz Reiner has HU (Reiner Frigyes) + EN
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+    const performerPanel = screen.getByTestId('performer-detail-panel');
+    expect(
+      within(performerPanel).queryByTestId('performer-wikipedia-hu-link'),
+    ).not.toBeInTheDocument();
+    expect(
+      within(performerPanel).getByTestId('performer-wikipedia-link'),
+    ).toHaveAttribute('href', 'https://nl.wikipedia.org/wiki/Reitze_Smits');
+
+    const reinerCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'fritz-reiner',
+      )!;
+    await user.click(reinerCard);
+    expect(
+      within(performerPanel).getByTestId('performer-wikipedia-hu-link'),
+    ).toHaveAttribute('href', 'https://hu.wikipedia.org/wiki/Reiner_Frigyes');
+    expect(
+      within(performerPanel).getByTestId('performer-wikipedia-link'),
+    ).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Fritz_Reiner');
+  });
 });

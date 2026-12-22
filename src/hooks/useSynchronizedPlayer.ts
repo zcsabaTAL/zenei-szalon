@@ -55,6 +55,8 @@ export interface UseSynchronizedPlayerResult {
   readonly seekTo: (targetSec: number) => void;
   readonly seekToSection: (sectionId: string) => void;
   readonly switchRecording: (recordingId: string) => void;
+  readonly switchToManualSyncMode: () => void;
+  readonly returnToEmbeddedMode: () => void;
   readonly resumePlayback: () => void;
   readonly dismissResumeBanner: () => void;
   readonly saveCustomVideoUrl: (urlOrId: string) => boolean;
@@ -143,6 +145,7 @@ export function useSynchronizedPlayer(
     resetCustomTimings,
     saveCustomVideo,
     resetCustomVideo,
+    externalPauseSignal,
   } = useSalonState();
 
   const resolvedRecordings = useMemo<readonly ResolvedRecording[]>(
@@ -184,6 +187,7 @@ export function useSynchronizedPlayer(
   const loadedRecordingIdRef = useRef<string | null>(null);
   const syncedProfileIdRef = useRef<string>(state.activeProfileId);
   const skipPersistForProfileSwitchRef = useRef<boolean>(false);
+  const lastExternalPauseSignalRef = useRef<number>(externalPauseSignal);
 
   const lastSavedMetaRef = useRef<LastSavedPositionMeta>({
     recordingId: '',
@@ -327,6 +331,15 @@ export function useSynchronizedPlayer(
     setResumeCandidate(null);
     clearPendingSeek();
   }, [controller, pendingSeekSec, activeRecording.id, clearPendingSeek]);
+
+  // Pause playback whenever another view (e.g. Sound Lab Web Audio) requests silence
+  useEffect(() => {
+    if (externalPauseSignal === lastExternalPauseSignalRef.current) {
+      return;
+    }
+    lastExternalPauseSignalRef.current = externalPauseSignal;
+    controller?.pause();
+  }, [externalPauseSignal, controller]);
 
   // Reset persistence metadata and resume banner when switching listener profiles
   useEffect(() => {
@@ -512,6 +525,32 @@ export function useSynchronizedPlayer(
     [activeRecording, resolvedRecordings, selectRecording, work.formalSections],
   );
 
+  const switchToManualSyncMode = useCallback(() => {
+    controller?.enterManualSyncMode();
+  }, [controller]);
+
+  const returnToEmbeddedMode = useCallback(() => {
+    if (!controller || activeRecording.embedRestricted) {
+      return;
+    }
+    const preservedSec = Math.floor(
+      Math.max(0, snapshotRef.current.currentTimeSec),
+    );
+    controller.load({
+      container: stageContainerRef.current,
+      videoId: activeRecording.youtubeVideoId,
+      durationSec: activeRecording.totalDurationSec,
+      startSec: preservedSec,
+      embedRestricted: false,
+      autoplay: false,
+    });
+  }, [
+    controller,
+    activeRecording.embedRestricted,
+    activeRecording.youtubeVideoId,
+    activeRecording.totalDurationSec,
+  ]);
+
   const resumePlayback = useCallback(() => {
     if (!resumeCandidate) {
       return;
@@ -659,6 +698,8 @@ export function useSynchronizedPlayer(
     seekTo,
     seekToSection,
     switchRecording,
+    switchToManualSyncMode,
+    returnToEmbeddedMode,
     resumePlayback,
     dismissResumeBanner,
     saveCustomVideoUrl,
