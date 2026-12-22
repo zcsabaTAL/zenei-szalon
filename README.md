@@ -1,0 +1,101 @@
+# Zenei Szalon
+
+Zenetudományi műhely, összehasonlító interpretációtár és fogalmi tudásgráf komolyzenei mesterművek elmélyült, mégis közérthető hallgatásához.
+
+## 1. Mi a Zenei Szalon?
+
+A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zenei és zenetudományi kísérőtársként szolgál családi és egyéni zenehallgatáshoz. A tervezés alapelve, hogy a rövid részletek helyett teljes tételeket és teljes műveket állítson középpontba, miközben a laikus érdeklődő és a szakmai fül számára egyaránt azonnal követhető támpontokat ad.
+
+### Fő alapelvek és képességek
+
+- **Teljes tételek és teljes művek:** Minden felvétel vágatlan koncert- vagy stúdiófelvételre épül, a formai ív megszakítása nélkül.
+- **Ellenőrzött YouTube fejezet-időbélyegek:** A beépített Hallgatóterem szinkronizált formatérképe a felvételek pontos szakaszhatáraira ugrik (`youtube-nocookie.com` beágyazással).
+- **A/B karmester- és előadó-összehasonlító:** Egyetlen kattintással válthat ugyanazon mű különböző előadásai között, megőrizve a szakaszszintű tájékozódást.
+- **4 pilléres tudásgráf és 9 ellenőrzött szakirodalmi tétel:** A fogalmi tudásgráf négy fő pillérre épül (*Formai építészet és dramaturgia*, *Hangrendszer, harmónia és tonalitás*, *Előadói gyakorlat és hangszertörténet*, *Zenetörténeti műhely és esztétika*), és 9 ellenőrzött zenetudományi forrással kapcsolja össze a műveket.
+- **Kétrétegű nyelvezet:** A szerzői portrék, műelemzések, formatérképek és szakirodalmi összefoglalók párhuzamosan érhetők el *közérthető* és *zenetudományi* olvasatban.
+- **Eszközszintű meghallgatottság-követés:** A meghallgatott művek, lejátszási pozíciók, könyvjelzők és jegyzetek helyben, a böngésző `localStorage` tárhelyében maradnak, közös családi eszközön külön hallgatói profilokkal is kezelhetők.
+
+### Tudatos határvonalak (Out-of-Scope)
+
+- Nincs szerveroldali adatbázis, regisztráció, felhős szinkronizáció vagy mesterségesintelligencia-alapú ajánlórendszer.
+- Az alkalmazás nem tárol és nem továbbít személyes adatokat külső szerverre.
+- A felvételek nem saját szerverről streamelt hangfájlok, hanem beágyazott YouTube-videók.
+
+## 2. Induló repertoár
+
+Az alkalmazás három nagyívű mesterművel és hét hitelesített felvétellel indul (a `src/data/salonCatalog.ts` és a `src/data/works/*.ts` fájlokban):
+
+1. **Johann Sebastian Bach: c-moll passacaglia és fúga, BWV 582** (`src/data/works/bach-bwv582.ts`)
+   - Reitze Smits (Netherlands Bach Society, Bätz-orgona, Domkerk, Utrecht, 2016)
+   - David Goode (Historikus orgona, on Period Instruments, 2020)
+2. **Ludwig van Beethoven: VII. (A-dúr) szimfónia, op. 92** (`src/data/works/beethoven-sym7.ts`)
+   - Carlos Kleiber és a Bécsi Filharmonikusok (Wiener Philharmoniker, 1976)
+   - Bernard Haitink és a Royal Concertgebouw Orchestra (Amszterdam, 2012)
+   - Andrés Orozco-Estrada és a hr-Sinfonieorchester (Alte Oper Frankfurt, 2016)
+3. **Bartók Béla: Zene húros hangszerekre, ütőhangszerekre és celestára, Sz. 106 / BB 114** (`src/data/works/bartok-sz106.ts`)
+   - Fritz Reiner és a Chicago Symphony Orchestra (partitúrával, 1958)
+   - Vasily Petrenko és az Oslo Philharmonic (Oslo Concert Hall, 2021)
+
+## 3. Technológiai stack, lokális futtatás és minőségi kapuk
+
+### Technológiai stack
+
+- **Keretrendszer és nyelv:** React 19, TypeScript 5.7 (`tsc -b`)
+- **Build rendszer:** Vite 6 (`base: './'` beállítással a `vite.config.ts`-ben)
+- **Ikonkészlet:** `lucide-react`
+- **Tesztelés:** Vitest 3 (`jsdom` környezet, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`)
+
+### Napi parancsok
+
+```bash
+# Függőségek telepítése
+npm install
+
+# Fejlesztői szerver indítása (alapértelmezett: http://localhost:5173)
+npm run dev
+
+# TypeScript típusellenőrzés
+npm run typecheck
+
+# Egység- és integrációs tesztek futtatása
+npm test
+
+# Produkciós build készítése (dist/ mappa)
+npm run build
+
+# Produkciós build helyi előnézete
+npm run preview
+```
+
+## 4. A beépített Kurátor időbélyeg-kalibráló használata
+
+Ha egy felvétel szakaszhatárait pontosítani szeretné, a Hallgatóterembe épített kalibráló eszközzel hallgatás közben, másodpercre pontosan rögzítheti az időbélyegeket:
+
+1. Nyissa meg a **Beállítások** panelt, és kapcsolja be a **Kurátor és időbélyeg-kalibráló mód** kapcsolót (**Kurátor mód bekapcsolva**).
+2. Lépjen be a kívánt mű és felvétel **Hallgatótermébe**, és indítsa el a lejátszást.
+3. A lejátszó alatt megjelenő **Kurátori műhely / Időbélyeg-kalibráló** panelen hallgatás közben kattintson a megfelelő szakasz mellett a **Kezdet rögzítése itt (...)** gombra. A rendszer rögzíti az aktuális lejátszási pozíciót, automatikusan hozzáigazítja az előző szakasz végét, és elmenti a helyi böngészőbe.
+4. A kalibrálás végeztével kattintson az **Időbélyeg-konfiguráció másolása (TS/JSON)** gombra (vagy másolja ki a panel alján látható `sectionTimings` blokkot).
+5. Illessze be a kimásolt tömböt a megfelelő műfájl (`src/data/works/*.ts`) adott felvételének `sectionTimings` mezőjébe, és szükség esetén frissítse a `timingSource` értékét (`'curator-calibrated'` vagy `'youtube-chapters'`).
+
+## 5. Új zenemű hozzáadása a gyűjteményhez
+
+A repertoár modulárisan bővíthető:
+
+1. Hozzon létre egy új fájlt `src/data/works/<uj-mu>.ts` néven (a meglévő `MusicalWork` típusnak megfelelően, `formalSections`, `recordings` és `sectionTimings` adatokkal).
+2. Importálja és adja hozzá az új művet a `SALON_WORKS` tömbhöz a `src/data/salonCatalog.ts` fájlban. Ha új zeneszerzőt vagy előadót vesz fel, vegye fel őket a `COMPOSERS` illetve `PERFORMERS` listába is.
+3. Opcionálisan bővítse a fogalmi csomópontokat vagy a szakirodalmi hivatkozásokat a `src/data/salonKnowledgeGraph.ts` fájlban, és hivatkozza meg az azonosítóikat a mű `knowledgeNodeIds` és `citationIds` tömbjeiben.
+4. Futtassa le a `npm run typecheck` és a `npm test` parancsokat: a tesztkészlet ellenőrzi a katalógus, az időbélyegek és a tudásgráf-hivatkozások integritását.
+
+## 6. Publikálás GitHub Pages-re
+
+A projekt tartalmazza a kész `.github/workflows/deploy-pages.yml` munkafolyamatot, valamint a `vite.config.ts` fájlban beállított `base: './'` relatív útvonalkezelést.
+
+1. A GitHub repository beállításaiban nyissa meg a **Settings -> Pages -> Build and deployment** menüpontot, és állítsa a **Source** értékét **GitHub Actions** opcióra.
+2. A `main` ágra történő `git push` után a workflow automatikusan lefuttatja a `npm ci`, `npm run typecheck`, `npm test` és `npm run build` lépéseket, majd feltölti és publikálja a `./dist` tartalmát GitHub Pages-re.
+3. A workflow kézzel is elindítható a GitHub **Actions** fülön a `workflow_dispatch` segítségével.
+
+## 7. Adattárolás és adatvédelem (`P1`)
+
+- **Helyi tárolás (`localStorage`):** A hallgatói profilok, meghallgatottként jelölt művek, utolsó lejátszási pozíciók, könyvjelzők, jegyzetek és egyéni kurátori időbélyegek kizárólag a böngészőben tárolódnak a `zenei-szalon:v1:state` kulcs alatt.
+- **JSON export és import:** A Beállítások panelen a teljes helyi állapot egyetlen JSON fájlba exportálható biztonsági mentésként, majd egy másik böngészőben vagy eszközön visszaimportálható.
+- **Adatvédelmi YouTube-beágyazás és fallback mód:** A videók a `youtube-nocookie.com` tartományról töltődnek be. Ha egy felvétel beágyazása korlátozott vagy lejátszási hibába ütközik (például YouTube Error 101 vagy 150), az alkalmazás automatikusan egy tartalék panelt jelenít meg közvetlen YouTube-megnyitási gombbal, illetve egyéni videóhivatkozás megadási lehetőséggel.

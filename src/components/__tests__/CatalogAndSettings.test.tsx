@@ -1,0 +1,665 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../../App';
+import {
+  SalonStateProvider,
+  useSalonState,
+} from '../../state/SalonStateContext';
+import {
+  LISTENER_STORAGE_KEY,
+  createDefaultListenerState,
+  exportListenerStateJson,
+  markWorkListened,
+  setActiveProfile,
+  setShowLaymanLayer,
+  setTheme,
+} from '../../services/listenerStorage';
+
+describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('zajmentes TopSalonBar-t jelenít meg, és navigál a három fő nézet között', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const shell = screen.getByTestId('app-shell');
+    expect(shell).toHaveAttribute('data-theme', 'parchment');
+
+    // Noise-free TopSalonBar: profile selector and JSON backup controls must not be in the header
+    expect(screen.queryByTestId('profile-selector')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('state-export-btn')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('state-import-input')).not.toBeInTheDocument();
+
+    const navCatalog = screen.getByTestId('nav-catalog');
+    const navPlayer = screen.getByTestId('nav-player');
+    const navGraph = screen.getByTestId('nav-knowledge-graph');
+
+    expect(navCatalog).toHaveAttribute('aria-current', 'page');
+    expect(navPlayer).not.toHaveAttribute('aria-current');
+    expect(navGraph).not.toHaveAttribute('aria-current');
+
+    // Open Beethoven Sym 7 in PlayerView via WorkCard CTA
+    const cards = screen.getAllByTestId('work-card');
+    const beethovenCard = cards.find(
+      (card) => card.getAttribute('data-work-id') === 'beethoven-sym7',
+    );
+    expect(beethovenCard).toBeDefined();
+
+    await user.click(
+      within(beethovenCard!).getByTestId('work-card-open-btn'),
+    );
+
+    expect(screen.getByTestId('player-view')).toHaveTextContent(
+      'VII. (A-dúr) szimfónia, op. 92',
+    );
+    expect(navPlayer).toHaveAttribute('aria-current', 'page');
+    expect(navCatalog).not.toHaveAttribute('aria-current');
+
+    // Navigate to KnowledgeGraphView
+    await user.click(navGraph);
+    expect(screen.getByTestId('knowledge-graph-view')).toHaveTextContent(
+      'VII. (A-dúr) szimfónia, op. 92',
+    );
+    expect(navGraph).toHaveAttribute('aria-current', 'page');
+
+    // Return to CatalogView
+    await user.click(navCatalog);
+    expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
+    expect(navCatalog).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('kombinálja a 6 ÉS-szűrőt és a keresőt, kezeli az üres találatot és visszaállítja a szűrőket', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '3 / 3 mű',
+    );
+    expect(screen.getAllByTestId('work-card')).toHaveLength(3);
+
+    // Check exact option texts on listened-status filter
+    const listenedSelect = screen.getByTestId(
+      'filter-listened-status',
+    ) as HTMLSelectElement;
+    const optionTexts = Array.from(listenedSelect.options).map(
+      (opt) => `${opt.value}:${opt.text}`,
+    );
+    expect(optionTexts).toEqual([
+      'all:Összes',
+      'unlistened:Még nem hallgatott',
+      'listened:Már meghallgatott',
+    ]);
+
+    // Filter by shared concept (Ostinato -> Bach + Beethoven = 2 works)
+    await user.selectOptions(
+      screen.getByTestId('filter-concept'),
+      'node-passacaglia-ostinato',
+    );
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '2 / 3 mű',
+    );
+    expect(screen.getAllByTestId('work-card')).toHaveLength(2);
+
+    // Narrow further with performer (Carlos Kleiber -> Beethoven only = 1 work)
+    await user.selectOptions(
+      screen.getByTestId('filter-performer'),
+      'carlos-kleiber',
+    );
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '1 / 3 mű',
+    );
+    expect(screen.getByTestId('work-card-title')).toHaveTextContent(
+      'VII. (A-dúr) szimfónia, op. 92',
+    );
+
+    // Combine era + genre + composer + search query matching Beethoven
+    await user.selectOptions(screen.getByTestId('filter-era'), 'klasszika');
+    await user.selectOptions(screen.getByTestId('filter-genre'), 'szimfonia');
+    await user.selectOptions(
+      screen.getByTestId('filter-composer'),
+      'beethoven',
+    );
+    await user.type(screen.getByTestId('catalog-search-input'), 'Allegretto');
+    expect(screen.getAllByTestId('work-card')).toHaveLength(1);
+
+    // Conflicting filter triggers empty state
+    await user.selectOptions(screen.getByTestId('filter-composer'), 'bach');
+    expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
+      '0 / 3 mű',
+    );
+    const emptyState = screen.getByTestId('catalog-empty-state');
+    expect(emptyState).toBeInTheDocument();
+
+    // Reset via filter-reset-btn restores all 3 works and clears inputs
+    await user.click(screen.getByTestId('filter-reset-btn'));
+    expect(screen.queryByTestId('catalog-empty-state')).not.toBeInTheDocument();
+    expect(screen.getAllByTestId('work-card')).toHaveLength(3);
+    expect(screen.getByTestId('catalog-search-input')).toHaveValue('');
+    expect(screen.getByTestId('filter-composer')).toHaveValue('all');
+    expect(screen.getByTestId('filter-era')).toHaveValue('all');
+    expect(screen.getByTestId('filter-genre')).toHaveValue('all');
+    expect(screen.getByTestId('filter-concept')).toHaveValue('all');
+    expect(screen.getByTestId('filter-performer')).toHaveValue('all');
+    expect(screen.getByTestId('filter-listened-status')).toHaveValue('all');
+  });
+
+  it('elmenti és újratöltés után is megőrzi a meghallgatva jelölést, a témát és a közérthető réteget', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+
+    // Layman layer is initially hidden
+    expect(
+      screen.queryByTestId('work-card-layman-synopsis'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
+      'data-active',
+      'false',
+    );
+
+    // Enable layman layer and switch to dark-salon theme
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(3);
+
+    const themeBtn = screen.getByTestId('theme-toggle');
+    expect(themeBtn).toHaveTextContent('Sötét szalon');
+    await user.click(themeBtn);
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'dark-salon',
+    );
+    expect(themeBtn).toHaveTextContent('Meleg pergamen');
+
+    // Mark Bach BWV 582 as listened
+    const bachCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+    const listenedToggle = within(bachCard).getByTestId(
+      'work-card-listened-toggle',
+    );
+    expect(listenedToggle).toHaveAttribute('aria-pressed', 'false');
+    expect(
+      within(bachCard).queryByTestId('work-card-listened-badge'),
+    ).not.toBeInTheDocument();
+
+    await user.click(listenedToggle);
+    expect(listenedToggle).toHaveAttribute('aria-pressed', 'true');
+    expect(
+      within(bachCard).getByTestId('work-card-listened-badge'),
+    ).toHaveTextContent('Meghallgatva');
+
+    // Filter by listened / unlistened
+    await user.selectOptions(
+      screen.getByTestId('filter-listened-status'),
+      'listened',
+    );
+    expect(screen.getAllByTestId('work-card')).toHaveLength(1);
+    expect(screen.getByTestId('work-card-title')).toHaveTextContent(
+      'c-moll passacaglia és fúga, BWV 582',
+    );
+
+    await user.selectOptions(
+      screen.getByTestId('filter-listened-status'),
+      'unlistened',
+    );
+    expect(screen.getAllByTestId('work-card')).toHaveLength(2);
+
+    // Simulate full browser reload by unmounting and mounting a fresh <App />
+    unmount();
+    render(<App />);
+
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'dark-salon',
+    );
+    expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(3);
+
+    const reloadedBachCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+    expect(
+      within(reloadedBachCard).getByTestId('work-card-listened-badge'),
+    ).toHaveTextContent('Meghallgatva');
+    expect(
+      within(reloadedBachCard).getByTestId('work-card-listened-toggle'),
+    ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('megnyitja és bezárja a SettingsDrawer panelt (gomb és Escape), valamint kapcsolja a Kurátor módot', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const settingsBtn = screen.getByTestId('settings-toggle-btn');
+    expect(settingsBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByTestId('settings-drawer')).not.toBeInTheDocument();
+
+    // Open drawer
+    await user.click(settingsBtn);
+    expect(settingsBtn).toHaveAttribute('aria-expanded', 'true');
+    const drawer = screen.getByTestId('settings-drawer');
+    expect(drawer).toHaveAttribute('role', 'dialog');
+    expect(drawer).toHaveAttribute('aria-modal', 'true');
+
+    // Toggle curator mode inside drawer
+    const curatorToggle = screen.getByTestId('curator-mode-toggle');
+    expect(curatorToggle).toHaveAttribute('aria-pressed', 'false');
+    expect(curatorToggle).toHaveAttribute('data-active', 'false');
+
+    await user.click(curatorToggle);
+    expect(curatorToggle).toHaveAttribute('aria-pressed', 'true');
+    expect(curatorToggle).toHaveAttribute('data-active', 'true');
+
+    // Close with Escape
+    await user.keyboard('{Escape}');
+    expect(screen.queryByTestId('settings-drawer')).not.toBeInTheDocument();
+    expect(settingsBtn).toHaveAttribute('aria-expanded', 'false');
+
+    // Reopen and verify curator mode stayed active, then close via settings-close-btn
+    await user.click(settingsBtn);
+    expect(screen.getByTestId('curator-mode-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await user.click(screen.getByTestId('settings-close-btn'));
+    expect(screen.queryByTestId('settings-drawer')).not.toBeInTheDocument();
+  });
+
+  it('elkülöníti a hallgatói profilokat közös családi eszközön, és létrehoz egyéni profilt', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Mark Bach as listened on default profile
+    const getWorkCard = (workId: string) =>
+      screen
+        .getAllByTestId('work-card')
+        .find((card) => card.getAttribute('data-work-id') === workId)!;
+
+    await user.click(
+      within(getWorkCard('bach-bwv582')).getByTestId(
+        'work-card-listened-toggle',
+      ),
+    );
+    expect(
+      within(getWorkCard('bach-bwv582')).getByTestId(
+        'work-card-listened-badge',
+      ),
+    ).toBeInTheDocument();
+
+    // Open SettingsDrawer and verify local-only notice
+    await user.click(screen.getByTestId('settings-toggle-btn'));
+    expect(
+      screen.getByText(
+        /Helyi mentés ezen a böngészőn: nem szinkronizál más eszközökkel\./i,
+      ),
+    ).toBeInTheDocument();
+
+    const profileSelect = screen.getByTestId(
+      'profile-selector',
+    ) as HTMLSelectElement;
+    expect(profileSelect).toHaveValue('default');
+
+    // Switch to built-in 'edesapa' profile
+    await user.selectOptions(profileSelect, 'edesapa');
+    expect(profileSelect).toHaveValue('edesapa');
+
+    // Bach should NOT be listened under 'edesapa'
+    expect(
+      within(getWorkCard('bach-bwv582')).queryByTestId(
+        'work-card-listened-badge',
+      ),
+    ).not.toBeInTheDocument();
+
+    // Mark Bartók as listened under 'edesapa'
+    await user.click(
+      within(getWorkCard('bartok-sz106')).getByTestId(
+        'work-card-listened-toggle',
+      ),
+    );
+    expect(
+      within(getWorkCard('bartok-sz106')).getByTestId(
+        'work-card-listened-badge',
+      ),
+    ).toBeInTheDocument();
+
+    // Create a custom profile 'Nagymama'
+    await user.click(screen.getByTestId('profile-add-btn'));
+    await user.type(screen.getByTestId('profile-name-input'), 'Nagymama');
+    await user.click(screen.getByTestId('profile-save-btn'));
+
+    expect(profileSelect).toHaveValue('custom-nagymama');
+    expect(
+      within(getWorkCard('bach-bwv582')).queryByTestId(
+        'work-card-listened-badge',
+      ),
+    ).not.toBeInTheDocument();
+    expect(
+      within(getWorkCard('bartok-sz106')).queryByTestId(
+        'work-card-listened-badge',
+      ),
+    ).not.toBeInTheDocument();
+
+    // Switch back to 'default' and verify Bach is still listened while Bartók is not
+    await user.selectOptions(profileSelect, 'default');
+    expect(
+      within(getWorkCard('bach-bwv582')).getByTestId(
+        'work-card-listened-badge',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(getWorkCard('bartok-sz106')).queryByTestId(
+        'work-card-listened-badge',
+      ),
+    ).not.toBeInTheDocument();
+  });
+
+  it('exportálja az állapotot JSON-ba, elutasítja a hibás JSON importot állapotvesztés nélkül, és betölti az érvényes mentést', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Mark Beethoven as listened first so we have existing state to protect
+    const beethovenCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'beethoven-sym7')!;
+    await user.click(
+      within(beethovenCard).getByTestId('work-card-listened-toggle'),
+    );
+
+    await user.click(screen.getByTestId('settings-toggle-btn'));
+
+    // 0a. Export works safely even when URL.createObjectURL is absent in jsdom
+    await user.click(screen.getByTestId('state-export-btn'));
+
+    // 0b. Export triggers Blob download when URL.createObjectURL is provided
+    const originalCreateObjectUrl = URL.createObjectURL;
+    const originalRevokeObjectUrl = URL.revokeObjectURL;
+    const createObjectUrlMock = vi.fn(() => 'blob:zenei-szalon-test');
+    const revokeObjectUrlMock = vi.fn();
+    const anchorClickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      writable: true,
+      value: createObjectUrlMock,
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      writable: true,
+      value: revokeObjectUrlMock,
+    });
+
+    try {
+      await user.click(screen.getByTestId('state-export-btn'));
+      expect(createObjectUrlMock).toHaveBeenCalledTimes(1);
+      expect(anchorClickSpy).toHaveBeenCalledTimes(1);
+      expect(revokeObjectUrlMock).toHaveBeenCalledWith('blob:zenei-szalon-test');
+    } finally {
+      anchorClickSpy.mockRestore();
+      Object.defineProperty(URL, 'createObjectURL', {
+        configurable: true,
+        writable: true,
+        value: originalCreateObjectUrl,
+      });
+      Object.defineProperty(URL, 'revokeObjectURL', {
+        configurable: true,
+        writable: true,
+        value: originalRevokeObjectUrl,
+      });
+    }
+
+    const importInput = screen.getByTestId(
+      'state-import-input',
+    ) as HTMLInputElement;
+
+    // 1. Corrupt JSON import must leave existing state untouched
+    const invalidJsonFile = new File(['{ broken json'], 'hibas.json', {
+      type: 'application/json',
+    });
+    await user.upload(importInput, invalidJsonFile);
+
+    const feedback = await screen.findByTestId('state-import-feedback');
+    await vi.waitFor(() => {
+      expect(feedback).toHaveTextContent(
+        'A megadott JSON fájl nem értelmezhető.',
+      );
+    });
+    expect(feedback).toHaveAttribute('role', 'status');
+
+    // Verify Beethoven is STILL marked as listened and theme is still parchment
+    expect(
+      within(beethovenCard).getByTestId('work-card-listened-badge'),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'parchment',
+    );
+
+    // 2. Valid v1 JSON import updates theme, layman layer, active profile, and localStorage
+    let importedState = createDefaultListenerState();
+    importedState = setTheme(importedState, 'dark-salon');
+    importedState = setShowLaymanLayer(importedState, true);
+    importedState = setActiveProfile(importedState, 'nagybatyam');
+    importedState = markWorkListened(importedState, 'bartok-sz106');
+    const validJsonText = exportListenerStateJson(importedState);
+
+    const validJsonFile = new File(
+      [validJsonText],
+      'zenei-szalon-mentes.json',
+      { type: 'application/json' },
+    );
+    await user.upload(importInput, validJsonFile);
+
+    await vi.waitFor(() => {
+      expect(screen.getByTestId('state-import-feedback')).toHaveTextContent(
+        'A biztonsági mentés sikeresen betöltve.',
+      );
+    });
+
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'dark-salon',
+    );
+    expect(screen.getByTestId('profile-selector')).toHaveValue('nagybatyam');
+    expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    const bartokCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'bartok-sz106')!;
+    expect(
+      within(bartokCard).getByTestId('work-card-listened-badge'),
+    ).toBeInTheDocument();
+
+    // Verify persisted in localStorage under canonical key
+    const storedRaw = window.localStorage.getItem(LISTENER_STORAGE_KEY);
+    expect(storedRaw).toBeTruthy();
+    expect(JSON.parse(storedRaw!)).toMatchObject({
+      schemaVersion: 1,
+      theme: 'dark-salon',
+      showLaymanLayer: true,
+      activeProfileId: 'nagybatyam',
+    });
+  });
+
+  it('biztosítja a WP3 és WP4 számára szükséges SalonStateContext ugrási és kalibrációs szerződéseket', async () => {
+    const user = userEvent.setup();
+
+    function ContextHarness() {
+      const ctx = useSalonState();
+      const pos = ctx.getPosition('rec-bach-smits');
+      return (
+        <div>
+          <span data-testid="harness-view">{ctx.activeView}</span>
+          <span data-testid="harness-work">{ctx.selectedWorkId}</span>
+          <span data-testid="harness-rec">{ctx.selectedRecordingId ?? ''}</span>
+          <span data-testid="harness-seek">
+            {ctx.pendingSeekSec ?? 'none'}
+          </span>
+          <span data-testid="harness-pillar">
+            {ctx.knowledgeFocus.pillarTab}:{ctx.knowledgeFocus.entityId ?? ''}
+          </span>
+          <span data-testid="harness-pos">{pos ? pos.positionSec : -1}</span>
+          <span data-testid="harness-rec-listened">
+            {String(ctx.isRecordingListened('rec-bach-smits'))}
+          </span>
+          <span data-testid="harness-video">
+            {ctx.state.customVideoOverrides['rec-bach-smits'] ?? ''}
+          </span>
+          <button
+            type="button"
+            data-testid="btn-jump-player"
+            onClick={() =>
+              ctx.openWorkInPlayer('bartok-sz106', {
+                recordingId: 'rec-bartok-reiner',
+                seekSec: 412,
+              })
+            }
+          >
+            Jump
+          </button>
+          <button
+            type="button"
+            data-testid="btn-clear-seek"
+            onClick={ctx.clearPendingSeek}
+          >
+            ClearSeek
+          </button>
+          <button
+            type="button"
+            data-testid="btn-jump-graph"
+            onClick={() =>
+              ctx.openKnowledgeGraph({
+                pillarTab: 'literature',
+                entityId: 'lendvai-1955',
+              })
+            }
+          >
+            Graph
+          </button>
+          <button
+            type="button"
+            data-testid="btn-save-pos"
+            onClick={() => {
+              ctx.savePosition({
+                workId: 'bach-bwv582',
+                recordingId: 'rec-bach-smits',
+                positionSec: 185,
+                durationSec: 840,
+                updatedAtIso: '2026-12-22T18:00:00.000Z',
+              });
+              ctx.markRecordingAsListened('rec-bach-smits', 'bach-bwv582');
+              ctx.saveCustomVideo('rec-bach-smits', 'https://youtu.be/Chkr59sB75c');
+              ctx.saveCustomTimings('rec-bach-smits', [
+                { sectionId: 'bwv582-passacaglia', startSec: 0, endSec: 470 },
+                { sectionId: 'bwv582-fuga', startSec: 470, endSec: 840 },
+              ]);
+            }}
+          >
+            SavePlayerData
+          </button>
+        </div>
+      );
+    }
+
+    render(
+      <SalonStateProvider>
+        <ContextHarness />
+      </SalonStateProvider>,
+    );
+
+    expect(screen.getByTestId('harness-view')).toHaveTextContent('catalog');
+    expect(screen.getByTestId('harness-work')).toHaveTextContent('bach-bwv582');
+
+    await user.click(screen.getByTestId('btn-jump-player'));
+    expect(screen.getByTestId('harness-view')).toHaveTextContent('player');
+    expect(screen.getByTestId('harness-work')).toHaveTextContent('bartok-sz106');
+    expect(screen.getByTestId('harness-rec')).toHaveTextContent(
+      'rec-bartok-reiner',
+    );
+    expect(screen.getByTestId('harness-seek')).toHaveTextContent('412');
+
+    await user.click(screen.getByTestId('btn-clear-seek'));
+    expect(screen.getByTestId('harness-seek')).toHaveTextContent('none');
+
+    await user.click(screen.getByTestId('btn-jump-graph'));
+    expect(screen.getByTestId('harness-view')).toHaveTextContent(
+      'knowledge-graph',
+    );
+    expect(screen.getByTestId('harness-pillar')).toHaveTextContent(
+      'literature:lendvai-1955',
+    );
+
+    await user.click(screen.getByTestId('btn-save-pos'));
+    expect(screen.getByTestId('harness-pos')).toHaveTextContent('185');
+    expect(screen.getByTestId('harness-rec-listened')).toHaveTextContent(
+      'true',
+    );
+    expect(screen.getByTestId('harness-video')).toHaveTextContent(
+      'Chkr59sB75c',
+    );
+  });
+
+  it('W-03 és W-04 regresszió: SettingsDrawer fókuszcsapda, háttér aria-hidden/inert és >1 MB JSON import elutasítás', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const salonShell = document.querySelector('.salon-shell');
+    expect(salonShell).not.toBeNull();
+    expect(salonShell).toHaveAttribute('aria-hidden', 'false');
+    expect(salonShell).not.toHaveAttribute('inert');
+
+    // Open SettingsDrawer
+    await user.click(screen.getByTestId('settings-toggle-btn'));
+    expect(salonShell).toHaveAttribute('aria-hidden', 'true');
+    expect(salonShell).toHaveAttribute('inert');
+
+    const closeBtn = screen.getByTestId('settings-close-btn');
+    const importInput = screen.getByTestId('state-import-input');
+    expect(closeBtn).toHaveFocus();
+
+    // Shift+Tab on first focusable element wraps to last focusable element inside drawer
+    await user.keyboard('{Shift>}{Tab}{/Shift}');
+    expect(importInput).toHaveFocus();
+
+    // Tab on last focusable element wraps back to first focusable element inside drawer
+    await user.keyboard('{Tab}');
+    expect(closeBtn).toHaveFocus();
+
+    // Oversized (> 1 MB) JSON file is rejected before parsing
+    const oversizedPayload = 'x'.repeat(1024 * 1024 + 16);
+    const oversizedFile = new File([oversizedPayload], 'tul-nagy.json', {
+      type: 'application/json',
+    });
+    await user.upload(importInput as HTMLInputElement, oversizedFile);
+
+    const feedback = screen.getByTestId('state-import-feedback');
+    expect(feedback).toHaveAttribute('data-feedback-kind', 'error');
+    expect(feedback).toHaveTextContent(/1 MB/i);
+
+    // Closing drawer restores background accessibility
+    await user.click(closeBtn);
+    expect(salonShell).toHaveAttribute('aria-hidden', 'false');
+    expect(salonShell).not.toHaveAttribute('inert');
+  });
+});

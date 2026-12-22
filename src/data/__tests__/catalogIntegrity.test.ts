@@ -1,0 +1,266 @@
+import { describe, expect, it } from 'vitest';
+import {
+  COMPOSERS,
+  PERFORMERS,
+  SALON_WORKS,
+  getComposerById,
+  getPerformerById,
+  getRecordingById,
+  getWorkById,
+} from '../salonCatalog';
+import {
+  KNOWLEDGE_EDGES,
+  KNOWLEDGE_NODES,
+  KNOWLEDGE_PILLARS,
+  LITERATURE_CITATIONS,
+  getCitationsForWork,
+  getEdgesForWork,
+  getNodesByPillar,
+  getNodesForWork,
+} from '../salonKnowledgeGraph';
+import { validateSectionTimingsForWork } from '../../services/structureSync';
+import {
+  formatMinutesHu,
+  formatTime,
+  formatTimeRange,
+  parseTimeInput,
+} from '../../utils/formatTime';
+import {
+  buildYoutubeEmbedUrl,
+  buildYoutubeWatchUrl,
+  extractYoutubeVideoId,
+  isValidYoutubeVideoId,
+} from '../../utils/youtubeLinks';
+
+const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
+const FABRICATED_PAGE_PATTERN = /\b(p\.|pp\.|oldal|o\.)\s*\d+/i;
+
+describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
+  it('contains the exact 3 verified canonical works with dual-layer musicological and layman texts', () => {
+    expect(SALON_WORKS.map((w) => w.id)).toEqual([
+      'bach-bwv582',
+      'beethoven-sym7',
+      'bartok-sz106',
+    ]);
+
+    for (const composer of COMPOSERS) {
+      expect(composer.portraitSummary.length).toBeGreaterThan(50);
+      expect(composer.laymanSummary.length).toBeGreaterThan(50);
+    }
+
+    for (const performer of PERFORMERS) {
+      expect(performer.artisticProfile.length).toBeGreaterThan(40);
+      expect(performer.laymanProfile.length).toBeGreaterThan(40);
+    }
+
+    for (const work of SALON_WORKS) {
+      expect(getWorkById(work.id)).toBe(work);
+      expect(getComposerById(work.composerId)).toBeDefined();
+      expect(work.synopsisMusicological.length).toBeGreaterThan(150);
+      expect(work.synopsisLayman.length).toBeGreaterThan(100);
+      expect(work.comparativeListeningGuide.length).toBeGreaterThan(80);
+      expect(work.comparativeListeningGuideLayman.length).toBeGreaterThan(80);
+      expect(work.formalSections.length).toBeGreaterThanOrEqual(2);
+      expect(work.recordings.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('validates all 7 verified YouTube recordings and exact section timings', () => {
+    const expectedRecordings: Record<
+      string,
+      { videoId: string; durationSec: number }
+    > = {
+      'bach-bwv582-smits': { videoId: 'zzBXZ__LN_M', durationSec: 761 },
+      'bach-bwv582-goode': { videoId: 'BVGHaffwJJs', durationSec: 793 },
+      'beethoven-sym7-kleiber': { videoId: 'QYVHvaFI6LM', durationSec: 2317 },
+      'beethoven-sym7-haitink': { videoId: 'Rd0HnxWm5CY', durationSec: 2511 },
+      'beethoven-sym7-orozco': { videoId: 'fWGCB81TFPQ', durationSec: 2708 },
+      'bartok-sz106-reiner': { videoId: 'QElT9KD4uX8', durationSec: 1680 },
+      'bartok-sz106-petrenko': { videoId: '2EsNGS9vYe8', durationSec: 2054 },
+    };
+
+    const seenRecordingIds = new Set<string>();
+
+    for (const work of SALON_WORKS) {
+      for (const recording of work.recordings) {
+        expect(seenRecordingIds.has(recording.id)).toBe(false);
+        seenRecordingIds.add(recording.id);
+
+        const expected = expectedRecordings[recording.id];
+        expect(expected).toBeDefined();
+        expect(recording.youtubeVideoId).toBe(expected?.videoId);
+        expect(recording.totalDurationSec).toBe(expected?.durationSec);
+        expect(isValidYoutubeVideoId(recording.youtubeVideoId)).toBe(true);
+        expect(recording.embedVerified).toBe(true);
+        expect(recording.embedRestricted).toBe(false);
+        expect(recording.timingSource).toBe('youtube-chapters');
+
+        for (const performerId of recording.performerIds) {
+          expect(getPerformerById(performerId)).toBeDefined();
+        }
+
+        const validation = validateSectionTimingsForWork(
+          work,
+          recording.sectionTimings,
+          recording.totalDurationSec,
+        );
+        expect(validation).toEqual({ valid: true });
+        expect(getRecordingById(recording.id)?.recording).toBe(recording);
+      }
+    }
+
+    expect(seenRecordingIds.size).toBe(7);
+  });
+
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 9 bibliography citations', () => {
+    expect(KNOWLEDGE_PILLARS).toHaveLength(4);
+    expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
+      'form-architecture',
+      'harmony-tonality',
+      'performance-practice',
+      'historical-context',
+    ]);
+
+    for (const pillar of KNOWLEDGE_PILLARS) {
+      expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(3);
+    }
+
+    expect(LITERATURE_CITATIONS).toHaveLength(9);
+    expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
+      'lendvai-1955',
+      'kroo-1980',
+      'somfai-1996',
+      'rosen-1977',
+      'harnoncourt-1989',
+      'williams-2003',
+      'kovacs-2013',
+      'stauffer-2024',
+      'repp-1990',
+    ]);
+
+    const workIds = new Set(SALON_WORKS.map((w) => w.id));
+    const sectionIds = new Set(
+      SALON_WORKS.flatMap((w) => w.formalSections.map((s) => s.id)),
+    );
+    const nodeIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
+    const citationIds = new Set(LITERATURE_CITATIONS.map((c) => c.id));
+
+    for (const citation of LITERATURE_CITATIONS) {
+      expect(citation.laymanSummary.length).toBeGreaterThan(40);
+      expect(citation.relatedConceptIds.length).toBeGreaterThan(0);
+      expect(FABRICATED_PAGE_PATTERN.test(citation.formattedCitation)).toBe(
+        false,
+      );
+      expect(FABRICATED_PAGE_PATTERN.test(citation.relevanceSummary)).toBe(
+        false,
+      );
+      expect(FABRICATED_PAGE_PATTERN.test(citation.laymanSummary)).toBe(false);
+      for (const workId of citation.relatedWorkIds) {
+        expect(workIds.has(workId)).toBe(true);
+      }
+      for (const conceptId of citation.relatedConceptIds) {
+        expect(nodeIds.has(conceptId)).toBe(true);
+      }
+    }
+
+    for (const node of KNOWLEDGE_NODES) {
+      for (const workId of node.relatedWorkIds) {
+        expect(workIds.has(workId)).toBe(true);
+      }
+      for (const sectionId of node.relatedSectionIds) {
+        expect(sectionIds.has(sectionId)).toBe(true);
+      }
+      for (const citationId of node.citationIds) {
+        expect(citationIds.has(citationId)).toBe(true);
+      }
+    }
+
+    for (const work of SALON_WORKS) {
+      expect(getNodesForWork(work.id).length).toBeGreaterThan(0);
+      expect(getEdgesForWork(work.id).length).toBeGreaterThan(0);
+      expect(getCitationsForWork(work.id).length).toBeGreaterThan(0);
+
+      for (const nodeId of work.knowledgeNodeIds) {
+        expect(nodeIds.has(nodeId)).toBe(true);
+      }
+      for (const citationId of work.citationIds) {
+        expect(citationIds.has(citationId)).toBe(true);
+      }
+      for (const section of work.formalSections) {
+        for (const conceptId of section.relatedConceptIds) {
+          expect(nodeIds.has(conceptId)).toBe(true);
+        }
+      }
+    }
+
+    expect(getWorkById('bartok-sz106')?.citationIds).toContain('kovacs-2013');
+    expect(getWorkById('bach-bwv582')?.citationIds).toContain('stauffer-2024');
+    expect(getWorkById('beethoven-sym7')?.citationIds).toContain('repp-1990');
+
+    for (const edge of KNOWLEDGE_EDGES) {
+      expect(workIds.has(edge.sourceWorkId)).toBe(true);
+      expect(workIds.has(edge.targetWorkId)).toBe(true);
+      expect(nodeIds.has(edge.bridgeNodeId)).toBe(true);
+    }
+  });
+
+  it('contains zero em-dashes or en-dashes across all catalog and knowledge texts', () => {
+    const serializedData = JSON.stringify({
+      COMPOSERS,
+      PERFORMERS,
+      SALON_WORKS,
+      KNOWLEDGE_PILLARS,
+      KNOWLEDGE_NODES,
+      KNOWLEDGE_EDGES,
+      LITERATURE_CITATIONS,
+    });
+    expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
+  });
+});
+
+describe('Time formatting and YouTube link utilities', () => {
+  it('formats and parses timestamps accurately without em-dashes', () => {
+    expect(formatTime(0)).toBe('0:00');
+    expect(formatTime(7)).toBe('0:07');
+    expect(formatTime(446)).toBe('7:26');
+    expect(formatTime(446, { padMinutes: true })).toBe('07:26');
+    expect(formatTime(3665)).toBe('1:01:05');
+    expect(formatTime(-12)).toBe('0:00');
+    expect(formatTimeRange(7, 446)).toBe('0:07 - 7:26');
+    expect(formatMinutesHu(13)).toBe('kb. 13 perc');
+
+    expect(parseTimeInput('446')).toBe(446);
+    expect(parseTimeInput('7:26')).toBe(446);
+    expect(parseTimeInput('07:26')).toBe(446);
+    expect(parseTimeInput('1:01:05')).toBe(3665);
+    expect(parseTimeInput('7:65')).toBeNull();
+    expect(parseTimeInput('abc')).toBeNull();
+  });
+
+  it('extracts and builds validated YouTube video IDs and URLs', () => {
+    expect(extractYoutubeVideoId('zzBXZ__LN_M')).toBe('zzBXZ__LN_M');
+    expect(
+      extractYoutubeVideoId('https://www.youtube.com/watch?v=QYVHvaFI6LM&t=817s'),
+    ).toBe('QYVHvaFI6LM');
+    expect(extractYoutubeVideoId('https://youtu.be/QElT9KD4uX8?t=426')).toBe(
+      'QElT9KD4uX8',
+    );
+    expect(
+      extractYoutubeVideoId('https://www.youtube.com/embed/2EsNGS9vYe8?start=10'),
+    ).toBe('2EsNGS9vYe8');
+    expect(extractYoutubeVideoId('youtube.com/watch?v=Rd0HnxWm5CY')).toBe(
+      'Rd0HnxWm5CY',
+    );
+
+    expect(extractYoutubeVideoId('https://evil.example.com/watch?v=zzBXZ__LN_M')).toBeNull();
+    expect(extractYoutubeVideoId('too-short')).toBeNull();
+    expect(extractYoutubeVideoId('')).toBeNull();
+
+    expect(buildYoutubeWatchUrl('zzBXZ__LN_M', 446)).toBe(
+      'https://www.youtube.com/watch?v=zzBXZ__LN_M&t=446s',
+    );
+    expect(
+      buildYoutubeEmbedUrl('zzBXZ__LN_M', { startSec: 7, autoplay: true }),
+    ).toContain('https://www.youtube-nocookie.com/embed/zzBXZ__LN_M?');
+  });
+});

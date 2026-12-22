@@ -1,0 +1,127 @@
+:root,
+[data-theme='parchment'] {
+  color-scheme: light;
+
+  /* Core palette: Pergamen (parchment) */
+  --bg-canvas: #F7F2E7;
+  --bg-surface: #FDFBF6;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-muted: #EFE7D6;
+  --bg-surface-active: #EAE0CA;
+
+  --text-primary: #231C16;
+  --text-secondary: #4A3E35;
+  --text-muted: #6B5B4E;
+  --text-on-accent: #FDFBF6;
+
+  --accent-burgundy: #7A1C24;
+  --accent-burgundy-hover: #5E141B;
+  --accent-burgundy-soft: rgba(122, 28, 36, 0.1);
+
+  --accent-brass: #8A5A19;
+  --accent-brass-hover: #6F4712;
+  --accent-brass-soft: rgba(138, 90, 25, 0.14);
+
+  --border-subtle: #DED3BE;
+  --border-strong: #C4B497;
+  --focus-ring: #7A1C24;
+
+  --status-verified-bg: #E6EFE8;
+  --status-verified-text: #1F5132;
+  --status-calibrated-bg: #F3E8D2;
+  --status-calibrated-text: #6E4711;
+
+  --stage-frame-bg: #120F0D;
+  --stage-loading-overlay: rgba(22, 18, 16, 0.72);
+  --stage-loading-text: #F2EAD9;
+  --backdrop-overlay: rgba(22, 18, 16, 0.55);
+  --badge-on-accent-bg: rgba(253, 251, 246, 0.22);
+
+  --shadow-card: 0 2px 8px rgba(35, 28, 22, 0.06);
+  --shadow-elevated: 0 10px 28px rgba(35, 28, 22, 0.12);
+}
+
+[data-theme='dark-salon'] {
+  color-scheme: dark;
+
+  /* Core palette: Esti szalon (dark-salon) */
+  --bg-canvas: #161210;
+  --bg-surface: #211B18;
+  --bg-surface-elevated: #2B231F;
+  --bg-surface-muted: #2E2621;
+  --bg-surface-active: #3A3029;
+
+  --text-primary: #F2EAD9;
+  --text-secondary: #D3C6B1;
+  --text-muted: #A99B86;
+  --text-on-accent: #161210;
+
+  --accent-burgundy: #C95B63;
+  --accent-burgundy-hover: #DE737B;
+  --accent-burgundy-soft: rgba(201, 91, 99, 0.18);
+
+  --accent-brass: #D9A441;
+  --accent-brass-hover: #E6B75C;
+  --accent-brass-soft: rgba(217, 164, 65, 0.16);
+
+  --border-subtle: #382F29;
+  --border-strong: #52453C;
+  --focus-ring: #D9A441;
+
+  --status-verified-bg: rgba(72, 149, 102, 0.2);
+  --status-verified-text: #9FE0B8;
+  --status-calibrated-bg: rgba(217, 164, 65, 0.2);
+  --status-calibrated-text: #F0C978;
+
+  --stage-frame-bg: #0D0A09;
+  --stage-loading-overlay: rgba(13, 10, 9, 0.78);
+  --stage-loading-text: #F2EAD9;
+  --backdrop-overlay: rgba(10, 8, 7, 0.72);
+  --badge-on-accent-bg: rgba(22, 18, 16, 0.22);
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.52);
+}
+
+:root {
+  /* Ergonomics and accessibility */
+  --tap-target-min: 44px;
+
+  /* Typography scale */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-essay: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+  --leading-essay: 1.72;
+
+  /* Layout and spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --container-max: 1240px;
+  --essay-measure: 68ch;
+  --transition-fast: 160ms ease;
+}

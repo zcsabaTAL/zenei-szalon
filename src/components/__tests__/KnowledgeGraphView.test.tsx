@@ -1,0 +1,488 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../../App';
+import {
+  createManualOnlyPlayerController,
+  type PlayerControllerFactory,
+} from '../../services/youtubePlayerAdapter';
+
+const manualPlayerFactory: PlayerControllerFactory = (options) =>
+  createManualOnlyPlayerController(options);
+
+async function openWorkFromCatalog(
+  user: ReturnType<typeof userEvent.setup>,
+  workId: string,
+) {
+  const card = screen
+    .getAllByTestId('work-card')
+    .find((element) => element.getAttribute('data-work-id') === workId);
+  expect(card).toBeDefined();
+  await user.click(within(card!).getByTestId('work-card-open-btn'));
+  expect(screen.getByTestId('player-view')).toBeInTheDocument();
+}
+
+describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és kétirányú kereszt-navigáció', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('mind a 4 pillér fül között vált, szinkronizál és kapcsolja a közérthető réteget (layman-callout)', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+
+    const composersTab = screen.getByTestId('pillar-tab-composers');
+    const conceptsTab = screen.getByTestId('pillar-tab-concepts');
+    const performersTab = screen.getByTestId('pillar-tab-performers');
+    const literatureTab = screen.getByTestId('pillar-tab-literature');
+
+    expect(composersTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(3);
+    expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
+
+    // Layman callout is hidden by default
+    expect(screen.queryByTestId('layman-callout')).not.toBeInTheDocument();
+
+    // Select Bartók card
+    const bartokCard = screen
+      .getAllByTestId('composer-card')
+      .find((card) => card.getAttribute('data-composer-id') === 'bartok');
+    expect(bartokCard).toBeDefined();
+    await user.click(bartokCard!);
+    expect(bartokCard).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
+      'Bartók Béla',
+    );
+
+    // Enable layman layer -> layman-callout appears on Composers tab
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    expect(screen.getByTestId('layman-callout')).toHaveTextContent(
+      'Közérthető megközelítés',
+    );
+
+    // Switch to Concepts tab
+    await user.click(conceptsTab);
+    expect(conceptsTab).toHaveAttribute('aria-selected', 'true');
+    expect(composersTab).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByTestId('concept-detail-panel')).toBeInTheDocument();
+    expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
+
+    // Switch to Performers tab
+    await user.click(performersTab);
+    expect(performersTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(7);
+    expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
+    expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
+
+    // Switch to Literature tab
+    await user.click(literatureTab);
+    expect(literatureTab).toHaveAttribute('aria-selected', 'true');
+    const litCards = screen.getAllByTestId('literature-card');
+    expect(litCards).toHaveLength(9);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(9);
+
+    // Turn off layman layer -> all layman callouts disappear
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    expect(screen.queryByTestId('layman-callout')).not.toBeInTheDocument();
+  });
+
+  it('fogalomkártyáról (concept-card) a concept-related-works-list szakaszgombjával pontos időpontra ugrik a Hallgatóterembe', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+
+    const doubleFugueCard = screen
+      .getAllByTestId('concept-card')
+      .find(
+        (card) =>
+          card.getAttribute('data-concept-id') ===
+          'node-double-fugue-permutation',
+      );
+    expect(doubleFugueCard).toBeDefined();
+    await user.click(doubleFugueCard!);
+
+    expect(doubleFugueCard).toHaveAttribute('data-active', 'true');
+    const detailPanel = screen.getByTestId('concept-detail-panel');
+    expect(detailPanel).toHaveTextContent(
+      'Kettősfúga, fugato és permutációs kontrapunkt',
+    );
+
+    const relatedWorksList = within(detailPanel).getByTestId(
+      'concept-related-works-list',
+    );
+    expect(relatedWorksList).toHaveTextContent(
+      'c-moll passacaglia és fúga, BWV 582',
+    );
+    expect(relatedWorksList).toHaveTextContent('VII. (A-dúr) szimfónia, op. 92');
+
+    // Click Bach II. Thema fugatum jump button (starts at 446s -> 07:26)
+    const fugaJumpBtn = within(relatedWorksList)
+      .getAllByTestId('concept-section-jump-btn')
+      .find((btn) => btn.getAttribute('data-section-id') === 'bwv582-fuga');
+    expect(fugaJumpBtn).toBeDefined();
+    await user.click(fugaJumpBtn!);
+
+    expect(screen.getByTestId('player-view')).toBeInTheDocument();
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '07:26',
+    );
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'II. Thema fugatum: Kettősfúga az ostinato témára',
+    );
+  });
+
+  it('előadói portréról (performer-card) közvetlenül az adott előválasztott felvételt nyitja meg az Interpretációs laborban', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+
+    const haitinkCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'bernard-haitink',
+      );
+    expect(haitinkCard).toBeDefined();
+    await user.click(haitinkCard!);
+
+    const detailPanel = screen.getByTestId('performer-detail-panel');
+    expect(detailPanel).toHaveTextContent('Bernard Haitink');
+    expect(detailPanel).toHaveTextContent(
+      'Amszterdami Concertgebouw szimfonikus tradíció',
+    );
+
+    const openRecBtn = within(detailPanel).getByTestId(
+      'performer-open-recording-btn',
+    );
+    expect(openRecBtn).toHaveAttribute(
+      'data-recording-id',
+      'beethoven-sym7-haitink',
+    );
+    await user.click(openRecBtn);
+
+    expect(screen.getByTestId('player-view')).toBeInTheDocument();
+    const recordingOptions = screen.getAllByTestId('recording-option');
+    const haitinkOption = recordingOptions.find(
+      (opt) =>
+        opt.getAttribute('data-recording-id') === 'beethoven-sym7-haitink',
+    );
+    expect(haitinkOption).toHaveAttribute('data-active', 'true');
+  });
+
+  it('megjeleníti az új EBSCO / Wikipédia Könyvtár szakirodalmi tételeket (Kovács 2013, Stauffer 2024, Repp 1990) és azok kereszt-linkjeit', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-literature'));
+
+    const litCards = screen.getAllByTestId('literature-card');
+    expect(litCards).toHaveLength(9);
+
+    const kovacsCard = litCards.find(
+      (card) => card.getAttribute('data-citation-id') === 'kovacs-2013',
+    );
+    const staufferCard = litCards.find(
+      (card) => card.getAttribute('data-citation-id') === 'stauffer-2024',
+    );
+    const reppCard = litCards.find(
+      (card) => card.getAttribute('data-citation-id') === 'repp-1990',
+    );
+
+    expect(kovacsCard).toBeDefined();
+    expect(staufferCard).toBeDefined();
+    expect(reppCard).toBeDefined();
+
+    expect(
+      within(kovacsCard!).getByTestId('literature-citation'),
+    ).toHaveTextContent('Kovács Sándor (2013)');
+    expect(
+      within(kovacsCard!).getByTestId('literature-abstract'),
+    ).toHaveTextContent('celesta');
+
+    expect(
+      within(staufferCard!).getByTestId('literature-citation'),
+    ).toHaveTextContent('George B. Stauffer (2024)');
+    expect(
+      within(staufferCard!).getByTestId('literature-abstract'),
+    ).toHaveTextContent('Peter Williams (2003)');
+
+    expect(
+      within(reppCard!).getByTestId('literature-citation'),
+    ).toHaveTextContent('Bruno H. Repp (1990)');
+    expect(
+      within(reppCard!).getByTestId('literature-abstract'),
+    ).toHaveTextContent('erő, egyéniség, mélység, tempó');
+
+    // Click related concept link on Kovács 2013 -> jumps to Concepts pillar on node-arch-form-bartok
+    const kovacsLinks = within(kovacsCard!).getByTestId(
+      'literature-related-links',
+    );
+    const archConceptLink = within(kovacsLinks)
+      .getAllByTestId('literature-concept-link')
+      .find(
+        (btn) => btn.getAttribute('data-concept-id') === 'node-arch-form-bartok',
+      );
+    expect(archConceptLink).toBeDefined();
+    await user.click(archConceptLink!);
+
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('concept-detail-panel')).toHaveTextContent(
+      'Tükörszimmetrikus hídforma és arányszerkesztés',
+    );
+
+    // Jump back to Literature via concept literature chip -> Kovács 2013 is highlighted
+    const backToKovacsBtn = screen
+      .getAllByTestId('concept-literature-link')
+      .find((btn) => btn.getAttribute('data-citation-id') === 'kovacs-2013');
+    expect(backToKovacsBtn).toBeDefined();
+    await user.click(backToKovacsBtn!);
+
+    const highlightedKovacs = screen
+      .getAllByTestId('literature-card')
+      .find((card) => card.getAttribute('data-citation-id') === 'kovacs-2013');
+    expect(highlightedKovacs).toHaveAttribute('data-active', 'true');
+
+    // Click related work link on Kovács 2013 -> opens Bartók Sz. 106 in PlayerView with Lendvai vs. Kovács debate
+    const bartokWorkLink = within(
+      within(highlightedKovacs!).getByTestId('literature-related-links'),
+    ).getByTestId('literature-work-link');
+    await user.click(bartokWorkLink);
+
+    expect(screen.getByTestId('player-view')).toBeInTheDocument();
+    expect(screen.getByTestId('active-section-academic-text')).toHaveTextContent(
+      'Lendvai 1955 vs. Kovács 2013',
+    );
+  });
+
+  it('a Hallgatóteremből (ActiveSectionCard és InterpretationLab) kétirányúan nyitja a fogalmakat, szakirodalmat és előadói portrét', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await openWorkFromCatalog(user, 'bartok-sz106');
+
+    // 1. Click performer portrait button in InterpretationLab (Vasily Petrenko)
+    const petrenkoPortraitBtn = screen
+      .getAllByTestId('recording-performer-portrait-btn')
+      .find(
+        (btn) => btn.getAttribute('data-performer-id') === 'vasily-petrenko',
+      );
+    expect(petrenkoPortraitBtn).toBeDefined();
+    await user.click(petrenkoPortraitBtn!);
+
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-performers')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
+      'Vasily Petrenko',
+    );
+
+    // Return to PlayerView
+    await user.click(screen.getByTestId('nav-player'));
+    expect(screen.getByTestId('player-view')).toBeInTheDocument();
+
+    // 2. Click a concept chip in ActiveSectionCard
+    const conceptChip = screen
+      .getAllByTestId('active-section-concept-chip')
+      .find(
+        (chip) =>
+          chip.getAttribute('data-concept-id') ===
+          'node-axis-system-chromatic-diatonic',
+      );
+    expect(conceptChip).toBeDefined();
+    await user.click(conceptChip!);
+
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('concept-detail-panel')).toHaveTextContent(
+      'Tengelyrendszer, kromatikus sűrítés és diatonikus kitágulás',
+    );
+
+    // Return to PlayerView
+    await user.click(screen.getByTestId('nav-player'));
+
+    // 3. Click the discreet literature link / Kovács 2013 citation chip in ActiveSectionCard
+    expect(
+      screen.getByTestId('active-section-literature-link'),
+    ).toBeInTheDocument();
+    const kovacsChip = screen
+      .getAllByTestId('active-section-citation-chip')
+      .find((chip) => chip.getAttribute('data-citation-id') === 'kovacs-2013');
+    expect(kovacsChip).toBeDefined();
+    await user.click(kovacsChip!);
+
+    expect(screen.getByTestId('pillar-tab-literature')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    const focusedCard = screen
+      .getAllByTestId('literature-card')
+      .find((card) => card.getAttribute('data-citation-id') === 'kovacs-2013');
+    expect(focusedCard).toHaveAttribute('data-active', 'true');
+  });
+
+  it('C-01 regresszió: a ConceptsPillar tematikus pillér szűrői és a LiteraturePillar mű-szűrői kattintás után is aktívak maradnak és valóban szűrik a listát', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+
+    // Initial state: all concepts visible
+    const allConceptsCount = screen.getAllByTestId('concept-card').length;
+    expect(allConceptsCount).toBeGreaterThan(3);
+
+    // Click 2nd thematic pillar filter (harmony-tonality)
+    const harmonyFilter = screen.getByTestId(
+      'concept-pillar-filter-harmony-tonality',
+    );
+    await user.click(harmonyFilter);
+    expect(harmonyFilter).toHaveAttribute('aria-pressed', 'true');
+    const harmonyCards = screen.getAllByTestId('concept-card');
+    expect(harmonyCards.length).toBeGreaterThan(0);
+    expect(harmonyCards.length).toBeLessThan(allConceptsCount);
+    // Active concept automatically switches to first element in filtered pillar
+    expect(harmonyCards[0]).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('concept-detail-panel')).toHaveTextContent(
+      'Nápolyi szext csúcspont és picardiai terc',
+    );
+
+    // Click 3rd thematic pillar filter (performance-practice)
+    const perfFilter = screen.getByTestId(
+      'concept-pillar-filter-performance-practice',
+    );
+    await user.click(perfFilter);
+    expect(perfFilter).toHaveAttribute('aria-pressed', 'true');
+    expect(harmonyFilter).toHaveAttribute('aria-pressed', 'false');
+    const perfCards = screen.getAllByTestId('concept-card');
+    expect(perfCards.length).toBeGreaterThan(0);
+    expect(perfCards.length).toBeLessThan(allConceptsCount);
+    expect(perfCards[0]).toHaveAttribute('data-active', 'true');
+
+    // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
+    await user.click(screen.getByTestId('pillar-tab-literature'));
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(9);
+
+    const kovacsFocusBtn = screen
+      .getAllByTestId('literature-focus-btn')
+      .find((btn) => btn.getAttribute('data-citation-id') === 'kovacs-2013');
+    expect(kovacsFocusBtn).toBeDefined();
+    await user.click(kovacsFocusBtn!);
+    expect(kovacsFocusBtn).toHaveAttribute('aria-pressed', 'true');
+
+    const bachFilterBtn = screen.getByTestId(
+      'literature-work-filter-bach-bwv582',
+    );
+    await user.click(bachFilterBtn);
+    expect(bachFilterBtn).toHaveAttribute('aria-pressed', 'true');
+    const filteredLitCards = screen.getAllByTestId('literature-card');
+    expect(filteredLitCards.length).toBeGreaterThan(0);
+    expect(filteredLitCards.length).toBeLessThan(9);
+    expect(
+      filteredLitCards.some(
+        (card) => card.getAttribute('data-citation-id') === 'kovacs-2013',
+      ),
+    ).toBe(false);
+  });
+
+  it('W-01 regresszió: a ConceptsPillar szakasz-ugrás az aktív (nem első) felvétel időbélyegét és a kurátori kalibrációt használja', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    // Open Bartók Sz. 106 and switch recording to Vasily Petrenko (III. Adagio = 1104s -> 18:24, vs Reiner 848s -> 14:08)
+    await openWorkFromCatalog(user, 'bartok-sz106');
+    const petrenkoOption = screen
+      .getAllByTestId('recording-option')
+      .find(
+        (opt) =>
+          opt.getAttribute('data-recording-id') === 'bartok-sz106-petrenko',
+      );
+    expect(petrenkoOption).toBeDefined();
+    await user.click(petrenkoOption!);
+    expect(petrenkoOption).toHaveAttribute('data-active', 'true');
+
+    // Navigate to KnowledgeGraph -> Concepts -> node-arch-form-bartok
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+
+    const archCard = screen
+      .getAllByTestId('concept-card')
+      .find(
+        (card) => card.getAttribute('data-concept-id') === 'node-arch-form-bartok',
+      );
+    expect(archCard).toBeDefined();
+    await user.click(archCard!);
+
+    const adagioJumpBtn = screen
+      .getAllByTestId('concept-section-jump-btn')
+      .find((btn) => btn.getAttribute('data-section-id') === 'sz106-mvt3');
+    expect(adagioJumpBtn).toBeDefined();
+    expect(adagioJumpBtn).toHaveAttribute(
+      'data-recording-id',
+      'bartok-sz106-petrenko',
+    );
+    expect(adagioJumpBtn).toHaveTextContent('18:24');
+
+    await user.click(adagioJumpBtn!);
+
+    expect(screen.getByTestId('player-view')).toBeInTheDocument();
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '18:24',
+    );
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'III. Adagio',
+    );
+    const activePetrenko = screen
+      .getAllByTestId('recording-option')
+      .find(
+        (opt) =>
+          opt.getAttribute('data-recording-id') === 'bartok-sz106-petrenko',
+      );
+    expect(activePetrenko).toHaveAttribute('data-active', 'true');
+  });
+
+  it('W-02 regresszió: a pillér fülek ArrowRight, ArrowLeft, Home és End billentyűkre váltanak és átadják a DOM fókuszt', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    const composersTab = screen.getByTestId('pillar-tab-composers');
+    const conceptsTab = screen.getByTestId('pillar-tab-concepts');
+    const performersTab = screen.getByTestId('pillar-tab-performers');
+    const literatureTab = screen.getByTestId('pillar-tab-literature');
+
+    composersTab.focus();
+    expect(composersTab).toHaveFocus();
+
+    await user.keyboard('{ArrowRight}');
+    expect(conceptsTab).toHaveAttribute('aria-selected', 'true');
+    expect(conceptsTab).toHaveFocus();
+
+    await user.keyboard('{End}');
+    expect(literatureTab).toHaveAttribute('aria-selected', 'true');
+    expect(literatureTab).toHaveFocus();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(performersTab).toHaveAttribute('aria-selected', 'true');
+    expect(performersTab).toHaveFocus();
+
+    await user.keyboard('{Home}');
+    expect(composersTab).toHaveAttribute('aria-selected', 'true');
+    expect(composersTab).toHaveFocus();
+  });
+});

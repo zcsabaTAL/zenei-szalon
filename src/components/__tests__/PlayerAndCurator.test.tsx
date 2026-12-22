@@ -1,0 +1,579 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../../App';
+import {
+  LISTENER_STORAGE_KEY,
+  createDefaultListenerState,
+  saveListenerState,
+  savePlaybackPosition,
+} from '../../services/listenerStorage';
+import {
+  createManualOnlyPlayerController,
+  createYoutubePlayerController,
+  type PlayerControllerFactory,
+  type YTNamespace,
+  type YTPlayerConfig,
+  type YTPlayerInstance,
+} from '../../services/youtubePlayerAdapter';
+
+interface ControllableYtPlayer extends YTPlayerInstance {
+  currentTimeSec: number;
+  durationSec: number;
+  playerState: number;
+  readonly seekCalls: number[];
+  emitReady: () => void;
+  emitStateChange: (state: number) => void;
+  emitError: (code: number) => void;
+}
+
+function createMockYoutubeFactory() {
+  const players: ControllableYtPlayer[] = [];
+
+  const yt: YTNamespace = {
+    Player: class {
+      constructor(_element: HTMLElement | string, config: YTPlayerConfig) {
+        const startSec =
+          typeof config.playerVars?.start === 'number'
+            ? config.playerVars.start
+            : 0;
+        const player: ControllableYtPlayer = {
+          currentTimeSec: startSec,
+          durationSec: 0,
+          playerState: 5,
+          seekCalls: [],
+          playVideo() {
+            player.playerState = 1;
+          },
+          pauseVideo() {
+            player.playerState = 2;
+          },
+          seekTo(seconds: number) {
+            player.seekCalls.push(seconds);
+            player.currentTimeSec = seconds;
+          },
+          getCurrentTime() {
+            return player.currentTimeSec;
+          },
+          getDuration() {
+            return player.durationSec;
+          },
+          getPlayerState() {
+            return player.playerState;
+          },
+          destroy() {
+            // No-op in mock
+          },
+          emitReady() {
+            config.events?.onReady?.({ target: player });
+          },
+          emitStateChange(state: number) {
+            player.playerState = state;
+            config.events?.onStateChange?.({ target: player, data: state });
+          },
+          emitError(code: number) {
+            config.events?.onError?.({ target: player, data: code });
+          },
+        };
+        players.push(player);
+        // Emit ready asynchronously on microtask just like the real YouTube API
+        queueMicrotask(() => {
+          player.emitReady();
+        });
+        return player;
+      }
+    } as unknown as YTNamespace['Player'],
+  };
+
+  const factory: PlayerControllerFactory = (options) =>
+    createYoutubePlayerController({
+      ...options,
+      pollIntervalMs: 50,
+      scriptLoader: () => Promise.resolve(yt),
+    });
+
+  return {
+    factory,
+    players,
+    getLatestPlayer: () => {
+      const latest = players[players.length - 1];
+      if (!latest) {
+        throw new Error('Mock YT player has not been created yet.');
+      }
+      return latest;
+    },
+  };
+}
+
+async function openWorkCard(
+  user: ReturnType<typeof userEvent.setup>,
+  workId: string,
+) {
+  const card = screen
+    .getAllByTestId('work-card')
+    .find((element) => element.getAttribute('data-work-id') === workId);
+  expect(card).toBeDefined();
+  await user.click(within(card!).getByTestId('work-card-open-btn'));
+  expect(screen.getByTestId('player-view')).toBeInTheDocument();
+}
+
+describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor kalibráló', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('szinkronizálja a formai térképet és az aktív szakasz kártyát lejátszás és kattintás során, valamint kapcsolja a kétrétegű szöveget', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    render(<App playerControllerFactory={mockYt.factory} />);
+
+    await openWorkCard(user, 'bach-bwv582');
+
+    // Wait for mock YT player creation
+    await vi.waitFor(() => {
+      expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
+    });
+
+    expect(screen.getByTestId('youtube-player-container')).toBeInTheDocument();
+    expect(screen.getByTestId('player-total-duration')).toHaveTextContent(
+      '12:41',
+    );
+    expect(screen.getByTestId('youtube-search-more-link')).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+
+    const pills = screen.getAllByTestId('form-section-pill');
+    expect(pills).toHaveLength(2);
+    expect(pills[0]).toHaveAttribute('data-section-id', 'bwv582-passacaglia');
+    expect(pills[1]).toHaveAttribute('data-section-id', 'bwv582-fuga');
+
+    // Layman layer is initially hidden in ActiveSectionCard and ComparisonEssayCard
+    expect(
+      screen.queryByTestId('active-section-layman-text'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId('comparison-essay-layman'),
+    ).not.toBeInTheDocument();
+
+    // Toggle layman layer on via TopSalonBar
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    expect(screen.getByTestId('active-section-layman-text')).toHaveTextContent(
+      'Mit érdemes itt megfigyelni?',
+    );
+    expect(screen.getByTestId('comparison-essay-layman')).toBeInTheDocument();
+
+    // Toggle layman layer back off
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    expect(
+      screen.queryByTestId('active-section-layman-text'),
+    ).not.toBeInTheDocument();
+
+    // Click second formal section pill (Thema fugatum starts at 446s -> 07:26)
+    await user.click(pills[1]!);
+
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '07:26',
+    );
+    expect(pills[1]).toHaveAttribute('data-active', 'true');
+    expect(pills[1]).toHaveAttribute('aria-current', 'step');
+    expect(pills[0]).toHaveAttribute('data-active', 'false');
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'II. Thema fugatum: Kettősfúga az ostinato témára',
+    );
+    expect(screen.getByTestId('active-section-key')).toHaveTextContent(
+      'c-moll -> C-dúr zárlat',
+    );
+
+    // Simulate YT player advancing back into section 1 via polling (e.g. 120s -> 02:00)
+    const latestPlayer = mockYt.getLatestPlayer();
+    act(() => {
+      latestPlayer.currentTimeSec = 120;
+      latestPlayer.emitStateChange(1);
+    });
+
+    await vi.waitFor(() => {
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '02:00',
+      );
+    });
+    expect(pills[0]).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'I. Passacaglia: Ostinato téma és húsz folyamatos variáció',
+    );
+  });
+
+  it('R3 Error 101/150 esetén fallback panelre vált pontos t=<sec>s linkkel, és kézi időmérővel léptethető', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    render(<App playerControllerFactory={mockYt.factory} />);
+
+    await openWorkCard(user, 'bach-bwv582');
+    await vi.waitFor(() => {
+      expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
+    });
+
+    // Advance to 105s before YT triggers Error 150
+    const ytPlayer = mockYt.getLatestPlayer();
+    act(() => {
+      ytPlayer.currentTimeSec = 105;
+      ytPlayer.emitStateChange(1);
+      ytPlayer.emitError(150);
+    });
+
+    const fallbackBanner = await screen.findByTestId('embed-fallback-banner');
+    expect(fallbackBanner).toHaveAttribute('role', 'alert');
+    expect(fallbackBanner).toHaveTextContent('150');
+
+    const externalLink = screen.getByTestId('embed-fallback-external-link');
+    expect(externalLink).toHaveAttribute('target', '_blank');
+    expect(externalLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(externalLink.getAttribute('href')).toContain('v=zzBXZ__LN_M');
+    expect(externalLink.getAttribute('href')).toContain('t=105s');
+
+    // Seek via manual range slider to 500s (in Thema fugatum)
+    const rangeInput = screen.getByTestId('manual-timer-seek-input');
+    fireEvent.change(rangeInput, { target: { value: '500' } });
+
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '08:20',
+    );
+    expect(externalLink.getAttribute('href')).toContain('t=500s');
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'II. Thema fugatum',
+    );
+
+    // Toggle manual timer start & pause
+    const timerBtn = screen.getByTestId('manual-timer-toggle-btn');
+    expect(timerBtn).toHaveTextContent('Kézi időmérő indítása');
+    await user.click(timerBtn);
+    expect(timerBtn).toHaveTextContent('Kézi időmérő szüneteltetése');
+    await user.click(timerBtn);
+    expect(timerBtn).toHaveTextContent('Kézi időmérő indítása');
+  });
+
+  it('offline YouTube API hiba esetén is működő fallback módot nyújt', async () => {
+    const user = userEvent.setup();
+    const offlineFactory: PlayerControllerFactory = (options) =>
+      createYoutubePlayerController({
+        ...options,
+        scriptLoader: () => Promise.reject(new Error('Offline')),
+      });
+
+    render(<App playerControllerFactory={offlineFactory} />);
+    await openWorkCard(user, 'bartok-sz106');
+
+    const fallbackBanner = await screen.findByTestId('embed-fallback-banner');
+    expect(fallbackBanner).toHaveAttribute('role', 'alert');
+    expect(fallbackBanner).toHaveTextContent(/offline/i);
+  });
+
+  it('A/B felvételváltáskor azonos S_i formai szakaszon tartja a hallgatót és frissíti a structure-sync-indicator státuszt', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'beethoven-sym7');
+
+    // Kleiber II. Allegretto: 817s - 1305s (midpoint = 1061s)
+    const rangeInput = screen.getByTestId('manual-timer-seek-input');
+    fireEvent.change(rangeInput, { target: { value: '1061' } });
+
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'II. Allegretto',
+    );
+
+    const recordingCards = screen.getAllByTestId('recording-option');
+    expect(recordingCards).toHaveLength(3);
+    expect(recordingCards[0]).toHaveAttribute(
+      'data-recording-id',
+      'beethoven-sym7-kleiber',
+    );
+    expect(recordingCards[0]).toHaveAttribute('data-active', 'true');
+
+    // Switch to Haitink (II. Allegretto: 886s - 1366s, 50% = 1126s -> 18:46)
+    await user.click(recordingCards[1]!);
+
+    expect(recordingCards[1]).toHaveAttribute('data-active', 'true');
+    expect(recordingCards[0]).toHaveAttribute('data-active', 'false');
+
+    const syncIndicator = screen.getByTestId('structure-sync-indicator');
+    expect(syncIndicator).toHaveAttribute('role', 'status');
+    expect(syncIndicator).toHaveTextContent('Bernard Haitink');
+    expect(syncIndicator).toHaveTextContent('II. Allegretto');
+
+    // Must remain strictly inside Haitink's II. Allegretto (886s - 1366s -> 1126s = 18:46)
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '18:46',
+    );
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'II. Allegretto',
+    );
+
+    const activePill = screen
+      .getAllByTestId('form-section-pill')
+      .find((pill) => pill.getAttribute('data-section-id') === 'sym7-mvt2');
+    expect(activePill).toHaveAttribute('data-active', 'true');
+  });
+
+  it('85% felett automatikusan meghallgatottnak jelöli a felvételt és a művet', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'bach-bwv582');
+
+    const firstRecordingCard = screen.getAllByTestId('recording-option')[0]!;
+    const listenedBtn = within(firstRecordingCard).getByTestId(
+      'recording-listened-toggle',
+    );
+    expect(listenedBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(
+      screen.queryByTestId('player-work-listened-badge'),
+    ).not.toBeInTheDocument();
+
+    // Bach Smits totalDurationSec = 761s; 85% = 646.85s -> seek to 650s
+    fireEvent.change(screen.getByTestId('manual-timer-seek-input'), {
+      target: { value: '650' },
+    });
+
+    await vi.waitFor(() => {
+      expect(listenedBtn).toHaveAttribute('aria-pressed', 'true');
+    });
+    expect(
+      screen.getByTestId('player-work-listened-badge'),
+    ).toHaveTextContent('Meghallgatva');
+
+    const stored = JSON.parse(
+      window.localStorage.getItem(LISTENER_STORAGE_KEY) ?? '{}',
+    );
+    expect(stored.profiles[0].listenedRecordingIds).toContain(
+      'bach-bwv582-smits',
+    );
+    expect(stored.profiles[0].listenedWorkIds).toContain('bach-bwv582');
+  });
+
+  it('felajánlja a mentett pozíció folytatását (ResumePlaybackBanner) és a gombra kattintva odaugrik', async () => {
+    const user = userEvent.setup();
+    let seeded = createDefaultListenerState();
+    seeded = savePlaybackPosition(seeded, {
+      workId: 'bach-bwv582',
+      recordingId: 'bach-bwv582-smits',
+      positionSec: 252,
+      durationSec: 761,
+      updatedAtIso: '2026-12-22T18:00:00.000Z',
+    });
+    saveListenerState(seeded);
+
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'bach-bwv582');
+
+    const resumeBanner = screen.getByTestId('resume-playback-banner');
+    expect(resumeBanner).toBeInTheDocument();
+
+    const resumeBtn = screen.getByTestId('resume-playback-btn');
+    expect(resumeBtn).toHaveTextContent('Folytatás innen (04:12)');
+
+    await user.click(resumeBtn);
+
+    expect(
+      screen.queryByTestId('resume-playback-banner'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '04:12',
+    );
+  });
+
+  it('támogatja az egyéni YouTube-link cserét és visszaállítást', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'bach-bwv582');
+
+    const urlInput = screen.getByTestId('custom-video-url-input');
+    const saveBtn = screen.getByTestId('custom-video-url-save-btn');
+
+    // Invalid URL shows error feedback
+    await user.type(urlInput, 'https://example.com/not-youtube');
+    await user.click(saveBtn);
+    expect(screen.getByTestId('custom-video-url-feedback')).toHaveTextContent(
+      /érvénytelen/i,
+    );
+
+    // Valid URL saves override and updates external watch link
+    await user.clear(urlInput);
+    await user.type(urlInput, 'https://youtu.be/Chkr59sB75c');
+    await user.click(saveBtn);
+
+    expect(screen.getByTestId('custom-video-url-feedback')).toHaveTextContent(
+      /mentve/i,
+    );
+    expect(
+      screen.getByTestId('embed-fallback-external-link').getAttribute('href'),
+    ).toContain('v=Chkr59sB75c');
+
+    // Reset restores original Smits video ID
+    await user.click(screen.getByTestId('custom-video-url-reset-btn'));
+    expect(
+      screen.getByTestId('embed-fallback-external-link').getAttribute('href'),
+    ).toContain('v=zzBXZ__LN_M');
+  });
+
+  it('Kurátor módban megjeleníti a CuratorCalibratorPanel-t, élőben rögzíti a szakaszkezdetet, JSON-t másol és visszaállít', async () => {
+    const user = userEvent.setup();
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: writeTextMock },
+    });
+
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'bach-bwv582');
+
+    // CuratorCalibratorPanel must be hidden when curatorMode is false
+    expect(
+      screen.queryByTestId('curator-calibrator-panel'),
+    ).not.toBeInTheDocument();
+
+    // Enable curator mode via SettingsDrawer
+    await user.click(screen.getByTestId('settings-toggle-btn'));
+    await user.click(screen.getByTestId('curator-mode-toggle'));
+    await user.click(screen.getByTestId('settings-close-btn'));
+
+    const panel = screen.getByTestId('curator-calibrator-panel');
+    expect(panel).toBeInTheDocument();
+
+    // Seek to 460s (07:40) and stamp section 2 (bwv582-fuga) start
+    fireEvent.change(screen.getByTestId('manual-timer-seek-input'), {
+      target: { value: '460' },
+    });
+
+    const stampButtons = within(panel).getAllByTestId(
+      'curator-stamp-section-btn',
+    );
+    expect(stampButtons).toHaveLength(2);
+    expect(stampButtons[1]).toHaveTextContent('Kezdet rögzítése itt (07:40)');
+
+    await user.click(stampButtons[1]!);
+
+    // JSON output reflects adjusted timings (previous section endSec = 460, fuga startSec = 460)
+    const jsonOutput = screen.getByTestId('curator-json-output').textContent;
+    const parsedTimings = JSON.parse(jsonOutput ?? '[]');
+    expect(parsedTimings).toEqual([
+      { sectionId: 'bwv582-passacaglia', startSec: 7, endSec: 460 },
+      { sectionId: 'bwv582-fuga', startSec: 460, endSec: 761 },
+    ]);
+
+    // FormMapTimeline immediately reflects new range
+    const formPills = screen.getAllByTestId('form-section-pill');
+    expect(formPills[0]).toHaveTextContent('00:07 - 07:40');
+    expect(formPills[1]).toHaveTextContent('07:40 - 12:41');
+
+    // Recording authenticity badge updates to Kurátori kalibráció
+    expect(screen.getAllByTestId('recording-option')[0]).toHaveTextContent(
+      'Kurátori kalibráció',
+    );
+
+    // Copy JSON button writes formatted JSON to clipboard
+    await user.click(screen.getByTestId('curator-copy-json-btn'));
+    expect(writeTextMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(writeTextMock.mock.calls[0]![0] as string)).toEqual(
+      parsedTimings,
+    );
+
+    // Reset button restores original timings (446s boundary)
+    await user.click(screen.getByTestId('curator-reset-timings-btn'));
+    const restoredTimings = JSON.parse(
+      screen.getByTestId('curator-json-output').textContent ?? '[]',
+    );
+    expect(restoredTimings).toEqual([
+      { sectionId: 'bwv582-passacaglia', startSec: 7, endSec: 446 },
+      { sectionId: 'bwv582-fuga', startSec: 446, endSec: 761 },
+    ]);
+  });
+
+  it('W-06 és S-02 regresszió: profilváltás nem szivárogtatja át az aktív pozíciót/meghallgatottságot, és felvételváltáskor törlődik a feedback', async () => {
+    const user = userEvent.setup();
+
+    // Seed 'edesapa' with a saved resume position (200s -> 03:20)
+    let seeded = createDefaultListenerState();
+    seeded = { ...seeded, activeProfileId: 'edesapa' };
+    seeded = savePlaybackPosition(seeded, {
+      workId: 'bach-bwv582',
+      recordingId: 'bach-bwv582-smits',
+      positionSec: 200,
+      durationSec: 761,
+      updatedAtIso: '2026-12-22T18:00:00.000Z',
+    });
+    seeded = { ...seeded, activeProfileId: 'default' };
+    saveListenerState(seeded);
+
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+    await openWorkCard(user, 'bach-bwv582');
+
+    // On 'default' profile, seek past 85% (650s) -> marks 'default' as listened
+    fireEvent.change(screen.getByTestId('manual-timer-seek-input'), {
+      target: { value: '650' },
+    });
+    await vi.waitFor(() => {
+      expect(screen.getByTestId('player-work-listened-badge')).toBeInTheDocument();
+    });
+
+    // Switch profile to 'edesapa' while PlayerView stays mounted
+    await user.click(screen.getByTestId('settings-toggle-btn'));
+    await user.selectOptions(screen.getByTestId('profile-selector'), 'edesapa');
+    await user.click(screen.getByTestId('settings-close-btn'));
+
+    // 'edesapa' must NOT inherit 'default' listened mark or 650s position, and should see its own 03:20 resume banner
+    expect(
+      screen.queryByTestId('player-work-listened-badge'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent('00:00');
+    expect(screen.getByTestId('resume-playback-btn')).toHaveTextContent(
+      'Folytatás innen (03:20)',
+    );
+
+    const stored = JSON.parse(
+      window.localStorage.getItem(LISTENER_STORAGE_KEY) ?? '{}',
+    );
+    const edesapaStored = stored.profiles.find(
+      (p: { id: string }) => p.id === 'edesapa',
+    );
+    expect(edesapaStored.listenedRecordingIds).not.toContain('bach-bwv582-smits');
+    expect(edesapaStored.playbackPositions['bach-bwv582-smits'].positionSec).toBe(
+      200,
+    );
+
+    // S-02: Trigger custom video error feedback on Smits, then switch recording to Goode -> feedback clears
+    await user.type(
+      screen.getByTestId('custom-video-url-input'),
+      'invalid-link',
+    );
+    await user.click(screen.getByTestId('custom-video-url-save-btn'));
+    expect(screen.getByTestId('custom-video-url-feedback')).toBeInTheDocument();
+
+    const goodeOption = screen
+      .getAllByTestId('recording-option')
+      .find((opt) => opt.getAttribute('data-recording-id') === 'bach-bwv582-goode');
+    expect(goodeOption).toBeDefined();
+    await user.click(goodeOption!);
+
+    expect(
+      screen.queryByTestId('custom-video-url-feedback'),
+    ).not.toBeInTheDocument();
+  });
+});

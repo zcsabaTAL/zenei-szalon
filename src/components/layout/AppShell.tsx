@@ -1,0 +1,82 @@
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useSalonState } from '../../state/SalonStateContext';
+import { SettingsDrawer } from '../settings/SettingsDrawer';
+import { TopSalonBar } from './TopSalonBar';
+
+export interface AppShellProps {
+  readonly children: ReactNode;
+}
+
+export function AppShell({ children }: AppShellProps) {
+  const { state } = useSalonState();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const settingsTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const salonShellRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const shellElement = salonShellRef.current;
+    if (!shellElement) {
+      return;
+    }
+    if ('inert' in shellElement) {
+      (shellElement as HTMLDivElement & { inert: boolean }).inert =
+        isSettingsOpen;
+    }
+    if (isSettingsOpen) {
+      shellElement.setAttribute('inert', '');
+    } else {
+      shellElement.removeAttribute('inert');
+    }
+  }, [isSettingsOpen]);
+
+  const handleToggleSettings = useCallback(() => {
+    setIsSettingsOpen((prev) => !prev);
+  }, []);
+
+  const handleCloseSettings = useCallback(() => {
+    setIsSettingsOpen(false);
+    requestAnimationFrame(() => {
+      settingsTriggerRef.current?.focus();
+    });
+  }, []);
+
+  return (
+    <div
+      data-testid="app-shell"
+      data-theme={state.theme}
+      className="app-shell"
+    >
+      <a href="#salon-main-content" className="salon-skip-link">
+        Ugrás a fő tartalomhoz
+      </a>
+
+      <div
+        ref={salonShellRef}
+        className="salon-shell"
+        aria-hidden={isSettingsOpen}
+      >
+        <TopSalonBar
+          isSettingsOpen={isSettingsOpen}
+          onToggleSettings={handleToggleSettings}
+          settingsTriggerRef={settingsTriggerRef}
+        />
+
+        <main id="salon-main-content" className="salon-main">
+          {children}
+        </main>
+
+        <footer className="salon-footer">
+          <p className="salon-footer__text">
+            Zenei Szalon: zenetudományi műhely, összehasonlító interpretációtár és
+            hitelesített szakirodalmi tudásgráf.
+          </p>
+        </footer>
+      </div>
+
+      <SettingsDrawer
+        isOpen={isSettingsOpen}
+        onClose={handleCloseSettings}
+      />
+    </div>
+  );
+}

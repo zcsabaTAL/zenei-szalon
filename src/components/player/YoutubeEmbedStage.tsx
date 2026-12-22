@@ -1,0 +1,230 @@
+import { useEffect, useState, type FormEvent, type RefObject } from 'react';
+import { ExternalLink, Link2, Pause, Play, RotateCcw } from 'lucide-react';
+import type { ResolvedRecording } from '../../services/structureSync';
+import type { PlayerSnapshot } from '../../services/youtubePlayerAdapter';
+import { formatTime } from '../../utils/formatTime';
+import { EmbedFallbackPanel } from './EmbedFallbackPanel';
+
+export interface YoutubeEmbedStageProps {
+  readonly stageContainerRef: RefObject<HTMLDivElement | null>;
+  readonly recording: ResolvedRecording;
+  readonly workTitle: string;
+  readonly composerName: string;
+  readonly snapshot: PlayerSnapshot;
+  readonly effectiveDurationSec: number;
+  readonly onTogglePlay: () => void;
+  readonly onSeek: (targetSec: number) => void;
+  readonly onSaveCustomVideo: (urlOrId: string) => boolean;
+  readonly onResetCustomVideo: () => void;
+}
+
+export function YoutubeEmbedStage({
+  stageContainerRef,
+  recording,
+  workTitle,
+  composerName,
+  snapshot,
+  effectiveDurationSec,
+  onTogglePlay,
+  onSeek,
+  onSaveCustomVideo,
+  onResetCustomVideo,
+}: YoutubeEmbedStageProps) {
+  const [videoInput, setVideoInput] = useState('');
+  const [overrideFeedback, setOverrideFeedback] = useState<{
+    readonly tone: 'idle' | 'success' | 'error';
+    readonly text: string;
+  }>({ tone: 'idle', text: '' });
+
+  useEffect(() => {
+    setVideoInput('');
+    setOverrideFeedback({ tone: 'idle', text: '' });
+  }, [recording.id]);
+
+  const isFallback = snapshot.mode === 'fallback';
+  const searchQuery = encodeURIComponent(
+    `${composerName} ${workTitle} ${recording.performerSummary}`,
+  );
+  const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${searchQuery}`;
+
+  const handleVideoOverrideSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const ok = onSaveCustomVideo(videoInput);
+    if (!ok) {
+      setOverrideFeedback({
+        tone: 'error',
+        text: 'Érvénytelen YouTube-hivatkozás vagy videóazonosító. Adjon meg 11 karakteres ID-t vagy youtube.com / youtu.be linket.',
+      });
+      return;
+    }
+
+    setVideoInput('');
+    setOverrideFeedback({
+      tone: 'success',
+      text: 'Az egyéni YouTube-felvétel mentve és betöltve ezen a böngészőn.',
+    });
+  };
+
+  const handleResetVideo = () => {
+    onResetCustomVideo();
+    setVideoInput('');
+    setOverrideFeedback({
+      tone: 'success',
+      text: 'Az eredeti kurátori YouTube-felvétel visszaállítva.',
+    });
+  };
+
+  return (
+    <section
+      className="youtube-stage"
+      aria-label="Videólejátszó és időszinkron"
+    >
+      <div
+        data-testid="youtube-player-container"
+        className={`youtube-stage__frame${isFallback ? ' youtube-stage__frame--fallback' : ''}`}
+      >
+        <div
+          ref={stageContainerRef}
+          className="youtube-stage__embed-mount"
+          hidden={isFallback}
+        />
+
+        {snapshot.mode === 'loading' && (
+          <div className="youtube-stage__loading" aria-live="polite">
+            <p className="youtube-stage__loading-text">
+              YouTube koncertfelvétel betöltése...
+            </p>
+          </div>
+        )}
+
+        {isFallback && (
+          <EmbedFallbackPanel
+            videoId={recording.youtubeVideoId}
+            currentTimeSec={snapshot.currentTimeSec}
+            durationSec={effectiveDurationSec}
+            isPlaying={snapshot.isPlaying}
+            fallbackMessage={
+              snapshot.fallbackMessage ??
+              'A beágyazott videó nem érhető el. Használja a külső YouTube-megnyitást és a kézi időmérőt.'
+            }
+            onTogglePlay={onTogglePlay}
+            onSeek={onSeek}
+          />
+        )}
+      </div>
+
+      <div className="youtube-stage__toolbar">
+        <div className="youtube-stage__time-group">
+          <button
+            type="button"
+            data-testid="player-toggle-play-btn"
+            className="salon-btn"
+            onClick={onTogglePlay}
+          >
+            {snapshot.isPlaying ? (
+              <>
+                <Pause size={16} aria-hidden="true" />
+                <span>Szünet</span>
+              </>
+            ) : (
+              <>
+                <Play size={16} aria-hidden="true" />
+                <span>Lejátszás</span>
+              </>
+            )}
+          </button>
+
+          <div className="youtube-stage__clock" aria-label="Lejátszási idő">
+            <span
+              data-testid="player-current-time"
+              className="youtube-stage__time-current tabular-nums"
+            >
+              {formatTime(snapshot.currentTimeSec, { padMinutes: true })}
+            </span>
+            <span className="youtube-stage__time-sep" aria-hidden="true">
+              /
+            </span>
+            <span
+              data-testid="player-total-duration"
+              className="youtube-stage__time-total tabular-nums"
+            >
+              {formatTime(effectiveDurationSec, { padMinutes: true })}
+            </span>
+          </div>
+        </div>
+
+        <a
+          data-testid="youtube-search-more-link"
+          href={youtubeSearchUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="youtube-stage__search-link"
+        >
+          <ExternalLink size={15} aria-hidden="true" />
+          <span>További előadások a YouTube-on</span>
+        </a>
+      </div>
+
+      <form
+        className="video-override-bar"
+        onSubmit={handleVideoOverrideSubmit}
+        aria-label="Egyéni YouTube-link csere"
+      >
+        <div className="video-override-bar__header">
+          <label
+            htmlFor="custom-video-url-field"
+            className="video-override-bar__label"
+          >
+            <Link2 size={15} aria-hidden="true" />
+            <span>Egyéni YouTube-link csere (ha a felvétel elérhetetlenné válna)</span>
+          </label>
+          {recording.hasCustomVideoOverride && (
+            <span className="salon-badge salon-badge--era">
+              Egyéni link aktív
+            </span>
+          )}
+        </div>
+
+        <div className="video-override-bar__controls">
+          <input
+            id="custom-video-url-field"
+            type="text"
+            data-testid="custom-video-url-input"
+            className="salon-input video-override-bar__input"
+            placeholder="https://www.youtube.com/watch?v=... vagy 11 karakteres ID"
+            value={videoInput}
+            onChange={(event) => setVideoInput(event.target.value)}
+          />
+          <button
+            type="submit"
+            data-testid="custom-video-url-save-btn"
+            className="salon-btn"
+          >
+            Link mentése
+          </button>
+          {recording.hasCustomVideoOverride && (
+            <button
+              type="button"
+              data-testid="custom-video-url-reset-btn"
+              className="salon-btn"
+              onClick={handleResetVideo}
+            >
+              <RotateCcw size={15} aria-hidden="true" />
+              <span>Visszaállítás</span>
+            </button>
+          )}
+        </div>
+
+        {overrideFeedback.tone !== 'idle' && (
+          <p
+            role="status"
+            data-testid="custom-video-url-feedback"
+            className={`video-override-bar__feedback video-override-bar__feedback--${overrideFeedback.tone}`}
+          >
+            {overrideFeedback.text}
+          </p>
+        )}
+      </form>
+    </section>
+  );
+}

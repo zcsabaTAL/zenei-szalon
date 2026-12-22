@@ -1,0 +1,215 @@
+import { ArrowLeft, CheckCircle2, Network } from 'lucide-react';
+import {
+  ERA_LABELS,
+  GENRE_LABELS,
+  getComposerById,
+} from '../../data/salonCatalog';
+import { useSynchronizedPlayer } from '../../hooks/useSynchronizedPlayer';
+import type { PlayerControllerFactory } from '../../services/youtubePlayerAdapter';
+import { useSalonState } from '../../state/SalonStateContext';
+import type { MusicalWork } from '../../types/musicology';
+import { ActiveSectionCard } from './ActiveSectionCard';
+import { CuratorCalibratorPanel } from './CuratorCalibratorPanel';
+import { FormMapTimeline } from './FormMapTimeline';
+import { InterpretationLab } from './InterpretationLab';
+import { ResumePlaybackBanner } from './ResumePlaybackBanner';
+import { YoutubeEmbedStage } from './YoutubeEmbedStage';
+
+export interface PlayerViewProps {
+  readonly work: MusicalWork;
+  readonly playerControllerFactory?: PlayerControllerFactory;
+}
+
+export function PlayerView({
+  work,
+  playerControllerFactory,
+}: PlayerViewProps) {
+  const {
+    state,
+    isWorkListened,
+    isRecordingListened,
+    toggleRecordingListened,
+    openCatalog,
+    openKnowledgeGraph,
+  } = useSalonState();
+
+  const {
+    activeRecording,
+    resolvedRecordings,
+    snapshot,
+    effectiveDurationSec,
+    sectionSync,
+    stageContainerRef,
+    resumeCandidate,
+    structureSyncMessage,
+    togglePlay,
+    seekTo,
+    seekToSection,
+    switchRecording,
+    resumePlayback,
+    dismissResumeBanner,
+    saveCustomVideoUrl,
+    resetCustomVideoUrl,
+    stampSectionStart,
+    resetTimings,
+  } = useSynchronizedPlayer(work, playerControllerFactory);
+
+  const composer = getComposerById(work.composerId);
+  const workListened = isWorkListened(work.id);
+
+  return (
+    <section
+      data-testid="player-view"
+      className="player-view"
+      aria-labelledby="player-work-title"
+    >
+      <div className="player-view__top-bar">
+        <button
+          type="button"
+          data-testid="player-back-to-catalog-btn"
+          className="salon-btn"
+          onClick={openCatalog}
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+          <span>Vissza a műtárhoz</span>
+        </button>
+
+        <button
+          type="button"
+          className="salon-btn"
+          onClick={() =>
+            openKnowledgeGraph({
+              pillarTab: 'composers',
+              entityId: work.composerId,
+            })
+          }
+        >
+          <Network size={18} aria-hidden="true" />
+          <span>Tudásgráf és források</span>
+        </button>
+      </div>
+
+      <header className="player-header">
+        <div className="player-header__badges">
+          <span className="salon-badge salon-badge--era">
+            {ERA_LABELS[work.era]}
+          </span>
+          <span className="salon-badge salon-badge--genre">
+            {GENRE_LABELS[work.genre]}
+          </span>
+          {workListened && (
+            <span
+              data-testid="player-work-listened-badge"
+              className="salon-badge salon-badge--listened"
+            >
+              <CheckCircle2 size={14} aria-hidden="true" />
+              <span>Meghallgatva</span>
+            </span>
+          )}
+        </div>
+
+        {composer && (
+          <p className="player-header__composer">
+            {composer.fullName} ({composer.birthYear} - {composer.deathYear})
+          </p>
+        )}
+
+        <h2 id="player-work-title" className="player-header__title">
+          {work.title}
+        </h2>
+
+        <dl className="player-header__facts">
+          <div className="player-header__fact">
+            <dt>Műjegyzék</dt>
+            <dd>{work.catalogNumber}</dd>
+          </div>
+          <div className="player-header__fact">
+            <dt>Keletkezés</dt>
+            <dd className="tabular-nums">{work.compositionYear}</dd>
+          </div>
+          <div className="player-header__fact">
+            <dt>Hangnem</dt>
+            <dd>{work.keySignature}</dd>
+          </div>
+          <div className="player-header__fact player-header__fact--wide">
+            <dt>Hangszerelés</dt>
+            <dd>{work.instrumentationSummary}</dd>
+          </div>
+        </dl>
+      </header>
+
+      {resumeCandidate && (
+        <ResumePlaybackBanner
+          candidate={resumeCandidate}
+          performerSummary={activeRecording.performerSummary}
+          onResume={resumePlayback}
+          onDismiss={dismissResumeBanner}
+        />
+      )}
+
+      <div className="player-layout">
+        <div className="player-layout__primary">
+          <YoutubeEmbedStage
+            stageContainerRef={stageContainerRef}
+            recording={activeRecording}
+            workTitle={work.title}
+            composerName={composer?.fullName ?? ''}
+            snapshot={snapshot}
+            effectiveDurationSec={effectiveDurationSec}
+            onTogglePlay={togglePlay}
+            onSeek={seekTo}
+            onSaveCustomVideo={saveCustomVideoUrl}
+            onResetCustomVideo={resetCustomVideoUrl}
+          />
+
+          <FormMapTimeline
+            formalSections={work.formalSections}
+            sectionTimings={activeRecording.sectionTimings}
+            sectionSync={sectionSync}
+            onSeekToSection={seekToSection}
+          />
+
+          <ActiveSectionCard
+            formalSections={work.formalSections}
+            sectionSync={sectionSync}
+            showLaymanLayer={state.showLaymanLayer}
+            onOpenConcept={(conceptId) =>
+              openKnowledgeGraph({
+                pillarTab: 'concepts',
+                entityId: conceptId,
+              })
+            }
+          />
+
+          {state.curatorMode && (
+            <CuratorCalibratorPanel
+              formalSections={work.formalSections}
+              recording={activeRecording}
+              currentTimeSec={snapshot.currentTimeSec}
+              onStampSectionStart={stampSectionStart}
+              onResetTimings={resetTimings}
+            />
+          )}
+        </div>
+
+        <aside
+          className="player-layout__secondary"
+          aria-label="Interpretációs labor és összevető elemzés"
+        >
+          <InterpretationLab
+            work={work}
+            recordings={resolvedRecordings}
+            activeRecordingId={activeRecording.id}
+            structureSyncMessage={structureSyncMessage}
+            showLaymanLayer={state.showLaymanLayer}
+            isRecordingListened={isRecordingListened}
+            onSwitchRecording={switchRecording}
+            onToggleRecordingListened={(recordingId) =>
+              toggleRecordingListened(recordingId, work.id)
+            }
+          />
+        </aside>
+      </div>
+    </section>
+  );
+}
