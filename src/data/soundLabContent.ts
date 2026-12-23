@@ -698,7 +698,7 @@ export const MYTH_CARDS: readonly MythCardDef[] = [
       'Elterjedt anekdota, hogy a londoni urak vacsora után mindig elaludtak, ezért csapott le a dob.',
     realityTitle: 'Valóság: Haydn maga nevetve cáfolta ezt!',
     realityExplanation:
-      'Haydn maga nevetve cáfolta ezt! Igazából csak egy zenei tréfával akarta meglepni a londoni hallgatóságot, és azt mondta: ettől majd felugranak a hölgyek!',
+      'Igazából csak egy szellemes zenei tréfával akarta meglepni a londoni hallgatóságot, és tréfásan azt mondta: ettől majd felugranak a hölgyek!',
   },
   {
     id: 'myth-bach-parody',

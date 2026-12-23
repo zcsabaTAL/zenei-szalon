@@ -1102,7 +1102,7 @@
 
 .work-detail-modal__close-btn--over-cover:hover {
   border-color: var(--accent-brass);
-  background-color: var(--bg-surface-active);
+  background-color: var(--cover-surface-bg);
   color: var(--cover-pill-text);
 }
 
