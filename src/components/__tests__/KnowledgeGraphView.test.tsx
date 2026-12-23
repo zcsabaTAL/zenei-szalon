@@ -1067,14 +1067,14 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     ).toHaveTextContent('VF');
   });
 
-  it('Wave 21 (WP21-B): az 5. pillér (Idővonal és hatásláncok) 22 időrendi zeneszerzőt, 5 hatásláncot, közérthető réteget és 1 kattintásos kereszt-navigációt nyújt', async () => {
+  it('Wave 21-22 (WP21-B / WP22-B): az 5. pillér (Idővonal és hatásláncok) 22 időrendi zeneszerzőt, 6 hatásláncot, Bach összehasonlító táblázatot, forráskritikai jegyzeteket és 1 kattintásos kereszt-navigációt nyújt', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
     const lineageTab = screen.getByTestId('pillar-tab-lineage');
     expect(lineageTab).toHaveTextContent('Idővonal és hatásláncok');
-    expect(lineageTab).toHaveTextContent('5');
+    expect(lineageTab).toHaveTextContent('6');
 
     await user.click(lineageTab);
     expect(lineageTab).toHaveAttribute('aria-selected', 'true');
@@ -1088,15 +1088,56 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(chips[21]).toHaveAttribute('data-composer-id', 'max-richter');
     expect(chips[21]).toHaveTextContent('szül. 1966');
 
-    // Default thread is lineage-master-pupil -> Liszt is highlighted, Corelli is not
-    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(5);
+    // Default thread is lineage-master-pupil -> 6 thread pills, Liszt is highlighted, Corelli is not, no comparison table
+    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(6);
+    expect(
+      screen.queryByTestId('lineage-comparison-table'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId('lineage-scholarly-footnotes'),
+    ).not.toBeInTheDocument();
+
     const lisztChip = chips.find(
       (chip) => chip.getAttribute('data-composer-id') === 'liszt',
     );
     expect(lisztChip).toHaveAttribute('data-in-active-thread', 'true');
     expect(chips[0]).toHaveAttribute('data-in-active-thread', 'false');
 
-    // Switch to thread 4 (lineage-pastorale-festive) -> Corelli lights up on the timeline!
+    // Switch to 6th thread (lineage-bach-modern-legacy) -> comparison table (10 rows) and scholarly footnotes (3 notes) render
+    const bachModernPill = screen
+      .getAllByTestId('lineage-thread-pill')
+      .find(
+        (pill) =>
+          pill.getAttribute('data-thread-id') === 'lineage-bach-modern-legacy',
+      )!;
+    expect(bachModernPill).toBeDefined();
+    await user.click(bachModernPill);
+    expect(bachModernPill).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('lineage-thread-detail')).toHaveTextContent(
+      'Bach szerkezeti öröksége: a barokk ellenponttól a jazzig, a rockig és az elektronikáig',
+    );
+    expect(screen.getAllByTestId('lineage-step-card')).toHaveLength(5);
+
+    const comparisonBlock = screen.getByTestId('lineage-comparison-table');
+    expect(comparisonBlock).toHaveClass('lineage-comparison-block');
+    expect(
+      comparisonBlock.querySelectorAll('table.lineage-comparison-table tbody tr'),
+    ).toHaveLength(10);
+    expect(comparisonBlock).toHaveTextContent('Jacques Loussier Trio');
+    expect(comparisonBlock).toHaveTextContent('Christian Petzold');
+    expect(comparisonBlock).toHaveTextContent('Wendy Carlos');
+    expect(comparisonBlock).toHaveTextContent('Procol Harum');
+
+    const footnotesBox = screen.getByTestId('lineage-scholarly-footnotes');
+    expect(footnotesBox).toHaveClass('lineage-footnotes-box');
+    expect(
+      footnotesBox.querySelectorAll('ul.lineage-footnotes-list li'),
+    ).toHaveLength(3);
+    expect(footnotesBox).toHaveTextContent('BWV Anh. 114');
+    expect(footnotesBox).toHaveTextContent('BWV 565');
+    expect(footnotesBox).toHaveTextContent('I - vi - IV - V');
+
+    // Switch to thread 4 (lineage-pastorale-festive) -> Corelli lights up and optional table/footnotes disappear
     const pastoralePill = screen
       .getAllByTestId('lineage-thread-pill')
       .find(
@@ -1105,6 +1146,12 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       )!;
     await user.click(pastoralePill);
     expect(pastoralePill).toHaveAttribute('data-active', 'true');
+    expect(
+      screen.queryByTestId('lineage-comparison-table'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId('lineage-scholarly-footnotes'),
+    ).not.toBeInTheDocument();
     expect(screen.getByTestId('lineage-thread-detail')).toHaveTextContent(
       'A pásztorzene és az ünnepi polifónia évszázadai',
     );

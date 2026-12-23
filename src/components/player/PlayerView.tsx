@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { getHungarianConnectionForWork } from '../../data/hungarianConnections';
 import { getWorkExternalSources } from '../../data/librarySources';
+import { getRelatedVideosForWork } from '../../data/relatedVideos';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -43,6 +44,7 @@ import { InterpretationLab } from './InterpretationLab';
 import { ResumePlaybackBanner } from './ResumePlaybackBanner';
 import { YoutubeEmbedStage } from './YoutubeEmbedStage';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+import { RelatedVideosSection } from '../common/RelatedVideosSection';
 import { ShareLinkButton } from '../common/ShareLinkButton';
 
 interface PlayerTabDefinition {
@@ -234,6 +236,7 @@ export function PlayerView({
     openCatalog,
     openWorkInPlayer,
     openKnowledgeGraph,
+    pauseBackgroundPlayerSignal,
   } = useSalonState();
 
   const playerSectionRef = useRef<HTMLElement | null>(null);
@@ -298,6 +301,15 @@ export function PlayerView({
     resetTimings,
   } = useSynchronizedPlayer(work, playerControllerFactory);
 
+  const lastPauseSignalRef = useRef<number>(pauseBackgroundPlayerSignal);
+  useEffect(() => {
+    if (pauseBackgroundPlayerSignal === lastPauseSignalRef.current) {
+      return;
+    }
+    lastPauseSignalRef.current = pauseBackgroundPlayerSignal;
+    pause();
+  }, [pauseBackgroundPlayerSignal, pause]);
+
   const composer = getComposerById(work.composerId);
   const coComposers = (work.coComposerIds ?? [])
     .map((coId) => getComposerById(coId))
@@ -306,6 +318,7 @@ export function PlayerView({
     );
   const workListened = isWorkListened(work.id);
   const externalSources = getWorkExternalSources(work.id);
+  const relatedVideos = getRelatedVideosForWork(work.id);
   const visualMedia = getWorkVisualMedia(work.id);
   const hungarianConnection = getHungarianConnectionForWork(work.id);
   const miniPlayerTitle = work.shortTitle || work.title;
@@ -812,6 +825,18 @@ export function PlayerView({
 
               {visualMedia && (
                 <PlayerVisualShowcase workId={work.id} media={visualMedia} />
+              )}
+
+              {relatedVideos.length > 0 && (
+                <RelatedVideosSection
+                  videos={relatedVideos}
+                  kicker="ARCHÍV FELVÉTELEK, PORTRÉK ÉS KORTÁRS FELDOLGOZÁSOK"
+                  heading="Kapcsolódó videók és dokumentumfilmek"
+                  lead="Elindításukkor a Hallgatóterem fő lejátszója automatikusan szünetre vált, így nyugodtan megnézheted a háttéranyagokat itt az oldalon."
+                  showLaymanLayer={state.showLaymanLayer}
+                  isParentVisible={isVisible}
+                  testId="player-related-videos"
+                />
               )}
 
               {externalSources.length > 0 && (

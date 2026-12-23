@@ -19,7 +19,7 @@ import {
 
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
-describe('WP21-B: Zenetörténeti idővonal és 5 kurátori hatáslánc integritása', () => {
+describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc integritása', () => {
   it('CHRONOLOGICAL_COMPOSERS mind a 22 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Corelli 1653 -> Max Richter 1966)', () => {
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(22);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
@@ -60,14 +60,15 @@ describe('WP21-B: Zenetörténeti idővonal és 5 kurátori hatáslánc integrit
     }
   });
 
-  it('mind az 5 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
-    expect(LINEAGE_THREADS).toHaveLength(5);
+  it('mind a 6 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
+    expect(LINEAGE_THREADS).toHaveLength(6);
     expect(LINEAGE_THREADS.map((thread) => thread.id)).toEqual([
       'lineage-master-pupil',
       'lineage-variation-passacaglia',
       'lineage-hungarian-arc',
       'lineage-pastorale-festive',
       'lineage-orchestration-color',
+      'lineage-bach-modern-legacy',
     ]);
 
     const seenStepIds = new Set<string>();
@@ -138,6 +139,66 @@ describe('WP21-B: Zenetörténeti idővonal és 5 kurátori hatáslánc integrit
     }
   });
 
+  it('WP22-B: a 6. Bach modern öröksége hatáslánc 5 lépést, 10 soros összehasonlító táblázatot és 3 forráskritikai jegyzetet tartalmaz', () => {
+    const bachModern = getLineageThreadById('lineage-bach-modern-legacy');
+    expect(bachModern).toBeDefined();
+    expect(bachModern!.kicker).toBe('6. Barokk -> Modern');
+    expect(bachModern!.eraSpan).toBe('1720 - 2026');
+    expect(bachModern!.steps.map((step) => step.id)).toEqual([
+      'bm-bach-structural-engine',
+      'bm-jazz-bridge',
+      'bm-sixties-pop-rock',
+      'bm-synth-prog-minimalism',
+      'bm-contemporary-and-myths',
+    ]);
+
+    expect(bachModern!.comparisonTable).toBeDefined();
+    expect(bachModern!.comparisonTable).toHaveLength(10);
+    for (const row of bachModern!.comparisonTable!) {
+      expect(row.artist.trim().length).toBeGreaterThan(0);
+      expect(row.workOrAlbum.trim().length).toBeGreaterThan(0);
+      expect(row.year.trim().length).toBeGreaterThan(0);
+      expect(row.bachConnection.trim().length).toBeGreaterThan(10);
+      expect(row.genre.trim().length).toBeGreaterThan(0);
+    }
+
+    const artists = bachModern!.comparisonTable!.map((row) => row.artist);
+    expect(artists).toEqual(
+      expect.arrayContaining([
+        'Jacques Loussier Trio',
+        'The Swingle Singers',
+        'The Toys',
+        'Procol Harum',
+        'The Beatles',
+        'Wendy Carlos',
+        'Jethro Tull',
+        'Apollo 100',
+        'Modern Jazz Quartet',
+        'Jon Lord / Sweetbox / Muse',
+      ]),
+    );
+
+    expect(bachModern!.scholarlyFootnotes).toBeDefined();
+    expect(bachModern!.scholarlyFootnotes).toHaveLength(3);
+    expect(bachModern!.scholarlyFootnotes![0]).toContain('Christian Petzold');
+    expect(bachModern!.scholarlyFootnotes![0]).toContain('BWV Anh. 114');
+    expect(bachModern!.scholarlyFootnotes![1]).toContain('BWV 565');
+    expect(bachModern!.scholarlyFootnotes![1]).toContain('Peter Williams');
+    expect(bachModern!.scholarlyFootnotes![2]).toContain('I - vi - IV - V');
+
+    // Zero straight ASCII double quotes inside Hungarian prose of the 6th thread
+    expect(bachModern!.thesis).not.toContain('"');
+    expect(bachModern!.laymanGuide).not.toContain('"');
+    for (const step of bachModern!.steps) {
+      expect(step.title).not.toContain('"');
+      expect(step.scholarlyNote).not.toContain('"');
+      expect(step.laymanNote).not.toContain('"');
+    }
+    for (const note of bachModern!.scholarlyFootnotes!) {
+      expect(note).not.toContain('"');
+    }
+  });
+
   it('ZERO em-dash és ZERO en-dash szerepel a hatásláncok bármely szövegmezőjében', () => {
     for (const thread of LINEAGE_THREADS) {
       expect(thread.kicker).not.toMatch(FORBIDDEN_DASH_REGEX);
@@ -159,6 +220,22 @@ describe('WP21-B: Zenetörténeti idővonal és 5 kurátori hatáslánc integrit
           expect(step.connectionToNext.bridgeFact).not.toMatch(
             FORBIDDEN_DASH_REGEX,
           );
+        }
+      }
+
+      if (thread.comparisonTable) {
+        for (const row of thread.comparisonTable) {
+          expect(row.artist).not.toMatch(FORBIDDEN_DASH_REGEX);
+          expect(row.workOrAlbum).not.toMatch(FORBIDDEN_DASH_REGEX);
+          expect(row.year).not.toMatch(FORBIDDEN_DASH_REGEX);
+          expect(row.bachConnection).not.toMatch(FORBIDDEN_DASH_REGEX);
+          expect(row.genre).not.toMatch(FORBIDDEN_DASH_REGEX);
+        }
+      }
+
+      if (thread.scholarlyFootnotes) {
+        for (const note of thread.scholarlyFootnotes) {
+          expect(note).not.toMatch(FORBIDDEN_DASH_REGEX);
         }
       }
     }

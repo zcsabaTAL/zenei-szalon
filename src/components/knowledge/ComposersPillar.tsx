@@ -3,6 +3,7 @@ import {
   BookOpen,
   Compass,
   ExternalLink,
+  GitBranch,
   Headphones,
   History,
   Library,
@@ -10,6 +11,7 @@ import {
   Network,
   Sparkles,
 } from 'lucide-react';
+import { getRelatedVideosForComposer } from '../../data/relatedVideos';
 import {
   COMPOSERS,
   ERA_LABELS,
@@ -22,9 +24,11 @@ import {
   getNodesForWork,
 } from '../../data/salonKnowledgeGraph';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
+import { useSalonState } from '../../state/SalonStateContext';
 import type { KnowledgeNode, LiteratureCitation } from '../../types/musicology';
 import { formatMinutesHu } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+import { RelatedVideosSection } from '../common/RelatedVideosSection';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import { ShareLinkButton } from '../common/ShareLinkButton';
 
@@ -49,6 +53,7 @@ export function ComposersPillar({
   onOpenConcept,
   onOpenLiterature,
 }: ComposersPillarProps) {
+  const { openKnowledgeGraph } = useSalonState();
   const activeComposer =
     COMPOSERS.find((composer) => composer.id === selectedComposerId) ??
     COMPOSERS[0];
@@ -58,6 +63,7 @@ export function ComposersPillar({
   }
 
   const composerWorks = getWorksForComposer(activeComposer.id);
+  const relatedVideos = getRelatedVideosForComposer(activeComposer.id);
 
   const uniqueConcepts = new Map<string, KnowledgeNode>();
   const uniqueCitations = new Map<string, LiteratureCitation>();
@@ -325,6 +331,22 @@ export function ComposersPillar({
           <p className="essay-prose knowledge-detail-prose">
             {activeComposer.historicalLegacy}
           </p>
+          {activeComposer.id === 'bach' && (
+            <button
+              type="button"
+              data-testid="composer-bach-lineage-btn"
+              className="salon-btn salon-btn--primary knowledge-legacy-lineage-btn"
+              onClick={() =>
+                openKnowledgeGraph({
+                  pillarTab: 'lineage',
+                  entityId: 'lineage-bach-modern-legacy',
+                })
+              }
+            >
+              <GitBranch size={16} aria-hidden="true" />
+              <span>Bach öröksége a modern zenében (Hatáslánc)</span>
+            </button>
+          )}
         </section>
 
         <section
@@ -392,6 +414,17 @@ export function ComposersPillar({
             ))}
           </div>
         </section>
+
+        {relatedVideos.length > 0 && (
+          <RelatedVideosSection
+            videos={relatedVideos}
+            kicker="ARCHÍV INTERJÚK, PORTRÉK ÉS FELDOLGOZÁSOK"
+            heading="Kapcsolódó videók és archív felvételek"
+            lead="A videó elindításakor a háttérben szóló Hallgatóterem automatikusan szünetre vált."
+            showLaymanLayer={showLaymanLayer}
+            testId="composer-related-videos"
+          />
+        )}
 
         {relatedConcepts.length > 0 && (
           <section className="knowledge-detail-section">

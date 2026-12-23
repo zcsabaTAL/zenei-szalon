@@ -203,6 +203,27 @@ describe('salonRouter: Wave 19 hash-based SPA deeplink parser and formatter', ()
         query: 'Bartók',
       }),
     ).toBe('#/konyvtar?polc=mek&kereses=Bart%C3%B3k');
+
+    // Wave 22: videos shelf (Videótár és archívum) deeplink round-trip
+    expect(parseSalonHash('#/konyvtar?polc=videos')).toEqual({
+      view: 'library',
+      shelf: 'videos',
+      itemId: null,
+    });
+    expect(
+      parseSalonHash('#/konyvtar?polc=videos&tetel=vid-remenyhez-verbunkos'),
+    ).toEqual({
+      view: 'library',
+      shelf: 'videos',
+      itemId: 'vid-remenyhez-verbunkos',
+    });
+    expect(
+      formatSalonHash({
+        view: 'library',
+        shelf: 'videos',
+        itemId: null,
+      }),
+    ).toBe('#/konyvtar?polc=videos');
   });
 
   it('falls back safely to catalog on unknown paths and malformed encodings', () => {

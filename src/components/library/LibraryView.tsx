@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookMarked,
   BookOpen,
@@ -10,8 +10,10 @@ import {
   Landmark,
   Library,
   Network,
+  Play,
   Search,
   User,
+  Video,
   X,
 } from 'lucide-react';
 import {
@@ -20,6 +22,7 @@ import {
   LIBRARY_SOURCES,
   MEK_LIBRARY_ITEMS,
   MONOGRAPH_LIBRARY_ITEMS,
+  VIDEO_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   type LibraryShelfId,
 } from '../../data/librarySources';
@@ -33,6 +36,7 @@ import { KNOWLEDGE_NODES } from '../../data/salonKnowledgeGraph';
 import { normalizeGlobalSearchText } from '../../services/globalSearch';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { useSalonState } from '../../state/SalonStateContext';
+import { buildYoutubeEmbedUrl } from '../../utils/youtubeLinks';
 import { ShareLinkButton } from '../common/ShareLinkButton';
 
 interface ShelfFilterDef {
@@ -72,6 +76,11 @@ const SHELF_FILTERS: readonly ShelfFilterDef[] = [
     label: 'MEK OSZK',
     count: MEK_LIBRARY_ITEMS.length,
   },
+  {
+    id: 'videos',
+    label: 'Videótár és archívum',
+    count: VIDEO_LIBRARY_ITEMS.length,
+  },
 ];
 
 const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
@@ -90,6 +99,8 @@ function renderShelfIcon(shelfId: LibraryShelfId) {
       return <FileMusic size={16} aria-hidden="true" />;
     case 'mek':
       return <Landmark size={16} aria-hidden="true" />;
+    case 'videos':
+      return <Video size={16} aria-hidden="true" />;
   }
 }
 
@@ -105,8 +116,12 @@ export function LibraryView() {
     openWorkInPlayer,
     openKnowledgeGraph,
     openLibrary,
+    requestPauseBackgroundPlayer,
   } = useSalonState();
 
+  const [activeVideoEmbedId, setActiveVideoEmbedId] = useState<string | null>(
+    null,
+  );
   const previousFocusIdRef = useRef<string | null>(libraryFocusId);
   const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
 
@@ -166,6 +181,15 @@ export function LibraryView() {
     });
   }, [libraryShelf, libraryQuery]);
 
+  useEffect(() => {
+    if (
+      activeVideoEmbedId &&
+      !filteredItems.some((item) => item.id === activeVideoEmbedId)
+    ) {
+      setActiveVideoEmbedId(null);
+    }
+  }, [activeVideoEmbedId, filteredItems]);
+
   const trimmedQuery = libraryQuery.trim();
   const libraryShareUrl = buildAbsoluteSalonUrl({
     view: 'library',
@@ -191,8 +215,9 @@ export function LibraryView() {
           <p className="knowledge-view__lead">
             Szakfolyóirat-cikkek DOI-hivatkozásai, kanonikus monográfiák, angol
             és magyar Wikipédia-szócikkek, szabadon hozzáférhető IMSLP
-            partitúrák, valamint a Magyar Elektronikus Könyvtár (MEK OSZK)
-            szabadon olvasható magyar lexikonforrásai egyetlen rendezett polcon.
+            partitúrák, a Magyar Elektronikus Könyvtár (MEK OSZK) forrásai,
+            valamint archív interjúk és dokumentumfilmek egyetlen rendezett
+            polcon.
           </p>
         </div>
 
@@ -339,9 +364,21 @@ export function LibraryView() {
         >
           {filteredItems.map((item) => {
             const isFocused = item.id === libraryFocusId;
-            const relatedComposer = item.relatedComposerId
-              ? getComposerById(item.relatedComposerId)
-              : undefined;
+            const isVideoEmbedActive =
+              item.shelf === 'videos' &&
+              Boolean(item.youtubeVideoId) &&
+              activeVideoEmbedId === item.id;
+            const composerIds =
+              item.relatedComposerIds && item.relatedComposerIds.length > 0
+                ? item.relatedComposerIds
+                : item.relatedComposerId
+                  ? [item.relatedComposerId]
+                  : [];
+            const relatedComposers = composerIds
+              .map((composerId) => getComposerById(composerId))
+              .filter((composer): composer is NonNullable<typeof composer> =>
+                Boolean(composer),
+              );
             const relatedPerformer = item.relatedPerformerId
               ? getPerformerById(item.relatedPerformerId)
               : undefined;
@@ -417,7 +454,57 @@ export function LibraryView() {
                   </div>
                 )}
 
+                {isVideoEmbedActive && item.youtubeVideoId && (
+                  <div
+                    data-testid="library-video-embed"
+                    className="related-video-card__embed-wrap"
+                  >
+                    <iframe
+                      data-testid="library-video-iframe"
+                      className="related-video-card__iframe"
+                      src={buildYoutubeEmbedUrl(item.youtubeVideoId, {
+                        autoplay: true,
+                        enableJsApi: false,
+                      })}
+                      title={item.title}
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
+
                 <div className="library-card__external-actions">
+                  {item.shelf === 'videos' && item.youtubeVideoId && (
+                    <button
+                      type="button"
+                      data-testid="library-video-play-btn"
+                      data-library-id={item.id}
+                      aria-expanded={isVideoEmbedActive}
+                      className="salon-btn salon-btn--primary"
+                      onClick={() => {
+                        if (isVideoEmbedActive) {
+                          setActiveVideoEmbedId(null);
+                        } else {
+                          requestPauseBackgroundPlayer();
+                          setActiveVideoEmbedId(item.id);
+                        }
+                      }}
+                    >
+                      {isVideoEmbedActive ? (
+                        <>
+                          <X size={16} aria-hidden="true" />
+                          <span>Lejátszó bezárása</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play size={16} aria-hidden="true" />
+                          <span>Lejátszás itt</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+
                   {item.externalLinks.map((link) => (
                     <a
                       key={`${item.id}-${link.url}`}
@@ -426,7 +513,7 @@ export function LibraryView() {
                       rel="noopener noreferrer"
                       data-testid="library-external-link"
                       data-link-kind={link.kind}
-                      className="salon-btn salon-btn--primary library-external-btn"
+                      className={`salon-btn${item.shelf === 'videos' ? '' : ' salon-btn--primary'} library-external-btn`}
                     >
                       <span>{link.label}</span>
                       <ExternalLink size={15} aria-hidden="true" />
@@ -439,8 +526,9 @@ export function LibraryView() {
                     Ugrás a Szalonban
                   </span>
                   <div className="knowledge-chip-group">
-                    {relatedComposer && (
+                    {relatedComposers.map((relatedComposer) => (
                       <button
+                        key={relatedComposer.id}
                         type="button"
                         data-testid="library-composer-jump-btn"
                         data-composer-id={relatedComposer.id}
@@ -455,7 +543,7 @@ export function LibraryView() {
                         <User size={14} aria-hidden="true" />
                         <span>{relatedComposer.shortName}</span>
                       </button>
-                    )}
+                    ))}
 
                     {relatedPerformer && (
                       <button

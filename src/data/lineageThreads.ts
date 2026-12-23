@@ -25,6 +25,14 @@ export interface LineageStep {
   readonly citationId?: string;
 }
 
+export interface LineageComparisonRow {
+  readonly artist: string;
+  readonly workOrAlbum: string;
+  readonly year: string;
+  readonly bachConnection: string;
+  readonly genre: string;
+}
+
 export interface LineageThread {
   readonly id: string;
   readonly kicker: string;
@@ -33,6 +41,8 @@ export interface LineageThread {
   readonly thesis: string;
   readonly laymanGuide: string;
   readonly steps: readonly LineageStep[];
+  readonly comparisonTable?: readonly LineageComparisonRow[];
+  readonly scholarlyFootnotes?: readonly string[];
 }
 
 export interface ChronologicalComposerEntry {
@@ -679,6 +689,201 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         conceptId: 'node-antiphonal-spatial-orchestra',
         citationId: 'kovacs-2013',
       },
+    ],
+  },
+  {
+    id: 'lineage-bach-modern-legacy',
+    kicker: '6. Barokk -> Modern',
+    title:
+      'Bach szerkezeti öröksége: a barokk ellenponttól a jazzig, a rockig és az elektronikáig',
+    eraSpan: '1720 - 2026',
+    thesis:
+      'Johann Sebastian Bach nem csupán idézhető dallamokat adott a 20 - 21. századi zenének, hanem szerkezeti gondolkodást hagyott örökül: önálló, dallamként mozgó basszusszólamot (a walking bass előfutárát), funkcionális basso continuo harmóniarendszert (a modern jazz-akkordjelölés közvetlen elődjét), kvintkör-szekvenciákat, fúgaszerű ellenpontot és szigorú szabályrendszeren belüli mintavariálást, amely a jazztől a progresszív rockig, a minimalizmusig és a hurokalapú elektronikus zenéig hat.',
+    laymanGuide:
+      'Képzeld el, hogy ugyanaz a láthatatlan zenei motor, amely Bach Passacagliáját és Goldberg-variációit hajtja, háromszáz évvel később is ott lüktet a The Beatles akusztikus gitárja, a Procol Harum orgonája, a jazz-triók sétáló basszusa és a Moog-szintetizátorok hangjai alatt! Ebben a hatásláncban felfedezheted, mit vettek át valóban Bachtól a modern műfajok, és három makacs zenei tévhitet is tisztázunk közben.',
+    steps: [
+      {
+        id: 'bm-bach-structural-engine',
+        order: 1,
+        yearOrPeriod: '1720 - 1750',
+        title:
+          'A barokk szerkezeti gépezet: basso continuo, szekvencia és fúga',
+        roleBadge: 'Szerkezeti alapmodell',
+        scholarlyNote:
+          'Bach érett kötheni és lipcsei műveiben öt olyan szerkezeti elv forrt egységgé, amelyet a 20. századi könnyű- és jazz-zene alapnyelvként használt tovább: a dallamként önállósuló, lépésben haladó kontrapunktikus basszusszólam; a számozott basszus (basso continuo), amelyből a modern jazz-akkordjelölés funkcionális logikája kinőtt; a kvintkör-szekvenciák előrelendítő harmóniamozgása; a fúga és kánon rétegzett szólamvezetése; valamint a szigorú szabálykereten belüli variációs technika (például a Goldberg-variációk 32 ütemes basszusváza).',
+        laymanNote:
+          'Bach titka nem pusztán a szép dallamokban rejlik, hanem a zenei építészetében: nála a mély basszus önálló életet él, a harmóniák logikus lépcsősoron görögnek előre, a játékos variációk pedig kötött szabályok között szabadulnak fel.',
+        composerId: 'bach',
+        workId: 'bach-bwv988',
+        conceptId: 'node-goldberg-canon-architecture',
+        citationId: 'wolff-2000',
+        connectionToNext: {
+          relationBadge: 'Basso continuo -> jazz-akkord és walking bass',
+          bridgeFact:
+            'Kétszáz évvel később a modern jazz zenészei azonnal felismerték Bach kottáiban saját nyelvüket: a kötött harmóniai gerincet, az állandóan mozgó basszusvonalat és az erre épülő szabad improvizáció lehetőségét.',
+        },
+      },
+      {
+        id: 'bm-jazz-bridge',
+        order: 2,
+        yearOrPeriod: '1959 - 1974',
+        title:
+          'A jazz-híd: Jacques Loussier, Swingle Singers és Modern Jazz Quartet',
+        roleBadge: 'Barokk ellenpont és szving',
+        scholarlyNote:
+          'A jazz-zenészek nem nosztalgiából, hanem szerkezeti rokonság miatt fordultak Bachhoz: a barokk motorikus nyolcad- és tizenhatod-lüktetés, a funkcionális kadencialánc és a folyamatos basszusmozgás (walking bass) természetes talajt adott a szvinges rögtönzésnek. Jacques Loussier 1959-es Play Bach triólemezeivel nyitott utat, a The Swingle Singers 1963-as Jazz Sébastien Bach (az Egyesült Államokban Bach\'s Greatest Hits) című a cappella albuma Grammy-díjat nyert, John Lewis és a Modern Jazz Quartet 1974-es Blues on Bach lemeze pedig a fúga-szerkesztést és a blues-improvizációt ötvözte kamarajazz-formában.',
+        laymanNote:
+          'Ha meghallgatsz egy Loussier- vagy Swingle Singers-felvételt, meglepődve veszed észre, hogy alig kell változtatni Bach eredeti hangjain: egy kis szvinggel és sétáló nagybőgővel a háromszáz éves barokk darab azonnal élő jazzként lélegzik.',
+        composerId: 'bach',
+        workId: 'bach-bwv582',
+        conceptId: 'node-fugue-architecture',
+        connectionToNext: {
+          relationBadge: 'Jazz-híd -> 1960-as évek stúdió-popja',
+          bridgeFact:
+            'A jazz-átiratok felszabadító példája és a hatvanas évek stúdióforradalma megnyitotta az utat a brit pop- és rockzenészek előtt, akik már közvetlenül barokk ellenmozgásból, orgonahangzásból és csembaló-színekből építkeztek.',
+        },
+      },
+      {
+        id: 'bm-sixties-pop-rock',
+        order: 3,
+        yearOrPeriod: '1965 - 1969',
+        title:
+          'A hatvanas évek pop-rock fordulata: The Beatles, Procol Harum és Jethro Tull',
+        roleBadge: 'Barokk ellenmozgás a popzenében',
+        scholarlyNote:
+          'A hatvanas évek pop-rock zenéjében a Bach-hatás pontosan megkülönböztethető szinteken jelent meg. Paul McCartney a Blackbird (1968) kétszólamú gitár-ellenmozgását az e-moll lant-szvit (BWV 996) Bourrée tételéből bontotta ki; a Penny Lane (1967) pikolótrombita-szólóját David Mason a 2. Brandenburgi verseny (BWV 1047) hangszínének ihletésére játszotta fel; az All You Need Is Love (1967) fináléja pedig szó szerint idézi az F-dúr 8. invenciót (BWV 779). A Procol Harum 1967-es A Whiter Shade of Pale című dala ezzel szemben nem szó szerinti idézet, hanem eredeti harmóniamenet, amely a barokk ereszkedő lamentó-basszust (BWV 1068 Air) és a Wachet auf korálelőjáték (BWV 645, a BWV 140 kantátából) orgonastílusát idézi meg; a Jethro Tull 1969-es Bourée feldolgozása pedig közvetlenül a BWV 996 tételét ültette át fuvolás jazz-rockba.',
+        laymanNote:
+          'Tudtad, hogy amikor Paul McCartney a Blackbird gyönyörű gitárkíséretét pengeti, valójában Bach egy régi lantdarabjának két egymással szemben mozgó szólamát gondolta tovább? A Procol Harum híres orgonadallama pedig nem másolat, hanem zseniális barokk stílusidézés.',
+        composerId: 'bach',
+        conceptId: 'node-chaconne-vs-passacaglia',
+        connectionToNext: {
+          relationBadge: 'Akusztikus stúdió -> elektronikus polifónia',
+          bridgeFact:
+            '1968-ban a barokk ellenpont átlépte az akusztikus hangszerek határát is: a korai moduláris szintetizátorok és a progresszív rock billentyűsei Bach kristálytiszta többszólamúságával bizonyították be az új elektronikus hangszerek művészi rangját.',
+        },
+      },
+      {
+        id: 'bm-synth-prog-minimalism',
+        order: 4,
+        yearOrPeriod: '1968 - 1982',
+        title: 'Moog-szintetizátor, progresszív rock és minimalizmus',
+        roleBadge: 'Elektronikus és hurokalapú örökség',
+        scholarlyNote:
+          'Wendy Carlos 1968-as Switched-On Bach című albuma Robert Moog moduláris szintetizátorán három Grammy-díjat nyert és a Billboard Top 10-be jutott, bebizonyítva, hogy az elektronikus hangkeltés képes a polifonikus művészi megformálásra. A progresszív rockban az Emerson, Lake & Palmer és a Yes vitte tovább a billentyűs ellenpontot, az Apollo 100 1971-es Joy című slágere a BWV 147 kantáta korálját dolgozta fel, Jon Lord pedig 1982-es Bach onto This című darabjában a BWV 565 toccata gesztusait állította rockzenekari keretbe. Ezzel párhuzamosan Bach szabályvezérelt figurációja és ismétlődő harmóniai motorikája közvetlen inspirációt adott Philip Glass, Steve Reich, a modern hurokalapú (loop) elektronikus zene és a 21. századi posztminimalista újrakomponálás számára.',
+        laymanNote:
+          'Amikor Wendy Carlos 1968-ban Moog-szintetizátoron játszott Bachot, a közönség hirtelen ráébredt, hogy az elektronikus zene nem csak űrhangeffektusokra jó! Bach szabályos, ismétlődő mintázatai pedig a mai minimalista és elektronikus hurokzene ősei is egyben.',
+        composerId: 'bach',
+        workId: 'richter-recomposed',
+        conceptId: 'node-postminimalism-recomposition',
+        citationId: 'fink-2005',
+        connectionToNext: {
+          relationBadge: 'Elektronika -> digitális hangminták és forráskritika',
+          bridgeFact:
+            'A 20. század végétől Bach hangzásai már digitális hangmintaként és rock-riffként is tovább élnek, ezért különösen fontos különválasztani a valódi Bach-hivatkozásokat a popkultúrában elterjedt tévhitektől.',
+        },
+      },
+      {
+        id: 'bm-contemporary-and-myths',
+        order: 5,
+        yearOrPeriod: '1998 - 2026',
+        title: 'Kortárs hangminták és három zenetudományi tévhit tisztázása',
+        roleBadge: 'Kortárs recepció és forráskritika',
+        scholarlyNote:
+          'A kortárs pop-, hiphop- és alternatív rockkultúrában Bach gesztusai közvetlen hangmintaként és stíluselemként térnek vissza: a Sweetbox 1998-as Everything\'s Gonna Be Alright című dala a D-dúr zenekari szvit (BWV 1068) Air tételére épül, a Muse Plug In Baby (2001) gitárriffje pedig a barokk toccata-figuráció drámai ívét idézi meg. A zenetudományi pontosság érdekében azonban három elterjedt tévhitet érdemes tisztázni: a The Toys 1965-ös A Lover\'s Concerto slágerének alapját adó G-dúr menüett (BWV Anh. 114) Hans-Joachim Schulze kutatásai szerint nem Bach, hanem Christian Petzold műve; a d-moll toccata és fúga (BWV 565) bachi szerzőségét Peter Williams 1981 óta megalapozottan vitatja; az 1950-es évek I - vi - IV - V doo-wop fordulata (például a Stand By Me) pedig Tin Pan Alley- és általános diatonikus kadenciahagyomány, nem a Brandenburgi versenyek találmánya.',
+        laymanNote:
+          'Ma is számtalan popdalban és rockriffben találkozhatsz barokk hangmintákkal, de érdemes éles füllel és kritikus szemmel figyelni: néhány „híres Bach-dallamról” a kutatók kiderítették, hogy valójában más szerző írta, a klasszikus ötvenes évekbeli pop-akkordmenet pedig nem közvetlenül Bachtól származik.',
+        composerId: 'bach',
+        conceptId: 'node-canon-quodlibet-french-overture',
+        citationId: 'williams-2001',
+      },
+    ],
+    comparisonTable: [
+      {
+        artist: 'Jacques Loussier Trio',
+        workOrAlbum: 'Play Bach',
+        year: '1959',
+        bachConnection:
+          'Improvizatív jazz-trió átiratok (pl. BWV 147 korál, prelúdiumok és fúgák)',
+        genre: 'Jazz',
+      },
+      {
+        artist: 'The Swingle Singers',
+        workOrAlbum: 'Jazz Sébastien Bach (Bach\'s Greatest Hits)',
+        year: '1963',
+        bachConnection:
+          'A cappella jazz-vokális fúgák és invenciók, szvingelt basszussal',
+        genre: 'Vokális jazz',
+      },
+      {
+        artist: 'The Toys',
+        workOrAlbum: 'A Lover\'s Concerto',
+        year: '1965',
+        bachConnection:
+          'G-dúr menüett (BWV Anh. 114): sokáig Bachnak hitték, valójában Christian Petzold műve!',
+        genre: 'Pop / soul',
+      },
+      {
+        artist: 'Procol Harum',
+        workOrAlbum: 'A Whiter Shade of Pale',
+        year: '1967',
+        bachConnection:
+          'Eredeti harmóniamenet, amely a BWV 1068 Air ereszkedő lamentó-basszusát és a BWV 645 (BWV 140) orgonahangzását idézi meg',
+        genre: 'Pop-rock',
+      },
+      {
+        artist: 'The Beatles',
+        workOrAlbum: 'Blackbird / Penny Lane / All You Need Is Love',
+        year: '1967 - 1968',
+        bachConnection:
+          'BWV 996 e-moll Bourrée ellenmozgása; BWV 1047 pikolótrombita-hangszín; BWV 779 F-dúr invenció idézete',
+        genre: 'Pop-rock',
+      },
+      {
+        artist: 'Wendy Carlos',
+        workOrAlbum: 'Switched-On Bach',
+        year: '1968',
+        bachConnection:
+          'Moog-szintetizátoros Bach-átiratok (3 Grammy, Billboard Top 10), a polifónia elektronikus bizonyítéka',
+        genre: 'Elektronikus',
+      },
+      {
+        artist: 'Jethro Tull',
+        workOrAlbum: 'Bourée (Stand Up)',
+        year: '1969',
+        bachConnection:
+          'Az e-moll lant-szvit (BWV 996) Bourrée tételének fuvolás-jazz-rock feldolgozása',
+        genre: 'Progresszív / jazz-rock',
+      },
+      {
+        artist: 'Apollo 100',
+        workOrAlbum: 'Joy',
+        year: '1971',
+        bachConnection:
+          'A BWV 147 kantáta híres koráljának (Jesu, Joy of Man\'s Desiring) lendületes gitáros-ütős átirata',
+        genre: 'Instrumentális rock',
+      },
+      {
+        artist: 'Modern Jazz Quartet',
+        workOrAlbum: 'Blues on Bach',
+        year: '1974',
+        bachConnection:
+          'John Lewis barokk fúga-szerkesztése és blues-improvizációjának kamarajazz szintézise',
+        genre: 'Kamarajazz',
+      },
+      {
+        artist: 'Jon Lord / Sweetbox / Muse',
+        workOrAlbum:
+          'Bach onto This / Everything\'s Gonna Be Alright / Plug In Baby',
+        year: '1982 - 2001',
+        bachConnection:
+          'A BWV 565 d-moll toccata (vitás szerzőség!) rock-gesztusai és a BWV 1068 Air közvetlen hangmintázása',
+        genre: 'Rock / pop-hiphop / alt-rock',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Christian Petzold és a BWV Anh. 114: A The Toys 1965-ös A Lover\'s Concerto című slágerének dallama Anna Magdalena Bach 1725-ös kottafüzetéből ismert, ezért évszázadokig J. S. Bach művének tartották. Hans-Joachim Schulze zenetudományi forráskutatásai igazolták, hogy a G-dúr menüett valódi szerzője a drezdai orgonista, Christian Petzold.',
+      '2. A BWV 565 szerzőségi vitája: A világhírű d-moll toccata és fúga (BWV 565) legkorábbi fennmaradt kézirata Bach halála után keletkezett, és több stilisztikai sajátossága eltér Bach hiteles orgonaműveitől. Peter Williams 1981 óta tartó zenetudományi vitában vetette fel, hogy a mű más szerzőtől vagy egy korai hegedű-átiratból eredhet.',
+      '3. A doo-wop I - vi - IV - V fordulat és Bach valódi öröksége: Az 1950-es évek popzenéjének jellegzetes I - vi - IV - V (pl. Stand By Me) akkordköre az általános nyugati diatonikus kadencia- és Tin Pan Alley-hagyomány terméke, nem a Brandenburgi versenyek közvetlen találmánya. Bach valódi harmóniai öröksége a funkcionális basso continuo gondolkodás, a kvintkör-szekvencia és az önálló, dallamként vezetett basszusszólam.',
     ],
   },
 ];

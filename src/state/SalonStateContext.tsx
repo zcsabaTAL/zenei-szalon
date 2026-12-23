@@ -232,6 +232,7 @@ export interface SalonStateContextValue {
   readonly openLibrary: (options?: OpenLibraryOptions) => void;
   readonly openSoundLab: () => void;
   readonly externalPauseSignal: number;
+  readonly pauseBackgroundPlayerSignal: number;
   readonly requestPauseBackgroundPlayer: () => void;
 }
 
@@ -1197,6 +1198,7 @@ export function SalonStateProvider({
       openLibrary,
       openSoundLab,
       externalPauseSignal,
+      pauseBackgroundPlayerSignal: externalPauseSignal,
       requestPauseBackgroundPlayer,
     }),
     [

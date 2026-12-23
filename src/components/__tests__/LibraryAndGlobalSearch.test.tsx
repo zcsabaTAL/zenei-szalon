@@ -119,10 +119,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 188 items initially (15 journals + 27 monographs + 104 Wikipedia + 18 IMSLP + 24 MEK OSZK)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(188);
+    // All 199 items initially (15 journals + 27 monographs + 104 Wikipedia + 18 IMSLP + 24 MEK OSZK + 11 videos)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(199);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '188 / 188 forrás',
+      '199 / 199 forrás',
     );
 
     // Shelf: Szakfolyóirat-cikkek (15) with verified DOI / MTO / MTA REAL-J / EBSCO / WorldCat links
@@ -258,6 +258,36 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
     );
 
+    // Shelf: Videótár és archívum (11 live-verified YouTube videos with inline 1-click embed)
+    await user.click(screen.getByTestId('library-shelf-filter-videos'));
+    const videoCards = screen.getAllByTestId('library-card');
+    expect(videoCards).toHaveLength(11);
+    const remenyhezCard = videoCards.find(
+      (c) => c.getAttribute('data-library-id') === 'vid-remenyhez-verbunkos',
+    )!;
+    expect(remenyhezCard).toBeDefined();
+    expect(
+      within(remenyhezCard).getByTestId('library-external-link'),
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=Fu1Qko4tl7c');
+
+    const playInlineBtn = within(remenyhezCard).getByTestId(
+      'library-video-play-btn',
+    );
+    expect(playInlineBtn).toHaveAttribute('aria-expanded', 'false');
+    await user.click(playInlineBtn);
+    expect(playInlineBtn).toHaveAttribute('aria-expanded', 'true');
+    const inlineIframe = within(remenyhezCard).getByTestId(
+      'library-video-iframe',
+    );
+    expect(inlineIframe).toHaveAttribute(
+      'src',
+      expect.stringContaining('https://www.youtube.com/embed/Fu1Qko4tl7c?'),
+    );
+    await user.click(playInlineBtn);
+    expect(
+      within(remenyhezCard).queryByTestId('library-video-iframe'),
+    ).not.toBeInTheDocument();
+
     // Shelf: IMSLP Partitúrák (18)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
     const scoreCards = screen.getAllByTestId('library-card');
@@ -369,5 +399,102 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
         );
       expect(match).toBeDefined();
     }
+  });
+
+  it('Wave 22: Videótár, Hallgatóterem és Portrék beágyazott videója leállítja a háttérben futó fő lejátszót, Bach portréján pedig megjelenik a Hatáslánc gomb', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    // 1. Open Kodály: Galántai táncok in PlayerView and start manual playback
+    const galantaCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'kodaly-galanta');
+    expect(galantaCard).toBeDefined();
+    await user.click(within(galantaCard!).getByTestId('work-card-open-btn'));
+
+    const mainPlayToggle = screen.getByTestId('player-toggle-play-btn');
+    await user.click(mainPlayToggle);
+    expect(mainPlayToggle).toHaveTextContent('Szünet');
+
+    // 2. Open Kézirat és források tab and launch inline video
+    await user.click(screen.getByTestId('player-tab-sources'));
+    const playerVideosSection = screen.getByTestId('player-related-videos');
+    const playerVideoCards = within(playerVideosSection).getAllByTestId(
+      'related-video-card',
+    );
+    expect(playerVideoCards).toHaveLength(5);
+
+    const firstPlayBtn = within(playerVideoCards[0]!).getByTestId(
+      'related-video-play-btn',
+    );
+    await user.click(firstPlayBtn);
+    expect(
+      within(playerVideoCards[0]!).getByTestId('related-video-iframe'),
+    ).toBeInTheDocument();
+    // Background main player automatically paused!
+    expect(screen.getByTestId('player-toggle-play-btn')).toHaveTextContent(
+      'Lejátszás',
+    );
+
+    // 3. Resume main player, navigate to Knowledge Graph -> Composers (Kodály) and play related video there
+    await user.click(screen.getByTestId('player-toggle-play-btn'));
+    expect(screen.getByTestId('player-toggle-play-btn')).toHaveTextContent(
+      'Szünet',
+    );
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
+      'Kodály Zoltán',
+    );
+    expect(screen.getByTestId('mini-player-dock')).toHaveTextContent(
+      'Most szól',
+    );
+    const composerVideos = screen.getByTestId('composer-related-videos');
+    const composerPlayBtns = within(composerVideos).getAllByTestId(
+      'related-video-play-btn',
+    );
+    expect(composerPlayBtns).toHaveLength(5);
+    await user.click(composerPlayBtns[0]!);
+    expect(
+      within(composerVideos).getByTestId('related-video-iframe'),
+    ).toBeInTheDocument();
+    // Mini-player dock should now reflect paused state
+    expect(screen.getByTestId('mini-player-dock')).toHaveTextContent(
+      'Szüneteltetve',
+    );
+
+    // 4. Resume via mini-player, jump to Library Videótár and verify inline play pauses background player too
+    await user.click(screen.getByTestId('mini-player-toggle-btn'));
+    expect(screen.getByTestId('mini-player-dock')).toHaveTextContent(
+      'Most szól',
+    );
+    await user.click(
+      within(composerVideos).getByTestId('related-videos-open-library-btn'),
+    );
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(screen.getAllByTestId('library-card')).toHaveLength(11);
+    const firstLibVideoPlayBtn = screen.getAllByTestId(
+      'library-video-play-btn',
+    )[0]!;
+    await user.click(firstLibVideoPlayBtn);
+    expect(screen.getByTestId('library-video-iframe')).toBeInTheDocument();
+    expect(screen.getByTestId('mini-player-dock')).toHaveTextContent(
+      'Szüneteltetve',
+    );
+
+    // 5. Select Bach in ComposersPillar and verify 1-click jump button to lineage tab
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    const bachRibbonBtn = screen
+      .getAllByTestId('composer-card')
+      .find((btn) => btn.getAttribute('data-composer-id') === 'bach');
+    expect(bachRibbonBtn).toBeDefined();
+    await user.click(bachRibbonBtn!);
+    const bachLineageBtn = screen.getByTestId('composer-bach-lineage-btn');
+    expect(bachLineageBtn).toBeInTheDocument();
+    await user.click(bachLineageBtn);
+    expect(screen.getByTestId('pillar-tab-lineage')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
   });
 });

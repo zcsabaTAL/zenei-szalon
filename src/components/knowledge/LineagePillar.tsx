@@ -172,7 +172,9 @@ export function LineagePillar({
       >
         <div className="lineage-threads-section__top">
           <div className="lineage-threads-section__heading-group">
-            <span className="salon-kicker">5 kurátori hatáslánc</span>
+            <span className="salon-kicker">
+              {LINEAGE_THREADS.length} kurátori hatáslánc
+            </span>
             <h3
               id="lineage-threads-heading"
               className="lineage-threads-section__title"
@@ -444,6 +446,72 @@ export function LineagePillar({
               );
             })}
           </ol>
+
+          {activeThread.comparisonTable &&
+            activeThread.comparisonTable.length > 0 && (
+              <section
+                data-testid="lineage-comparison-table"
+                className="lineage-comparison-block"
+                aria-labelledby="lineage-comparison-heading"
+              >
+                <div className="lineage-comparison-block__header">
+                  <span className="salon-kicker">
+                    Összehasonlító áttekintés
+                  </span>
+                  <h5
+                    id="lineage-comparison-heading"
+                    className="lineage-comparison-block__title"
+                  >
+                    Bach-kapcsolatok a jazzben, a rockban és az elektronikában
+                  </h5>
+                </div>
+                <div className="lineage-comparison-scroll">
+                  <table className="lineage-comparison-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Előadó</th>
+                        <th scope="col">Mű / album</th>
+                        <th scope="col">Év</th>
+                        <th scope="col">Bach-kapcsolat</th>
+                        <th scope="col">Műfaj</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {activeThread.comparisonTable.map((row) => (
+                        <tr key={`${row.artist}-${row.year}`}>
+                          <th scope="row">{row.artist}</th>
+                          <td>{row.workOrAlbum}</td>
+                          <td className="tabular-nums">{row.year}</td>
+                          <td>{row.bachConnection}</td>
+                          <td>{row.genre}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+          {activeThread.scholarlyFootnotes &&
+            activeThread.scholarlyFootnotes.length > 0 && (
+              <aside
+                data-testid="lineage-scholarly-footnotes"
+                className="lineage-footnotes-box"
+                aria-labelledby="lineage-footnotes-heading"
+              >
+                <h5
+                  id="lineage-footnotes-heading"
+                  className="lineage-footnotes-box__title"
+                >
+                  Zenetudományi pontosítások és forráskritikai jegyzetek
+                </h5>
+                <ul className="lineage-footnotes-list">
+                  {activeThread.scholarlyFootnotes.map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
+              </aside>
+            )}
         </article>
       </section>
     </div>

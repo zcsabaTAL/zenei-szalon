@@ -50,6 +50,7 @@ const VALID_LIBRARY_SHELVES: ReadonlySet<string> = new Set<LibraryShelfId>([
   'wikipedia',
   'scores',
   'mek',
+  'videos',
 ]);
 
 const PILLAR_SEGMENT_BY_TAB: Readonly<Record<KnowledgePillarTab, string>> = {

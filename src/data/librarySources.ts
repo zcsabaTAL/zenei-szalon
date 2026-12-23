@@ -1,3 +1,5 @@
+import { buildYoutubeWatchUrl } from '../utils/youtubeLinks';
+import { RELATED_VIDEOS } from './relatedVideos';
 import { LITERATURE_CITATIONS } from './salonKnowledgeGraph';
 
 export type LibraryShelfId =
@@ -6,7 +8,8 @@ export type LibraryShelfId =
   | 'monographs'
   | 'wikipedia'
   | 'scores'
-  | 'mek';
+  | 'mek'
+  | 'videos';
 
 export type LibraryItemShelf = Exclude<LibraryShelfId, 'all'>;
 
@@ -18,7 +21,8 @@ export type LibraryExternalLinkKind =
   | 'wikipedia-hu'
   | 'wikipedia-nl'
   | 'imslp'
-  | 'mek-oszk';
+  | 'mek-oszk'
+  | 'youtube';
 
 export interface LibraryExternalLink {
   readonly label: string;
@@ -36,10 +40,12 @@ export interface LibrarySourceItem {
   readonly formattedCitation?: string;
   readonly summary: string;
   readonly laymanSummary?: string;
+  readonly youtubeVideoId?: string;
   readonly externalLinks: readonly LibraryExternalLink[];
   readonly citationId?: string;
   readonly relatedWorkIds: readonly string[];
   readonly relatedComposerId?: string;
+  readonly relatedComposerIds?: readonly string[];
   readonly relatedPerformerId?: string;
   readonly relatedConceptIds: readonly string[];
 }
@@ -51,6 +57,7 @@ export const LIBRARY_SHELF_LABELS: Readonly<Record<LibraryShelfId, string>> = {
   wikipedia: 'Wikipédia EN/HU',
   scores: 'IMSLP Partitúrák',
   mek: 'MEK OSZK',
+  videos: 'Videótár és archívum',
 };
 
 const JOURNAL_CITATION_IDS = new Set<string>([
@@ -3875,12 +3882,37 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
   },
 ];
 
+export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
+  RELATED_VIDEOS.map((video) => ({
+    id: video.id,
+    shelf: 'videos' as const,
+    categoryBadge: `Videó · ${video.categoryBadge}`,
+    title: video.title,
+    subtitle: `${video.channel} · ${video.durationLabel}`,
+    yearLabel: video.durationLabel,
+    summary: video.description,
+    laymanSummary: video.laymanHint,
+    youtubeVideoId: video.youtubeVideoId,
+    externalLinks: [
+      {
+        label: 'Megnyitás YouTube-on',
+        url: buildYoutubeWatchUrl(video.youtubeVideoId),
+        kind: 'youtube' as const,
+      },
+    ],
+    relatedComposerId: video.relatedComposerIds[0],
+    relatedComposerIds: video.relatedComposerIds,
+    relatedWorkIds: video.relatedWorkIds,
+    relatedConceptIds: video.relatedConceptIds,
+  }));
+
 export const LIBRARY_SOURCES: readonly LibrarySourceItem[] = [
   ...JOURNAL_LIBRARY_ITEMS,
   ...MONOGRAPH_LIBRARY_ITEMS,
   ...WIKIPEDIA_LIBRARY_ITEMS,
   ...IMSLP_SCORE_ITEMS,
   ...MEK_LIBRARY_ITEMS,
+  ...VIDEO_LIBRARY_ITEMS,
 ];
 
 export function getLibraryItemsByShelf(

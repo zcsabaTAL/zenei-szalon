@@ -13,6 +13,7 @@ import {
   LIBRARY_SOURCES,
   MEK_LIBRARY_ITEMS,
   MONOGRAPH_LIBRARY_ITEMS,
+  VIDEO_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   getWorkExternalSources,
 } from '../librarySources';
@@ -801,13 +802,14 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 20 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 27 monographs, 104 Wikipedia, 18 IMSLP scores, 24 MEK OSZK, 46 concepts)', () => {
+  it('validates Wave 22 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 27 monographs, 104 Wikipedia, 18 IMSLP scores, 24 MEK OSZK, 11 videos = 199, 46 concepts)', () => {
     expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(15);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(27);
     expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(104);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(18);
     expect(MEK_LIBRARY_ITEMS).toHaveLength(24);
-    expect(LIBRARY_SOURCES).toHaveLength(188);
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
+    expect(LIBRARY_SOURCES).toHaveLength(199);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -816,7 +818,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/|mek\.oszk\.hu\/)/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11})/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);

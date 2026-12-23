@@ -1,0 +1,202 @@
+import { describe, expect, it } from 'vitest';
+import { VIDEO_LIBRARY_ITEMS } from '../librarySources';
+import {
+  RELATED_VIDEOS,
+  getRelatedVideoById,
+  getRelatedVideosForComposer,
+  getRelatedVideosForWork,
+} from '../relatedVideos';
+import {
+  COMPOSERS,
+  SALON_WORKS,
+  getComposerById,
+  getWorkById,
+} from '../salonCatalog';
+import { KNOWLEDGE_NODES } from '../salonKnowledgeGraph';
+import {
+  buildYoutubeWatchUrl,
+  isValidYoutubeVideoId,
+} from '../../utils/youtubeLinks';
+
+const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
+
+describe('Wave 22: RELATED_VIDEOS integrity (11 live-verified YouTube videos)', () => {
+  it('contains the exact 11 verified YouTube video IDs, channels, and durations', () => {
+    const expected: Record<
+      string,
+      {
+        readonly youtubeVideoId: string;
+        readonly channel: string;
+        readonly durationLabel: string;
+        readonly categoryBadge: string;
+      }
+    > = {
+      'vid-liszt-eszmelet': {
+        youtubeVideoId: 'L224-qCnjH0',
+        channel: 'zeneonpalyazat',
+        durationLabel: '02:46',
+        categoryBadge: 'Kortárs Liszt-feldolgozás',
+      },
+      'vid-kodaly-opera-cafe': {
+        youtubeVideoId: '62b16452CjA',
+        channel: 'Opera Café archív',
+        durationLabel: '25:56',
+        categoryBadge: 'Archív portréműsor',
+      },
+      'vid-kodaly-about-bartok': {
+        youtubeVideoId: 'PbJj7jRLUjk',
+        channel: 'Zoltán Kodály - Topic',
+        durationLabel: '08:39',
+        categoryBadge: 'Archív hangfelvétel',
+      },
+      'vid-kodaly-interview-en': {
+        youtubeVideoId: 'dow-m3BuuNk',
+        channel: 'mrfrederickmusic',
+        durationLabel: '30:05',
+        categoryBadge: 'Archív interjú (EN)',
+      },
+      'vid-kodaly-mindenkie': {
+        youtubeVideoId: '9VuZl8hW0I8',
+        channel: 'Liszt Academy Budapest',
+        durationLabel: '1:24:52',
+        categoryBadge: 'Dokumentumfilm',
+      },
+      'vid-remenyhez-verbunkos': {
+        youtubeVideoId: 'Fu1Qko4tl7c',
+        channel: 'Zixus',
+        durationLabel: '04:06',
+        categoryBadge: 'Kortárs verbunkos',
+      },
+      'vid-bartok-opera-cafe': {
+        youtubeVideoId: 'H_dyUwHTfog',
+        channel: 'Opera Café archív',
+        durationLabel: '05:49',
+        categoryBadge: 'Portréfilm',
+      },
+      'vid-bartok-elete': {
+        youtubeVideoId: 'JLNSEckOFFE',
+        channel: 'Opera Café archív',
+        durationLabel: '04:03',
+        categoryBadge: 'Életrajzi kisfilm',
+      },
+      'vid-balett-tortenete-hu': {
+        youtubeVideoId: 'pOzAqzrJF5c',
+        channel: 'Opera Café archív',
+        durationLabel: '02:57',
+        categoryBadge: 'Magyar balett-történet',
+      },
+      'vid-hattyuk-tava': {
+        youtubeVideoId: 'FB1v00hMgYs',
+        channel: 'Opera Café archív',
+        durationLabel: '01:31',
+        categoryBadge: 'Balett-történet',
+      },
+      'vid-becsi-klasszika': {
+        youtubeVideoId: 'Bk6qthLVs5k',
+        channel: 'Opera Café archív',
+        durationLabel: '05:10',
+        categoryBadge: 'Koncertmagazin',
+      },
+    };
+
+    expect(RELATED_VIDEOS).toHaveLength(11);
+
+    const seenIds = new Set<string>();
+    const seenYoutubeIds = new Set<string>();
+
+    for (const video of RELATED_VIDEOS) {
+      expect(seenIds.has(video.id)).toBe(false);
+      seenIds.add(video.id);
+
+      expect(seenYoutubeIds.has(video.youtubeVideoId)).toBe(false);
+      seenYoutubeIds.add(video.youtubeVideoId);
+
+      const spec = expected[video.id];
+      expect(spec).toBeDefined();
+      expect(video.youtubeVideoId).toBe(spec?.youtubeVideoId);
+      expect(video.channel).toBe(spec?.channel);
+      expect(video.durationLabel).toBe(spec?.durationLabel);
+      expect(video.categoryBadge).toBe(spec?.categoryBadge);
+      expect(isValidYoutubeVideoId(video.youtubeVideoId)).toBe(true);
+      expect(video.description.length).toBeGreaterThan(30);
+      expect(video.laymanHint.length).toBeGreaterThan(25);
+      expect(getRelatedVideoById(video.id)).toBe(video);
+    }
+  });
+
+  it('maintains 100% referential integrity against COMPOSERS, SALON_WORKS, KNOWLEDGE_NODES, and VIDEO_LIBRARY_ITEMS', () => {
+    const composerIds = new Set(COMPOSERS.map((c) => c.id));
+    const workIds = new Set(SALON_WORKS.map((w) => w.id));
+    const conceptIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
+
+    for (const video of RELATED_VIDEOS) {
+      expect(video.relatedComposerIds.length).toBeGreaterThanOrEqual(1);
+      expect(video.relatedWorkIds.length).toBeGreaterThanOrEqual(1);
+      expect(video.relatedConceptIds.length).toBeGreaterThanOrEqual(1);
+
+      for (const composerId of video.relatedComposerIds) {
+        expect(composerIds.has(composerId)).toBe(true);
+        expect(getComposerById(composerId)).toBeDefined();
+      }
+      for (const workId of video.relatedWorkIds) {
+        expect(workIds.has(workId)).toBe(true);
+        expect(getWorkById(workId)).toBeDefined();
+      }
+      for (const conceptId of video.relatedConceptIds) {
+        expect(conceptIds.has(conceptId)).toBe(true);
+      }
+    }
+
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
+    for (const video of RELATED_VIDEOS) {
+      const libItem = VIDEO_LIBRARY_ITEMS.find((item) => item.id === video.id);
+      expect(libItem).toBeDefined();
+      expect(libItem?.shelf).toBe('videos');
+      expect(libItem?.youtubeVideoId).toBe(video.youtubeVideoId);
+      expect(libItem?.externalLinks[0]?.url).toBe(
+        buildYoutubeWatchUrl(video.youtubeVideoId),
+      );
+    }
+  });
+
+  it('resolves work and composer lookup helpers accurately', () => {
+    expect(
+      getRelatedVideosForWork('kodaly-galanta').map((v) => v.id),
+    ).toEqual([
+      'vid-kodaly-opera-cafe',
+      'vid-kodaly-about-bartok',
+      'vid-kodaly-interview-en',
+      'vid-kodaly-mindenkie',
+      'vid-remenyhez-verbunkos',
+    ]);
+    expect(
+      getRelatedVideosForWork('bartok-sz106').map((v) => v.id),
+    ).toEqual([
+      'vid-kodaly-about-bartok',
+      'vid-bartok-opera-cafe',
+      'vid-bartok-elete',
+    ]);
+    expect(
+      getRelatedVideosForComposer('tchaikovsky').map((v) => v.id),
+    ).toEqual(['vid-balett-tortenete-hu', 'vid-hattyuk-tava']);
+    expect(getRelatedVideosForComposer('haydn').map((v) => v.id)).toEqual([
+      'vid-becsi-klasszika',
+    ]);
+    expect(getRelatedVideosForComposer('mozart').map((v) => v.id)).toEqual([
+      'vid-becsi-klasszika',
+    ]);
+    expect(getRelatedVideosForComposer('beethoven').map((v) => v.id)).toEqual([
+      'vid-becsi-klasszika',
+    ]);
+    expect(getRelatedVideosForComposer('liszt').map((v) => v.id)).toEqual([
+      'vid-liszt-eszmelet',
+    ]);
+    expect(getRelatedVideosForWork('non-existent-work')).toEqual([]);
+  });
+
+  it('contains zero em-dashes or en-dashes across all related video records', () => {
+    expect(FORBIDDEN_DASH_PATTERN.test(JSON.stringify(RELATED_VIDEOS))).toBe(
+      false,
+    );
+  });
+});

@@ -103,7 +103,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       'true',
     );
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '24 / 188 forrás',
+      '24 / 199 forrás',
     );
     const shareBtn = screen.getByTestId('library-share-link-btn');
     expect(shareBtn).toBeInTheDocument();
@@ -243,5 +243,51 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
     expect(writeText.mock.calls[0]?.[0]).toContain(
       '#/hataslanc/lineage-hungarian-arc',
     );
+  });
+
+  it('a #/hataslanc/lineage-bach-modern-legacy link közvetlenül a 6. Bach hatásláncot nyitja meg az összehasonlító táblázattal és forráskritikai jegyzetekkel', () => {
+    window.history.replaceState(
+      null,
+      '',
+      '#/hataslanc/lineage-bach-modern-legacy',
+    );
+
+    render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
+
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-lineage')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+
+    const detail = screen.getByTestId('lineage-thread-detail');
+    expect(detail).toHaveAttribute(
+      'data-thread-id',
+      'lineage-bach-modern-legacy',
+    );
+    expect(detail).toHaveTextContent(
+      'Bach szerkezeti öröksége: a barokk ellenponttól a jazzig, a rockig és az elektronikáig',
+    );
+    expect(document.title).toBe(
+      'Bach szerkezeti öröksége: a barokk ellenponttól a jazzig, a rockig és az elektronikáig | Zenei Szalon',
+    );
+
+    const comparisonBlock = screen.getByTestId('lineage-comparison-table');
+    expect(
+      comparisonBlock.querySelectorAll('table.lineage-comparison-table tbody tr'),
+    ).toHaveLength(10);
+    expect(comparisonBlock).toHaveTextContent('The Beatles');
+    expect(comparisonBlock).toHaveTextContent('Switched-On Bach');
+
+    const footnotesBox = screen.getByTestId('lineage-scholarly-footnotes');
+    expect(
+      footnotesBox.querySelectorAll('ul.lineage-footnotes-list li'),
+    ).toHaveLength(3);
+
+    const timeline = screen.getByTestId('composer-chronology-timeline');
+    const bachChip = within(timeline)
+      .getAllByTestId('chronology-composer-chip')
+      .find((chip) => chip.getAttribute('data-composer-id') === 'bach');
+    expect(bachChip).toHaveAttribute('data-in-active-thread', 'true');
   });
 });

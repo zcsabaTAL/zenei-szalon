@@ -244,6 +244,34 @@ describe('Wave 6: globalSearch ékezetfüggetlen többkategóriás kereső', () 
     ).toContain('node-postminimalism-recomposition');
   });
 
+  it('Wave 22: megtalálja a kapcsolódó YouTube videókat a Videótár és archívum polcon (Reményhez+, Kodály Mindenkié, Eszmélet)', () => {
+    const remenyhezRes = searchSalonGlobal('Reményhez+');
+    const remenyhezLib =
+      remenyhezRes.groups.find((g) => g.category === 'library')?.items ?? [];
+    const remenyhezItem = remenyhezLib.find(
+      (i) => i.targetId === 'vid-remenyhez-verbunkos',
+    );
+    expect(remenyhezItem).toBeDefined();
+    expect(remenyhezItem?.libraryShelf).toBe('videos');
+    expect(remenyhezItem?.badge).toBe('Videótár és archívum');
+
+    const mindenkieRes = searchSalonGlobal('Kodály Mindenkié');
+    const mindenkieLib =
+      mindenkieRes.groups.find((g) => g.category === 'library')?.items ?? [];
+    const mindenkieItem = mindenkieLib.find(
+      (i) => i.targetId === 'vid-kodaly-mindenkie',
+    );
+    expect(mindenkieItem).toBeDefined();
+    expect(mindenkieItem?.libraryShelf).toBe('videos');
+
+    const eszmeletRes = searchSalonGlobal('Eszmélet');
+    const eszmeletLib =
+      eszmeletRes.groups.find((g) => g.category === 'library')?.items ?? [];
+    expect(eszmeletLib.some((i) => i.targetId === 'vid-liszt-eszmelet')).toBe(
+      true,
+    );
+  });
+
   it('nem létező kifejezésre 0 találatot ad vissza', () => {
     const res = searchSalonGlobal('nemletezokifejezes999');
     expect(res.totalCount).toBe(0);
