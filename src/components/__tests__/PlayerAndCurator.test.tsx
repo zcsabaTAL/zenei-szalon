@@ -977,4 +977,119 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       screen.getByTestId('youtube-advanced-tools-panel'),
     ).toBeInTheDocument();
   });
+
+  it('Wave 21A: megjeleníti az Interpretációs boncasztal tempó- és aránytérképet, megnyitja a mm:ss táblát, és 1 kattintással pontos tételkezdetre vált másik felvételen is', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+
+    // 1. Multi-section work with 2 recordings: Mahler Sym 5
+    await openWorkCard(user, 'mahler-sym5');
+    await user.click(screen.getByTestId('player-tab-ab'));
+
+    const chart = screen.getByTestId('interpretation-proportion-chart');
+    expect(chart).toBeInTheDocument();
+    expect(chart).toHaveTextContent('Tempó- és aránytérkép');
+
+    const rows = within(chart).getAllByTestId('proportion-recording-row');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveAttribute('data-recording-id', 'mahler-sym5-orozco');
+    expect(rows[0]).toHaveAttribute('data-active', 'true');
+    expect(rows[1]).toHaveAttribute('data-recording-id', 'mahler-sym5-rattle');
+    expect(rows[1]).toHaveAttribute('data-active', 'false');
+
+    // Opening applause spacer rendered for Orozco-Estrada (33s), not for Rattle (0s)
+    expect(
+      within(rows[0]!).getByTestId('proportion-opening-offset'),
+    ).toHaveAttribute('title', 'Nyitó taps / hangolás: 00:33');
+    expect(
+      within(rows[1]!).queryByTestId('proportion-opening-offset'),
+    ).not.toBeInTheDocument();
+
+    // Highlight strip shows IV. Adagietto tempo divergence (+11%, +01:01)
+    const divergences = within(chart).getByTestId('proportion-divergences');
+    expect(divergences).toHaveTextContent('Legnagyobb tempóeltérések');
+    expect(divergences).toHaveTextContent('IV. Adagietto');
+    expect(divergences).toHaveTextContent('+11%');
+    expect(divergences).toHaveTextContent('+01:01');
+
+    // Tabular breakdown starts collapsed and expands on click
+    const tableToggle = within(chart).getByTestId('proportion-table-toggle');
+    expect(tableToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      within(chart).queryByTestId('proportion-table'),
+    ).not.toBeInTheDocument();
+
+    await user.click(tableToggle);
+    expect(tableToggle).toHaveAttribute('aria-expanded', 'true');
+    const table = within(chart).getByTestId('proportion-table');
+    expect(table).toHaveTextContent('10:34');
+    expect(table).toHaveTextContent('09:33');
+
+    await user.click(tableToggle);
+    expect(tableToggle).toHaveAttribute('aria-expanded', 'false');
+
+    // Clicking Rattle's IV. Adagietto segment switches recording AND seeks directly to exact startSec (2673s -> 44:33)
+    const rattleAdagiettoSegment = within(rows[1]!)
+      .getAllByTestId('proportion-segment')
+      .find((seg) => seg.getAttribute('data-section-id') === 'mahler5-mvt4');
+    expect(rattleAdagiettoSegment).toBeDefined();
+    await user.click(rattleAdagiettoSegment!);
+
+    expect(rows[1]).toHaveAttribute('data-active', 'true');
+    expect(rows[0]).toHaveAttribute('data-active', 'false');
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '44:33',
+    );
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'IV. Adagietto',
+    );
+    expect(screen.getByTestId('structure-sync-indicator')).toHaveTextContent(
+      'Sir Simon Rattle',
+    );
+    expect(screen.getByTestId('structure-sync-indicator')).toHaveTextContent(
+      '44:33',
+    );
+
+    // Clicking another segment on the already-active recording seeks directly to its startSec (mvt2 = 784s -> 13:04)
+    const rattleMvt2Segment = within(rows[1]!)
+      .getAllByTestId('proportion-segment')
+      .find((seg) => seg.getAttribute('data-section-id') === 'mahler5-mvt2');
+    expect(rattleMvt2Segment).toBeDefined();
+    await user.click(rattleMvt2Segment!);
+    expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+      '13:04',
+    );
+    expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+      'II. Stürmisch bewegt',
+    );
+
+    // 2. Single-section multi-recording work: Kodály Galántai táncok
+    await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+    await openWorkCard(user, 'kodaly-galanta');
+    expect(screen.getByTestId('player-tab-ab')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    const galantaChart = screen.getByTestId('interpretation-proportion-chart');
+    expect(
+      within(galantaChart).getAllByTestId('proportion-recording-row'),
+    ).toHaveLength(2);
+    expect(
+      within(galantaChart).getByTestId('proportion-divergences'),
+    ).toHaveTextContent('+06:39');
+    expect(
+      within(galantaChart).queryByTestId('proportion-table-toggle'),
+    ).not.toBeInTheDocument();
+
+    // 3. Single-recording work: Dubrovay Hommage a Fellini hides the chart
+    await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+    await openWorkCard(user, 'dubrovay-fellini');
+    await user.click(screen.getByTestId('player-tab-ab'));
+    expect(
+      screen.queryByTestId('interpretation-proportion-chart'),
+    ).not.toBeInTheDocument();
+  });
 });

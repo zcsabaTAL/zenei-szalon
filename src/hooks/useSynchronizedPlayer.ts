@@ -55,6 +55,10 @@ export interface UseSynchronizedPlayerResult {
   readonly seekTo: (targetSec: number) => void;
   readonly seekToSection: (sectionId: string) => void;
   readonly switchRecording: (recordingId: string) => void;
+  readonly switchRecordingToSection: (
+    recordingId: string,
+    sectionId: string,
+  ) => void;
   readonly switchToManualSyncMode: () => void;
   readonly returnToEmbeddedMode: () => void;
   readonly resumePlayback: () => void;
@@ -541,6 +545,49 @@ export function useSynchronizedPlayer(
     [activeRecording, resolvedRecordings, selectRecording, work.formalSections],
   );
 
+  const switchRecordingToSection = useCallback(
+    (recordingId: string, sectionId: string) => {
+      if (recordingId === activeRecording.id) {
+        seekToSection(sectionId);
+        setLastStructureSyncMessage(null);
+        return;
+      }
+
+      const nextRecording = resolvedRecordings.find(
+        (rec) => rec.id === recordingId,
+      );
+      if (!nextRecording) {
+        return;
+      }
+
+      const targetSec = getSectionSeekTargetSec(nextRecording, sectionId) ?? 0;
+      const targetSection = work.formalSections.find(
+        (section) => section.id === sectionId,
+      );
+      const sectionLabel =
+        targetSection?.title ?? work.formalSections[0]?.title ?? 'Aktív szakasz';
+
+      setLastStructureSyncMessage(
+        `Átváltva: ${nextRecording.performerSummary} · ${sectionLabel} (${formatTime(targetSec, { padMinutes: true })})`,
+      );
+
+      pendingSwitchSeekRef.current = {
+        recordingId: nextRecording.id,
+        seekSec: targetSec,
+        autoplay: snapshotRef.current.isPlaying,
+      };
+      setResumeCandidate(null);
+      selectRecording(nextRecording.id);
+    },
+    [
+      activeRecording.id,
+      resolvedRecordings,
+      seekToSection,
+      selectRecording,
+      work.formalSections,
+    ],
+  );
+
   const switchToManualSyncMode = useCallback(() => {
     controller?.enterManualSyncMode();
   }, [controller]);
@@ -714,6 +761,7 @@ export function useSynchronizedPlayer(
     seekTo,
     seekToSection,
     switchRecording,
+    switchRecordingToSection,
     switchToManualSyncMode,
     returnToEmbeddedMode,
     resumePlayback,

@@ -83,7 +83,8 @@ export type KnowledgePillarTab =
   | 'composers'
   | 'concepts'
   | 'performers'
-  | 'literature';
+  | 'literature'
+  | 'lineage';
 
 export interface KnowledgeFocus {
   readonly pillarTab: KnowledgePillarTab;

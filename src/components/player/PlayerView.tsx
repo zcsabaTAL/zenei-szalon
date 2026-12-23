@@ -287,6 +287,7 @@ export function PlayerView({
     seekTo,
     seekToSection,
     switchRecording,
+    switchRecordingToSection,
     switchToManualSyncMode,
     returnToEmbeddedMode,
     resumePlayback,
@@ -668,10 +669,12 @@ export function PlayerView({
                 work={work}
                 recordings={resolvedRecordings}
                 activeRecordingId={activeRecording.id}
+                activeSectionId={sectionSync.activeSection?.id ?? null}
                 structureSyncMessage={structureSyncMessage}
                 showLaymanLayer={state.showLaymanLayer}
                 isRecordingListened={isRecordingListened}
                 onSwitchRecording={switchRecording}
+                onJumpToRecordingSection={switchRecordingToSection}
                 onToggleRecordingListened={(recordingId) =>
                   toggleRecordingListened(recordingId, work.id)
                 }

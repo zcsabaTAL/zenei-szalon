@@ -103,7 +103,7 @@ describe('salonRouter: Wave 19 hash-based SPA deeplink parser and formatter', ()
     );
   });
 
-  it('parses, round-trips, and validates all four knowledge-graph pillar routes', () => {
+  it('parses, round-trips, and validates all five knowledge-graph pillar routes including #/hataslanc', () => {
     const routes: readonly SalonRoute[] = [
       {
         view: 'knowledge-graph',
@@ -125,12 +125,25 @@ describe('salonRouter: Wave 19 hash-based SPA deeplink parser and formatter', ()
         pillarTab: 'literature',
         entityId: 'fink-2005',
       },
+      {
+        view: 'knowledge-graph',
+        pillarTab: 'lineage',
+        entityId: 'lineage-hungarian-arc',
+      },
     ];
 
     for (const route of routes) {
       const hash = formatSalonHash(route);
       expect(parseSalonHash(hash)).toEqual(route);
     }
+
+    expect(
+      formatSalonHash({
+        view: 'knowledge-graph',
+        pillarTab: 'lineage',
+        entityId: 'lineage-master-pupil',
+      }),
+    ).toBe('#/hataslanc/lineage-master-pupil');
 
     // Invalid entityId falls back safely to entityId: null
     expect(parseSalonHash('#/eloado/nem-letezo-eloado')).toEqual({
@@ -141,6 +154,16 @@ describe('salonRouter: Wave 19 hash-based SPA deeplink parser and formatter', ()
     expect(parseSalonHash('#/zeneszerzo')).toEqual({
       view: 'knowledge-graph',
       pillarTab: 'composers',
+      entityId: null,
+    });
+    expect(parseSalonHash('#/hataslanc')).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: null,
+    });
+    expect(parseSalonHash('#/hataslanc/nem-letezo-lanc')).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
       entityId: null,
     });
   });
@@ -223,6 +246,22 @@ describe('salonRouter: Wave 19 hash-based SPA deeplink parser and formatter', ()
         entityId: null,
       }),
     ).toBe('Zeneszerzők | Zenei Szalon');
+
+    expect(
+      formatSalonDocumentTitle({
+        view: 'knowledge-graph',
+        pillarTab: 'lineage',
+        entityId: 'lineage-hungarian-arc',
+      }),
+    ).toBe('A magyar zenetörténeti ív és a Zeneakadémia öröksége | Zenei Szalon');
+
+    expect(
+      formatSalonDocumentTitle({
+        view: 'knowledge-graph',
+        pillarTab: 'lineage',
+        entityId: null,
+      }),
+    ).toBe('Idővonal és hatásláncok | Zenei Szalon');
 
     expect(
       formatSalonDocumentTitle({

@@ -565,6 +565,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const conceptsTab = screen.getByTestId('pillar-tab-concepts');
     const performersTab = screen.getByTestId('pillar-tab-performers');
     const literatureTab = screen.getByTestId('pillar-tab-literature');
+    const lineageTab = screen.getByTestId('pillar-tab-lineage');
 
     composersTab.focus();
     expect(composersTab).toHaveFocus();
@@ -574,6 +575,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(conceptsTab).toHaveFocus();
 
     await user.keyboard('{End}');
+    expect(lineageTab).toHaveAttribute('aria-selected', 'true');
+    expect(lineageTab).toHaveFocus();
+
+    await user.keyboard('{ArrowLeft}');
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     expect(literatureTab).toHaveFocus();
 
@@ -778,6 +783,9 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     await user.click(screen.getByTestId('pillar-tab-literature'));
     expect(usageCue).toHaveTextContent('szakirodalmi kártyák');
+
+    await user.click(screen.getByTestId('pillar-tab-lineage'));
+    expect(usageCue).toHaveTextContent('hatásláncot');
   });
 
   it('Wave 6: teljes szélességű felső választósáv, 28 zenei fogalom inline szűrővel, előadói szerepkör-szűrő és Könyvtár gomb', async () => {
@@ -1057,5 +1065,90 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(
       within(performerPanel).getByTestId('portrait-fallback'),
     ).toHaveTextContent('VF');
+  });
+
+  it('Wave 21 (WP21-B): az 5. pillér (Idővonal és hatásláncok) 22 időrendi zeneszerzőt, 5 hatásláncot, közérthető réteget és 1 kattintásos kereszt-navigációt nyújt', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    const lineageTab = screen.getByTestId('pillar-tab-lineage');
+    expect(lineageTab).toHaveTextContent('Idővonal és hatásláncok');
+    expect(lineageTab).toHaveTextContent('5');
+
+    await user.click(lineageTab);
+    expect(lineageTab).toHaveAttribute('aria-selected', 'true');
+
+    // Chronological timeline renders all 22 composers from Corelli (1653) to Max Richter (1966)
+    const timeline = screen.getByTestId('composer-chronology-timeline');
+    const chips = within(timeline).getAllByTestId('chronology-composer-chip');
+    expect(chips).toHaveLength(22);
+    expect(chips[0]).toHaveAttribute('data-composer-id', 'corelli');
+    expect(chips[0]).toHaveTextContent('1653 - 1713');
+    expect(chips[21]).toHaveAttribute('data-composer-id', 'max-richter');
+    expect(chips[21]).toHaveTextContent('szül. 1966');
+
+    // Default thread is lineage-master-pupil -> Liszt is highlighted, Corelli is not
+    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(5);
+    const lisztChip = chips.find(
+      (chip) => chip.getAttribute('data-composer-id') === 'liszt',
+    );
+    expect(lisztChip).toHaveAttribute('data-in-active-thread', 'true');
+    expect(chips[0]).toHaveAttribute('data-in-active-thread', 'false');
+
+    // Switch to thread 4 (lineage-pastorale-festive) -> Corelli lights up on the timeline!
+    const pastoralePill = screen
+      .getAllByTestId('lineage-thread-pill')
+      .find(
+        (pill) =>
+          pill.getAttribute('data-thread-id') === 'lineage-pastorale-festive',
+      )!;
+    await user.click(pastoralePill);
+    expect(pastoralePill).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('lineage-thread-detail')).toHaveTextContent(
+      'A pásztorzene és az ünnepi polifónia évszázadai',
+    );
+    expect(
+      within(timeline).getAllByTestId('chronology-composer-chip')[0],
+    ).toHaveAttribute('data-in-active-thread', 'true');
+
+    // Steps and bridge connectors render cleanly
+    const stepCards = screen.getAllByTestId('lineage-step-card');
+    expect(stepCards).toHaveLength(6);
+    expect(screen.getAllByTestId('lineage-bridge')).toHaveLength(5);
+
+    // Enable layman layer via ProfileMenu -> shows thread layman-callout + step layman notes
+    await user.click(screen.getByTestId('profile-menu-trigger'));
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
+    expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
+    expect(screen.getAllByTestId('lineage-step-layman')).toHaveLength(6);
+
+    // Clicking a timeline composer chip opens their biography in ComposersPillar
+    await user.click(
+      within(timeline).getAllByTestId('chronology-composer-chip')[0]!,
+    );
+    expect(screen.getByTestId('pillar-tab-composers')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
+      'Arcangelo Corelli',
+    );
+
+    // Return to Lineage pillar and test 1-click work jump from step card
+    await user.click(screen.getByTestId('pillar-tab-lineage'));
+    const arrauWorkBtn = screen
+      .getAllByTestId('lineage-open-work-btn')
+      .find((btn) => btn.getAttribute('data-work-id') === 'liszt-sonata-bminor')!;
+    expect(arrauWorkBtn).toBeDefined();
+    await user.click(arrauWorkBtn);
+    expect(screen.getByTestId('player-view')).toHaveAttribute(
+      'data-visible',
+      'true',
+    );
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+      'h-moll zongoraszonáta',
+    );
   });
 });

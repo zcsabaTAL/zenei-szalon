@@ -2,11 +2,13 @@ import { useRef, type KeyboardEvent } from 'react';
 import {
   BookMarked,
   Compass,
+  GitBranch,
   Headphones,
   Network,
   User,
   Users,
 } from 'lucide-react';
+import { LINEAGE_THREADS } from '../../data/lineageThreads';
 import {
   COMPOSERS,
   PERFORMERS,
@@ -23,6 +25,7 @@ import {
 } from '../../state/SalonStateContext';
 import { ComposersPillar } from './ComposersPillar';
 import { ConceptsPillar } from './ConceptsPillar';
+import { LineagePillar } from './LineagePillar';
 import { LiteraturePillar } from './LiteraturePillar';
 import { PerformersPillar } from './PerformersPillar';
 
@@ -58,6 +61,12 @@ const PILLAR_TABS: readonly PillarTabDefinition[] = [
     label: 'Szakirodalom és források',
     count: LITERATURE_CITATIONS.length,
   },
+  {
+    id: 'lineage',
+    testId: 'pillar-tab-lineage',
+    label: 'Idővonal és hatásláncok',
+    count: LINEAGE_THREADS.length,
+  },
 ];
 
 const KNOWLEDGE_USAGE_CUES: Readonly<Record<KnowledgePillarTab, string>> = {
@@ -69,6 +78,8 @@ const KNOWLEDGE_USAGE_CUES: Readonly<Record<KnowledgePillarTab, string>> = {
     'Szűrd szerepkör szerint vagy válassz egy karmestert, előadót a fenti portrésávból a pályakép és a felvételek elindításához.',
   literature:
     'Szűkítsd a listát művek szerint, kattints a szakirodalmi kártyák alatti gombokra, vagy nyisd meg a teljes Könyvtárat a Wikipédia-szócikkekkel és IMSLP partitúrákkal.',
+  lineage:
+    'Böngészd időrendben a 22 zeneszerzőt, majd válassz egy kurátori hatásláncot: az érintett mesterek felragyognak az idővonalon, minden állomásról pedig egyetlen kattintással továbbléphetsz a műhöz, portréhoz vagy forráshoz.',
 };
 
 function renderTabIcon(tabId: KnowledgePillarTab) {
@@ -81,6 +92,8 @@ function renderTabIcon(tabId: KnowledgePillarTab) {
       return <Users size={18} aria-hidden="true" />;
     case 'literature':
       return <BookMarked size={18} aria-hidden="true" />;
+    case 'lineage':
+      return <GitBranch size={18} aria-hidden="true" />;
   }
 }
 
@@ -111,6 +124,8 @@ export function KnowledgeGraphView() {
     selectedWork?.recordings[0]?.performerIds[0] ??
     PERFORMERS[0]?.id ??
     'reitze-smits';
+  const defaultLineageId =
+    LINEAGE_THREADS[0]?.id ?? 'lineage-master-pupil';
 
   const resolvedComposerId =
     activeTab === 'composers' &&
@@ -140,6 +155,13 @@ export function KnowledgeGraphView() {
       ? focusedEntityId
       : null;
 
+  const resolvedLineageId =
+    activeTab === 'lineage' &&
+    focusedEntityId &&
+    LINEAGE_THREADS.some((thread) => thread.id === focusedEntityId)
+      ? focusedEntityId
+      : defaultLineageId;
+
   const handleSelectTab = (tabId: KnowledgePillarTab) => {
     if (tabId === 'literature') {
       openKnowledgeGraph({ pillarTab: tabId, entityId: '' });
@@ -150,7 +172,9 @@ export function KnowledgeGraphView() {
         ? defaultComposerId
         : tabId === 'concepts'
           ? defaultConceptId
-          : defaultPerformerId;
+          : tabId === 'performers'
+            ? defaultPerformerId
+            : defaultLineageId;
     openKnowledgeGraph({ pillarTab: tabId, entityId: nextDefaultId });
   };
 
@@ -190,15 +214,15 @@ export function KnowledgeGraphView() {
       <header className="knowledge-view__header">
         <div className="knowledge-view__intro">
           <span className="salon-kicker">
-            Négy pilléres zenetudományi tudástér
+            Öt pilléres zenetudományi tudástér
           </span>
           <h2 id="knowledge-view-heading" className="knowledge-view__title">
             Tudásgráf és Szakirodalom
           </h2>
           <p className="knowledge-view__lead">
-            Zeneszerzői portrék, formai-harmóniai fogalmak, előadói iskolák és
-            ellenőrzött zenetudományi források kétirányú kapcsolatban a
-            Hallgatóteremmel.
+            Zeneszerzői portrék, formai-harmóniai fogalmak, előadói iskolák,
+            ellenőrzött források és zenetörténeti hatásláncok kétirányú
+            kapcsolatban a Hallgatóteremmel.
           </p>
         </div>
 
@@ -360,6 +384,44 @@ export function KnowledgeGraphView() {
               })
             }
             onOpenLibrary={() => openLibrary()}
+          />
+        )}
+
+        {activeTab === 'lineage' && (
+          <LineagePillar
+            activeThreadId={resolvedLineageId}
+            showLaymanLayer={state.showLaymanLayer}
+            onSelectThread={(threadId) =>
+              openKnowledgeGraph({
+                pillarTab: 'lineage',
+                entityId: threadId,
+              })
+            }
+            onOpenComposer={(composerId) =>
+              openKnowledgeGraph({
+                pillarTab: 'composers',
+                entityId: composerId,
+              })
+            }
+            onOpenPerformer={(performerId) =>
+              openKnowledgeGraph({
+                pillarTab: 'performers',
+                entityId: performerId,
+              })
+            }
+            onOpenWork={(workId) => openWorkInPlayer(workId)}
+            onOpenConcept={(conceptId) =>
+              openKnowledgeGraph({
+                pillarTab: 'concepts',
+                entityId: conceptId,
+              })
+            }
+            onOpenCitation={(citationId) =>
+              openKnowledgeGraph({
+                pillarTab: 'literature',
+                entityId: citationId,
+              })
+            }
           />
         )}
       </div>

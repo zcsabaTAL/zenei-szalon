@@ -1,5 +1,9 @@
 import { LIBRARY_SOURCES, type LibraryShelfId } from '../data/librarySources';
 import {
+  LINEAGE_THREADS,
+  getLineageThreadById,
+} from '../data/lineageThreads';
+import {
   COMPOSERS,
   PERFORMERS,
   getComposerById,
@@ -53,6 +57,7 @@ const PILLAR_SEGMENT_BY_TAB: Readonly<Record<KnowledgePillarTab, string>> = {
   performers: 'eloado',
   concepts: 'fogalom',
   literature: 'szakirodalom',
+  lineage: 'hataslanc',
 };
 
 const PILLAR_DEFAULT_TITLE: Readonly<Record<KnowledgePillarTab, string>> = {
@@ -60,6 +65,7 @@ const PILLAR_DEFAULT_TITLE: Readonly<Record<KnowledgePillarTab, string>> = {
   performers: 'Karmesterek és előadók',
   concepts: 'Zenei fogalmak és formák',
   literature: 'Szakirodalom és források',
+  lineage: 'Idővonal és hatásláncok',
 };
 
 function safeDecodeSegment(segment: string): string {
@@ -222,6 +228,18 @@ export function parseSalonHash(rawHash: string): SalonRoute | null {
       };
     }
 
+    case 'hataslanc': {
+      const validId =
+        second && LINEAGE_THREADS.some((thread) => thread.id === second)
+          ? second
+          : null;
+      return {
+        view: 'knowledge-graph',
+        pillarTab: 'lineage',
+        entityId: validId,
+      };
+    }
+
     case 'konyvtar': {
       const rawShelf = params.get('polc')?.trim() ?? '';
       const shelf: LibraryShelfId = VALID_LIBRARY_SHELVES.has(rawShelf)
@@ -373,6 +391,11 @@ export function formatSalonDocumentTitle(route: SalonRoute): string {
           );
           if (citation) {
             return `${citation.author} | Zenei Szalon`;
+          }
+        } else if (route.pillarTab === 'lineage') {
+          const thread = getLineageThreadById(entityId);
+          if (thread) {
+            return `${thread.title} | Zenei Szalon`;
           }
         }
       }

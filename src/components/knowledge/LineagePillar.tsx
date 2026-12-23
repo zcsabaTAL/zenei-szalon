@@ -1,0 +1,451 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  BookOpen,
+  Clock,
+  GitBranch,
+  Headphones,
+  Library,
+  Network,
+  User,
+  Users,
+} from 'lucide-react';
+import {
+  CHRONOLOGICAL_COMPOSERS,
+  LINEAGE_THREADS,
+  getLineageThreadById,
+} from '../../data/lineageThreads';
+import {
+  ERA_LABELS,
+  getComposerById,
+  getPerformerById,
+  getWorkById,
+  getWorkComposerIds,
+} from '../../data/salonCatalog';
+import {
+  KNOWLEDGE_NODES,
+  LITERATURE_CITATIONS,
+} from '../../data/salonKnowledgeGraph';
+import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
+import { PortraitAvatar } from '../common/PortraitAvatar';
+import { ScrollableRibbon } from '../common/ScrollableRibbon';
+import { ShareLinkButton } from '../common/ShareLinkButton';
+
+export interface LineagePillarProps {
+  readonly activeThreadId: string;
+  readonly showLaymanLayer: boolean;
+  readonly onSelectThread: (threadId: string) => void;
+  readonly onOpenComposer: (id: string) => void;
+  readonly onOpenPerformer: (id: string) => void;
+  readonly onOpenWork: (id: string) => void;
+  readonly onOpenConcept: (id: string) => void;
+  readonly onOpenCitation: (id: string) => void;
+}
+
+export function LineagePillar({
+  activeThreadId,
+  showLaymanLayer,
+  onSelectThread,
+  onOpenComposer,
+  onOpenPerformer,
+  onOpenWork,
+  onOpenConcept,
+  onOpenCitation,
+}: LineagePillarProps) {
+  const activeThread =
+    getLineageThreadById(activeThreadId) ?? LINEAGE_THREADS[0];
+
+  if (!activeThread) {
+    return null;
+  }
+
+  const activeThreadComposerIds = new Set<string>();
+  for (const step of activeThread.steps) {
+    if (step.composerId) {
+      activeThreadComposerIds.add(step.composerId);
+      if (step.workId) {
+        const work = getWorkById(step.workId);
+        if (work) {
+          const workComposerIds = getWorkComposerIds(work);
+          if (workComposerIds.includes(step.composerId)) {
+            for (const cid of workComposerIds) {
+              activeThreadComposerIds.add(cid);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const shareUrl = buildAbsoluteSalonUrl({
+    view: 'knowledge-graph',
+    pillarTab: 'lineage',
+    entityId: activeThread.id,
+  });
+
+  return (
+    <div className="lineage-pillar">
+      <section
+        data-testid="composer-chronology-timeline"
+        className="lineage-timeline-card"
+        aria-labelledby="lineage-timeline-heading"
+      >
+        <div className="lineage-timeline-card__header">
+          <div className="lineage-timeline-card__intro">
+            <span className="salon-kicker">
+              Zenetörténeti idővonal (1653 - 2026)
+            </span>
+            <h3
+              id="lineage-timeline-heading"
+              className="lineage-timeline-card__title"
+            >
+              A Szalon 22 zeneszerzője időrendben
+            </h3>
+            <p className="lineage-timeline-card__lead">
+              A réz kerettel kiemelt zeneszerzők az alább kiválasztott
+              hatásláncban is szerepelnek. Kattints bármelyik portréra a teljes
+              életrajz megnyitásához!
+            </p>
+          </div>
+          <span className="salon-badge salon-badge--era tabular-nums">
+            <Clock size={14} aria-hidden="true" />
+            <span>
+              {activeThreadComposerIds.size} / {CHRONOLOGICAL_COMPOSERS.length}{' '}
+              kiemelve
+            </span>
+          </span>
+        </div>
+
+        <ScrollableRibbon
+          id="chronology-timeline"
+          ariaLabel="Zenetörténeti idővonal: 22 zeneszerző időrendben"
+          itemCount={CHRONOLOGICAL_COMPOSERS.length}
+          trackClassName="lineage-timeline-ribbon"
+          role="region"
+        >
+          {CHRONOLOGICAL_COMPOSERS.map((entry) => {
+            const isInActiveThread = activeThreadComposerIds.has(
+              entry.composer.id,
+            );
+
+            return (
+              <button
+                key={entry.composer.id}
+                type="button"
+                data-testid="chronology-composer-chip"
+                data-composer-id={entry.composer.id}
+                data-in-active-thread={String(isInActiveThread)}
+                className={`lineage-timeline-chip${isInActiveThread ? ' lineage-timeline-chip--in-thread' : ''}`}
+                onClick={() => onOpenComposer(entry.composer.id)}
+              >
+                <PortraitAvatar
+                  name={entry.composer.fullName}
+                  portrait={entry.composer.portrait}
+                  size="sm"
+                />
+                <span className="lineage-timeline-chip__text">
+                  <span className="lineage-timeline-chip__years tabular-nums">
+                    {entry.spanLabel}
+                  </span>
+                  <span className="lineage-timeline-chip__name">
+                    {entry.composer.shortName}
+                  </span>
+                  <span className="lineage-timeline-chip__era">
+                    {ERA_LABELS[entry.composer.era]}
+                  </span>
+                  {isInActiveThread && (
+                    <span className="sr-only">
+                      {' '}
+                      (szerepel a kiválasztott hatásláncban)
+                    </span>
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </ScrollableRibbon>
+      </section>
+
+      <section
+        className="lineage-threads-section"
+        aria-labelledby="lineage-threads-heading"
+      >
+        <div className="lineage-threads-section__top">
+          <div className="lineage-threads-section__heading-group">
+            <span className="salon-kicker">5 kurátori hatáslánc</span>
+            <h3
+              id="lineage-threads-heading"
+              className="lineage-threads-section__title"
+            >
+              Élő zenei hagyományok és átadási láncok
+            </h3>
+          </div>
+          <ShareLinkButton
+            url={shareUrl}
+            testId="lineage-share-link-btn"
+            ariaLabel={`Hatáslánc linkjének másolása: ${activeThread.title}`}
+          />
+        </div>
+
+        <div
+          data-testid="lineage-thread-selector"
+          className="lineage-thread-selector"
+          role="group"
+          aria-label="Kurátori hatásláncok választója"
+        >
+          {LINEAGE_THREADS.map((thread) => {
+            const isSelected = thread.id === activeThread.id;
+
+            return (
+              <button
+                key={thread.id}
+                type="button"
+                data-testid="lineage-thread-pill"
+                data-thread-id={thread.id}
+                data-active={String(isSelected)}
+                aria-pressed={isSelected}
+                className={`lineage-thread-pill${isSelected ? ' lineage-thread-pill--active' : ''}`}
+                onClick={() => onSelectThread(thread.id)}
+              >
+                <span className="lineage-thread-pill__kicker">
+                  {thread.kicker}
+                </span>
+                <span className="lineage-thread-pill__title">
+                  {thread.title}
+                </span>
+                <span className="lineage-thread-pill__meta tabular-nums">
+                  {thread.eraSpan} · {thread.steps.length} állomás
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <article
+          data-testid="lineage-thread-detail"
+          data-thread-id={activeThread.id}
+          className="knowledge-detail-panel knowledge-detail-panel--full lineage-thread-detail"
+          aria-labelledby="lineage-active-thread-heading"
+        >
+          <header className="lineage-thread-detail__header">
+            <div className="lineage-thread-detail__badges">
+              <span className="salon-badge salon-badge--era">
+                <GitBranch size={14} aria-hidden="true" />
+                <span>{activeThread.kicker}</span>
+              </span>
+              <span className="salon-badge salon-badge--genre tabular-nums">
+                {activeThread.eraSpan}
+              </span>
+              <span className="salon-badge salon-badge--genre tabular-nums">
+                {activeThread.steps.length} állomás
+              </span>
+            </div>
+            <h4
+              id="lineage-active-thread-heading"
+              className="knowledge-detail-panel__title"
+            >
+              {activeThread.title}
+            </h4>
+            <p className="essay-prose knowledge-detail-prose">
+              {activeThread.thesis}
+            </p>
+          </header>
+
+          {showLaymanLayer && (
+            <div
+              data-testid="layman-callout"
+              className="knowledge-layman-callout"
+            >
+              <div className="knowledge-layman-callout__header">
+                <BookOpen size={17} aria-hidden="true" />
+                <span>Közérthető kalauz a hatáslánchoz</span>
+              </div>
+              <p className="knowledge-layman-callout__text">
+                {activeThread.laymanGuide}
+              </p>
+            </div>
+          )}
+
+          <ol className="lineage-steps-list">
+            {activeThread.steps.map((step) => {
+              const composer = step.composerId
+                ? getComposerById(step.composerId)
+                : undefined;
+              const performer = step.performerId
+                ? getPerformerById(step.performerId)
+                : undefined;
+              const work = step.workId ? getWorkById(step.workId) : undefined;
+              const concept = step.conceptId
+                ? KNOWLEDGE_NODES.find((node) => node.id === step.conceptId)
+                : undefined;
+              const citation = step.citationId
+                ? LITERATURE_CITATIONS.find(
+                    (item) => item.id === step.citationId,
+                  )
+                : undefined;
+
+              const stepNumber = String(step.order).padStart(2, '0');
+
+              return (
+                <li key={step.id} className="lineage-step-item">
+                  <div
+                    data-testid="lineage-step-card"
+                    data-step-id={step.id}
+                    className="lineage-step-card"
+                  >
+                    <div className="lineage-step-card__header">
+                      <div className="lineage-step-card__lead-meta">
+                        <span className="lineage-step-card__order tabular-nums">
+                          {stepNumber}
+                        </span>
+                        <span className="salon-badge salon-badge--genre tabular-nums">
+                          {step.yearOrPeriod}
+                        </span>
+                        <span className="salon-badge salon-badge--era">
+                          {step.roleBadge}
+                        </span>
+                      </div>
+
+                      {(composer || performer) && (
+                        <div className="lineage-step-card__avatars">
+                          {composer && (
+                            <PortraitAvatar
+                              name={composer.fullName}
+                              portrait={composer.portrait}
+                              size="sm"
+                            />
+                          )}
+                          {performer && (
+                            <PortraitAvatar
+                              name={performer.name}
+                              portrait={performer.portrait}
+                              size="sm"
+                            />
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <h5 className="lineage-step-card__title">{step.title}</h5>
+
+                    <p className="essay-prose lineage-step-card__scholarly">
+                      {step.scholarlyNote}
+                    </p>
+
+                    {showLaymanLayer && (
+                      <div
+                        data-testid="lineage-step-layman"
+                        className="lineage-step-card__layman"
+                      >
+                        <BookOpen size={15} aria-hidden="true" />
+                        <p className="lineage-step-card__layman-text">
+                          {step.laymanNote}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="lineage-step-card__actions">
+                      {work && (
+                        <button
+                          type="button"
+                          data-testid="lineage-open-work-btn"
+                          data-work-id={work.id}
+                          className="knowledge-chip-btn knowledge-chip-btn--work"
+                          onClick={() => onOpenWork(work.id)}
+                        >
+                          <Headphones size={14} aria-hidden="true" />
+                          <span>Meghallgatás: {work.shortTitle}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </button>
+                      )}
+
+                      {composer && (
+                        <button
+                          type="button"
+                          data-testid="lineage-open-composer-btn"
+                          data-composer-id={composer.id}
+                          className="knowledge-chip-btn"
+                          onClick={() => onOpenComposer(composer.id)}
+                        >
+                          <User size={14} aria-hidden="true" />
+                          <span>Zeneszerzői portré: {composer.shortName}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </button>
+                      )}
+
+                      {performer && (
+                        <button
+                          type="button"
+                          data-testid="lineage-open-performer-btn"
+                          data-performer-id={performer.id}
+                          className="knowledge-chip-btn"
+                          onClick={() => onOpenPerformer(performer.id)}
+                        >
+                          <Users size={14} aria-hidden="true" />
+                          <span>Előadói portré: {performer.name}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </button>
+                      )}
+
+                      {concept && (
+                        <button
+                          type="button"
+                          data-testid="lineage-open-concept-btn"
+                          data-concept-id={concept.id}
+                          className="knowledge-chip-btn"
+                          onClick={() => onOpenConcept(concept.id)}
+                        >
+                          <Network size={14} aria-hidden="true" />
+                          <span>Fogalom: {concept.title}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </button>
+                      )}
+
+                      {citation && (
+                        <button
+                          type="button"
+                          data-testid="lineage-open-citation-btn"
+                          data-citation-id={citation.id}
+                          className="knowledge-chip-btn"
+                          onClick={() => onOpenCitation(citation.id)}
+                        >
+                          <Library size={14} aria-hidden="true" />
+                          <span>
+                            Forrás: {citation.author} ({citation.year})
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {step.connectionToNext && (
+                    <div
+                      data-testid="lineage-bridge"
+                      className="lineage-bridge"
+                    >
+                      <div className="lineage-bridge__rail" aria-hidden="true">
+                        <span className="lineage-bridge__line" />
+                        <span className="lineage-bridge__icon">
+                          <ArrowDown size={15} />
+                        </span>
+                        <span className="lineage-bridge__line" />
+                      </div>
+                      <div className="lineage-bridge__body">
+                        <span className="lineage-bridge__badge">
+                          {step.connectionToNext.relationBadge}
+                        </span>
+                        <p className="lineage-bridge__fact">
+                          {step.connectionToNext.bridgeFact}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </article>
+      </section>
+    </div>
+  );
+}

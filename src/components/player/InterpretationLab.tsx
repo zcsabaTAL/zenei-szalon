@@ -15,15 +15,21 @@ import type { ResolvedRecording } from '../../services/structureSync';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
+import { InterpretationProportionChart } from './InterpretationProportionChart';
 
 export interface InterpretationLabProps {
   readonly work: MusicalWork;
   readonly recordings: readonly ResolvedRecording[];
   readonly activeRecordingId: string;
+  readonly activeSectionId?: string | null;
   readonly structureSyncMessage: string;
   readonly showLaymanLayer: boolean;
   readonly isRecordingListened: (recordingId: string) => boolean;
   readonly onSwitchRecording: (recordingId: string) => void;
+  readonly onJumpToRecordingSection?: (
+    recordingId: string,
+    sectionId: string,
+  ) => void;
   readonly onToggleRecordingListened: (recordingId: string) => void;
   readonly onOpenPerformer?: (performerId: string) => void;
 }
@@ -32,10 +38,12 @@ export function InterpretationLab({
   work,
   recordings,
   activeRecordingId,
+  activeSectionId = null,
   structureSyncMessage,
   showLaymanLayer,
   isRecordingListened,
   onSwitchRecording,
+  onJumpToRecordingSection,
   onToggleRecordingListened,
   onOpenPerformer,
 }: InterpretationLabProps) {
@@ -90,6 +98,22 @@ export function InterpretationLab({
         />
         <span>{structureSyncMessage}</span>
       </div>
+
+      {recordings.length >= 2 && (
+        <InterpretationProportionChart
+          work={work}
+          recordings={recordings}
+          activeRecordingId={activeRecordingId}
+          activeSectionId={activeSectionId}
+          onJumpToRecordingSection={(recordingId, sectionId) => {
+            if (onJumpToRecordingSection) {
+              onJumpToRecordingSection(recordingId, sectionId);
+              return;
+            }
+            onSwitchRecording(recordingId);
+          }}
+        />
+      )}
 
       <div className="interpretation-lab__recordings">
         {recordings.map((recording) => {

@@ -199,4 +199,49 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
     expect(shareBtn).toHaveTextContent('Link másolva!');
     expect(shareBtn).toHaveAttribute('data-copied', 'true');
   });
+
+  it('a #/hataslanc/lineage-hungarian-arc link közvetlenül az 5. pillér adott hatásláncát nyitja meg, frissíti a document.title-t és másolható linket ad', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '#/hataslanc/lineage-hungarian-arc',
+    );
+
+    const user = userEvent.setup();
+    const writeText = vi
+      .spyOn(navigator.clipboard, 'writeText')
+      .mockResolvedValue(undefined);
+
+    render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
+
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-lineage')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+
+    const detail = screen.getByTestId('lineage-thread-detail');
+    expect(detail).toHaveAttribute('data-thread-id', 'lineage-hungarian-arc');
+    expect(detail).toHaveTextContent(
+      'A magyar zenetörténeti ív és a Zeneakadémia öröksége',
+    );
+    expect(document.title).toBe(
+      'A magyar zenetörténeti ív és a Zeneakadémia öröksége | Zenei Szalon',
+    );
+
+    const timeline = screen.getByTestId('composer-chronology-timeline');
+    const kodalyChip = within(timeline)
+      .getAllByTestId('chronology-composer-chip')
+      .find((chip) => chip.getAttribute('data-composer-id') === 'kodaly');
+    expect(kodalyChip).toHaveAttribute('data-in-active-thread', 'true');
+
+    const shareBtn = screen.getByTestId('lineage-share-link-btn');
+    await user.click(shareBtn);
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledTimes(1);
+    });
+    expect(writeText.mock.calls[0]?.[0]).toContain(
+      '#/hataslanc/lineage-hungarian-arc',
+    );
+  });
 });
