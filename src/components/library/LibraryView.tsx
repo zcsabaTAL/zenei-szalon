@@ -170,6 +170,7 @@ export function LibraryView() {
   const libraryShareUrl = buildAbsoluteSalonUrl({
     view: 'library',
     shelf: libraryShelf,
+    ...(libraryFocusId ? { itemId: libraryFocusId } : {}),
     ...(trimmedQuery.length > 0 ? { query: trimmedQuery } : {}),
   });
 

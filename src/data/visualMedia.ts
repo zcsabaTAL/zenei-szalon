@@ -269,6 +269,67 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       'https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_San_Giorgio_Maggiore_yn_y_Gwyll_-_San_Giorgio_Maggiore,_Twilight_-_220983.jpeg',
     coverObjectPosition: 'center 48%',
   },
+  'kodaly-galanta': {
+    coverPath: './covers/kodaly-galanta.jpg',
+    coverAlt:
+      'A galántai reneszánsz Esterházy-kastély homlokzata, Kodály Zoltán gyermekkori városának emlékhelye',
+    coverCaption: 'Galántai reneszánsz Esterházy-kastély (Galánta)',
+    coverCredit: 'CC BY-SA 4.0 · Xmetov · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Galantsk%C3%BD_opevnen%C3%BD_ka%C5%A1tie%C4%BE_II_(rt-008).JPG',
+    coverObjectPosition: 'center 44%',
+  },
+  'kodaly-hary-janos': {
+    coverPath: './covers/kodaly-hary-janos.jpg',
+    coverAlt:
+      'Koncertcimbalom verőkkel, a Háry János szvit jellegzetes magyar szólóhangszere',
+    coverCaption:
+      'Koncertcimbalom, a Háry János szvit ikonikus magyar hangszíne',
+    coverCredit: 'CC BY-SA 3.0 · Xylosmygame · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Cimbalom_(from_Emil_Richards_Collection).jpg',
+    coverObjectPosition: 'center 48%',
+  },
+  'leontovych-carol': {
+    coverPath: './covers/leontovych-carol.jpg',
+    coverAlt:
+      'Hendrick Avercamp: Téli táj korcsolyázókkal, téli ünnepi hangulatkép a Carol of the Bells (Scsedrik) kórushoz',
+    coverCaption: 'Hendrick Avercamp: Téli táj korcsolyázókkal (1608)',
+    coverCredit: 'Közkincs (Public domain) · Hendrick Avercamp · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Hendrick_Avercamp_-_Winterlandschap_met_ijsvermaak.jpg',
+    coverObjectPosition: 'center 45%',
+  },
+  'tchaikovsky-nutcracker': {
+    coverPath: './covers/tchaikovsky-nutcracker.jpg',
+    coverAlt:
+      'A diótörő 1892-es ősbemutatójának színpadi fényképe a szentpétervári Mariinszkij Színházban',
+    coverCaption:
+      'A diótörő 1892-es ősbemutatója a szentpétervári Mariinszkij Színházban',
+    coverCredit: 'Közkincs (Public domain) · Mariinszkij Színház · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Nutcracker1892.jpg',
+    coverObjectPosition: 'center 35%',
+  },
+  'handel-messiah': {
+    coverPath: './covers/handel-messiah.jpg',
+    coverAlt:
+      'Georg Friedrich Händel Messiás (HWV 56) című oratóriumának 1741-es saját kezű autográf címlapja',
+    coverCaption: 'G. F. Händel: Messiás, 1741-es autográf címlap',
+    coverCredit: 'Közkincs (Public domain) · G. F. Händel · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Messiah-titlepage.jpg',
+    coverObjectPosition: 'center 38%',
+  },
+  'gruber-silent-night': {
+    coverPath: './covers/gruber-silent-night.jpg',
+    coverAlt:
+      'A Csendes éj-kápolna az ausztriai Oberndorf bei Salzburgban, az 1818-as bemutató emlékhelyén',
+    coverCaption: 'A Csendes éj-kápolna Oberndorf bei Salzburgban',
+    coverCredit: 'CC BY-SA 3.0 · Wikimedia Commons',
+    coverSourceUrl: 'https://commons.wikimedia.org/wiki/File:Chapel2.jpg',
+    coverObjectPosition: 'center 42%',
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

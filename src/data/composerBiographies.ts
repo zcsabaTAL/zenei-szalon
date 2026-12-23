@@ -1452,6 +1452,449 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  kodaly: {
+    portrait: {
+      fileName: 'kodaly.jpg',
+      altText: 'Kodály Zoltán archív portréfotója az 1930-as évekből',
+      caption: 'Archív portréfotó (1930-as évek)',
+      creator: 'Ismeretlen fényképész (archív felvétel)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Kod%C3%A1ly_Zolt%C3%A1n_1930s.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1882. december 16., Kecskemét',
+    deathDateAndPlace: '1967. március 6., Budapest',
+    nationalityOrOrigin: 'Magyar',
+    majorCenters: ['Kecskemét', 'Galánta', 'Nagyszombat', 'Budapest'],
+    biographyNarrative:
+      'Kodály Zoltán a 20. századi magyar zenekultúra egyik legnagyobb formátumú zeneszerzője, népzenekutatója, kórusművésze és zenepedagógusa. Gyermekkorának meghatározó hét évét (1885 - 1892) a felvidéki Galántán töltötte, ahol édesapja állomásfőnökként dolgozott, a fiatal Kodály pedig megismerte és megszerette a magyar népzenét és a helyi cigányzenekarok verbunkos hagyományát.\n\nBudapesten a Zeneakadémián Hans Koessler tanítványaként végzett, miközben a Pázmány Péter Tudományegyetemen magyar-német szakon doktorált a magyar népdal strófaszerkezetéből. 1905-től Bartók Bélával szoros szövetségben fonográffal járta a magyar és kárpát-medencei falvakat, megteremtve a tudományos magyar népzenekutatást. 1907-től a Zeneakadémia professzoraként több nemzedéknyi magyar zeneszerzőt és karmestert (köztük Solti Györgyöt és Doráti Antalt) nevelt fel.\n\nAz 1923-as Psalmus Hungaricus világsikere után az 1926-os Háry János daljátékkal (és az 1927-es zenekari szvittel), majd az 1933-as Galántai táncokkal a magyar nemzeti szimfonikus stílus legnépszerűbb remekműveit alkotta meg. Életének második felében kidolgozta a világszerte elismert Kodály-koncepciót, amely az éneklést és a népdalkincset minden gyermek zenei nevelésének alapjává tette.',
+    biographyTimeline: [
+      {
+        period: '1882 - 1900',
+        place: 'Kecskemét, Galánta, Nagyszombat',
+        title: 'Gyermekkori évek Galántán és korai zenei tanulmányok',
+        detail:
+          'Kecskeméten született; hároméves korától hét éven át (1885 - 1892) élt Galántán, majd a nagyszombati érseki gimnáziumban zongorán, hegedűn, csellón tanult és első műveit komponálta.',
+      },
+      {
+        period: '1900 - 1907',
+        place: 'Budapest és Kárpát-medence',
+        title: 'Zeneakadémia, egyetemi doktori és népzenegyűjtés Bartókkal',
+        detail:
+          'A budapesti Zeneakadémián és a tudományegyetemen végzett; 1905-től Bartók Bélával közösen elindította a fonográfos magyar népdalgyűjtést, 1907-ben pedig a Zeneakadémia tanára lett.',
+      },
+      {
+        period: '1923 - 1927',
+        place: 'Budapest',
+        title: 'Psalmus Hungaricus és a Háry János diadala',
+        detail:
+          'Az 1923-as Psalmus Hungaricus nemzetközi áttörése után 1926-ban a Magyar Királyi Operaházban bemutatták a Háry János daljátékot, amelyből 1927-ben koncertcimbalmos nagyzenekari szvitet állított össze.',
+        highlightsSalonWorkId: 'kodaly-hary-janos',
+      },
+      {
+        period: '1933',
+        place: 'Budapest',
+        title: 'Galántai táncok a Filharmóniai Társaság 80. jubileumára',
+        detail:
+          'Gyermekkori galántai emlékei és egy 1800 körüli bécsi verbunkos-füzet alapján megkomponálta a Galántai táncokat, amelyet Dohnányi Ernő vezényelt a budapesti ősbemutatón.',
+        highlightsSalonWorkId: 'kodaly-galanta',
+      },
+      {
+        period: '1945 - 1967',
+        place: 'Budapest',
+        title: 'A Kodály-koncepció, kórusmozgalom és nemzetközi elismerés',
+        detail:
+          'Háromszoros Kossuth-díjas zeneszerzőként és a Magyar Tudományos Akadémia elnökeként (1946 - 1949) világszerte elterjesztette a magyar zenepedagógiai és kóruskultúrát.',
+      },
+    ],
+    historicalInfluences: [
+      'Ősi pentaton és modális magyar parasztzene',
+      '19. századi hangszeres verbunkos és cigányzenekari hagyomány',
+      'Palestrina reneszánsz polifóniája és Claude Debussy hangszínvilága',
+    ],
+    historicalLegacy:
+      'Kodály Zoltán egyszerre alkotott világszerte játszott szimfonikus és kórusműveket, alapozta meg Bartókkal a tudományos népzenekutatást, és adott a világnak olyan énekközpontú zenepedagógiai koncepciót, amely ma is az UNESCO szellemi kulturális örökségének része.',
+    keyWorks: [
+      {
+        title: 'Psalmus Hungaricus',
+        catalogOrYear: 'Op. 13 (1923)',
+        significance:
+          'Buda, Pest és Óbuda egyesítésének 50. évfordulójára írt, elsöprő erejű oratórium.',
+      },
+      {
+        title: 'Háry János szvit',
+        catalogOrYear: 'Op. 15 / 1927',
+        significance:
+          'A magyar népi daljáték legnépszerűbb szimfonikus összefoglalása koncertcimbalommal.',
+      },
+      {
+        title: 'Galántai táncok és Marosszéki táncok',
+        catalogOrYear: '1933 / 1930',
+        significance:
+          'A magyar hangszeres verbunkos- és néptánchagyomány ragyogó nagyzenekari szintézisei.',
+      },
+      {
+        title: 'Fölszállott a páva: Változatok egy magyar népdalra',
+        catalogOrYear: '1939',
+        significance:
+          'Az amszterdami Concertgebouw Zenekar 50. évfordulójára komponált szimfonikus variációsorozat.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Zolt%C3%A1n_Kod%C3%A1ly',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Kod%C3%A1ly_Zolt%C3%A1n',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  leontovych: {
+    portrait: {
+      fileName: 'leontovych.jpg',
+      altText: 'Mykola Leontovych ukrán zeneszerző portréfotója',
+      caption: 'Mykola Leontovych archív portréja',
+      creator: 'Archív felvétel / Wikimedia Commons',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Mykola_Dmytrovych_Leontovych.png',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace:
+      '1877. december 13. (Julián-naptár szerint december 1.), Monasztirok (Podólia)',
+    deathDateAndPlace: '1921. január 23., Markivka (Ukrajna)',
+    nationalityOrOrigin: 'Ukrán',
+    majorCenters: ['Kamjanec-Pogyilszkij', 'Tulcsin', 'Kijev'],
+    biographyNarrative:
+      'Mykola Dmytrovych Leontovych (magyarosan Mikola Dmitrovics Leontovics) az ukrán a cappella kórusművészet legnagyobb 20. század eleji mestere, karmester és népzenekutató. Papcsaládban született a podóliai Monasztirokban, ahol gyermekkorától élőben hallotta és tanulta az ukrán falusi népdalokat és egyházi énekeket.\n\nA kamjanec-pogyilszkiji szeminárium elvégzése után vidéki iskolákban tanított, kórusokat és zenekarokat alapított, miközben több mint százötven ukrán népdalt dolgozott fel páratlan polifonikus finomsággal. 1901-től 1919-ig öt különböző változatban csiszolta főművét, a Scsedrik című ukrán újévi köszöntőének feldolgozását, amelyet 1916 decemberében a Kijevi Egyetem kórusa mutatott be hatalmas sikerrel.\n\nAz 1919-től induló Ukrán Köztársasági Kórus (Olekszandr Kosic vezetésével) európai és amerikai turnéján a Scsedrik 1922-ben a New York-i Carnegie Hallban is megbabonázta a közönséget, majd Peter J. Wilhousky 1936-os angol szövegével Carol of the Bells néven a világ egyik legismertebb karácsonyi kórusművévé vált. Leontovych életét 1921 januárjában, tragikusan fiatalon, mindössze 43 éves korában egy szovjet ügynök merénylete oltotta ki édesapja házában.',
+    biographyTimeline: [
+      {
+        period: '1877 - 1899',
+        place: 'Monasztirok és Kamjanec-Pogyilszkij',
+        title: 'Népdalos gyermekkor és teológiai-zenei tanulmányok',
+        detail:
+          'Zenekedvelő családban nőtt fel Podóliában; a kamjanec-pogyilszkiji szemináriumban hegedűt, zongorát, kórusvezetést és összhangzattant tanult.',
+      },
+      {
+        period: '1901 - 1916',
+        place: 'Podólia, Tulcsin és Kijev',
+        title: 'A Scsedrik (Carol of the Bells) csiszolása és 1916-os bemutatója',
+        detail:
+          'Több mint egy évtizeden át érlelte a négyhangos ukrán újévi dallam ellenpontos feldolgozását; az 1916. decemberi kijevi bemutató országos hírnevet hozott neki.',
+        highlightsSalonWorkId: 'leontovych-carol',
+      },
+      {
+        period: '1918 - 1920',
+        place: 'Kijev',
+        title: 'Kijevi Konzervatórium és az ukrán nemzeti kórusmozgalom',
+        detail:
+          'A kijevi zenei élet központi alakjaként tanított, népi kórusokat szervezett és megalkotta ortodox liturgiáját, miközben a Scsedrik világhódító külföldi turnéra indult.',
+      },
+      {
+        period: '1921',
+        place: 'Markivka',
+        title: 'Tragikus halála és halhatatlan utóélete',
+        detail:
+          '1921. január 23-án, 43 éves korában merénylet áldozata lett; kórusművészete és a Scsedrik / Carol of the Bells azonban az egyetemes téli-karácsonyi kánon részévé vált.',
+      },
+    ],
+    historicalInfluences: [
+      'Ősi ukrán rituális népdalok (scsedrivkák) és ostinato dallammagok',
+      'Mikola Liszenko ukrán nemzeti iskolája',
+      'Közép- és kelet-európai reneszánsz és barokk imitatív kóruspolifónia',
+    ],
+    historicalLegacy:
+      'Leontovych a cappella népdalminiatúrái bizonyították, hogy egyetlen négyhangos népi dallammagból is kristálytiszta, időtlen polifonikus remekmű építhető; a Scsedrik (Carol of the Bells) ma a világ egyik leggyakrabban énekelt karácsonyi műve.',
+    keyWorks: [
+      {
+        title: 'Scsedrik (Carol of the Bells)',
+        catalogOrYear: '1901 - 1919 (bemutató: 1916)',
+        significance:
+          'Négyhangos ukrán újévi ostinatóra épülő, világhírű a cappella kórusremekmű.',
+      },
+      {
+        title: 'Aranyszájú Szent János liturgiája',
+        catalogOrYear: '1919',
+        significance:
+          'Az ukrán egyházi kórusirodalom letisztult, ünnepélyes csúcspontja.',
+      },
+      {
+        title: 'Dudarik és Oi z-za hori kamjanoji',
+        catalogOrYear: '1900 - 1920',
+        significance:
+          'Kifinomult karakterű, plasztikus ukrán népdalfeldolgozások vegyeskarra.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Mykola_Leontovych',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Mikola_Dmitrovics_Leontovics',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  tchaikovsky: {
+    portrait: {
+      fileName: 'tchaikovsky.jpg',
+      altText:
+        'Pjotr Iljics Csajkovszkij portréfotója (Émile Reutlinger, Párizs)',
+      caption: 'Émile Reutlinger portréfotója',
+      creator: 'Émile Reutlinger',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Tchaikovsky_by_Reutlinger_(cropped).jpg',
+      objectPosition: 'center 18%',
+    },
+    birthDateAndPlace:
+      '1840. május 7. (Julián-naptár szerint április 25.), Votkinszk',
+    deathDateAndPlace: '1893. november 6., Szentpétervár',
+    nationalityOrOrigin: 'Orosz',
+    majorCenters: ['Szentpétervár', 'Moszkva', 'Klin', 'Párizs'],
+    biographyNarrative:
+      'Pjotr Iljics Csajkovszkij a romantikus szimfónia, a versenymű és a klasszikus balett történetének egyik legnépszerűbb és legkifejezőbb mestere. Eredetileg jogi pályára készült Szentpéterváron, majd huszonkét évesen radikális döntéssel az újonnan nyílt Szentpétervári Konzervatóriumban Anton Rubinstein növendékeként választotta a hivatásos zeneszerzői utat.\n\n1866-tól a Moszkvai Konzervatórium összhangzattan-professzoraként, később pedig mecénása, Nagyezsda von Meck támogatásával szabad alkotóként sorra írta a romantika alapköveit: a b-moll zongoraversenyt, a D-dúr hegedűversenyt, az Anyegin operát, valamint az IV., V. és VI. („Patetikus”) szimfóniát.\n\nA táncszínpad történetét három balettjével (A hattyúk tava, Csipkerózsika, A diótörő) emelte szimfonikus rangra. Az 1892-ben Szentpéterváron bemutatott A diótörő és az abból összeállított op. 71a szvit varázslatos dallamvilágával és az újonnan felfedezett párizsi cseleszta alkalmazásával az egész világ karácsonyi zenei jelképévé vált.',
+    biographyTimeline: [
+      {
+        period: '1840 - 1865',
+        place: 'Votkinszk és Szentpétervár',
+        title: 'Jogi tanulmányokból a Szentpétervári Konzervatóriumba',
+        detail:
+          'Bányamérnöki családban született; rövid minisztériumi hivatalnoki munka után Anton Rubinstein konzervatóriumának első nagy végzős évfolyamában lett hivatásos zeneszerző.',
+      },
+      {
+        period: '1866 - 1878',
+        place: 'Moszkva',
+        title: 'Moszkvai professzorság, b-moll zongoraverseny és A hattyúk tava',
+        detail:
+          'A Moszkvai Konzervatórium tanáraként megalkotta első nagy sikereit, köztük a Rómeó és Júlia nyitányfantáziát, az 1875-ös b-moll zongoraversenyt és A hattyúk tavát.',
+      },
+      {
+        period: '1878 - 1890',
+        place: 'Európa és Oroszország',
+        title: 'Anyegin, nagy szimfóniák és a Csipkerózsika',
+        detail:
+          'Független alkotóként megírta a Jevgenyij Anyegint, a D-dúr hegedűversenyt, az V. szimfóniát és az 1890-es Csipkerózsika balettet.',
+      },
+      {
+        period: '1891 - 1892',
+        place: 'Párizs, New York és Szentpétervár',
+        title: 'A cseleszta felfedezése és A diótörő ősbemutatója',
+        detail:
+          '1891-ben Párizsban titokban megvásároltatta Auguste Mustel új hangszerét, a cselesztát; 1892 márciusában diadalt aratott a Diótörő szvit (op. 71a), decemberben pedig a Mariinszkij Színházban bemutatták a teljes balettet.',
+        highlightsSalonWorkId: 'tchaikovsky-nutcracker',
+      },
+      {
+        period: '1893',
+        place: 'Klin és Szentpétervár',
+        title: 'A VI. („Patetikus”) szimfónia és tragikus búcsú',
+        detail:
+          'Utolsó nagy szimfóniájának szentpétervári ősbemutatója után alig kilenc nappal hunyt el, páratlanul gazdag romantikus életművet hagyva hátra.',
+      },
+    ],
+    historicalInfluences: [
+      'Wolfgang Amadeus Mozart klasszikus dallami tisztasága és arányérzéke',
+      'Orosz népdalkincs és pravoszláv egyházi énekhagyomány',
+      'Francia balettzene (Léo Delibes) és Hector Berlioz hangszerelő művészete',
+    ],
+    historicalLegacy:
+      'Csajkovszkij szimfonikus mélységgel és ellenállhatatlan dallami-hangszerelési fantáziával forradalmasította a balettzenét, A diótörő szvittel és a cseleszta bevezetésével pedig maradandóan megváltoztatta mind a modern hangszerelést, mind a karácsonyi koncertkultúrát.',
+    keyWorks: [
+      {
+        title: 'A hattyúk tava, Csipkerózsika és A diótörő',
+        catalogOrYear: 'Op. 20 / Op. 66 / Op. 71 (1876 - 1892)',
+        significance:
+          'A klasszikus szimfonikus balettirodalom három halhatatlan alappillére.',
+      },
+      {
+        title: '1. (b-moll) zongoraverseny és D-dúr hegedűverseny',
+        catalogOrYear: 'Op. 23 (1875) / Op. 35 (1878)',
+        significance:
+          'A romantikus versenymű-irodalom legismertebb virtuóz főművei.',
+      },
+      {
+        title: 'IV., V. és VI. („Patetikus”) szimfónia',
+        catalogOrYear: 'Op. 36 / Op. 64 / Op. 74',
+        significance:
+          'Sorsdrámát és mély személyes lírát egyesítő késő romantikus szimfóniák.',
+      },
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Pyotr_Ilyich_Tchaikovsky',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Pjotr_Iljics_Csajkovszkij',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  handel: {
+    portrait: {
+      fileName: 'handel.jpg',
+      altText:
+        'Georg Friedrich Händel portréfestménye (Balthasar Denner, 1726 - 1728)',
+      caption: 'Balthasar Denner portréja (National Portrait Gallery, London)',
+      creator: 'Balthasar Denner',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1685. február 23., Halle (Saale)',
+    deathDateAndPlace: '1759. április 14., London',
+    nationalityOrOrigin: 'Német-brit (Szászország / Egyesült Királyság)',
+    majorCenters: ['Halle', 'Hamburg', 'Róma', 'Hannover', 'London', 'Dublin'],
+    biographyNarrative:
+      'Georg Friedrich Händel (angolul George Frideric Handel) ugyanabban az 1685-ös esztendőben született, mint Johann Sebastian Bach, mégis egészen más, kozmopolita európai utat járt be. Halle városában Friedrich Wilhelm Zachownál sajátította el a német ellenpontot és billentyűs művészetet, majd Hamburg operaszínházában és itáliai éveiben (Róma, Velence, Nápoly) az olasz dallamosság és opera seria avatott mesterévé vált.\n\n1712-től végleg Londonban telepedett le, brit állampolgár lett, és több mint negyven olasz operával, királyi ünnepi zenékkel (Vízizene, Tűzijáték-szvit) és orgonaversenyekkel hódította meg a londoni közönséget. Amikor az olasz opera divatja az 1730-as években alábbhagyott, Händel megteremtette a monumentális angol nyelvű bibliai oratórium műfaját.\n\nEnnek legfényesebb csúcsa az 1741 nyarán mindössze 24 nap alatt megkomponált, 1742 áprilisában Dublinban jótékonysági hangversenyen bemutatott Messiás (HWV 56), amelynek kórusszövete (élén a Halleluja tétellel) már a 18. században egyetemes közösségi jelképpé emelkedett. 1759-ben a londoni Westminster-apátságban helyezték örök nyugalomra.',
+    biographyTimeline: [
+      {
+        period: '1685 - 1706',
+        place: 'Halle és Hamburg',
+        title: 'Német polifonikus alapok és első hamburgi operák',
+        detail:
+          'Halléban Zachow növendékeként tanult orgonát és ellenpontot, majd a hamburgi operaház hegedűseként és csembalistájaként megírta első sikeres operáit (Almira).',
+      },
+      {
+        period: '1706 - 1710',
+        place: 'Firenze, Róma, Nápoly és Velence',
+        title: 'Itáliai mesterévek: Corelli és Scarlatti társaságában',
+        detail:
+          'Itáliában elmélyült a bel canto énekstílusban, a római concerto grosso hagyományban (Arcangelo Corelli oldalán) és az olasz oratóriumban.',
+      },
+      {
+        period: '1712 - 1737',
+        place: 'London',
+        title: 'A londoni opera királya és udvari ünnepi remekművek',
+        detail:
+          'Londonban megírta a Vízizenét (1717), a Zadok the Priest koronázási himnuszt (1727) és több mint negyven olasz operát (Giulio Cesare, Alcina).',
+      },
+      {
+        period: '1741 - 1742',
+        place: 'London és Dublin',
+        title: 'A Messiás (HWV 56) megszületése 24 nap alatt',
+        detail:
+          'Charles Jennens szövegkönyvére 1741 augusztus-szeptemberében megkomponálta a Messiást, amelyet 1742. április 13-án Dublinban mutattak be jótékonysági céllal.',
+        highlightsSalonWorkId: 'handel-messiah',
+      },
+      {
+        period: '1743 - 1759',
+        place: 'London',
+        title: 'Tűzijáték-szvit, kései oratóriumok és a Westminster-apátság',
+        detail:
+          'Időskori vaksága ellenére tovább vezényelte oratóriumait (többek között a Foundling Hospital javára rendezett éves Messiás-előadásokat); 1759-ben nemzeti megbecsülés övezte temetését.',
+      },
+    ],
+    historicalInfluences: [
+      'Német evangélikus fúga- és ellenpont-hagyomány (Zachow)',
+      'Itáliai opera seria, kantáta és Arcangelo Corelli concerto grosso stílusa',
+      'Henry Purcell angol egyházi kórus- és szövegdeklamációs öröksége',
+    ],
+    historicalLegacy:
+      'Händel az angol oratórium megteremtőjeként maradandóan formálta át a kóruszene szerepét: Mozart, Haydn (A teremtés) és Beethoven egyaránt a monumentális drámai egyszerűség és a közösségi kóruserő legnagyobb mesterének tekintette.',
+    keyWorks: [
+      {
+        title: 'Messiás (Messiah)',
+        catalogOrYear: 'HWV 56 (1741 - 1742)',
+        significance:
+          'A világirodalom legismertebb angol nyelvű oratóriuma, benne a Halleluja kórussal.',
+      },
+      {
+        title: 'Vízizene és Tűzijáték-szvit',
+        catalogOrYear: 'HWV 348 - 350 / HWV 351',
+        significance:
+          'A szabadtéri királyi barokk zenekari művészet örök ünnepi szvitjei.',
+      },
+      {
+        title: 'Giulio Cesare in Egitto és op. 6 Concerti grossi',
+        catalogOrYear: 'HWV 17 (1724) / HWV 319 - 330 (1739)',
+        significance:
+          'A barokk opera seria és a vonós concerto grosso csúcsalkotásai.',
+      },
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/George_Frideric_Handel',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Georg_Friedrich_H%C3%A4ndel',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  gruber: {
+    portrait: {
+      fileName: 'gruber.jpg',
+      altText:
+        'Franz Xaver Gruber osztrák zeneszerző portréfestménye (Sebastian Stief, 1846)',
+      caption: 'Sebastian Stief festménye (1846)',
+      creator: 'Sebastian Stief',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Franz_Xaver_Gruber_(1787-1863).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1787. november 25., Unterweitzberg (Hochburg-Ach, Ausztria)',
+    deathDateAndPlace: '1863. június 7., Hallein (Ausztria)',
+    nationalityOrOrigin: 'Osztrák (Felső-Ausztria / Salzburg)',
+    majorCenters: ['Arnsdorf', 'Oberndorf bei Salzburg', 'Berndorf', 'Hallein'],
+    biographyNarrative:
+      'Franz Xaver Gruber osztrák falusi iskolamester, kántor, orgonista és egyházi zeneszerző, akinek neve elválaszthatatlanul összeforrt a világ legismertebb karácsonyi énekével, a Csendes éjjel (Stille Nacht, heilige Nacht). Szegény vászonszövő családban született Felső-Ausztriában; zenei tehetségét helyi tanítója ismerte fel, aki titokban orgonálni tanította és segítette tanítói képzését.\n\n1807-től Arnsdorfban tanított és orgonált, mellette pedig a közeli salzburgi Oberndorf Szent Miklós-templomának orgonistai feladatait is ellátta. Itt kötött barátságot Joseph Mohr fiatal segédlelkész-költővel, aki 1818. december 24-én megkérte Grubert, hogy komponáljon egyszerű, meghitt dallamot két szólóhangra, kórusra és gitárkíséretre 1816-ban írt hatversszakos karácsonyi verséhez.\n\nA még aznap este, az oberndorfi éjféli misén megszólaltatott dal tiroli énekescsaládok (a Strasser és Rainer együttesek) révén egész Európában és Amerikában elterjedt. Gruber 1835-től haláláig Hallein városának karnagyaként (regens chori) közel kilencven további egyházi művet (miséket, motettákat, énekeket) komponált, és 1854-ben hiteles kéziratos nyilatkozatban erősítette meg szerzőségét, amikor a berlini királyi udvar kutatni kezdte a híres dallam eredetét.',
+    biographyTimeline: [
+      {
+        period: '1787 - 1807',
+        place: 'Hochburg-Ach és Burghausen',
+        title: 'Vászonszövő család, orgonatanulmányok és tanítói oklevél',
+        detail:
+          'Gyermekként édesapja szövőszéke mellett dolgozott, majd tanítója támogatásával orgonát és zeneelméletet tanult, és 1807-ben megkapta első arnsdorfi állását.',
+      },
+      {
+        period: '1807 - 1829',
+        place: 'Arnsdorf és Oberndorf bei Salzburg',
+        title: 'Kántori szolgálat és az 1818-as Csendes éj születése',
+        detail:
+          '1818. december 24-én Joseph Mohr versére megkomponálta a Stille Nacht, heilige Nacht dallamát, amelyet még aznap este gitárkísérettel mutattak be Oberndorfban.',
+        highlightsSalonWorkId: 'gruber-silent-night',
+      },
+      {
+        period: '1829 - 1835',
+        place: 'Berndorf bei Salzburg',
+        title: 'Tanítói évek és egyházzenei alkotómunka',
+        detail:
+          'Berndorfban kántorként és pedagógusként működött, miközben a Stille Nacht tiroli énekesek révén már Lipcsében és Bécsben is hódított.',
+      },
+      {
+        period: '1835 - 1863',
+        place: 'Hallein',
+        title: 'Karnagyi pályacsúcs és a szerzőség 1854-es igazolása',
+        detail:
+          'Hallein városi karnagyaként több tucat misét és egyházi művet írt, 1854-ben pedig a berlini királyi udvar kérésére írásban dokumentálta a Csendes éj 1818-as keletkezését.',
+      },
+    ],
+    historicalInfluences: [
+      'Osztrák-alpesi népi pásztorénekek és 6/8-os siciliana-pastorale hagyomány',
+      'Michael Haydn salzburgi egyházzenei és népéneki stílusa',
+      'Biedermeier polgári-templomi kórus- és gitárkíséretes házi muzsikálás',
+    ],
+    historicalLegacy:
+      'A Stille Nacht több mint háromszáz nyelvre lefordítva az emberiség közös békehimnuszává vált (az 1914-es karácsonyi fegyverszünettől az UNESCO osztrák szellemi kulturális örökség listájáig), megmutatva a tiszta, egyszerű dallam időtlen erejét.',
+    keyWorks: [
+      {
+        title: 'Csendes éj (Stille Nacht, heilige Nacht)',
+        catalogOrYear: '1818 (szöveg: Joseph Mohr)',
+        significance:
+          'A világ egyik legismertebb és legtöbb nyelvre lefordított karácsonyi éneke.',
+      },
+      {
+        title: 'Missa in D és halleini egyházi misék',
+        catalogOrYear: '1835 - 1860',
+        significance:
+          'Klasszikus-biedermeier salzburgi templomi stílusban írt liturgikus művek.',
+      },
+      {
+        title: 'Karácsonyi pásztormisék és német nyelvű egyházi énekek',
+        catalogOrYear: '1810 - 1860',
+        significance:
+          'A salzburgi és felső-ausztriai vidéki kántorhagyomány élő dokumentumai.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Franz_Xaver_Gruber',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Franz_Xaver_Gruber',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -2263,5 +2706,267 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl:
       'https://en.wikipedia.org/wiki/Recomposed_by_Max_Richter:_Vivaldi_%E2%80%93_The_Four_Seasons',
+  },
+
+  'jean-rondeau': {
+    portrait: {
+      fileName: 'jean-rondeau.jpg',
+      altText: 'Jean Rondeau csembalóművész portréfotója (Erran News)',
+      caption: 'Erran News portréfotója',
+      creator: 'Erran News',
+      license: 'CC BY-SA 3.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Jean_Rondeau.jpg',
+      objectPosition: 'center 18%',
+    },
+    birthYear: 1991,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Párizs)',
+    careerHighlights: [
+      '1991-ben Párizsban született francia csembalóművész és zongoraművész; a Párizsi Konzervatóriumban Blandine Verlet és Olivier Baumont növendéke volt.',
+      '2012-ben, mindössze huszonegy évesen megnyerte a brugge-i Nemzetközi Csembalóversenyt, és az Erato kiadó exkluzív művésze lett.',
+      '2017-ben a Netherlands Bach Society All of Bach sorozatában (Brugge, kétmanuálos csembalón), majd 2022-ben lemezen is emlékezetes, minden ismétlést megtartó Goldberg-variációk (BWV 988) tolmácsolást alkotott.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Jean_Rondeau_(musician)',
+  },
+
+  'glenn-gould': {
+    portrait: {
+      fileName: 'glenn-gould.jpg',
+      altText: 'Glenn Gould zongoraművész portréfotója (Richard Avedon, 1961)',
+      caption: 'Richard Avedon portréfotója (1961)',
+      creator: 'Richard Avedon',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Glenn_Gould_1961_(cropped).jpg',
+      objectPosition: 'center 18%',
+    },
+    birthYear: 1932,
+    deathYear: 1982,
+    nationalityOrOrigin: 'Kanada (Toronto)',
+    careerHighlights: [
+      '1932-ben Torontóban született kanadai zongoraművész, a 20. század egyik legikonikusabb és legvitatottabb Bach-tolmácsolója.',
+      '1955-ös bemutatkozó Goldberg-variációk felvétele elektromos energiájával és röntgenéles polifóniájával egy csapásra világsztárrá tette, 1964-ben pedig visszavonult a koncertpódiumtól, hogy a stúdiófelvétel művészetének szentelje magát.',
+      '1981-es, halála előtt egy évvel rögzített második Goldberg-variációk (BWV 988) felvétele elmélyült, arányos tempórendjével és kristálytiszta polifóniájával minden idők egyik legnagyobb lemezlegendája.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Glenn_Gould',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Glenn_Gould',
+  },
+
+  'ivan-fischer': {
+    portrait: {
+      fileName: 'ivan-fischer.jpg',
+      altText: 'Fischer Iván karmester portréfotója (Kispados, 2015)',
+      caption: 'Kispados portréfotója (2015)',
+      creator: 'Kispados',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Fischer_Iv%C3%A1n_(2015).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1951,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Budapest)',
+    careerHighlights: [
+      '1951-ben Budapesten született Kossuth-díjas magyar karmester és zeneszerző (Hans Swarowsky bécsi tanítványa, Fischer Ádám öccse).',
+      '1983-ban Kocsis Zoltánnal közösen megalapította a Budapesti Fesztiválzenekart (BFZ), amelyet a világ legjobb szimfonikus zenekarai közé emelt.',
+      'A Konzerthausorchester Berlin tiszteletbeli karmestere és a Concertgebouw Zenekar rendszeres vendége; Kodály- (Galántai táncok, Háry János) és Bartók-felvételei nemzetközi etalonok.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Iv%C3%A1n_Fischer',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Fischer_Iv%C3%A1n',
+  },
+
+  'john-williams': {
+    portrait: {
+      fileName: 'john-williams.jpg',
+      altText: 'John Williams karmester és zeneszerző portréfotója (Lindseysharpe, 2024)',
+      caption: 'Lindseysharpe portréfotója (2024)',
+      creator: 'Lindseysharpe',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:John_Williams_2024.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1932,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Államok (New York)',
+    careerHighlights: [
+      '1932-ben született ötszörös Oscar- és huszonhatszoros Grammy-díjas amerikai zeneszerző és karmester.',
+      '1980 és 1993 között a Boston Pops Orchestra vezető karmestere volt, és rendszeresen vezényelte a Bécsi és a Berlini Filharmonikusokat is.',
+      'A Reszkessetek, betörők! (Home Alone, 1990) filmzenekari Carol of the Bells hangszerelése új nemzedékek számára tette világhírűvé Leontovych négyhangos ukrán ostinatóját.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/John_Williams',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/John_Williams_(zeneszerz%C5%91)',
+  },
+
+  voces8: {
+    portrait: {
+      fileName: 'voces8.jpg',
+      altText: 'A VOCES8 brit a cappella vokálegyüttes portréfotója (VOCES8 Foundation)',
+      caption: 'VOCES8 Foundation együttesportré',
+      creator: 'VOCES8 Foundation',
+      license: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:KK_00587.jpg',
+      objectPosition: 'center 28%',
+    },
+    birthYear: undefined,
+    foundingYear: 2005,
+    nationalityOrOrigin: 'Egyesült Királyság (London)',
+    careerHighlights: [
+      '2005-ben egykori Westminster-apátsági fiúkóristák által alapított, Grammy-jelölt brit nyolctagú a cappella vokálegyüttes.',
+      'Repertoárja a reneszánsz polifóniától és barokk motettáktól a kortárs kórusművekig és karácsonyi énekekig ível, kristálytiszta intonációval és bársonyos hangszín-összeolvadással.',
+      'A londoni VOCES8 Centre művészeti központon keresztül világszerte évente több tízezer diákot von be a közösségi kóruséneklésbe.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/VOCES8',
+  },
+
+  'vienna-boys-choir': {
+    portrait: {
+      fileName: 'vienna-boys-choir.jpg',
+      altText: 'A Bécsi Fiúkórus (Wiener Sängerknaben) koncertfotója (Andreas Praefcke)',
+      caption: 'Andreas Praefcke koncertfotója',
+      creator: 'Andreas Praefcke',
+      license: 'CC BY 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Wiener_Saengerknaben.jpg',
+      objectPosition: 'center 32%',
+    },
+    birthYear: undefined,
+    foundingYear: 1498,
+    nationalityOrOrigin: 'Ausztria (Bécs)',
+    careerHighlights: [
+      '1498-ban I. Miksa császár alapította a bécsi udvari kápolna fiúkórusát, amely több mint ötszáz éve őrzi az osztrák-közép-európai vokális hagyományt.',
+      'Soraiból olyan zeneszerzők nőttek ki vagy dolgoztak velük szorosan együtt, mint Joseph Haydn, Franz Schubert, Anton Bruckner és Gustav Mahler.',
+      'A bécsi Hofburgkápolnában és karácsonyi koncertjeiken a Stille Nacht (Csendes éj) autentikus osztrák hangzásideálját közvetítik világszerte.',
+    ],
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Vienna_Boys'_Choir",
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/B%C3%A9csi_Fi%C3%BAk%C3%B3rus',
+  },
+
+  pentatonix: {
+    portrait: {
+      fileName: 'pentatonix.jpg',
+      altText: 'A Pentatonix amerikai a cappella együttes fotója (Anthony Quintano, 2023)',
+      caption: 'Anthony Quintano fotója (New York, 2023)',
+      creator: 'Anthony Quintano',
+      license: 'CC BY 2.0',
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Macy's_Thanksgiving_Day_Parade_2023_New_York_City_(53353384509)_(cropped).jpg",
+      objectPosition: 'center 25%',
+    },
+    birthYear: undefined,
+    foundingYear: 2011,
+    nationalityOrOrigin: 'Egyesült Államok (Arlington, Texas)',
+    careerHighlights: [
+      '2011-ben Texasban alakult háromszoros Grammy-díjas amerikai öttagú a cappella vokálegyüttes.',
+      'Klasszikus kóruspolifóniát, modern harmóniákat és vokális ütőhangszeres (beatbox) ritmikát ötvöző feldolgozásaik világszerte százmilliókhoz juttatták el az a cappella műfajt.',
+      '2012-es Carol of the Bells feldolgozásuk a 21. század egyik legnézettebb modern karácsonyi vokálfelvétele.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Pentatonix',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Pentatonix',
+  },
+
+  'constantinos-carydis': {
+    portrait: undefined,
+    birthYear: 1974,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Görögország (Athén)',
+    careerHighlights: [
+      '1974-ben Athénban született görög karmester; zongorát és zeneelméletet Athénban, karmesterkedést Münchenben tanult.',
+      'A Bécsi Állami Operaház, a Bajor Állami Operaház, a londoni Covent Garden, a Bécsi és a Berlini Filharmonikusok, valamint a frankfurti hr-Sinfonieorchester ünnepelt vendégkarmestere.',
+      'Rendkívül élénk ritmikai fantáziával és színházi erejű agogikával vezényli Kodály Galántai táncait és a 20. századi zenekari repertoárt.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Constantinos_Carydis',
+  },
+
+  'juraj-valcuha': {
+    portrait: undefined,
+    birthYear: 1976,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Szlovákia (Pozsony)',
+    careerHighlights: [
+      '1976-ban Pozsonyban született szlovák karmester, aki a Pozsonyi Konzervatóriumban zeneszerzést, karmesterkedést és cimbalmot is tanult, majd Szentpéterváron Ilja Muszin és Párizsban Fürst János növendéke volt.',
+      'Vezető karmestere volt a torinói RAI Nemzeti Szimfonikus Zenekarnak (2009 - 2016) és a nápolyi Teatro di San Carlo operaháznak (2016 - 2022).',
+      '2022 óta a Houston Symphony zeneigazgatója; a közép-európai és magyar zenekari repertoár, köztük Kodály Háry János-szvitjének szuggesztív tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Juraj_Val%C4%8Duha',
+  },
+
+  'michal-nesterowicz': {
+    portrait: undefined,
+    birthYear: 1974,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Lengyelország (Wrocław)',
+    careerHighlights: [
+      '1974-ben Wrocławban született lengyel karmester, a 2008-as Cadaqués Nemzetközi Karmesterverseny győztese.',
+      'A Sinfonieorchester Basel első vendégkarmestere és a tenerifei szimfonikus zenekar egykori vezető karmestere, a Concertgebouw, a Gewandhausorchester és a frankfurti hr-Sinfonieorchester keresett vendége.',
+      'Elegáns, színgazdag és szellemes frankfurti A diótörő-szvit koncertfelvétele (2019) élőben mutatja meg Csajkovszkij hangszerelési varázsát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sinfonieorchester_Basel',
+  },
+
+  'royal-choral-society': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1871,
+    nationalityOrOrigin: 'Egyesült Királyság (London)',
+    careerHighlights: [
+      '1871-ben, a londoni Royal Albert Hall megnyitására alapított, több mint százötven éves nagy múltú brit oratóriumkórus.',
+      '1876 óta minden nagypénteken és rendszeres karácsonyi hangversenyeken is megszólaltatja Händel Messiását a Royal Albert Hallban.',
+      'A brit monumentális kórus- és oratóriumhagyomány egyik legismertebb őrzője, amely világszerte népszerűsítette a Halleluja kórus közösségi élményét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Royal_Choral_Society',
+  },
+
+  'kings-singers': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1968,
+    nationalityOrOrigin: 'Egyesült Királyság (Cambridge)',
+    careerHighlights: [
+      '1968-ban a cambridge-i King\'s College hat kórusösztöndíjasa által alapított, kétszeres Grammy-díjas brit hattagú a cappella vokálegyüttes.',
+      'Több mint fél évszázada a világ egyik vezető kamaravokális együttese, amely a reneszánsz madrigáloktól a kortárs kompozíciókig és karácsonyi énekekig páratlan hangszínegyensúlyt teremt.',
+      'Intim, kristálytiszta Stille Nacht (Csendes éj) előadásuk a kamarakórus-hagyomány egyik legfinomabb karácsonyi felvétele.',
+    ],
+    wikipediaUrl: "https://en.wikipedia.org/wiki/The_King's_Singers",
+  },
+
+  'ukrainian-choir-shchedryk': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1916,
+    nationalityOrOrigin: 'Ukrajna (Kijev)',
+    careerHighlights: [
+      'Az eredeti 1916-os kijevi bemutatóhoz és az ukrán a cappella kórusiskolához kötődő autentikus ukrán nyelvű Scsedrik-előadói hagyomány.',
+      'Megőrzi a téli-újévi fecskehívó ukrán népdalszöveg eredeti ritmikáját, artikulációját és kelet-európai kórus-hangszínét.',
+      'Élő összehasonlítási alapot ad Peter J. Wilhousky 1936-os angol Carol of the Bells szövegváltozatával és modern átdolgozásaival szemben.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Shchedryk_(song)',
+  },
+
+  'altoclef-score-vpo': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1842,
+    nationalityOrOrigin: 'Ausztria / nemzetközi partitúravideó',
+    careerHighlights: [
+      'A Bécsi Filharmonikusok (Wiener Philharmoniker, alapítva 1842) klasszikus hangfelvételét teljes zenekari partitúrával szinkronizáló zeneelemző kiadvány.',
+      'Lehetővé teszi, hogy a Diótörő szvit minden egyes hangszerelési fogását (a Cukortündér cselesztaszólójától a Virágkeringő hárfakadenciájáig) kottával együtt kövesd.',
+      'Kiváló oktatási és elemzési kiegészítője az élő koncertfelvételnek az Interpretációs laborban.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/The_Nutcracker',
+  },
+
+  'ms-scores-orchestra': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1927,
+    nationalityOrOrigin: 'Nemzetközi zenekari partitúravideó (Magyarország / Európa)',
+    careerHighlights: [
+      'Kodály Zoltán 1927-es Háry János zenekari szvitjének teljes partitúráját szinkronizáltan bemutató, hangszerelés-elemzésre készített felvétel.',
+      'Kottáról követhetővé teszi a nyitó zenekari tüsszentést, a Bécsi harangjáték ütőhangszereit, a koncertcimbalom szólóját és az Intermezzo verbunkos ritmusait.',
+      'Ideális vizuális párja a frankfurti élő koncertfelvételnek a Hallgatóterem A/B összehasonlítójában.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/H%C3%A1ry_J%C3%A1nos',
   },
 };

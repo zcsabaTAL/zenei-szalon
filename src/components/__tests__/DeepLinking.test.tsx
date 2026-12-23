@@ -83,8 +83,17 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
     expect(document.title).toBe('Kirill Petrenko | Zenei Szalon');
   });
 
-  it('a #/konyvtar?polc=mek link közvetlenül a MEK OSZK polcot nyitja meg', () => {
-    window.history.replaceState(null, '', '#/konyvtar?polc=mek');
+  it('a #/konyvtar?polc=mek link közvetlenül a MEK OSZK polcot nyitja meg, és S30-01: a kiemelt tétel (tetel=) is belekerül a másolt Könyvtár linkbe', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '#/konyvtar?polc=mek&tetel=mek-kodaly-galanta',
+    );
+
+    const user = userEvent.setup();
+    const writeText = vi
+      .spyOn(navigator.clipboard, 'writeText')
+      .mockResolvedValue(undefined);
 
     render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
 
@@ -94,9 +103,17 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       'true',
     );
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '18 / 148 forrás',
+      '24 / 188 forrás',
     );
-    expect(screen.getByTestId('library-share-link-btn')).toBeInTheDocument();
+    const shareBtn = screen.getByTestId('library-share-link-btn');
+    expect(shareBtn).toBeInTheDocument();
+    await user.click(shareBtn);
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledTimes(1);
+    });
+    expect(writeText.mock.calls[0]?.[0]).toContain(
+      '#/konyvtar?polc=mek&tetel=mek-kodaly-galanta',
+    );
     expect(document.title).toBe('Könyvtár | Zenei Szalon');
   });
 

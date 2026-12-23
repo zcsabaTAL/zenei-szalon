@@ -37,7 +37,7 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     title: 'Zenetörténeti műhely és esztétika',
     subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A tizennyolc mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
+      'A huszonnégy mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -166,6 +166,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'bach-bwv248',
       'corelli-op6-8',
       'bach-bwv988',
+      'handel-messiah',
     ],
     relatedConceptIds: [
       'node-neapolitan-picardy',
@@ -176,6 +177,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-oratorio-parody-chorale',
       'node-goldberg-canon-architecture',
       'node-canon-quodlibet-french-overture',
+      'node-baroque-oratorio-chorus-handel',
     ],
   },
   {
@@ -899,6 +901,86 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-baroque-ritornello-program-music',
     ],
   },
+  {
+    id: 'eosze-1977',
+    author: 'Eősze László',
+    year: 1977,
+    title: 'Kodály Zoltán élete és munkássága.',
+    publisher: 'Zeneműkiadó',
+    city: 'Budapest',
+    formattedCitation:
+      'Eősze László (1977): Kodály Zoltán élete és munkássága. Zeneműkiadó, Budapest, 1977.',
+    relevanceSummary:
+      'A magyar Kodály-kutatás alapvető monográfiája, amely hiteles forrásokkal tárja fel Kodály galántai gyermekéveit, a Galántai táncok 1800 körüli bécsi verbunkos-forrásait, valamint a Háry János daljáték és zenekari szvit keletkezését, népdalanyagát és koncertcimbalom-hangszerelését.',
+    laymanSummary:
+      'A legismertebb magyar Kodály-életrajz és műkalauz, amelyből megismerheted, hogyan született meg a Galántai táncok a zeneszerző gyermekkori emlékeiből, és miért lett világhírű Háry János cimbalmos meséje.',
+    relatedWorkIds: ['kodaly-galanta', 'kodaly-hary-janos'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-ethnomusicology-folk-research',
+      'node-liszt-academy-tradition',
+    ],
+  },
+  {
+    id: 'burrows-1991',
+    author: 'Donald Burrows',
+    year: 1991,
+    title: 'Handel: Messiah.',
+    translatorOrEditionNote: 'Cambridge Music Handbooks',
+    publisher: 'Cambridge University Press',
+    city: 'Cambridge',
+    formattedCitation:
+      'Donald Burrows (1991): Handel: Messiah (Cambridge Music Handbooks). Cambridge University Press, Cambridge, 1991.',
+    relevanceSummary:
+      'Mérvadó zenetudományi kézikönyv Händel 1741-es Messiás oratóriumának 24 napos megkomponálásáról, az 1742-es dublini jótékonysági ősbemutatóról, a korabeli előadói változatokról és a Halleluja kórus homofon-unisono-fúga szerkezeti felépítéséről.',
+    laymanSummary:
+      'Világos, élvezetes kézikönyv Händel Messiásáról: elmeséli az 1742-es dublini ősbemutató izgalmas történetét, és lépésről lépésre megmutatja, mitől olyan elsöprő erejű a Halleluja kórus.',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: [
+      'node-baroque-oratorio-chorus-handel',
+      'node-oratorio-parody-chorale',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'wiley-1985',
+    author: 'Roland John Wiley',
+    year: 1985,
+    title: "Tchaikovsky's Ballets: Swan Lake, Sleeping Beauty, Nutcracker.",
+    publisher: 'Oxford University Press',
+    city: 'Oxford',
+    formattedCitation:
+      "Roland John Wiley (1985): Tchaikovsky's Ballets: Swan Lake, Sleeping Beauty, Nutcracker. Oxford University Press, Oxford, 1985.",
+    relevanceSummary:
+      'A Csajkovszkij-balettek klasszikus forráskritikai monográfiája: korabeli dokumentumokkal mutatja be A diótörő 1892-es szentpétervári keletkezését, az op. 71a koncertszvit hangszerelési találékonyságát és a párizsi Mustel-cseleszta titkos beszerzésének történetét.',
+    laymanSummary:
+      'Lebilincselő könyv Csajkovszkij három híres balettjéről, amely elárulja a párizsi cseleszta titkos Oroszországba csempészését és A diótörő varázslatos hangszíneinek kulisszatitkait.',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: [
+      'node-ballet-suite-celesta-tchaikovsky',
+      'node-orchestration-promenade-pictures',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'studwell-1995',
+    author: 'William E. Studwell',
+    year: 1995,
+    title: 'The Christmas Carol Reader.',
+    publisher: 'Haworth Press',
+    city: 'New York',
+    formattedCitation:
+      'William E. Studwell (1995): The Christmas Carol Reader. Haworth Press, New York, 1995.',
+    relevanceSummary:
+      'Kultúrtörténeti és zenetörténeti forráskönyv az európai és amerikai karácsonyi énekkincs történetéről: részletesen dokumentálja Franz Xaver Gruber és Joseph Mohr 1818-as oberndorfi Stille Nachtjának eredetét, valamint Mikola Leontovics ukrán Scsedrikjének Carol of the Bells néven befutott világkarrierjét.',
+    laymanSummary:
+      'Olvasmányos történeti gyűjtemény a világ legismertebb karácsonyi énekeiről: megismerheted belőle a Csendes éj 1818-as karácsonyestéjét és az ukrán Scsedrikből lett Carol of the Bells kalandos útját.',
+    relatedWorkIds: ['leontovych-carol', 'gruber-silent-night'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -912,8 +994,18 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az ostinato (olaszul makacs) elve egyszerre teremt kiszámíthatóságot és kumulatív feszültséget. Bach BWV 582-es művében a nyolcütemes melodikus basszus húsz variáción át marad érintetlen formai egység, még akkor is, amikor regisztert vált vagy arpeggióba rejtőzik. Beethoven VII. szimfóniájának a-moll Allegretto tételében ugyanez az építőelv már nemcsak melodikus basszusként, hanem állandósult daktilikus-spondeusi ritmusképletként szervez meg egy teljes szimfonikus tételt.',
     laymanExplanation:
       'Az ostinato olyan, mint egy rendíthetetlen pillérsor: ugyanaz a basszus- vagy ritmuslépés tér vissza újra és újra, miközben körülötte minden emeleten egyre gazdagabb díszítés és erősebb érzelmi hullámzás épül fel.',
-    relatedWorkIds: ['bach-bwv582', 'beethoven-sym7', 'brahms-sym4'],
-    relatedSectionIds: ['bwv582-passacaglia', 'sym7-mvt2', 'brahms4-mvt4'],
+    relatedWorkIds: [
+      'bach-bwv582',
+      'beethoven-sym7',
+      'brahms-sym4',
+      'leontovych-carol',
+    ],
+    relatedSectionIds: [
+      'bwv582-passacaglia',
+      'sym7-mvt2',
+      'brahms4-mvt4',
+      'leontovych-carol-full',
+    ],
     citationIds: ['williams-2003', 'stauffer-2024', 'rosen-1977', 'frisch-2003'],
   },
   {
@@ -1203,12 +1295,18 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Liszt Ferenc nemcsak a weimari Altenburgban alakította ki modern európai zongoraiskoláját (amelynek tanítványi láncolata Martin Krausén keresztül közvetlenül Claudio Arrau 1970-es felvételéig vezet, Alan Walker, 1989), hanem 1875-ben megalapította a budapesti Zeneakadémiát is. Ebben az intézményben nevelkedett a huszadik századi magyar zene teljes élvonala, köztük Bartók Béla (Liszt-tanítvány Thomán István növendéke) és karmester-pályatársa, Fritz Reiner. A h-moll szonáta formai szigora, poétikai-szimbolikus „kereszt”-motívumának magyar zenetudományi vizsgálata (Paul Merrick, 2011) és a magyar zeneakadémiai iskola szöveghű, intellektuálisan fegyelmezett, mégis izzó előadói etosza szoros szellemi hidat képez Liszt és Bartók között (Hamburger Klára, 1986).',
     laymanExplanation:
       'Közvetlen szellemi és tanári láncolat köti össze Liszt Ferenc weimari és budapesti műhelyét Bartók Bélával és a nagy magyar előadóművészekkel: a Zeneakadémia alapítása óta ez a hagyomány egyszerre jelenti a ragyogó hangszeres tudást és a partitúra mély tiszteletét.',
-    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106', 'dubrovay-fellini'],
+    relatedWorkIds: [
+      'liszt-sonata-bminor',
+      'bartok-sz106',
+      'dubrovay-fellini',
+      'kodaly-galanta',
+    ],
     relatedSectionIds: [
       'liszt-s178-expo',
       'liszt-s178-fugato-coda',
       'sz106-mvt1',
       'dubrovay-fellini-full',
+      'kodaly-galanta-full',
     ],
     citationIds: [
       'hamburger-1986',
@@ -1217,6 +1315,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'merrick-2011',
       'dubrovay-mma-wiki',
       'solymosi-tari-2015',
+      'eosze-1977',
     ],
   },
   {
@@ -1269,6 +1368,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bartok-sz106',
       'bach-bwv248',
       'bach-bwv988',
+      'handel-messiah',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -1277,6 +1377,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv248-1',
       'bwv988-var10',
       'bwv988-var16',
+      'handel-messiah-hallelujah',
     ],
     citationIds: [
       'williams-2003',
@@ -1285,6 +1386,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'lendvai-1955',
       'wolff-2000',
       'williams-2001',
+      'burrows-1991',
     ],
   },
   {
@@ -1526,14 +1628,31 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az etnomuzikológia (összehasonlító népzenekutatás) a 20. század elején vált önálló tudományággá, amelyben Bartók Béla és Kodály Zoltán 1905-től végzett fonográfos gyűjtőútjai világtörténelmi fordulatot hoztak (Kroó György, 1980; Somfai László, 1996). Bartók nem egzotikus díszítésként idézett népdalokat, hanem a magyar, román, szlovák, délszláv és észak-afrikai parasztzene belső szerkezeti törvényeit (pentatónia, modális hangsorok, aszimmetrikus ritmusok, parlando-rubato előadásmód) emelte be saját magas műzenei nyelvébe, ami az Sz. 106 II. és IV. tételének ritmikai és modális világában is tisztán hallható. Előzményként már a 19. században Brahms is mély filológiai érdeklődéssel kutatta a régi német népdalokat (Volkslieder) és kora újkori énekforrásokat, amelyeket Natasha Loges (2012) elemzése szerint alkotói módszerének szerves részévé tett.',
     laymanExplanation:
       'Bartók fonográffal a hátán járta a falvakat, hogy lejegyezze az eredeti, régi parasztdalokat, mielőtt eltűnnének. Ebből született a modern népzenekutatás, és ebből a friss, őszinte forrásból merítve újította meg a 20. századi komolyzenét, folytatva azt a kíváncsi hagyománykutatást, amely már Brahms műhelyében is elkezdődött.',
-    relatedWorkIds: ['bartok-sz106', 'brahms-sym4', 'vaughan-williams-lark'],
+    relatedWorkIds: [
+      'bartok-sz106',
+      'brahms-sym4',
+      'vaughan-williams-lark',
+      'leontovych-carol',
+      'kodaly-galanta',
+      'kodaly-hary-janos',
+    ],
     relatedSectionIds: [
       'sz106-mvt2',
       'sz106-mvt4',
       'brahms4-mvt2',
       'vaughan-williams-lark-full',
+      'leontovych-carol-full',
+      'kodaly-galanta-full',
+      'hary-3-song',
+      'hary-5-intermezzo',
     ],
-    citationIds: ['kroo-1980', 'somfai-1996', 'loges-2012', 'kennedy-1964'],
+    citationIds: [
+      'kroo-1980',
+      'somfai-1996',
+      'loges-2012',
+      'kennedy-1964',
+      'eosze-1977',
+    ],
   },
   {
     id: 'node-verismo-aria-dramaturgy',
@@ -1588,13 +1707,18 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Arcangelo Corelli op. 6-os sorozatával (Peter Allsop, 1999) vált klasszikussá a concerto grosso műfaja, amelyben három szólista (két hegedű és cselló: a concertino) lép kiegyensúlyozott térbeli és dinamikai párbeszédbe a teljes vonószenekarral (ripieno). A római karácsonyi hagyomány különleges gyöngyszeme a 12/8-os Pastorale: kitartott kvint- vagy tonika-orgonapont (dudabasszus) felett ringatózó terc-párhuzamok idézik meg az olasz pásztorok (pifferari) éjféli zenéjét, amely Corelli op. 6 Nr. 8 zárótételében és Vivaldi Tavasz-fináléjában egyaránt felejthetetlen formát öltött (Michael Talbot, 2000; Nikolaus Harnoncourt, 1989).',
     laymanExplanation:
       'A concerto grossóban nem egyetlen magányos szólista áll szemben a zenekarral, hanem egy háromtagú kis csapat beszélget barátságosan a nagy vonóskarral. A karácsonyi pastorale pedig a régi itáliai pásztorok éjféli dudazenéjét varázsolja vonósokra: mély, hosszan búgó alaphang felett két hegedű ringatózik, mint egy békés altatódal.',
-    relatedWorkIds: ['corelli-op6-8', 'vivaldi-four-seasons'],
+    relatedWorkIds: [
+      'corelli-op6-8',
+      'vivaldi-four-seasons',
+      'gruber-silent-night',
+    ],
     relatedSectionIds: [
       'corelli-1',
       'corelli-2',
       'corelli-3',
       'corelli-6',
       'vivaldi-spring-3',
+      'gruber-silent-night-full',
     ],
     citationIds: [
       'allsop-1999',
@@ -1602,6 +1726,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'harnoncourt-1989',
       'smith-2016',
       'van-boer-2017',
+      'studwell-1995',
     ],
   },
   {
@@ -1614,7 +1739,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A lutheránus barokk oratórium három eltérő nézőpontot sző egyetlen dramaturgiává (Christoph Wolff, 2000): a bibliai történetet elbeszélő Evangélista recitativóit, a személyes lelki reflexiót hordozó szólóáriákat és a gyülekezet közös imáját megtestesítő négyszólamú korálokat. A Karácsonyi oratórium (BWV 248) híres példája a barokk paródiaeljárásnak (amely a 18. században nem gúnyolódást, hanem igényes, új szövegre történő átkomponálást jelentett): Bach korábbi világi köszöntő-kantátáinak (BWV 213, BWV 214) legszebb tételeit emelte át gondos hangfestő és retorikai finomhangolással a karácsonyi ünnepkörbe (Nikolaus Harnoncourt, 1989).',
     laymanExplanation:
       'A zenetörténetben a „paródia” nem viccelődést jelent: Bach úgy gondolta, hogy a szász udvarnak írt ragyogó ünnepi zenéi túl értékesek ahhoz, hogy csak egyszer szólaljanak meg, ezért új, karácsonyi szöveggel és finom módosításokkal örök életű egyházi mesterművé emelte őket a Karácsonyi oratóriumban.',
-    relatedWorkIds: ['bach-bwv248'],
+    relatedWorkIds: ['bach-bwv248', 'handel-messiah'],
     relatedSectionIds: [
       'bwv248-1',
       'bwv248-2',
@@ -1623,8 +1748,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv248-7',
       'bwv248-8',
       'bwv248-9',
+      'handel-messiah-hallelujah',
     ],
-    citationIds: ['wolff-2000', 'harnoncourt-1989'],
+    citationIds: ['wolff-2000', 'harnoncourt-1989', 'burrows-1991'],
   },
   {
     id: 'node-classical-surprise-variation',
@@ -1674,14 +1800,23 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az Egy kiállítás képei kettős mestermű (Michael Russ, 1992): Muszorgszkij 1874-es zongoraciklusában a váltakozó 5/4-es és 6/4-es Promenád nem puszta közjáték, hanem pszichológiai kötőanyag, amely minden kép után átveszi az imént látott jelenet hangnemét és érzelmi súlyát, majd a Cum mortuis tételben és A kijevi nagykapuban szervesen összeolvad a képekkel. Maurice Ravel 1922-es zenekari átirata a modern hangszerelés tankönyvi csúcspontja: ahelyett, hogy egyenletesen szétosztaná a hangokat, minden karakterhez ikonikus szólószínt társít (szólótrombita a Promenádhoz, altszaxofon az Ódon várkastélyhoz, tenortuba a Bydlóhoz, szordínós pikolótrombita Schmuÿléhez, csőharangok és teljes rézfúvóskar Kijev nagykapujához).',
     laymanExplanation:
       'Gondolj Ravel hangszerelésére úgy, mint amikor egy fekete-fehér grafikasorozatot a világ legjobb festője káprázatos színekkel kelt életre: minden egyes festményhez pontosan a legbeszédesebb szólóhangszert választotta ki, a képek között visszatérő sétadallam (Promenád) pedig végig kézen fog és elárulja, milyen hangulatban lépsz tovább a galériában.',
-    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedWorkIds: [
+      'mussorgsky-pictures',
+      'kodaly-hary-janos',
+      'tchaikovsky-nutcracker',
+    ],
     relatedSectionIds: [
       'pictures-prom1',
       'pictures-castle',
       'pictures-goldenberg',
       'pictures-kiev',
+      'hary-1-prelude',
+      'hary-2-clock',
+      'hary-4-napoleon',
+      'nutcracker-3-sugarplum',
+      'nutcracker-8-flowers',
     ],
-    citationIds: ['russ-1992', 'mcadams-2022'],
+    citationIds: ['russ-1992', 'mcadams-2022', 'wiley-1985'],
   },
   {
     id: 'node-goldberg-canon-architecture',
@@ -1745,6 +1880,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mahler-sym5',
       'haydn-sym94',
       'bartok-sz106',
+      'tchaikovsky-nutcracker',
     ],
     relatedSectionIds: [
       'pictures-prom1',
@@ -1754,8 +1890,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mahler5-mvt3',
       'haydn94-mvt2',
       'sz106-mvt3',
+      'nutcracker-1-overture',
+      'nutcracker-3-sugarplum',
+      'nutcracker-6-chinese',
+      'nutcracker-8-flowers',
     ],
-    citationIds: ['mcadams-2022', 'russ-1992', 'adorno-1960'],
+    citationIds: ['mcadams-2022', 'russ-1992', 'adorno-1960', 'wiley-1985'],
   },
   {
     id: 'node-canon-quodlibet-french-overture',
@@ -1802,8 +1942,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A bécsi klasszikus egyházzenében (Alfred Einstein, 1945; Charles Rosen, 1977) Mozart 1791-es Ave verum corpus, K. 618 motettája a legnagyobb sűrítés csodája. A végig előírt sotto voce (fojtott, halkan suttogó hang) és az egyszerű négyszólamú homofónia megrendítő kontrasztba lép a középső szakasz („Cuius latus perforatum”) váratlan kromatikus és enharmonikus modulációjával, amely F-dúron és feszült szűkített akkordokon át vezeti a hallgatót az „Esto nobis” kánonszerű imitációjához és a megdicsőült D-dúr utójátékhoz. A kórus előadásában a vibrátó fegyelmezése, a frázisok lélegzése és a templomi tér akusztikája alapvetően alakítja a 46 ütem hatását.',
     laymanExplanation:
       'A „sotto voce” azt jelenti: suttogó, fojtott, befelé figyelő hangon. Mozart ebben a mindössze háromperces motettában megmutatta, hogy a legnagyobb érzelmi erőhöz nem hangos zenekari robbanás kell, hanem egy halkan lélegző kórus és néhány szívbemarkolóan meglepő harmóniaváltás a darab közepén.',
-    relatedWorkIds: ['mozart-ave-verum'],
-    relatedSectionIds: ['mozart-ave-verum-full'],
+    relatedWorkIds: ['mozart-ave-verum', 'gruber-silent-night'],
+    relatedSectionIds: ['mozart-ave-verum-full', 'gruber-silent-night-full'],
     citationIds: ['einstein-1945', 'rosen-1977'],
   },
   {
@@ -1824,6 +1964,77 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'richter-winter-1',
     ],
     citationIds: ['fink-2005', 'talbot-2000'],
+  },
+  {
+    id: 'node-verbunkos-cimbalom-kodaly',
+    pillarId: 'historical-context',
+    title: 'Magyar verbunkos, lassú-friss dramaturgia és koncertcimbalom (Kodály)',
+    summary:
+      'Hogyan emeli Kodály Zoltán a 18-19. századi magyar toborzótáncot (verbunkos) és a Schunda-féle koncertcimbalmot modern szimfonikus nagyformává.',
+    deepExplanation:
+      'A verbunkos (a német Werbung, toborzás szóból) a 18-19. századi magyar hangszeres nemzeti zene alaprétege: jellegzetessége a lassú (rapszodikus, bővített szekundokkal és éles bokázó pontozással díszített) és a fokozatosan gyorsuló friss (tüzes 2/4-es) táncpár (Eősze László, 1977). Kodály Zoltán két ikonikus műben emelte egyetemes szimfonikus szintre ezt a hagyományt: a Galántai táncokban (1933) egy 1800 körüli bécsi verbunkos-gyűjteményből és gyermekkori emlékeiből épített rondószerű egytételes nagyformát tárogatót idéző klarinét-kadenciával, míg a Háry János-szvitben (1927) a Budapesten Schunda Vencel József által tökéletesített koncertcimbalmot emelte nagyzenekari szólóhangszerré a Dal és az Intermezzo tételekben.',
+    laymanExplanation:
+      'A verbunkos az a büszke, pattogó, élesen pontozott magyar tánczene, amely lassú, méltóságteljes kezdésből egyre tüzesebb, fergeteges gyors táncba csap át! Kodály Zoltán a Galántai táncokban és a Háry János cimbalmos Intermezzójában az egész világ hangversenytermeibe elvitte ezt a magyar kincset.',
+    relatedWorkIds: ['kodaly-galanta', 'kodaly-hary-janos'],
+    relatedSectionIds: [
+      'kodaly-galanta-full',
+      'hary-1-prelude',
+      'hary-3-song',
+      'hary-5-intermezzo',
+      'hary-6-emperor',
+    ],
+    citationIds: ['eosze-1977'],
+  },
+  {
+    id: 'node-baroque-oratorio-chorus-handel',
+    pillarId: 'form-architecture',
+    title: 'Angol barokk oratórium-kórusszövés: homofónia, unisono és fúga (Händel)',
+    summary:
+      'Hogyan váltogatja és rétegzi Händel a Halleluja kórusban a diadalmas akkordkiáltást, az egyszólamú unisono cantus firmust és a barokk fúgát.',
+    deepExplanation:
+      'Georg Friedrich Händel az angol oratórium műfajában a kórust emelte a zenedráma főszereplőjévé (Donald Burrows, 1991; Nikolaus Harnoncourt, 1989). A Messiás (HWV 56, 1741) II. részét lezáró Halleluja kórusban mindössze 94 ütem alatt négy nagy barokk textúratípus fonódik egymásba: pattogó homofon akklamáció („Hallelujah”), monumentális egyszólamú kórus-unisono („For the Lord God omnipotent reigneth”), áhítatos korálszerű nyugvópont („The kingdom of this world”), végül a basszusból induló, trombitákkal megtámogatott barokk fúga („And He shall reign for ever and ever”), amelyet a felfelé lépcsőző „King of Kings” kiáltások és egy drámai generálpauza koronáz meg.',
+    laymanExplanation:
+      'Azért annyira hatásos Händel Halleluja kórusa, mert egy percig sem marad egyhangú: hol mindenki együtt kiált ujjongó akkordokat, hol egyetlen óriási közös hangon énekel az egész kórus, hol halkan megnyugszik, hol pedig fúgában kergetik egymást a szólamok a trombiták felett!',
+    relatedWorkIds: ['handel-messiah'],
+    relatedSectionIds: ['handel-messiah-hallelujah'],
+    citationIds: ['burrows-1991', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-ballet-suite-celesta-tchaikovsky',
+    pillarId: 'performance-practice',
+    title: 'Szimfonikus balettszvit és a Mustel-cseleszta felfedezése (Csajkovszkij)',
+    summary:
+      'Hogyan forradalmasította Csajkovszkij a karaktertáncok hangszerelését és mutatta be a világnak Párizsból hozatott csodahangszerét, a cselesztát.',
+    deepExplanation:
+      'Csajkovszkij 1892-es A diótörő-szvitjében (op. 71a) minden egyes rövid balettszám önálló hangszerelési kísérlet (Roland John Wiley, 1985): a Kis nyitányban elhagyja a mély vonósokat, a Kínai táncban több oktávnyi távolságra állítja szembe a fagottokat és a pikolót, a Nádsípok táncában három fuvola kamarazenei polifóniáját kíséri pizzicato vonósokkal. A legemblematikusabb újítás mégis A cukortündér tánca, amelyben Csajkovszkij az 1891-ben Párizsban titokban megvásárolt Auguste Mustel-féle cselesztát (kalapáccsal megütött acéllemezekkel működő billentyűs hangszert) állította szembe a sötét basszusklarinéttal, megnyitva az utat a 20. századi hangszín-költészet (köztük Bartók Sz. 106-os cselesztája) felé.',
+    laymanExplanation:
+      'Csajkovszkij 1891-ben Párizsban talált rá a cselesztára, erre a kis zongorára hasonlító, mégis fagyos harangokként csillogó hangszerre, és titokban hazavitte Szentpétervárra, hogy ő használhassa elsőként a világon A cukortündér táncában! Ugyanez a csodás hangszer tért vissza 44 évvel később Bartók budapesti remekművében is.',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedSectionIds: [
+      'nutcracker-1-overture',
+      'nutcracker-2-march',
+      'nutcracker-3-sugarplum',
+      'nutcracker-4-trepak',
+      'nutcracker-5-arabian',
+      'nutcracker-6-chinese',
+      'nutcracker-7-reedflutes',
+      'nutcracker-8-flowers',
+    ],
+    citationIds: ['wiley-1985'],
+  },
+  {
+    id: 'node-carol-ostinato-shchedryk',
+    pillarId: 'harmony-tonality',
+    title: 'Karácsonyi énekek zenei szerkezete: népi ostinato és 6/8-os pasztorál',
+    summary:
+      'Két világhírű karácsonyi archetípus: Leontovych négyhangos ukrán ostinatója (Scsedrik) és Gruber tizenkét ütemes 6/8-os bölcsődala (Csendes éj).',
+    deepExplanation:
+      'A karácsonyi vokális repertoár két legmaradandóbb alkotása a lehető legnagyobb gazdaságossággal ér el egyetemes hatást (William E. Studwell, 1995). Mykola Leontovych 1916-os Scsedrikje (később Carol of the Bells) egyetlen ősi, négyhangos (b-a-b-g) 3/4-es ukrán újévi ostinato-sejtre rétegez négy egyenrangú a cappella szólamot és ereszkedő ellenpontot. Ezzel szemben Franz Xaver Gruber 1818-as Csendes éje (Stille Nacht) a barokk 6/8-os siciliano-pasztorál (Corelli, Bach) békés bölcsődal-ringatását sűríti egyetlen 12 ütemes, mindössze három alapfokú harmóniára (I-V-IV-I) épülő, tökéletes arányú dallamívbe.',
+    laymanExplanation:
+      'Érdekes látni, hogy a két legismertebb téli-karácsonyi kórusmű egyaránt pici, egyszerű zenei építőkockákból született! A Carol of the Bells mindössze négy pörgő hangból épít egész harangzúgást, a Csendes éj pedig tizenkét ringatózó ütemből és három alapakkordból varázsol időtlen szentesti békét.',
+    relatedWorkIds: ['leontovych-carol', 'gruber-silent-night'],
+    relatedSectionIds: ['leontovych-carol-full', 'gruber-silent-night-full'],
+    citationIds: ['studwell-1995'],
   },
 ];
 
@@ -2077,6 +2288,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: '1725 és 2012: Vivaldi ritornell-formájának posztminimalista újrakomponálása',
     explanation:
       'Közel három évszázad élő párbeszéde: Max Richter Vivaldi 1725-ös op. 8-as hegedűversenyeinek legikonikusabb negyedéből repetitív hurkokkal és fáziseltolódásokkal teremtett önálló 21. századi nagyciklust.',
+  },
+  {
+    id: 'edge-kodaly-galanta-hary-verbunkos',
+    sourceWorkId: 'kodaly-galanta',
+    targetWorkId: 'kodaly-hary-janos',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-verbunkos-cimbalom-kodaly',
+    label: 'Magyar verbunkos-testvérpár: Galántai táncok és Háry János',
+    explanation:
+      'Kodály Zoltán két legnépszerűbb zenekari főművét ugyanaz a 19. századi magyar verbunkos-ritmika, pentaton népdal-líra és hangszeres virtuozitás (tárogatót idéző klarinét és koncertcimbalom) köti össze.',
+  },
+  {
+    id: 'edge-kodaly-bartok-folk-research',
+    sourceWorkId: 'kodaly-galanta',
+    targetWorkId: 'bartok-sz106',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-ethnomusicology-folk-research',
+    label: 'Bartók és Kodály 1905-től induló magyar népzenekutatása',
+    explanation:
+      'A két jóbarát közös fonográfos népdalgyűjtése két eltérő, mégis mélyen rokon szimfonikus világot teremtett: Bartók Sz. 106-os hídformáját és Kodály verbunkos-alapú Galántai táncait.',
+  },
+  {
+    id: 'edge-tchaikovsky-bartok-celesta',
+    sourceWorkId: 'tchaikovsky-nutcracker',
+    targetWorkId: 'bartok-sz106',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-ballet-suite-celesta-tchaikovsky',
+    label: 'A cseleszta útja: Csajkovszkij Cukortündérétől Bartók éjszakai zenéjéig',
+    explanation:
+      'Csajkovszkij 1892-ben A diótörőben mutatta be a világnak a párizsi Mustel-cselesztát; negyvennégy évvel később ugyanez a kristályos hangszer lett Bartók Sz. 106-os remekművének kulcsfontosságú éjszakai hangszíne.',
+  },
+  {
+    id: 'edge-handel-bach-oratorio',
+    sourceWorkId: 'handel-messiah',
+    targetWorkId: 'bach-bwv248',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-baroque-oratorio-chorus-handel',
+    label: '1685 két óriása: Händel Messiása és Bach Karácsonyi oratóriuma',
+    explanation:
+      'Az azonos évben született Bach (Lipcse, 1734) és Händel (London/Dublin, 1741 - 1742) két különböző, mégis egyaránt trombitával, üstdobbal és ragyogó fúga-ellenponttal tündöklő csúcsot alkotott a barokk karácsonyi oratórium műfajában.',
+  },
+  {
+    id: 'edge-leontovych-gruber-carols',
+    sourceWorkId: 'leontovych-carol',
+    targetWorkId: 'gruber-silent-night',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-carol-ostinato-shchedryk',
+    label: 'Két karácsonyi kórusarchetípus: ukrán ostinato és alpesi 6/8-os pasztorál',
+    explanation:
+      'Mind a Carol of the Bells (Scsedrik) négyhangos ukrán ostinatója, mind a Csendes éj tizenkét ütemes 6/8-os bölcsődala megmutatja, hogyan válik a legnagyobb zenei egyszerűség egyetemes emberi örökséggé.',
   },
 ];
 

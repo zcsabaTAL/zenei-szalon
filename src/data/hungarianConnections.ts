@@ -583,6 +583,213 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'kodaly-galanta': {
+    workId: 'kodaly-galanta',
+    headline:
+      'Kodály Zoltán hét gyermekkori éve Galántán, a Filharmóniai Társaság 1933-as jubileuma és a BFZ',
+    triviaBullets: [
+      'Kodály Zoltán hároméves korától hét éven át (1885 - 1892) élt a felvidéki Galántán, ahol Mihók cigányprímás bandáját hallgatva életre szólóan megszerette a 19. századi magyar verbunkos hangszeres dallamvilágát.',
+      'A Galántai táncok az Erkel Ferenc által alapított Budapesti Filharmóniai Társaság Zenekara 80. jubileumi díszhangversenyére született, és 1933. október 23-án Dohnányi Ernő vezényletével aratott kirobbanó ősbemutatót Budapesten.',
+      'A modern magyar zenekari hagyományban Fischer Iván és a Budapesti Fesztiválzenekar (amelyet a Szalonban is meghallgathatsz) világszerte etalonná emelte a mű ruganyos, táncos verbunkos-előadásmódját.',
+    ],
+    historicalAnalysis:
+      'Kodály 1933-ban egy 1800 körül Bécsben megjelent galántai verbunkos-füzetből merítve írta meg a Galántai táncokat, amely egyszerre gyermekkori emlékirat és a 19. századi magyar nemzeti verbunkoshagyomány 20. századi szimfonikus betetőzése. Dohnányi Ernő 1933-as budapesti ősbemutatója, Ferencsik János klasszikus előadásai és Fischer Iván mai interpretációi egyetlen élő magyar zenekari láncolatot alkotnak.',
+    laymanSummary:
+      'Kodály Zoltán hét gyönyörű gyermekkori évet töltött Galántán, ahol a híres helyi cigányzenekar dallamai mélyen a szívébe vésődtek. Negyven évvel később ezekből az emlékekből írta meg a budapesti Filharmóniai Társaság 80. születésnapjára a magyar szimfonikus zene egyik legtüzesebb mesterművét, amelyet itt Fischer Iván és a Budapesti Fesztiválzenekar előadásában is hallhatsz!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'kodaly-hary-janos': {
+    workId: 'kodaly-hary-janos',
+    headline:
+      '1926-os operaházi ősbemutató, Garay János obsitos meséje és a budapesti koncertcimbalom diadalútja',
+    triviaBullets: [
+      'A Háry János daljátékot 1926. október 16-án mutatták be a budapesti Magyar Királyi Operaházban Paulini Béla és Harsányi Zsolt szövegkönyvével, amely Garay János 1843-as Az obsitos című híres költeményére épül.',
+      'Kodály a nagyzenekari szvit (1927) szívébe emelte a Budapesten Schunda Vencel József által 1874-ben továbbfejlesztett magyar koncertcimbalmot, amely a Dal és az Intermezzo tételek összetéveszthetetlen nemzeti hangszínét adja.',
+      'A mű magyar előadástörténetét Ferencsik János és a Magyar Állami Operaház generációi, valamint a nemzetközi koncerttermekben Fischer Iván és a Budapesti Fesztiválzenekar tették világszerte ünnepelt kedvenccé.',
+    ],
+    historicalAnalysis:
+      'A Háry János a 20. századi magyar nemzeti daljáték legnépszerűbb alkotása, amelyben Kodály Zoltán az autentikus magyar népdalkincset („Tiszán innen, Dunán túl”, „A jó lovas katonának”) és a 19. századi verbunkost sziporkázó humorral és mesteri nagyzenekari hangszereléssel egyesítette. A koncertcimbalom szimfonikus főszerepe a magyar hangszertörténetet is beírta a világ hangversenytermeibe.',
+    laymanSummary:
+      'Háry János, a nagyotmondó magyar obsitos huszár meséje 1926-ban a budapesti Operaházban indult világhódító útjára! A zenekari szvitben Kodály a Budapesten tökéletesített magyar koncertcimbalmot emelte szólóhangszerré, így a világ minden nagy koncerttermében igazi magyar hangszín csendül fel.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'tchaikovsky-nutcracker': {
+    workId: 'tchaikovsky-nutcracker',
+    headline:
+      'A budapesti Operaház több mint 70 éves karácsonyi Diótörő-hagyománya és a cseleszta útja Bartókig',
+    triviaBullets: [
+      'A Magyar Állami Operaházban 1950-ben mutatták be Vaszilij Vajnonen legendás Diótörő-koreográfiáját Oláh Gusztáv díszleteivel, amely több mint hat évtizeden át, majd modernizált változatban máig több mint 70 éves magyar karácsonyi színházi hagyományt teremtett.',
+      'Csajkovszkij 1891-ben Párizsban fedezte fel Auguste Mustel új hangszerét, a cselesztát, és a Cukortündér táncával tette világhírűvé: pontosan ez a titokzatos billentyűs harangszín lett 1936-ban Budapesten Bartók Béla Sz. 106-os művének másik főszereplője.',
+      'A Diótörő szvit karácsonyi családi matinékon és az Operaház adventi előadásain magyar gyermekek generációinak jelentette az első találkozást a szimfonikus zenekarral és a klasszikus balettel.',
+    ],
+    historicalAnalysis:
+      'A budapesti Magyar Állami Operaház balett-együttesének történetében A diótörő 1950-es színrevitele fordulópont volt: az adventi időszak legkeresettebb családi eseményévé vált, amely színház- és táncművészeti generációkat nevelt fel. Zenetörténetileg különösen szép magyar ív, hogy a Csajkovszkij által 1892-ben szimfonikus reflektorfénybe emelt cseleszta negyvennégy évvel később Bartók budapesti főművében (Sz. 106) új, modern poétikai világot nyitott.',
+    laymanSummary:
+      'Magyarországon már több mint hetven éve szinte elképzelhetetlen a karácsony a budapesti Operaház Diótörő-előadásai nélkül! Ráadásul az a csillogó, tündéri cseleszta, amelyet Csajkovszkij titokban csempészett Párizsból a Cukortündér táncába, később Budapesten Bartók Béla egyik legnagyobb remekművét is megihlette.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'handel-messiah': {
+    workId: 'handel-messiah',
+    headline:
+      'Kodály magyar kórusmozgalma, Ferencsik János oratóriumai és a budapesti karácsonyi Messiás-hagyomány',
+    triviaBullets: [
+      'Kodály Zoltán 20. századi magyar kórusmozgalma és a Zeneakadémia énekkari kultúrája olyan magas színvonalú vegyeskarokat teremtett itthon, amelyek számára Händel Messiásának nagy kórustételei (különösen a Halleluja) ünnepi csúcsponttá váltak.',
+      'Ferencsik János és a 20. századi budapesti oratórium-hangversenyek rendszeresen műsoron tartották Händel Messiását a Zeneakadémián és a fővárosi templomokban.',
+      'A II. világháború utáni hazai régizenei mozgalom (többek között a korabeli hangszeres magyar együttesek és kamarakórusok) visszahozta Budapest adventi hangversenyéletébe Händel 1742-es dublini, áttetsző barokk hangzásideálját.',
+    ],
+    historicalAnalysis:
+      'Szabolcsi Bence zenetörténeti munkái már a 20. század közepén kiemelték Händel oratóriumainak drámai közösségteremtő erejét, amely szoros rokonságban állt Kodály Zoltán éneklő Magyarország eszményével. Ferencsik János monumentális pesti előadásaitól a mai historikus magyar kórus- és zenekari együttesek karácsonyi Messiás-koncertjeiig a HWV 56 a hazai ünnepi koncertkánon állandó tartópillére.',
+    laymanSummary:
+      'Händel Messiása és a világhírű Halleluja kórus Budapesten is az adventi-karácsonyi szezon egyik legnagyobb ünnepe: Kodály Zoltán kórusiskolája, Ferencsik János legendás oratórium-estjei és a mai magyar régizenei együttesek együtt tették itthon is igazi közösségi élménnyé.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'gruber-silent-night': {
+    workId: 'gruber-silent-night',
+    headline:
+      'Az osztrák-magyar kulturális térség közös karácsonyi öröksége és a „Csendes éj” magyar hagyománya',
+    triviaBullets: [
+      'Franz Xaver Gruber és Joseph Mohr 1818-as salzburgi (oberndorfi) éneke a 19. századi osztrák-magyar kulturális térségen át gyorsan eljutott Magyarországra, ahol „Csendes éj, szentséges éj” kezdettel a magyar karácsonyesték legismertebb közös dalává vált.',
+      'A 19. század közepétől a magyar egyházi és polgári énekeskönyvekbe is beépült (többek között a katolikus és protestáns gyülekezeti gyakorlatban is meghonosodva), összekötve a családi karácsonyfa körüli éneklést az éjféli misékkel.',
+      'A Bécsi Fiúkórus (Wiener Sängerknaben) közép-európai karácsonyi hangzásideálja, valamint Kodály Zoltán 20. századi magyar iskolai és templomi énekkultúrája generációkon át őrizte meg a dal egyszerű, békés 6/8-os ringását.',
+    ],
+    historicalAnalysis:
+      'A Stille Nacht 1818-as oberndorfi születése ugyanabba a közép-európai kulturális közegbe tartozik, amelyben a 19. századi magyar városi és templomi énekkultúra is formálódott (Liszt Ferenc és Erkel Ferenc korszakától a 20. századi Kodály-féle énektanításig). A magyar nyelvű változat az elmúlt másfél évszázadban elválaszthatatlan részévé vált a hazai szenteste meghitt családi rituáléjának.',
+    laymanSummary:
+      'A „Csendes éj, szentséges éj” a szomszédos Salzburg mellől, az egykori közös osztrák-magyar térségből érkezett hozzánk, és már a 19. század óta szinte minden magyar otthonban és templomban ezzel a békés, ringatózó dallammal kezdődik a szenteste.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'leontovych-carol': {
+    workId: 'leontovych-carol',
+    headline:
+      'Közép- és kelet-európai népdalpolifónia: Leontovych Scsedrikje, Bartók és Kodály párhuzama',
+    triviaBullets: [
+      'Mykola Leontovych pontosan ugyanabban a 20. század eleji évtizedben (1901 - 1919) fordult az ukrán paraszti rituális népdalok polifonikus feldolgozása felé, amikor Bartók Béla és Kodály Zoltán elindította a magyar és kárpát-medencei népzenekutatást.',
+      'A Scsedrik ősi, négyhangos ukrán újévi köszöntő ostinatója szerkezetében szoros rokonságot mutat a magyar és kelet-európai téli regös- és köszöntőénekek ismétlődő, varázsló ritmusvilágával.',
+      'Kodály Zoltán világhírű a cappella kórusmozgalmának köszönhetően a magyar vegyeskarok és ifjúsági énekkarok téli-karácsonyi hangversenyein a Carol of the Bells és az eredeti Scsedrik egyaránt kedvelt repertoárdarab.',
+    ],
+    historicalAnalysis:
+      'Az 1916-os kijevi Scsedrik-bemutató a 20. század eleji közép- és kelet-európai népzenei megújulás egyik legszebb kórusművészeti párhuzama Bartók Béla és Kodály Zoltán életműve mellett. Mindkét műhely felismerte, hogy egy archaikus, kis hangterjedelmű népi dallammagból (ostinatóból) a modern ellenpont eszközeivel önálló, világszínvonalú műzenei miniatúra építhető.',
+    laymanSummary:
+      'Ahogy Bartók és Kodály a magyar falvak ősi népdalaiból teremtett világhírű kóruszenét, ugyanebben az időben gyűjtötte és dolgozta fel az ukrán Mykola Leontovych a Scsedrik apró, négyhangos téli köszöntődallamát, amely ma Carol of the Bells néven a magyar kórusok karácsonyi koncertjein is rendszeresen felcsendül.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

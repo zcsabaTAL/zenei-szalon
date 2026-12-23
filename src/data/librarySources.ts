@@ -237,6 +237,10 @@ export const CITATION_SOURCE_LINKS: Readonly<
   'kennedy-1964': [getCitationWorldCatLink('kennedy-1964')],
   'einstein-1945': [getCitationWorldCatLink('einstein-1945')],
   'fink-2005': [getCitationWorldCatLink('fink-2005')],
+  'eosze-1977': [getCitationWorldCatLink('eosze-1977')],
+  'burrows-1991': [getCitationWorldCatLink('burrows-1991')],
+  'wiley-1985': [getCitationWorldCatLink('wiley-1985')],
+  'studwell-1995': [getCitationWorldCatLink('studwell-1995')],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -2152,6 +2156,642 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['richter-recomposed'],
     relatedConceptIds: ['node-postminimalism-recomposition'],
   },
+  // Wave 20: 5 New Composers (EN + HU)
+  {
+    id: 'wiki-composer-kodaly',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Kodály Zoltán (1882 - 1967)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1882 - 1967',
+    summary:
+      'Kodály Zoltán galántai gyermekévei, népzenekutatása Bartók Bélával, a Háry János, a Galántai táncok és a világhírű Kodály-koncepció áttekintése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Kod%C3%A1ly_Zolt%C3%A1n',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Zolt%C3%A1n_Kod%C3%A1ly',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'kodaly',
+    relatedWorkIds: ['kodaly-galanta', 'kodaly-hary-janos'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-composer-leontovych',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Mykola Leontovych (1877 - 1921)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1877 - 1921',
+    summary:
+      'Az ukrán kórusmester és népzenekutató életpályája, több mint százötven népdalfeldolgozása és a világhírű Scsedrik (Carol of the Bells) története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Mikola_Dmitrovics_Leontovics',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Mykola_Leontovych',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'leontovych',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-composer-tchaikovsky',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Pjotr Iljics Csajkovszkij (1840 - 1893)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1840 - 1893',
+    summary:
+      'Csajkovszkij szentpétervári és moszkvai pályája, szimfóniái, versenyművei és három korszakalkotó klasszikus balettje (köztük A diótörő).',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Pjotr_Iljics_Csajkovszkij',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Pyotr_Ilyich_Tchaikovsky',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'tchaikovsky',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: [
+      'node-ballet-suite-celesta-tchaikovsky',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'wiki-composer-handel',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Georg Friedrich Händel (1685 - 1759)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1685 - 1759',
+    summary:
+      'Händel hallei, hamburgi, itáliai és londoni pályája, több mint negyven olasz operája, valamint az angol oratórium és a Messiás megteremtése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Georg_Friedrich_H%C3%A4ndel',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/George_Frideric_Handel',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: [
+      'node-baroque-oratorio-chorus-handel',
+      'node-oratorio-parody-chorale',
+    ],
+  },
+  {
+    id: 'wiki-composer-gruber',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Franz Xaver Gruber (1787 - 1863)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1787 - 1863',
+    summary:
+      'Az arnsdorfi, oberndorfi és halleini osztrák kántor-orgonista élete, egyházzenei munkássága és a Stille Nacht (Csendes éj) 1818-as születése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Franz_Xaver_Gruber',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Franz_Xaver_Gruber',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'gruber',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
+  // Wave 20: 6 New Works (EN + HU where verified)
+  {
+    id: 'wiki-work-leontovych-carol',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Leontovych: Carol of the Bells (Scsedrik / Shchedryk)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikkek (CC BY-SA 4.0)',
+    yearLabel: '1916',
+    summary:
+      'Az 1916-os kijevi Scsedrik ukrán népdalfeldolgozás és Peter J. Wilhousky 1936-os angol Carol of the Bells változatának zenetörténeti háttere.',
+    externalLinks: [
+      {
+        label: 'Carol of the Bells (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Carol_of_the_Bells',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Shchedryk (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Shchedryk_(song)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'leontovych',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-passacaglia-ostinato',
+    ],
+  },
+  {
+    id: 'wiki-work-kodaly-galanta',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Kodály Zoltán: Galántai táncok (1933)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1933',
+    summary:
+      'A Budapesti Filharmóniai Társaság 80. jubileumára írt Galántai táncok 1800 körüli verbunkos-forrásai, felépítése és 1933-as ősbemutatója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Gal%C3%A1ntai_t%C3%A1ncok',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Dances_of_Gal%C3%A1nta',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'kodaly',
+    relatedWorkIds: ['kodaly-galanta'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-liszt-academy-tradition',
+    ],
+  },
+  {
+    id: 'wiki-work-kodaly-hary-janos',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Kodály Zoltán: Háry János és Háry János-szvit, op. 15',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1927',
+    summary:
+      'Az 1926-os operaházi daljáték és az 1927-es hattételes zenekari szvit (zenekari tüsszentés, Bécsi harangjáték, cimbalmos Dal és Intermezzo) története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/H%C3%A1ry_J%C3%A1nos_(dalj%C3%A1t%C3%A9k)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/H%C3%A1ry_J%C3%A1nos',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'kodaly',
+    relatedWorkIds: ['kodaly-hary-janos'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-orchestration-promenade-pictures',
+    ],
+  },
+  {
+    id: 'wiki-work-tchaikovsky-nutcracker',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Csajkovszkij: A diótörő és A diótörő-szvit, op. 71a',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1892',
+    summary:
+      'Az 1892-es szentpétervári mesebalett és az op. 71a nyolcrészes koncertszvit keletkezéstörténete, hangszerelése és a cseleszta világpremierje.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_di%C3%B3t%C3%B6r%C5%91',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Nutcracker',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'tchaikovsky',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: [
+      'node-ballet-suite-celesta-tchaikovsky',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'wiki-work-handel-messiah',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'G. F. Händel: Messiás (Messiah), HWV 56',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1741',
+    summary:
+      'Händel 1741-es oratóriumának 24 napos megkomponálása, az 1742-es dublini bemutató, Charles Jennens bibliai szövegkönyve és a Halleluja kórus története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Messi%C3%A1s_(H%C3%A4ndel)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Messiah_(Handel)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: [
+      'node-baroque-oratorio-chorus-handel',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'wiki-work-gruber-silent-night',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'F. X. Gruber - J. Mohr: Csendes éj (Stille Nacht)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1818',
+    summary:
+      'Az 1818. december 24-i oberndorfi ősbemutató, a tiroli énekescsaládok európai turnéja, a több mint 300 nyelvű fordítás és az UNESCO-örökségi elismerés.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Csendes_%C3%A9j_(dal)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Silent_Night',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'gruber',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
+  // Wave 20: 15 New Performers
+  {
+    id: 'wiki-performer-jean-rondeau',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Jean Rondeau (csembalóművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1991',
+    summary:
+      'A brugge-i győztes francia csembalóművész pályája és kétmanuálos Bach Goldberg-variációk (BWV 988) tolmácsolásai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Jean_Rondeau_(musician)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'jean-rondeau',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: ['node-goldberg-canon-architecture'],
+  },
+  {
+    id: 'wiki-performer-glenn-gould',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Glenn Gould (zongoraművész)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1932 - 1982',
+    summary:
+      'A legendás kanadai zongoraművész életrajza, stúdióesztétikája, valamint 1955-ös és 1981-es korszakalkotó Goldberg-variációk felvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Glenn_Gould',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Glenn_Gould',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'glenn-gould',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: ['node-goldberg-canon-architecture'],
+  },
+  {
+    id: 'wiki-performer-ivan-fischer',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Fischer Iván (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1951',
+    summary:
+      'A Kossuth-díjas magyar karmester pályája, a Budapesti Fesztiválzenekar 1983-as megalapítása és nemzetközi Kodály- és Bartók-felvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Fischer_Iv%C3%A1n',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Iv%C3%A1n_Fischer',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ivan-fischer',
+    relatedWorkIds: ['kodaly-galanta'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'wiki-performer-john-williams',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'John Williams (karmester és zeneszerző)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1932',
+    summary:
+      'Az ötszörös Oscar-díjas zeneszerző és a Boston Pops egykori karmesterének pályafutása, valamint 1990-es Home Alone Carol of the Bells hangszerelése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/John_Williams_(zeneszerz%C5%91)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/John_Williams',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'john-williams',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  {
+    id: 'wiki-performer-voces8',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'VOCES8 (brit vokálegyüttes)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2005',
+    summary:
+      'A Grammy-jelölt londoni nyolctagú a cappella együttes története, nemzetközi kórusprogramja és korhű barokk Händel-előadása.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/VOCES8',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'voces8',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: ['node-baroque-oratorio-chorus-handel'],
+  },
+  {
+    id: 'wiki-performer-vienna-boys-choir',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'Bécsi Fiúkórus (Wiener Sängerknaben)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1498',
+    summary:
+      'Az 1498-ban alapított bécsi fiúkórus ötszáz éves története, klasszikus zenei kapcsolatai és autentikus Stille Nacht karácsonyi hagyománya.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/B%C3%A9csi_Fi%C3%BAk%C3%B3rus',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: "https://en.wikipedia.org/wiki/Vienna_Boys'_Choir",
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'vienna-boys-choir',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  {
+    id: 'wiki-performer-pentatonix',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'Pentatonix (modern a cappella együttes)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2011',
+    summary:
+      'A háromszoros Grammy-díjas amerikai vokálegyüttes története és világsikerű 2012-es Carol of the Bells a cappella feldolgozása.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Pentatonix',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Pentatonix',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'pentatonix',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  {
+    id: 'wiki-performer-constantinos-carydis',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Constantinos Carydis (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1974',
+    summary:
+      'Az athéni születésű görög karmester európai operaházi és szimfonikus pályája, valamint 2024-es frankfurti Galántai táncok koncertje.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Constantinos_Carydis',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'constantinos-carydis',
+    relatedWorkIds: ['kodaly-galanta'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'wiki-performer-juraj-valcuha',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Juraj Valčuha (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1976',
+    summary:
+      'A pozsonyi születésű szlovák karmester (a Houston Symphony zeneigazgatója) cimbalomtanulmányai és frankfurti Háry János-szvit előadása.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Juraj_Val%C4%8Duha',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'juraj-valcuha',
+    relatedWorkIds: ['kodaly-hary-janos'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'wiki-performer-michal-nesterowicz',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'Michał Nesterowicz (karmesteri és bázeli zenekari háttér)',
+    subtitle: 'Angol nyelvű zenekari háttér-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1974',
+    summary:
+      'A lengyel karmester európai szimfonikus működésének háttere (Sinfonieorchester Basel és frankfurti A diótörő-szvit koncertfelvétel).',
+    externalLinks: [
+      {
+        label: 'Sinfonieorchester Basel (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Sinfonieorchester_Basel',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'michal-nesterowicz',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: ['node-ballet-suite-celesta-tchaikovsky'],
+  },
+  {
+    id: 'wiki-performer-royal-choral-society',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'Royal Choral Society (London)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1871',
+    summary:
+      'Az 1871-ben a Royal Albert Hall megnyitására alapított londoni oratóriumkórus története és több mint 150 éves Messiás-hagyománya.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Royal_Choral_Society',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'royal-choral-society',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: ['node-baroque-oratorio-chorus-handel'],
+  },
+  {
+    id: 'wiki-performer-kings-singers',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: "The King's Singers (brit a cappella együttes)",
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1968',
+    summary:
+      "A cambridge-i King's College-ból 1968-ban indult kétszeres Grammy-díjas hattagú a cappella együttes története és karácsonyi lemezkánonja.",
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: "https://en.wikipedia.org/wiki/The_King's_Singers",
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'kings-singers',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: ['node-classical-motet-sotto-voce'],
+  },
+  {
+    id: 'wiki-performer-ukrainian-choir-shchedryk',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'Ukrán kórus (eredeti Scsedrik, 1916-os hagyomány)',
+    subtitle: 'Angol nyelvű mű- és előadástörténeti szócikk (CC BY-SA 4.0)',
+    yearLabel: '1916',
+    summary:
+      'Háttérforrás az eredeti ukrán nyelvű Scsedrik 1916-os kijevi bemutatójához és az Ukrán Köztársasági Kórus történelmi turnéjához.',
+    externalLinks: [
+      {
+        label: 'Shchedryk (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Shchedryk_(song)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ukrainian-choir-shchedryk',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  {
+    id: 'wiki-performer-altoclef-score-vpo',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Partitúra-háttér',
+    title: 'Szinkronizált zenekari partitúravideó (A diótörő-szvit)',
+    subtitle: 'Angol nyelvű mű- és hangszerelési háttér-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1892',
+    summary:
+      'Enciklopédikus háttér Csajkovszkij A diótörő-szvitjének teljes zenekari partitúravideóval kísért hangszerelés-elemzéséhez.',
+    externalLinks: [
+      {
+        label: 'The Nutcracker (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/The_Nutcracker',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'altoclef-score-vpo',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: ['node-ballet-suite-celesta-tchaikovsky'],
+  },
+  {
+    id: 'wiki-performer-ms-scores-orchestra',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Partitúra-háttér',
+    title: 'Szinkronizált zenekari partitúravideó (Háry János-szvit)',
+    subtitle: 'Angol nyelvű mű- és hangszerelési háttér-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1927',
+    summary:
+      'Enciklopédikus háttér Kodály Zoltán 1927-es Háry János-szvitjének teljes zenekari partitúrával követhető elemzéséhez.',
+    externalLinks: [
+      {
+        label: 'Háry János (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/H%C3%A1ry_J%C3%A1nos',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ms-scores-orchestra',
+    relatedWorkIds: ['kodaly-hary-janos'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -2467,6 +3107,98 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-classical-motet-sotto-voce',
       'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'imslp-handel-messiah',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'G. F. Händel: Messiás, HWV 56 (partitúra és Halleluja kóruskotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Chrysander összkiadás és kóruskották)',
+    yearLabel: '1741',
+    summary:
+      'Teljes oratóriumpartitúra és zongorakivonatok a Halleluja kórus (II. rész, 44. tétel) homofon, unisono és fúgaszakaszainak követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Messiah,_HWV_56_(Handel,_George_Frideric)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: [
+      'node-baroque-oratorio-chorus-handel',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'imslp-tchaikovsky-nutcracker',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'P. I. Csajkovszkij: A diótörő-szvit, op. 71a (zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Jurgenson első kiadás és teljes partitúra)',
+    yearLabel: '1892',
+    summary:
+      'Az 1892-es nyolctételes koncertszvit teljes zenekari partitúrája a Kis nyitány, a cselesztás Cukortündér tánca és a Virágkeringő elemzéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/The_Nutcracker_(suite),_Op.71a_(Tchaikovsky,_Pyotr)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'tchaikovsky',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: [
+      'node-ballet-suite-celesta-tchaikovsky',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'imslp-gruber-silent-night',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'F. X. Gruber: Csendes éj (Stille Nacht, heilige Nacht, kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / eredeti és kóruskiadások)',
+    yearLabel: '1818',
+    summary:
+      'Franz Xaver Gruber 1818-as karácsonyi énekének történeti kottakiadásai és kórusfeldolgozásai a 12 ütemes 6/8-os pasztorál-ív tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Stille_Nacht,_heilige_Nacht_(Gruber,_Franz_Xaver)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'gruber',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
+  {
+    id: 'imslp-leontovych-carol',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kóruskotta',
+    title: 'M. Leontovych: Scsedrik (Shchedryk / Carol of the Bells, kóruskotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / eredeti 1916-os ukrán a cappella SATB kotta)',
+    yearLabel: '1916',
+    summary:
+      'Mykola Leontovych eredeti, közkincs ukrán négyszólamú vegyeskari (SATB) kottája a négyhangos ostinato és az ellenpontos szólamok kottából való követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Shchedryk_(Leontovych,_Mykola)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'leontovych',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-passacaglia-ostinato',
     ],
   },
 ];
@@ -2952,6 +3684,195 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['richter-recomposed'],
     relatedConceptIds: ['node-postminimalism-recomposition'],
   },
+  {
+    id: 'mek-kodaly-galanta',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Verbunkos-örökség',
+    title: 'Kodály Zoltán: Galántai táncok és az 1933-as jubileumi ősbemutató',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar források Kodály Zoltán galántai gyermekéveiről, a Budapesti Filharmóniai Társaság 80. jubileumi díszhangversenyéről (Dohnányi Ernő vezényletével) és a magyar verbunkos-hagyományról.',
+    laymanSummary:
+      'Innen olvashatod el a nemzeti könyvtár hiteles szócikkeiben, hogyan születtek meg Kodály Galántai táncai gyermekkori emlékeiből.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók és Kodály pályája csúcsán (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'kodaly',
+    relatedWorkIds: ['kodaly-galanta'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'mek-kodaly-hary-janos',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Operaház és cimbalom',
+    title: 'Háry János (1926-os operaházi ősbemutató és a magyar koncertcimbalom)',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar lexikonforrások Kodály Zoltán 1926-os daljátékáról, a Magyar Állami Operaház ősbemutatójáról, Ferencsik János előadásairól és a szimfonikus koncertcimbalom hagyományáról.',
+    laymanSummary:
+      'Megismerheted belőle a budapesti Operaház 1926-os Háry János-bemutatójának és a magyar cimbalom szimfonikus sikerének történetét.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'kodaly',
+    relatedWorkIds: ['kodaly-hary-janos'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'mek-tchaikovsky-nutcracker-opera',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Balett-hagyomány',
+    title: 'A budapesti Operaház több mint 70 éves karácsonyi Diótörő-hagyománya',
+    subtitle: 'Magyar Színházművészeti Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar tánc- és színháztörténeti források a Magyar Állami Operaház karácsonyi Diótörő-előadásairól, valamint a cseleszta Csajkovszkijtól Bartókig ívelő útjáról.',
+    laymanSummary:
+      'Elolvashatod, miért vált a budapesti Operaház Diótörő-balettje több mint hét évtizede a magyar karácsonyok egyik legszebb családi hagyományává.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Táncművészet (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók Béla (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'tchaikovsky',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: ['node-ballet-suite-celesta-tchaikovsky'],
+  },
+  {
+    id: 'mek-handel-messiah-korus',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Oratórium-hagyomány',
+    title: 'Händel Messiása, a magyar kórusmozgalom és Ferencsik János oratóriumai',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Hitelesített magyar források Kodály kórusmozgalmáról, Ferencsik János budapesti oratórium-estjeiről és Szabolcsi Bence barokk oratórium-értékeléséről.',
+    laymanSummary:
+      'Megmutatja, hogyan vált Händel Messiása és a Halleluja kórus a magyar kórusélet és a budapesti adventi koncertek egyik legnagyobb ünnepévé.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah'],
+    relatedConceptIds: ['node-baroque-oratorio-chorus-handel'],
+  },
+  {
+    id: 'mek-gruber-csendes-ej',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Karácsonyi örökség',
+    title: 'Az osztrák-magyar kulturális térség karácsonyi énekkincse és a Csendes éj',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Kultúrtörténeti magyar lexikonforrások a 19-20. századi közép-európai és hazai egyházi-családi énekkultúráról, amelyben a Csendes éj szentesti hagyománnyá vált.',
+    laymanSummary:
+      'Háttérforrások ahhoz, hogyan fonódott össze a salzburgi Csendes éj a 19. századtól a magyar otthonok és templomok karácsonyestéjével.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'gruber',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  {
+    id: 'mek-leontovych-nepzenekutatas',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Népdalpolifónia',
+    title: 'Kelet- és közép-európai népdalpolifónia: Leontovych, Bartók és Kodály',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források a 20. század eleji közép- és kelet-európai népzenekutatásról és kóruspolifóniáról, párhuzamban Leontovych 1916-os Scsedrikjével.',
+    laymanSummary:
+      'Megismerheted a közös 20. század eleji népzenei felfedezést, amely Ukrajnában a Scsedriket, Magyarországon pedig Bartók és Kodály remekműveit adta a világnak.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók Béla (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók és Kodály pályája csúcsán (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'leontovych',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
 ];
 
 export const LIBRARY_SOURCES: readonly LibrarySourceItem[] = [
@@ -3395,6 +4316,64 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Minimal music',
       url: 'https://en.wikipedia.org/wiki/Minimal_music',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-verbunkos-cimbalom-kodaly': [
+    {
+      label: 'Magyar Wikipédia · Verbunkos',
+      url: 'https://hu.wikipedia.org/wiki/Verbunkos',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Cimbalom',
+      url: 'https://hu.wikipedia.org/wiki/Cimbalom',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Verbunkos',
+      url: 'https://en.wikipedia.org/wiki/Verbunkos',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-baroque-oratorio-chorus-handel': [
+    {
+      label: 'Magyar Wikipédia · Oratórium',
+      url: 'https://hu.wikipedia.org/wiki/Orat%C3%B3rium',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Messiah (Handel)',
+      url: 'https://en.wikipedia.org/wiki/Messiah_(Handel)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-ballet-suite-celesta-tchaikovsky': [
+    {
+      label: 'Magyar Wikipédia · Cseleszta',
+      url: 'https://hu.wikipedia.org/wiki/Cseleszta',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Celesta',
+      url: 'https://en.wikipedia.org/wiki/Celesta',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-carol-ostinato-shchedryk': [
+    {
+      label: 'Magyar Wikipédia · Ostinato',
+      url: 'https://hu.wikipedia.org/wiki/Ostinato',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Carol of the Bells',
+      url: 'https://en.wikipedia.org/wiki/Carol_of_the_Bells',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Silent Night',
+      url: 'https://en.wikipedia.org/wiki/Silent_Night',
       kind: 'wikipedia-en',
     },
   ],

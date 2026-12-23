@@ -79,6 +79,7 @@ export interface PerformerProfile {
     | 'orgonaművész'
     | 'karmester'
     | 'zongoraművész'
+    | 'csembalóművész'
     | 'tenor'
     | 'hegedűművész'
     | 'együttes';

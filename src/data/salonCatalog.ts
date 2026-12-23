@@ -15,7 +15,12 @@ import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
 import { CORELLI_OP6_8 } from './works/corelli-op6-8';
 import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
+import { GRUBER_SILENT_NIGHT } from './works/gruber-silent-night';
+import { HANDEL_MESSIAH } from './works/handel-messiah';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
+import { KODALY_GALANTA } from './works/kodaly-galanta';
+import { KODALY_HARY_JANOS } from './works/kodaly-hary-janos';
+import { LEONTOVYCH_CAROL } from './works/leontovych-carol';
 import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
 import { MOZART_AVE_VERUM } from './works/mozart-ave-verum';
@@ -23,6 +28,7 @@ import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
+import { TCHAIKOVSKY_NUTCRACKER } from './works/tchaikovsky-nutcracker';
 import { VAUGHAN_WILLIAMS_LARK } from './works/vaughan-williams-lark';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import {
@@ -362,6 +368,96 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Kamaravonós hangzás és finom analóg elektronikus rétegek szintézise',
     ],
     ...COMPOSER_BIOGRAPHIES['max-richter']!,
+  },
+  {
+    id: 'kodaly',
+    fullName: 'Kodály Zoltán',
+    shortName: 'Kodály Zoltán',
+    birthYear: 1882,
+    deathYear: 1967,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi magyar nemzeti szimfonikus, kórus- és zenepedagógiai kultúra megteremtője, aki a magyar népdalkincset és a 19. századi verbunkost ragyogó zenekari színekkel és koncertcimbalommal emelte világrangra.',
+    laymanSummary:
+      'Bartók Béla legnagyobb pályatársa és a magyar zenei nevelés atyja: gyermekkori galántai emlékeiből és a nagyotmondó huszár, Háry János meséiből olyan tüzes, humoros és megható magyar zenekari darabokat írt, amelyeket az egész világ imád.',
+    stylisticHallmarks: [
+      'Magyar pentaton népdal-líra és 19. századi verbunkos-dramaturgia',
+      'A magyar koncertcimbalom és fafúvós szólisták szimfonikus reflektorfénye',
+      'Tiszta a cappella kóruspolifónia és világhírű zenepedagógiai örökség',
+    ],
+    ...COMPOSER_BIOGRAPHIES.kodaly!,
+  },
+  {
+    id: 'leontovych',
+    fullName: 'Mykola Leontovych',
+    shortName: 'Leontovych',
+    birthYear: 1877,
+    deathYear: 1921,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'Az ukrán a cappella kórusművészet 20. század eleji mestere, aki ősi ukrán rituális népdalok apró dallammagjaiból (köztük a négyhangos Scsedrikből) épített kristálytiszta polifonikus miniatűröket.',
+    laymanSummary:
+      'Ukrán zeneszerző és karnagy, akinek egyetlen négyhangos régi népdalból született kórusdarabja, a Scsedrik ma Carol of the Bells néven a világ egyik legismertebb és legizgalmasabb karácsonyi zenéje.',
+    stylisticHallmarks: [
+      'Négyhangos népi ostinatóra rétegzett imitatív a cappella polifónia',
+      'Ukrán rituális népdalkincs (scsedrivka) műzenei megújítása',
+      'Plasztikus szólam-ellentétek, dinamikai hullámok és harangutánzó zárás',
+    ],
+    ...COMPOSER_BIOGRAPHIES.leontovych!,
+  },
+  {
+    id: 'tchaikovsky',
+    fullName: 'Pjotr Iljics Csajkovszkij',
+    shortName: 'Csajkovszkij',
+    birthYear: 1840,
+    deathYear: 1893,
+    era: 'romantika',
+    portraitSummary:
+      'A romantikus szimfónia, versenymű és klasszikus balettzene egyik legnagyobb dallam- és hangszínmestere, aki A diótörővel a szimfonikus zenekarba emelte a párizsi cselesztát és megteremtette a karácsonyi mesezene etalonját.',
+    laymanSummary:
+      'A romantika egyik legellenállhatatlanabb dallamírója és a karácsonyi balett varázslója: A diótörő csillogó cselesztaszólóival és a Virágkeringővel több mint százharminc éve elvarázsol kicsiket és nagyokat.',
+    stylisticHallmarks: [
+      'Szimfonikus léptékű balett-dramaturgia és karaktertánc-paletta',
+      'Úttörő hangszerelés (a Mustel-cseleszta 1892-es világpremierje)',
+      'Szenvedélyes romantikus dallamívek és kristálytiszta regiszter-kontrasztok',
+    ],
+    ...COMPOSER_BIOGRAPHIES.tchaikovsky!,
+  },
+  {
+    id: 'handel',
+    fullName: 'Georg Friedrich Händel',
+    shortName: 'Händel',
+    birthYear: 1685,
+    deathYear: 1759,
+    era: 'barokk',
+    portraitSummary:
+      'A kozmopolita késő barokk opera és az angol nyelvű bibliai oratórium megteremtője, akinek 1741-es Messiása és Halleluja kórusa a homofon akklamációt és a barokk fúgát páratlan közösségi drámává forrasztja.',
+    laymanSummary:
+      'Bach kortársa és a londoni barokk zene királya, aki 1741-ben mindössze 24 nap alatt megírta a Messiás oratóriumot, benne a világhírű Halleluja kórussal, amelyet ma is ünnepi állva hallgatás övez világszerte.',
+    stylisticHallmarks: [
+      'Monumentális angol oratórium-kórusszövés (homofónia, unisono és fúga)',
+      'Olasz bel canto dallamosság és német ellenpontos fegyelem szintézise',
+      'Királyi trombita-üstdob hangzás és drámai retorikai csendek',
+    ],
+    ...COMPOSER_BIOGRAPHIES.handel!,
+  },
+  {
+    id: 'gruber',
+    fullName: 'Franz Xaver Gruber',
+    shortName: 'F. X. Gruber',
+    birthYear: 1787,
+    deathYear: 1863,
+    era: 'romantika',
+    portraitSummary:
+      'Osztrák kántor, orgonista és egyházi zeneszerző, aki 1818 szentestéjén Joseph Mohr versére megkomponálta a Csendes éj (Stille Nacht) tizenkét ütemes, 6/8-os pasztorál-dallamát.',
+    laymanSummary:
+      'Salzburg környéki falusi tanító és orgonista, aki 1818. december 24-én néhány óra alatt megírta a Csendes éj dallamát, és ezzel az egész emberiség legbékésebb karácsonyi énekét ajándékozta a világnak.',
+    stylisticHallmarks: [
+      'Tiszta, 6/8-os siciliano-pasztorál bölcsődal-lüktetés',
+      'Tökéletes arányú, három alapfokú harmóniára épülő strófikus dallamív',
+      'Osztrák biedermeier és alpesi népéneki meghittség',
+    ],
+    ...COMPOSER_BIOGRAPHIES.gruber!,
   },
 ];
 
@@ -795,6 +891,171 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Szenvedélyes New York-i kamarazenekar, amelynek harlemi élő koncertjén és szinkronizált kottás videóján testközelből élheted át Max Richter modern Vivaldi-világát.',
     ...PERFORMER_BIOGRAPHIES['unsung-collective']!,
   },
+  {
+    id: 'jean-rondeau',
+    name: 'Jean Rondeau',
+    role: 'csembalóművész',
+    activeTradition: 'Francia historikus csembalóiskola (Párizsi Konzervatórium)',
+    artisticProfile:
+      'Nemzetközileg ünnepelt francia csembalóművész, aki kétmanuálos korhű hangszeren, tágas légzéssel és poétikus díszítésekkel kelti életre Bach Goldberg-variációinak eredeti, 1741-es hangzásvilágát.',
+    laymanProfile:
+      'Fiatal francia csembalómágus, akinek előadásán pontosan úgy hallhatod Bach Goldberg-variációit, ahogyan a mester korában, két billentyűsoros csembalón megszólaltak.',
+    ...PERFORMER_BIOGRAPHIES['jean-rondeau']!,
+  },
+  {
+    id: 'glenn-gould',
+    name: 'Glenn Gould',
+    role: 'zongoraművész',
+    activeTradition: 'Kanadai és modern analitikus Bach-zongoraiskola',
+    artisticProfile:
+      'A 20. század egyik legforradalmibb zongoraművésze, akinek 1955-ös Goldberg-variációk felvétele borotvaéles staccato artikulációjával és szikrázó ritmikai energiájával új fejezetet nyitott a Bach-játszásban.',
+    laymanProfile:
+      'Legendás kanadai zongorista, aki mindössze 22 évesen egy csapásra világhírűvé tette a Goldberg-variációkat elképesztően gyors, tiszta és villanyozó játékával.',
+    ...PERFORMER_BIOGRAPHIES['glenn-gould']!,
+  },
+  {
+    id: 'ivan-fischer',
+    name: 'Fischer Iván',
+    role: 'karmester',
+    activeTradition: 'Budapesti Fesztiválzenekar és közép-európai karmesteri tradíció',
+    artisticProfile:
+      'Kossuth-díjas magyar karmester, a Budapesti Fesztiválzenekar alapító zeneigazgatója, aki Kodály és Bartók zenekari műveit autentikus magyar rubatóval, kamarazenei szabadsággal és kirobbanó vitalitással vezényli.',
+    laymanProfile:
+      'Világhírű magyar karmester és a Budapesti Fesztiválzenekar alapítója: nála a Galántai táncok igazi hazai tűzzel, táncos lendülettel és szívvel kel életre.',
+    ...PERFORMER_BIOGRAPHIES['ivan-fischer']!,
+  },
+  {
+    id: 'john-williams',
+    name: 'John Williams',
+    role: 'karmester',
+    activeTradition: 'Amerikai szimfonikus filmzenei és Boston Pops tradíció',
+    artisticProfile:
+      'Ötszörös Oscar-díjas zeneszerző és a Boston Pops egykori karmestere, akinek 1990-es Home Alone (Reszkessetek, betörők!) Carol of the Bells hangszerelése csillogó szimfonikus-kórus pompával újította meg Leontovych ostinatóját.',
+    laymanProfile:
+      'Minden idők egyik leghíresebb filmzeneszerzője és karmestere, akinek a Reszkessetek, betörők! varázslatos nagyzenekari Carol of the Bells változatát köszönhetjük.',
+    ...PERFORMER_BIOGRAPHIES['john-williams']!,
+  },
+  {
+    id: 'voces8',
+    name: 'VOCES8',
+    role: 'együttes',
+    activeTradition: 'Brit a cappella és historikus barokk kórusiskola (London)',
+    artisticProfile:
+      'Grammy-jelölt brit nyolctagú vokálegyüttes, amely az Apollo5-val és korhű barokk zenekarral közösen kristálytiszta polifóniával és táncoló lendülettel szólaltatja meg Händel Halleluja kórusát.',
+    laymanProfile:
+      'A világ egyik legkedveltebb brit énekegyüttese: náluk Händel Halleluja kórusa frissen, ragyogóan és szinte szárnyalva szólal meg.',
+    ...PERFORMER_BIOGRAPHIES.voces8!,
+  },
+  {
+    id: 'vienna-boys-choir',
+    name: 'Bécsi Fiúkórus (Wiener Sängerknaben)',
+    role: 'együttes',
+    activeTradition: 'Ötszáz éves bécsi császári-osztrák fiúkórus-hagyomány',
+    artisticProfile:
+      'Az 1498-ban alapított bécsi fiúkórus tiszta, vibrátómentes gyermekhangjaival az eredeti osztrák karácsonyi énekhagyomány egyik leghitelesebb őrzője.',
+    laymanProfile:
+      'A több mint ötszáz éves Bécsi Fiúkórus angyali tisztaságú hangjaival pontosan azt a békés osztrák karácsonyi hangulatot adja vissza, amelyben a Csendes éj 1818-ban megszületett.',
+    ...PERFORMER_BIOGRAPHIES['vienna-boys-choir']!,
+  },
+  {
+    id: 'pentatonix',
+    name: 'Pentatonix',
+    role: 'együttes',
+    activeTradition: '21. századi amerikai modern a cappella vokálművészet',
+    artisticProfile:
+      'Háromszoros Grammy-díjas texasi öttagú a cappella együttes, amely hangszerek nélkül, vokális basszussal és beatbox-ritmikával helyezi kortárs harmóniai keretbe Leontovych négyhangos ostinatóját.',
+    laymanProfile:
+      'Világhírű amerikai énekegyüttes, amely hangszerek nélkül, csupán öt emberi hanggal varázsol lélegzetelállító 21. századi harangjátékot a Carol of the Bellsből.',
+    ...PERFORMER_BIOGRAPHIES.pentatonix!,
+  },
+  {
+    id: 'constantinos-carydis',
+    name: 'Constantinos Carydis',
+    role: 'karmester',
+    activeTradition: 'Európai szimfonikus és operakarmesteri iskola (München / Bécs)',
+    artisticProfile:
+      'Szuggesztív, színházi erejű agogikájáról és kamarazenei részletgazdagságáról ismert görög karmester, aki a frankfurti hr-Sinfonieorchester élén kirobbanó energiával vezényli Kodály Galántai táncait.',
+    laymanProfile:
+      'Karizmatikus kortárs karmester, akinek 2024-es frankfurti élő koncertjén szinte szikrázik a levegő a Galántai táncok tüzes ritmusai alatt.',
+    ...PERFORMER_BIOGRAPHIES['constantinos-carydis']!,
+  },
+  {
+    id: 'juraj-valcuha',
+    name: 'Juraj Valčuha',
+    role: 'karmester',
+    activeTradition: 'Közép-európai és szentpétervári Muszin-karmesteriskola',
+    artisticProfile:
+      'Pozsonyban cimbalmot és karmesterkedést tanult szlovák karmester, a Houston Symphony zeneigazgatója, aki páratlan humorral és közép-európai stílusismerettel vezényli Kodály Háry János-szvitjét.',
+    laymanProfile:
+      'Kiváló szlovák karmester, aki maga is tanult cimbalmozni: frankfurti koncertjén ellenállhatatlan humorral és lendülettel meséli el Háry János zenekari kalandjait.',
+    ...PERFORMER_BIOGRAPHIES['juraj-valcuha']!,
+  },
+  {
+    id: 'michal-nesterowicz',
+    name: 'Michał Nesterowicz',
+    role: 'karmester',
+    activeTradition: 'Lengyel-európai szimfonikus karmesteriskola',
+    artisticProfile:
+      'Elegáns, színgazdag zenekari hangzásáról ismert lengyel karmester, aki a frankfurti hr-Sinfonieorchester élén szellemes kontrasztokkal és mesei csillogással vezényli Csajkovszkij A diótörő-szvitjét.',
+    laymanProfile:
+      'Ragyogó lengyel karmester, akinek frankfurti élő koncertjén A diótörő minden egyes tánca, a cselesztától a Virágkeringőig, valódi mesekönyvként nyílik ki előtted.',
+    ...PERFORMER_BIOGRAPHIES['michal-nesterowicz']!,
+  },
+  {
+    id: 'royal-choral-society',
+    name: 'Royal Choral Society',
+    role: 'együttes',
+    activeTradition: 'Brit monumentális oratórium-kórushagyomány (Royal Albert Hall)',
+    artisticProfile:
+      '1871-ben alapított nagy múltú londoni oratóriumkórus, amely a Royal Philharmonic Orchestra kíséretével a Royal Albert Hall ünnepélyes, nagy létszámú Händel-hagyományát képviseli.',
+    laymanProfile:
+      'London egyik legrégebbi és leghatalmasabb énekkara, amely több mint 150 éve énekli a Royal Albert Hallban Händel Messiását lenyűgöző, libabőrös ünnepi erővel.',
+    ...PERFORMER_BIOGRAPHIES['royal-choral-society']!,
+  },
+  {
+    id: 'kings-singers',
+    name: "The King's Singers",
+    role: 'együttes',
+    activeTradition: "Brit kamaravokális a cappella hagyomány (King's College, Cambridge)",
+    artisticProfile:
+      'Kétszeres Grammy-díjas cambridge-i hattagú férfi a cappella együttes, amely bársonyos intonációval és suttogó sotto voce finomsággal szólaltatja meg Gruber Csendes éj című énekét.',
+    laymanProfile:
+      'Hat csodálatosan összecsengő brit énekes, akik hangszerek nélkül, a cambridge-i kápolna varázslatos visszhangjában olyan meghitten éneklik a Csendes éjt, hogy megáll tőle az idő.',
+    ...PERFORMER_BIOGRAPHIES['kings-singers']!,
+  },
+  {
+    id: 'ukrainian-choir-shchedryk',
+    name: 'Ukrán kórus (eredeti Scsedrik)',
+    role: 'együttes',
+    activeTradition: 'Autentikus ukrán a cappella népzenei kórushagyomány (Kijev, 1916)',
+    artisticProfile:
+      'Az 1916-os kijevi bemutatóhoz visszanyúló eredeti ukrán nyelvű Scsedrik-előadás, amely tiszta, díszítetlen a cappella polifóniával mutatja meg Leontovych négynótás népi ostinatóját.',
+    laymanProfile:
+      'Autentikus ukrán kóruselőadás, amelyből első kézből hallhatod meg, hogyan hangzott eredeti nyelvén a világhírű Carol of the Bells 1916-os kijevi őse, a Scsedrik.',
+    ...PERFORMER_BIOGRAPHIES['ukrainian-choir-shchedryk']!,
+  },
+  {
+    id: 'altoclef-score-vpo',
+    name: 'Szinkronizált zenekari partitúravideó (Diótörő)',
+    role: 'együttes',
+    activeTradition: 'Szimfonikus kottaszinkronos zeneelemző kiadvány (AltoClef)',
+    artisticProfile:
+      'Teljes zenekari partitúrával szinkronizált A diótörő-szvit előadás, amely oldalról oldalra láthatóvá teszi Csajkovszkij hangszerelési rétegeit, a cselesztaszólótól a hárfakadenciáig.',
+    laymanProfile:
+      'Különleges kottás felvétel, amelyen hallgatás közben szemmel is követheted a teljes zenekari partitúrát, így látod is, mikor lép be a cseleszta, a tamburin vagy a hárfa.',
+    ...PERFORMER_BIOGRAPHIES['altoclef-score-vpo']!,
+  },
+  {
+    id: 'ms-scores-orchestra',
+    name: 'Szinkronizált zenekari partitúravideó (Háry János)',
+    role: 'együttes',
+    activeTradition: 'Szimfonikus kottaszinkronos zeneelemző kiadvány (MS Scores)',
+    artisticProfile:
+      'Kodály Zoltán Háry János-szvitjének teljes zenekari partitúráját oldalról oldalra szinkronizáló elemző felvétel a tüsszentéstől a cimbalomszólón át a császári fináléig.',
+    laymanProfile:
+      'Szuper kottás videó, amellyel szemmel is megkeresheted Kodály tréfás zenekari tüsszentését, a bécsi órajáték cselesztáját és a magyar cimbalom szédítő futamait!',
+    ...PERFORMER_BIOGRAPHIES['ms-scores-orchestra']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -816,6 +1077,12 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   VAUGHAN_WILLIAMS_LARK,
   MOZART_AVE_VERUM,
   RICHTER_RECOMPOSED,
+  LEONTOVYCH_CAROL,
+  KODALY_GALANTA,
+  KODALY_HARY_JANOS,
+  TCHAIKOVSKY_NUTCRACKER,
+  HANDEL_MESSIAH,
+  GRUBER_SILENT_NIGHT,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {
