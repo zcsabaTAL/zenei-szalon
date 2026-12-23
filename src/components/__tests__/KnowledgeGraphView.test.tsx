@@ -41,7 +41,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(14);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(17);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -76,7 +76,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(29);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(39);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -84,8 +84,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(35);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(35);
+    expect(litCards).toHaveLength(38);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(38);
 
     // Turn off layman layer via ProfileMenu -> all layman callouts disappear
     await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -189,7 +189,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(35);
+    expect(litCards).toHaveLength(38);
 
     expect(
       litCards.find(
@@ -473,7 +473,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(35);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(38);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -793,10 +793,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 39 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 42 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('39');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(39);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('42');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(42);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -817,7 +817,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(39);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(42);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -833,13 +833,13 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'Vladimir Horowitz',
     );
 
-    // New Wave 9B role filters: tenor (2), hegedűművész (2), együttes (2)
+    // Role filters: tenor (2), hegedűművész (6), együttes (4)
     await user.click(screen.getByTestId('performer-role-filter-tenor'));
     expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
     await user.click(screen.getByTestId('performer-role-filter-hegedumuvesz'));
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(6);
     await user.click(screen.getByTestId('performer-role-filter-egyuttes'));
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(4);
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'alapítva: 2007',
     );

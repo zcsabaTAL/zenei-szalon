@@ -76,7 +76,7 @@ function createMockYoutubeFactory() {
   return { factory, players };
 }
 
-describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 jelvény, 6 mítosz kártya, 6 kérdéses mester-kvíz)', () => {
+describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 jelvény, 9 mítosz kártya, 9 kérdéses mester-kvíz)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
@@ -330,18 +330,18 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     }
   });
 
-  it('megfordítja mind a 6 Mítosz vs. Valóság kártyát, végigviszi a 6 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
+  it('megfordítja a 9 Mítosz vs. Valóság kártyát, végigviszi a 9 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-lab'));
 
-    // Verify all 6 myth cards render and flip cleanly (including Haydn & Bach)
+    // Verify all 9 myth cards render and flip cleanly (including Wave 18 Vaughan Williams, Mozart & Max Richter)
     const mythSection = screen.getByTestId('lab-myth-cards');
     const allMythButtons = mythSection.querySelectorAll(
       '[data-testid^="myth-card-"]',
     );
-    expect(allMythButtons).toHaveLength(6);
+    expect(allMythButtons).toHaveLength(9);
 
     const reppMythCard = screen.getByTestId('myth-card-myth-repp-beethoven');
     expect(reppMythCard).toHaveAttribute('data-flipped', 'false');
@@ -359,9 +359,16 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(bachMythCard).toHaveAttribute('data-flipped', 'true');
     expect(bachMythCard).toHaveTextContent('paródia-eljárással');
 
-    // 6-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q6 correctly
+    const richterMythCard = screen.getByTestId(
+      'myth-card-myth-richter-recomposed',
+    );
+    await user.click(richterMythCard);
+    expect(richterMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(richterMythCard).toHaveTextContent('25%');
+
+    // 9-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q9 correctly
     const quizSection = screen.getByTestId('lab-quiz');
-    expect(quizSection).toHaveTextContent('6 kérdéses kihívás');
+    expect(quizSection).toHaveTextContent('9 kérdéses kihívás');
 
     // Q1: wrong option (index 1) -> gentle warm feedback
     await user.click(within(quizSection).getByTestId('lab-quiz-option-1'));
@@ -369,8 +376,8 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(q1Feedback).toHaveTextContent('Jó gondolat');
     await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
 
-    // Q2..Q6: click whichever option has data-correct="true"
-    for (let step = 0; step < 5; step += 1) {
+    // Q2..Q9: click whichever option has data-correct="true"
+    for (let step = 0; step < 8; step += 1) {
       const correctOption = [0, 1, 2]
         .map((idx) =>
           within(quizSection).getByTestId(`lab-quiz-option-${idx}`),
@@ -384,9 +391,9 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
     }
 
-    // Summary shows 5 / 6 and retry-missed button
+    // Summary shows 8 / 9 and retry-missed button
     const summary = within(quizSection).getByTestId('lab-quiz-summary');
-    expect(summary).toHaveTextContent('5 / 6');
+    expect(summary).toHaveTextContent('8 / 9');
     const retryMissedBtn = within(summary).getByTestId(
       'lab-quiz-retry-missed-btn',
     );

@@ -119,10 +119,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 125 items initially (15 journals + 20 monographs + 62 Wikipedia + 13 IMSLP + 15 MEK OSZK)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(125);
+    // All 148 items initially (15 journals + 23 monographs + 78 Wikipedia + 14 IMSLP + 18 MEK OSZK)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(148);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '125 / 125 forrás',
+      '148 / 148 forrás',
     );
 
     // Shelf: Szakfolyóirat-cikkek (15) with verified DOI / MTO / MTA REAL-J / EBSCO / WorldCat links
@@ -201,14 +201,14 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://real-j.mtak.hu/view/journal/Magyar_Zene.html',
     );
 
-    // Shelf: Monográfiák (20)
+    // Shelf: Monográfiák (23)
     await user.click(screen.getByTestId('library-shelf-filter-monographs'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(20);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(23);
 
-    // Shelf: Wikipédia EN/HU (62 = 14 composers + 15 works + 5 concepts + 28 performers)
+    // Shelf: Wikipédia EN/HU (78 = 17 composers + 18 works + 5 concepts + 38 performers)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
     const wikiCards = screen.getAllByTestId('library-card');
-    expect(wikiCards).toHaveLength(62);
+    expect(wikiCards).toHaveLength(78);
 
     const reinerWikiCard = wikiCards.find(
       (c) => c.getAttribute('data-library-id') === 'wiki-performer-fritz-reiner',
@@ -243,10 +243,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta',
     );
 
-    // Shelf: MEK OSZK (15 curated Hungarian verified sources)
+    // Shelf: MEK OSZK (18 curated Hungarian verified sources)
     await user.click(screen.getByTestId('library-shelf-filter-mek'));
     const mekCards = screen.getAllByTestId('library-card');
-    expect(mekCards).toHaveLength(15);
+    expect(mekCards).toHaveLength(18);
     const nadasdyMekCard = mekCards.find(
       (c) => c.getAttribute('data-library-id') === 'mek-nadasdy-olah-puccini',
     )!;
@@ -258,10 +258,15 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
     );
 
-    // Shelf: IMSLP Partitúrák (13)
+    // Shelf: IMSLP Partitúrák (14)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
     const scoreCards = screen.getAllByTestId('library-card');
-    expect(scoreCards).toHaveLength(13);
+    expect(scoreCards).toHaveLength(14);
+    expect(
+      scoreCards.find(
+        (c) => c.getAttribute('data-library-id') === 'imslp-mozart-ave-verum',
+      ),
+    ).toBeDefined();
 
     const bachScoreCard = scoreCards.find(
       (c) => c.getAttribute('data-library-id') === 'imslp-bach-bwv582',

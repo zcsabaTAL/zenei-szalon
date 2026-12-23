@@ -1208,6 +1208,250 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  'vaughan-williams': {
+    portrait: {
+      fileName: 'vaughan-williams.jpg',
+      altText: 'Ralph Vaughan Williams portréfotója (1954)',
+      caption: 'Ralph Vaughan Williams portréfotója (1954)',
+      creator: 'Sajtófotó (1954, Wikimedia Commons)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Ralph_Vaughan_Williams,_1954.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1872. október 12., Down Ampney (Gloucestershire, Anglia)',
+    deathDateAndPlace: '1958. augusztus 26., London',
+    nationalityOrOrigin: 'Angol (Egyesült Királyság)',
+    majorCenters: ['London', 'Cambridge', 'Dorking', 'Párizs'],
+    biographyNarrative:
+      'Ralph Vaughan Williams a 20. századi angol zenei reneszánsz legmeghatározóbb alakja volt, aki a brit zenét kiszabadította a késő romantikus német akadémizmus árnyékából, és az angol népdalok, valamint a Tudor-kori reneszánsz polifónia (Thomas Tallis, William Byrd) forrásából teremtett időtlen, önálló szimfonikus nyelvet. Tanulmányait a londoni Royal College of Musicban (Hubert Parry és Charles Villiers Stanford növendékeként) és a cambridge-i Trinity College-ban végezte, majd Berlinben Max Bruchnál, Párizsban pedig 1908-ban Maurice Ravelnél csiszolta hangszerelői művészetét.\n\n1903-tól szenvedélyesen gyűjtötte az angol vidék eltűnőben lévő népdalait (hasonló időben és szellemben, mint Magyarországon Bartók Béla és Kodály Zoltán), és szerkesztette az 1906-os The English Hymnal énekeskönyvet. Kilenc szimfóniája, kórusművei, operái és az 1914-ben fogant, majd az első világháborús frontszolgálat után 1920-ban véglegesített A felröppenő pacsirta (The Lark Ascending) generációk számára váltak az angol táj, a szemlélődő nyugalom és az emberi méltóság hangjává.',
+    biographyTimeline: [
+      {
+        period: '1872 - 1901',
+        place: 'Down Ampney, Cambridge és London',
+        title: 'Tanulmányok Parry, Stanford és Max Bruch műhelyében',
+        detail:
+          'Charles Darwin unokaöccseként művelt szellemi közegben nőtt fel; a Royal College of Music és Cambridge után Berlinben is képezte magát.',
+      },
+      {
+        period: '1903 - 1908',
+        place: 'Sussex, Norfolk, London és Párizs',
+        title: 'Angol népdalgyűjtés, The English Hymnal és tanulmányok Ravelnél',
+        detail:
+          'Több száz angol népdalt jegyzett le vidéki gyűjtőútjain, majd 1908-ban Párizsban Maurice Ravel tanítványaként tökéletesítette áttetsző zenekari színérzékét.',
+      },
+      {
+        period: '1910 - 1921',
+        place: 'London és Franciaország',
+        title: 'Tallis-fantázia, I. világháború és The Lark Ascending',
+        detail:
+          'A Fantasia on a Theme by Thomas Tallis (1910) után 1914-ben megfogalmazta A felröppenő pacsirta (The Lark Ascending) románcát, amelyet háborús egészségügyi szolgálata után, 1920-ban átdolgozott és 1921-ben mutatott be zenekarral Londonban.',
+        highlightsSalonWorkId: 'vaughan-williams-lark',
+      },
+      {
+        period: '1922 - 1958',
+        place: 'Dorking és London',
+        title: 'Szimfonikus ciklus, filmzenék és kései alkotói csúcs',
+        detail:
+          'Kilenc szimfóniájával (köztük az V. D-dúr és a VII. Sinfonia Antartica), a Jób balettel és kórusműveivel haláláig a brit zenei élet nagy tekintélyű vezéralakja maradt; hamvai a Westminsteri apátságban nyugszanak.',
+      },
+    ],
+    historicalInfluences: [
+      'Angol vidéki népdalgyűjtés és pentaton-modális dallamkincs',
+      'Tudor-kori angol egyházi polifónia (Thomas Tallis és William Byrd)',
+      'Maurice Ravel francia hangszerelői finomsága és Gustav Holst baráti műhelye',
+    ],
+    historicalLegacy:
+      'Vaughan Williams bebizonyította, hogy a népzenei modalitás és a 16. századi polifónia modern, időtlen szimfonikus nyelvet képes teremteni; Michael Kennedy (1964) monográfiája szerint A felröppenő pacsirta páratlan népszerűsége a brit és nemzetközi koncertélet egyik legmaradandóbb kincse.',
+    keyWorks: [
+      {
+        title: 'Fantasia on a Theme by Thomas Tallis',
+        catalogOrYear: '1910',
+        significance:
+          'Kettős vonószenekarra és vonósnégyesre írt, katedrális-akusztikájú modális mestermű.',
+      },
+      {
+        title: 'V. (D-dúr) szimfónia',
+        catalogOrYear: '1943',
+        significance:
+          'A második világháború közepén született, átszellemült, békét sugárzó szimfonikus összegzés.',
+      },
+      {
+        title: 'A Sea Symphony (I. szimfónia)',
+        catalogOrYear: '1909 / 1910',
+        significance:
+          'Walt Whitman verseire írt nagyszabású kórus-szimfonikus áttörés.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Ralph_Vaughan_Williams',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Ralph_Vaughan_Williams',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  mozart: {
+    portrait: {
+      fileName: 'mozart.jpg',
+      altText:
+        'Wolfgang Amadeus Mozart posztumusz portréja (Barbara Krafft, 1819)',
+      caption: 'Barbara Krafft festménye (1819)',
+      creator: 'Barbara Krafft',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1756. január 27., Salzburg',
+    deathDateAndPlace: '1791. december 5., Bécs',
+    nationalityOrOrigin: 'Osztrák (Salzburg / Bécs)',
+    majorCenters: ['Salzburg', 'Párizs', 'London', 'Bologna', 'Prága', 'Bécs'],
+    biographyNarrative:
+      'Wolfgang Amadeus Mozart a bécsi klasszika és az egyetemes zenetörténet egyik legkivételesebb alkotója volt, akinek több mint hatszáz művet (Köchel-jegyzék) átfogó életműve a szimfónia, a zongoraverseny, a kamarazene, az opera és az egyházzene területén egyaránt tökéletes arányú etalont teremtett. Édesapja, Leopold Mozart irányításával már ötévesen komponált, és csodagyerekként végigkoncertezte Európa udvarait Londontól Párizson át Rómáig és Milánóig.\n\n1781-ben végleg szakított a salzburgi érseki udvarral, és Bécsben az európai zenetörténet egyik első független szabadúszó zeneszerzőjeként élt. Utolsó évtizedében születtek zongoraversenyeinek csúcsai, a három Da Ponte-opera (Figaro házassága, Don Giovanni, Così fan tutte), az utolsó három szimfónia, majd 1791-ben A varázsfuvola, a befejezetlenül maradt Requiem és a mindössze 46 ütemes, transzcendens szépségű Ave verum corpus, K. 618 motetta.',
+    biographyTimeline: [
+      {
+        period: '1756 - 1773',
+        place: 'Salzburg, Bécs, Párizs, London, Itália',
+        title: 'Csodagyermek-turnék és európai stílus-szintézis',
+        detail:
+          'Gyermekkorától magába szívta a francia, angol, olasz (J. C. Bach, Padre Martini) és német zenei műhelyek minden fortélyát.',
+      },
+      {
+        period: '1773 - 1781',
+        place: 'Salzburg, Mannheim és Párizs',
+        title: 'Udvari évek, hegedűversenyek és az Idomeneo áttörése',
+        detail:
+          'Salzburgi koncertmesterként és mannheimi-párizsi útjain formálta ki érett hangszeres és színpadi stílusát, majd 1781-ben Bécsbe költözött.',
+      },
+      {
+        period: '1782 - 1790',
+        place: 'Bécs és Prága',
+        title: 'Bécsi mesterévek: zongoraversenyek és a Da Ponte-operák',
+        detail:
+          'Haydn barátságában és Bach ellenpontját tanulmányozva megalkotta a Figaro házasságát, a Don Giovannit, a Così fan tuttét és a Jupiter-szimfóniát.',
+      },
+      {
+        period: '1791',
+        place: 'Baden bei Wien és Bécs',
+        title: 'Ave verum corpus (K. 618), A varázsfuvola és a Requiem',
+        detail:
+          '1791. június 17-én Badenben barátja, Anton Stoll számára komponálta az Ave verum corpus, K. 618 motettát; őszi operadiadala és a Requiem megírása közben, december 5-én hunyt el Bécsben.',
+        highlightsSalonWorkId: 'mozart-ave-verum',
+      },
+    ],
+    historicalInfluences: [
+      'Joseph Haydn klasszikus vonósnégyes- és szimfóniaművészete',
+      'Johann Sebastian Bach és Georg Friedrich Händel ellenpontos öröksége',
+      'Olasz opera seria és opera buffa, valamint Johann Christian Bach dallamossága',
+    ],
+    historicalLegacy:
+      'Alfred Einstein (1945) és Charles Rosen (1977) egyaránt kiemelik, hogy Mozart művészetében a drámai igazság, a harmóniai merészség és a kristálytiszta dallamosság elérhetetlen egyensúlyt teremtett: Beethoventől Csajkovszkijig és Lisztig (aki az Ave verum corpust is átdolgozta) minden későbbi nemzedék mércéje maradt.',
+    keyWorks: [
+      {
+        title: 'Don Giovanni, K. 527 és Figaro házassága, K. 492',
+        catalogOrYear: '1786 / 1787',
+        significance:
+          'A klasszikus zenedráma és lélektani opera-együttesek örök csúcsai.',
+      },
+      {
+        title: '41. (C-dúr) „Jupiter” szimfónia, K. 551',
+        catalogOrYear: '1788',
+        significance:
+          'A szonátaforma és az ötszörös fúga-ellenpont lenyűgöző klasszikus egyesítése.',
+      },
+      {
+        title: 'Requiem d-moll, K. 626',
+        catalogOrYear: '1791 (befejezetlen)',
+        significance:
+          'Mozart utolsó, drámai erejű gyászmiséje, amelynek hangzásvilága közvetlen rokona a K. 618 motettának.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'max-richter': {
+    portrait: {
+      fileName: 'max-richter.jpg',
+      altText: 'Max Richter portréfotója a 2024-es Berlinálén (Elena Ternovaja)',
+      caption: 'Elena Ternovaja portréfotója (Berlinale, 2024)',
+      creator: 'Elena Ternovaja',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Max_Richter_at_Berlinale_2024.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1966. március 22., Hameln (Németország)',
+    deathDateAndPlace: undefined,
+    nationalityOrOrigin: 'Német-brit (Egyesült Királyság)',
+    majorCenters: ['London', 'Edinburgh', 'Firenze', 'Berlin', 'Oxfordshire'],
+    biographyNarrative:
+      'Max Richter a 21. századi posztminimalizmus és kortárs klasszikus zene egyik legnagyobb hatású német-brit alkotója, aki az akadémiai klasszikus hagyományt a minimalizmus (Steve Reich, Philip Glass), az elektronikus hangtervezés és a modern filmzene eszköztárával kapcsolja össze. Zeneszerzést az Edinburghi Egyetemen és a londoni Royal Academy of Musicban tanult, majd Firenzében Luciano Berio növendékeként mélyítette el kortárs kompozíciós gondolkodását.\n\nA Piano Circus együttes társalapítójaként vált ismertté, majd szólóalbumai (Memoryhouse, The Blue Notebooks, a nyolcórás Sleep) és világhírű film- és sorozatzenéi (A hátrahagyottak, Libanoni keringő, Érkezés) milliókhoz juttatták el a kortárs komolyzenét. 2012-es, a Deutsche Grammophon számára készített Recomposed by Max Richter: Vivaldi - The Four Seasons ciklusa több mint húsz ország klasszikus listájának élére került, és új utat nyitott a barokk remekművek 21. századi kreatív párbeszéde előtt.',
+    biographyTimeline: [
+      {
+        period: '1966 - 1989',
+        place: 'Hameln, Bedford, Edinburgh és London',
+        title: 'Klasszikus tanulmányok és Luciano Berio firenzei műhelye',
+        detail:
+          'Németországban született, Angliában nőtt fel; a Royal Academy of Music után Firenzében Luciano Berio irányításával tanult zeneszerzést.',
+      },
+      {
+        period: '1989 - 2004',
+        place: 'London',
+        title: 'Piano Circus, Memoryhouse és The Blue Notebooks',
+        detail:
+          'A Piano Circus hatzongorás együttes társalapítója volt, majd 2004-es The Blue Notebooks albumán (benne az On the Nature of Daylight című darabbal) megteremtette jellegzetes posztminimalista hangját.',
+      },
+      {
+        period: '2012',
+        place: 'Berlin és London',
+        title: 'Recomposed: Vivaldi - A négy évszak világsikere',
+        detail:
+          'Daniel Hope hegedűművésszel és André de Ridderrel rögzítette Vivaldi A négy évszakának posztminimalista újrakomponálását a Deutsche Grammophon számára (ősbemutató: London, Barbican).',
+        highlightsSalonWorkId: 'richter-recomposed',
+      },
+      {
+        period: '2015 - jelenleg',
+        place: 'Berlin és Oxfordshire',
+        title: 'Sleep, Voices és nemzetközi koncert- és filmzenei életmű',
+        detail:
+          'Nyolcórás éjszakai koncertművével (Sleep, 2015), a Voices ciklussal és koncerttermi-balett alkotásaival (Woolf Works) napjaink egyik legtöbbet hallgatott kortárs zeneszerzője.',
+      },
+    ],
+    historicalInfluences: [
+      'Antonio Vivaldi és Johann Sebastian Bach barokk szerkezetépítése',
+      'Luciano Berio kortárs avantgárd és kollázs-gondolkodása',
+      'Steve Reich, Philip Glass, Arvo Pärt és az európai elektronikus zene',
+    ],
+    historicalLegacy:
+      'Richter életműve megmutatta, hogy a posztminimalista ismétlés, a fáziseltolódás és az elektronikus árnyalatok élő hidat tudnak verni a 18. századi barokk kánon (Vivaldi) és a 21. századi hallgatók között.',
+    keyWorks: [
+      {
+        title: 'The Blue Notebooks (benne: On the Nature of Daylight)',
+        catalogOrYear: '2004',
+        significance:
+          'A modern kamaraposztminimalizmus és filmzenei esztétika egyik legismertebb kulcsalbuma.',
+      },
+      {
+        title: 'Sleep',
+        catalogOrYear: '2015',
+        significance:
+          'Nyolcórás, az alvás idegtudományára épülő, élőben is előadott éjszakai nagyforma.',
+      },
+      {
+        title: 'Woolf Works (balett a londoni Royal Ballet számára)',
+        catalogOrYear: '2015',
+        significance:
+          'Virginia Woolf regényei nyomán született, Olivier-díjas kortárs szimfonikus-elektronikus balettzene.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Max_Richter',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Max_Richter',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -1835,5 +2079,189 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Andr%C3%A1s_Schiff',
     wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Schiff_Andr%C3%A1s',
+  },
+
+  'tasmin-little': {
+    portrait: undefined,
+    birthYear: 1965,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság (London)',
+    careerHighlights: [
+      '1965-ben Londonban született brit hegedűművész, a Yehudi Menuhin School és a Guildhall School of Music and Drama növendéke.',
+      'A BBC Proms és a világ vezető zenekarainak rendszeres szólistája, az angol hegedűrepertoár (Elgar, Delius, Vaughan Williams) kiemelkedő tolmácsolója.',
+      '2013-ban Sir Andrew Davisszel és a BBC Philharmonic zenekarral a Chandos kiadónál rögzítette A felröppenő pacsirta egyik legelismertebb modern referencia-felvételét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Tasmin_Little',
+  },
+
+  'andrew-davis': {
+    portrait: {
+      fileName: 'andrew-davis.jpg',
+      altText: 'Sir Andrew Davis karmester portréfotója (Shin Sugino)',
+      caption: 'Shin Sugino portréfotója',
+      creator: 'Shin Sugino',
+      license: 'Attribution (Wikimedia Commons)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Andrew_Davis_portrait_photograph_(S1569_fl0160_it0006).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1944,
+    deathYear: 2024,
+    nationalityOrOrigin: 'Egyesült Királyság (Ashridge)',
+    careerHighlights: [
+      '1944-ben született brit karmester és orgonaművész; a cambridge-i King\'s College ösztöndíjasa volt, majd 1999-ben lovaggá ütötték.',
+      'Vezető karmestere volt a BBC Symphony Orchestrának (1989 - 2000), a Toronto Symphony Orchestrának, a Glyndebourne Operának és a Chicago Lyric Operának.',
+      'A 20. századi brit repertoár (Elgar, Britten, Tippett, Vaughan Williams) egyik legautentikusabb és legszélesebb diszkográfiájú karmestere volt.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Andrew_Davis_(conductor)',
+  },
+
+  'iona-brown': {
+    portrait: undefined,
+    birthYear: 1941,
+    deathYear: 2004,
+    nationalityOrOrigin: 'Egyesült Királyság (Salisbury)',
+    careerHighlights: [
+      '1941-ben Salisburyben született brit hegedűművész és zenekarvezető; 1964-től az Academy of St Martin in the Fields oszlopos tagja, majd 1974-től koncertmestere és vezetője volt.',
+      '1972-ben Sir Neville Marrinerrel közösen rögzítette Vaughan Williams The Lark Ascending című románcának máig egyik leghíresebb, etalonnak számító lemezfelvételét.',
+      'Később a Norvég Kamarazenekar és a Los Angeles Chamber Orchestra művészeti vezetőjeként is világhírnevet szerzett.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Iona_Brown',
+  },
+
+  'neville-marriner': {
+    portrait: {
+      fileName: 'neville-marriner.jpg',
+      altText: 'Sir Neville Marriner karmester portréfotója (Minnesota Orchestra, 1982)',
+      caption: 'Minnesota Orchestra portréfotó (1982)',
+      creator: 'Minnesota Orchestra',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Neville_Marriner,_1982.jpg',
+      objectPosition: 'center 18%',
+    },
+    birthYear: 1924,
+    deathYear: 2016,
+    nationalityOrOrigin: 'Egyesült Királyság (Lincoln)',
+    careerHighlights: [
+      '1924-ben született brit hegedűművész és karmester, a 20. század egyik legtöbbet rögzített zenekarvezetője.',
+      '1958-ban megalapította a világhírű Academy of St Martin in the Fields kamarazenekart, amellyel több mint 600 lemezfelvételt készített (köztük az Amadeus film zenéjét és a legendás 1972-es Vaughan Williams-albumot).',
+      'Zeneigazgatója volt a Los Angeles Chamber Orchestrának, a Minnesota Orchestrának és a stuttgarti Rádiózenekarnak is; 1985-ben lovaggá ütötték.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Neville_Marriner',
+  },
+
+  'hilary-hahn': {
+    portrait: {
+      fileName: 'hilary-hahn.jpg',
+      altText: 'Hilary Hahn hegedűművész portréfotója (Mariah-Yulia)',
+      caption: 'Mariah-Yulia portréfotója',
+      creator: 'Mariah-Yulia',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Hilary_Hahn.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1979,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Államok (Lexington, Virginia)',
+    careerHighlights: [
+      '1979-ben született háromszoros Grammy-díjas amerikai hegedűművész, a philadelphiai Curtis Institute of Music (Jascha Brodsky) növendéke.',
+      'Kivételes intonációs tisztaságáról, tiszta vonóvezetéséről és a barokk (Bach) mellett a 20-21. századi versenyművek elkötelezett tolmácsolásáról híres.',
+      'Vaughan Williams The Lark Ascending című művét stúdiólemezen és nemzetközi fesztiválkoncerteken (így a bukaresti George Enescu Fesztiválon is) mély bensőségességgel szólaltatta meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hilary_Hahn',
+  },
+
+  'stephen-cleobury': {
+    portrait: {
+      fileName: 'stephen-cleobury.jpg',
+      altText: 'Sir Stephen Cleobury karmester portréfotója (VocalEssence)',
+      caption: 'VocalEssence Ensemble Singers portréfotója',
+      creator: 'VocalEssence Ensemble Singers',
+      license: 'CC BY-SA 2.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Stephen_Cleobury.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1948,
+    deathYear: 2019,
+    nationalityOrOrigin: 'Egyesült Királyság (Bromley)',
+    careerHighlights: [
+      '1948-ban született brit orgonaművész és karnagy, a 20-21. századi angol kóruskultúra egyik legmeghatározóbb mestere.',
+      '1982 és 2019 között, harminchét éven át vezette a világhírű Choir of King\'s College, Cambridge együttesét és a karácsonyi Nine Lessons and Carols szertartásokat.',
+      'A BBC Singers vezető karmestere is volt; 2019-ben lovaggá ütötték, utolsó felvételei között rögzítette Mozart Ave verum corpusát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Stephen_Cleobury',
+  },
+
+  'kirill-petrenko': {
+    portrait: {
+      fileName: 'kirill-petrenko.jpg',
+      altText:
+        'Kirill Petrenko karmester a Berlini Filharmonikusok koncertjén (A.Savin, 2019)',
+      caption: 'A.Savin koncertfotója (Berlin, 2019)',
+      creator: 'A.Savin',
+      license: 'Free Art License (FAL)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Berliner_Philharmoniker_at_Brandenburg_Gate_asv2019-08-24_img21.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthYear: 1972,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Omszk) / Ausztria',
+    careerHighlights: [
+      '1972-ben Omszkban született orosz-osztrák karmester; a bécsi Zene- és Előadóművészeti Egyetemen Uroš Lajovic növendéke volt.',
+      'A berlini Komische Oper (2002 - 2007) és a müncheni Bajor Állami Operaház (2013 - 2020) főzeneigazgatójaként szerzett világhírnevet.',
+      '2019 óta a Berlini Filharmonikusok (Berliner Philharmoniker) vezető karmestere; 2023-ban a barcelonai Sagrada Famíliában vezényelte Mozart Ave verum corpusát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Kirill_Petrenko',
+  },
+
+  'seraphic-fire': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2002,
+    nationalityOrOrigin: 'Egyesült Államok (Miami, Florida)',
+    careerHighlights: [
+      '2002-ben Patrick Dupré Quigley által Miamiban alapított, kétszeres Grammy-jelölt professzionális amerikai kamarakórus.',
+      'A gregoriántól és barokk oratóriumoktól a bécsi klasszikán át a kortárs amerikai kórusművekig átlátszó, vibrátószegény kamarazenei hangzásideált képvisel.',
+      '2021-es Coral Gables-i Mozart Ave verum corpus előadásuk elmélyült, tágas tempójával a motetta kromatikus finomságait emeli ki.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Seraphic_Fire',
+  },
+
+  'daniel-hope': {
+    portrait: {
+      fileName: 'daniel-hope.jpg',
+      altText: 'Daniel Hope hegedűművész próbafotója (Superbass, 2016)',
+      caption: 'Superbass próbafotója (2016)',
+      creator: 'Superbass',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:2016-09-02-EVYM_2016_Rehearsal-Daniel_Hope-7317.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1973,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Dél-Afrika / Egyesült Királyság / Írország',
+    careerHighlights: [
+      '1973-ban Durbanban született, Londonban nevelkedett brit-ír hegedűművész, Yehudi Menuhin egyik legközelebbi pártfogoltja és a Beaux Arts Trio utolsó hegedűse.',
+      '2016 óta a Zürcher Kammerorchester zeneigazgatója, a Deutsche Grammophon exkluzív művésze és hétszeres ECHO Klassik-díjas.',
+      '2012-ben ő mutatta be és rögzítette világsikerű lemezen Max Richter Recomposed: Vivaldi - The Four Seasons ciklusát Berlinben.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Daniel_Hope_(violinist)',
+  },
+
+  'unsung-collective': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2020,
+    nationalityOrOrigin: 'Egyesült Államok (New York, Harlem)',
+    careerHighlights: [
+      '2020-ban Dr. Tyrone Clinton által Harlemben (New York) alapított, többnemzedékes professzionális kamarazenekar és énekegyüttes.',
+      'Küldetése a klasszikus és kortárs zenekari repertoár befogadó, vibráló élő előadása és az afroamerikai klasszikus zenészek közösségi támogatása.',
+      '2022-es harlemi koncertjükön Michael Jorgensen hegedűszólójával teljes egészében megszólaltatták Max Richter Recomposed ciklusát.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Recomposed_by_Max_Richter:_Vivaldi_%E2%80%93_The_Four_Seasons',
   },
 };

@@ -18,9 +18,12 @@ import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
 import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
+import { MOZART_AVE_VERUM } from './works/mozart-ave-verum';
 import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
+import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
+import { VAUGHAN_WILLIAMS_LARK } from './works/vaughan-williams-lark';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import {
   COMPOSER_BIOGRAPHIES,
@@ -31,7 +34,7 @@ export const ERA_LABELS: Readonly<Record<EraId, string>> = {
   barokk: 'Barokk',
   klasszika: 'Bécsi klasszika',
   romantika: 'Romantika',
-  'huszadik-szazad': '20. század',
+  'huszadik-szazad': '20-21. század',
 };
 
 export const GENRE_LABELS: Readonly<Record<GenreId, string>> = {
@@ -43,6 +46,7 @@ export const GENRE_LABELS: Readonly<Record<GenreId, string>> = {
   kamarazene: 'Kamarazene',
   opera: 'Operaária / színpadi zene',
   oratorium: 'Oratórium / kantáta',
+  korusmu: 'Kórusmű / motetta',
   zongoramu: 'Zongoramű',
 };
 
@@ -304,6 +308,60 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Zongoratextúrák szimfonikus színpalettává való átlényegítése',
     ],
     ...COMPOSER_BIOGRAPHIES.ravel!,
+  },
+  {
+    id: 'vaughan-williams',
+    fullName: 'Ralph Vaughan Williams',
+    shortName: 'Vaughan Williams',
+    birthYear: 1872,
+    deathYear: 1958,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi angol zenei reneszánsz központi alakja, aki az angol népdalgyűjtés pentaton-modális dallamvilágát a Tudor-kori polifóniával és Ravel áttetsző hangszerelésével egyesítette.',
+    laymanSummary:
+      'Az angol táj és a békés természet festője: régi falusi népdalokból és szárnyaló vonóshangokból megalkotta a brit zene egyik legkedveltebb, nyugodt remekművét, A felröppenő pacsirtát.',
+    stylisticHallmarks: [
+      'Angol népdal-modalitás (dór, mixolíd) és nyitott pentaton dallamívek',
+      'Ütemvonal nélküli, lebegő kadencia-szabadság és pasztorális kamarazene',
+      'Tudor-kori polifonikus harmóniák és áttetsző fafúvós-vonós hangszínek',
+    ],
+    ...COMPOSER_BIOGRAPHIES['vaughan-williams']!,
+  },
+  {
+    id: 'mozart',
+    fullName: 'Wolfgang Amadeus Mozart',
+    shortName: 'Mozart',
+    birthYear: 1756,
+    deathYear: 1791,
+    era: 'klasszika',
+    portraitSummary:
+      'A bécsi klasszika univerzális géniusza, akinél a szonátaforma drámai tökéletessége, a bachi kontrapunkt és a kivételes dallamérzék az utolsó év egyházi remekeiben (Ave verum corpus, Requiem) transzcendens tisztasággá nemesedett.',
+    laymanSummary:
+      'A klasszikus zene egyik legfényesebb csillaga, aki csodagyerekként járta be Európát, és mindössze harmincöt éves koráig több mint hatszáz időtlen mesterművet írt az operáktól a legtisztább, szívet megindító kórusimákig.',
+    stylisticHallmarks: [
+      'Kristálytiszta klasszikus arányok és természetes, éneklő dallamvezetés',
+      'Merész, lélektani erejű kromatikus és enharmonikus modulációk',
+      'Sotto voce egyházi áhítat és áttetsző, kánonszerű polifónia',
+    ],
+    ...COMPOSER_BIOGRAPHIES.mozart!,
+  },
+  {
+    id: 'max-richter',
+    fullName: 'Max Richter',
+    shortName: 'Max Richter',
+    birthYear: 1966,
+    deathYear: undefined,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 21. századi posztminimalizmus meghatározó német-brit zeneszerzője, aki Luciano Berio műhelyéből indulva a barokk kánont (Vivaldi) repetitív hurkokkal, fáziseltolódással és elektronikus hangszínekkel kapcsolja össze.',
+    laymanSummary:
+      'Napjaink egyik legismertebb élő klasszikus zeneszerzője, aki a régi mesterek szépségét a modern filmzene és a hipnotikus, ismétlődő ritmusok világával ötvözi, ahogyan Vivaldi Négy évszakának 2012-es újrakomponálásában is hallhatod.',
+    stylisticHallmarks: [
+      'Posztminimalista hurkok, aszimmetrikus ütemváltások és fáziseltolódás',
+      'Barokk alapanyag radikális szerkezeti újrakomponálása (Recomposed)',
+      'Kamaravonós hangzás és finom analóg elektronikus rétegek szintézise',
+    ],
+    ...COMPOSER_BIOGRAPHIES['max-richter']!,
   },
 ];
 
@@ -627,6 +685,116 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Világhírű, lovaggá ütött magyar zongoraművész, aki úgy játszik Bachot, mintha minden egyes szólam élő, vidám vagy meghitt történetet mesélne neked.',
     ...PERFORMER_BIOGRAPHIES.schiff!,
   },
+  {
+    id: 'tasmin-little',
+    name: 'Tasmin Little',
+    role: 'hegedűművész',
+    activeTradition: 'Brit hegedűiskola (Yehudi Menuhin School és Guildhall)',
+    artisticProfile:
+      'Meleg, éneklő tónusáról és az angol versenymű-repertoár (Elgar, Vaughan Williams) hiteles, bensőséges tolmácsolásáról ismert brit hegedűművész.',
+    laymanProfile:
+      'Elismert brit hegedűművész, akinek tiszta, aranyfényű játéka különösen nyugodt, simogató módon kelti szárnyra Vaughan Williams pacsirtáját.',
+    ...PERFORMER_BIOGRAPHIES['tasmin-little']!,
+  },
+  {
+    id: 'andrew-davis',
+    name: 'Sir Andrew Davis',
+    role: 'karmester',
+    activeTradition: 'Brit szimfonikus és BBC Symphony tradíció',
+    artisticProfile:
+      'A 20. századi brit zenekari és operarepertoár egyik legtekintélyesebb karmestere, akinek Vaughan Williams- és Elgar-előadásait nemes arányérzék és áttetsző fafúvós-vonós egyensúly jellemzi.',
+    laymanProfile:
+      'Világhírű, lovaggá ütött brit karmester, akinek keze alatt a BBC Philharmonic meleg, tágas angol tájképpé varázsolja a zenekari kíséretet.',
+    ...PERFORMER_BIOGRAPHIES['andrew-davis']!,
+  },
+  {
+    id: 'iona-brown',
+    name: 'Iona Brown',
+    role: 'hegedűművész',
+    activeTradition: 'Brit kamarazenekari iskola (Academy of St Martin in the Fields)',
+    artisticProfile:
+      'Az Academy of St Martin in the Fields legendás szólistája és művészeti vezetője, akinek 1972-es The Lark Ascending felvétele tiszta, légies hangszínével fél évszázada etalon.',
+    laymanProfile:
+      'Legendás brit hegedűművész, akinek 1972-es felvétele a világ egyik legismertebb, szinte súlytalanul szárnyaló Pacsirta-előadása.',
+    ...PERFORMER_BIOGRAPHIES['iona-brown']!,
+  },
+  {
+    id: 'neville-marriner',
+    name: 'Sir Neville Marriner',
+    role: 'karmester',
+    activeTradition: 'Academy of St Martin in the Fields kamarazenekari tradíció',
+    artisticProfile:
+      'Az Academy of St Martin in the Fields alapítója, aki kristálytiszta kamarazenekari artikulációval és finom színegyensúllyal újította meg a barokk, klasszikus és angol repertoár lemezkánonját.',
+    laymanProfile:
+      'Világhírű brit karmester, aki legendás londoni kamarazenekarával több száz ragyogó, kristálytiszta felvételt ajándékozott a világnak.',
+    ...PERFORMER_BIOGRAPHIES['neville-marriner']!,
+  },
+  {
+    id: 'hilary-hahn',
+    name: 'Hilary Hahn',
+    role: 'hegedűművész',
+    activeTradition: 'Amerikai-orosz (Curtis Institute, Jascha Brodsky) hegedűiskola',
+    artisticProfile:
+      'Háromszoros Grammy-díjas amerikai hegedűművész, akinek játékát borotvaéles intonáció, kristálytiszta vonókontroll és szuggesztív koncerttermi koncentráció határozza meg.',
+    laymanProfile:
+      'Napjaink egyik legnagyobb amerikai hegedűsztárja: élő koncertjén lenyűgöző nyugalommal és lélegzetelállító pontossággal emeli a hangot a magasba.',
+    ...PERFORMER_BIOGRAPHIES['hilary-hahn']!,
+  },
+  {
+    id: 'stephen-cleobury',
+    name: 'Sir Stephen Cleobury',
+    role: 'karmester',
+    activeTradition: "Angol katedráliskórus-hagyomány (King's College, Cambridge)",
+    artisticProfile:
+      "A cambridge-i King's College kórusának 37 éven át vezető karnagya, aki a tiszta intonációt, a finom dinamikai árnyalást és a gótikus kápolna akusztikájának mesteri kezelését tette védjegyévé.",
+    laymanProfile:
+      "A világhírű cambridge-i King's College kórus legendás karnagya, aki kristálytiszta, angyali áhítattal szólaltatja meg Mozart 46 ütemes motettáját.",
+    ...PERFORMER_BIOGRAPHIES['stephen-cleobury']!,
+  },
+  {
+    id: 'kirill-petrenko',
+    name: 'Kirill Petrenko',
+    role: 'karmester',
+    activeTradition: 'Bécsi karmesteriskola és Berliner Philharmoniker tradíció',
+    artisticProfile:
+      'A Berlini Filharmonikusok vezető karmestere, akit minden részletre kiterjedő kottaelemzés, izzó belső feszültség és kivételesen áttetsző zenekari egyensúly jellemez.',
+    laymanProfile:
+      'A Berlini Filharmonikusok mai vezető karmestere: a barcelonai Sagrada Família bazilikában olyan érzékenyen vezényli Mozart művét, hogy minden suttogó hang megérint.',
+    ...PERFORMER_BIOGRAPHIES['kirill-petrenko']!,
+  },
+  {
+    id: 'seraphic-fire',
+    name: 'Seraphic Fire',
+    role: 'együttes',
+    activeTradition: 'Kortárs amerikai kamarakórus- és régizenei iskola (Miami)',
+    artisticProfile:
+      'Kétszeres Grammy-jelölt miami kamarakórus, amely áttetsző, összecsiszolt szólamhangzással és meditatív tempóválasztással világítja meg a vokális mesterművek harmóniai szövetét.',
+    laymanProfile:
+      'Kiváló amerikai kamarakórus, amely különösen nyugodt, elmélyült tempóban engedi kiélvezni Mozart minden egyes finom akkordváltását.',
+    ...PERFORMER_BIOGRAPHIES['seraphic-fire']!,
+  },
+  {
+    id: 'daniel-hope',
+    name: 'Daniel Hope',
+    role: 'hegedűművész',
+    activeTradition: 'Európai szólista- és kamarazenei tradíció (Menuhin-iskola)',
+    artisticProfile:
+      'Sokoldalú brit-ír hegedűművész, a Zürcher Kammerorchester zeneigazgatója és Max Richter Recomposed ciklusának 2012-es ősbemutató-szólistája, aki a barokk retorikát kortárs energiával ötvözi.',
+    laymanProfile:
+      'Karizmatikus brit-ír hegedűművész, aki 2012-ben magával Max Richterrel együtt rögzítette az újraalkotott Négy évszak világhírű első albumát.',
+    ...PERFORMER_BIOGRAPHIES['daniel-hope']!,
+  },
+  {
+    id: 'unsung-collective',
+    name: 'The Unsung Collective',
+    role: 'együttes',
+    activeTradition: 'New York-i (Harlem) kortárs és klasszikus kamarazenekari közösség',
+    artisticProfile:
+      'Dr. Tyrone Clinton által alapított New York-i kamarazenekar, amely Michael Jorgensen hegedűszólójával élénk, közvetlen élő energiával és ritmikai precizitással szólaltatja meg Max Richter posztminimalista partitúráját.',
+    laymanProfile:
+      'Szenvedélyes New York-i kamarazenekar, amelynek harlemi élő koncertjén és szinkronizált kottás videóján testközelből élheted át Max Richter modern Vivaldi-világát.',
+    ...PERFORMER_BIOGRAPHIES['unsung-collective']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -645,6 +813,9 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   STRAVINSKY_SACRE,
   MUSSORGSKY_PICTURES,
   BACH_BWV988,
+  VAUGHAN_WILLIAMS_LARK,
+  MOZART_AVE_VERUM,
+  RICHTER_RECOMPOSED,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

@@ -9,6 +9,7 @@ export type GenreId =
   | 'kamarazene'
   | 'opera'
   | 'oratorium'
+  | 'korusmu'
   | 'zongoramu';
 
 export type TimingSource =

@@ -211,6 +211,39 @@ describe('Wave 6: globalSearch ékezetfüggetlen többkategóriás kereső', () 
     ).toContain('bach-bwv988');
   });
 
+  it('Wave 18: megtalálja Vaughan Williams, Mozart Ave verum corpus és Max Richter Recomposed kifejezéseit', () => {
+    const larkRes = searchSalonGlobal('Pacsirta');
+    expect(
+      larkRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('vaughan-williams-lark');
+
+    const mozartRes = searchSalonGlobal('Ave verum');
+    expect(
+      mozartRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('mozart-ave-verum');
+    expect(
+      mozartRes.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId),
+    ).toContain('imslp-mozart-ave-verum');
+
+    const richterRes = searchSalonGlobal('Recomposed');
+    expect(
+      richterRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('richter-recomposed');
+    expect(
+      richterRes.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((i) => i.targetId),
+    ).toContain('node-postminimalism-recomposition');
+  });
+
   it('nem létező kifejezésre 0 találatot ad vissza', () => {
     const res = searchSalonGlobal('nemletezokifejezes999');
     expect(res.totalCount).toBe(0);

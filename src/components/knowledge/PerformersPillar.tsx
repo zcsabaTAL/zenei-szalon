@@ -20,6 +20,7 @@ import type {
 } from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+import { ScrollableRibbon } from '../common/ScrollableRibbon';
 
 type PerformerRoleFilter = 'all' | PerformerProfile['role'];
 
@@ -195,10 +196,12 @@ export function PerformersPillar({
         })}
       </div>
 
-      <div
-        className="knowledge-selector-ribbon knowledge-selector-ribbon--performers"
+      <ScrollableRibbon
+        id="performers"
+        ariaLabel="Karmesterek és előadók listája"
+        itemCount={filteredPerformers.length}
+        trackClassName="knowledge-selector-ribbon knowledge-selector-ribbon--performers"
         role="region"
-        aria-label="Karmesterek és előadók listája"
       >
         {filteredPerformers.map((performer) => {
           const isSelected = performer.id === activePerformer.id;
@@ -230,7 +233,7 @@ export function PerformersPillar({
             </button>
           );
         })}
-      </div>
+      </ScrollableRibbon>
 
       <article
         data-testid="performer-detail-panel"

@@ -61,7 +61,7 @@ describe('catalogFilter service', () => {
       'mahler-sym5',
     ]);
 
-    // Co-composer filter: both Mussorgsky and Ravel match mussorgsky-pictures
+    // Co-composer filter: both Mussorgsky/Ravel and Vivaldi/Max Richter match cleanly
     expect(
       filterCatalogWorks(SALON_WORKS, { composerId: 'mussorgsky' }, COMPOSERS).map(
         (w) => w.id,
@@ -72,6 +72,16 @@ describe('catalogFilter service', () => {
         (w) => w.id,
       ),
     ).toEqual(['mussorgsky-pictures']);
+    expect(
+      filterCatalogWorks(SALON_WORKS, { composerId: 'vivaldi' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['vivaldi-four-seasons', 'richter-recomposed']);
+    expect(
+      filterCatalogWorks(SALON_WORKS, { composerId: 'max-richter' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['richter-recomposed']);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'szimfonia' }, COMPOSERS).map(
@@ -106,13 +116,21 @@ describe('catalogFilter service', () => {
     ).toEqual(['dubrovay-fellini']);
 
     expect(
+      filterCatalogWorks(SALON_WORKS, { genre: 'korusmu' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['mozart-ave-verum']);
+
+    expect(
       filterCatalogWorks(SALON_WORKS, { maxDurationMin: 20 }, COMPOSERS).map(
         (w) => w.id,
       ),
     ).toEqual([
       'bach-bwv582',
       'corelli-op6-8',
+      'mozart-ave-verum',
       'puccini-tosca',
+      'vaughan-williams-lark',
       'dubrovay-fellini',
     ]);
 
@@ -213,6 +231,7 @@ describe('catalogFilter service', () => {
     ).toEqual([
       'bach-bwv988',
       'mahler-sym5',
+      'richter-recomposed',
       'brahms-sym4',
       'vivaldi-four-seasons',
       'beethoven-sym7',
@@ -223,8 +242,10 @@ describe('catalogFilter service', () => {
       'bach-bwv248',
       'haydn-sym94',
       'corelli-op6-8',
+      'vaughan-williams-lark',
       'dubrovay-fellini',
       'bach-bwv582',
+      'mozart-ave-verum',
       'puccini-tosca',
     ]);
 
@@ -235,9 +256,11 @@ describe('catalogFilter service', () => {
         COMPOSERS,
       ).map((w) => w.id),
     ).toEqual([
+      'mozart-ave-verum',
       'puccini-tosca',
       'bach-bwv582',
       'corelli-op6-8',
+      'vaughan-williams-lark',
       'dubrovay-fellini',
       'haydn-sym94',
       'bach-bwv248',
@@ -248,6 +271,7 @@ describe('catalogFilter service', () => {
       'beethoven-sym7',
       'vivaldi-four-seasons',
       'brahms-sym4',
+      'richter-recomposed',
       'mahler-sym5',
       'bach-bwv988',
     ]);
@@ -257,9 +281,9 @@ describe('catalogFilter service', () => {
     const facets = getAvailableFilterFacets(SALON_WORKS, COMPOSERS);
     expect(facets.eras).toEqual([
       { id: 'barokk', count: 5 },
-      { id: 'klasszika', count: 2 },
+      { id: 'klasszika', count: 3 },
       { id: 'romantika', count: 5 },
-      { id: 'huszadik-szazad', count: 3 },
+      { id: 'huszadik-szazad', count: 5 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
       'bach',
@@ -276,8 +300,12 @@ describe('catalogFilter service', () => {
       'stravinsky',
       'mussorgsky',
       'ravel',
+      'vaughan-williams',
+      'mozart',
+      'max-richter',
     ]);
     expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(1);
+    expect(facets.composers.find((c) => c.id === 'vivaldi')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'bach')?.count).toBe(3);
   });
 });

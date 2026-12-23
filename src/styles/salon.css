@@ -560,7 +560,7 @@
   background-color: var(--accent-burgundy-soft);
 }
 
-/* Wave 17: Single-row horizontally scrollable composer portrait strip */
+/* Wave 17 & Wave 18: Single-row horizontally scrollable composer portrait strip */
 .composer-quick-filter {
   display: flex;
   flex-wrap: nowrap;
@@ -568,7 +568,7 @@
   gap: var(--space-2);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: var(--space-2);
+  padding: 4px 2px var(--space-2);
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
@@ -590,7 +590,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: var(--tap-target-min);
   padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-strong);
@@ -707,15 +707,6 @@
   .catalog-quick-reset-btn {
     padding: 0 var(--space-3);
     font-size: var(--text-xs);
-  }
-
-  .composer-quick-filter {
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-
-  .composer-quick-filter::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -2193,4 +2184,224 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+/* Wave 18: Reusable ScrollableRibbon with tactile arrows, edge fades, and expandable wrap grid */
+.scrollable-ribbon {
+  width: 100%;
+  min-width: 0;
+}
+
+.scrollable-ribbon__viewport {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.scrollable-ribbon__fade-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.scrollable-ribbon__fade-wrap::before,
+.scrollable-ribbon__fade-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.scrollable-ribbon__fade-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-surface), transparent);
+}
+
+.scrollable-ribbon__fade-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-surface), transparent);
+}
+
+.scrollable-ribbon__fade-wrap--left::before {
+  opacity: 1;
+}
+
+.scrollable-ribbon__fade-wrap--right::after {
+  opacity: 1;
+}
+
+.scrollable-ribbon--expanded .scrollable-ribbon__fade-wrap {
+  overflow: visible;
+}
+
+.scrollable-ribbon--expanded .scrollable-ribbon__fade-wrap::before,
+.scrollable-ribbon--expanded .scrollable-ribbon__fade-wrap::after {
+  display: none;
+}
+
+.scrollable-ribbon__track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.scrollable-ribbon__track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollable-ribbon__track::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.scrollable-ribbon__track.scrollable-ribbon__track--expanded {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  overflow-y: visible;
+  max-height: none;
+  scroll-snap-type: none;
+  padding: 4px 2px;
+}
+
+.scrollable-ribbon__track.scrollable-ribbon__track--expanded > * {
+  flex: 0 1 auto;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.scrollable-ribbon__arrow {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-target-min);
+  min-height: var(--tap-target-min);
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.scrollable-ribbon__arrow:hover:not(:disabled) {
+  border-color: var(--accent-brass);
+  background-color: var(--accent-brass-soft);
+  color: var(--text-primary);
+}
+
+.scrollable-ribbon__arrow:disabled {
+  opacity: 0.36;
+  cursor: default;
+  box-shadow: none;
+}
+
+.scrollable-ribbon__controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.scrollable-ribbon__expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-brass);
+  background-color: var(--accent-brass-soft);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.scrollable-ribbon__expand-btn:hover {
+  border-color: var(--accent-burgundy);
+  background-color: var(--accent-burgundy-soft);
+  color: var(--text-primary);
+}
+
+.scrollable-ribbon__expand-btn[aria-expanded='true'] {
+  border-color: var(--accent-burgundy);
+  background-color: var(--accent-burgundy);
+  color: var(--text-on-accent);
+}
+
+.scrollable-ribbon__expand-btn[aria-expanded='true']:hover {
+  border-color: var(--accent-burgundy-hover);
+  background-color: var(--accent-burgundy-hover);
+  color: var(--text-on-accent);
+}
+
+.scrollable-ribbon--expanded .scrollable-ribbon__viewport {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.scrollable-ribbon--expanded .scrollable-ribbon__controls {
+  order: -1;
+  justify-content: flex-end;
+}
+
+@media (max-width: 639px) {
+  .scrollable-ribbon:not(.scrollable-ribbon--expanded)
+    .scrollable-ribbon__viewport {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .scrollable-ribbon:not(.scrollable-ribbon--expanded)
+    .scrollable-ribbon__fade-wrap {
+    order: 1;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .scrollable-ribbon:not(.scrollable-ribbon--expanded)
+    .scrollable-ribbon__arrow {
+    order: 2;
+  }
+
+  .scrollable-ribbon:not(.scrollable-ribbon--expanded)
+    .scrollable-ribbon__controls {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .scrollable-ribbon__track {
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .scrollable-ribbon__track::-webkit-scrollbar {
+    display: none;
+  }
 }

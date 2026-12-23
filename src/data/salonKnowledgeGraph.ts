@@ -37,7 +37,7 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     title: 'Zenetörténeti műhely és esztétika',
     subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A tizenöt mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
+      'A tizennyolc mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -130,7 +130,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Alapvető elemzés a klasszikus szonátaelv drámai polaritásáról, valamint Beethoven terc-rokonságú hangnemi terveiről és ritmikai aránykiterjesztéséről.',
     laymanSummary:
       'Világhírű, magyarul is olvasható könyv arról, miért hat olyan drámainak és színházszerűnek Haydn, Mozart és Beethoven zenéje.',
-    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
+    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94', 'mozart-ave-verum'],
     relatedConceptIds: [
       'node-sonata-slow-intro',
       'node-passacaglia-ostinato',
@@ -141,6 +141,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-scherzo-trio-landler',
       'node-hemiola-polyrhythm',
       'node-classical-surprise-variation',
+      'node-classical-motet-sotto-voce',
     ],
   },
   {
@@ -466,11 +467,12 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A velencei barokk versenymű-irodalom legfontosabb kézikönyve: elemzi Vivaldi ritornell-technikáját, az Ospedale della Pietà gyakorlatát és A négy évszak szonettes programzenéjét.',
     laymanSummary:
       'A legismertebb Vivaldi-kutató érthető összefoglalója a „Vörös Pap” életéről, velencei világáról és A négy évszak zenei képeiről.',
-    relatedWorkIds: ['vivaldi-four-seasons'],
+    relatedWorkIds: ['vivaldi-four-seasons', 'richter-recomposed'],
     relatedConceptIds: [
       'node-baroque-ritornello-program-music',
       'node-concerto-grosso-pastorale',
       'node-string-techniques',
+      'node-postminimalism-recomposition',
     ],
   },
   {
@@ -836,6 +838,65 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedConceptIds: [
       'node-polyrhythm-ostinato-sacre',
       'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'kennedy-1964',
+    author: 'Michael Kennedy',
+    year: 1964,
+    title: 'The Works of Ralph Vaughan Williams.',
+    publisher: 'Oxford University Press',
+    city: 'London',
+    formattedCitation:
+      'Michael Kennedy (1964): The Works of Ralph Vaughan Williams. Oxford University Press, London, 1964.',
+    relevanceSummary:
+      'Alapvető, hiteles monográfia és műelemzés Ralph Vaughan Williams életművéről, amely feltárja az angol népdalgyűjtés pentaton-modális hatását, George Meredith versének szerepét és A felröppenő pacsirta (The Lark Ascending) 1914 és 1920 közötti keletkezéstörténetét.',
+    laymanSummary:
+      'A legfontosabb angol kézikönyv Vaughan Williams zenéjéről: bemutatja, hogyan született meg A felröppenő pacsirta egy vers és az angol vidéki népdalok ihletéséből.',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: [
+      'node-english-pastoral-modality',
+      'node-ethnomusicology-folk-research',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'einstein-1945',
+    author: 'Alfred Einstein',
+    year: 1945,
+    title: 'Mozart: His Character, His Work.',
+    translatorOrEditionNote: 'Magyar kiadás: Mozart (Zeneműkiadó, Budapest)',
+    publisher: 'Oxford University Press',
+    city: 'New York',
+    formattedCitation:
+      'Alfred Einstein (1945): Mozart: His Character, His Work. Oxford University Press, New York, 1945 (magyar kiadás: Mozart, Zeneműkiadó, Budapest).',
+    relevanceSummary:
+      'A klasszikus Mozart-kutatás mérföldköve, amely Mozart utolsó évének egyházzenei letisztulását, köztük a badeni Ave verum corpus, K. 618 46 ütemének sotto voce harmóniai tökéletességét és kromatikus-enharmonikus modulációját elemzi.',
+    laymanSummary:
+      'Magyarul is klasszikus, élvezetes Mozart-monográfia, amely megmutatja, miért számít az alig háromperces Ave verum corpus a zeneszerző egyik legmélyebb és legtisztább remekművének.',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: [
+      'node-classical-motet-sotto-voce',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'fink-2005',
+    author: 'Robert Fink',
+    year: 2005,
+    title: 'Repeating Ourselves: American Minimal Music as Cultural Practice.',
+    publisher: 'University of California Press',
+    city: 'Berkeley',
+    formattedCitation:
+      'Robert Fink (2005): Repeating Ourselves: American Minimal Music as Cultural Practice. University of California Press, Berkeley, 2005.',
+    relevanceSummary:
+      'Mértékadó zenetudományi monográfia a repetitív minimalizmus és posztminimalizmus kultúrtörténeti és formai működéséről: elemzési keretet ad a pulzáló hurkok, fáziseltolódások és a barokk motorikával párbeszédbe lépő kortárs újrakomponálás (köztük Max Richter Recomposed ciklusa) megértéséhez.',
+    laymanSummary:
+      'Érthetően tárja fel, miért hatnak ránk olyan hipnotikusan és ellenállhatatlanul a modern minimalista és posztminimalista ismétlődő ritmushurkok, amelyekből Max Richter is újjáépítette Vivaldi Négy évszakát.',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedConceptIds: [
+      'node-postminimalism-recomposition',
+      'node-baroque-ritornello-program-music',
     ],
   },
 ];
@@ -1269,13 +1330,19 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A modális hangsorok (egyházi és népi móduszok) az egész- és félhanglépések eltérő elrendezésével teremtenek egyedi hangulatot a szokásos dúr és moll mellett. A fríg hangsor meghatározó vonása a tonika fölötti leszállított kis szekund (e-f): pontosan erre az archaikus e-fríg színre épül Brahms IV. szimfóniájának II. tétele, amelyben Natasha Loges (2012) és Walter Frisch (2003) Brahms 1700 előtti régi zene és egyházi énekek iránti mély vonzódását mutatta ki. A 20. században Bartók a kelet-európai parasztzene dór, líd (bővített kvartos) és mixolíd (kis szeptimes) móduszait egyesítette az úgynevezett akusztikus skálában (a felhangsor 8-14. hangjait tükröző líd-mixolíd hangsorban, Lendvai Ernő, 1955; Kroó György, 1980), amely az Sz. 106 IV. tételének felszabadult rondótémáját is áthatja.',
     laymanExplanation:
       'A megszokott vidám dúr és szomorú moll mellett léteznek ősibb, különleges hangzású skálák is. A fríg skála az első lépésének sötét félhangjával ódon, legendás hangulatot kelt Brahms második tételének kürtnyitányában, míg Bartók zárótételében a népdalokból ismert líd és akusztikus skálák adnak friss, szikrázó szabadságérzetet.',
-    relatedWorkIds: ['brahms-sym4', 'bartok-sz106', 'mussorgsky-pictures'],
+    relatedWorkIds: [
+      'brahms-sym4',
+      'bartok-sz106',
+      'mussorgsky-pictures',
+      'vaughan-williams-lark',
+    ],
     relatedSectionIds: [
       'brahms4-mvt2',
       'sz106-mvt4',
       'pictures-prom1',
       'pictures-castle',
       'pictures-catacombs',
+      'vaughan-williams-lark-full',
     ],
     citationIds: [
       'loges-2012',
@@ -1283,6 +1350,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'lendvai-1955',
       'kroo-1980',
       'russ-1992',
+      'kennedy-1964',
     ],
   },
   {
@@ -1303,6 +1371,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'puccini-tosca',
       'dubrovay-fellini',
       'stravinsky-sacre',
+      'mozart-ave-verum',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -1313,6 +1382,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dubrovay-fellini-full',
       'sacre-p1-intro',
       'sacre-p2-intro',
+      'mozart-ave-verum-full',
     ],
     citationIds: [
       'williams-2003',
@@ -1321,6 +1391,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'lendvai-1955',
       'solymosi-tari-2015',
       'taruskin-1996',
+      'einstein-1945',
     ],
   },
   {
@@ -1401,6 +1472,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bartok-sz106',
       'vivaldi-four-seasons',
       'corelli-op6-8',
+      'richter-recomposed',
     ],
     relatedSectionIds: [
       'mahler5-mvt1',
@@ -1416,6 +1488,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli-1',
       'corelli-3',
       'corelli-5',
+      'richter-spring-2',
+      'richter-summer-3',
+      'richter-winter-2',
+      'richter-winter-3',
     ],
     citationIds: [
       'zychowicz-2011',
@@ -1450,9 +1526,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az etnomuzikológia (összehasonlító népzenekutatás) a 20. század elején vált önálló tudományággá, amelyben Bartók Béla és Kodály Zoltán 1905-től végzett fonográfos gyűjtőútjai világtörténelmi fordulatot hoztak (Kroó György, 1980; Somfai László, 1996). Bartók nem egzotikus díszítésként idézett népdalokat, hanem a magyar, román, szlovák, délszláv és észak-afrikai parasztzene belső szerkezeti törvényeit (pentatónia, modális hangsorok, aszimmetrikus ritmusok, parlando-rubato előadásmód) emelte be saját magas műzenei nyelvébe, ami az Sz. 106 II. és IV. tételének ritmikai és modális világában is tisztán hallható. Előzményként már a 19. században Brahms is mély filológiai érdeklődéssel kutatta a régi német népdalokat (Volkslieder) és kora újkori énekforrásokat, amelyeket Natasha Loges (2012) elemzése szerint alkotói módszerének szerves részévé tett.',
     laymanExplanation:
       'Bartók fonográffal a hátán járta a falvakat, hogy lejegyezze az eredeti, régi parasztdalokat, mielőtt eltűnnének. Ebből született a modern népzenekutatás, és ebből a friss, őszinte forrásból merítve újította meg a 20. századi komolyzenét, folytatva azt a kíváncsi hagyománykutatást, amely már Brahms műhelyében is elkezdődött.',
-    relatedWorkIds: ['bartok-sz106', 'brahms-sym4'],
-    relatedSectionIds: ['sz106-mvt2', 'sz106-mvt4', 'brahms4-mvt2'],
-    citationIds: ['kroo-1980', 'somfai-1996', 'loges-2012'],
+    relatedWorkIds: ['bartok-sz106', 'brahms-sym4', 'vaughan-williams-lark'],
+    relatedSectionIds: [
+      'sz106-mvt2',
+      'sz106-mvt4',
+      'brahms4-mvt2',
+      'vaughan-williams-lark-full',
+    ],
+    citationIds: ['kroo-1980', 'somfai-1996', 'loges-2012', 'kennedy-1964'],
   },
   {
     id: 'node-verismo-aria-dramaturgy',
@@ -1478,7 +1559,11 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Antonio Vivaldi tökéletesítette a késő barokk versenymű központi szerkezeti elvét, a ritornell-formát (Michael Talbot, 2000): egy karakteres, modulálható zenekari téma (ritornell) újra és újra visszatér különböző hangnemekben, keretbe foglalva a szólóhangszer vagy énekes egyre virtuózabb, moduláló epizódjait. A négy évszakban Vivaldi ezt a szilárd formai gerincet költői programmal (négy szonett pontos zenei képeivel) tölti meg, J. S. Bach pedig ugyanezt a vivaldiánus ritornell-elvet ültette át a Karácsonyi oratórium nyitókórusába és szólóáriáiba (Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989).',
     laymanExplanation:
       'A ritornell olyan, mint egy zenekari refrén: újra és újra felcsendül, de közben mindig más hangnemben tér vissza, a kettő között pedig a szólóhegedű (Vivaldinál) vagy az énekes (Bachnál) szabadon meséli el a saját kalandját, legyen az nyári zivatar vagy karácsonyi örömének.',
-    relatedWorkIds: ['vivaldi-four-seasons', 'bach-bwv248'],
+    relatedWorkIds: [
+      'vivaldi-four-seasons',
+      'bach-bwv248',
+      'richter-recomposed',
+    ],
     relatedSectionIds: [
       'vivaldi-spring-1',
       'vivaldi-summer-3',
@@ -1487,8 +1572,11 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv248-1',
       'bwv248-4',
       'bwv248-8',
+      'richter-spring-1',
+      'richter-summer-3',
+      'richter-winter-1',
     ],
-    citationIds: ['talbot-2000', 'wolff-2000', 'harnoncourt-1989'],
+    citationIds: ['talbot-2000', 'wolff-2000', 'harnoncourt-1989', 'fink-2005'],
   },
   {
     id: 'node-concerto-grosso-pastorale',
@@ -1689,6 +1777,53 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv582-fuga',
     ],
     citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-english-pastoral-modality',
+    pillarId: 'harmony-tonality',
+    title: 'Angol pasztorális modalitás, pentatónia és kadencia-repülés',
+    summary:
+      'Hogyan teremt Vaughan Williams ütemvonal nélküli pentaton hegedűkadenciából és dór-modális harmóniákból súlytalan, természetközeli pasztorális időt.',
+    deepExplanation:
+      'Ralph Vaughan Williams az angol népdalgyűjtésből és a Tudor-kori egyházi polifóniából olyan modális harmóniavilágot alkotott, amely tudatosan elkerüli a késő romantikus domináns-tonika kényszert (Michael Kennedy, 1964). A felröppenő pacsirta (The Lark Ascending) nyitó és záró szólóhegedű-kadenciája ütemvonal nélkül (senza misura), tiszta pentaton és e-dór fordulatokkal emelkedik a magasba: a félhang-vezetőhangok hiánya adja azt a lebegő, nyitott tágasságot, amely a zenekari kíséret párhuzamos triádjaival és fafúvós-színeivel együtt a 20. századi angol pasztorális stílus archetípusává vált.',
+    laymanExplanation:
+      'Azért érzed úgy, mintha tényleg egy madár lebegne a felhők között, mert Vaughan Williams elhagyta a szokásos, sürgető dúr-moll akkordlépéseket és az ütemvonalakat is! Az ősi öthangos (pentaton) és modális népdalskáláknak nincs merev „gravitációjuk”, ezért a hegedű szabadon, súlytalanul kanyaroghat egészen a csendig.',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedSectionIds: ['vaughan-williams-lark-full'],
+    citationIds: ['kennedy-1964'],
+  },
+  {
+    id: 'node-classical-motet-sotto-voce',
+    pillarId: 'performance-practice',
+    title: 'Klasszikus motetta, sotto voce és enharmonikus moduláció',
+    summary:
+      'Mozart 46 ütemes Ave verum corpusának fojtott, áhítatos kórus-artikulációja, kromatikus középrésze és imitatív polifonikus feloldása.',
+    deepExplanation:
+      'A bécsi klasszikus egyházzenében (Alfred Einstein, 1945; Charles Rosen, 1977) Mozart 1791-es Ave verum corpus, K. 618 motettája a legnagyobb sűrítés csodája. A végig előírt sotto voce (fojtott, halkan suttogó hang) és az egyszerű négyszólamú homofónia megrendítő kontrasztba lép a középső szakasz („Cuius latus perforatum”) váratlan kromatikus és enharmonikus modulációjával, amely F-dúron és feszült szűkített akkordokon át vezeti a hallgatót az „Esto nobis” kánonszerű imitációjához és a megdicsőült D-dúr utójátékhoz. A kórus előadásában a vibrátó fegyelmezése, a frázisok lélegzése és a templomi tér akusztikája alapvetően alakítja a 46 ütem hatását.',
+    laymanExplanation:
+      'A „sotto voce” azt jelenti: suttogó, fojtott, befelé figyelő hangon. Mozart ebben a mindössze háromperces motettában megmutatta, hogy a legnagyobb érzelmi erőhöz nem hangos zenekari robbanás kell, hanem egy halkan lélegző kórus és néhány szívbemarkolóan meglepő harmóniaváltás a darab közepén.',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedSectionIds: ['mozart-ave-verum-full'],
+    citationIds: ['einstein-1945', 'rosen-1977'],
+  },
+  {
+    id: 'node-postminimalism-recomposition',
+    pillarId: 'historical-context',
+    title: 'Posztminimalizmus, fáziseltolódás és barokk újrakomponálás',
+    summary:
+      'Hogyan bontja elemeire és építi újjá Max Richter Vivaldi 1725-ös partitúráját repetitív hurkokkal, aszimmetrikus metrumokkal és kortárs hangszínekkel.',
+    deepExplanation:
+      'A 20. század második felének amerikai és európai minimalizmusa (Steve Reich, Philip Glass) a pulzáló ismétlést és a fáziseltolódást emelte fő formateremtő elvvé (Robert Fink, 2005). A 21. századi posztminimalizmus ezt a repetitív szerkesztést romantikus-barokk dallamossággal és elektronikus hangszíntervezéssel ötvözi: Max Richter 2012-es Recomposed ciklusában Vivaldi A négy évszak (Michael Talbot, 2000) hanganyagának mintegy háromnegyedét elhagyta, és a megmaradt emblematikus motívumokat 7/8-os fáziseltolódó hurkokba, filmszerű akkordmezőkbe és motorikus ostinatókba szervezte újra, önálló kortárs nagyformát teremtve.',
+    laymanExplanation:
+      'A posztminimalista újrakomponálás nem egyszerű feldolgozás vagy remix: Max Richter úgy bánt Vivaldi 300 éves kottájával, mint egy építész, aki kiveszi a régi épület legszebb kőfaragásait, és hipnotikusan ismétlődő, modern ritmushurkokkal egy vadonatúj 21. századi csarnokot épít köréjük!',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedSectionIds: [
+      'richter-spring-1',
+      'richter-summer-3',
+      'richter-autumn-1',
+      'richter-winter-1',
+    ],
+    citationIds: ['fink-2005', 'talbot-2000'],
   },
 ];
 
@@ -1902,6 +2037,46 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Kánon-építészet, Francia nyitány és Quodlibet a bachi polifóniában',
     explanation:
       'A weimari c-moll fúga szigorú permutációs kontrapunktjától Lipcséig ível Bach műhelye, ahol a Goldberg-variációk kilenc kánonja, a 16. Francia nyitány és a 30. Quodlibet tökéletes formai egységbe áll össze.',
+  },
+  {
+    id: 'edge-vw-bartok-folk-modality',
+    sourceWorkId: 'vaughan-williams-lark',
+    targetWorkId: 'bartok-sz106',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-ethnomusicology-folk-research',
+    label: 'Angol és magyar népzenekutatás: pentatónia és modális megújulás',
+    explanation:
+      'Vaughan Williams angol vidéki népdalgyűjtése (1903-tól) és Bartók Béla magyar-közép-európai terepmunkája (1905-től) egyaránt az ősi pentaton és modális hangsorokból újította meg a 20. századi műzenét.',
+  },
+  {
+    id: 'edge-mozart-haydn-classical-vienna',
+    sourceWorkId: 'mozart-ave-verum',
+    targetWorkId: 'haydn-sym94',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-classical-motet-sotto-voce',
+    label: '1791: Mozart badeni motettája és Haydn londoni szimfóniája',
+    explanation:
+      'Mindkét remekmű 1791-ben született a bécsi klasszika két legnagyobb barátja tollából: míg Haydn Londonban a 94. szimfónia derűs szimfonikus humorát alkotta meg, Mozart Badenben 46 ütembe sűrítette a klasszikus egyházzene legtisztább áhítatát.',
+  },
+  {
+    id: 'edge-mozart-liszt-enharmony',
+    sourceWorkId: 'mozart-ave-verum',
+    targetWorkId: 'liszt-sonata-bminor',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-chromaticism-enharmony-tritone',
+    label: 'Enharmonikus moduláció és Liszt Ave verum-átirata',
+    explanation:
+      'Mozart K. 618 motettájának merész kromatikus-enharmonikus középrésze közvetlen előzménye a romantikus tonalitástágításnak; Liszt Ferenc 1862-ben az Evocation à la Chapelle Sixtine című művében személyesen is főhajtással dolgozta fel Mozart Ave verum corpusát.',
+  },
+  {
+    id: 'edge-vivaldi-richter-recomposed',
+    sourceWorkId: 'vivaldi-four-seasons',
+    targetWorkId: 'richter-recomposed',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-postminimalism-recomposition',
+    label: '1725 és 2012: Vivaldi ritornell-formájának posztminimalista újrakomponálása',
+    explanation:
+      'Közel három évszázad élő párbeszéde: Max Richter Vivaldi 1725-ös op. 8-as hegedűversenyeinek legikonikusabb negyedéből repetitív hurkokkal és fáziseltolódásokkal teremtett önálló 21. századi nagyciklust.',
   },
 ];
 

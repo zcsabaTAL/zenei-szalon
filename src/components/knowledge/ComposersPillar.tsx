@@ -24,6 +24,7 @@ import {
 import type { KnowledgeNode, LiteratureCitation } from '../../types/musicology';
 import { formatMinutesHu } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+import { ScrollableRibbon } from '../common/ScrollableRibbon';
 
 export interface ComposersPillarProps {
   readonly selectedComposerId: string;
@@ -76,10 +77,12 @@ export function ComposersPillar({
 
   return (
     <div className="knowledge-editorial-layout">
-      <div
-        className="knowledge-selector-ribbon"
+      <ScrollableRibbon
+        id="composers"
+        ariaLabel="Zeneszerzők listája"
+        itemCount={COMPOSERS.length}
+        trackClassName="knowledge-selector-ribbon"
         role="region"
-        aria-label="Zeneszerzők listája"
       >
         {COMPOSERS.map((composer) => {
           const isSelected = composer.id === activeComposer.id;
@@ -111,7 +114,7 @@ export function ComposersPillar({
             </button>
           );
         })}
-      </div>
+      </ScrollableRibbon>
 
       <article
         data-testid="composer-detail-panel"

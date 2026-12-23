@@ -482,6 +482,107 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'vaughan-williams-lark': {
+    workId: 'vaughan-williams-lark',
+    headline:
+      'Angol és magyar népzenekutatás párhuzama: Vaughan Williams, Kodály Zoltán és Bartók Béla',
+    triviaBullets: [
+      'Ralph Vaughan Williams 1903-ban indult vidéki angol népdalgyűjtő útjaira, szinte pontosan egy időben Bartók Béla és Kodály Zoltán 1905-ben kezdődő magyar és közép-európai népzenekutatásával.',
+      'Vaughan Williams a brit kórus- és koncertéletben nagy megbecsüléssel figyelte Kodály Zoltán kórusművészetét és zenepedagógiáját: mindketten az archaikus pentaton és modális népzenei forrásból újították meg hazájuk 20. századi zenéjét.',
+      'A felröppenő pacsirta (The Lark Ascending) nyitott pentaton és e-dór hegedűkadenciái a magyar népdalok hangvilágán nevelkedett hallgató számára is mély, ismerős rokonságot sugároznak.',
+    ],
+    historicalAnalysis:
+      'A 20. század eleji európai zenetörténet egyik legszebb párhuzama az angol (Vaughan Williams, Gustav Holst) és a magyar (Bartók Béla, Kodály Zoltán) nemzeti népzenei megújulás. Mindkét műhely felismerte, hogy a hagyományos dúr-moll késő romantikán túllépve a paraszti népzene ősi móduszai és pentaton szerkezetei friss, időtlen szimfonikus nyelvet hordoznak.',
+    laymanSummary:
+      'Tudtad, hogy Vaughan Williams pontosan akkoriban járta az angol falvakat régi népdalokat gyűjtve, amikor Bartók és Kodály a magyar vidékeken? Ezért érzed a Pacsirta szárnyaló dallamában ugyanazt a tiszta, természetközeli ősi szabadságot, mint a legszebb magyar népdalokban!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'mozart-ave-verum': {
+    workId: 'mozart-ave-verum',
+    headline:
+      'Liszt Ferenc Ave verum-átirata (Evocation à la Chapelle Sixtine), a magyar kórusiskola és Ferencsik János',
+    triviaBullets: [
+      'Liszt Ferenc 1862-ben Rómában komponálta meg az Evocation à la Chapelle Sixtine (S. 461 / S. 658) című orgona- és zongoraművét, amelyben Allegri Misereréje után éppen Mozart Ave verum corpus, K. 618 motettáját emelte a lelki megdicsőülés csúcspontjává.',
+      'A mindössze 46 ütemes motetta Kodály Zoltán 20. századi magyar kórusmozgalmának köszönhetően a hazai templomi, iskolai és hangversenykórusok egyik legkedveltebb alapművévé vált.',
+      'Ferencsik János és a budapesti Magyar Állami Operaház Mozart-előadásai generációk számára tették élővé a bécsi klasszikus mester éneklő, tiszta arányú hangzásideálját Magyarországon.',
+    ],
+    historicalAnalysis:
+      'Mozart utolsó évének kis badeni motettája több szálon is mélyen összefonódik a magyar zenetörténettel. Liszt Ferenc római műhelyében született transzkripciója a 19. századi európai Mozart-tisztelet egyik legszebb emléke, míg a 20. században Kodály Zoltán kóruspedagógiája és Ferencsik János budapesti koncertjei tették az Ave verum corpust a magyar zenei műveltség közös kincsévé.',
+    laymanSummary:
+      'Mozart háromperces csodája Liszt Ferencet is annyira lenyűgözte, hogy saját zongora- és orgonadarabba szőtte bele! Itthon pedig Kodály Zoltán kórusmozgalma és Ferencsik János koncertjei tették az Ave verum corpust a magyar énekkarok egyik legkedvesebb darabjává.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'richter-recomposed': {
+    workId: 'richter-recomposed',
+    headline:
+      'Barokk Vivaldi-hagyomány és kortárs repetitív zene találkozása a magyar koncertéletben',
+    triviaBullets: [
+      'A 18. századi Esterházy-udvartól a 20. századi magyar kamarazenekari iskoláig Vivaldi A négy évszaka mélyen beágyazódott a hazai zenei emlékezetbe, ezért Max Richter 2012-es újrakomponálása Budapesten is azonnali visszhangra talált.',
+      'Richter posztminimalista hurkai és fáziseltolódásai rokon szellemiségűek azzal a repetitív-minimalista magyar zeneszerzői áramlattal, amely az 1970-es évektől a budapesti Új Zenei Stúdió műhelyében bontakozott ki.',
+      'A budapesti Müpa és a Zeneakadémia koncertjein a Recomposed ciklus napjainkban is népszerű híd a barokk mesterek és a kortárs zene iránt nyitott új közönség között.',
+    ],
+    historicalAnalysis:
+      'Szabolcsi Bence és a 20. századi magyar zenetörténeti összefoglalók egyaránt megmutatják, hogyan képesek az itáliai barokk formai archetípusok évszázadokkal később is új alkotói energiát felszabadítani. A II. világháború utáni magyar kortárs zene repetitív-kísérletező hagyománya és a hazai Vivaldi-kultusz együtt teremti meg azt a nyitott közeget, amelyben Max Richter 2012-es ciklusa itthon is otthonra talált.',
+    laymanSummary:
+      'Magyarországon a 18. századi Esterházy-kastélytól a mai Müpa és Zeneakadémia telt házas estjeiig hatalmas hagyománya van Vivaldi zenéjének és a modern repetitív irányzatoknak is: Max Richter újrakomponált Négy évszaka pontosan ezt a két világot köti össze.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

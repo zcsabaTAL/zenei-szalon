@@ -237,6 +237,38 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 28%',
     },
   },
+  'vaughan-williams-lark': {
+    coverPath: './covers/vaughan-williams-lark.jpg',
+    coverAlt:
+      'John Constable: The Hay Wain (1821, National Gallery), az angol pasztorális táj klasszikus festménye',
+    coverCaption: 'John Constable: The Hay Wain (1821, National Gallery)',
+    coverCredit: 'Közkincs (Public domain) · John Constable · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821)_-_National_Gallery.jpg',
+    coverObjectPosition: 'center 55%',
+  },
+  'mozart-ave-verum': {
+    coverPath: './covers/mozart-ave-verum.jpg',
+    coverAlt:
+      'Wolfgang Amadeus Mozart Ave verum corpus, K. 618 című motettájának 1791-es autográf kézirata',
+    coverCaption:
+      'W. A. Mozart: Ave verum corpus, K. 618 autográf kézirat (1791)',
+    coverCredit: 'Közkincs (Public domain) · W. A. Mozart · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Ave_verum_corpus.png',
+    coverObjectPosition: 'center 40%',
+  },
+  'richter-recomposed': {
+    coverPath: './covers/richter-recomposed.jpg',
+    coverAlt:
+      'Claude Monet: San Giorgio Maggiore alkonyatkor (Velence), fény- és hangulatpárhuzam Max Richter Vivaldi-ciklusához',
+    coverCaption:
+      'Claude Monet: San Giorgio Maggiore alkonyatkor, Velence',
+    coverCredit: 'CC0 (Public domain) · Claude Monet · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_San_Giorgio_Maggiore_yn_y_Gwyll_-_San_Giorgio_Maggiore,_Twilight_-_220983.jpeg',
+    coverObjectPosition: 'center 48%',
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

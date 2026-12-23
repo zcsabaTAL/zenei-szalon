@@ -234,6 +234,9 @@ export const CITATION_SOURCE_LINKS: Readonly<
     },
     getCitationWorldCatLink('jarvinen-2013'),
   ],
+  'kennedy-1964': [getCitationWorldCatLink('kennedy-1964')],
+  'einstein-1945': [getCitationWorldCatLink('einstein-1945')],
+  'fink-2005': [getCitationWorldCatLink('fink-2005')],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -1017,8 +1020,11 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'vivaldi',
-    relatedWorkIds: ['vivaldi-four-seasons'],
-    relatedConceptIds: ['node-baroque-ritornello-program-music'],
+    relatedWorkIds: ['vivaldi-four-seasons', 'richter-recomposed'],
+    relatedConceptIds: [
+      'node-baroque-ritornello-program-music',
+      'node-postminimalism-recomposition',
+    ],
   },
   {
     id: 'wiki-composer-haydn',
@@ -1778,6 +1784,374 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['mussorgsky-pictures'],
     relatedConceptIds: ['node-orchestration-promenade-pictures'],
   },
+  // Wave 18: 3 New Composers
+  {
+    id: 'wiki-composer-vaughan-williams',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Ralph Vaughan Williams (1872 - 1958)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1872 - 1958',
+    summary:
+      'A 20. századi angol zenei reneszánsz központi mesterének élete, népdalgyűjtései, szimfóniái és A felröppenő pacsirta keletkezéstörténete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Ralph_Vaughan_Williams',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Ralph_Vaughan_Williams',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'vaughan-williams',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: [
+      'node-english-pastoral-modality',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-composer-mozart',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Wolfgang Amadeus Mozart (1756 - 1791)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1756 - 1791',
+    summary:
+      'A bécsi klasszika géniuszának salzburgi és bécsi évei, több mint hatszáz művet átfogó Köchel-jegyzéke és 1791-es kései mesterművei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: [
+      'node-classical-motet-sotto-voce',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'wiki-composer-max-richter',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Max Richter (szül. 1966)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1966',
+    summary:
+      'A német-brit posztminimalista zeneszerző pályája Luciano Berio műhelyétől a The Blue Notebooks, a Sleep és a 2012-es Recomposed világsikeréig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Max_Richter',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Max_Richter',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'max-richter',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedConceptIds: ['node-postminimalism-recomposition'],
+  },
+  // Wave 18: 3 New Works
+  {
+    id: 'wiki-work-vaughan-williams-lark',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'R. Vaughan Williams: A felröppenő pacsirta (The Lark Ascending)',
+    subtitle: 'Angol műszócikk és magyar szerzői háttér (CC BY-SA 4.0)',
+    yearLabel: '1914 / 1920',
+    summary:
+      'George Meredith versének hatása, az 1914-es és 1920-as változat, Marie Hall ősbemutatója és a mű modális-pentaton szerkezete.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia (The Lark Ascending)',
+        url: 'https://en.wikipedia.org/wiki/The_Lark_Ascending_(Vaughan_Williams)',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Magyar Wikipédia (Vaughan Williams)',
+        url: 'https://hu.wikipedia.org/wiki/Ralph_Vaughan_Williams',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedComposerId: 'vaughan-williams',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: [
+      'node-english-pastoral-modality',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-work-mozart-ave-verum',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'W. A. Mozart: Ave verum corpus, K. 618',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1791',
+    summary:
+      'A 46 ütemes D-dúr motetta 1791. június 17-i badeni keletkezése, Anton Stoll kántor alakja, latin himnuszszövege és utóélete (köztük Liszt Ferenc átirata).',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Ave_verum_corpus_(Mozart)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Ave_verum_corpus_(Mozart)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: [
+      'node-classical-motet-sotto-voce',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'wiki-work-richter-recomposed',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Max Richter: Recomposed (Vivaldi - A négy évszak)',
+    subtitle: 'Angol műszócikk és magyar szerzői háttér (CC BY-SA 4.0)',
+    yearLabel: '2012',
+    summary:
+      'A 2012-es Deutsche Grammophon Recomposed album keletkezése, Daniel Hope ősbemutatója és a Vivaldi-partitúra 25%-ából épített posztminimalista szerkezet.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia (Recomposed)',
+        url: 'https://en.wikipedia.org/wiki/Recomposed_by_Max_Richter:_Vivaldi_%E2%80%93_The_Four_Seasons',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Magyar Wikipédia (Max Richter)',
+        url: 'https://hu.wikipedia.org/wiki/Max_Richter',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedComposerId: 'max-richter',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedConceptIds: [
+      'node-postminimalism-recomposition',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
+  // Wave 18: 10 New Performers
+  {
+    id: 'wiki-performer-tasmin-little',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Tasmin Little (hegedűművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1965',
+    summary:
+      'A brit hegedűművész pályája, Chandos lemezfelvételei és angol hegedűrepertoárja (Vaughan Williams, Elgar, Delius).',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Tasmin_Little',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'tasmin-little',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'wiki-performer-andrew-davis',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Sir Andrew Davis (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1944 - 2024',
+    summary:
+      'A brit karmester munkássága a BBC Symphony Orchestra, a Toronto Symphony, a Glyndebourne és a BBC Philharmonic élén.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Andrew_Davis_(conductor)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'andrew-davis',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'wiki-performer-iona-brown',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Iona Brown (hegedűművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1941 - 2004',
+    summary:
+      'Az Academy of St Martin in the Fields legendás szólóhegedűse és az 1972-es etalon The Lark Ascending felvétel szólistája.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Iona_Brown',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'iona-brown',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'wiki-performer-neville-marriner',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Sir Neville Marriner (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1924 - 2016',
+    summary:
+      'Az Academy of St Martin in the Fields alapítójának hat évtizedes karmesteri pályája és több száz lemezfelvétele.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Neville_Marriner',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'neville-marriner',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'wiki-performer-hilary-hahn',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Hilary Hahn (hegedűművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1979',
+    summary:
+      'A háromszoros Grammy-díjas amerikai hegedűművész pályája, Bach- és 20. századi versenymű-felvételei és nemzetközi koncertjei.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hilary_Hahn',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'hilary-hahn',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'wiki-performer-stephen-cleobury',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Sir Stephen Cleobury (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1948 - 2019',
+    summary:
+      "A Choir of King's College, Cambridge harminchét éven át működő karnagyának élete és kórusművészeti öröksége.",
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Stephen_Cleobury',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'stephen-cleobury',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: ['node-classical-motet-sotto-voce'],
+  },
+  {
+    id: 'wiki-performer-kirill-petrenko',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Kirill Petrenko (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1972',
+    summary:
+      'A Berlini Filharmonikusok vezető karmesterének bécsi tanulmányai, müncheni operaházi évei és 2023-as barcelonai Europakonzertje.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Kirill_Petrenko',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'kirill-petrenko',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: ['node-classical-motet-sotto-voce'],
+  },
+  {
+    id: 'wiki-performer-seraphic-fire',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'Seraphic Fire (kamarakórus)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2002',
+    summary:
+      'A miami professzionális amerikai kamarakórus története, Grammy-jelölt lemezei és áttetsző vokális hangzásideálja.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Seraphic_Fire',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'seraphic-fire',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: ['node-classical-motet-sotto-voce'],
+  },
+  {
+    id: 'wiki-performer-daniel-hope',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Daniel Hope (hegedűművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1973',
+    summary:
+      'A brit-ír hegedűművész pályája Yehudi Menuhin pártfogoltjaként, a Zürcher Kammerorchester élén és Max Richter Recomposed albumának szólistájaként.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Daniel_Hope_(violinist)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'daniel-hope',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedConceptIds: ['node-postminimalism-recomposition'],
+  },
+  {
+    id: 'wiki-performer-unsung-collective',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'The Unsung Collective: Recomposed élő és kottás előadás',
+    subtitle: 'Angol nyelvű háttér-szócikk a 2012-es Recomposed ciklusról (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2020',
+    summary:
+      'Háttérforrás a harlemi The Unsung Collective kamarazenekar 2022-es élő és szinkronizált partitúravideós Max Richter-előadásához.',
+    externalLinks: [
+      {
+        label: 'Recomposed (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Recomposed_by_Max_Richter:_Vivaldi_%E2%80%93_The_Four_Seasons',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'unsung-collective',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedConceptIds: ['node-postminimalism-recomposition'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -2070,6 +2444,29 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-orchestration-promenade-pictures',
       'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'imslp-mozart-ave-verum',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'W. A. Mozart: Ave verum corpus, K. 618 (partitúra és kóruskotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Neue Mozart-Ausgabe és autográf források)',
+    yearLabel: '1791',
+    summary:
+      'A 46 ütemes D-dúr motetta teljes zenekari, orgona- és kóruspartitúrája a sotto voce homofónia, a kromatikus középrész és az imitatív zárlat követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Ave_verum_corpus,_K.618_(Mozart,_Wolfgang_Amadeus)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: [
+      'node-classical-motet-sotto-voce',
+      'node-chromaticism-enharmony-tritone',
     ],
   },
 ];
@@ -2455,6 +2852,105 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       'stravinsky-sacre',
     ],
     relatedConceptIds: [],
+  },
+  {
+    id: 'mek-vaughan-williams-folk-parallel',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Népzenei párhuzam',
+    title:
+      'Angol és magyar népzenekutatás (Vaughan Williams, Bartók és Kodály párhuzama)',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Hitelesített magyar források Bartók Béla és Kodály Zoltán 1905-től induló népzenekutatásáról, amely szoros időbeli és szellemi párhuzamban áll Ralph Vaughan Williams 1903-ban kezdődött angol népdalgyűjtésével.',
+    laymanSummary:
+      'Innen olvashatod el a magyar népzenekutatás történetét, amely ugyanabban az évtizedben virágzott ki, mint Vaughan Williams angol népdalgyűjtése.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók Béla (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók és Kodály pályája csúcsán (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'vaughan-williams',
+    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedConceptIds: [
+      'node-english-pastoral-modality',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'mek-mozart-liszt-ave-verum',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Kórus és átirat',
+    title:
+      'Liszt Ave verum-átirata, a Kodály-kórusiskola és Ferencsik János Mozart-öröksége',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar lexikonforrások Liszt Ferenc 1862-es Evocation à la Chapelle Sixtine átiratának, Kodály Zoltán kórusmozgalmának és Ferencsik János budapesti Mozart-hagyományának hátteréhez.',
+    laymanSummary:
+      'Ismerd meg, hogyan kapcsolódik össze Mozart 46 ütemes csodája Liszt Ferenccel, Kodály Zoltán magyar kórusiskolájával és Ferencsik Jánossal.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: ['node-classical-motet-sotto-voce'],
+  },
+  {
+    id: 'mek-richter-baroque-minimalism',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Kortárs párhuzam',
+    title:
+      'Barokk Vivaldi-örökség és repetitív-kortárs zene a magyar zenetörténetben',
+    subtitle: 'OSZK MEK digitális kézikönyv és Magyar Életrajzi Lexikon',
+    summary:
+      'Magyar források a 18. századi Esterházy-udvar barokk hagyományától Szabolcsi Bence elemzésein át a II. világháború utáni magyar repetitív és kortárs zenei műhelyekig.',
+    laymanSummary:
+      'Olvasd el, hogyan kapcsolódik a magyarországi Vivaldi-hagyomány és a modern repetitív zene világa Max Richter 2012-es újrakomponálásához.',
+    externalLinks: [
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Esterházy Miklós József herceg (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'max-richter',
+    relatedWorkIds: ['richter-recomposed'],
+    relatedConceptIds: ['node-postminimalism-recomposition'],
   },
 ];
 
@@ -2863,6 +3359,42 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Quodlibet',
       url: 'https://en.wikipedia.org/wiki/Quodlibet',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-english-pastoral-modality': [
+    {
+      label: 'Magyar Wikipédia · Pentatónia',
+      url: 'https://hu.wikipedia.org/wiki/Pentat%C3%B3nia',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Pentatonic scale',
+      url: 'https://en.wikipedia.org/wiki/Pentatonic_scale',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-classical-motet-sotto-voce': [
+    {
+      label: 'Magyar Wikipédia · Motetta',
+      url: 'https://hu.wikipedia.org/wiki/Motetta',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Motet',
+      url: 'https://en.wikipedia.org/wiki/Motet',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-postminimalism-recomposition': [
+    {
+      label: 'Angol Wikipédia · Postminimalism',
+      url: 'https://en.wikipedia.org/wiki/Postminimalism',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Minimal music',
+      url: 'https://en.wikipedia.org/wiki/Minimal_music',
       kind: 'wikipedia-en',
     },
   ],

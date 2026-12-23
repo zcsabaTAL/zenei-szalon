@@ -722,6 +722,39 @@ export const MYTH_CARDS: readonly MythCardDef[] = [
     realityExplanation:
       'Mind a négy hegedűverseny szigorú barokk ritornell-formára (visszatérő zenekari refrén és szólóepizódok) épül, Vivaldi pedig saját olasz szonettjeinek sorait betűjelekkel rendelte az ütemekhez!',
   },
+  {
+    id: 'myth-vw-lark',
+    sourceTag: 'Kennedy (1964) · Vaughan Williams',
+    mythTitle:
+      'Mítosz: „A felröppenő pacsirta egy régi angol népdalt játszik el hagyományos versenymű-formában.”',
+    mythStatement:
+      'Mivel annyira természetközeli és népdalszerű a dallama, sokan hiszik, hogy Vaughan Williams egy kész falusi dallamot dolgozott fel háromtételes hegedűversenyként.',
+    realityTitle: 'Valóság: Saját dallam, modális-pentaton szabadság és egyetlen ív!',
+    realityExplanation:
+      'Vaughan Williams egyetlen konkrét népdalt sem idézett benne: saját angol népdalgyűjtéseinek modális-pentaton szelleméből alkotott eredeti, egytételes románcot, amelyet ütemvonal nélküli szólóhegedű-kadenciák fognak keretbe!',
+  },
+  {
+    id: 'myth-mozart-ave-verum',
+    sourceTag: 'Einstein (1945) · Mozart',
+    mythTitle:
+      'Mítosz: „A mindössze 46 ütemes Ave verum corpus egy félbemaradt, sietősen odavetett vázlat 1791-ből.”',
+    mythStatement:
+      'Rövidsége és halála évében való keletkezése miatt sokan összekeverik a befejezetlen Requiemmel.',
+    realityTitle: 'Valóság: Teljes, tökéletes mestermű, amelyet Liszt Ferenc is átdolgozott!',
+    realityExplanation:
+      'Mozart 1791. június 17-én Badenben tudatosan, teljes és tökéletesen lezárt formában írta meg ezt a 46 ütemes motettát Anton Stoll barátja számára. Annyira megrendítő volt a harmóniai tisztasága, hogy 1862-ben Liszt Ferenc is feldolgozta!',
+  },
+  {
+    id: 'myth-richter-recomposed',
+    sourceTag: 'Fink (2005) & Talbot (2000) · Max Richter',
+    mythTitle:
+      'Mítosz: „Max Richter Recomposed ciklusa csak egy modern pop-remix vagy feldolgozás Vivaldi hangjaiból.”',
+    mythStatement:
+      'A cím miatt sokan azt várják, hogy egyszerűen elektronikus dobalap került az eredeti 1725-ös hegedűverseny alá.',
+    realityTitle: 'Valóság: Radikális újrakomponálás Vivaldi hangjainak kb. 25%-ából!',
+    realityExplanation:
+      'Richter elhagyta Vivaldi partitúrájának nagyjából 75%-át, a megmaradt emblematikus motívumokból pedig posztminimalista hurkokkal, 7/8-os fáziseltolódásokkal és kamaravonós rétegekkel teljesen új művet komponált!',
+  },
 ];
 
 export const LAB_MYTH_CARDS = MYTH_CARDS;
@@ -895,6 +928,99 @@ export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
         isCorrect: false,
         feedback:
           'Még 18. századi akusztikus hangszereket hallasz! Haydn üstdobja és klasszikus zenekara, valamint Vivaldi szólóhegedűje és barokk vonóskara önmagában képes erre a varázslatra.',
+      },
+    ],
+  },
+  {
+    id: 'q-vw-lark-flight',
+    prompt:
+      '7. Hogyan kelti a magasba szálló madár érzetét Vaughan Williams A felröppenő pacsirta (The Lark Ascending) nyitányában?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'Harsány rézfúvós fanfárral és katonai pergődobbal indítja a versenyművet.',
+        isCorrect: false,
+        feedback:
+          'A pacsirta épp a csendből száll fel! Vaughan Williams minden harsányságot elkerül, és egyetlen magányos hegedűt enged szárnyra.',
+      },
+      {
+        id: 'b',
+        label:
+          'Ütemvonal és kíséret nélküli, pentaton-modális szólóhegedű-kadenciával, amely szabadon emelkedik a magasba.',
+        isCorrect: true,
+        feedback:
+          'Gyönyörű megfigyelés! Az ütemvonal nélküli (senza misura) pentaton és e-dór kadencia súlytalan szabadsága adja meg a magasba csavarodó madár varázsát.',
+      },
+      {
+        id: 'c',
+        label:
+          'Valódi madárhang-felvételt játszik be magnóról a zenekar mögött.',
+        isCorrect: false,
+        feedback:
+          'Nincs benne magnófelvétel: 1914-ben pusztán a szólóhegedű és az angol népdalokból ihletett modális skálák teremtik meg ezt a természeti képet!',
+      },
+    ],
+  },
+  {
+    id: 'q-mozart-ave-verum',
+    prompt:
+      '8. Mi teszi olyan megrendítővé Mozart mindössze 46 ütemes Ave verum corpus, K. 618 motettájának középső szakaszát?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'A halk sotto voce áhítatból váratlan, mély kromatikus és enharmonikus moduláció sötétíti el az akkordokat, mielőtt imitatív polifónia visszahozná a D-dúr békét.',
+        isCorrect: true,
+        feedback:
+          'Tökéletes fül! A „Cuius latus perforatum” szakasznál Mozart csupán néhány finom kromatikus-enharmonikus fordulattal megrendítő mélységet nyit meg, majd az „Esto nobis” kánonszerű szólamai újra fénybe emelik.',
+      },
+      {
+        id: 'b',
+        label:
+          'A kórus hirtelen abbahagyja az éneklést, és tízperces zongoraszóló következik.',
+        isCorrect: false,
+        feedback:
+          'A mű egészében alig három perc, és végig a vegyeskar, a vonósok és az orgona meghitt, összefüggő egységére épül.',
+      },
+      {
+        id: 'c',
+        label:
+          'Minden énekes végig fortissimóban, egyetlen D-dúr akkordot ismételget.',
+        isCorrect: false,
+        feedback:
+          'Épp ellenkezőleg: Mozart végig halk, suttogó sotto voce hangot ír elő, és a nyugodt D-dúrból merész harmóniai kitérővel teszi felejthetetlenné a 46 ütemet.',
+      },
+    ],
+  },
+  {
+    id: 'q-richter-recomposed',
+    prompt:
+      '9. Hogyan viszonyul Max Richter 2012-es Recomposed ciklusa Vivaldi 1725-ös A négy évszak partitúrájához?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'Hangról hangra ugyanazt a kottát játssza el, csak gyorsabb tempóban.',
+        isCorrect: false,
+        feedback:
+          'Ha összeveted a két művet a Szalonban, rögtön hallani fogod, hogy Richter merészen átformálta a szerkezetet és a ritmust is!',
+      },
+      {
+        id: 'b',
+        label:
+          'Semmilyen dallamot nem vesz át Vivalditól, csak a címe azonos.',
+        isCorrect: false,
+        feedback:
+          'Nagyon is felismerhetők Vivaldi leghíresebb motívumai (a Tavasz madárdala, a Nyár zivatara, a Tél esőcseppjei), csak teljesen új posztminimalista szerkezetbe építve.',
+      },
+      {
+        id: 'c',
+        label:
+          'Vivaldi hangjainak kb. 25%-át tartja meg, és posztminimalista hurkokkal, fáziseltolódással és kortárs hangszínekkel újrakomponálja őket.',
+        isCorrect: true,
+        feedback:
+          'Zseniális! Richter radikálisan újragondolta a barokk kottát: a megmaradt ikonikus Vivaldi-magokból aszimmetrikus ritmushurkokkal és modern vonóshullámokkal önálló 21. századi művet épített.',
       },
     ],
   },

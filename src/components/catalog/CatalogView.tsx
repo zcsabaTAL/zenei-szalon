@@ -13,6 +13,7 @@ import { filterCatalogWorks } from '../../services/catalogFilter';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import {
   CatalogFilterBar,
   DEFAULT_CATALOG_FILTERS,
@@ -295,11 +296,13 @@ export function CatalogView() {
           </div>
         </div>
 
-        <div
-          data-testid="composer-quick-filter"
-          className="composer-quick-filter"
+        <ScrollableRibbon
+          id="catalog-composers"
+          ariaLabel="Gyors szűrés zeneszerző szerint"
+          itemCount={COMPOSERS.length}
+          trackClassName="composer-quick-filter"
+          trackTestId="composer-quick-filter"
           role="group"
-          aria-label="Gyors szűrés zeneszerző szerint"
         >
           <button
             type="button"
@@ -336,7 +339,7 @@ export function CatalogView() {
               </button>
             );
           })}
-        </div>
+        </ScrollableRibbon>
       </div>
 
       <div id="catalog-advanced-filters" hidden={!isAdvancedFiltersOpen}>

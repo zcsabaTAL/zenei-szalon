@@ -25,6 +25,7 @@ import type { OpenWorkInPlayerOptions } from '../../state/SalonStateContext';
 import type { ListenerState } from '../../types/listenerState';
 import type { KnowledgePillarId } from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
+import { ScrollableRibbon } from '../common/ScrollableRibbon';
 
 export interface ConceptsPillarProps {
   readonly selectedConceptId: string;
@@ -294,10 +295,12 @@ export function ConceptsPillar({
           </button>
         </div>
       ) : (
-        <div
-          className="knowledge-concept-chip-ribbon"
+        <ScrollableRibbon
+          id="concepts"
+          ariaLabel="Zenei fogalmak listája"
+          itemCount={filteredNodes.length}
+          trackClassName="knowledge-concept-chip-ribbon"
           role="region"
-          aria-label="Zenei fogalmak listája"
         >
           {filteredNodes.map((node) => {
             const isSelected = node.id === activeConcept.id;
@@ -326,7 +329,7 @@ export function ConceptsPillar({
               </button>
             );
           })}
-        </div>
+        </ScrollableRibbon>
       )}
 
       <article
