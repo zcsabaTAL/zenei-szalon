@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  BookOpen,
-  CheckCircle2,
-  ChevronDown,
-  Circle,
-  Disc3,
-  Play,
-} from 'lucide-react';
+import { BookOpen, CheckCircle2, Play } from 'lucide-react';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -15,34 +8,28 @@ import {
 import { getWorkVisualMedia } from '../../data/visualMedia';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
-import { formatMinutesHu } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 
 export interface WorkCardProps {
   readonly work: MusicalWork;
+  readonly onOpenDetails: (
+    work: MusicalWork,
+    triggerEl: HTMLButtonElement | null,
+  ) => void;
 }
 
-export function WorkCard({ work }: WorkCardProps) {
-  const {
-    state,
-    isWorkListened,
-    toggleWorkListened,
-    openWorkInPlayer,
-  } = useSalonState();
-
+export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
+  const { isWorkListened, openWorkInPlayer } = useSalonState();
   const [coverFailed, setCoverFailed] = useState(false);
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   useEffect(() => {
     setCoverFailed(false);
-    setIsDetailsOpen(false);
   }, [work.id]);
 
   const composer = getComposerById(work.composerId);
   const listened = isWorkListened(work.id);
   const media = getWorkVisualMedia(work.id);
   const showCover = Boolean(media && !coverFailed);
-  const detailsPanelId = `work-details-${work.id}`;
 
   return (
     <article
@@ -171,98 +158,12 @@ export function WorkCard({ work }: WorkCardProps) {
             type="button"
             data-testid="work-card-details-toggle"
             className="salon-btn work-card__details-btn"
-            aria-expanded={isDetailsOpen}
-            aria-controls={detailsPanelId}
-            data-active={String(isDetailsOpen)}
-            onClick={() => setIsDetailsOpen((prev) => !prev)}
+            aria-haspopup="dialog"
+            onClick={(event) => onOpenDetails(work, event.currentTarget)}
           >
-            <span>{isDetailsOpen ? 'Kevesebb' : 'Részletek'}</span>
-            <ChevronDown
-              size={17}
-              aria-hidden="true"
-              className="work-card__details-chevron"
-              data-open={String(isDetailsOpen)}
-            />
+            <BookOpen size={16} aria-hidden="true" />
+            <span>Részletek</span>
           </button>
-        </div>
-
-        <div
-          id={detailsPanelId}
-          className="work-card__details-host"
-          hidden={!isDetailsOpen}
-        >
-          {isDetailsOpen && (
-            <div data-testid="work-card-details" className="work-card__details">
-              <dl className="work-card__facts tabular-nums">
-                <div className="work-card__fact">
-                  <dt>Hangnem</dt>
-                  <dd>{work.keySignature}</dd>
-                </div>
-                <div className="work-card__fact">
-                  <dt>Időtartam</dt>
-                  <dd>{formatMinutesHu(work.estimatedDurationMin)}</dd>
-                </div>
-                <div className="work-card__fact">
-                  <dt>Felvételek</dt>
-                  <dd>
-                    <Disc3 size={15} aria-hidden="true" />
-                    <span>
-                      {work.recordings.length} hitelesített felvétel (
-                      {work.formalSections.length} formai egység)
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="work-card__synopses">
-                <div className="work-card__musicological">
-                  <span className="work-card__layer-label">
-                    Zenetudományi szinopszis
-                  </span>
-                  <p className="essay-prose work-card__synopsis-text">
-                    {work.synopsisMusicological}
-                  </p>
-                </div>
-
-                {state.showLaymanLayer && (
-                  <aside
-                    data-testid="work-card-layman-synopsis"
-                    className="work-card__layman"
-                    aria-label="Közérthető kalauz"
-                  >
-                    <div className="work-card__layman-header">
-                      <BookOpen size={16} aria-hidden="true" />
-                      <span>Közérthető kalauz</span>
-                    </div>
-                    <p className="essay-prose work-card__layman-text">
-                      {work.synopsisLayman}
-                    </p>
-                  </aside>
-                )}
-              </div>
-
-              <button
-                type="button"
-                data-testid="work-card-listened-toggle"
-                className="salon-btn work-card__listened-btn"
-                aria-pressed={listened}
-                data-active={String(listened)}
-                onClick={() => toggleWorkListened(work.id)}
-              >
-                {listened ? (
-                  <>
-                    <CheckCircle2 size={18} aria-hidden="true" />
-                    <span>Meghallgatottként jelölve</span>
-                  </>
-                ) : (
-                  <>
-                    <Circle size={18} aria-hidden="true" />
-                    <span>Megjelölés meghallgatottként</span>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
         </div>
       </div>
     </article>

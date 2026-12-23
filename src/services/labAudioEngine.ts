@@ -9,6 +9,16 @@ export type LisztCharacterId = 'stormy' | 'lyrical' | 'triumphant';
 
 export type ChordPlayMode = 'block' | 'arpeggio';
 
+export type HaydnBoomLevel = 'p' | 'mf' | 'ff';
+
+export type VivaldiSeasonCueId = 'spring' | 'summer' | 'autumn' | 'winter';
+
+export type FestiveStageVoiceId =
+  | 'bach-trumpet'
+  | 'corelli-pastorale'
+  | 'puccini-clarinet'
+  | 'dubrovay-cinema';
+
 export type FeedbackChimeKind = 'badge' | 'correct' | 'gentle';
 
 type WindowWithWebkitAudio = Window & {
@@ -644,6 +654,386 @@ class SoundLabAudioEngine {
         releaseSec: 0.25,
         pan,
       });
+    });
+  }
+
+  private scheduleTimpaniBoom(
+    ctx: AudioContext,
+    startAt: number,
+    peakGain: number,
+    startHz = 98,
+    endHz = 65,
+    durationSec = 0.55,
+  ): void {
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startHz, startAt);
+      osc.frequency.exponentialRampToValueAtTime(
+        Math.max(30, endHz),
+        startAt + Math.min(0.22, durationSec * 0.6),
+      );
+
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.linearRampToValueAtTime(
+        Math.max(0.001, peakGain),
+        startAt + 0.012,
+      );
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      const voice: ScheduledVoice = { osc, gain };
+      this.activeVoices.add(voice);
+      osc.onended = () => {
+        this.activeVoices.delete(voice);
+      };
+
+      osc.start(startAt);
+      osc.stop(startAt + durationSec + 0.03);
+    } catch {
+      // Gracefully ignore partial Web Audio implementations.
+    }
+
+    // Soft filtered mallet-strike noise burst for realistic kettle attack
+    try {
+      if (
+        typeof ctx.createBuffer === 'function' &&
+        typeof ctx.createBufferSource === 'function' &&
+        typeof ctx.createBiquadFilter === 'function'
+      ) {
+        const sampleRate = ctx.sampleRate || 44100;
+        const length = Math.max(1, Math.floor(sampleRate * 0.09));
+        const buffer = ctx.createBuffer(1, length, sampleRate);
+        const channel = buffer.getChannelData(0);
+        for (let i = 0; i < length; i += 1) {
+          const decay = 1 - i / length;
+          channel[i] = (Math.random() * 2 - 1) * decay;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(340, startAt);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(Math.max(0.001, peakGain * 0.42), startAt);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.085);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+
+        noise.start(startAt);
+        noise.stop(startAt + 0.1);
+      }
+    } catch {
+      // Ignore noise-burst failure in minimal audio mocks.
+    }
+  }
+
+  playHaydnSurprisePhrase(boomLevel: HaydnBoomLevel): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.03;
+    const stepSec = 0.21;
+
+    // Haydn Sym. 94 II. Andante tiptoeing C-major motif: C4-C4-E4-E4-G4-G4-E4
+    const motifHz: readonly number[] = [
+      261.63, 261.63, 329.63, 329.63, 392.0, 392.0, 329.63,
+    ];
+    motifHz.forEach((freq, idx) => {
+      this.scheduleTone(ctx, {
+        freqHz: freq,
+        startAt: base + idx * stepSec,
+        durationSec: 0.14,
+        peakGain: 0.055,
+        wave: 'triangle',
+        attackSec: 0.01,
+        releaseSec: 0.07,
+      });
+    });
+
+    // Beat 8 surprise G-H-D chord + timpani kettle boom scaled by boomLevel
+    const boomAt = base + motifHz.length * stepSec + 0.03;
+    const chordGain =
+      boomLevel === 'ff' ? 0.12 : boomLevel === 'mf' ? 0.07 : 0.035;
+    const timpaniGain =
+      boomLevel === 'ff' ? 0.24 : boomLevel === 'mf' ? 0.11 : 0.035;
+    const chordWave: OscillatorType = boomLevel === 'ff' ? 'sawtooth' : 'triangle';
+
+    // G3, G4, H4, D5 chord
+    [196.0, 392.0, 493.88, 587.33].forEach((freq, idx) => {
+      this.scheduleTone(ctx, {
+        freqHz: freq,
+        startAt: boomAt + idx * 0.004,
+        durationSec: boomLevel === 'ff' ? 0.62 : 0.36,
+        peakGain: idx === 0 ? chordGain * 0.9 : chordGain * 0.72,
+        wave: idx === 0 ? 'triangle' : chordWave,
+        attackSec: 0.008,
+        releaseSec: 0.22,
+      });
+    });
+
+    this.scheduleTimpaniBoom(
+      ctx,
+      boomAt,
+      timpaniGain,
+      98,
+      65,
+      boomLevel === 'ff' ? 0.65 : 0.35,
+    );
+  }
+
+  playVivaldiSeasonCue(season: VivaldiSeasonCueId): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+
+    if (season === 'spring') {
+      // Bright E-major bird-trill alternation: H5-C#6-H5-C#6-E5
+      const trillNotes: readonly number[] = [
+        987.77, 1108.73, 987.77, 1108.73, 987.77, 1108.73, 659.25,
+      ];
+      trillNotes.forEach((freq, idx) => {
+        const isFinal = idx === trillNotes.length - 1;
+        this.scheduleTone(ctx, {
+          freqHz: freq,
+          startAt: base + idx * 0.1,
+          durationSec: isFinal ? 0.42 : 0.095,
+          peakGain: isFinal ? 0.12 : 0.095,
+          wave: isFinal ? 'triangle' : 'sine',
+          attackSec: 0.008,
+          releaseSec: isFinal ? 0.18 : 0.04,
+        });
+      });
+      return;
+    }
+
+    if (season === 'summer') {
+      // Rapid dramatic G-minor storm tremolo + descending scale flash
+      const stormScale: readonly number[] = [
+        392.0, 440.0, 466.16, 523.25, 587.33, 523.25, 466.16, 440.0, 392.0,
+      ];
+      stormScale.forEach((freq, idx) => {
+        this.scheduleTone(ctx, {
+          freqHz: freq,
+          startAt: base + idx * 0.085,
+          durationSec: 0.1,
+          peakGain: 0.11,
+          wave: 'sawtooth',
+          attackSec: 0.008,
+          releaseSec: 0.045,
+        });
+      });
+      // Storm rumble on G2
+      this.scheduleTimpaniBoom(ctx, base, 0.15, 110, 98, 0.45);
+      this.scheduleTimpaniBoom(ctx, base + 0.42, 0.18, 98, 73.42, 0.5);
+      return;
+    }
+
+    if (season === 'autumn') {
+      // Buoyant F-major 3/8 hunting-horn fifths: F4-C5-A4-F4-C5
+      const hornPattern: readonly { freq: number; delay: number; dur: number }[] = [
+        { freq: 349.23, delay: 0.0, dur: 0.18 },
+        { freq: 523.25, delay: 0.19, dur: 0.18 },
+        { freq: 440.0, delay: 0.38, dur: 0.18 },
+        { freq: 349.23, delay: 0.57, dur: 0.18 },
+        { freq: 523.25, delay: 0.76, dur: 0.44 },
+      ];
+      hornPattern.forEach((note) => {
+        this.scheduleTone(ctx, {
+          freqHz: note.freq,
+          startAt: base + note.delay,
+          durationSec: note.dur,
+          peakGain: 0.12,
+          wave: 'triangle',
+          attackSec: 0.015,
+          releaseSec: 0.08,
+        });
+        this.scheduleTone(ctx, {
+          freqHz: note.freq * 1.5,
+          startAt: base + note.delay,
+          durationSec: note.dur * 0.9,
+          peakGain: 0.045,
+          wave: 'sine',
+          attackSec: 0.02,
+          releaseSec: 0.07,
+        });
+      });
+      return;
+    }
+
+    // 'winter': crisp icy detached F-minor staccato repeated eighth notes
+    const winterNotes: readonly number[] = [
+      349.23, 349.23, 392.0, 392.0, 415.3, 415.3, 523.25,
+    ];
+    winterNotes.forEach((freq, idx) => {
+      this.scheduleTone(ctx, {
+        freqHz: freq,
+        startAt: base + idx * 0.145,
+        durationSec: idx === winterNotes.length - 1 ? 0.28 : 0.08,
+        peakGain: 0.12,
+        wave: 'triangle',
+        attackSec: 0.006,
+        releaseSec: 0.035,
+      });
+      this.scheduleTone(ctx, {
+        freqHz: freq * 2,
+        startAt: base + idx * 0.145,
+        durationSec: 0.065,
+        peakGain: 0.035,
+        wave: 'sine',
+        attackSec: 0.005,
+        releaseSec: 0.03,
+      });
+    });
+  }
+
+  playFestiveStageVoice(voice: FestiveStageVoiceId): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+
+    if (voice === 'bach-trumpet') {
+      // Jubilant D-major Baroque trumpet fanfare (D5-F#5-A5-D6) + festive timpani
+      const fanfare: readonly { freq: number; delay: number; dur: number }[] = [
+        { freq: 587.33, delay: 0.0, dur: 0.18 },
+        { freq: 739.99, delay: 0.18, dur: 0.18 },
+        { freq: 880.0, delay: 0.36, dur: 0.18 },
+        { freq: 1174.66, delay: 0.54, dur: 0.52 },
+      ];
+      fanfare.forEach((note) => {
+        this.scheduleTone(ctx, {
+          freqHz: note.freq,
+          startAt: base + note.delay,
+          durationSec: note.dur,
+          peakGain: 0.095,
+          wave: 'sawtooth',
+          attackSec: 0.014,
+          releaseSec: 0.1,
+        });
+        this.scheduleTone(ctx, {
+          freqHz: note.freq,
+          startAt: base + note.delay,
+          durationSec: note.dur,
+          peakGain: 0.08,
+          wave: 'triangle',
+          attackSec: 0.012,
+          releaseSec: 0.1,
+        });
+      });
+      this.scheduleTimpaniBoom(ctx, base, 0.16, 146.83, 146.83, 0.24);
+      this.scheduleTimpaniBoom(ctx, base + 0.36, 0.14, 110.0, 110.0, 0.24);
+      this.scheduleTimpaniBoom(ctx, base + 0.54, 0.18, 146.83, 146.83, 0.45);
+      return;
+    }
+
+    if (voice === 'corelli-pastorale') {
+      // Gentle rocking G-major 12/8 pastorale thirds over warm G3 bagpipe drone
+      this.scheduleTone(ctx, {
+        freqHz: 196.0,
+        startAt: base,
+        durationSec: 1.55,
+        peakGain: 0.07,
+        wave: 'sine',
+        attackSec: 0.12,
+        releaseSec: 0.35,
+      });
+      const thirds: readonly (readonly [number, number])[] = [
+        [392.0, 493.88],
+        [440.0, 523.25],
+        [493.88, 587.33],
+        [392.0, 493.88],
+      ];
+      thirds.forEach(([low, high], idx) => {
+        const startAt = base + idx * 0.34;
+        const dur = idx === thirds.length - 1 ? 0.52 : 0.36;
+        this.scheduleTone(ctx, {
+          freqHz: low,
+          startAt,
+          durationSec: dur,
+          peakGain: 0.08,
+          wave: 'triangle',
+          attackSec: 0.05,
+          releaseSec: 0.12,
+        });
+        this.scheduleTone(ctx, {
+          freqHz: high,
+          startAt,
+          durationSec: dur,
+          peakGain: 0.075,
+          wave: 'sine',
+          attackSec: 0.05,
+          releaseSec: 0.12,
+        });
+      });
+      return;
+    }
+
+    if (voice === 'puccini-clarinet') {
+      // Warm expressive B-minor solo clarinet lyrical phrase: F#4-D4-H3-C#4-D4-F#4-E4-D4
+      const melody: readonly number[] = [
+        369.99, 293.66, 246.94, 277.18, 293.66, 369.99, 329.63, 293.66,
+      ];
+      melody.forEach((freq, idx) => {
+        const startAt = base + idx * 0.24;
+        const dur = idx === melody.length - 1 ? 0.58 : 0.27;
+        // Clarinet character: strong fundamental + subtle 3rd odd harmonic
+        this.scheduleTone(ctx, {
+          freqHz: freq,
+          startAt,
+          durationSec: dur,
+          peakGain: 0.12,
+          wave: 'sine',
+          attackSec: 0.045,
+          releaseSec: 0.1,
+        });
+        this.scheduleTone(ctx, {
+          freqHz: freq * 3,
+          startAt,
+          durationSec: dur * 0.85,
+          peakGain: 0.028,
+          wave: 'sine',
+          attackSec: 0.05,
+          releaseSec: 0.09,
+        });
+      });
+      return;
+    }
+
+    // 'dubrovay-cinema': playful staccato motif (E4-Bb4-F#5) -> shimmering wide-pedaled overtone chord
+    const motif: readonly number[] = [329.63, 466.16, 739.99];
+    motif.forEach((freq, idx) => {
+      this.schedulePianoVoice(ctx, freq, base + idx * 0.13, 0.18, 0.13);
+    });
+    const overtoneChord: readonly number[] = [
+      130.81, 196.0, 293.66, 440.0, 659.25,
+    ];
+    const chordStart = base + 0.45;
+    overtoneChord.forEach((freq, idx) => {
+      this.schedulePianoVoice(
+        ctx,
+        freq,
+        chordStart + idx * 0.03,
+        1.15,
+        0.075,
+      );
     });
   }
 

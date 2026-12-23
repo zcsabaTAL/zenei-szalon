@@ -76,7 +76,7 @@ function createMockYoutubeFactory() {
   return { factory, players };
 }
 
-describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet, 5 jelvény, mítosz kártyák, mester-kvíz)', () => {
+describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 jelvény, 6 mítosz kártya, 6 kérdéses mester-kvíz)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
@@ -84,7 +84,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
     labAudioEngine.stopAll();
   });
 
-  it('megnyitja az 5. Hanglabor nézetet, 0 / 11 HUD-ról feloldja a Hang-felfedező és a további 4 jelvényt (11 / 11) 0 console.error mellett', async () => {
+  it('megnyitja az 5. Hanglabor nézetet, 0 / 14 HUD-ról feloldja mind a 6 jelvényt (14 / 14) 0 console.error mellett', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -101,11 +101,14 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
 
       const hud = screen.getByTestId('lab-hud');
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 0 / 11 kísérlet',
+        'Felfedezve: 0 / 14 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-jump-lab-module-foundations'),
       ).toHaveTextContent('0. Alapok');
+      expect(
+        within(hud).getByTestId('lab-jump-lab-module-stage'),
+      ).toHaveTextContent('5. Ünnep & Színpad');
       expect(
         within(hud).getByTestId('lab-badge-badge-foundations'),
       ).toHaveAttribute('data-unlocked', 'false');
@@ -113,6 +116,12 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
         'data-unlocked',
         'false',
       );
+      expect(
+        within(hud).getByTestId('lab-badge-badge-stage-festive'),
+      ).toHaveAttribute('data-unlocked', 'false');
+      expect(
+        within(hud).getByTestId('lab-badge-badge-stage-festive'),
+      ).toHaveTextContent('Színpad és Ünnep Mestere');
 
       // Mute toggle switches between Hang BE and Hang KI
       const muteBtn = within(hud).getByTestId('lab-mute-toggle');
@@ -124,7 +133,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
       await user.click(muteBtn);
       expect(muteBtn).toHaveTextContent('Hang BE');
 
-      // Module 0: Foundations (3/11 -> unlocks Hang-felfedező badge)
+      // Module 0: Foundations (3/14 -> unlocks Hang-felfedező badge)
       expect(screen.getByTestId('lab-module-foundations')).toBeInTheDocument();
       expect(screen.getByTestId('staff-ledger-line')).toBeInTheDocument();
 
@@ -139,7 +148,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
         'Teljesítve',
       );
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 1 / 11 kísérlet',
+        'Felfedezve: 1 / 14 kísérlet',
       );
 
       await user.click(screen.getByTestId('staff-note-btn-0'));
@@ -159,7 +168,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
         screen.getByTestId('lab-done-foundations-chords'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 2 / 11 kísérlet',
+        'Felfedezve: 2 / 14 kísérlet',
       );
 
       await user.click(screen.getByTestId('foundations-scale-pentatonic'));
@@ -169,19 +178,19 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
         screen.getByTestId('lab-done-foundations-scales'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 3 / 11 kísérlet',
+        'Felfedezve: 3 / 14 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-badge-badge-foundations'),
       ).toHaveAttribute('data-unlocked', 'true');
 
-      // Module 1: Bach experiments (5/11 -> unlocks Fúga-építész badge)
+      // Module 1: Bach experiments (5/14 -> unlocks Fúga-építész badge)
       await user.click(screen.getByTestId('bach-layer-toggle-harmony'));
       expect(screen.getByTestId('lab-done-bach-layers')).toHaveTextContent(
         'Teljesítve',
       );
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 4 / 11 kísérlet',
+        'Felfedezve: 4 / 14 kísérlet',
       );
 
       fireEvent.change(screen.getByTestId('bach-stretto-slider'), {
@@ -189,14 +198,14 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
       });
       expect(screen.getByTestId('lab-done-bach-stretto')).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 5 / 11 kísérlet',
+        'Felfedezve: 5 / 14 kísérlet',
       );
       expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
         'data-unlocked',
         'true',
       );
 
-      // Module 2: Mahler tempo + Brahms hemiola (7/11 -> unlocks Idő-karmester)
+      // Module 2: Mahler tempo + Brahms hemiola (7/14 -> unlocks Idő-karmester)
       await user.click(screen.getByTestId('mahler-preset-orozco'));
       expect(screen.getByTestId('mahler-tempo-readout')).toHaveTextContent(
         '10:34',
@@ -208,7 +217,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
         'true',
       );
 
-      // Module 3: Liszt transformation + Modal piano (9/11 -> unlocks Téma-mágus)
+      // Module 3: Liszt transformation + Modal piano (9/14 -> unlocks Téma-mágus)
       await user.click(screen.getByTestId('liszt-char-lyrical'));
       await user.click(screen.getByTestId('modal-scale-acoustic'));
       await user.click(screen.getByTestId('modal-piano-key-3'));
@@ -217,7 +226,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
         'true',
       );
 
-      // Module 4: Bartok mirror bridge + X-ray lens (11/11 -> unlocks Tükör-kutató)
+      // Module 4: Bartok mirror bridge + X-ray lens (11/14 -> unlocks Tükör-kutató)
       fireEvent.change(screen.getByTestId('bartok-arch-slider-a'), {
         target: { value: '4' },
       });
@@ -227,39 +236,130 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
       );
       await user.click(screen.getByTestId('bartok-lens-right'));
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 11 / 11 kísérlet',
+        'Felfedezve: 11 / 14 kísérlet',
       );
       expect(within(hud).getByTestId('lab-badge-tukor-kutato')).toHaveAttribute(
         'data-unlocked',
         'true',
       );
 
-      // Progress persisted to localStorage (all 11 experiments)
+      // Module 5: Ünnep, Vihar és Színpad (14/14 -> unlocks Színpad és Ünnep Mestere)
+      const stageModule = screen.getByTestId('lab-module-stage');
+      expect(stageModule).toBeInTheDocument();
+
+      // Experiment 12: Haydn Timpani Trap (SVG shockwave radius, needle, audience jump react to p/mf/ff)
+      const initialRadius = screen
+        .getByTestId('haydn-shockwave-ring')
+        .getAttribute('r');
+      await user.click(screen.getByTestId('haydn-boom-p'));
+      expect(screen.getByTestId('haydn-dynamic-needle')).toHaveAttribute(
+        'data-level',
+        'p',
+      );
+      expect(screen.getByTestId('haydn-audience-center')).toHaveAttribute(
+        'data-jump',
+        '0',
+      );
+      expect(
+        screen.getByTestId('haydn-shockwave-ring').getAttribute('r'),
+      ).not.toBe(initialRadius);
+      await user.click(screen.getByTestId('haydn-boom-ff'));
+      await user.click(screen.getByTestId('haydn-surprise-play-btn'));
+      expect(
+        screen.getByTestId('lab-done-stage-haydn-surprise'),
+      ).toHaveTextContent('Teljesítve');
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 12 / 14 kísérlet',
+      );
+
+      // Experiment 13: Vivaldi Weather Mixer (4 distinct SVG weather scenes)
+      expect(screen.getByTestId('vivaldi-scene-spring')).toBeInTheDocument();
+      await user.click(screen.getByTestId('vivaldi-season-summer'));
+      expect(screen.getByTestId('vivaldi-scene-summer')).toBeInTheDocument();
+      await user.click(screen.getByTestId('vivaldi-season-autumn'));
+      expect(screen.getByTestId('vivaldi-scene-autumn')).toBeInTheDocument();
+      await user.click(screen.getByTestId('vivaldi-season-winter'));
+      expect(screen.getByTestId('vivaldi-scene-winter')).toBeInTheDocument();
+      await user.click(screen.getByTestId('vivaldi-weather-play-btn'));
+      expect(
+        screen.getByTestId('lab-done-stage-vivaldi-weather'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 13 / 14 kísérlet',
+      );
+
+      // Experiment 14: Festive & Stage Timbre Palette (4 voices reshape SVG emblem + harmonic bars)
+      const bachBar1Height = screen
+        .getByTestId('festive-harmonic-bar-1')
+        .getAttribute('height');
+      await user.click(screen.getByTestId('festive-voice-puccini-clarinet'));
+      expect(
+        screen.getByTestId('festive-emblem-puccini-clarinet'),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByTestId('festive-harmonic-bar-1').getAttribute('height'),
+      ).not.toBe(bachBar1Height);
+      await user.click(screen.getByTestId('festive-voice-corelli-pastorale'));
+      expect(
+        screen.getByTestId('festive-emblem-corelli-pastorale'),
+      ).toBeInTheDocument();
+      await user.click(screen.getByTestId('festive-voice-dubrovay-cinema'));
+      expect(
+        screen.getByTestId('festive-emblem-dubrovay-cinema'),
+      ).toBeInTheDocument();
+      await user.click(screen.getByTestId('festive-voice-play-btn'));
+      expect(
+        screen.getByTestId('lab-done-stage-festive-palette'),
+      ).toBeInTheDocument();
+
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 14 / 14 kísérlet',
+      );
+      expect(
+        within(hud).getByTestId('lab-badge-badge-stage-festive'),
+      ).toHaveAttribute('data-unlocked', 'true');
+
+      // Progress persisted to localStorage (all 14 experiments)
       const stored = JSON.parse(
         window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY) ?? '[]',
       );
-      expect(stored).toHaveLength(11);
+      expect(stored).toHaveLength(14);
       expect(consoleErrorSpy).not.toHaveBeenCalled();
     } finally {
       consoleErrorSpy.mockRestore();
     }
   });
 
-  it('megfordítja a Mítosz vs. Valóság kártyát, végigviszi az 5 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
+  it('megfordítja mind a 6 Mítosz vs. Valóság kártyát, végigviszi a 6 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-lab'));
 
-    // Myth card flip
+    // Verify all 6 myth cards render and flip cleanly (including Haydn & Bach)
+    const mythSection = screen.getByTestId('lab-myth-cards');
+    const allMythButtons = within(mythSection).getAllByRole('button');
+    expect(allMythButtons).toHaveLength(6);
+
     const reppMythCard = screen.getByTestId('myth-card-myth-repp-beethoven');
     expect(reppMythCard).toHaveAttribute('data-flipped', 'false');
     await user.click(reppMythCard);
     expect(reppMythCard).toHaveAttribute('data-flipped', 'true');
     expect(reppMythCard).toHaveTextContent('Bruno Repp (1990)');
 
-    // 5-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q5 correctly
+    const haydnMythCard = screen.getByTestId('myth-card-myth-haydn-timpani');
+    await user.click(haydnMythCard);
+    expect(haydnMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(haydnMythCard).toHaveTextContent('felugranak a hölgyek');
+
+    const bachMythCard = screen.getByTestId('myth-card-myth-bach-parody');
+    await user.click(bachMythCard);
+    expect(bachMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(bachMythCard).toHaveTextContent('paródia-eljárással');
+
+    // 6-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q6 correctly
     const quizSection = screen.getByTestId('lab-quiz');
+    expect(quizSection).toHaveTextContent('6 kérdéses kihívás');
 
     // Q1: wrong option (index 1) -> gentle warm feedback
     await user.click(within(quizSection).getByTestId('lab-quiz-option-1'));
@@ -267,8 +367,8 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
     expect(q1Feedback).toHaveTextContent('Jó gondolat');
     await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
 
-    // Q2..Q5: click whichever option has data-correct="true"
-    for (let step = 0; step < 4; step += 1) {
+    // Q2..Q6: click whichever option has data-correct="true"
+    for (let step = 0; step < 5; step += 1) {
       const correctOption = [0, 1, 2]
         .map((idx) =>
           within(quizSection).getByTestId(`lab-quiz-option-${idx}`),
@@ -282,9 +382,9 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
       await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
     }
 
-    // Summary shows 4 / 5 and retry-missed button
+    // Summary shows 5 / 6 and retry-missed button
     const summary = within(quizSection).getByTestId('lab-quiz-summary');
-    expect(summary).toHaveTextContent('4 / 5');
+    expect(summary).toHaveTextContent('5 / 6');
     const retryMissedBtn = within(summary).getByTestId(
       'lab-quiz-retry-missed-btn',
     );
@@ -322,6 +422,83 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'IV. Adagietto',
     );
+  });
+
+  it('Wave 11: az 5. modul híd gombjai pontos fejezetre ugranak Haydn, Vivaldi, Corelli, Bach, Puccini és Dubrovay műveihez 0 console.error mellett', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      // 1. Haydn II. Andante (haydn-sym94-fischer, seekSec: 540 -> 09:00)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('lab-bridge-haydn'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Üstdob-szimfónia',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '09:00',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'II. Andante',
+      );
+
+      // 2. Vivaldi Nyár (vivaldi-seasons-jansen, seekSec: 623 -> 10:23)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('vivaldi-season-summer'));
+      await user.click(screen.getByTestId('lab-bridge-vivaldi'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'A négy évszak',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '10:23',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'Nyár',
+      );
+
+      // 3. Corelli Pastorale (corelli-op6-8-hr, seekSec: 660 -> 11:00)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('festive-voice-corelli-pastorale'));
+      await user.click(screen.getByTestId('lab-bridge-festive'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Karácsonyi concerto',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '11:00',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'Pastorale',
+      );
+
+      // 4. Bach Karácsonyi oratórium
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('festive-voice-bach-trumpet'));
+      await user.click(screen.getByTestId('lab-bridge-festive'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Karácsonyi oratórium',
+      );
+
+      // 5. Puccini Tosca
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('festive-voice-puccini-clarinet'));
+      await user.click(screen.getByTestId('lab-bridge-festive'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent('Tosca');
+
+      // 6. Dubrovay Hommage à Fellini
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('festive-voice-dubrovay-cinema'));
+      await user.click(screen.getByTestId('lab-bridge-festive'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Hommage à Fellini',
+      );
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 
   it('a Hanglabor hangindításakor automatikusan szünetelteti a háttérben futó YouTube-lejátszót', async () => {

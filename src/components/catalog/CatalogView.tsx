@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -11,6 +11,7 @@ import {
 import { COMPOSERS, SALON_WORKS } from '../../data/salonCatalog';
 import { filterCatalogWorks } from '../../services/catalogFilter';
 import { useSalonState } from '../../state/SalonStateContext';
+import type { MusicalWork } from '../../types/musicology';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import {
   CatalogFilterBar,
@@ -18,6 +19,7 @@ import {
   type CatalogFilterValues,
 } from './CatalogFilterBar';
 import { WorkCard } from './WorkCard';
+import { WorkDetailModal } from './WorkDetailModal';
 
 export const CATALOG_GUIDE_DISMISSED_KEY = 'zenei-szalon:v1:guide-dismissed';
 
@@ -49,6 +51,33 @@ export function CatalogView() {
   const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false);
   const [isGuideDismissed, setIsGuideDismissed] =
     useState<boolean>(readGuideDismissed);
+  const [detailWorkId, setDetailWorkId] = useState<string | null>(null);
+  const detailTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const detailWork = useMemo(
+    () =>
+      detailWorkId
+        ? (SALON_WORKS.find((item) => item.id === detailWorkId) ?? null)
+        : null,
+    [detailWorkId],
+  );
+
+  const handleOpenDetails = useCallback(
+    (work: MusicalWork, triggerEl: HTMLButtonElement | null) => {
+      detailTriggerRef.current = triggerEl;
+      setDetailWorkId(work.id);
+    },
+    [],
+  );
+
+  const handleCloseDetails = useCallback(() => {
+    setDetailWorkId(null);
+    const trigger = detailTriggerRef.current;
+    detailTriggerRef.current = null;
+    if (trigger && trigger.isConnected) {
+      trigger.focus();
+    }
+  }, []);
 
   const handleDismissGuide = useCallback(() => {
     setIsGuideDismissed(true);
@@ -127,7 +156,7 @@ export function CatalogView() {
               type="button"
               data-testid="guide-dismiss-btn"
               className="salon-btn salon-how-to-guide__dismiss-btn"
-              aria-label="Útmutató bezárása"
+              aria-label="Útmutató elrejtése"
               onClick={handleDismissGuide}
             >
               <X size={16} aria-hidden="true" />
@@ -347,10 +376,16 @@ export function CatalogView() {
       ) : (
         <div className="catalog-work-grid">
           {filteredWorks.map((work) => (
-            <WorkCard key={work.id} work={work} />
+            <WorkCard
+              key={work.id}
+              work={work}
+              onOpenDetails={handleOpenDetails}
+            />
           ))}
         </div>
       )}
+
+      <WorkDetailModal work={detailWork} onClose={handleCloseDetails} />
     </section>
   );
 }

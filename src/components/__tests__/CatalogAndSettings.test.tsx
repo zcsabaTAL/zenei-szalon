@@ -162,9 +162,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const user = userEvent.setup();
     const { unmount } = render(<App />);
 
-    // Layman layer is initially hidden; WorkCard details are also collapsed by default (Wave 10)
+    // Layman layer is initially hidden; WorkDetailModal is closed by default (Wave 11)
     expect(
-      screen.queryByTestId('work-card-details'),
+      screen.queryByTestId('work-detail-modal'),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByTestId('work-card-layman-synopsis'),
@@ -178,7 +178,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'false',
     );
 
-    // Enable layman layer: WorkCard synopses stay cleanly hidden until "Részletek" is clicked
+    // Enable layman layer: synopses stay out of gallery cards until "Részletek" opens WorkDetailModal
     await user.click(screen.getByTestId('layman-layer-toggle'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
@@ -198,9 +198,29 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     await user.click(
       within(bachCard).getByTestId('work-card-details-toggle'),
     );
+    const bachModal = screen.getByTestId('work-detail-modal');
     expect(
-      within(bachCard).getByTestId('work-card-layman-synopsis'),
+      within(bachModal).getByTestId('work-card-layman-synopsis'),
     ).toBeInTheDocument();
+
+    // Mark Bach BWV 582 as listened inside WorkDetailModal
+    const listenedToggle = within(bachModal).getByTestId(
+      'work-card-listened-toggle',
+    );
+    expect(listenedToggle).toHaveAttribute('aria-pressed', 'false');
+    expect(
+      within(bachCard).queryByTestId('work-card-listened-badge'),
+    ).not.toBeInTheDocument();
+
+    await user.click(listenedToggle);
+    expect(listenedToggle).toHaveAttribute('aria-pressed', 'true');
+    expect(
+      within(bachCard).getByTestId('work-card-listened-badge'),
+    ).toHaveTextContent('Meghallgatva');
+
+    // Close modal before toggling theme in ProfileMenu
+    await user.click(within(bachModal).getByTestId('work-detail-modal-close'));
+    expect(screen.queryByTestId('work-detail-modal')).not.toBeInTheDocument();
 
     await user.click(screen.getByTestId('profile-menu-trigger'));
     const profilePanel = screen.getByTestId('profile-menu-panel');
@@ -224,21 +244,6 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'parchment',
     );
     await user.keyboard('{Escape}');
-
-    // Mark Bach BWV 582 as listened inside its expanded details panel
-    const listenedToggle = within(bachCard).getByTestId(
-      'work-card-listened-toggle',
-    );
-    expect(listenedToggle).toHaveAttribute('aria-pressed', 'false');
-    expect(
-      within(bachCard).queryByTestId('work-card-listened-badge'),
-    ).not.toBeInTheDocument();
-
-    await user.click(listenedToggle);
-    expect(listenedToggle).toHaveAttribute('aria-pressed', 'true');
-    expect(
-      within(bachCard).getByTestId('work-card-listened-badge'),
-    ).toHaveTextContent('Meghallgatva');
 
     // Open advanced filters and filter by listened / unlistened
     await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
@@ -279,11 +284,12 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     await user.click(
       within(reloadedBachCard).getByTestId('work-card-details-toggle'),
     );
+    const reloadedModal = screen.getByTestId('work-detail-modal');
     expect(
-      within(reloadedBachCard).getByTestId('work-card-layman-synopsis'),
+      within(reloadedModal).getByTestId('work-card-layman-synopsis'),
     ).toBeInTheDocument();
     expect(
-      within(reloadedBachCard).getByTestId('work-card-listened-toggle'),
+      within(reloadedModal).getByTestId('work-card-listened-toggle'),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -351,10 +357,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       ),
     );
     await user.click(
-      within(getWorkCard('bach-bwv582')).getByTestId(
+      within(screen.getByTestId('work-detail-modal')).getByTestId(
         'work-card-listened-toggle',
       ),
     );
+    await user.click(screen.getByTestId('work-detail-modal-close'));
     expect(
       within(getWorkCard('bach-bwv582')).getByTestId(
         'work-card-listened-badge',
@@ -387,28 +394,37 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     ).not.toBeInTheDocument();
 
     // Mark Bartók as listened under 'edesapa'
+    await user.click(screen.getByTestId('settings-close-btn'));
     await user.click(
       within(getWorkCard('bartok-sz106')).getByTestId(
         'work-card-details-toggle',
       ),
     );
     await user.click(
-      within(getWorkCard('bartok-sz106')).getByTestId(
+      within(screen.getByTestId('work-detail-modal')).getByTestId(
         'work-card-listened-toggle',
       ),
     );
+    await user.click(screen.getByTestId('work-detail-modal-close'));
     expect(
       within(getWorkCard('bartok-sz106')).getByTestId(
         'work-card-listened-badge',
       ),
     ).toBeInTheDocument();
 
+    // Reopen SettingsDrawer to create custom profile 'Nagymama'
+    await user.click(screen.getByTestId('profile-menu-trigger'));
+    await user.click(screen.getByTestId('settings-toggle-btn'));
+    const reopenedProfileSelect = screen.getByTestId(
+      'profile-selector',
+    ) as HTMLSelectElement;
+
     // Create a custom profile 'Nagymama'
     await user.click(screen.getByTestId('profile-add-btn'));
     await user.type(screen.getByTestId('profile-name-input'), 'Nagymama');
     await user.click(screen.getByTestId('profile-save-btn'));
 
-    expect(profileSelect).toHaveValue('custom-nagymama');
+    expect(reopenedProfileSelect).toHaveValue('custom-nagymama');
     expect(
       within(getWorkCard('bach-bwv582')).queryByTestId(
         'work-card-listened-badge',
@@ -421,7 +437,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     ).not.toBeInTheDocument();
 
     // Switch back to 'default' and verify Bach is still listened while Bartók is not
-    await user.selectOptions(profileSelect, 'default');
+    await user.selectOptions(reopenedProfileSelect, 'default');
     expect(
       within(getWorkCard('bach-bwv582')).getByTestId(
         'work-card-listened-badge',
@@ -446,8 +462,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       within(beethovenCard).getByTestId('work-card-details-toggle'),
     );
     await user.click(
-      within(beethovenCard).getByTestId('work-card-listened-toggle'),
+      within(screen.getByTestId('work-detail-modal')).getByTestId(
+        'work-card-listened-toggle',
+      ),
     );
+    await user.click(screen.getByTestId('work-detail-modal-close'));
 
     await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('settings-toggle-btn'));
@@ -931,8 +950,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       within(bachCard).getByTestId('work-card-details-toggle'),
     );
     await user.click(
-      within(bachCard).getByTestId('work-card-listened-toggle'),
+      within(screen.getByTestId('work-detail-modal')).getByTestId(
+        'work-card-listened-toggle',
+      ),
     );
+    await user.click(screen.getByTestId('work-detail-modal-close'));
     expect(
       within(screen.getByTestId('work-cover-bach-bwv582')).getByTestId(
         'work-card-listened-badge',
@@ -953,7 +975,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(bachCard).toHaveTextContent('Barokk');
   });
 
-  it('Wave 10: elrejthető és visszaállítható 3 lépéses útmutató (localStorage), letisztult galéria műkártyák és borítókép-kattintás', async () => {
+  it('Wave 10-11: elrejthető 3 lépéses útmutató (WCAG Label-in-Name), egységes galéria műkártyák és középre igazított WorkDetailModal', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -961,8 +983,12 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       const user = userEvent.setup();
       const { unmount } = render(<App />);
 
-      // 1. Guide is visible initially, restore button is absent
+      // 1. Guide is visible initially, restore button is absent, S21-02 Label-in-Name aria-label matches visible text
       expect(screen.getByTestId('catalog-guide')).toBeInTheDocument();
+      expect(screen.getByTestId('guide-dismiss-btn')).toHaveAttribute(
+        'aria-label',
+        'Útmutató elrejtése',
+      );
       expect(
         screen.queryByTestId('guide-restore-btn'),
       ).not.toBeInTheDocument();
@@ -993,32 +1019,63 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
         window.localStorage.getItem('zenei-szalon:v1:guide-dismissed'),
       ).toBeNull();
 
-      // 2. Gallery-first WorkCard: details are hidden by default until Részletek is clicked
+      // 2. Uniform gallery WorkCard + centered editorial WorkDetailModal (no downward accordion!)
       const bachCard = screen
         .getAllByTestId('work-card')
         .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
       expect(
         within(bachCard).queryByTestId('work-card-details'),
       ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId('work-detail-modal'),
+      ).not.toBeInTheDocument();
+
       const detailsToggle = within(bachCard).getByTestId(
         'work-card-details-toggle',
       );
-      expect(detailsToggle).toHaveAttribute('aria-expanded', 'false');
+      expect(detailsToggle).toHaveAttribute('aria-haspopup', 'dialog');
       expect(detailsToggle).toHaveTextContent('Részletek');
 
+      // Open WorkDetailModal -> moves focus to Close button and displays synopsis + facts + actions
       await user.click(detailsToggle);
-      expect(detailsToggle).toHaveAttribute('aria-expanded', 'true');
-      expect(detailsToggle).toHaveTextContent('Kevesebb');
-      expect(
-        within(bachCard).getByTestId('work-card-details'),
-      ).toHaveTextContent('Zenetudományi szinopszis');
+      const modal = screen.getByTestId('work-detail-modal');
+      expect(modal).toHaveAttribute('role', 'dialog');
+      expect(modal).toHaveAttribute('aria-modal', 'true');
+      expect(modal).toHaveTextContent('Zenetudományi szinopszis');
+      expect(modal).toHaveTextContent('c-moll');
+      expect(modal).toHaveTextContent('2 hitelesített felvétel');
+      const closeBtn = within(modal).getByTestId('work-detail-modal-close');
+      const listenedBtn = within(modal).getByTestId('work-card-listened-toggle');
+      expect(closeBtn).toHaveFocus();
 
+      // Focus trap: Shift+Tab wraps from Close to last button (listened toggle); Tab wraps back to Close
+      await user.keyboard('{Shift>}{Tab}{/Shift}');
+      expect(listenedBtn).toHaveFocus();
+      await user.keyboard('{Tab}');
+      expect(closeBtn).toHaveFocus();
+
+      // Close via Escape -> returns focus to the exact Részletek button
+      await user.keyboard('{Escape}');
+      expect(screen.queryByTestId('work-detail-modal')).not.toBeInTheDocument();
+      expect(detailsToggle).toHaveFocus();
+
+      // Reopen and close via backdrop click -> returns focus to Részletek button
       await user.click(detailsToggle);
-      expect(
-        within(bachCard).queryByTestId('work-card-details'),
-      ).not.toBeInTheDocument();
+      expect(screen.getByTestId('work-detail-modal')).toBeInTheDocument();
+      await user.click(screen.getByTestId('work-detail-backdrop'));
+      expect(screen.queryByTestId('work-detail-modal')).not.toBeInTheDocument();
+      expect(detailsToggle).toHaveFocus();
 
-      // 3. Clicking the 16:9 artwork cover opens Hallgatóterem directly
+      // Reopen and launch Hallgatóterem directly via primary modal CTA
+      await user.click(detailsToggle);
+      await user.click(screen.getByTestId('work-detail-modal-open-btn'));
+      expect(screen.queryByTestId('work-detail-modal')).not.toBeInTheDocument();
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'c-moll passacaglia és fúga, BWV 582',
+      );
+
+      // 3. Return to catalog, click the 16:9 artwork cover -> opens Hallgatóterem directly
+      await user.click(screen.getByTestId('player-back-to-catalog-btn'));
       const mahlerCard = screen
         .getAllByTestId('work-card')
         .find((card) => card.getAttribute('data-work-id') === 'mahler-sym5')!;

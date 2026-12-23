@@ -155,12 +155,13 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
     expect(screen.getAllByTestId('work-card')).toHaveLength(12);
 
-    // 1. Mark Bach BWV 582 as listened inside its on-demand details panel
+    // 1. Mark Bach BWV 582 as listened inside the centered editorial WorkDetailModal
     const bachCard = getWorkCard('bach-bwv582');
     await user.click(
       within(bachCard).getByTestId('work-card-details-toggle'),
     );
-    const listenedToggle = within(bachCard).getByTestId(
+    const bachModal = screen.getByTestId('work-detail-modal');
+    const listenedToggle = within(bachModal).getByTestId(
       'work-card-listened-toggle',
     );
     expect(listenedToggle).toHaveAttribute('aria-pressed', 'false');
@@ -173,6 +174,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(
       within(bachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
+    await user.click(within(bachModal).getByTestId('work-detail-modal-close'));
 
     // 2. Open advanced filters and filter by "Meg nem hallgatott" (unlistened) -> 11 remaining works
     await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
@@ -227,7 +229,9 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       within(reloadedBachCard).getByTestId('work-card-details-toggle'),
     );
     expect(
-      within(reloadedBachCard).getByTestId('work-card-listened-toggle'),
+      within(screen.getByTestId('work-detail-modal')).getByTestId(
+        'work-card-listened-toggle',
+      ),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -800,12 +804,16 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       expect(screen.queryByTestId('catalog-guide')).not.toBeInTheDocument();
       expect(screen.getByTestId('guide-restore-btn')).toBeInTheDocument();
 
-      // 2. Gallery WorkCard: synopses hidden by default, click cover to enter Hallgatóterem
+      // 2. Gallery WorkCard + WorkDetailModal: synopses open in centered dialog, launch Hallgatóterem cleanly
       const bachCard = getWorkCard('bach-bwv582');
       expect(
         within(bachCard).queryByTestId('work-card-details'),
       ).not.toBeInTheDocument();
-      await user.click(within(bachCard).getByTestId('work-card-cover-btn'));
+      await user.click(within(bachCard).getByTestId('work-card-details-toggle'));
+      expect(screen.getByTestId('work-detail-modal')).toHaveTextContent(
+        'Zenetudományi szinopszis',
+      );
+      await user.click(screen.getByTestId('work-detail-modal-open-btn'));
 
       // 3. Focused 3-tab PlayerView: structure (default) -> ab -> sources
       expect(screen.getByTestId('player-view')).toBeInTheDocument();

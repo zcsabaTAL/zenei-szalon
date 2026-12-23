@@ -108,7 +108,7 @@ export function LabMasteryQuiz({
       <header className="lab-module-card__header">
         <div className="lab-module-card__title-row">
           <span className="lab-module-pill lab-module-pill--teal">
-            5 kérdéses kihívás
+            {totalMasterCount} kérdéses kihívás
           </span>
           <h3 id="lab-quiz-title" className="lab-module-card__title">
             Hanglabor Mester-kvíz

@@ -13,13 +13,16 @@ import {
 } from '../librarySources';
 import {
   ALL_LAB_EXPERIMENTS,
+  FESTIVE_STAGE_VOICES,
   FOUNDATIONS_CHORDS,
   FOUNDATIONS_SCALES,
   FOUNDATIONS_STAFF_NOTES,
+  HAYDN_DYNAMIC_LEVELS,
   LAB_BADGES,
   LAB_QUIZ_QUESTIONS,
   MODAL_SCALES,
   MYTH_CARDS,
+  VIVALDI_SEASONS_LAB,
 } from '../soundLabContent';
 import {
   COMPOSERS,
@@ -734,6 +737,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       FOUNDATIONS_STAFF_NOTES,
       FOUNDATIONS_CHORDS,
       FOUNDATIONS_SCALES,
+      HAYDN_DYNAMIC_LEVELS,
+      VIVALDI_SEASONS_LAB,
+      FESTIVE_STAGE_VOICES,
       LAB_BADGES,
       MODAL_SCALES,
       MYTH_CARDS,
@@ -741,6 +747,49 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       WORK_VISUAL_MEDIA,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
+  });
+
+  it('validates Wave 11 Sound Lab Module 5 integrity (14 experiments, 6 badges, 6 myth cards, 6 quiz questions, verified jump targets)', () => {
+    expect(ALL_LAB_EXPERIMENTS).toHaveLength(14);
+    expect(LAB_BADGES).toHaveLength(6);
+    expect(MYTH_CARDS).toHaveLength(6);
+    expect(LAB_QUIZ_QUESTIONS).toHaveLength(6);
+    expect(HAYDN_DYNAMIC_LEVELS).toHaveLength(3);
+    expect(VIVALDI_SEASONS_LAB).toHaveLength(4);
+    expect(FESTIVE_STAGE_VOICES).toHaveLength(4);
+
+    const experimentSet = new Set(ALL_LAB_EXPERIMENTS);
+    for (const badge of LAB_BADGES) {
+      expect(badge.requiredExperiments.length).toBeGreaterThanOrEqual(2);
+      for (const expId of badge.requiredExperiments) {
+        expect(experimentSet.has(expId)).toBe(true);
+      }
+    }
+
+    const vivaldiJansen = getRecordingById('vivaldi-seasons-jansen')?.recording;
+    expect(vivaldiJansen).toBeDefined();
+    for (const season of VIVALDI_SEASONS_LAB) {
+      expect(
+        vivaldiJansen!.sectionTimings.some(
+          (timing) => timing.startSec === season.seekSec,
+        ),
+      ).toBe(true);
+    }
+
+    for (const voice of FESTIVE_STAGE_VOICES) {
+      expect(getWorkById(voice.workId)).toBeDefined();
+      if (voice.recordingId) {
+        const rec = getRecordingById(voice.recordingId)?.recording;
+        expect(rec).toBeDefined();
+        if (voice.seekSec !== undefined) {
+          expect(
+            rec!.sectionTimings.some(
+              (timing) => timing.startSec === voice.seekSec,
+            ),
+          ).toBe(true);
+        }
+      }
+    }
   });
 
   it('validates Wave 9A WORK_VISUAL_MEDIA local cover and gallery assets on disk and Wikimedia Commons links', () => {

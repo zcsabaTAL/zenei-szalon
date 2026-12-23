@@ -9,20 +9,75 @@ export type LabExperimentId =
   | 'liszt-transform'
   | 'modal-piano'
   | 'bartok-arch'
-  | 'bartok-xray';
+  | 'bartok-xray'
+  | 'stage-haydn-surprise'
+  | 'stage-vivaldi-weather'
+  | 'stage-festive-palette';
 
 export type LabBadgeId =
   | 'badge-foundations'
   | 'fuga-epitesz'
   | 'ido-karmester'
   | 'tema-magus'
-  | 'tukor-kutato';
+  | 'tukor-kutato'
+  | 'badge-stage-festive';
 
 export interface LabBadgeDef {
   readonly id: LabBadgeId;
   readonly label: string;
+  readonly shortLabel: string;
+  readonly description: string;
   readonly moduleAnchor: string;
   readonly requiredExperiments: readonly LabExperimentId[];
+}
+
+export type HaydnDynamicId = 'p' | 'mf' | 'ff';
+
+export interface HaydnDynamicLevelDef {
+  readonly id: HaydnDynamicId;
+  readonly marking: string;
+  readonly buttonLabel: string;
+  readonly shortTitle: string;
+  readonly needleAngleDeg: number;
+  readonly shockwaveScale: number;
+  readonly audienceJumpPx: number;
+  readonly colorVar: string;
+  readonly caption: string;
+}
+
+export type VivaldiSeasonLabId = 'spring' | 'summer' | 'autumn' | 'winter';
+
+export interface VivaldiSeasonLabDef {
+  readonly id: VivaldiSeasonLabId;
+  readonly pillLabel: string;
+  readonly title: string;
+  readonly keySignature: string;
+  readonly sonnetClue: string;
+  readonly soundTrick: string;
+  readonly colorVar: string;
+  readonly seekSec: number;
+}
+
+export type FestiveStageVoiceLabId =
+  | 'bach-trumpet'
+  | 'corelli-pastorale'
+  | 'puccini-clarinet'
+  | 'dubrovay-cinema';
+
+export interface FestiveStageVoiceDef {
+  readonly id: FestiveStageVoiceLabId;
+  readonly cardLabel: string;
+  readonly composerLabel: string;
+  readonly instrumentLabel: string;
+  readonly moodTag: string;
+  readonly description: string;
+  readonly spotlightVar: string;
+  readonly accentVar: string;
+  readonly harmonicBars: readonly number[];
+  readonly workId: string;
+  readonly recordingId?: string;
+  readonly seekSec?: number;
+  readonly ctaLabel: string;
 }
 
 export interface StaffNoteDef {
@@ -118,12 +173,18 @@ export const ALL_LAB_EXPERIMENTS: readonly LabExperimentId[] = [
   'modal-piano',
   'bartok-arch',
   'bartok-xray',
+  'stage-haydn-surprise',
+  'stage-vivaldi-weather',
+  'stage-festive-palette',
 ];
 
 export const LAB_BADGES: readonly LabBadgeDef[] = [
   {
     id: 'badge-foundations',
     label: 'Hang-felfedező',
+    shortLabel: 'Alapok',
+    description:
+      'Kipróbáltad az ötvonalas kotta-liftet, az akkordok hangulatváltását és a skálalépcsőket!',
     moduleAnchor: 'lab-module-foundations',
     requiredExperiments: [
       'foundations-staff',
@@ -134,26 +195,51 @@ export const LAB_BADGES: readonly LabBadgeDef[] = [
   {
     id: 'fuga-epitesz',
     label: 'Fúga-építész',
+    shortLabel: 'Bach',
+    description:
+      'Összeépítetted Bach passacaglia szólamait és kipróbáltad a stretto torlódását!',
     moduleAnchor: 'lab-module-bach',
     requiredExperiments: ['bach-layers', 'bach-stretto'],
   },
   {
     id: 'ido-karmester',
     label: 'Idő-karmester',
+    shortLabel: 'Tempó',
+    description:
+      'Kézbe vetted Mahler Adagietto tempóját és Brahms hemiola ritmusjátékát!',
     moduleAnchor: 'lab-module-rhythm',
     requiredExperiments: ['mahler-tempo', 'brahms-hemiola'],
   },
   {
     id: 'tema-magus',
     label: 'Téma-mágus',
+    shortLabel: 'Liszt',
+    description:
+      'Átöltöztetted Liszt dallammagját és megszólaltattad a modális zongorát!',
     moduleAnchor: 'lab-module-melody',
     requiredExperiments: ['liszt-transform', 'modal-piano'],
   },
   {
     id: 'tukor-kutato',
     label: 'Tükör-kutató',
+    shortLabel: 'Bartók',
+    description:
+      'Megépítetted Bartók tükör-hídját és bejártad a bázeli színpad Röntgen-lencséjét!',
     moduleAnchor: 'lab-module-bartok',
     requiredExperiments: ['bartok-arch', 'bartok-xray'],
+  },
+  {
+    id: 'badge-stage-festive',
+    label: 'Színpad és Ünnep Mestere',
+    shortLabel: 'Színpad',
+    description:
+      'Kipróbáltad Haydn üstdob-tréfáját, Vivaldi időjárás-festését és a karácsonyi-operai hangszíneket!',
+    moduleAnchor: 'lab-module-stage',
+    requiredExperiments: [
+      'stage-haydn-surprise',
+      'stage-vivaldi-weather',
+      'stage-festive-palette',
+    ],
   },
 ];
 
@@ -163,7 +249,8 @@ export const LAB_QUICK_JUMPS = [
   { id: 'lab-module-rhythm', label: '2. Tempó' },
   { id: 'lab-module-melody', label: '3. Liszt' },
   { id: 'lab-module-bartok', label: '4. Bartók' },
-  { id: 'lab-myths', label: 'Mítoszok' },
+  { id: 'lab-module-stage', label: '5. Ünnep & Színpad' },
+  { id: 'lab-myths', label: 'Tévhitek' },
   { id: 'lab-quiz', label: 'Kvíz' },
 ] as const;
 
@@ -424,6 +511,153 @@ export const MODAL_SCALES: readonly ModalScaleDef[] = [
   },
 ];
 
+export const HAYDN_DYNAMIC_LEVELS: readonly HaydnDynamicLevelDef[] = [
+  {
+    id: 'p',
+    marking: 'p',
+    buttonLabel: 'p: Halkan marad',
+    shortTitle: 'Piano (halk)',
+    needleAngleDeg: -48,
+    shockwaveScale: 0.38,
+    audienceJumpPx: 0,
+    colorVar: 'var(--lab-teal)',
+    caption:
+      'Így békés altatódal marad az egész: a londoni közönség nyugodtan hátradől, semmi meglepetés nem történik.',
+  },
+  {
+    id: 'mf',
+    marking: 'mf',
+    buttonLabel: 'mf: Közepes koppanás',
+    shortTitle: 'Mezzoforte (közepes)',
+    needleAngleDeg: 0,
+    shockwaveScale: 0.72,
+    audienceJumpPx: 7,
+    colorVar: 'var(--lab-amber)',
+    caption:
+      'Egy barátságos koppanás a 16. ütem végén: néhányan felkapják a fejüket, de még nem ugrik meg a terem.',
+  },
+  {
+    id: 'ff',
+    marking: 'ff',
+    buttonLabel: 'ff: Haydn-féle ÓRIÁSI meglepetés!',
+    shortTitle: 'Fortissimo (ütős csattanás)',
+    needleAngleDeg: 48,
+    shockwaveScale: 1.15,
+    audienceJumpPx: 18,
+    colorVar: 'var(--lab-terracotta)',
+    caption:
+      'DURR! A halk lábujjhegyezés végén egyszerre csap le az üstdob és a teljes zenekar: Haydn világhírű 1791-es tréfája!',
+  },
+];
+
+export const VIVALDI_SEASONS_LAB: readonly VivaldiSeasonLabDef[] = [
+  {
+    id: 'spring',
+    pillLabel: 'Tavasz · Madárdal',
+    title: 'Tavasz (E-dúr): madárcsicsergés és patak',
+    keySignature: 'E-dúr',
+    sonnetClue: '„Megjött a tavasz, s vígan üdvözlik a madarak énekeikkel.”',
+    soundTrick:
+      'Magas, csillogó trilla-váltások utánozzák a madarakat, a hullámzó tizenhatodok pedig a csobogó patakot.',
+    colorVar: 'var(--lab-emerald)',
+    seekSec: 0,
+  },
+  {
+    id: 'summer',
+    pillLabel: 'Nyár · Zivatar',
+    title: 'Nyár (g-moll): tomboló nyári vihar',
+    keySignature: 'g-moll',
+    sonnetClue: '„Dörög az ég, villám hasít, s jégeső veri le a kalászokat.”',
+    soundTrick:
+      'Szédítő sebességű tremoló és lefelé zuhanó skálavillámok festik meg a hirtelen lecsapó jégesőt!',
+    colorVar: 'var(--lab-terracotta)',
+    seekSec: 623,
+  },
+  {
+    id: 'autumn',
+    pillLabel: 'Ősz · Vadászat',
+    title: 'Ősz (F-dúr): hajnali vadászkürtök',
+    keySignature: 'F-dúr',
+    sonnetClue: '„Kürtökkel és kutyákkal indul hajnalban a vadászat.”',
+    soundTrick:
+      'Pattogó 3/8-os ritmus és tiszta kvintugrások idézik meg az erdőben zengő vadászkürtök hangját.',
+    colorVar: 'var(--lab-amber)',
+    seekSec: 1270,
+  },
+  {
+    id: 'winter',
+    pillLabel: 'Tél · Fogvacogás',
+    title: 'Tél (f-moll): jeges szél és fogvacogás',
+    keySignature: 'f-moll',
+    sonnetClue: '„Fagyos remegés a csillogó hóban, a dermesztő szélben.”',
+    soundTrick:
+      'Rövid, éles, elválasztott (staccato) nyolcad-ismétlések szólaltatják meg a téli didergést és lábtopogást.',
+    colorVar: 'var(--lab-teal)',
+    seekSec: 1940,
+  },
+];
+
+export const FESTIVE_STAGE_VOICES: readonly FestiveStageVoiceDef[] = [
+  {
+    id: 'bach-trumpet',
+    cardLabel: 'Bach: Ünnepi trombita',
+    composerLabel: 'J. S. Bach · Karácsonyi oratórium',
+    instrumentLabel: 'Barokk D-dúr trombita és üstdob',
+    moodTag: 'Ragyogó ünnepi fanfár',
+    description:
+      'A szelepek nélküli barokk trombita magas, csillogó felhangokkal és pattogó üstdobbal hirdeti ki a karácsonyi örömöt!',
+    spotlightVar: 'var(--lab-amber-soft)',
+    accentVar: 'var(--lab-amber)',
+    harmonicBars: [72, 92, 86, 78, 90, 68, 54, 42],
+    workId: 'bach-bwv248',
+    ctaLabel: 'Hallgasd meg Bach Karácsonyi oratóriumában!',
+  },
+  {
+    id: 'corelli-pastorale',
+    cardLabel: 'Corelli: Karácsonyi ringatás',
+    composerLabel: 'A. Corelli · Karácsonyi concerto',
+    instrumentLabel: 'Két szólóhegedű és pásztorduda-basszus',
+    moodTag: 'Meleg 12/8-os altatódal',
+    description:
+      'Két hegedű édes tercekben ringatózik egy hosszan búgó mély hang felett, mint a régi itáliai pásztordudák éjfélkor.',
+    spotlightVar: 'var(--lab-emerald-soft)',
+    accentVar: 'var(--lab-emerald)',
+    harmonicBars: [94, 76, 62, 46, 34, 24, 18, 12],
+    workId: 'corelli-op6-8',
+    recordingId: 'corelli-op6-8-hr',
+    seekSec: 660,
+    ctaLabel: 'Ugrás Corelli G-dúr Pastoraléjához!',
+  },
+  {
+    id: 'puccini-clarinet',
+    cardLabel: 'Puccini: Angyalvári klarinét',
+    composerLabel: 'G. Puccini · Tosca (III. felvonás)',
+    instrumentLabel: 'Bársonyos h-moll szólóklarinét',
+    moodTag: 'Bensőséges operai emlék',
+    description:
+      'A klarinét különleges, páratlan felhangokban gazdag hangja szinte emberi suttogásként idézi fel a csillagos római éjszakát.',
+    spotlightVar: 'var(--accent-burgundy-soft)',
+    accentVar: 'var(--accent-burgundy)',
+    harmonicBars: [96, 28, 84, 22, 62, 18, 38, 14],
+    workId: 'puccini-tosca',
+    ctaLabel: 'Hallgasd meg Puccini Tosca áriájában!',
+  },
+  {
+    id: 'dubrovay-cinema',
+    cardLabel: 'Dubrovay: Filmes zongora',
+    composerLabel: 'Dubrovay László · Hommage à Fellini',
+    instrumentLabel: 'Kortárs koncertzongora pedál-felhangokkal',
+    moodTag: 'Vágásszerű filmes csillogás',
+    description:
+      'Egyetlen pillanat alatt vált pattogó cirkuszi poénból tágas, pedállal megnyitott felhangmezőbe, mint egy filmvágás!',
+    spotlightVar: 'var(--lab-teal-soft)',
+    accentVar: 'var(--lab-teal)',
+    harmonicBars: [88, 66, 80, 74, 58, 72, 64, 52],
+    workId: 'dubrovay-fellini',
+    ctaLabel: 'Hallgasd meg Dubrovay Fellini-zongoraművében!',
+  },
+];
+
 export const MYTH_CARDS: readonly MythCardDef[] = [
   {
     id: 'myth-repp-beethoven',
@@ -455,7 +689,42 @@ export const MYTH_CARDS: readonly MythCardDef[] = [
     realityExplanation:
       'A h-moll szonátában mindössze néhány apró dallammagból épített fel egy félórás, négytételes szimfóniával felérő egytételes építményt, amely utat nyitott a 20. század felé.',
   },
+  {
+    id: 'myth-haydn-timpani',
+    sourceTag: 'Robbins Landon (1976) · Haydn',
+    mythTitle:
+      'Mítosz: „Haydn azért tette a hangos üstdobütést a 94. szimfóniába, hogy felébressze a horkoló közönséget.”',
+    mythStatement:
+      'Elterjedt anekdota, hogy a londoni urak vacsora után mindig elaludtak, ezért csapott le a dob.',
+    realityTitle: 'Valóság: Haydn maga nevetve cáfolta ezt!',
+    realityExplanation:
+      'Haydn maga nevetve cáfolta ezt! Igazából csak egy zenei tréfával akarta meglepni a londoni hallgatóságot, és azt mondta: ettől majd felugranak a hölgyek!',
+  },
+  {
+    id: 'myth-bach-parody',
+    sourceTag: 'Wolff (2000) · Bach',
+    mythTitle:
+      'Mítosz: „Bach minden egyes karácsonyi tételt teljesen új dallamból írt meg 1734 telén.”',
+    mythStatement:
+      'Sokan úgy gondolják, hogy a Karácsonyi oratórium összes ünnepi kórusa és áriája teljesen nulláról született.',
+    realityTitle: 'Valóság: Mesteri barokk zenei újrahasznosítás!',
+    realityExplanation:
+      'Bach mesterien újrahasznosította (paródia-eljárással átdolgozta) saját korábbi világi ünnepi kantátáit, és még ragyogóbb, trombitás karácsonyi mesterművet teremtett belőlük!',
+  },
+  {
+    id: 'myth-vivaldi-form',
+    sourceTag: 'Talbot (2000) · Vivaldi',
+    mythTitle:
+      'Mítosz: „Vivaldi A négy évszaka csak szabad hangfestészet, szigorú forma nélkül.”',
+    mythStatement:
+      'A madárdal és a vihar miatt sokan hiszik, hogy Vivaldi teljesen szabálytalanul improvizált a kottában.',
+    realityTitle: 'Valóság: Kristálytiszta ritornell-építészet és kottába írt versek!',
+    realityExplanation:
+      'Mind a négy hegedűverseny szigorú barokk ritornell-formára (visszatérő zenekari refrén és szólóepizódok) épül, Vivaldi pedig saját olasz szonettjeinek sorait betűjelekkel rendelte az ütemekhez!',
+  },
 ];
+
+export const LAB_MYTH_CARDS = MYTH_CARDS;
 
 export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
   {
@@ -595,6 +864,37 @@ export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
         isCorrect: false,
         feedback:
           'Épp ellenkezőleg: a két vonóskar folyamatosan felelget egymásnak, mint két kórus egy katedrális két oldalán.',
+      },
+    ],
+  },
+  {
+    id: 'q-haydn-vivaldi-stage',
+    prompt:
+      '6. Hogyan okoz meglepetést Haydn 94. szimfóniája, és hogyan fest időjárást Vivaldi A négy évszaka?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'A karmester mikrofonba meséli el a történetet, miközben a zenekar végig azonos hangerőn játszik.',
+        isCorrect: false,
+        feedback:
+          'A klasszikus és barokk zenekar beszéd nélkül mesél! Haydn váratlan fortissimo üstdobütéssel, Vivaldi pedig zenei hangfestéssel (trillákkal, tremolóval, staccatóval) kelti életre a képeket.',
+      },
+      {
+        id: 'b',
+        label:
+          'Haydn a halk dallam végén váratlan ff üstdobütéssel lep meg, Vivaldi pedig trillákkal, tremolóval és staccatóval fest természeti képeket.',
+        isCorrect: true,
+        feedback:
+          'Igazi Színpad és Ünnep Mestere vagy! Haydn a dinamika (p -> ff) erejével tréfál, Vivaldi pedig a hegedű játékmódjaival varázsol madárdalt, nyári vihart és téli fagyot.',
+      },
+      {
+        id: 'c',
+        label:
+          'Mindkét műben csak dobfelszerelés és elektromos hangszerek szólalnak meg.',
+        isCorrect: false,
+        feedback:
+          'Még 18. századi akusztikus hangszereket hallasz! Haydn üstdobja és klasszikus zenekara, valamint Vivaldi szólóhegedűje és barokk vonóskara önmagában képes erre a varázslatra.',
       },
     ],
   },

@@ -6,7 +6,10 @@ import {
   type LabExperimentId,
 } from '../../data/soundLabContent';
 import { labAudioEngine } from '../../services/labAudioEngine';
-import { useSalonState } from '../../state/SalonStateContext';
+import {
+  useSalonState,
+  type OpenWorkInPlayerOptions,
+} from '../../state/SalonStateContext';
 import { BachCathedralModule } from './BachCathedralModule';
 import { BartokMirrorModule } from './BartokMirrorModule';
 import { FoundationsModule } from './FoundationsModule';
@@ -15,6 +18,7 @@ import { LabMasteryQuiz } from './LabMasteryQuiz';
 import { MelodyModalModule } from './MelodyModalModule';
 import { MythBusterCards } from './MythBusterCards';
 import { RhythmTempoModule } from './RhythmTempoModule';
+import { StageAndFestiveModule } from './StageAndFestiveModule';
 
 function computeUnlockedBadges(
   completed: ReadonlySet<LabExperimentId>,
@@ -113,6 +117,14 @@ export function SoundLabView() {
     [openWorkInPlayer],
   );
 
+  const handleOpenWorkAt = useCallback(
+    (workId: string, options?: OpenWorkInPlayerOptions) => {
+      labAudioEngine.stopAll();
+      openWorkInPlayer(workId, options);
+    },
+    [openWorkInPlayer],
+  );
+
   const handleOpenMahlerAdagietto = useCallback(() => {
     labAudioEngine.stopAll();
     openWorkInPlayer('mahler-sym5', {
@@ -138,7 +150,7 @@ export function SoundLabView() {
         <p className="lab-micro-text lab-hero__lead">
           Itt nincs száraz tankönyv: indulj a kotta és az akkordok alapjaitól,
           húzd a csúszkákat, és <strong>hallgasd meg élőben</strong>, mitől
-          működik Bach, Mahler, Brahms, Liszt és Bartók varázslata!
+          működik Bach, Vivaldi, Haydn, Puccini, Bartók és Dubrovay varázslata!
         </p>
       </header>
 
@@ -194,6 +206,13 @@ export function SoundLabView() {
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
           onOpenWork={handleOpenWork}
+        />
+
+        <StageAndFestiveModule
+          completedExperiments={completedExperiments}
+          onCompleteExperiment={handleCompleteExperiment}
+          onBeforePlaySound={handleBeforePlaySound}
+          onOpenWorkAt={handleOpenWorkAt}
         />
 
         <MythBusterCards />

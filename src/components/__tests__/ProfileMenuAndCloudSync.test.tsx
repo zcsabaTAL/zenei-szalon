@@ -169,8 +169,11 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(bachCard).getByTestId('work-card-details-toggle'),
       );
       await user.click(
-        within(bachCard).getByTestId('work-card-listened-toggle'),
+        within(screen.getByTestId('work-detail-modal')).getByTestId(
+          'work-card-listened-toggle',
+        ),
       );
+      await user.click(screen.getByTestId('work-detail-modal-close'));
 
       // Open ProfileMenu and click Google Sign-In
       await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -229,11 +232,11 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       expect(trigger.querySelector('img')).toBeNull();
       expect(trigger).toHaveTextContent('KM');
 
-      // Switch to 5. Hanglabor: merged 2 / 11 progress is immediately visible
+      // Switch to 5. Hanglabor: merged 2 / 14 progress is immediately visible
       await user.keyboard('{Escape}');
       await user.click(screen.getByTestId('nav-lab'));
       expect(screen.getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 2 / 11 kísérlet',
+        'Felfedezve: 2 / 14 kísérlet',
       );
 
       // Complete another experiment in Sound Lab -> triggers debounced cloud save after 700ms
@@ -241,7 +244,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         target: { value: '2' },
       });
       expect(screen.getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 3 / 11 kísérlet',
+        'Felfedezve: 3 / 14 kísérlet',
       );
 
       await act(async () => {
@@ -494,8 +497,11 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(bachCard).getByTestId('work-card-details-toggle'),
       );
       await user.click(
-        within(bachCard).getByTestId('work-card-listened-toggle'),
+        within(screen.getByTestId('work-detail-modal')).getByTestId(
+          'work-card-listened-toggle',
+        ),
       );
+      await user.click(screen.getByTestId('work-detail-modal-close'));
 
       await user.click(screen.getByTestId('profile-menu-trigger'));
       await user.click(screen.getByTestId('google-signout-btn'));
