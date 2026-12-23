@@ -1,8 +1,17 @@
 import { useState } from 'react';
 import { Lightbulb, RotateCw } from 'lucide-react';
 import { MYTH_CARDS } from '../../data/soundLabContent';
+import { LabCollapseButton } from './LabCollapseButton';
 
-export function MythBusterCards() {
+export interface MythBusterCardsProps {
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
+}
+
+export function MythBusterCards({
+  isCollapsed = false,
+  onToggleCollapse,
+}: MythBusterCardsProps = {}) {
   const [flippedIds, setFlippedIds] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -23,25 +32,42 @@ export function MythBusterCards() {
     <section
       id="lab-myths"
       data-testid="lab-myth-cards"
-      className="lab-module-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-myths-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--amber">
-            Bónusz · Nyomozás
-          </span>
-          <h3 id="lab-myths-title" className="lab-module-card__title">
-            Mítosz vs. Valóság kártyák
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--amber">
+              Bónusz · Nyomozás
+            </span>
+            <h3 id="lab-myths-title" className="lab-module-card__title">
+              Mítosz vs. Valóság kártyák
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-myths"
+              moduleTitle="Mítosz vs. Valóság kártyák"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={flippedIds.size}
+              totalCount={MYTH_CARDS.length}
+              countUnitLabel="kártya"
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          Kattints (vagy nyomj <strong>Enter / Szóköz</strong> gombot) bármelyik
-          kártyára, és fordítsd meg! Valódi zenetudományi felfedezések várnak a
-          hátoldalon.
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            Kattints (vagy nyomj <strong>Enter / Szóköz</strong> gombot) bármelyik
+            kártyára, és fordítsd meg! Valódi zenetudományi felfedezések várnak a
+            hátoldalon.
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
       <div className="lab-myth-grid">
         {MYTH_CARDS.map((card) => {
           const isFlipped = flippedIds.has(card.id);
@@ -89,6 +115,7 @@ export function MythBusterCards() {
           );
         })}
       </div>
+      )}
     </section>
   );
 }

@@ -17,11 +17,15 @@ import {
   type PassacagliaVariationId,
 } from '../../services/labAudioEngine';
 
+import { LabCollapseButton } from './LabCollapseButton';
+
 export interface BachCathedralModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
   readonly onCompleteExperiment: (id: LabExperimentId) => void;
   readonly onBeforePlaySound: () => void;
   readonly onOpenWork: (workId: string) => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 interface LayerDef {
@@ -269,6 +273,8 @@ export function BachCathedralModule({
   onCompleteExperiment,
   onBeforePlaySound,
   onOpenWork,
+  isCollapsed = false,
+  onToggleCollapse,
 }: BachCathedralModuleProps) {
   const [activeLayers, setActiveLayers] = useState<
     readonly PassacagliaLayerId[]
@@ -401,30 +407,49 @@ export function BachCathedralModule({
   const activeSpaceLabel =
     SPACE_OPTIONS.find((item) => item.id === space)?.label ?? 'Utrechti Dóm';
 
+  const bachCompletedCount = Number(exp1Done) + Number(exp2Done);
+
   return (
     <section
       id="lab-module-bach"
       data-testid="lab-module-bach"
-      className="lab-module-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-module-bach-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--teal">
-            1. modul · Bach
-          </span>
-          <h3 id="lab-module-bach-title" className="lab-module-card__title">
-            Bach Katedrális-építő
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--teal">
+              1. modul · Bach
+            </span>
+            <h3 id="lab-module-bach-title" className="lab-module-card__title">
+              Bach Katedrális-építő
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-bach"
+              moduleTitle="Bach Katedrális-építő"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={bachCompletedCount}
+              totalCount={2}
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          Bach úgy építette a <strong>passacagliát</strong>, mint egy gótikus
-          katedrálist: alul egy <strong>8 ütemes kőalap (ostinato)</strong>{' '}
-          ismétlődik, fölé pedig önálló dallamszólamok és csillogó
-          orgonaregiszterek emelkednek.
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            Bach úgy építette a <strong>passacagliát</strong>, mint egy gótikus
+            katedrálist: alul egy <strong>8 ütemes kőalap (ostinato)</strong>{' '}
+            ismétlődik, fölé pedig önálló dallamszólamok és csillogó
+            orgonaregiszterek emelkednek.
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
+      <>
       <div className="lab-experiments-grid">
         {/* Experiment 1: Cathedral & Baroque Organ Builder 2.0 */}
         <article
@@ -1404,6 +1429,8 @@ export function BachCathedralModule({
           <span>Hallgasd meg az igazi Bach-orgonán!</span>
         </button>
       </footer>
+      </>
+      )}
     </section>
   );
 }

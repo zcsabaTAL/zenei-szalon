@@ -5,7 +5,8 @@ export type LibraryShelfId =
   | 'journals'
   | 'monographs'
   | 'wikipedia'
-  | 'scores';
+  | 'scores'
+  | 'mek';
 
 export type LibraryItemShelf = Exclude<LibraryShelfId, 'all'>;
 
@@ -16,7 +17,8 @@ export type LibraryExternalLinkKind =
   | 'wikipedia-en'
   | 'wikipedia-hu'
   | 'wikipedia-nl'
-  | 'imslp';
+  | 'imslp'
+  | 'mek-oszk';
 
 export interface LibraryExternalLink {
   readonly label: string;
@@ -48,6 +50,7 @@ export const LIBRARY_SHELF_LABELS: Readonly<Record<LibraryShelfId, string>> = {
   monographs: 'Monográfiák',
   wikipedia: 'Wikipédia EN/HU',
   scores: 'IMSLP Partitúrák',
+  mek: 'MEK OSZK',
 };
 
 const JOURNAL_CITATION_IDS = new Set<string>([
@@ -2071,11 +2074,396 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
   },
 ];
 
+export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
+  {
+    id: 'mek-bartok-bela',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Bartók Béla (Magyar Életrajzi és Színházművészeti Lexikon)',
+    subtitle: 'Országos Széchényi Könyvtár · Magyar Elektronikus Könyvtár',
+    summary:
+      'Hitelesített magyar lexikonszócikkek Bartók Béla budapesti Zeneakadémiai éveiről, népzenekutatói munkásságáról és 1936-os budapesti főművéről (Sz. 106).',
+    laymanSummary:
+      'Innen egy kattintással elolvashatod a magyar nemzeti könyvtár online lexikonjában Bartók Béla teljes pályafutását.',
+    externalLinks: [
+      {
+        label: 'Magyar Életrajzi Lexikon (MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz02/270.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'bartok',
+    relatedWorkIds: ['bartok-sz106'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-liszt-ferenc',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Liszt Ferenc (Magyar Életrajzi Lexikon)',
+    subtitle: 'Országos Széchényi Könyvtár · Magyar Elektronikus Könyvtár',
+    summary:
+      'Liszt Ferenc doborjáni származása, az 1838-as pesti jótékonysági hangversenyek, az 1875-ös Zeneakadémia-alapítás és a magyar Bach- és zongoraiskola megteremtése.',
+    laymanSummary:
+      'Megismerheted belőle, hogyan alapította meg Liszt Ferenc a budapesti Zeneakadémiát és hogyan indította el a magyar Bach-kultuszt.',
+    externalLinks: [
+      {
+        label: 'Magyar Életrajzi Lexikon (MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'liszt',
+    relatedWorkIds: ['liszt-sonata-bminor', 'bach-bwv582'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-brunszvik-terez',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Brunszvik Teréz (Beethoven martonvásári köre)',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Brunszvik Teréz életrajza, a martonvásári kastély szellemi köre és Beethoven 1800 és 1808 közötti magyarországi látogatásainak kultúrtörténeti háttere.',
+    laymanSummary:
+      'Elolvashatod, kik voltak Beethoven kedves magyar barátai Martonvásáron, akikhez többször is ellátogatott.',
+    externalLinks: [
+      {
+        label: 'Magyar Életrajzi Lexikon (MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym7'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-esterhazy-miklos',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Esterházy Miklós József herceg („Fényes” Miklós)',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'A fertődi Eszterháza építtetője és Joseph Haydn közel három évtizedes mecénása, akinek udvari zenekara európai rangú barokk és klasszikus központtá tette Magyarországot.',
+    laymanSummary:
+      'Ő volt az a híres magyar herceg, aki megépíttette a fertődi kastélyt, és közel harminc évig támogatta Haydn alkotómunkáját.',
+    externalLinks: [
+      {
+        label: 'Magyar Életrajzi Lexikon (MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'haydn',
+    relatedWorkIds: ['haydn-sym94', 'vivaldi-four-seasons', 'corelli-op6-8'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-brahms-magyar-baratai',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Joachim József és Reményi Ede (Brahms magyar zenei szövetségesei)',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Reményi Ede ismertette meg az ifjú Brahmsot a magyar verbunkossal, a köpcsényi születésű Joachim József pedig élete végéig legfontosabb zenei bizalmasa maradt.',
+    laymanSummary:
+      'Két legendás magyar hegedűművész életrajza, akik nélkül Brahms soha nem szeretett volna bele ennyire a magyar zenébe.',
+    externalLinks: [
+      {
+        label: 'Joachim József (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Reményi Ede (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12878.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'brahms',
+    relatedWorkIds: ['brahms-sym4'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-mahler-budapest',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Színházi lexikon',
+    title: 'Gustav Mahler budapesti operaházi korszaka (1888 - 1891)',
+    subtitle: 'Magyar Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Gustav Mahler két és fél éve a budapesti Magyar Királyi Operaház igazgatójaként: Mozart- és Wagner-reformok, valamint az I. szimfónia 1889-es pesti ősbemutatója.',
+    laymanSummary:
+      'Részletes magyar szócikk arról a különleges korszakról, amikor Gustav Mahler vezette a budapesti Operaházat.',
+    externalLinks: [
+      {
+        label: 'Gustav Mahler (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/82.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mahler',
+    relatedWorkIds: ['mahler-sym5'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-magyar-allami-operahaz',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Színházi lexikon',
+    title: 'Magyar Állami Operaház (történet és repertoár)',
+    subtitle: 'Magyar Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Az 1884-ben megnyílt budapesti Operaház története Erkel Ferenctől Gustav Mahlerig, Nádasdy Kálmánig, Oláh Gusztávig és Solti Györgyig.',
+    laymanSummary:
+      'A budapesti Operaház teljes története, ahol Mahler, Puccini, Solti György és a magyar opera legnagyobbjai is alkotói nyomokat hagytak.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedWorkIds: [
+      'puccini-tosca',
+      'mahler-sym5',
+      'mussorgsky-pictures',
+      'stravinsky-sacre',
+    ],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-nadasdy-olah-puccini',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Nádasdy Kálmán és Oláh Gusztáv (a budapesti Puccini-iskola)',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Nádasdy Kálmán rendező-igazgató és Oláh Gusztáv díszlettervező-főrendező életműve, akik megteremtették az Operaház világhírű Tosca- és Bohémélet-hagyományát.',
+    laymanSummary:
+      'Két legendás magyar színházi alkotó portréja, akik a budapesti Operaházban világszínvonalú Puccini-előadásokat teremtettek.',
+    externalLinks: [
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz16/7.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Oláh Gusztáv (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Oláh Gusztáv (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz18/18.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'puccini',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-solti-gyorgy',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Színházi lexikon',
+    title: 'Solti György (Sir Georg Solti)',
+    subtitle: 'Magyar Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'A budapesti Zeneakadémián Bartók, Kodály, Dohnányi és Weiner irányításával nevelkedett, majd az Operaházból a Chicago Symphony Orchestra élére jutott világhírű karmester.',
+    laymanSummary:
+      'A Szalonban hallható Muszorgszkij-felvétel világhírű budapesti karmesterének hazai életrajza.',
+    externalLinks: [
+      {
+        label: 'Solti György (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedPerformerId: 'solti',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-reiner-frigyes',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Reiner Frigyes (Fritz Reiner)',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Bartók Béla budapesti Zeneakadémiai pályatársa, a Chicago Symphony Orchestra legendás zeneigazgatója és az 1958-as Sz. 106 referencia-felvétel karmestere.',
+    laymanSummary:
+      'Ismerd meg a budapesti születésű karmestert, aki Bartók zenéjének egyik legnagyobb amerikai nagykövete lett.',
+    externalLinks: [
+      {
+        label: 'Reiner Frigyes (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12842.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Reiner Frigyes (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz22/117.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedPerformerId: 'fritz-reiner',
+    relatedWorkIds: ['bartok-sz106'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-dohnanyi-erno',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Dohnányi Ernő (Zeneakadémia, Bach és Beethoven-hagyomány)',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Zongoraművész, karmester és a budapesti Zeneakadémia főigazgatója, a magyar Bach-, Beethoven- és Brahms-előadói iskola egyik legfontosabb megteremtője.',
+    laymanSummary:
+      'Dohnányi Ernő nemzedékeket tanított Budapesten Bach, Beethoven és Brahms szeretetére.',
+    externalLinks: [
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'brahms-sym4',
+      'bach-bwv582',
+      'bach-bwv988',
+    ],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-erkel-ferenc',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Erkel Ferenc (Filharmóniai Társaság és magyar operakultúra)',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'A magyar nemzeti opera megteremtője, a Zeneakadémia első igazgatója és az 1853-as Budapesti Filharmóniai Társaság alapító karmestere.',
+    laymanSummary:
+      'Erkel Ferenc alapította az első nagy budapesti szimfonikus zenekart, amellyel Beethoven és az európai klasszikusok itthon is otthonra találtak.',
+    externalLinks: [
+      {
+        label: 'Erkel Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedWorkIds: ['beethoven-sym7', 'mussorgsky-pictures'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-kodaly-ferencsik',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Kodály Zoltán és Ferencsik János (kórus- és karmesteri hagyomány)',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Kodály Zoltán magyar kórus- és zenepedagógiai iskolája, valamint Ferencsik János korszakos budapesti Bach-, Haydn-, Beethoven- és Bartók-előadásai.',
+    laymanSummary:
+      'Két óriási alakja a 20. századi magyar zenei életnek, akiknek a mai hazai kórus- és koncertkultúrát köszönhetjük.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedWorkIds: ['bach-bwv248', 'haydn-sym94'],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-szabolcsi-bence',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Lexikon',
+    title: 'Szabolcsi Bence (a magyar zenetudomány alapító mestere)',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'A magyar zenetörténet-írás atyja, aki az európai barokk (Bach, Vivaldi, Corelli) és a magyar zenekultúra összefüggéseit klasszikus monográfiákban tárta fel.',
+    laymanSummary:
+      'Szabolcsi Bence írta meg a legolvasmányosabb magyar zenetörténeti könyveket, amelyekből generációk ismerték meg a barokk és a modern mestereket.',
+    externalLinks: [
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedWorkIds: [
+      'bach-bwv582',
+      'bach-bwv988',
+      'vivaldi-four-seasons',
+      'corelli-op6-8',
+      'dubrovay-fellini',
+    ],
+    relatedConceptIds: [],
+  },
+  {
+    id: 'mek-magyarorszag-xx-szazad-zene',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Kézikönyv',
+    title: 'Magyarország a XX. században: Zene- és táncművészeti fejezetek',
+    subtitle: 'OSZK MEK digitális kézikönyv (539, 541, 543, 544. fejezetek)',
+    summary:
+      'Átfogó magyar zenetörténeti kézikönyv a századfordulótól (Dohnányi, Bartók, Kodály, Mahler hatása) a II. világháború utáni magyar zeneszerzésig (Dubrovay László) és a modern balettig.',
+    laymanSummary:
+      'Négy szabadon olvasható fejezet az OSZK digitális kézikönyvéből arról, hogyan alakult a 20. századi magyar zene és táncművészet.',
+    externalLinks: [
+      {
+        label: 'A századforduló zenéje (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók és Kodály pályája csúcsán (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Táncművészet (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedWorkIds: [
+      'mahler-sym5',
+      'liszt-sonata-bminor',
+      'bartok-sz106',
+      'dubrovay-fellini',
+      'stravinsky-sacre',
+    ],
+    relatedConceptIds: [],
+  },
+];
+
 export const LIBRARY_SOURCES: readonly LibrarySourceItem[] = [
   ...JOURNAL_LIBRARY_ITEMS,
   ...MONOGRAPH_LIBRARY_ITEMS,
   ...WIKIPEDIA_LIBRARY_ITEMS,
   ...IMSLP_SCORE_ITEMS,
+  ...MEK_LIBRARY_ITEMS,
 ];
 
 export function getLibraryItemsByShelf(

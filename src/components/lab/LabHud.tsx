@@ -1,4 +1,5 @@
-import { Award, Volume2, VolumeX } from 'lucide-react';
+import { useState } from 'react';
+import { Award, ChevronDown, ChevronUp, Volume2, VolumeX } from 'lucide-react';
 import {
   ALL_LAB_EXPERIMENTS,
   LAB_BADGES,
@@ -22,6 +23,7 @@ export function LabHud({
   onToggleMute,
   onJumpToSection,
 }: LabHudProps) {
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const totalCount = ALL_LAB_EXPERIMENTS.length;
   const completedCount = completedExperiments.size;
   const progressPct = Math.round((completedCount / totalCount) * 100);
@@ -29,7 +31,8 @@ export function LabHud({
   return (
     <div
       data-testid="lab-hud"
-      className="lab-hud"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-hud${isCollapsed ? ' lab-hud--collapsed' : ''}`}
       role="region"
       aria-label="Hanglabor haladás és vezérlősáv"
     >
@@ -59,62 +62,91 @@ export function LabHud({
           </div>
         </div>
 
-        <button
-          type="button"
-          data-testid="lab-mute-toggle"
-          className={`lab-btn lab-hud__mute-btn${muted ? ' lab-hud__mute-btn--muted' : ''}`}
-          aria-pressed={!muted}
-          onClick={onToggleMute}
-        >
-          {muted ? (
-            <>
-              <VolumeX size={18} aria-hidden="true" />
-              <span>Hang KI</span>
-            </>
-          ) : (
-            <>
-              <Volume2 size={18} aria-hidden="true" />
-              <span>Hang BE</span>
-            </>
-          )}
-        </button>
-      </div>
+        <div className="lab-hud__controls">
+          <button
+            type="button"
+            data-testid="lab-mute-toggle"
+            className={`lab-btn lab-hud__mute-btn${muted ? ' lab-hud__mute-btn--muted' : ''}`}
+            aria-pressed={!muted}
+            onClick={onToggleMute}
+          >
+            {muted ? (
+              <>
+                <VolumeX size={18} aria-hidden="true" />
+                <span>Hang KI</span>
+              </>
+            ) : (
+              <>
+                <Volume2 size={18} aria-hidden="true" />
+                <span>Hang BE</span>
+              </>
+            )}
+          </button>
 
-      <div className="lab-hud__bottom-row">
-        <div
-          className="lab-hud__badges"
-          aria-label="Gyűjthető laborjelvények"
-        >
-          {LAB_BADGES.map((badge) => {
-            const unlocked = unlockedBadges.has(badge.id);
-            return (
-              <span
-                key={badge.id}
-                data-testid={`lab-badge-${badge.id}`}
-                data-unlocked={String(unlocked)}
-                className={`lab-badge-chip${unlocked ? ' lab-badge-chip--unlocked' : ''}`}
-              >
-                <Award size={14} aria-hidden="true" />
-                <span>{badge.label}</span>
-              </span>
-            );
-          })}
+          <button
+            type="button"
+            data-testid="lab-hud-collapse-toggle"
+            className="lab-btn lab-hud__collapse-btn"
+            aria-expanded={!isCollapsed}
+            aria-label={
+              isCollapsed
+                ? 'Hanglabor haladássáv kinyitása'
+                : 'Hanglabor haladássáv becsukása'
+            }
+            onClick={() => setIsCollapsed((prev) => !prev)}
+          >
+            {isCollapsed ? (
+              <>
+                <ChevronDown size={18} aria-hidden="true" />
+                <span>Kinyit</span>
+              </>
+            ) : (
+              <>
+                <ChevronUp size={18} aria-hidden="true" />
+                <span>Becsuk</span>
+              </>
+            )}
+          </button>
         </div>
-
-        <nav className="lab-hud__jumps" aria-label="Gyors ugrás a modulokra">
-          {LAB_QUICK_JUMPS.map((jump) => (
-            <button
-              key={jump.id}
-              type="button"
-              data-testid={`lab-jump-${jump.id}`}
-              className="lab-jump-pill"
-              onClick={() => onJumpToSection(jump.id)}
-            >
-              {jump.label}
-            </button>
-          ))}
-        </nav>
       </div>
+
+      {!isCollapsed && (
+        <div className="lab-hud__bottom-row">
+          <div
+            className="lab-hud__badges"
+            aria-label="Gyűjthető laborjelvények"
+          >
+            {LAB_BADGES.map((badge) => {
+              const unlocked = unlockedBadges.has(badge.id);
+              return (
+                <span
+                  key={badge.id}
+                  data-testid={`lab-badge-${badge.id}`}
+                  data-unlocked={String(unlocked)}
+                  className={`lab-badge-chip${unlocked ? ' lab-badge-chip--unlocked' : ''}`}
+                >
+                  <Award size={14} aria-hidden="true" />
+                  <span>{badge.label}</span>
+                </span>
+              );
+            })}
+          </div>
+
+          <nav className="lab-hud__jumps" aria-label="Gyors ugrás a modulokra">
+            {LAB_QUICK_JUMPS.map((jump) => (
+              <button
+                key={jump.id}
+                type="button"
+                data-testid={`lab-jump-${jump.id}`}
+                className="lab-jump-pill"
+                onClick={() => onJumpToSection(jump.id)}
+              >
+                {jump.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      )}
     </div>
   );
 }

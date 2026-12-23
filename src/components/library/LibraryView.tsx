@@ -7,6 +7,7 @@ import {
   Globe,
   Headphones,
   Info,
+  Landmark,
   Library,
   Network,
   Search,
@@ -17,6 +18,7 @@ import {
   IMSLP_SCORE_ITEMS,
   JOURNAL_LIBRARY_ITEMS,
   LIBRARY_SOURCES,
+  MEK_LIBRARY_ITEMS,
   MONOGRAPH_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   type LibraryShelfId,
@@ -63,6 +65,11 @@ const SHELF_FILTERS: readonly ShelfFilterDef[] = [
     label: 'IMSLP Partitúrák',
     count: IMSLP_SCORE_ITEMS.length,
   },
+  {
+    id: 'mek',
+    label: 'MEK OSZK',
+    count: MEK_LIBRARY_ITEMS.length,
+  },
 ];
 
 const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
@@ -79,6 +86,8 @@ function renderShelfIcon(shelfId: LibraryShelfId) {
       return <Globe size={16} aria-hidden="true" />;
     case 'scores':
       return <FileMusic size={16} aria-hidden="true" />;
+    case 'mek':
+      return <Landmark size={16} aria-hidden="true" />;
   }
 }
 

@@ -1,3 +1,4 @@
+import { getHungarianConnectionForWork } from '../data/hungarianConnections';
 import {
   LIBRARY_SHELF_LABELS,
   LIBRARY_SOURCES,
@@ -159,7 +160,11 @@ export function searchSalonGlobal(
           `${section.title} ${section.structuralFunction} ${section.keySignature} ${section.musicologicalAnalysis} ${section.laymanGuide}`,
       )
       .join(' ');
-    const bodyText = `${work.compositionPlaceAndContext} ${work.instrumentationSummary} ${work.synopsisMusicological} ${work.synopsisLayman} ${sectionText}`;
+    const hungarianConnection = getHungarianConnectionForWork(work.id);
+    const hungarianText = hungarianConnection
+      ? `${hungarianConnection.headline} ${hungarianConnection.triviaBullets.join(' ')} ${hungarianConnection.historicalAnalysis} ${hungarianConnection.laymanSummary}`
+      : '';
+    const bodyText = `${work.compositionPlaceAndContext} ${work.instrumentationSummary} ${work.synopsisMusicological} ${work.synopsisLayman} ${sectionText} ${hungarianText}`;
 
     const score = scoreMatch(tokens, primaryText, secondaryText, bodyText);
     if (score > 0) {

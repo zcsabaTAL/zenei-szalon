@@ -17,11 +17,15 @@ import {
   type BartokTimbreId,
 } from '../../services/labAudioEngine';
 
+import { LabCollapseButton } from './LabCollapseButton';
+
 export interface BartokMirrorModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
   readonly onCompleteExperiment: (id: LabExperimentId) => void;
   readonly onBeforePlaySound: () => void;
   readonly onOpenWork: (workId: string) => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 interface BartokPreset {
@@ -125,6 +129,8 @@ export function BartokMirrorModule({
   onCompleteExperiment,
   onBeforePlaySound,
   onOpenWork,
+  isCollapsed = false,
+  onToggleCollapse,
 }: BartokMirrorModuleProps) {
   const [heightA, setHeightA] = useState<number>(2);
   const [heightB, setHeightB] = useState<number>(4);
@@ -312,30 +318,49 @@ export function BartokMirrorModule({
   const lensX = 48 + (lensPct / 100) * 264;
   const stageFocus = getStageFocusInfo(lensPct);
 
+  const bartokCompletedCount = Number(exp7Done) + Number(exp8Done);
+
   return (
     <section
       id="lab-module-bartok"
       data-testid="lab-module-bartok"
-      className="lab-module-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-module-bartok-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--emerald">
-            4. modul · Bartók Béla
-          </span>
-          <h3 id="lab-module-bartok-title" className="lab-module-card__title">
-            Bartók Tükör-komponáló és Röntgen-lencse
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--emerald">
+              4. modul · Bartók Béla
+            </span>
+            <h3 id="lab-module-bartok-title" className="lab-module-card__title">
+              Bartók Tükör-komponáló és Röntgen-lencse
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-bartok"
+              moduleTitle="Bartók Tükör-komponáló és Röntgen-lencse"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={bartokCompletedCount}
+              totalCount={2}
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          Bartók imádta a <strong>tükörszimmetriát</strong>: nemcsak a dallamok
-          visszafelé olvasott <strong>hídformáját</strong> és tükörfordítását
-          tervezte meg, hanem a zenekar két oldalát is tükörképbe ültette a
-          színpadon.
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            Bartók imádta a <strong>tükörszimmetriát</strong>: nemcsak a dallamok
+            visszafelé olvasott <strong>hídformáját</strong> és tükörfordítását
+            tervezte meg, hanem a zenekar két oldalát is tükörképbe ültette a
+            színpadon.
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
+      <>
       <div className="lab-experiments-grid">
         {/* Experiment 7: Bartok Mirror Composer 2.0 */}
         <article
@@ -845,6 +870,8 @@ export function BartokMirrorModule({
           <span>Hallgasd meg Bartók Sz. 106-ban!</span>
         </button>
       </footer>
+      </>
+      )}
     </section>
   );
 }

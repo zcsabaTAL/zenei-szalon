@@ -6,6 +6,7 @@ import {
   type RefObject,
 } from 'react';
 import {
+  BookOpen,
   ChevronDown,
   Cloud,
   CloudAlert,
@@ -16,6 +17,7 @@ import {
   Sun,
   UserCircle2,
 } from 'lucide-react';
+import { APP_VERSION } from '../../config/appVersion';
 import { useSalonState, type CloudSyncStatus } from '../../state/SalonStateContext';
 
 export interface ProfileMenuProps {
@@ -61,6 +63,7 @@ export function ProfileMenu({
   const {
     state,
     toggleTheme,
+    toggleShowLaymanLayer,
     cloudUser,
     cloudStatus,
     cloudError,
@@ -304,10 +307,12 @@ export function ProfileMenu({
 
           <section
             className="profile-menu__section"
-            aria-label="Színválasztó"
+            aria-label="Megjelenítés és olvasás"
           >
             <div className="profile-menu__section-row">
-              <span className="profile-menu__section-label">Színválasztó</span>
+              <span className="profile-menu__section-label">
+                Megjelenítés és olvasás
+              </span>
               <span className="profile-menu__active-theme">
                 Aktív téma: {isParchment ? 'Meleg pergamen' : 'Sötét szalon'}
               </span>
@@ -343,6 +348,23 @@ export function ProfileMenu({
                 />
               </span>
             </button>
+
+            <button
+              type="button"
+              data-testid="layman-layer-toggle"
+              className="salon-utility-btn profile-menu__layman-btn"
+              aria-pressed={state.showLaymanLayer}
+              data-active={String(state.showLaymanLayer)}
+              onClick={toggleShowLaymanLayer}
+            >
+              <span className="profile-menu__theme-btn-main">
+                <BookOpen size={18} aria-hidden="true" />
+                <span>Közérthető magyarázat</span>
+              </span>
+              <span className="salon-toggle-pill">
+                {state.showLaymanLayer ? 'BE' : 'KI'}
+              </span>
+            </button>
           </section>
 
           <hr className="profile-menu__divider" />
@@ -375,6 +397,14 @@ export function ProfileMenu({
               </span>
             </button>
           </section>
+          <div className="profile-menu__footer">
+            <span
+              data-testid="app-version-badge"
+              className="profile-menu__version"
+            >
+              Zenei Szalon · {APP_VERSION}
+            </span>
+          </div>
         </div>
       )}
     </div>

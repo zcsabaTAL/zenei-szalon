@@ -119,10 +119,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 110 items initially (15 journals + 20 monographs + 62 Wikipedia + 13 IMSLP)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(110);
+    // All 125 items initially (15 journals + 20 monographs + 62 Wikipedia + 13 IMSLP + 15 MEK OSZK)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(125);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '110 / 110 forrás',
+      '125 / 125 forrás',
     );
 
     // Shelf: Szakfolyóirat-cikkek (15) with verified DOI / MTO / MTA REAL-J / EBSCO / WorldCat links
@@ -243,6 +243,21 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta',
     );
 
+    // Shelf: MEK OSZK (15 curated Hungarian verified sources)
+    await user.click(screen.getByTestId('library-shelf-filter-mek'));
+    const mekCards = screen.getAllByTestId('library-card');
+    expect(mekCards).toHaveLength(15);
+    const nadasdyMekCard = mekCards.find(
+      (c) => c.getAttribute('data-library-id') === 'mek-nadasdy-olah-puccini',
+    )!;
+    expect(nadasdyMekCard).toBeDefined();
+    expect(
+      within(nadasdyMekCard).getAllByTestId('library-external-link')[0],
+    ).toHaveAttribute(
+      'href',
+      'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+    );
+
     // Shelf: IMSLP Partitúrák (13)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
     const scoreCards = screen.getAllByTestId('library-card');
@@ -318,5 +333,36 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       .find((card) => card.getAttribute('data-library-id') === 'merrick-2011');
     expect(merrickCard).toBeDefined();
     expect(merrickCard).toHaveAttribute('data-active', 'true');
+  });
+
+  it('Wave 16: a globális kereső megtalálja a műveket a Magyar vonatkozás (Nádasdy, Sümegi Eszter, Martonvásár, Eszterháza, Reményi) kulcsszavai alapján', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    const searchInput = screen.getByTestId('global-search-input');
+    const checks: ReadonlyArray<{
+      readonly query: string;
+      readonly expectedWorkId: string;
+    }> = [
+      { query: 'Nádasdy', expectedWorkId: 'puccini-tosca' },
+      { query: 'Sümegi Eszter', expectedWorkId: 'puccini-tosca' },
+      { query: 'Martonvásár', expectedWorkId: 'beethoven-sym7' },
+      { query: 'Eszterháza', expectedWorkId: 'haydn-sym94' },
+      { query: 'Reményi', expectedWorkId: 'brahms-sym4' },
+    ];
+
+    for (const check of checks) {
+      await user.clear(searchInput);
+      await user.type(searchInput, check.query);
+      const panel = screen.getByTestId('global-search-results');
+      const match = within(panel)
+        .getAllByTestId('global-search-result-item')
+        .find(
+          (btn) =>
+            btn.getAttribute('data-category') === 'works' &&
+            btn.getAttribute('data-item-id') === check.expectedWorkId,
+        );
+      expect(match).toBeDefined();
+    }
   });
 });

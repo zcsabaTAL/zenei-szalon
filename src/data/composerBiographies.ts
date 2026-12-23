@@ -1228,7 +1228,15 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   },
 
   'david-goode': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'david-goode.jpg',
+      altText:
+        'David Goode orgonaművész portréja templomi orgona játszóasztalánál',
+      caption: 'David Goode portréja templomi orgona játszóasztalánál',
+      creator: 'Családi kurátori portré',
+      license: 'Zenei Szalon',
+      objectPosition: 'center 18%',
+    },
     birthYear: 1971,
     deathYear: undefined,
     nationalityOrOrigin: 'Egyesült Királyság',
@@ -1536,7 +1544,14 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   },
 
   'voices-of-music': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'voices-of-music.png',
+      altText: 'Voices of Music régizenei együttes emblémája',
+      caption: 'A Voices of Music régizenei együttes emblémája',
+      creator: 'Együttes embléma',
+      license: 'Voices of Music',
+      objectPosition: 'center center',
+    },
     birthYear: undefined,
     foundingYear: 2007,
     nationalityOrOrigin: 'Egyesült Államok (San Francisco)',
@@ -1593,7 +1608,15 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   },
 
   'shunske-sato': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'shunske-sato.jpg',
+      altText:
+        'Shunske Sato hegedűművész és karmester portréja barokk hegedűvel',
+      caption: 'Shunske Sato portréja barokk hegedűvel',
+      creator: 'Családi kurátori portré',
+      license: 'Zenei Szalon',
+      objectPosition: 'center 18%',
+    },
     birthYear: 1984,
     deathYear: undefined,
     nationalityOrOrigin: 'Japán (Tokió) / Hollandia',
@@ -1627,7 +1650,14 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   },
 
   'hr-sinfonieorchester-baroque': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'hr-sinfonieorchester.png',
+      altText: 'A frankfurti hr-Sinfonieorchester zenekar emblémája',
+      caption: 'A frankfurti hr-Sinfonieorchester zenekar emblémája',
+      creator: 'Zenekar embléma',
+      license: 'hr-Sinfonieorchester',
+      objectPosition: 'center center',
+    },
     birthYear: undefined,
     foundingYear: 1929,
     nationalityOrOrigin: 'Németország (Frankfurt am Main)',

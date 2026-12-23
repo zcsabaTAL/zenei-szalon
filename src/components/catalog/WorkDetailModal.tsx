@@ -4,9 +4,12 @@ import {
   CheckCircle2,
   Circle,
   Disc3,
+  ExternalLink,
+  Landmark,
   Play,
   X,
 } from 'lucide-react';
+import { getHungarianConnectionForWork } from '../../data/hungarianConnections';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -119,6 +122,7 @@ export function WorkDetailModal({ work, onClose }: WorkDetailModalProps) {
   const listened = isWorkListened(work.id);
   const media = getWorkVisualMedia(work.id);
   const showCover = Boolean(media && !coverFailed);
+  const hungarianConnection = getHungarianConnectionForWork(work.id);
 
   const handleOpenInPlayer = () => {
     onClose();
@@ -297,6 +301,51 @@ export function WorkDetailModal({ work, onClose }: WorkDetailModalProps) {
                 </aside>
               )}
             </div>
+
+            {hungarianConnection && (
+              <section
+                data-testid="modal-hungarian-connection"
+                className="work-detail-modal__hungarian"
+                aria-labelledby="modal-hungarian-heading"
+              >
+                <div className="work-detail-modal__hungarian-head">
+                  <span className="work-detail-modal__hungarian-kicker">
+                    <Landmark size={15} aria-hidden="true" />
+                    <span>Magyar vonatkozás</span>
+                  </span>
+                  <h3
+                    id="modal-hungarian-heading"
+                    className="work-detail-modal__hungarian-title"
+                  >
+                    {hungarianConnection.headline}
+                  </h3>
+                </div>
+
+                <ul className="work-detail-modal__hungarian-list">
+                  {hungarianConnection.triviaBullets
+                    .slice(0, 2)
+                    .map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                </ul>
+
+                {hungarianConnection.sources[0] && (
+                  <a
+                    href={hungarianConnection.sources[0].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="modal-hungarian-source-link"
+                    className="work-detail-modal__hungarian-link"
+                  >
+                    <span className="work-detail-modal__hungarian-tag">
+                      MEK OSZK
+                    </span>
+                    <span>{hungarianConnection.sources[0].label}</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+              </section>
+            )}
           </div>
         </div>
 

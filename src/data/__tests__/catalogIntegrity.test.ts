@@ -2,11 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  HUNGARIAN_CONNECTIONS,
+  getHungarianConnectionForWork,
+} from '../hungarianConnections';
+import {
   CITATION_SOURCE_LINKS,
   CONCEPT_WIKIPEDIA_LINKS,
   IMSLP_SCORE_ITEMS,
   JOURNAL_LIBRARY_ITEMS,
   LIBRARY_SOURCES,
+  MEK_LIBRARY_ITEMS,
   MONOGRAPH_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   getWorkExternalSources,
@@ -607,12 +612,13 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 15 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 20 monographs, 62 Wikipedia, 13 IMSLP scores, 39 concepts)', () => {
+  it('validates Wave 16 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 20 monographs, 62 Wikipedia, 13 IMSLP scores, 15 MEK OSZK, 39 concepts)', () => {
     expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(15);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(20);
     expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(62);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(13);
-    expect(LIBRARY_SOURCES).toHaveLength(110);
+    expect(MEK_LIBRARY_ITEMS).toHaveLength(15);
+    expect(LIBRARY_SOURCES).toHaveLength(125);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -621,7 +627,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/)/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/|mek\.oszk\.hu\/)/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);
@@ -734,7 +740,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(warWiki?.externalLinks).toHaveLength(1);
   });
 
-  it('validates Wave 15 composer (14/14 portraits!) and performer (29) biographies, verified portraits (37 assignments across 36 files), and living-composer / ensemble / monogram fields', () => {
+  it('validates Wave 16 composer (14/14 portraits!) and performer (29) biographies, verified portraits (41 assignments across 40 files), and living-composer / ensemble / monogram fields', () => {
     const portraitsDir = path.resolve(process.cwd(), 'public/portraits');
     let composerPortraitCount = 0;
     let performerPortraitCount = 0;
@@ -800,13 +806,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     );
     expect(getComposerById('bartok')?.portrait?.objectPosition).toBe('42% 16%');
 
-    const monogramPerformerIds = new Set([
-      'reitze-smits',
-      'david-goode',
+    const monogramPerformerIds = new Set(['reitze-smits', 'fedoseyev']);
+    const customPerformerPortraitIds = new Set([
       'voices-of-music',
-      'shunske-sato',
       'hr-sinfonieorchester-baroque',
-      'fedoseyev',
+      'shunske-sato',
+      'david-goode',
     ]);
 
     expect(PERFORMERS).toHaveLength(29);
@@ -835,9 +840,13 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
           performerPortraitCount += 1;
           expect(performer.portrait.license.length).toBeGreaterThan(3);
           expect(performer.portrait.creator.length).toBeGreaterThan(2);
-          expect(performer.portrait.commonsUrl).toMatch(
-            /^https:\/\/commons\.wikimedia\.org\/wiki\/(File:|Category:|Special:Search\?search=)/,
-          );
+          if (customPerformerPortraitIds.has(performer.id)) {
+            expect(performer.portrait.commonsUrl).toBeUndefined();
+          } else {
+            expect(performer.portrait.commonsUrl).toMatch(
+              /^https:\/\/commons\.wikimedia\.org\/wiki\/(File:|Category:|Special:Search\?search=)/,
+            );
+          }
           expect(
             fs.existsSync(path.join(portraitsDir, performer.portrait.fileName)),
           ).toBe(true);
@@ -845,6 +854,30 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
+    expect(getPerformerById('voices-of-music')?.portrait?.fileName).toBe(
+      'voices-of-music.png',
+    );
+    expect(getPerformerById('voices-of-music')?.portrait?.objectPosition).toBe(
+      'center center',
+    );
+    expect(
+      getPerformerById('hr-sinfonieorchester-baroque')?.portrait?.fileName,
+    ).toBe('hr-sinfonieorchester.png');
+    expect(
+      getPerformerById('hr-sinfonieorchester-baroque')?.portrait?.objectPosition,
+    ).toBe('center center');
+    expect(getPerformerById('shunske-sato')?.portrait?.fileName).toBe(
+      'shunske-sato.jpg',
+    );
+    expect(getPerformerById('shunske-sato')?.portrait?.objectPosition).toBe(
+      'center 18%',
+    );
+    expect(getPerformerById('david-goode')?.portrait?.fileName).toBe(
+      'david-goode.jpg',
+    );
+    expect(getPerformerById('david-goode')?.portrait?.objectPosition).toBe(
+      'center 18%',
+    );
     expect(getPerformerById('vasily-petrenko')?.portrait?.objectPosition).toBe(
       '68% 18%',
     );
@@ -852,15 +885,34 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       '52% 32%',
     );
     expect(composerPortraitCount).toBe(14);
-    expect(performerPortraitCount).toBe(23);
-    expect(composerPortraitCount + performerPortraitCount).toBe(37);
+    expect(performerPortraitCount).toBe(27);
+    expect(composerPortraitCount + performerPortraitCount).toBe(41);
   });
 
-  it('contains zero em-dashes or en-dashes across all catalog, knowledge, library, and sound lab texts', () => {
+  it('validates Wave 16 HUNGARIAN_CONNECTIONS integrity for all 15 canonical works and verified MEK OSZK URLs', () => {
+    expect(Object.keys(HUNGARIAN_CONNECTIONS)).toHaveLength(15);
+    for (const work of SALON_WORKS) {
+      const conn = getHungarianConnectionForWork(work.id);
+      expect(conn).toBeDefined();
+      expect(conn!.workId).toBe(work.id);
+      expect(conn!.headline.length).toBeGreaterThan(20);
+      expect(conn!.triviaBullets.length).toBeGreaterThanOrEqual(2);
+      expect(conn!.historicalAnalysis.length).toBeGreaterThan(60);
+      expect(conn!.laymanSummary.length).toBeGreaterThan(40);
+      expect(conn!.sources.length).toBeGreaterThanOrEqual(2);
+      for (const source of conn!.sources) {
+        expect(source.url).toMatch(/^https:\/\/mek\.oszk\.hu\//);
+        expect(source.label.length).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it('contains zero em-dashes or en-dashes across all catalog, knowledge, library, hungarian connections, and sound lab texts', () => {
     const serializedData = JSON.stringify({
       COMPOSERS,
       PERFORMERS,
       SALON_WORKS,
+      HUNGARIAN_CONNECTIONS,
       KNOWLEDGE_PILLARS,
       KNOWLEDGE_NODES,
       KNOWLEDGE_EDGES,

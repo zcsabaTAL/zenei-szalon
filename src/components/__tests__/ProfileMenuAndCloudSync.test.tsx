@@ -86,7 +86,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
     labAudioEngine.stopAll();
   });
 
-  it('vendég módban mutatja a Profil menüt, megtartja a Közérthető magyarázat gombot a fejlécben, és Escape / külső kattintásra bezárja a panelt', async () => {
+  it('vendég módban mutatja a Profil menüt, a Közérthető magyarázat kapcsolót és a v16 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -95,10 +95,11 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       const mockCloud = createMockCloudAdapter();
       render(<App cloudAdapter={mockCloud.adapter} />);
 
-      // TopSalonBar keeps Közérthető magyarázat directly visible, while theme & settings live inside ProfileMenu
-      expect(screen.getByTestId('layman-layer-toggle')).toBeInTheDocument();
+      // Wave 16: TopSalonBar keeps ONLY ProfileMenu in the utility corner; layman toggle, theme, settings & version badge live inside ProfileMenu
+      expect(screen.queryByTestId('layman-layer-toggle')).not.toBeInTheDocument();
       expect(screen.queryByTestId('theme-toggle')).not.toBeInTheDocument();
       expect(screen.queryByTestId('settings-toggle-btn')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('app-version-badge')).not.toBeInTheDocument();
 
       const trigger = screen.getByTestId('profile-menu-trigger');
       expect(trigger).toHaveTextContent('Profil');
@@ -112,9 +113,19 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         'Bejelentkezés Google-fiókkal',
       );
       expect(within(panel).getByTestId('theme-toggle')).toBeInTheDocument();
+      const laymanBtn = within(panel).getByTestId('layman-layer-toggle');
+      expect(laymanBtn).toHaveAttribute('aria-pressed', 'false');
+      expect(laymanBtn).toHaveTextContent('Közérthető magyarázat');
+      expect(laymanBtn).toHaveTextContent('KI');
+      await user.click(laymanBtn);
+      expect(laymanBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(laymanBtn).toHaveTextContent('BE');
       expect(
         within(panel).getByTestId('settings-toggle-btn'),
       ).toBeInTheDocument();
+      expect(within(panel).getByTestId('app-version-badge')).toHaveTextContent(
+        'Zenei Szalon · v16',
+      );
 
       // Escape closes panel and returns focus to trigger
       await user.keyboard('{Escape}');

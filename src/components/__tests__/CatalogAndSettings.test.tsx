@@ -29,10 +29,10 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const shell = screen.getByTestId('app-shell');
     expect(shell).toHaveAttribute('data-theme', 'dark-salon');
 
-    // Noise-free TopSalonBar: layman toggle & profile trigger are visible, while theme & settings live inside profile-menu-panel
-    expect(screen.getByTestId('layman-layer-toggle')).toBeInTheDocument();
+    // Noise-free TopSalonBar: only profile trigger sits in the utility corner, while layman toggle, theme, settings & version badge live inside profile-menu-panel
     expect(screen.getByTestId('profile-menu-trigger')).toBeInTheDocument();
     expect(screen.queryByTestId('profile-menu-panel')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('layman-layer-toggle')).not.toBeInTheDocument();
     expect(screen.queryByTestId('theme-toggle')).not.toBeInTheDocument();
     expect(screen.queryByTestId('settings-toggle-btn')).not.toBeInTheDocument();
     expect(screen.queryByTestId('profile-selector')).not.toBeInTheDocument();
@@ -169,6 +169,8 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(
       screen.queryByTestId('work-card-layman-synopsis'),
     ).not.toBeInTheDocument();
+    // Open ProfileMenu to check & toggle layman layer
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
       'false',
@@ -188,6 +190,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'data-active',
       'true',
     );
+    await user.keyboard('{Escape}');
     expect(
       screen.queryByTestId('work-card-layman-synopsis'),
     ).not.toBeInTheDocument();
@@ -270,10 +273,12 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'data-theme',
       'parchment',
     );
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
+    await user.keyboard('{Escape}');
 
     const reloadedBachCard = screen
       .getAllByTestId('work-card')
@@ -565,10 +570,13 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'parchment',
     );
     expect(screen.getByTestId('profile-selector')).toHaveValue('nagybatyam');
+    await user.click(screen.getByTestId('settings-close-btn'));
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
+    await user.keyboard('{Escape}');
 
     const bartokCard = screen
       .getAllByTestId('work-card')
@@ -806,6 +814,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(screen.getByTestId('nav-library')).toHaveTextContent('4. Könyvtár');
     expect(screen.getByTestId('global-search-input')).toBeInTheDocument();
 
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     const laymanToggle = screen.getByTestId('layman-layer-toggle');
     expect(laymanToggle).toHaveTextContent('Közérthető magyarázat');
     expect(laymanToggle).toHaveTextContent('KI');
@@ -813,6 +822,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(laymanToggle).toHaveTextContent('BE');
     await user.click(laymanToggle);
     expect(laymanToggle).toHaveTextContent('KI');
+    await user.keyboard('{Escape}');
 
     // 2. Dismissible 3-step how-to guide (<ol> with 3 items)
     const howToGuide = screen.getByTestId('catalog-guide');

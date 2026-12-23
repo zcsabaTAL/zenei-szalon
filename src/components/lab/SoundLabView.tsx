@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AudioWaveform } from 'lucide-react';
+import { AudioWaveform, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import {
   LAB_BADGES,
+  LAB_QUICK_JUMPS,
   type LabBadgeId,
   type LabExperimentId,
 } from '../../data/soundLabContent';
@@ -19,6 +20,10 @@ import { MelodyModalModule } from './MelodyModalModule';
 import { MythBusterCards } from './MythBusterCards';
 import { RhythmTempoModule } from './RhythmTempoModule';
 import { StageAndFestiveModule } from './StageAndFestiveModule';
+
+const ALL_LAB_SECTION_IDS: readonly string[] = LAB_QUICK_JUMPS.map(
+  (jump) => jump.id,
+);
 
 function computeUnlockedBadges(
   completed: ReadonlySet<LabExperimentId>,
@@ -47,11 +52,40 @@ export function SoundLabView() {
   mutedRef.current = muted;
 
   const [badgeAnnouncement, setBadgeAnnouncement] = useState<string>('');
+  const [collapsedSections, setCollapsedSections] = useState<
+    ReadonlySet<string>
+  >(() => new Set());
 
   const unlockedBadges = useMemo(
     () => computeUnlockedBadges(completedExperiments),
     [completedExperiments],
   );
+
+  const allCollapsed = ALL_LAB_SECTION_IDS.every((id) =>
+    collapsedSections.has(id),
+  );
+  const openModulesCount = ALL_LAB_SECTION_IDS.length - collapsedSections.size;
+
+  const toggleSectionCollapse = useCallback((sectionId: string) => {
+    setCollapsedSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(sectionId)) {
+        next.delete(sectionId);
+      } else {
+        next.add(sectionId);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleToggleAllModules = useCallback(() => {
+    setCollapsedSections((prev) => {
+      const isCurrentlyAllCollapsed = ALL_LAB_SECTION_IDS.every((id) =>
+        prev.has(id),
+      );
+      return isCurrentlyAllCollapsed ? new Set() : new Set(ALL_LAB_SECTION_IDS);
+    });
+  }, []);
 
   // Clean up any scheduled Web Audio sounds when leaving Sound Lab
   useEffect(() => {
@@ -100,6 +134,14 @@ export function SoundLabView() {
   );
 
   const handleJumpToSection = useCallback((sectionId: string) => {
+    setCollapsedSections((prev) => {
+      if (!prev.has(sectionId)) {
+        return prev;
+      }
+      const next = new Set(prev);
+      next.delete(sectionId);
+      return next;
+    });
     if (typeof document === 'undefined') {
       return;
     }
@@ -173,11 +215,40 @@ export function SoundLabView() {
         </p>
       )}
 
+      <div className="lab-modules-toolbar">
+        <span className="lab-modules-toolbar__summary tabular-nums">
+          Nyitva: {openModulesCount} / {ALL_LAB_SECTION_IDS.length} modul
+        </span>
+        <button
+          type="button"
+          data-testid="lab-toggle-all-modules"
+          className="lab-toggle-all-pill"
+          aria-pressed={allCollapsed}
+          onClick={handleToggleAllModules}
+        >
+          {allCollapsed ? (
+            <>
+              <ChevronsUpDown size={15} aria-hidden="true" />
+              <span>Összes kinyitása</span>
+            </>
+          ) : (
+            <>
+              <ChevronsDownUp size={15} aria-hidden="true" />
+              <span>Összes becsukása</span>
+            </>
+          )}
+        </button>
+      </div>
+
       <div className="lab-modules-stack">
         <FoundationsModule
           completedExperiments={completedExperiments}
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
+          isCollapsed={collapsedSections.has('lab-module-foundations')}
+          onToggleCollapse={() =>
+            toggleSectionCollapse('lab-module-foundations')
+          }
         />
 
         <BachCathedralModule
@@ -185,6 +256,8 @@ export function SoundLabView() {
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
           onOpenWork={handleOpenWork}
+          isCollapsed={collapsedSections.has('lab-module-bach')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-module-bach')}
         />
 
         <RhythmTempoModule
@@ -192,6 +265,8 @@ export function SoundLabView() {
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
           onOpenMahlerAdagietto={handleOpenMahlerAdagietto}
+          isCollapsed={collapsedSections.has('lab-module-rhythm')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-module-rhythm')}
         />
 
         <MelodyModalModule
@@ -199,6 +274,8 @@ export function SoundLabView() {
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
           onOpenWork={handleOpenWork}
+          isCollapsed={collapsedSections.has('lab-module-melody')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-module-melody')}
         />
 
         <BartokMirrorModule
@@ -206,6 +283,8 @@ export function SoundLabView() {
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
           onOpenWork={handleOpenWork}
+          isCollapsed={collapsedSections.has('lab-module-bartok')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-module-bartok')}
         />
 
         <StageAndFestiveModule
@@ -213,13 +292,20 @@ export function SoundLabView() {
           onCompleteExperiment={handleCompleteExperiment}
           onBeforePlaySound={handleBeforePlaySound}
           onOpenWorkAt={handleOpenWorkAt}
+          isCollapsed={collapsedSections.has('lab-module-stage')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-module-stage')}
         />
 
-        <MythBusterCards />
+        <MythBusterCards
+          isCollapsed={collapsedSections.has('lab-myths')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-myths')}
+        />
 
         <LabMasteryQuiz
           unlockedBadges={unlockedBadges}
           onBeforePlaySound={handleBeforePlaySound}
+          isCollapsed={collapsedSections.has('lab-quiz')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-quiz')}
         />
       </div>
     </section>

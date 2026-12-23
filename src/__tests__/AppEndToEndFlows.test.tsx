@@ -463,9 +463,10 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     );
 
     // Enable layman layer and switch dark-salon -> parchment (via ProfileMenu)
-    await user.click(screen.getByTestId('layman-layer-toggle'));
     await user.click(screen.getByTestId('profile-menu-trigger'));
+    await user.click(screen.getByTestId('layman-layer-toggle'));
     await user.click(screen.getByTestId('theme-toggle'));
+    await user.keyboard('{Escape}');
 
     expect(screen.getAllByTestId('layman-callout').length).toBeGreaterThan(0);
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
@@ -481,13 +482,13 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       'data-theme',
       'parchment',
     );
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
 
     // Switch back parchment -> dark-salon and verify
-    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('theme-toggle'));
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',

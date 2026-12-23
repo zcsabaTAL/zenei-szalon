@@ -2,7 +2,6 @@ import type { RefObject } from 'react';
 import {
   AudioWaveform,
   BookMarked,
-  BookOpen,
   Headphones,
   Library,
   Network,
@@ -23,10 +22,8 @@ export function TopSalonBar({
   profileTriggerRef,
 }: TopSalonBarProps) {
   const {
-    state,
     activeView,
     selectedWorkId,
-    toggleShowLaymanLayer,
     openCatalog,
     openWorkInPlayer,
     openKnowledgeGraph,
@@ -52,23 +49,8 @@ export function TopSalonBar({
         <div
           className="top-salon-bar__utilities"
           role="group"
-          aria-label="Olvasási és profilbeállítások"
+          aria-label="Profil és beállítások"
         >
-          <button
-            type="button"
-            data-testid="layman-layer-toggle"
-            className="salon-utility-btn"
-            aria-pressed={state.showLaymanLayer}
-            data-active={String(state.showLaymanLayer)}
-            onClick={toggleShowLaymanLayer}
-          >
-            <BookOpen size={18} aria-hidden="true" />
-            <span>Közérthető magyarázat</span>
-            <span className="salon-toggle-pill">
-              {state.showLaymanLayer ? 'BE' : 'KI'}
-            </span>
-          </button>
-
           <ProfileMenu
             isSettingsOpen={isSettingsOpen}
             onToggleSettings={onToggleSettings}

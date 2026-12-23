@@ -16,6 +16,7 @@ import {
   Play,
   X,
 } from 'lucide-react';
+import { getHungarianConnectionForWork } from '../../data/hungarianConnections';
 import { getWorkExternalSources } from '../../data/librarySources';
 import {
   ERA_LABELS,
@@ -278,6 +279,7 @@ export function PlayerView({
   const workListened = isWorkListened(work.id);
   const externalSources = getWorkExternalSources(work.id);
   const visualMedia = getWorkVisualMedia(work.id);
+  const hungarianConnection = getHungarianConnectionForWork(work.id);
   const miniPlayerTitle = work.shortTitle || work.title;
   const miniPlayerSectionTitle =
     sectionSync.activeSection?.title ??
@@ -668,6 +670,91 @@ export function PlayerView({
                   </aside>
                 )}
               </article>
+
+              {hungarianConnection && (
+                <article
+                  data-testid="player-hungarian-connection"
+                  className="player-hungarian-card"
+                  aria-labelledby="player-hungarian-connection-heading"
+                >
+                  <span className="salon-kicker">
+                    MAGYAR VONATKOZÁS · TRIVIA ÉS ZENETÖRTÉNET
+                  </span>
+                  <h3
+                    id="player-hungarian-connection-heading"
+                    className="player-hungarian-card__title"
+                  >
+                    {hungarianConnection.headline}
+                  </h3>
+
+                  <div className="player-hungarian-card__section">
+                    <h4 className="player-hungarian-card__subhead">
+                      Érdekességek
+                    </h4>
+                    <ul className="player-hungarian-card__list">
+                      {hungarianConnection.triviaBullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="player-hungarian-card__item"
+                        >
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="player-hungarian-card__section">
+                    <h4 className="player-hungarian-card__subhead">
+                      Zenetörténeti háttér
+                    </h4>
+                    <p className="essay-prose player-hungarian-card__prose">
+                      {hungarianConnection.historicalAnalysis}
+                    </p>
+                  </div>
+
+                  {state.showLaymanLayer && (
+                    <aside
+                      data-testid="player-hungarian-layman"
+                      className="layman-callout player-hungarian-card__layman"
+                      aria-label="Közérthető magyar vonatkozás"
+                    >
+                      <div className="player-synopsis-card__layman-header">
+                        <BookOpen size={16} aria-hidden="true" />
+                        <span>Közérthető összefoglaló</span>
+                      </div>
+                      <p className="essay-prose player-synopsis-card__layman-text">
+                        {hungarianConnection.laymanSummary}
+                      </p>
+                    </aside>
+                  )}
+
+                  {hungarianConnection.sources.length > 0 && (
+                    <div className="player-hungarian-card__sources">
+                      <span className="player-hungarian-card__sources-label">
+                        Hitelesített magyar források
+                      </span>
+                      <div className="player-header__sources-links">
+                        {hungarianConnection.sources.map((source) => (
+                          <a
+                            key={source.url}
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-testid="player-hungarian-source-link"
+                            className="player-header__source-link player-hungarian-card__source-link"
+                          >
+                            <span className="player-hungarian-card__source-tag">
+                              MEK OSZK
+                            </span>
+                            <span>{source.label}</span>
+                            <ExternalLink size={13} aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              )}
 
               {visualMedia && (
                 <PlayerVisualShowcase workId={work.id} media={visualMedia} />

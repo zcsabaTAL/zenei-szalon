@@ -164,8 +164,10 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       screen.queryByTestId('comparison-essay-layman'),
     ).not.toBeInTheDocument();
 
-    // Toggle layman layer on via TopSalonBar
+    // Toggle layman layer on via ProfileMenu
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
     expect(screen.getByTestId('active-section-layman-text')).toHaveTextContent(
       'Mit érdemes itt megfigyelni?',
     );
@@ -173,8 +175,10 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(screen.getByTestId('comparison-essay-layman')).toBeInTheDocument();
     await user.click(screen.getByTestId('player-tab-structure'));
 
-    // Toggle layman layer back off
+    // Toggle layman layer back off via ProfileMenu
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
     expect(
       screen.queryByTestId('active-section-layman-text'),
     ).not.toBeInTheDocument();
@@ -820,5 +824,68 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       './covers/mahler-sym5.jpg',
     );
     expect(mahlerCover).toHaveTextContent('Caspar David Friedrich');
+  });
+
+  it('Wave 16: megjeleníti a Magyar vonatkozás kártyát a WorkDetailModalban és a PlayerView Kézirat és források fülén hitelesített MEK OSZK linkekkel és közérthető réteggel', async () => {
+    const user = userEvent.setup();
+    render(
+      <App
+        playerControllerFactory={(options) =>
+          createManualOnlyPlayerController(options)
+        }
+      />,
+    );
+
+    // 1. Compact preview inside WorkDetailModal (Puccini: Tosca)
+    const toscaCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'puccini-tosca')!;
+    await user.click(within(toscaCard).getByTestId('work-card-details-toggle'));
+    const modal = screen.getByTestId('work-detail-modal');
+    const modalHungarian = within(modal).getByTestId(
+      'modal-hungarian-connection',
+    );
+    expect(modalHungarian).toHaveTextContent('Nádasdy Kálmán');
+    expect(modalHungarian).toHaveTextContent('Sümegi Eszter');
+    const modalMekLink = within(modalHungarian).getByTestId(
+      'modal-hungarian-source-link',
+    );
+    expect(modalMekLink).toHaveAttribute(
+      'href',
+      'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+    );
+    expect(modalMekLink).toHaveAttribute('target', '_blank');
+
+    // 2. Open in PlayerView and inspect Kézirat és források tab
+    await user.click(within(modal).getByTestId('work-detail-modal-open-btn'));
+    await user.click(screen.getByTestId('player-tab-sources'));
+
+    const playerHungarian = screen.getByTestId('player-hungarian-connection');
+    expect(playerHungarian).toHaveTextContent('Nádasdy Kálmán');
+    expect(playerHungarian).toHaveTextContent('Oláh Gusztáv');
+    expect(playerHungarian).toHaveTextContent('Sümegi Eszter');
+    expect(playerHungarian).toHaveTextContent('Plácido Domingo');
+    expect(
+      within(playerHungarian).queryByTestId('player-hungarian-layman'),
+    ).not.toBeInTheDocument();
+
+    const sourceLinks = within(playerHungarian).getAllByTestId(
+      'player-hungarian-source-link',
+    );
+    expect(sourceLinks.length).toBeGreaterThanOrEqual(3);
+    for (const link of sourceLinks) {
+      expect(link.getAttribute('href')).toMatch(/^https:\/\/mek\.oszk\.hu\//);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link).toHaveTextContent('MEK OSZK');
+    }
+
+    // 3. Turning ON Közérthető magyarázat via ProfileMenu reveals player-hungarian-layman
+    await user.click(screen.getByTestId('profile-menu-trigger'));
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
+    expect(
+      within(playerHungarian).getByTestId('player-hungarian-layman'),
+    ).toBeInTheDocument();
   });
 });

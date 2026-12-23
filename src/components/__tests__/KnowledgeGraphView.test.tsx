@@ -58,8 +58,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'Bartók Béla',
     );
 
-    // Enable layman layer -> layman-callout appears on Composers tab
+    // Enable layman layer via ProfileMenu -> layman-callout appears on Composers tab
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
     expect(screen.getByTestId('layman-callout')).toHaveTextContent(
       'Közérthető megközelítés',
     );
@@ -85,8 +87,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(litCards).toHaveLength(35);
     expect(screen.getAllByTestId('layman-callout')).toHaveLength(35);
 
-    // Turn off layman layer -> all layman callouts disappear
+    // Turn off layman layer via ProfileMenu -> all layman callouts disappear
+    await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
     expect(screen.queryByTestId('layman-callout')).not.toBeInTheDocument();
   });
 
@@ -664,15 +668,35 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       within(detailPanel).getByTestId('performer-wikipedia-link'),
     ).toHaveAttribute('href', 'https://nl.wikipedia.org/wiki/Reitze_Smits');
 
-    // Switch to David Goode -> monogram DG
+    // Switch to David Goode -> Wave 16 curated portrait (david-goode.jpg, center 18%, no commonsUrl)
     const goodeCard = screen
       .getAllByTestId('performer-card')
       .find((card) => card.getAttribute('data-performer-id') === 'david-goode');
     expect(goodeCard).toBeDefined();
     await user.click(goodeCard!);
+    const goodeFigure = within(detailPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    const goodeImg = within(goodeFigure).getByRole('img');
+    expect(goodeImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/david-goode.jpg'),
+    );
+    expect(goodeImg).toHaveStyle({ objectPosition: 'center 18%' });
+    expect(goodeFigure).toHaveTextContent('Családi kurátori portré · Zenei Szalon');
+    expect(
+      within(goodeFigure).queryByTestId('portrait-commons-link'),
+    ).not.toBeInTheDocument();
+
+    // Switch to Vladimir Fedoseyev -> remaining monogram fallback (VF)
+    const fedoseyevCard = screen
+      .getAllByTestId('performer-card')
+      .find((card) => card.getAttribute('data-performer-id') === 'fedoseyev');
+    expect(fedoseyevCard).toBeDefined();
+    await user.click(fedoseyevCard!);
     expect(
       within(detailPanel).getByTestId('portrait-fallback'),
-    ).toHaveTextContent('DG');
+    ).toHaveTextContent('VF');
 
     // Switch to Vasily Petrenko -> real portrait with 68% 18% objectPosition + Commons link
     const petrenkoCard = screen

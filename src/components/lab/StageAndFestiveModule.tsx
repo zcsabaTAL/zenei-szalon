@@ -19,6 +19,8 @@ import {
 import { labAudioEngine } from '../../services/labAudioEngine';
 import type { OpenWorkInPlayerOptions } from '../../state/SalonStateContext';
 
+import { LabCollapseButton } from './LabCollapseButton';
+
 export interface StageAndFestiveModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
   readonly onCompleteExperiment: (id: LabExperimentId) => void;
@@ -27,6 +29,8 @@ export interface StageAndFestiveModuleProps {
     workId: string,
     options?: OpenWorkInPlayerOptions,
   ) => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 export function StageAndFestiveModule({
@@ -34,6 +38,8 @@ export function StageAndFestiveModule({
   onCompleteExperiment,
   onBeforePlaySound,
   onOpenWorkAt,
+  isCollapsed = false,
+  onToggleCollapse,
 }: StageAndFestiveModuleProps) {
   const [boomLevel, setBoomLevel] = useState<HaydnDynamicId>('ff');
   const [activeSeason, setActiveSeason] = useState<VivaldiSeasonLabId>('spring');
@@ -100,30 +106,49 @@ export function StageAndFestiveModule({
   const malletLiftDeg = boomLevel === 'ff' ? -34 : boomLevel === 'mf' ? -18 : -4;
   const audienceSlots = [226, 266, 306];
 
+  const stageCompletedCount =
+    Number(exp12Done) + Number(exp13Done) + Number(exp14Done);
+
   return (
     <section
       id="lab-module-stage"
       data-testid="lab-module-stage"
-      className="lab-module-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-module-stage-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--terracotta">
-            5. modul · Ünnep, Vihar és Színpad
-          </span>
-          <h3 id="lab-module-stage-title" className="lab-module-card__title">
-            5. Ünnep, Vihar és Színpad
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--terracotta">
+              5. modul · Ünnep, Vihar és Színpad
+            </span>
+            <h3 id="lab-module-stage-title" className="lab-module-card__title">
+              5. Ünnep, Vihar és Színpad
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-stage"
+              moduleTitle="5. Ünnep, Vihar és Színpad"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={stageCompletedCount}
+              totalCount={3}
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          A hangszerek szavak nélkül is képesek <strong>tréfálni</strong>,{' '}
-          <strong>időjárást festeni</strong> és{' '}
-          <strong>színpadi fényt</strong> varázsolni. Próbáld ki Haydn
-          üstdobját, Vivaldi négy évszakát, majd az ünnepi és operai hangszíneket!
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            A hangszerek szavak nélkül is képesek <strong>tréfálni</strong>,{' '}
+            <strong>időjárást festeni</strong> és{' '}
+            <strong>színpadi fényt</strong> varázsolni. Próbáld ki Haydn
+            üstdobját, Vivaldi négy évszakát, majd az ünnepi és operai hangszíneket!
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
       <div className="lab-experiments-grid">
         {/* Experiment 12: Haydn Timpani Trap */}
         <article
@@ -1070,6 +1095,7 @@ export function StageAndFestiveModule({
           </div>
         </article>
       </div>
+      )}
     </section>
   );
 }

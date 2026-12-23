@@ -338,7 +338,9 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
 
     // Verify all 6 myth cards render and flip cleanly (including Haydn & Bach)
     const mythSection = screen.getByTestId('lab-myth-cards');
-    const allMythButtons = within(mythSection).getAllByRole('button');
+    const allMythButtons = mythSection.querySelectorAll(
+      '[data-testid^="myth-card-"]',
+    );
     expect(allMythButtons).toHaveLength(6);
 
     const reppMythCard = screen.getByTestId('myth-card-myth-repp-beethoven');
@@ -780,5 +782,70 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       playDialogueSpy.mockRestore();
       consoleErrorSpy.mockRestore();
     }
+  });
+
+  it('Wave 16: összecsukható LabHud haladássáv, egyenként és tömegesen összecsukható modulok, valamint automatikus kinyitás HUD ugráskor', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-lab'));
+
+    // 1. LabHud starts expanded and collapses cleanly to a slim strip
+    const hud = screen.getByTestId('lab-hud');
+    const hudCollapseBtn = screen.getByTestId('lab-hud-collapse-toggle');
+    expect(hudCollapseBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(hudCollapseBtn).toHaveTextContent('Becsuk');
+    expect(within(hud).getByTestId('lab-jump-lab-module-bach')).toBeInTheDocument();
+
+    await user.click(hudCollapseBtn);
+    expect(hudCollapseBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(hudCollapseBtn).toHaveTextContent('Kinyit');
+    expect(hud).toHaveAttribute('data-collapsed', 'true');
+    expect(
+      within(hud).queryByTestId('lab-jump-lab-module-bach'),
+    ).not.toBeInTheDocument();
+
+    // Expand LabHud back
+    await user.click(hudCollapseBtn);
+    expect(hudCollapseBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(within(hud).getByTestId('lab-jump-lab-module-bach')).toBeInTheDocument();
+
+    // 2. Collapse individual module (Bach) -> body hides while header + Kinyitás button remain visible
+    const bachCollapseBtn = screen.getByTestId('lab-collapse-lab-module-bach');
+    expect(bachCollapseBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('lab-exp-bach-layers')).toBeInTheDocument();
+
+    await user.click(bachCollapseBtn);
+    expect(bachCollapseBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(bachCollapseBtn).toHaveTextContent('Kinyitás');
+    expect(screen.queryByTestId('lab-exp-bach-layers')).not.toBeInTheDocument();
+    expect(screen.getByTestId('lab-module-bach')).toHaveTextContent(
+      'Bach Katedrális-építő',
+    );
+
+    // 3. Clicking LabHud jump pill for a collapsed module automatically expands it!
+    await user.click(screen.getByTestId('lab-jump-lab-module-bach'));
+    expect(bachCollapseBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('lab-exp-bach-layers')).toBeInTheDocument();
+
+    // 4. "Összes becsukása" folds all 8 modules; "Összes kinyitása" restores all 8
+    const toggleAllBtn = screen.getByTestId('lab-toggle-all-modules');
+    expect(toggleAllBtn).toHaveTextContent('Összes becsukása');
+    await user.click(toggleAllBtn);
+    expect(toggleAllBtn).toHaveTextContent('Összes kinyitása');
+    expect(screen.queryByTestId('lab-exp-staff')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('lab-exp-bartok-arch')).not.toBeInTheDocument();
+    expect(
+      screen.getByTestId('lab-collapse-lab-module-myths'),
+    ).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByTestId('lab-collapse-lab-module-quiz')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+
+    await user.click(toggleAllBtn);
+    expect(toggleAllBtn).toHaveTextContent('Összes becsukása');
+    expect(screen.getByTestId('lab-exp-staff')).toBeInTheDocument();
+    expect(screen.getByTestId('lab-exp-bartok-arch')).toBeInTheDocument();
   });
 });

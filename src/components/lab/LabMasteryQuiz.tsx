@@ -15,15 +15,20 @@ import {
   type LabQuizQuestion,
 } from '../../data/soundLabContent';
 import { labAudioEngine } from '../../services/labAudioEngine';
+import { LabCollapseButton } from './LabCollapseButton';
 
 export interface LabMasteryQuizProps {
   readonly unlockedBadges: ReadonlySet<LabBadgeId>;
   readonly onBeforePlaySound: () => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 export function LabMasteryQuiz({
   unlockedBadges,
   onBeforePlaySound,
+  isCollapsed = false,
+  onToggleCollapse,
 }: LabMasteryQuizProps) {
   const [questionQueue, setQuestionQueue] = useState<readonly LabQuizQuestion[]>(
     () => LAB_QUIZ_QUESTIONS,
@@ -102,24 +107,43 @@ export function LabMasteryQuiz({
     <section
       id="lab-quiz"
       data-testid="lab-quiz"
-      className="lab-module-card lab-quiz-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card lab-quiz-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-quiz-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--teal">
-            {totalMasterCount} kérdéses kihívás
-          </span>
-          <h3 id="lab-quiz-title" className="lab-module-card__title">
-            Hanglabor Mester-kvíz
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--teal">
+              {totalMasterCount} kérdéses kihívás
+            </span>
+            <h3 id="lab-quiz-title" className="lab-module-card__title">
+              Hanglabor Mester-kvíz
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-quiz"
+              moduleTitle="Hanglabor Mester-kvíz"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={masterScore}
+              totalCount={totalMasterCount}
+              countUnitLabel="helyes"
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          Nincs időkorlát és nincs csapda! Minden válasz után rögtön megkapod az{' '}
-          <strong>„aha!” magyarázatot</strong>, a végén pedig csak az elrontott
-          kérdéseket is újrapróbálhatod.
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            Nincs időkorlát és nincs csapda! Minden válasz után rögtön megkapod az{' '}
+            <strong>„aha!” magyarázatot</strong>, a végén pedig csak az elrontott
+            kérdéseket is újrapróbálhatod.
+          </p>
+        )}
       </header>
+
+      {!isCollapsed && (
+      <>
 
       {!isFinished && currentQuestion ? (
         <div className="lab-quiz-stage">
@@ -300,6 +324,8 @@ export function LabMasteryQuiz({
             </button>
           </div>
         </div>
+      )}
+      </>
       )}
     </section>
   );

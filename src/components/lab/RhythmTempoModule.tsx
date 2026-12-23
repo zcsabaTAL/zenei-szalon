@@ -3,11 +3,15 @@ import { CheckCircle2, Clock, Disc3, Headphones, Play } from 'lucide-react';
 import type { LabExperimentId } from '../../data/soundLabContent';
 import { labAudioEngine } from '../../services/labAudioEngine';
 
+import { LabCollapseButton } from './LabCollapseButton';
+
 export interface RhythmTempoModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
   readonly onCompleteExperiment: (id: LabExperimentId) => void;
   readonly onBeforePlaySound: () => void;
   readonly onOpenMahlerAdagietto: () => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 function formatDurationMinutes(minutes: number): string {
@@ -42,6 +46,8 @@ export function RhythmTempoModule({
   onCompleteExperiment,
   onBeforePlaySound,
   onOpenMahlerAdagietto,
+  isCollapsed = false,
+  onToggleCollapse,
 }: RhythmTempoModuleProps) {
   const [durationMin, setDurationMin] = useState<number>(9.55);
   const [hemiolaEnabled, setHemiolaEnabled] = useState<boolean>(false);
@@ -81,29 +87,48 @@ export function RhythmTempoModule({
 
   const accentBeats = hemiolaEnabled ? new Set([1, 3, 5]) : new Set([1, 4]);
 
+  const rhythmCompletedCount = Number(exp3Done) + Number(exp4Done);
+
   return (
     <section
       id="lab-module-rhythm"
       data-testid="lab-module-rhythm"
-      className="lab-module-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-module-rhythm-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--amber">
-            2. modul · Mahler &amp; Brahms
-          </span>
-          <h3 id="lab-module-rhythm-title" className="lab-module-card__title">
-            Idő- és Ritmus-gép
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--amber">
+              2. modul · Mahler &amp; Brahms
+            </span>
+            <h3 id="lab-module-rhythm-title" className="lab-module-card__title">
+              Idő- és Ritmus-gép
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-rhythm"
+              moduleTitle="Idő- és Ritmus-gép"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={rhythmCompletedCount}
+              totalCount={2}
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          A zene anyaga maga az <strong>idő</strong>: egyetlen karmesteri
-          tempódöntés vagy eltolt hangsúly képes ugyanabból a kottából teljesen
-          más történetet varázsolni.
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            A zene anyaga maga az <strong>idő</strong>: egyetlen karmesteri
+            tempódöntés vagy eltolt hangsúly képes ugyanabból a kottából teljesen
+            más történetet varázsolni.
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
+      <>
       <div className="lab-experiments-grid">
         {/* Experiment 3: Adagietto Conductor Slider */}
         <article
@@ -468,6 +493,8 @@ export function RhythmTempoModule({
           <span>Ugrás Mahler Adagiettójához!</span>
         </button>
       </footer>
+      </>
+      )}
     </section>
   );
 }

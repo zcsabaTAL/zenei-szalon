@@ -10,11 +10,15 @@ import {
   type LisztCharacterId,
 } from '../../services/labAudioEngine';
 
+import { LabCollapseButton } from './LabCollapseButton';
+
 export interface MelodyModalModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
   readonly onCompleteExperiment: (id: LabExperimentId) => void;
   readonly onBeforePlaySound: () => void;
   readonly onOpenWork: (workId: string) => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 interface CharacterDef {
@@ -76,6 +80,8 @@ export function MelodyModalModule({
   onCompleteExperiment,
   onBeforePlaySound,
   onOpenWork,
+  isCollapsed = false,
+  onToggleCollapse,
 }: MelodyModalModuleProps) {
   const [characterId, setCharacterId] = useState<LisztCharacterId>('stormy');
   const [scaleId, setScaleId] = useState<ModalScaleDef['id']>('e-phrygian');
@@ -115,29 +121,48 @@ export function MelodyModalModule({
     labAudioEngine.playScaleSequence(activeScale.freqsHz);
   };
 
+  const melodyCompletedCount = Number(exp5Done) + Number(exp6Done);
+
   return (
     <section
       id="lab-module-melody"
       data-testid="lab-module-melody"
-      className="lab-module-card"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-module-melody-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--terracotta">
-            3. modul · Liszt &amp; Brahms
-          </span>
-          <h3 id="lab-module-melody-title" className="lab-module-card__title">
-            Téma-mágus és Modális Zongora
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--terracotta">
+              3. modul · Liszt &amp; Brahms
+            </span>
+            <h3 id="lab-module-melody-title" className="lab-module-card__title">
+              Téma-mágus és Modális Zongora
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-melody"
+              moduleTitle="Téma-mágus és Modális Zongora"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={melodyCompletedCount}
+              totalCount={2}
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          Liszt egyetlen <strong>5 hangos dallammagot</strong> öltöztet át
-          három különböző jelmezbe, Brahms és Bartók pedig különleges{' '}
-          <strong>modális hangsorokkal</strong> varázsol új színeket.
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            Liszt egyetlen <strong>5 hangos dallammagot</strong> öltöztet át
+            három különböző jelmezbe, Brahms és Bartók pedig különleges{' '}
+            <strong>modális hangsorokkal</strong> varázsol új színeket.
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
+      <>
       <div className="lab-experiments-grid">
         {/* Experiment 5: Liszt Thematic Transformation */}
         <article
@@ -438,6 +463,8 @@ export function MelodyModalModule({
           <span>Hallgasd meg Liszt h-moll szonátájában!</span>
         </button>
       </footer>
+      </>
+      )}
     </section>
   );
 }

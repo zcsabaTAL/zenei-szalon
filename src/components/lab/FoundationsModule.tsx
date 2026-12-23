@@ -18,11 +18,14 @@ import {
   labAudioEngine,
   type ChordPlayMode,
 } from '../../services/labAudioEngine';
+import { LabCollapseButton } from './LabCollapseButton';
 
 export interface FoundationsModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
   readonly onCompleteExperiment: (id: LabExperimentId) => void;
   readonly onBeforePlaySound: () => void;
+  readonly isCollapsed?: boolean;
+  readonly onToggleCollapse?: () => void;
 }
 
 const STAFF_LINE_Y: readonly number[] = [32, 48, 64, 80, 96];
@@ -31,6 +34,8 @@ export function FoundationsModule({
   completedExperiments,
   onCompleteExperiment,
   onBeforePlaySound,
+  isCollapsed = false,
+  onToggleCollapse,
 }: FoundationsModuleProps) {
   const [staffNoteIdx, setStaffNoteIdx] = useState<number>(0);
   const [chordId, setChordId] = useState<FoundationChordDef['id']>('c-major');
@@ -120,34 +125,53 @@ export function FoundationsModule({
   const staircaseBaseY = 152;
   const pxPerSemitone = 8.4;
 
+  const foundationsCompletedCount =
+    Number(staffDone) + Number(chordsDone) + Number(scalesDone);
+
   return (
     <section
       id="lab-module-foundations"
       data-testid="lab-module-foundations"
-      className="lab-module-card lab-module-card--foundations"
+      data-collapsed={String(isCollapsed)}
+      className={`lab-module-card lab-module-card--foundations${isCollapsed ? ' lab-module-card--collapsed' : ''}`}
       aria-labelledby="lab-module-foundations-title"
     >
       <header className="lab-module-card__header">
-        <div className="lab-module-card__title-row">
-          <span className="lab-module-pill lab-module-pill--amber">
-            0. Alapozó modul · Kotta és Hangok
-          </span>
-          <h3
-            id="lab-module-foundations-title"
-            className="lab-module-card__title"
-          >
-            Kotta, Hangok és Akkordok
-          </h3>
+        <div className="lab-module-card__header-top">
+          <div className="lab-module-card__title-row">
+            <span className="lab-module-pill lab-module-pill--amber">
+              0. Alapozó modul · Kotta és Hangok
+            </span>
+            <h3
+              id="lab-module-foundations-title"
+              className="lab-module-card__title"
+            >
+              Kotta, Hangok és Akkordok
+            </h3>
+          </div>
+          {onToggleCollapse && (
+            <LabCollapseButton
+              testId="lab-collapse-lab-module-foundations"
+              moduleTitle="Kotta, Hangok és Akkordok"
+              isCollapsed={isCollapsed}
+              onToggle={onToggleCollapse}
+              completedCount={foundationsCompletedCount}
+              totalCount={3}
+            />
+          )}
         </div>
-        <p className="lab-micro-text">
-          Kezdd itt, ha még barátkozol a kottával: a <strong>kotta</strong>{' '}
-          olyan, mint egy <strong>ötemeletes ház lépcsőháza</strong>, ahol
-          minden emelet egy magasabb hang. Az <strong>akkord</strong> pedig
-          három vagy négy hang közös hangulata, amelyet egyetlen mozdulattal
-          átfesthetsz!
-        </p>
+        {!isCollapsed && (
+          <p className="lab-micro-text">
+            Kezdd itt, ha még barátkozol a kottával: a <strong>kotta</strong>{' '}
+            olyan, mint egy <strong>ötemeletes ház lépcsőháza</strong>, ahol
+            minden emelet egy magasabb hang. Az <strong>akkord</strong> pedig
+            három vagy négy hang közös hangulata, amelyet egyetlen mozdulattal
+            átfesthetsz!
+          </p>
+        )}
       </header>
 
+      {!isCollapsed && (
       <div className="lab-experiments-grid">
         {/* Experiment 1: Staff Note Lift (full-width hero box on desktop) */}
         <article
@@ -968,6 +992,7 @@ export function FoundationsModule({
           </button>
         </article>
       </div>
+      )}
     </section>
   );
 }

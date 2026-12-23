@@ -1,0 +1,491 @@
+export type HungarianSourceType = 'mek-oszk' | 'wikipedia-hu';
+
+export interface HungarianSourceLink {
+  readonly label: string;
+  readonly url: string;
+  readonly sourceType: HungarianSourceType;
+}
+
+export interface HungarianConnection {
+  readonly workId: string;
+  readonly headline: string;
+  readonly triviaBullets: readonly string[];
+  readonly historicalAnalysis: string;
+  readonly laymanSummary: string;
+  readonly sources: readonly HungarianSourceLink[];
+}
+
+export const HUNGARIAN_CONNECTIONS: Readonly<
+  Record<string, HungarianConnection>
+> = {
+  'puccini-tosca': {
+    workId: 'puccini-tosca',
+    headline:
+      'Nádasdy Kálmán és Oláh Gusztáv budapesti Puccini-legendája, Sümegi Eszter Pavarotti-győzelme',
+    triviaBullets: [
+      'Nádasdy Kálmán (Kodály Zoltán tanítványa, aki már 18 évesen magyarra fordította első Puccini-operáját) és Oláh Gusztáv díszlettervező-főrendező közös munkái alapozták meg a Magyar Állami Operaház világhírű Puccini-hagyományát (a Tosca és az 1937-es Bohémélet máig élő műhelyemlékeivel).',
+      'Sümegi Eszter Kossuth-díjas magyar szoprán 1993-ban megnyerte a philadelphiai Luciano Pavarotti Nemzetközi Énekversenyt, majd a budapesti Operaházban a Tosca címszerepének egyik legünnepeltebb magyar megformálója lett.',
+      'Plácido Domingo számtalanszor lépett fel Budapesten (a Magyar Állami Operaházban, az Erkel Színházban és gálakoncerteken), és szoros szakmai kapcsolatot ápolt a magyar énekesekkel és karmesterekkel.',
+    ],
+    historicalAnalysis:
+      'A Tosca már 1903-ban bemutatkozott a budapesti Magyar Királyi Operaházban, maga Giacomo Puccini pedig 1912-ben személyesen is Budapesten járt A Nyugat lánya magyar bemutatója alkalmából. A magyar Puccini-stílus igazi aranykorát Nádasdy Kálmán és Oláh Gusztáv teremtette meg az Operaházban, ahol a verista drámaiság és a kamarazenei finomságú éneklés generációk számára vált mércévé.',
+    laymanSummary:
+      'Ha a budapesti Operaházban Puccinit hallgatsz, egy közel százéves magyar sikertörténetbe csöppensz: Nádasdy Kálmán és Oláh Gusztáv legendás színpadi világa, valamint Sümegi Eszter Pavarotti-versenygyőzelme is összeköti Budapestet Róma leghíresebb operájával.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz16/7.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Oláh Gusztáv',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'mahler-sym5': {
+    workId: 'mahler-sym5',
+    headline:
+      'Gustav Mahler budapesti operaházi igazgatósága (1888 - 1891) és az I. szimfónia ősbemutatója',
+    triviaBullets: [
+      'Gustav Mahler 1888 októberétől 1891 márciusáig a budapesti Magyar Királyi Operaház igazgatója és vezető karmestere volt, mindössze 28 évesen érkezve a magyar fővárosba.',
+      'Budapesten vezényelte világhírű Mozart-előadását (Don Giovanni), amelyet az éppen a városban tartózkodó Johannes Brahms is elragadtatással hallgatott meg, és itt vitte színre magyar nyelven Wagner A Rajna kincse és A walkür című műveit.',
+      'Mahler 1889 novemberében a budapesti Vigadóban mutatta be saját I. szimfóniáját, amely a későbbi nagy szimfonikus ciklus, így az V. szimfónia felé nyitotta meg az utat.',
+    ],
+    historicalAnalysis:
+      'Mahler két és fél budapesti éve fordulópontot jelentett mind a Magyar Királyi Operaház, mind a zeneszerző pályáján. Intézeti reformjai, szigorú próbafegyelme és a magyar nyelven megszólaltatott európai repertoár új szintre emelte a budapesti zenekari és énekesi kultúrát, miközben a pesti közönség elsőként találkozhatott a szimfonikus Mahler hangjával.',
+    laymanSummary:
+      'Tudtad, hogy Gustav Mahler fiatalon évekig Budapesten élt, és ő vezette az Andrássy úti Operaházat? A magyar fővárosban formálódott az a merész karmesteri és szimfonikus gondolkodás, amely később az V. szimfónia óriási érzelmi ívében is visszaköszön.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Mahler, Gustav',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/82.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'haydn-sym94': {
+    workId: 'haydn-sym94',
+    headline:
+      'Harminc év Eszterházán „Fényes” Miklós herceg szolgálatában és Fischer Ádám Haydn-öröksége',
+    triviaBullets: [
+      'Joseph Haydn közel három évtizedet töltött Magyarországon, a fertődi Eszterháza („a magyar Versailles”) hercegi udvarában „Fényes” Esterházy Miklós József herceg karmestereként.',
+      'A 94. szimfónia („Üstdob”) röviddel Esterházy Miklós herceg 1790-es halála után, Haydn londoni útján született, de hangszerelési szelleme és kamarazenekari humora közvetlenül a fertődi műhely három évtizedéből táplálkozik.',
+      'A Szalon A felvételét a Kossuth-díjas magyar karmester, Fischer Ádám vezényli, aki az Osztrák-Magyar Haydn Zenekar alapítójaként lemezre vette Haydn mind a 104 szimfóniáját.',
+    ],
+    historicalAnalysis:
+      'Eszterháza zenekari és operai műhelye tette lehetővé Haydn számára, hogy, saját szavai szerint, elszigeteltségében „eredetivé váljon”. A fertődi és kismartoni hercegi archívum, majd a 20. században Ferencsik János és Fischer Ádám interpretációi tették Haydnt a magyar zenei örökség szerves, eleven részévé.',
+    laymanSummary:
+      'Haydn majdnem harminc éven át a fertődi Esterházy-kastélyban dolgozott Magyarországon! Amikor Fischer Ádám vezényletével hallgatod az „Üstdob-szimfóniát”, egyszerre találkozol a régi fertődi kastély szellemével és a mai magyar Haydn-hagyománnyal.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'beethoven-sym7': {
+    workId: 'beethoven-sym7',
+    headline:
+      'Beethoven martonvásári látogatásai a Brunszvik családnál és a pesti Beethoven-kultusz',
+    triviaBullets: [
+      'Ludwig van Beethoven 1800 és 1808 között többször vendégeskedett Martonvásáron a Brunszvik család kastélyában, ahol Brunszvik Teréz, Jozefin és Ferenc közeli barátjaként és zongoratanáraként alkotott.',
+      'Beethoven személyes budai koncertje (1800, Várszínház) és magyar mecénási köre már életében erős Beethoven-hagyományt teremtett Magyarországon.',
+      'A VII. szimfóniát az 1853-ban Erkel Ferenc által alapított Budapesti Filharmóniai Társaság, majd a 20. században Dohnányi Ernő és Ferencsik János emelte a hazai hangversenyélet egyik alappillérévé.',
+    ],
+    historicalAnalysis:
+      'A martonvásári Brunszvik-kastély (ahol Brunszvik Teréz, az első magyarországi kisdedóvók alapítója is élt) Beethoven magyarországi kapcsolatainak legfontosabb szellemi tere volt. A 19. század közepétől Erkel Ferenc hangversenyei, majd Dohnányi Ernő zeneakadémiai és rádiós Beethoven-ciklusai tették a VII. szimfóniát a magyar koncertélet megkerülhetetlen klasszikusává.',
+    laymanSummary:
+      'Beethoven nemcsak Bécsben alkotott: többször is eljött Martonvásárra a Brunszvik család kastélyába! A ma is látogatható martonvásári park és múzeum máig őrzi annak a barátságnak az emlékét, amelyet itthon Erkel Ferenc és Dohnányi Ernő zenekarai vittek tovább.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Brunszvik Teréz',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'brahms-sym4': {
+    workId: 'brahms-sym4',
+    headline:
+      'Reményi Ede, Joachim József és Brahms rajongása a magyar zenekultúráért',
+    triviaBullets: [
+      'A magyar hegedűművész Reményi Ede ismertette meg az ifjú Brahmsot az 1853-as közös koncertkörúton a magyar verbunkossal és csárdással, ebből az ihletből születtek később a világhírű Magyar táncok.',
+      'Brahms életre szóló legközelebbi zenei szövetségese a köpcsényi születésű magyar hegedűművész, Joachim József volt, aki hegedűversenyének és szimfóniáinak is fő tanácsadója maradt.',
+      'Brahms többször koncertezett Budapesten (többek között a Vigadóban), és a fiatal magyar nemzedék, így Dohnányi Ernő munkáit is lelkes elismeréssel fogadta Bécsben.',
+    ],
+    historicalAnalysis:
+      'Bár a IV. szimfónia passacaglia-fináléja Bach kontrapunktikus örökségét idézi meg, Brahms egész zenei gondolkodását áthatotta a magyar hangszeres ritmikával és a pesti koncertélettel ápolt közeli viszony. Reményi Ede és Joachim József révén Brahms életműve elválaszthatatlanul összefonódott a 19. századi magyar zenetörténettel.',
+    laymanSummary:
+      'Brahms egyik legjobb barátja a magyar hegedűs, Joachim József volt, és egy másik magyar hegedűs, Reményi Ede szerettette meg vele a magyar csárdást és verbunkost! Amikor a IV. szimfónia tüzes ritmusait hallod, kicsit a budapesti Vigadó egykori hangulata is visszaköszön.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Reményi Ede',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12878.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Joachim József',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'liszt-sonata-bminor': {
+    workId: 'liszt-sonata-bminor',
+    headline:
+      'Doborjántól a budapesti Zeneakadémia 1875-ös alapításáig: Liszt magyar öröksége',
+    triviaBullets: [
+      'Liszt Ferenc 1811-ben a sopron vármegyei Doborjánban született, és 1875-ben Erkel Ferenccel együtt megalapította a budapesti Zeneakadémiát (a mai Liszt Ferenc Zeneművészeti Egyetemet).',
+      'Az 1852 - 1853-ban Weimarban megalkotott h-moll szonáta tanítványi láncolata (Thomán István, Martin Krause, majd Claudio Arrau) közvetlenül összeköti Liszt weimari műhelyét Budapesttel és Bartók Bélával.',
+      'A budapesti Zeneakadémia zongora- és zeneszerzés-iskolájában a h-moll szonáta mindmáig az egyik legfontosabb beavató mű: Dohnányi Ernőtől Bartók Bélán át a mai magyar zongoristákig generációk mércéje.',
+    ],
+    historicalAnalysis:
+      'Liszt Ferenc az 1838-as pesti nagy árvíz károsultjainak javára adott jótékonysági koncertjeitől az 1875-ös Zeneakadémia-alapításig mindvégig meghatározó szerepet vállalt a magyar zenei intézményrendszer megteremtésében. A h-moll szonáta tematikus transzformációja közvetlen hidat épített a 19. századi romantika és a 20. századi magyar modernizmus (Bartók, Dohnányi) formanyelve között.',
+    laymanSummary:
+      'Liszt Ferenc alapította meg 1875-ben a budapesti Zeneakadémiát, ahol ma is világhírű zenészek tanulnak! A h-moll szonáta játékstílusa közvetlenül Liszt tanítványain át öröklődött tovább: a Szalonban hallható Claudio Arrau például Liszt egyik közvetlen növendékénél tanult.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bartok-sz106': {
+    workId: 'bartok-sz106',
+    headline:
+      '1936 nyarán Budapesten született remekmű és Reiner Frigyes chicagói lemezlegendája',
+    triviaBullets: [
+      'Bartók Béla 1936 nyarán Budapesten, mindössze két hónap alatt komponálta meg a Zene húros hangszerekre, ütőkre és cselesztára című remekművét a bázeli Paul Sacher felkérésére.',
+      'A mű magyarországi bemutatója 1938-ban volt Budapesten, miközben a nemzetközi lemezkánon csúcsára Bartók Zeneakadémiai pályatársa, a budapesti születésű Reiner Frigyes (Fritz Reiner) 1958-as Chicago Symphony Orchestra felvétele emelte.',
+      'A mű szerkezetében Bartók magyar és közép-európai népzenekutatásának ritmikai és hangsori tapasztalatai olvadnak össze a klasszikus kánon- és hídforma szigorú rendjével.',
+    ],
+    historicalAnalysis:
+      'A Sz. 106-os Zene Bartók budapesti érett korszakának egyik legmagasabb csúcsa, közvetlenül az 1940-es amerikai emigráció előtti évekből. A mű hazai és nemzetközi interpretációs történetét két magyar karmesteriskolai óriás, Reiner Frigyes (a Szalon A felvételének karmestere) és Ferencsik János határozta meg.',
+    laymanSummary:
+      'Ezt a varázslatos, cselesztával és ütőhangszerekkel csillogó művet Bartók Béla egyetlen forró budapesti nyár alatt írta meg 1936-ban! A Szalonban hallható legendás felvételét pedig régi budapesti barátja és zeneakadémiai társa, Reiner Frigyes vezényelte Chicagóban.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz02/270.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Reiner Frigyes',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12842.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'dubrovay-fellini': {
+    workId: 'dubrovay-fellini',
+    headline:
+      'Kortárs budapesti zeneszerzés és előadóművészet: Dubrovay László és Balázs János',
+    triviaBullets: [
+      'Dubrovay László (szül. 1943, Budapest) Kossuth- és Erkel Ferenc-díjas magyar zeneszerző, a Nemzet Művésze, a Zeneakadémia professzora és a Magyar Művészeti Akadémia rendes tagja.',
+      'A Hommage à Fellini; Parafrázis a Liszt Ferenc által elindított magyar zongoraparafrázis-hagyományt viszi tovább a 21. században, a filmzene (Nino Rota) és az akusztikai virtuozitás találkozásával.',
+      'A Szalonban szereplő hitelesített felvételt a Kossuth-díjas magyar zongoraművész, Balázs János (a Cziffra Fesztivál alapítója) szólaltatja meg a budapesti MMA műhelyében.',
+    ],
+    historicalAnalysis:
+      'Dubrovay László a II. világháború utáni magyar zeneszerzői generáció egyik legsokoldalúbb alkotója, aki a budapesti Zeneakadémián és Karlheinz Stockhausen kölni stúdiójában szerzett tapasztalatait összekapcsolta a hazai hangszeres virtuozitással. A Hommage à Fellini; Parafrázis élő bizonyítéka annak, hogy a budapesti Liszt- és Cziffra-iskola ma is friss, közönségbarát remekműveket szül.',
+    laymanSummary:
+      'Ez a darab ízig-vérig mai magyar alkotás: a budapesti Dubrovay László írta, és a Kossuth-díjas magyar zongoraművész, Balázs János játssza el! Egyetlen felvételen hallhatod, hogyan él tovább ma is Liszt Ferenc magyar zongoravirtuóz hagyománya.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bach-bwv582': {
+    workId: 'bach-bwv582',
+    headline:
+      'Liszt Ferenc orgonaátirataitól Dohnányi Ernőig: a magyar Bach-kultusz születése',
+    triviaBullets: [
+      'A 19. századi magyar Bach-reneszánszt Liszt Ferenc nagyszabású Bach-orgona- és zongoraátiratai indították el, amelyek a budapesti Zeneakadémia alapkánonjává tették Bach ellenpontos művészetét.',
+      'Dohnányi Ernő zongoraművészként és a Zeneakadémia főigazgatójaként rendszeres budapesti Bach-estekkel és zenekari ciklusokkal nevelte a 20. századi magyar közönséget.',
+      'Szabolcsi Bence zenetörténeti írásai a c-moll passacaglia szigorú ostinato-építészetét a magyar zeneelméleti és zeneakadémiai oktatás egyik legfőbb mintapéldájává emelték.',
+    ],
+    historicalAnalysis:
+      'Bach nagy orgonaműveinek magyarországi befogadása szorosan összefonódott a budapesti Zeneakadémia orgona- és zongoratanszakának fejlődésével. Liszt Ferenc weimari-pesti orgonaműhelye, majd Dohnányi Ernő és Szabolcsi Bence munkássága teremtette meg azt a kontrapunktikus műveltséget, amely Bartók és Kodály polifonikus gondolkodására is közvetlenül hatott.',
+    laymanSummary:
+      'Magyarországon Liszt Ferenc kezdte el igazán népszerűsíteni Bach hatalmas orgonaműveit, később pedig Dohnányi Ernő és a budapesti Zeneakadémia tanárai tették a c-moll passacagliát minden komoly magyar zenész kedvenc „építészeti csodájává”.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bach-bwv248': {
+    workId: 'bach-bwv248',
+    headline:
+      'Kodály Zoltán kórusiskolája és Ferencsik János budapesti ünnepi oratórium-hagyománya',
+    triviaBullets: [
+      'Kodály Zoltán magyar kórusmozgalma és a Zeneakadémia énekkari kultúrája tette lehetővé, hogy Bach nagy vokális ciklusai, köztük a Karácsonyi oratórium, a magyar kórusélet csúcspontjaivá váljanak.',
+      'Ferencsik János évtizedeken át vezényelt emlékezetes Bach-oratóriumokat Budapesten a Zeneakadémián és a Mátyás-templomban, generációk karácsonyi koncertélményét formálva meg.',
+      'A budapesti adventi és karácsonyi hangversenyéletben a BWV 248 nyitókórusa („Jauchzet, frohlocket!”) ma is a legkedveltebb ünnepi programok közé tartozik.',
+    ],
+    historicalAnalysis:
+      'A 20. századi magyar kóruskultúra virágzása, amelyet Kodály Zoltán pedagógiai és művészi víziója indított el, rendkívül termékeny talajt adott Bach oratóriumainak. Ferencsik János letisztult, ünnepélyes budapesti előadásai és a későbbi hazai régizenei együttesek együtt tették a Karácsonyi oratóriumot a magyar adventi hagyomány részévé.',
+    laymanSummary:
+      'Azért szólnak olyan gyönyörűen a magyar kórusok Bach Karácsonyi oratóriumában, mert Kodály Zoltán kórusiskolája világszínvonalú éneklési hagyományt épített fel itthon, Ferencsik János koncertjei pedig igazi budapesti karácsonyi szokássá tették ezt a művet.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bach-bwv988': {
+    workId: 'bach-bwv988',
+    headline:
+      'Schiff András és a budapesti Zeneakadémia világhírű Bach-zongoraiskolája',
+    triviaBullets: [
+      'A Goldberg-variációk Szalon B felvételének előadója a budapesti születésű, Kossuth-díjas zongoraművész, Sir Schiff András, aki a budapesti Zeneakadémián Kadosa Pál, Kurtág György és Rados Ferenc növendékeként formálta ki kristálytiszta Bach-stílusát.',
+      'A magyar zongoraiskola Bach-értelmezését a 20. században Dohnányi Ernő, Fischer Annie és Kocsis Zoltán generációi emelték világszínvonalra.',
+      'Schiff András bázeli és londoni Goldberg-felvételei nemzetközi etalonként mutatják meg a budapesti kamara- és polifónia-központú billentyűs hagyomány erejét.',
+    ],
+    historicalAnalysis:
+      'A Goldberg-variációk 30 variációra és kánonokra épülő nagyformája különösen közel áll a 20. századi magyar zongora- és kamarazenei iskola analitikus, mégis éneklő szemléletéhez. Dohnányi Ernő koncertjeitől és Szabolcsi Bence elemzéseitől egyenes ív vezet Schiff András világszerte ünnepelt Bach-tolmácsolásaiig.',
+    laymanSummary:
+      'A Goldberg-variációk egyik világszerte legelismertebb mai előadója egy budapesti művész, Schiff András, akit itt a Szalonban is meghallgathatsz! A budapesti Zeneakadémia híres Bach-iskolája adta meg neki azt a tiszta, mesélő zongorahangot, amelyet az egész világ csodál.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'vivaldi-four-seasons': {
+    workId: 'vivaldi-four-seasons',
+    headline:
+      'Itáliai barokk a 18. századi magyar udvarokban és a hazai Vivaldi-népszerűség',
+    triviaBullets: [
+      'A 18. századi magyar főúri udvarok (köztük Eszterháza és a dunántúli kastélyok gyűjteményei) élénk kapcsolatban álltak az itáliai barokk hegedűiskolával és Vivaldi velencei concerto-stílusával.',
+      'A 20. század második felében a budapesti Liszt Ferenc Kamarazenekar lemezei és hazai koncertjei tették A négy évszakot Magyarország egyik legismertebb barokk repertoárdarabjává.',
+      'Vivaldi zenéhez mellékelt olasz szonettjeit Baranyi Ferenc költői magyar fordítása tette minden hazai koncertlátogató és diák számára közvetlenül átélhetővé.',
+    ],
+    historicalAnalysis:
+      'Szabolcsi Bence zenetörténeti kutatásai részletesen feltárták, hogyan jutott el az itáliai barokk hangszeres stílus a 18. századi magyarországi főúri és egyházi kottatárakba. A II. világháború utáni magyar kamarazenekari mozgalom, élén a Liszt Ferenc Kamarazenekarral, nemzetközi szinten is kiemelkedő Vivaldi-hagyományt épített fel Budapesten.',
+    laymanSummary:
+      'Vivaldi zenéje már a 18. században eljutott a magyar kastélyok zeneszobáiba, a 20. században pedig a magyar kamarazenekarok és a magyarra lefordított évszak-versek tették A négy évszakot az egyik legkedveltebb barokk kalanddá itthon.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'corelli-op6-8': {
+    workId: 'corelli-op6-8',
+    headline:
+      'A római concerto grosso mintája a magyar főúri zenekultúrában és adventi koncerteken',
+    triviaBullets: [
+      'Arcangelo Corelli op. 6-os concerto grosso gyűjteménye (1714) egész Közép-Európában, így a 18. századi magyar főúri udvarok (köztük az Esterházy-udvar) barokk repertoárjában is alapmintaként szolgált.',
+      'A Karácsonyi concerto záró Pastorale tétele a 20. századi magyar kamarazenekarok és zeneiskolai vonós együttesek egyik legkedveltebb ünnepi zárószáma lett.',
+      'Szabolcsi Bence zenetörténeti munkái hangsúlyozták Corelli kiegyensúlyozott itáliai vonósideáljának hatását a közép-európai barokk és klasszikus zenekari gondolkodásra.',
+    ],
+    historicalAnalysis:
+      'Corelli hangszeres formaművészete a barokk concerto grosso archetípusát rögzítette, amely a Bécs-Eszterháza-Pozsony tengelyen át a 18. századi magyarországi zenekultúrába is beépült. A II. világháború utáni hazai kamarazenei reneszánsz során a Karácsonyi concerto a budapesti és vidéki templomi adventi hangversenyek állandó alappillérévé vált.',
+    laymanSummary:
+      'Corelli római „nagy versenyműve” háromszáz éve olyan volt a vonós zenekaroknak, mint ma egy tökéletes alapterv: a magyar kastélyokban is ezt a szép, meleg vonóshangzást tanulták, karácsonykor pedig ma is szinte minden magyar templomi koncerten felcsendül a békés pásztorzene.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'mussorgsky-pictures': {
+    workId: 'mussorgsky-pictures',
+    headline:
+      'Solti György budapesti zeneakadémiai gyökerei és az Egy kiállítás képei csúcsfelvétele',
+    triviaBullets: [
+      'A Szalon A felvételének karmestere, a budapesti születésű Sir Solti György a budapesti Zeneakadémián Bartók Béla, Kodály Zoltán, Dohnányi Ernő és Weiner Leó tanítványa volt, pályáját pedig a Magyar Állami Operaház korrepetitoraként kezdte.',
+      'Solti 1980-as Chicago Symphony Orchestra felvétele Muszorgszkij és Ravel Egy kiállítás képei című művéből a modern szimfonikus lemeztörténet egyik legnagyobb nemzetközi etalonja lett.',
+      'Muszorgszkij zenei világa (különösen a Borisz Godunov és Ravel hangszerelése) az Erkel Ferenc alapította Budapesti Filharmóniai Társaság és az Operaház meghatározó repertoároszlopai közé tartozik.',
+    ],
+    historicalAnalysis:
+      'Solti György harmincegyszeres Grammy-díjas pályafutása a budapesti Zeneakadémia és az Operaház 1930-as évekbeli műhelyéből indult el. A Muszorgszkij-Ravel ciklus áttetsző, drámai erejű chicagói felvételében is kitapintható a budapesti Weiner- és Bartók-féle kamarazenei ritmikai fegyelem és az operaházi színházi érzék.',
+    laymanSummary:
+      'Az Egy kiállítás képei egyik leghíresebb zenekari felvételét egy budapesti fiú, Solti György vezényelte, aki a Zeneakadémián magától Bartók Bélától és Kodály Zoltántól tanult! Az ő tüzes, mégis borotvaéles vezénylésében kel életre minden egyes festmény.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'stravinsky-sacre': {
+    workId: 'stravinsky-sacre',
+    headline:
+      'Sztravinszkij budapesti hangversenyei (1926, 1933), Bartók párhuzama és a magyar táncművészet',
+    triviaBullets: [
+      'Igor Sztravinszkij 1926-ban és 1933-ban személyesen is fellépett Budapesten (a Zeneakadémián és a Vigadóban), élő találkozási pontot teremtve a párizsi modernizmus és a magyar zenei élet között.',
+      'Bartók Béla és Kodály Zoltán élénk figyelemmel tanulmányozta Sztravinszkij népzenei gyökerű ostinatóit és ritmikai forradalmát, amely párhuzamba állítható Bartók A csodálatos mandarin című színpadi művének elemien új energiájával.',
+      'A Tavaszi áldozat és a Gyagilev-féle Orosz Balett újításai mély hatást gyakoroltak a 20. századi magyar balettre és a Magyar Állami Operaház táncművészeti megújulására.',
+    ],
+    historicalAnalysis:
+      'A 20. század elején Sztravinszkij és Bartók egymástól függetlenül, mégis rokonszellemben fedezték fel az ősi kelet-európai népzene aszimmetrikus ritmikai energiáját. Sztravinszkij budapesti vendégszereplései, valamint a magyar tánc- és operaházi színpad későbbi Tavaszi áldozat-feldolgozásai tartósan beépítették a művet a hazai 20. századi kulturális emlékezetbe.',
+    laymanSummary:
+      'Igor Sztravinszkij személyesen is eljött koncertezni Budapestre 1926-ban és 1933-ban! A Tavaszi áldozat vad, lüktető ritmusai nagyon közel álltak Bartók Béla saját magyar népzenei felfedezéseihez, és a magyar balettművészetre is hatalmas hatással voltak.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+};
+
+export function getHungarianConnectionForWork(
+  workId: string,
+): HungarianConnection | undefined {
+  return HUNGARIAN_CONNECTIONS[workId];
+}
