@@ -1901,7 +1901,15 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   Record<string, PerformerBiographyData>
 > = {
   'reitze-smits': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'reitze-smits.jpg',
+      altText:
+        'Reitze Smits orgonaművész fekete-fehér portréja templomi orgona játszóasztalánál',
+      caption: 'Reitze Smits portréja templomi orgona játszóasztalánál',
+      creator: 'Családi kurátori portré',
+      license: 'Zenei Szalon',
+      objectPosition: '38% 34%',
+    },
     birthYear: 1956,
     deathYear: undefined,
     nationalityOrOrigin: 'Hollandia',
@@ -2867,7 +2875,15 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   },
 
   'constantinos-carydis': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'constantinos-carydis.jpg',
+      altText:
+        'Constantinos Carydis karmester fekete-fehér portréja zenekari próba közben a karmesteri pódiumon',
+      caption: 'Constantinos Carydis karmesteri portréja hangversenyteremben',
+      creator: 'Családi kurátori portré',
+      license: 'Zenei Szalon',
+      objectPosition: '50% 24%',
+    },
     birthYear: 1974,
     deathYear: undefined,
     nationalityOrOrigin: 'Görögország (Athén)',

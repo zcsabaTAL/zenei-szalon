@@ -940,7 +940,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(warWiki?.externalLinks).toHaveLength(1);
   });
 
-  it('validates Wave 20 composer (22/22 portraits!) and performer (54) biographies, verified portraits (62 assignments across 61 files), and living-composer / ensemble / monogram fields', () => {
+  it('validates Wave 23 composer (22/22 portraits!) and performer (54) biographies, verified portraits (64 assignments across 63 files), and living-composer / ensemble / monogram fields', () => {
     const portraitsDir = path.resolve(process.cwd(), 'public/portraits');
     let composerPortraitCount = 0;
     let performerPortraitCount = 0;
@@ -1008,13 +1008,11 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getComposerById('bartok')?.portrait?.objectPosition).toBe('42% 16%');
 
     const monogramPerformerIds = new Set([
-      'reitze-smits',
       'fedoseyev',
       'tasmin-little',
       'iona-brown',
       'seraphic-fire',
       'unsung-collective',
-      'constantinos-carydis',
       'juraj-valcuha',
       'michal-nesterowicz',
       'royal-choral-society',
@@ -1028,6 +1026,8 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'hr-sinfonieorchester-baroque',
       'shunske-sato',
       'david-goode',
+      'reitze-smits',
+      'constantinos-carydis',
     ]);
 
     expect(PERFORMERS).toHaveLength(54);
@@ -1094,15 +1094,28 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getPerformerById('david-goode')?.portrait?.objectPosition).toBe(
       'center 18%',
     );
+    expect(getPerformerById('reitze-smits')?.portrait?.fileName).toBe(
+      'reitze-smits.jpg',
+    );
+    expect(getPerformerById('reitze-smits')?.portrait?.objectPosition).toBe(
+      '38% 34%',
+    );
+    expect(getPerformerById('constantinos-carydis')?.portrait?.fileName).toBe(
+      'constantinos-carydis.jpg',
+    );
+    expect(
+      getPerformerById('constantinos-carydis')?.portrait?.objectPosition,
+    ).toBe('50% 24%');
     expect(getPerformerById('vasily-petrenko')?.portrait?.objectPosition).toBe(
       '68% 18%',
     );
     expect(getPerformerById('carlos-kleiber')?.portrait?.objectPosition).toBe(
       '52% 32%',
     );
+    expect(monogramPerformerIds.size).toBe(12);
     expect(composerPortraitCount).toBe(22);
-    expect(performerPortraitCount).toBe(40);
-    expect(composerPortraitCount + performerPortraitCount).toBe(62);
+    expect(performerPortraitCount).toBe(42);
+    expect(composerPortraitCount + performerPortraitCount).toBe(64);
   });
 
   it('validates Wave 20 HUNGARIAN_CONNECTIONS integrity for all 24 canonical works and verified MEK OSZK URLs', () => {

@@ -654,24 +654,60 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
   });
 
-  it('Wave 3: megjeleníti az előadói portrékat, pályamérföldköveket, monogram fallbacket (Reitze Smits, David Goode) és hibás kép onError fallbacket', async () => {
+  it('Wave 3 / Wave 23: megjeleníti az előadói portrékat (Reitze Smits, Constantinos Carydis, David Goode), pályamérföldköveket, monogram fallbacket (Juraj Valčuha, Vladimir Fedoseyev) és hibás kép onError fallbacket', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
     await user.click(screen.getByTestId('pillar-tab-performers'));
 
-    // Default first performer is Reitze Smits (no portrait -> monogram RS)
+    // Default first performer is Reitze Smits -> Wave 23 curated portrait (reitze-smits.jpg, 38% 34%, no commonsUrl)
     const detailPanel = screen.getByTestId('performer-detail-panel');
     expect(detailPanel).toHaveTextContent('Reitze Smits');
-    const smitsFallback = within(detailPanel).getByTestId('portrait-fallback');
-    expect(smitsFallback).toHaveTextContent('RS');
+    const smitsFigure = within(detailPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    const smitsImg = within(smitsFigure).getByRole('img');
+    expect(smitsImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/reitze-smits.jpg'),
+    );
+    expect(smitsImg).toHaveStyle({ objectPosition: '38% 34%' });
+    expect(smitsFigure).toHaveTextContent('Családi kurátori portré · Zenei Szalon');
+    expect(
+      within(smitsFigure).queryByTestId('portrait-commons-link'),
+    ).not.toBeInTheDocument();
     expect(
       within(detailPanel).getByTestId('performer-career-highlights'),
     ).toHaveTextContent('All of Bach');
     expect(
       within(detailPanel).getByTestId('performer-wikipedia-link'),
     ).toHaveAttribute('href', 'https://nl.wikipedia.org/wiki/Reitze_Smits');
+
+    // Switch to Constantinos Carydis -> Wave 23 curated portrait (constantinos-carydis.jpg, 50% 24%, no commonsUrl)
+    const carydisCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) =>
+          card.getAttribute('data-performer-id') === 'constantinos-carydis',
+      );
+    expect(carydisCard).toBeDefined();
+    await user.click(carydisCard!);
+    const carydisFigure = within(detailPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    const carydisImg = within(carydisFigure).getByRole('img');
+    expect(carydisImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/constantinos-carydis.jpg'),
+    );
+    expect(carydisImg).toHaveStyle({ objectPosition: '50% 24%' });
+    expect(carydisFigure).toHaveTextContent(
+      'Családi kurátori portré · Zenei Szalon',
+    );
+    expect(
+      within(carydisFigure).queryByTestId('portrait-commons-link'),
+    ).not.toBeInTheDocument();
 
     // Switch to David Goode -> Wave 16 curated portrait (david-goode.jpg, center 18%, no commonsUrl)
     const goodeCard = screen
@@ -692,6 +728,18 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(
       within(goodeFigure).queryByTestId('portrait-commons-link'),
     ).not.toBeInTheDocument();
+
+    // Switch to Juraj Valčuha -> remaining monogram fallback (JV)
+    const valcuhaCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'juraj-valcuha',
+      );
+    expect(valcuhaCard).toBeDefined();
+    await user.click(valcuhaCard!);
+    expect(
+      within(detailPanel).getByTestId('portrait-fallback'),
+    ).toHaveTextContent('JV');
 
     // Switch to Vladimir Fedoseyev -> remaining monogram fallback (VF)
     const fedoseyevCard = screen
@@ -1003,17 +1051,31 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       within(composerFigure).getByTestId('portrait-avatar-lg'),
     ).toHaveAttribute('data-variant', 'museum');
 
-    // PerformersPillar: ribbon uses circle, detail panel hero uses museum (both fallback and image)
+    // PerformersPillar: ribbon uses circle, detail panel hero uses museum (both image and fallback)
     await user.click(screen.getByTestId('pillar-tab-performers'));
     const performerPanel = screen.getByTestId('performer-detail-panel');
     const smitsFigure = within(performerPanel).getByTestId(
       'portrait-gallery-figure',
     );
     expect(smitsFigure).toHaveAttribute('data-variant', 'museum');
-    expect(within(smitsFigure).getByTestId('portrait-fallback')).toHaveAttribute(
+    expect(within(smitsFigure).getByTestId('portrait-avatar-lg')).toHaveAttribute(
       'data-variant',
       'museum',
     );
+
+    const valcuhaCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'juraj-valcuha',
+      )!;
+    await user.click(valcuhaCard);
+    const valcuhaFigure = within(performerPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    expect(valcuhaFigure).toHaveAttribute('data-variant', 'museum');
+    expect(
+      within(valcuhaFigure).getByTestId('portrait-fallback'),
+    ).toHaveAttribute('data-variant', 'museum');
 
     const kleiberCard = screen
       .getAllByTestId('performer-card')

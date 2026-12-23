@@ -24,6 +24,7 @@ import {
   GENRE_LABELS,
   getComposerById,
 } from '../../data/salonCatalog';
+import { getSourceCriticismForWork } from '../../data/sourceCriticism';
 import {
   getWorkVisualMedia,
   type WorkVisualMedia,
@@ -42,6 +43,7 @@ import { CuratorCalibratorPanel } from './CuratorCalibratorPanel';
 import { FormMapTimeline } from './FormMapTimeline';
 import { InterpretationLab } from './InterpretationLab';
 import { ResumePlaybackBanner } from './ResumePlaybackBanner';
+import { SourceCriticismCard } from './SourceCriticismCard';
 import { YoutubeEmbedStage } from './YoutubeEmbedStage';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import { RelatedVideosSection } from '../common/RelatedVideosSection';
@@ -321,6 +323,7 @@ export function PlayerView({
   const relatedVideos = getRelatedVideosForWork(work.id);
   const visualMedia = getWorkVisualMedia(work.id);
   const hungarianConnection = getHungarianConnectionForWork(work.id);
+  const sourceCriticism = getSourceCriticismForWork(work.id);
   const miniPlayerTitle = work.shortTitle || work.title;
   const miniPlayerSectionTitle =
     sectionSync.activeSection?.title ??
@@ -821,6 +824,19 @@ export function PlayerView({
                     </div>
                   )}
                 </article>
+              )}
+
+              {sourceCriticism && (
+                <SourceCriticismCard
+                  data={sourceCriticism}
+                  showLaymanLayer={state.showLaymanLayer}
+                  onOpenCitation={(citationId) =>
+                    openKnowledgeGraph({
+                      pillarTab: 'literature',
+                      entityId: citationId,
+                    })
+                  }
+                />
               )}
 
               {visualMedia && (

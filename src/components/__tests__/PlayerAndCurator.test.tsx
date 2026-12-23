@@ -1092,4 +1092,90 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       screen.queryByTestId('interpretation-proportion-chart'),
     ).not.toBeInTheDocument();
   });
+
+  it('Wave 23: megjeleníti a Forrás-, kézirat- és kiadástörténeti műhely kártyát mérföldkövekkel, közérthető réteggel és szakirodalmi ugrással', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+
+    // Open Bach Goldberg Variations (BWV 988) and switch to Kézirat és források tab
+    await openWorkCard(user, 'bach-bwv988');
+    await user.click(screen.getByTestId('player-tab-sources'));
+
+    const sourcesPanel = screen.getByTestId('player-tabpanel-sources');
+    const hungarianCard = within(sourcesPanel).getByTestId(
+      'player-hungarian-connection',
+    );
+    const sourceCriticism = within(sourcesPanel).getByTestId(
+      'player-source-criticism',
+    );
+    const visualShowcase = within(sourcesPanel).getByTestId(
+      'player-visual-showcase',
+    );
+
+    // Order in DOM: player-hungarian-connection -> player-source-criticism -> player-visual-showcase
+    expect(
+      hungarianCard.compareDocumentPosition(sourceCriticism) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      sourceCriticism.compareDocumentPosition(visualShowcase) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    // Autograph box, chronological milestones and interpretive crux
+    expect(
+      within(sourceCriticism).getByTestId('source-autograph-box'),
+    ).toHaveTextContent('1974');
+    expect(
+      within(sourceCriticism).getByTestId('source-autograph-box'),
+    ).toHaveTextContent('Balthasar Schmid');
+
+    const milestones = within(sourceCriticism).getAllByTestId(
+      'source-edition-milestone',
+    );
+    expect(milestones.length).toBeGreaterThanOrEqual(3);
+    expect(milestones[0]).toHaveTextContent('1741');
+    expect(milestones[1]).toHaveTextContent('1974');
+    expect(milestones[1]).toHaveTextContent('BWV 1087');
+
+    expect(
+      within(sourceCriticism).getByTestId('source-interpretive-crux'),
+    ).toHaveTextContent('al tempo di Giga');
+
+    // Layman takeaway starts hidden and reveals when toggling Közérthető magyarázat
+    expect(
+      within(sourceCriticism).queryByTestId('source-criticism-layman'),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByTestId('profile-menu-trigger'));
+    await user.click(screen.getByTestId('layman-layer-toggle'));
+    await user.keyboard('{Escape}');
+
+    expect(
+      within(sourceCriticism).getByTestId('source-criticism-layman'),
+    ).toHaveTextContent('14 addig ismeretlen');
+
+    // Clicking a verified citation chip jumps directly to KnowledgeGraphView -> Szakirodalom és források
+    const citationButtons = within(sourceCriticism).getAllByTestId(
+      'source-criticism-citation-btn',
+    );
+    expect(citationButtons.length).toBeGreaterThanOrEqual(2);
+    expect(citationButtons[0]).toHaveAttribute(
+      'data-citation-id',
+      'williams-2001',
+    );
+    await user.click(citationButtons[0]!);
+
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('pillar-tab-literature')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(
+      screen.getByTestId('knowledge-graph-view'),
+    ).toHaveTextContent('Bach: The Goldberg Variations');
+  });
 });
