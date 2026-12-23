@@ -1,8 +1,107 @@
 :root,
+[data-theme='dark-salon'] {
+  color-scheme: dark;
+
+  /* Core palette: Sötét szalon (dark-salon, default theme) */
+  --bg-canvas: #14100E;
+  --bg-surface: #1E1916;
+  --bg-surface-elevated: #28211D;
+  --bg-surface-muted: #2B241F;
+  --bg-surface-active: #362C25;
+
+  --text-primary: #F3ECDC;
+  --text-secondary: #D6C9B4;
+  --text-muted: #ADA08C;
+  --text-on-accent: #14100E;
+
+  --accent-burgundy: #CE6169;
+  --accent-burgundy-hover: #E07A81;
+  --accent-burgundy-soft: rgba(206, 97, 105, 0.19);
+
+  --accent-brass: #DCA847;
+  --accent-brass-hover: #E8BA62;
+  --accent-brass-soft: rgba(220, 168, 71, 0.16);
+  --brass-hairline: rgba(220, 168, 71, 0.28);
+
+  --border-subtle: #352C26;
+  --border-strong: #54463B;
+  --focus-ring: #DCA847;
+
+  --status-verified-bg: rgba(72, 149, 102, 0.22);
+  --status-verified-text: #A4E4BC;
+  --status-calibrated-bg: rgba(220, 168, 71, 0.22);
+  --status-calibrated-text: #F2CC7E;
+
+  --stage-frame-bg: #0C0908;
+  --stage-loading-overlay: rgba(12, 9, 8, 0.8);
+  --stage-loading-text: #F3ECDC;
+  --backdrop-overlay: rgba(9, 7, 6, 0.74);
+  --badge-on-accent-bg: rgba(243, 236, 220, 0.22);
+
+  --portrait-frame-bg: #28211D;
+  --portrait-frame-border: #725D48;
+  --portrait-fallback-bg: #322822;
+  --portrait-fallback-text: #DCA847;
+  --portrait-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+
+  --museum-frame-outer-border: #8C692B;
+  --museum-frame-inner-border: #DCA847;
+  --museum-frame-mat-bg: #261F1B;
+  --museum-frame-shadow: 0 10px 26px rgba(0, 0, 0, 0.56);
+
+  --cover-surface-bg: #0F0C0A;
+  --cover-vignette: linear-gradient(
+    180deg,
+    rgba(14, 11, 9, 0.22) 0%,
+    rgba(14, 11, 9, 0.34) 48%,
+    rgba(20, 16, 14, 0.92) 100%
+  );
+  --cover-pill-bg: rgba(16, 13, 11, 0.8);
+  --cover-pill-border: rgba(220, 168, 71, 0.44);
+  --cover-pill-text: #F7F1E3;
+  --cover-pill-listened-bg: rgba(22, 64, 41, 0.9);
+  --cover-pill-listened-border: rgba(164, 228, 188, 0.52);
+  --cover-pill-listened-text: #CCF5DB;
+
+  --shadow-card: 0 3px 14px rgba(0, 0, 0, 0.4);
+  --card-hover-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.56);
+  --shadow-cta: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-cta-hover: 0 6px 22px rgba(0, 0, 0, 0.6);
+
+  /* Sound Lab (5. Hanglabor) palette: dark obsidian + glowing teal, terracotta, amber, emerald */
+  --lab-surface: #1F1A17;
+  --lab-surface-alt: #2A231F;
+  --lab-svg-bg: #151210;
+  --lab-svg-grid: #3E3630;
+  --lab-teal: #2DD4BF;
+  --lab-teal-hover: #5EEAD4;
+  --lab-teal-soft: rgba(45, 212, 191, 0.16);
+  --lab-teal-depth: #0D9488;
+  --lab-terracotta: #F07B5B;
+  --lab-terracotta-hover: #F5967B;
+  --lab-terracotta-soft: rgba(240, 123, 91, 0.18);
+  --lab-terracotta-depth: #B84227;
+  --lab-amber: #F2B544;
+  --lab-amber-hover: #F6C76B;
+  --lab-amber-soft: rgba(242, 181, 68, 0.18);
+  --lab-amber-depth: #B5760D;
+  --lab-emerald: #4ADE80;
+  --lab-emerald-hover: #86EFAC;
+  --lab-emerald-soft: rgba(74, 222, 128, 0.16);
+  --lab-emerald-depth: #15803D;
+  --lab-on-accent: #14110F;
+  --lab-key-white: #EFE7D6;
+  --lab-key-white-active: #145E58;
+  --lab-key-black: #161210;
+  --lab-lens-fill: rgba(45, 212, 191, 0.22);
+  --lab-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 [data-theme='parchment'] {
   color-scheme: light;
 
-  /* Core palette: Pergamen (parchment) */
+  /* Core palette: Meleg pergamen (parchment) */
   --bg-canvas: #F7F2E7;
   --bg-surface: #FDFBF6;
   --bg-surface-elevated: #FFFFFF;
@@ -21,6 +120,7 @@
   --accent-brass: #8A5A19;
   --accent-brass-hover: #6F4712;
   --accent-brass-soft: rgba(138, 90, 25, 0.14);
+  --brass-hairline: rgba(138, 90, 25, 0.28);
 
   --border-subtle: #DED3BE;
   --border-strong: #C4B497;
@@ -43,7 +143,27 @@
   --portrait-fallback-text: #7A1C24;
   --portrait-shadow: 0 4px 14px rgba(35, 28, 22, 0.12);
 
+  --museum-frame-outer-border: #8A5A19;
+  --museum-frame-inner-border: #C49B54;
+  --museum-frame-mat-bg: #F4ECDD;
+  --museum-frame-shadow: 0 8px 22px rgba(35, 28, 22, 0.16);
+
+  --cover-surface-bg: #231C16;
+  --cover-vignette: linear-gradient(
+    180deg,
+    rgba(24, 19, 15, 0.18) 0%,
+    rgba(24, 19, 15, 0.3) 50%,
+    rgba(24, 19, 15, 0.88) 100%
+  );
+  --cover-pill-bg: rgba(24, 19, 15, 0.82);
+  --cover-pill-border: rgba(235, 206, 149, 0.46);
+  --cover-pill-text: #FDFBF6;
+  --cover-pill-listened-bg: rgba(23, 71, 44, 0.92);
+  --cover-pill-listened-border: rgba(190, 232, 205, 0.58);
+  --cover-pill-listened-text: #F2FBF5;
+
   --shadow-card: 0 2px 8px rgba(35, 28, 22, 0.06);
+  --card-hover-shadow: 0 12px 30px rgba(35, 28, 22, 0.14);
   --shadow-elevated: 0 10px 28px rgba(35, 28, 22, 0.12);
   --shadow-cta: 0 4px 14px rgba(122, 28, 36, 0.24);
   --shadow-cta-hover: 0 6px 20px rgba(94, 20, 27, 0.34);
@@ -77,108 +197,30 @@
   --lab-card-shadow: 0 6px 20px rgba(35, 28, 22, 0.08);
 }
 
-[data-theme='dark-salon'] {
-  color-scheme: dark;
-
-  /* Core palette: Esti szalon (dark-salon) */
-  --bg-canvas: #161210;
-  --bg-surface: #211B18;
-  --bg-surface-elevated: #2B231F;
-  --bg-surface-muted: #2E2621;
-  --bg-surface-active: #3A3029;
-
-  --text-primary: #F2EAD9;
-  --text-secondary: #D3C6B1;
-  --text-muted: #A99B86;
-  --text-on-accent: #161210;
-
-  --accent-burgundy: #C95B63;
-  --accent-burgundy-hover: #DE737B;
-  --accent-burgundy-soft: rgba(201, 91, 99, 0.18);
-
-  --accent-brass: #D9A441;
-  --accent-brass-hover: #E6B75C;
-  --accent-brass-soft: rgba(217, 164, 65, 0.16);
-
-  --border-subtle: #382F29;
-  --border-strong: #52453C;
-  --focus-ring: #D9A441;
-
-  --status-verified-bg: rgba(72, 149, 102, 0.2);
-  --status-verified-text: #9FE0B8;
-  --status-calibrated-bg: rgba(217, 164, 65, 0.2);
-  --status-calibrated-text: #F0C978;
-
-  --stage-frame-bg: #0D0A09;
-  --stage-loading-overlay: rgba(13, 10, 9, 0.78);
-  --stage-loading-text: #F2EAD9;
-  --backdrop-overlay: rgba(10, 8, 7, 0.72);
-  --badge-on-accent-bg: rgba(242, 234, 217, 0.22);
-
-  --portrait-frame-bg: #2B231F;
-  --portrait-frame-border: #6B5744;
-  --portrait-fallback-bg: #342A24;
-  --portrait-fallback-text: #D9A441;
-  --portrait-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.52);
-  --shadow-cta: 0 4px 16px rgba(0, 0, 0, 0.42);
-  --shadow-cta-hover: 0 6px 22px rgba(0, 0, 0, 0.56);
-
-  /* Sound Lab (5. Hanglabor) palette: dark slate + glowing teal, terracotta, amber, emerald */
-  --lab-surface: #211C19;
-  --lab-surface-alt: #2C2521;
-  --lab-svg-bg: #171412;
-  --lab-svg-grid: #3F3731;
-  --lab-teal: #2DD4BF;
-  --lab-teal-hover: #5EEAD4;
-  --lab-teal-soft: rgba(45, 212, 191, 0.16);
-  --lab-teal-depth: #0D9488;
-  --lab-terracotta: #F07B5B;
-  --lab-terracotta-hover: #F5967B;
-  --lab-terracotta-soft: rgba(240, 123, 91, 0.18);
-  --lab-terracotta-depth: #B84227;
-  --lab-amber: #F2B544;
-  --lab-amber-hover: #F6C76B;
-  --lab-amber-soft: rgba(242, 181, 68, 0.18);
-  --lab-amber-depth: #B5760D;
-  --lab-emerald: #4ADE80;
-  --lab-emerald-hover: #86EFAC;
-  --lab-emerald-soft: rgba(74, 222, 128, 0.16);
-  --lab-emerald-depth: #15803D;
-  --lab-on-accent: #14110F;
-  --lab-key-white: #EFE7D6;
-  --lab-key-white-active: #145E58;
-  --lab-key-black: #161210;
-  --lab-lens-fill: rgba(45, 212, 191, 0.22);
-  --lab-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
 :root {
   /* Theme preview swatches */
   --swatch-parchment: #F7F2E7;
-  --swatch-dark-salon: #161210;
+  --swatch-dark-salon: #14100E;
 
   /* Ergonomics and accessibility */
   --tap-target-min: 44px;
 
-  /* Typography scale */
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Modern editorial typography scale */
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-essay: 1.125rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 1.875rem;
-  --text-3xl: 2.375rem;
+  --text-essay: 1.1875rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
 
-  --leading-tight: 1.25;
-  --leading-normal: 1.55;
+  --leading-tight: 1.22;
+  --leading-normal: 1.56;
   --leading-essay: 1.72;
 
   /* Layout and spacing */

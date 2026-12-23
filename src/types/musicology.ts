@@ -6,7 +6,10 @@ export type GenreId =
   | 'zongoraszonata'
   | 'zenekari-mu'
   | 'versenymu'
-  | 'kamarazene';
+  | 'kamarazene'
+  | 'opera'
+  | 'oratorium'
+  | 'zongoramu';
 
 export type TimingSource =
   | 'youtube-chapters'
@@ -48,14 +51,14 @@ export interface ComposerProfile {
   readonly fullName: string;
   readonly shortName: string;
   readonly birthYear: number;
-  readonly deathYear: number;
+  readonly deathYear?: number;
   readonly era: EraId;
   readonly portraitSummary: string;
   readonly laymanSummary: string;
   readonly stylisticHallmarks: readonly string[];
   readonly portrait?: PortraitMedia;
   readonly birthDateAndPlace: string;
-  readonly deathDateAndPlace: string;
+  readonly deathDateAndPlace?: string;
   readonly nationalityOrOrigin: string;
   readonly majorCenters: readonly string[];
   readonly biographyNarrative: string;
@@ -71,13 +74,20 @@ export interface ComposerProfile {
 export interface PerformerProfile {
   readonly id: string;
   readonly name: string;
-  readonly role: 'orgonaművész' | 'karmester' | 'zongoraművész';
+  readonly role:
+    | 'orgonaművész'
+    | 'karmester'
+    | 'zongoraművész'
+    | 'tenor'
+    | 'hegedűművész'
+    | 'együttes';
   readonly activeTradition: string;
   readonly artisticProfile: string;
   readonly laymanProfile: string;
   readonly portrait?: PortraitMedia;
-  readonly birthYear: number;
+  readonly birthYear?: number;
   readonly deathYear?: number;
+  readonly foundingYear?: number;
   readonly nationalityOrOrigin: string;
   readonly careerHighlights: readonly string[];
   readonly wikipediaUrl: string;

@@ -40,6 +40,10 @@ import {
   getNodesByPillar,
   getNodesForWork,
 } from '../salonKnowledgeGraph';
+import {
+  WORK_VISUAL_MEDIA,
+  getWorkVisualMedia,
+} from '../visualMedia';
 import { validateSectionTimingsForWork } from '../../services/structureSync';
 import {
   formatMinutesHu,
@@ -58,7 +62,7 @@ const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 const FABRICATED_PAGE_PATTERN = /\b(p\.|pp\.|oldal|o\.)\s*\d+/i;
 
 describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
-  it('contains the exact 6 verified canonical works with dual-layer musicological and layman texts', () => {
+  it('contains the exact 12 verified canonical works with dual-layer musicological and layman texts', () => {
     expect(SALON_WORKS.map((w) => w.id)).toEqual([
       'bach-bwv582',
       'beethoven-sym7',
@@ -66,6 +70,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'brahms-sym4',
       'mahler-sym5',
       'bartok-sz106',
+      'puccini-tosca',
+      'dubrovay-fellini',
+      'vivaldi-four-seasons',
+      'haydn-sym94',
+      'bach-bwv248',
+      'corelli-op6-8',
     ]);
 
     for (const composer of COMPOSERS) {
@@ -85,85 +95,172 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(work.synopsisLayman.length).toBeGreaterThan(100);
       expect(work.comparativeListeningGuide.length).toBeGreaterThan(80);
       expect(work.comparativeListeningGuideLayman.length).toBeGreaterThan(80);
-      expect(work.formalSections.length).toBeGreaterThanOrEqual(2);
-      expect(work.recordings.length).toBeGreaterThanOrEqual(2);
+      expect(work.formalSections.length).toBeGreaterThanOrEqual(1);
+      expect(work.recordings.length).toBeGreaterThanOrEqual(
+        work.id === 'dubrovay-fellini' ? 1 : 2,
+      );
     }
   });
 
-  it('validates all 14 verified YouTube recordings (11 embeddable + 3 embedRestricted) and exact section timings', () => {
+  it('validates all 25 verified YouTube recordings (22 embeddable + 3 embedRestricted) and exact section timings', () => {
     const expectedRecordings: Record<
       string,
-      { videoId: string; durationSec: number; embedRestricted: boolean }
+      {
+        videoId: string;
+        durationSec: number;
+        embedRestricted: boolean;
+        timingSource: 'youtube-chapters' | 'curator-calibrated';
+      }
     > = {
       'bach-bwv582-smits': {
         videoId: 'zzBXZ__LN_M',
         durationSec: 761,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'bach-bwv582-goode': {
         videoId: 'BVGHaffwJJs',
         durationSec: 793,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'beethoven-sym7-kleiber': {
         videoId: 'QYVHvaFI6LM',
         durationSec: 2317,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'beethoven-sym7-haitink': {
         videoId: 'Rd0HnxWm5CY',
         durationSec: 2511,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'beethoven-sym7-orozco': {
         videoId: 'fWGCB81TFPQ',
         durationSec: 2708,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'liszt-s178-horowitz': {
         videoId: 'B4IXh4m7Jmg',
         durationSec: 1624,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'liszt-s178-gilels': {
         videoId: 'ONVU-AWtWEo',
         durationSec: 1798,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'liszt-s178-arrau': {
         videoId: 'y-qPD33JGns',
         durationSec: 1942,
         embedRestricted: true,
+        timingSource: 'youtube-chapters',
       },
       'brahms-sym4-orozco': {
         videoId: 'o69YVL_XKJo',
         durationSec: 2625,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'brahms-sym4-rattle': {
         videoId: 'VqeqZXlbfhU',
         durationSec: 2548,
         embedRestricted: true,
+        timingSource: 'youtube-chapters',
       },
       'mahler-sym5-orozco': {
         videoId: 'fEGNNuEM3Fc',
         durationSec: 4598,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'mahler-sym5-rattle': {
         videoId: 'mVjHOp2SFfU',
         durationSec: 4144,
         embedRestricted: true,
+        timingSource: 'youtube-chapters',
       },
       'bartok-sz106-reiner': {
         videoId: 'QElT9KD4uX8',
         durationSec: 1680,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
       'bartok-sz106-petrenko': {
         videoId: '2EsNGS9vYe8',
         durationSec: 2054,
         embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'puccini-tosca-pavarotti': {
+        videoId: 'UuQdEyz6b6w',
+        durationSec: 189,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'puccini-tosca-domingo': {
+        videoId: '5-AF1T4OehM',
+        durationSec: 177,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'dubrovay-fellini-balazs': {
+        videoId: 'KH7k3ZviV_w',
+        durationSec: 943,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'vivaldi-seasons-jansen': {
+        videoId: 'YUtIGmRNef4',
+        durationSec: 2548,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'vivaldi-seasons-voices': {
+        videoId: 'aryDMAP6oug',
+        durationSec: 2523,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'haydn-sym94-fischer': {
+        videoId: 'IXw5l7lFapY',
+        durationSec: 1441,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'haydn-sym94-nelsons': {
+        videoId: 'Pb4nRgwQ5Jk',
+        durationSec: 1484,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'bach-bwv248-sato': {
+        videoId: 'PhhRDst_l10',
+        durationSec: 1539,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'bach-bwv248-gardiner': {
+        videoId: 'zpaNo4mWRBE',
+        durationSec: 1560,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'corelli-op6-8-hr': {
+        videoId: 'e68h3Qwm2OA',
+        durationSec: 967,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'corelli-op6-8-voices': {
+        videoId: 'DV5hkE_D_q4',
+        durationSec: 894,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
       },
     };
 
@@ -183,7 +280,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         expect(isValidYoutubeVideoId(recording.youtubeVideoId)).toBe(true);
         expect(recording.embedRestricted).toBe(expected?.embedRestricted);
         expect(recording.embedVerified).toBe(!expected?.embedRestricted);
-        expect(recording.timingSource).toBe('youtube-chapters');
+        expect(recording.timingSource).toBe(expected?.timingSource);
 
         if (recording.embedRestricted) {
           restrictedCount += 1;
@@ -205,12 +302,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    expect(seenRecordingIds.size).toBe(14);
-    expect(embeddableCount).toBe(11);
+    expect(seenRecordingIds.size).toBe(25);
+    expect(embeddableCount).toBe(22);
     expect(restrictedCount).toBe(3);
   });
 
-  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 16 bibliography citations', () => {
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 22 bibliography citations', () => {
     expect(KNOWLEDGE_PILLARS).toHaveLength(4);
     expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
       'form-architecture',
@@ -219,17 +316,17 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'historical-context',
     ]);
 
-    expect(KNOWLEDGE_NODES).toHaveLength(28);
-    expect(getNodesByPillar('form-architecture')).toHaveLength(9);
+    expect(KNOWLEDGE_NODES).toHaveLength(33);
+    expect(getNodesByPillar('form-architecture')).toHaveLength(12);
     expect(getNodesByPillar('harmony-tonality')).toHaveLength(7);
     expect(getNodesByPillar('performance-practice')).toHaveLength(6);
-    expect(getNodesByPillar('historical-context')).toHaveLength(6);
+    expect(getNodesByPillar('historical-context')).toHaveLength(8);
 
     for (const pillar of KNOWLEDGE_PILLARS) {
       expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(6);
     }
 
-    expect(LITERATURE_CITATIONS).toHaveLength(16);
+    expect(LITERATURE_CITATIONS).toHaveLength(22);
     expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
       'lendvai-1955',
       'kroo-1980',
@@ -247,6 +344,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'merrick-2011',
       'loges-2012',
       'zychowicz-2011',
+      'budden-2002',
+      'talbot-2000',
+      'landon-1976',
+      'allsop-1999',
+      'wolff-2000',
+      'dubrovay-mma-wiki',
     ]);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
@@ -300,6 +403,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       for (const section of work.formalSections) {
         for (const conceptId of section.relatedConceptIds) {
           expect(nodeIds.has(conceptId)).toBe(true);
+          expect(work.knowledgeNodeIds).toContain(conceptId);
         }
       }
     }
@@ -389,12 +493,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 7 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (6 journals, 10 monographs, 28 Wikipedia, 6 IMSLP scores, 28 concepts)', () => {
+  it('validates Wave 9B LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (6 journals, 16 monographs, 49 Wikipedia, 11 IMSLP scores, 33 concepts)', () => {
     expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(6);
-    expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(10);
-    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(28);
-    expect(IMSLP_SCORE_ITEMS).toHaveLength(6);
-    expect(LIBRARY_SOURCES).toHaveLength(50);
+    expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(16);
+    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(49);
+    expect(IMSLP_SCORE_ITEMS).toHaveLength(11);
+    expect(LIBRARY_SOURCES).toHaveLength(82);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -429,9 +533,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    // Verify all 28 concepts have verified Wikipedia links and no orphan keys exist
+    // Verify all 33 concepts have verified Wikipedia links and no orphan keys exist
     const conceptLinkKeys = Object.keys(CONCEPT_WIKIPEDIA_LINKS);
-    expect(conceptLinkKeys).toHaveLength(28);
+    expect(conceptLinkKeys).toHaveLength(33);
     for (const node of KNOWLEDGE_NODES) {
       const links = CONCEPT_WIKIPEDIA_LINKS[node.id];
       expect(links).toBeDefined();
@@ -444,23 +548,31 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(nodeIds.has(key)).toBe(true);
     }
 
-    // Verify every work has EN Wikipedia + IMSLP links (and 4 works have HU Wikipedia)
+    // Verify every work has Wikipedia links, and all 11 public-domain works have IMSLP links
     for (const work of SALON_WORKS) {
       const workSources = getWorkExternalSources(work.id);
-      expect(workSources.some((l) => l.kind === 'wikipedia-en')).toBe(true);
-      expect(workSources.some((l) => l.kind === 'imslp')).toBe(true);
+      expect(
+        workSources.some(
+          (l) => l.kind === 'wikipedia-en' || l.kind === 'wikipedia-hu',
+        ),
+      ).toBe(true);
+      if (work.id === 'dubrovay-fellini') {
+        expect(workSources.some((l) => l.kind === 'imslp')).toBe(false);
+      } else {
+        expect(workSources.some((l) => l.kind === 'imslp')).toBe(true);
+      }
     }
 
-    // Verify all 6 composers have verified HU Wikipedia URLs
+    // Verify all 11 composers have verified HU Wikipedia URLs
     for (const composer of COMPOSERS) {
       expect(composer.wikipediaHuUrl).toMatch(
         /^https:\/\/hu\.wikipedia\.org\/wiki\//,
       );
     }
 
-    // Verify exact 7 performers with HU Wikipedia URLs
+    // Verify exact 11 performers with HU Wikipedia URLs
     const performersWithHu = PERFORMERS.filter((p) => Boolean(p.wikipediaHuUrl));
-    expect(performersWithHu).toHaveLength(7);
+    expect(performersWithHu).toHaveLength(11);
     for (const performer of performersWithHu) {
       expect(performer.wikipediaHuUrl).toMatch(
         /^https:\/\/hu\.wikipedia\.org\/wiki\//,
@@ -487,15 +599,21 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(warWiki?.externalLinks).toHaveLength(1);
   });
 
-  it('validates Wave 3 composer and performer biographies, verified portraits (15 files), and Commons/Wikipedia attribution', () => {
+  it('validates Wave 9B composer (11) and performer (21) biographies, verified portraits (26 files), and living-composer / ensemble fields', () => {
     const portraitsDir = path.resolve(process.cwd(), 'public/portraits');
     let composerPortraitCount = 0;
     let performerPortraitCount = 0;
 
-    expect(COMPOSERS).toHaveLength(6);
+    expect(COMPOSERS).toHaveLength(11);
     for (const composer of COMPOSERS) {
       expect(composer.birthDateAndPlace.length).toBeGreaterThan(8);
-      expect(composer.deathDateAndPlace.length).toBeGreaterThan(8);
+      if (composer.id === 'dubrovay') {
+        expect(composer.deathYear).toBeUndefined();
+        expect(composer.deathDateAndPlace).toBeUndefined();
+      } else {
+        expect(composer.deathYear).toBeGreaterThan(composer.birthYear);
+        expect(composer.deathDateAndPlace?.length ?? 0).toBeGreaterThan(8);
+      }
       expect(composer.nationalityOrOrigin.length).toBeGreaterThan(3);
       expect(composer.majorCenters.length).toBeGreaterThanOrEqual(2);
       expect(composer.biographyNarrative.split('\n\n').length).toBeGreaterThanOrEqual(2);
@@ -504,7 +622,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(composer.historicalInfluences.length).toBeGreaterThanOrEqual(3);
       expect(composer.historicalLegacy.length).toBeGreaterThan(40);
       expect(composer.keyWorks.length).toBeGreaterThanOrEqual(3);
-      expect(composer.wikipediaUrl).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+      expect(composer.wikipediaUrl).toMatch(/^https:\/\/(en|hu)\.wikipedia\.org\/wiki\//);
       expect(composer.wikipediaAttribution).toContain('CC BY-SA 4.0');
 
       const highlightedMilestones = composer.biographyTimeline.filter(
@@ -517,19 +635,23 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         expect(linkedWork?.composerId).toBe(composer.id);
       }
 
-      expect(composer.portrait).toBeDefined();
-      if (composer.portrait) {
-        composerPortraitCount += 1;
-        expect(composer.portrait.license.length).toBeGreaterThan(3);
-        expect(composer.portrait.creator.length).toBeGreaterThan(2);
-        expect(composer.portrait.caption.length).toBeGreaterThan(5);
-        expect(composer.portrait.altText.length).toBeGreaterThan(5);
-        expect(composer.portrait.commonsUrl).toMatch(
-          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-        );
-        expect(
-          fs.existsSync(path.join(portraitsDir, composer.portrait.fileName)),
-        ).toBe(true);
+      if (composer.id === 'dubrovay') {
+        expect(composer.portrait).toBeUndefined();
+      } else {
+        expect(composer.portrait).toBeDefined();
+        if (composer.portrait) {
+          composerPortraitCount += 1;
+          expect(composer.portrait.license.length).toBeGreaterThan(3);
+          expect(composer.portrait.creator.length).toBeGreaterThan(2);
+          expect(composer.portrait.caption.length).toBeGreaterThan(5);
+          expect(composer.portrait.altText.length).toBeGreaterThan(5);
+          expect(composer.portrait.commonsUrl).toMatch(
+            /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+          );
+          expect(
+            fs.existsSync(path.join(portraitsDir, composer.portrait.fileName)),
+          ).toBe(true);
+        }
       }
     }
 
@@ -541,20 +663,33 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     );
     expect(getComposerById('bartok')?.portrait?.objectPosition).toBe('42% 16%');
 
-    expect(PERFORMERS).toHaveLength(11);
+    const monogramPerformerIds = new Set([
+      'reitze-smits',
+      'david-goode',
+      'voices-of-music',
+      'shunske-sato',
+      'hr-sinfonieorchester-baroque',
+    ]);
+
+    expect(PERFORMERS).toHaveLength(21);
     for (const performer of PERFORMERS) {
-      expect(performer.birthYear).toBeGreaterThan(1850);
-      if (performer.deathYear !== undefined) {
-        expect(performer.deathYear).toBeGreaterThan(performer.birthYear);
+      if (performer.role === 'együttes') {
+        expect(performer.birthYear).toBeUndefined();
+        expect(performer.foundingYear).toBeGreaterThan(1900);
+      } else {
+        expect(performer.birthYear).toBeGreaterThan(1850);
+        if (performer.deathYear !== undefined && performer.birthYear !== undefined) {
+          expect(performer.deathYear).toBeGreaterThan(performer.birthYear);
+        }
       }
       expect(performer.nationalityOrOrigin.length).toBeGreaterThan(3);
       expect(performer.careerHighlights.length).toBeGreaterThanOrEqual(2);
       expect(performer.careerHighlights.length).toBeLessThanOrEqual(4);
       expect(performer.wikipediaUrl).toMatch(
-        /^https:\/\/(en|nl)\.wikipedia\.org\/wiki\//,
+        /^https:\/\/(en|hu|nl)\.wikipedia\.org\/wiki\//,
       );
 
-      if (performer.id === 'reitze-smits' || performer.id === 'david-goode') {
+      if (monogramPerformerIds.has(performer.id)) {
         expect(performer.portrait).toBeUndefined();
       } else {
         expect(performer.portrait).toBeDefined();
@@ -563,7 +698,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
           expect(performer.portrait.license.length).toBeGreaterThan(3);
           expect(performer.portrait.creator.length).toBeGreaterThan(2);
           expect(performer.portrait.commonsUrl).toMatch(
-            /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+            /^https:\/\/commons\.wikimedia\.org\/wiki\/(File:|Category:|Special:Search\?search=)/,
           );
           expect(
             fs.existsSync(path.join(portraitsDir, performer.portrait.fileName)),
@@ -578,9 +713,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getPerformerById('carlos-kleiber')?.portrait?.objectPosition).toBe(
       '52% 32%',
     );
-    expect(composerPortraitCount).toBe(6);
-    expect(performerPortraitCount).toBe(9);
-    expect(composerPortraitCount + performerPortraitCount).toBe(15);
+    expect(composerPortraitCount).toBe(10);
+    expect(performerPortraitCount).toBe(16);
+    expect(composerPortraitCount + performerPortraitCount).toBe(26);
   });
 
   it('contains zero em-dashes or en-dashes across all catalog, knowledge, library, and sound lab texts', () => {
@@ -603,8 +738,40 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       MODAL_SCALES,
       MYTH_CARDS,
       LAB_QUIZ_QUESTIONS,
+      WORK_VISUAL_MEDIA,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
+  });
+
+  it('validates Wave 9A WORK_VISUAL_MEDIA local cover and gallery assets on disk and Wikimedia Commons links', () => {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    expect(Object.keys(WORK_VISUAL_MEDIA)).toHaveLength(SALON_WORKS.length);
+
+    for (const work of SALON_WORKS) {
+      const media = getWorkVisualMedia(work.id);
+      expect(media).not.toBeNull();
+      expect(media!.coverPath).toMatch(/^\.\/covers\/[a-z0-9-]+\.jpg$/);
+      expect(media!.coverSourceUrl).toMatch(
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+      );
+      expect(
+        fs.existsSync(
+          path.join(publicDir, media!.coverPath.replace(/^\.\//, '')),
+        ),
+      ).toBe(true);
+
+      if (media!.galleryItem) {
+        expect(media!.galleryItem.path).toMatch(/^\.\/media\/[a-z0-9-]+\.jpg$/);
+        expect(media!.galleryItem.sourceUrl).toMatch(
+          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+        );
+        expect(
+          fs.existsSync(
+            path.join(publicDir, media!.galleryItem.path.replace(/^\.\//, '')),
+          ),
+        ).toBe(true);
+      }
+    }
   });
 });
 

@@ -148,7 +148,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         version: 1,
         displayName: 'Kovács Mária',
         photoURL: 'https://lh3.googleusercontent.com/a/maria-avatar',
-        theme: 'dark-salon',
+        theme: 'parchment',
         showLaymanLayer: true,
         listenedWorkIds: ['mahler-sym5'],
         listenedRecordingIds: ['mahler-sym5-orozco'],
@@ -211,7 +211,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       // Display preferences from cloud applied across devices
       expect(screen.getByTestId('app-shell')).toHaveAttribute(
         'data-theme',
-        'dark-salon',
+        'parchment',
       );
       expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
         'aria-pressed',
@@ -256,7 +256,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       await user.click(screen.getByTestId('theme-toggle'));
       expect(screen.getByTestId('app-shell')).toHaveAttribute(
         'data-theme',
-        'parchment',
+        'dark-salon',
       );
 
       await user.click(screen.getByTestId('settings-toggle-btn'));

@@ -2,10 +2,13 @@ import { ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { PortraitMedia } from '../../types/musicology';
 
+export type PortraitAvatarVariant = 'circle' | 'museum';
+
 export interface PortraitAvatarProps {
   readonly name: string;
   readonly portrait?: PortraitMedia;
   readonly size: 'sm' | 'md' | 'lg';
+  readonly variant?: PortraitAvatarVariant;
   readonly showCaption?: boolean;
   readonly className?: string;
 }
@@ -43,6 +46,7 @@ export function PortraitAvatar({
   name,
   portrait,
   size,
+  variant = 'circle',
   showCaption = false,
   className = '',
 }: PortraitAvatarProps) {
@@ -56,42 +60,51 @@ export function PortraitAvatar({
     portrait && portrait.fileName && failedFileName !== portrait.fileName,
   );
   const monogram = getPortraitMonogram(name);
+  const variantClass = `portrait-avatar--${variant}`;
 
-  const mediaFrame = hasValidImage && portrait ? (
-    <span
-      className={`portrait-avatar portrait-avatar--${size} ${!showCaption ? className : ''}`.trim()}
-      data-testid={`portrait-avatar-${size}`}
-    >
-      <img
-        src={buildPortraitSrc(portrait.fileName)}
-        alt={portrait.altText}
-        className="portrait-avatar__img"
-        loading="lazy"
-        decoding="async"
-        style={{ objectPosition: portrait.objectPosition ?? 'center 18%' }}
-        onError={() => setFailedFileName(portrait.fileName)}
-      />
-    </span>
-  ) : (
-    <span
-      data-testid="portrait-fallback"
-      role="img"
-      aria-label={`${name} monogram portré`}
-      className={`portrait-avatar portrait-avatar--${size} portrait-avatar--fallback ${!showCaption ? className : ''}`.trim()}
-    >
-      <span className="portrait-avatar__monogram" aria-hidden="true">
-        {monogram}
+  const mediaFrame =
+    hasValidImage && portrait ? (
+      <span
+        className={`portrait-avatar portrait-avatar--${size} ${variantClass} ${!showCaption ? className : ''}`.trim()}
+        data-testid={`portrait-avatar-${size}`}
+        data-variant={variant}
+      >
+        <img
+          src={buildPortraitSrc(portrait.fileName)}
+          alt={portrait.altText}
+          className="portrait-avatar__img"
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: portrait.objectPosition ?? 'center 18%' }}
+          onError={() => setFailedFileName(portrait.fileName)}
+        />
       </span>
-    </span>
-  );
+    ) : (
+      <span
+        data-testid="portrait-fallback"
+        data-variant={variant}
+        role="img"
+        aria-label={`${name} monogram portré`}
+        className={`portrait-avatar portrait-avatar--${size} ${variantClass} portrait-avatar--fallback ${!showCaption ? className : ''}`.trim()}
+      >
+        <span className="portrait-avatar__monogram" aria-hidden="true">
+          {monogram}
+        </span>
+      </span>
+    );
 
-  if (size === 'lg' && showCaption) {
+  if ((size === 'lg' || variant === 'museum') && showCaption) {
     return (
       <figure
         data-testid="portrait-gallery-figure"
-        className={`portrait-gallery-figure${!hasValidImage ? ' portrait-gallery-figure--fallback' : ''} ${className}`.trim()}
+        data-variant={variant}
+        className={`portrait-gallery-figure portrait-gallery-figure--${variant}${!hasValidImage ? ' portrait-gallery-figure--fallback' : ''} ${className}`.trim()}
       >
-        <div className="portrait-gallery-figure__frame">{mediaFrame}</div>
+        <div
+          className={`portrait-gallery-figure__frame portrait-gallery-figure__frame--${variant}`}
+        >
+          {mediaFrame}
+        </div>
         <figcaption className="portrait-gallery-figure__caption">
           {portrait ? (
             <>

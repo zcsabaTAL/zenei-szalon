@@ -157,6 +157,18 @@ export const CITATION_SOURCE_LINKS: Readonly<
   'hamburger-1986': [getCitationWorldCatLink('hamburger-1986')],
   'walker-1989': [getCitationWorldCatLink('walker-1989')],
   'adorno-1960': [getCitationWorldCatLink('adorno-1960')],
+  'budden-2002': [getCitationWorldCatLink('budden-2002')],
+  'talbot-2000': [getCitationWorldCatLink('talbot-2000')],
+  'landon-1976': [getCitationWorldCatLink('landon-1976')],
+  'allsop-1999': [getCitationWorldCatLink('allsop-1999')],
+  'wolff-2000': [getCitationWorldCatLink('wolff-2000')],
+  'dubrovay-mma-wiki': [
+    {
+      label: 'Dubrovay László (Magyar Wikipédia)',
+      url: 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3',
+      kind: 'wikipedia-hu',
+    },
+  ],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -198,7 +210,7 @@ export const MONOGRAPH_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
   }));
 
 export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
-  // 6 Composers (EN + HU)
+  // 11 Composers (EN + HU)
   {
     id: 'wiki-composer-bach',
     shelf: 'wikipedia',
@@ -221,8 +233,12 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'bach',
-    relatedWorkIds: ['bach-bwv582'],
-    relatedConceptIds: ['node-passacaglia-ostinato', 'node-fugue-architecture'],
+    relatedWorkIds: ['bach-bwv582', 'bach-bwv248'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-fugue-architecture',
+      'node-oratorio-parody-chorale',
+    ],
   },
   {
     id: 'wiki-composer-beethoven',
@@ -887,6 +903,489 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['bartok-sz106'],
     relatedConceptIds: ['node-antiphonal-spatial-orchestra'],
   },
+  // Wave 9B: 5 New Composers
+  {
+    id: 'wiki-composer-corelli',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Arcangelo Corelli (1653 - 1713)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1653 - 1713',
+    summary:
+      'A bolognai és római hegedűiskola, a triószonáta és az op. 6-os concerto grosso kötet atyjának életrajza és zenetörténeti hatása.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Arcangelo_Corelli',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Arcangelo_Corelli',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'corelli',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  {
+    id: 'wiki-composer-vivaldi',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Antonio Vivaldi (1678 - 1741)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1678 - 1741',
+    summary:
+      'A velencei „Vörös Pap” életútja, az Ospedale della Pietà műhelye, versenyművei, operái és 20. századi újrafelfedezése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Antonio_Vivaldi',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Antonio_Vivaldi',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'vivaldi',
+    relatedWorkIds: ['vivaldi-four-seasons'],
+    relatedConceptIds: ['node-baroque-ritornello-program-music'],
+  },
+  {
+    id: 'wiki-composer-haydn',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Joseph Haydn (1732 - 1809)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1732 - 1809',
+    summary:
+      'A szimfónia és a vonósnégyes atyjának pályája Kismartontól és Eszterházától (Fertőd) a diadalmas londoni hangversenyekig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Joseph_Haydn',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Joseph_Haydn',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'haydn',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: ['node-classical-surprise-variation', 'node-sonata-form-architecture'],
+  },
+  {
+    id: 'wiki-composer-puccini',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Giacomo Puccini (1858 - 1924)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1858 - 1924',
+    summary:
+      'A késő romantikus és verista olasz opera legnagyobb mesterének élete és színpadi remekművei a Bohémélettől a Toscán át a Turandotig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Giacomo_Puccini',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Giacomo_Puccini',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'puccini',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-composer-dubrovay',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Dubrovay László (szül. 1943)',
+    subtitle: 'Magyar nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1943',
+    summary:
+      'A Kossuth-díjas magyar zeneszerző budapesti és kölni tanulmányai, akusztikai felhang-kutatásai, díjai és műjegyzéke.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedComposerId: 'dubrovay',
+    relatedWorkIds: ['dubrovay-fellini'],
+    relatedConceptIds: ['node-liszt-academy-tradition'],
+  },
+  // Wave 9B: 6 New Works
+  {
+    id: 'wiki-work-puccini-tosca',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'G. Puccini: Tosca és az „E lucevan le stelle” ária',
+    subtitle: 'Magyar és angol enciklopédia-szócikkek (CC BY-SA 4.0)',
+    yearLabel: '1900',
+    summary:
+      'A Tosca cselekménye, 1900-as római ősbemutatója, történelmi háttere és a III. felvonás „E lucevan le stelle” áriájának elemzése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia (Tosca)',
+        url: 'https://hu.wikipedia.org/wiki/Tosca',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia (Tosca)',
+        url: 'https://en.wikipedia.org/wiki/Tosca',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Angol Wikipédia (E lucevan le stelle)',
+        url: 'https://en.wikipedia.org/wiki/E_lucevan_le_stelle',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'puccini',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy', 'node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-work-dubrovay-fellini',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Kortárs háttér',
+    title: 'Dubrovay László és Balázs János (Hommage à Fellini; Parafrázis)',
+    subtitle: 'Magyar nyelvű enciklopédia-források (CC BY-SA 4.0)',
+    yearLabel: '2000 / 2021',
+    summary:
+      'Háttérinformációk Dubrovay László kortárs magyar zongorastílusához és az MMA-hangversenyt megszólaltató Balázs János művészi pályájához.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia (Dubrovay László)',
+        url: 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Magyar Wikipédia (Balázs János)',
+        url: 'https://hu.wikipedia.org/wiki/Bal%C3%A1zs_J%C3%A1nos_(zongoram%C5%B1v%C3%A9sz,_1988)',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedComposerId: 'dubrovay',
+    relatedWorkIds: ['dubrovay-fellini'],
+    relatedConceptIds: ['node-liszt-academy-tradition', 'node-double-function-sonata'],
+  },
+  {
+    id: 'wiki-work-vivaldi-four-seasons',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'A. Vivaldi: A négy évszak (Le quattro stagioni), op. 8',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1725',
+    summary:
+      'A négy hegedűverseny (RV 269, 315, 293, 297) tételsora, a négy eredeti olasz szonett szövege és a hangszeres programzene története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_n%C3%A9gy_%C3%A9vszak_(Vivaldi)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'vivaldi',
+    relatedWorkIds: ['vivaldi-four-seasons'],
+    relatedConceptIds: ['node-baroque-ritornello-program-music', 'node-string-techniques'],
+  },
+  {
+    id: 'wiki-work-haydn-sym94',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'J. Haydn: 94. (G-dúr) „Üstdob-szimfónia”, Hob. I:94',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1791',
+    summary:
+      'Az 1791-es londoni szimfónia keletkezése, 1792-es ősbemutatója, a híres II. tétel üstdobütésének története és formai szerkezete.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Symphony_No._94_(Haydn)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'haydn',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: ['node-classical-surprise-variation', 'node-sonata-slow-intro'],
+  },
+  {
+    id: 'wiki-work-bach-bwv248',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'J. S. Bach: Karácsonyi oratórium, BWV 248',
+    subtitle: 'Angol műszócikk és magyar oratórium-háttér (CC BY-SA 4.0)',
+    yearLabel: '1734',
+    summary:
+      'A hat ünnepi kantáta 1734-35-ös lipcsei bemutatója, paródiaforrásai (BWV 213, 214) és az evangélikus oratórium műfajtörténete.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia (Christmas Oratorio)',
+        url: 'https://en.wikipedia.org/wiki/Christmas_Oratorio',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Magyar Wikipédia (Oratórium)',
+        url: 'https://hu.wikipedia.org/wiki/Orat%C3%B3rium',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedConceptIds: ['node-oratorio-parody-chorale', 'node-baroque-ritornello-program-music'],
+  },
+  {
+    id: 'wiki-work-corelli-op6-8',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'A. Corelli: g-moll „Karácsonyi concerto”, op. 6 Nr. 8',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1714',
+    summary:
+      'A „Fatto per la notte di Natale” concerto grosso története, tételsora és a záró G-dúr Pastorale ad libitum hagyománya.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Christmas_Concerto',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'corelli',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  // Wave 9B: 10 New Performers
+  {
+    id: 'wiki-performer-luciano-pavarotti',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Luciano Pavarotti (tenor)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1935 - 2007',
+    summary:
+      'A világhírű modenai olasz tenor operapályája, Puccini-szerepei és 1993-as Central Park-i koncertje.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Luciano_Pavarotti',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Luciano_Pavarotti',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'luciano-pavarotti',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-placido-domingo',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Plácido Domingo (tenor)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1941',
+    summary:
+      'A spanyol operaénekes és karmester több mint százötven operaszerepet átfogó pályája, köztük az 1976-os római Tosca-film.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Pl%C3%A1cido_Domingo',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Pl%C3%A1cido_Domingo',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'placido-domingo',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-balazs-janos',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Balázs János (zongoraművész)',
+    subtitle: 'Magyar nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1988',
+    summary:
+      'A Kossuth- és Liszt-díjas magyar zongoraművész pályája, a Cziffra Fesztivál és a budapesti Zeneakadémia parafrázis-hagyománya.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bal%C3%A1zs_J%C3%A1nos_(zongoram%C5%B1v%C3%A9sz,_1988)',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedPerformerId: 'balazs-janos',
+    relatedWorkIds: ['dubrovay-fellini'],
+    relatedConceptIds: ['node-liszt-academy-tradition'],
+  },
+  {
+    id: 'wiki-performer-janine-jansen',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Janine Jansen (hegedűművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1978',
+    summary:
+      'A holland hegedűművész nemzetközi szólistapályája, utrechti kamarazenei fesztiválja és Vivaldi-felvételei.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Janine_Jansen',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'janine-jansen',
+    relatedWorkIds: ['vivaldi-four-seasons'],
+    relatedConceptIds: ['node-baroque-ritornello-program-music'],
+  },
+  {
+    id: 'wiki-performer-voices-of-music',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'Voices of Music: historikus régizenei előadásmód',
+    subtitle: 'Angol nyelvű háttér-szócikk a korabeli hangszeres gyakorlatról (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2007',
+    summary:
+      'A bélhúros, barokk vonós és basso continuós historikus előadási gyakorlat (Historically Informed Performance) háttere a Voices of Music felvételeihez.',
+    externalLinks: [
+      {
+        label: 'Historikus előadásmód (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Historically_informed_performance',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'voices-of-music',
+    relatedWorkIds: ['vivaldi-four-seasons', 'corelli-op6-8'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale', 'node-baroque-ritornello-program-music'],
+  },
+  {
+    id: 'wiki-performer-adam-fischer',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Fischer Ádám (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1949',
+    summary:
+      'A Kossuth-díjas magyar karmester Haydn-összkiadása, a Danish Chamber Orchestra élén végzett munkája és nemzetközi operapályája.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Fischer_%C3%81d%C3%A1m',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/%C3%81d%C3%A1m_Fischer',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'adam-fischer',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: ['node-classical-surprise-variation', 'node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-andris-nelsons',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Andris Nelsons (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1978',
+    summary:
+      'A rigai születésű karmester bostoni (BSO), lipcsei (Gewandhausorchester) és luzerni fesztiválkoncertjei.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Andris_Nelsons',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'andris-nelsons',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-shunske-sato',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Shunske Sato (hegedűművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1984',
+    summary:
+      'A japán-holland historikus hegedűművész munkássága a Netherlands Bach Society (All of Bach) és a Concerto Köln élén.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Shunske_Sato',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'shunske-sato',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedConceptIds: ['node-oratorio-parody-chorale'],
+  },
+  {
+    id: 'wiki-performer-john-eliot-gardiner',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Sir John Eliot Gardiner (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1943',
+    summary:
+      'A Monteverdi Choir és az English Baroque Soloists alapítójának régizenei életműve és Bach-kantátazarándoklata.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/John_Eliot_Gardiner',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'john-eliot-gardiner',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedConceptIds: ['node-oratorio-parody-chorale'],
+  },
+  {
+    id: 'wiki-performer-hr-sinfonieorchester-baroque',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'hr-Sinfonieorchester (Frankfurt Radio Symphony)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1929',
+    summary:
+      'A Frankfurti Rádió Szimfonikus Zenekarának története, vezető karmesterei és szabadon hozzáférhető koncertarchívuma.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Frankfurt_Radio_Symphony',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'hr-sinfonieorchester-baroque',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -907,8 +1406,12 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'bach',
-    relatedWorkIds: ['bach-bwv582'],
-    relatedConceptIds: ['node-passacaglia-ostinato', 'node-fugue-architecture'],
+    relatedWorkIds: ['bach-bwv582', 'bach-bwv248'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-fugue-architecture',
+      'node-oratorio-parody-chorale',
+    ],
   },
   {
     id: 'imslp-beethoven-sym7',
@@ -1018,6 +1521,115 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
       'node-arch-form-bartok',
       'node-antiphonal-spatial-orchestra',
     ],
+  },
+  {
+    id: 'imslp-puccini-tosca',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'G. Puccini: Tosca, SC 69 (operapartitúra és zongorakivonat)',
+    subtitle: 'Petrucci Music Library (IMSLP / Ricordi partitúra és III. felvonás)',
+    yearLabel: '1900',
+    summary:
+      'Ricordi első kiadású operapartitúra és zongorakivonat a III. felvonás „E lucevan le stelle” áriájának és szólóklarinét-előjátékának követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Tosca%2C_SC_69_(Puccini%2C_Giacomo)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'puccini',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy', 'node-rubato-agogics'],
+  },
+  {
+    id: 'imslp-vivaldi-four-seasons',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'A. Vivaldi: A négy évszak (Le quattro stagioni), op. 8 Nr. 1-4',
+    subtitle: 'Petrucci Music Library (IMSLP / négy hegedűverseny és szonettek)',
+    yearLabel: '1725',
+    summary:
+      'Teljes partitúrák, szólóhegedű-szólamok és az eredeti 1725-ös szonettek a Tavasz, Nyár, Ősz és Tél tizenkét tételéhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Le_quattro_stagioni_(Vivaldi%2C_Antonio)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'vivaldi',
+    relatedWorkIds: ['vivaldi-four-seasons'],
+    relatedConceptIds: [
+      'node-baroque-ritornello-program-music',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'imslp-haydn-sym94',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'J. Haydn: 94. (G-dúr) „Üstdob-szimfónia”, Hob. I:94 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / teljes zenekari partitúra és szólamok)',
+    yearLabel: '1791',
+    summary:
+      'Zenekari partitúra és korabeli kiadások a négy tétel, a II. tétel híres üstdobütéses variációsorozata és a szonátarondó finálé elemzéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Symphony_No.94_in_G_major%2C_Hob.I%3A94_(Haydn%2C_Joseph)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'haydn',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: [
+      'node-classical-surprise-variation',
+      'node-sonata-slow-intro',
+    ],
+  },
+  {
+    id: 'imslp-bach-bwv248',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'J. S. Bach: Karácsonyi oratórium, BWV 248 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Bach-Gesellschaft összkiadás és zongorakivonat)',
+    yearLabel: '1734',
+    summary:
+      'A Karácsonyi oratórium teljes partitúrája és I. kantátájának kórus-, ária- és korálkottái a trombitás nyitókórus és szólótételek követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Weihnachtsoratorium%2C_BWV_248_(Bach%2C_Johann_Sebastian)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedConceptIds: [
+      'node-oratorio-parody-chorale',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
+  {
+    id: 'imslp-corelli-op6-8',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'A. Corelli: g-moll „Karácsonyi concerto”, op. 6 Nr. 8 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / concertino, ripieno és continuo partitúra)',
+    yearLabel: '1714',
+    summary:
+      'Amszterdami első kiadás és modern közreadások a concertino-ripieno párbeszéd és a záró G-dúr Pastorale kottából való tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: "https://imslp.org/wiki/Concerto_grosso_in_G_minor_'Fatto_per_la_Notte_di_Natale'%2C_Op.6_No.8_(Corelli%2C_Arcangelo)",
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'corelli',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
   },
 ];
 
@@ -1298,6 +1910,61 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia',
       url: 'https://en.wikipedia.org/wiki/Ethnomusicology',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-verismo-aria-dramaturgy': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Verizmus',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Verismo_(music)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-baroque-ritornello-program-music': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Ritornello',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-concerto-grosso-pastorale': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Concerto_grosso',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Concerto_grosso',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-oratorio-parody-chorale': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Orat%C3%B3rium',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Oratorio',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-classical-surprise-variation': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/Vari%C3%A1ci%C3%B3_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Variation_(music)',
       kind: 'wikipedia-en',
     },
   ],

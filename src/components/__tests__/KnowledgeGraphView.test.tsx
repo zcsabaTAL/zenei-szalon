@@ -41,7 +41,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(11);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -74,7 +74,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(11);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(21);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -82,8 +82,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(16);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(16);
+    expect(litCards).toHaveLength(22);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(22);
 
     // Turn off layman layer -> all layman callouts disappear
     await user.click(screen.getByTestId('layman-layer-toggle'));
@@ -184,7 +184,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(16);
+    expect(litCards).toHaveLength(22);
 
     expect(
       litCards.find(
@@ -420,7 +420,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(16);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(22);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -579,12 +579,16 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       within(detailPanel).getByTestId('composer-wikipedia-attribution'),
     ).toHaveTextContent('CC BY-SA 4.0');
 
-    // Timeline highlighted work jump button opens Bach BWV 582 in PlayerView
-    const timelineOpenBtn = within(detailPanel).getByTestId(
+    // Timeline highlighted work jump buttons open Bach BWV 582 and BWV 248 in PlayerView
+    const timelineOpenBtns = within(detailPanel).getAllByTestId(
       'timeline-open-work-btn',
     );
-    expect(timelineOpenBtn).toHaveAttribute('data-work-id', 'bach-bwv582');
-    await user.click(timelineOpenBtn);
+    expect(timelineOpenBtns).toHaveLength(2);
+    const bwv582TimelineBtn = timelineOpenBtns.find(
+      (btn) => btn.getAttribute('data-work-id') === 'bach-bwv582',
+    )!;
+    expect(bwv582TimelineBtn).toBeDefined();
+    await user.click(bwv582TimelineBtn);
     expect(screen.getByTestId('player-view')).toHaveTextContent(
       'c-moll passacaglia és fúga, BWV 582',
     );
@@ -714,10 +718,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 28 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 33 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('28');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(28);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('33');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(33);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -738,7 +742,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(28);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(33);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -748,11 +752,42 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     await user.click(screen.getByTestId('performer-role-filter-zongoramuvesz'));
     const pianistCards = screen.getAllByTestId('performer-card');
-    expect(pianistCards).toHaveLength(3);
+    expect(pianistCards).toHaveLength(4);
     expect(pianistCards[0]).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'Vladimir Horowitz',
     );
+
+    // New Wave 9B role filters: tenor (2), hegedűművész (2), együttes (2)
+    await user.click(screen.getByTestId('performer-role-filter-tenor'));
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    await user.click(screen.getByTestId('performer-role-filter-hegedumuvesz'));
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    await user.click(screen.getByTestId('performer-role-filter-egyuttes'));
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
+      'alapítva: 2007',
+    );
+
+    // Living composer Dubrovay László renders "szül. 1943" without undefined and shows monogram DL
+    await user.click(screen.getByTestId('pillar-tab-composers'));
+    const dubrovayCard = screen
+      .getAllByTestId('composer-card')
+      .find((card) => card.getAttribute('data-composer-id') === 'dubrovay')!;
+    expect(dubrovayCard).toHaveTextContent('szül. 1943');
+    expect(dubrovayCard).not.toHaveTextContent('undefined');
+    await user.click(dubrovayCard);
+    const dubrovayDetail = screen.getByTestId('composer-detail-panel');
+    expect(dubrovayDetail).toHaveTextContent('szül. 1943');
+    expect(dubrovayDetail).not.toHaveTextContent('undefined');
+    expect(dubrovayDetail).not.toHaveTextContent('Elhunyt');
+    expect(within(dubrovayDetail).getByTestId('portrait-fallback')).toHaveTextContent('DL');
+    expect(
+      within(dubrovayDetail).getByTestId('composer-wikipedia-hu-link'),
+    ).toHaveAttribute('href', 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3');
+    expect(
+      within(dubrovayDetail).queryByTestId('composer-wikipedia-link'),
+    ).not.toBeInTheDocument();
 
     // Literature pillar keeps backwards compatibility and provides direct jump to full LibraryView
     await user.click(screen.getByTestId('pillar-tab-literature'));
@@ -840,5 +875,51 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(
       within(performerPanel).getByTestId('performer-wikipedia-link'),
     ).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Fritz_Reiner');
+  });
+
+  it('Wave 9A: múzeumi keretes (variant="museum") portrét használ a Zeneszerzők és Előadók fő fejlécében, miközben a felső választósáv kör marad', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    // ComposersPillar: ribbon uses circle, detail panel hero uses museum
+    const composerRibbonAvatar = within(
+      screen.getAllByTestId('composer-card')[0]!,
+    ).getByTestId('portrait-avatar-sm');
+    expect(composerRibbonAvatar).toHaveAttribute('data-variant', 'circle');
+
+    const composerFigure = within(
+      screen.getByTestId('composer-detail-panel'),
+    ).getByTestId('portrait-gallery-figure');
+    expect(composerFigure).toHaveAttribute('data-variant', 'museum');
+    expect(
+      within(composerFigure).getByTestId('portrait-avatar-lg'),
+    ).toHaveAttribute('data-variant', 'museum');
+
+    // PerformersPillar: ribbon uses circle, detail panel hero uses museum (both fallback and image)
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+    const performerPanel = screen.getByTestId('performer-detail-panel');
+    const smitsFigure = within(performerPanel).getByTestId(
+      'portrait-gallery-figure',
+    );
+    expect(smitsFigure).toHaveAttribute('data-variant', 'museum');
+    expect(within(smitsFigure).getByTestId('portrait-fallback')).toHaveAttribute(
+      'data-variant',
+      'museum',
+    );
+
+    const kleiberCard = screen
+      .getAllByTestId('performer-card')
+      .find(
+        (card) => card.getAttribute('data-performer-id') === 'carlos-kleiber',
+      )!;
+    expect(
+      within(kleiberCard).getByTestId('portrait-avatar-sm'),
+    ).toHaveAttribute('data-variant', 'circle');
+    await user.click(kleiberCard);
+    expect(
+      within(performerPanel).getByTestId('portrait-avatar-lg'),
+    ).toHaveAttribute('data-variant', 'museum');
   });
 });

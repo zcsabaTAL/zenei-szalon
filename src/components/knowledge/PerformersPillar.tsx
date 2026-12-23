@@ -46,6 +46,21 @@ const PERFORMER_ROLE_FILTERS: readonly RoleFilterOption[] = [
     testId: 'performer-role-filter-orgonamuvesz',
     label: 'Orgonaművész',
   },
+  {
+    id: 'tenor',
+    testId: 'performer-role-filter-tenor',
+    label: 'Tenor',
+  },
+  {
+    id: 'hegedűművész',
+    testId: 'performer-role-filter-hegedumuvesz',
+    label: 'Hegedűművész',
+  },
+  {
+    id: 'együttes',
+    testId: 'performer-role-filter-egyuttes',
+    label: 'Együttes',
+  },
 ];
 
 export interface PerformersPillarProps {
@@ -74,8 +89,18 @@ function getRecordingsForPerformer(
   return items;
 }
 
-function formatPerformerYears(birthYear: number, deathYear?: number): string {
-  return deathYear ? `${birthYear} - ${deathYear}` : `${birthYear} -`;
+function formatPerformerYears(
+  performer: Pick<PerformerProfile, 'birthYear' | 'deathYear' | 'foundingYear'>,
+): string {
+  if (performer.birthYear !== undefined) {
+    return performer.deathYear
+      ? `${performer.birthYear} - ${performer.deathYear}`
+      : `szül. ${performer.birthYear}`;
+  }
+  if (performer.foundingYear !== undefined) {
+    return `alapítva: ${performer.foundingYear}`;
+  }
+  return 'Kamarazenei / szimfonikus együttes';
 }
 
 export function PerformersPillar({
@@ -218,6 +243,7 @@ export function PerformersPillar({
               name={activePerformer.name}
               portrait={activePerformer.portrait}
               size="lg"
+              variant="museum"
               showCaption
               className="knowledge-detail-hero__portrait"
             />
@@ -227,10 +253,7 @@ export function PerformersPillar({
                   {activePerformer.role}
                 </span>
                 <span className="salon-badge salon-badge--genre tabular-nums">
-                  {formatPerformerYears(
-                    activePerformer.birthYear,
-                    activePerformer.deathYear,
-                  )}
+                  {formatPerformerYears(activePerformer)}
                 </span>
               </div>
               <h3
@@ -249,12 +272,11 @@ export function PerformersPillar({
                   <dd>{activePerformer.nationalityOrOrigin}</dd>
                 </div>
                 <div className="knowledge-bio-facts__item">
-                  <dt>Életévek</dt>
+                  <dt>
+                    {activePerformer.role === 'együttes' ? 'Alapítás' : 'Életévek'}
+                  </dt>
                   <dd className="tabular-nums">
-                    {formatPerformerYears(
-                      activePerformer.birthYear,
-                      activePerformer.deathYear,
-                    )}
+                    {formatPerformerYears(activePerformer)}
                   </dd>
                 </div>
               </dl>
@@ -379,20 +401,24 @@ export function PerformersPillar({
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
             )}
-            <a
-              href={activePerformer.wikipediaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="performer-wikipedia-link"
-              className="knowledge-wiki-footer__link"
-            >
-              <span>
-                {activePerformer.wikipediaUrl.includes('nl.wikipedia.org')
-                  ? 'Holland Wikipédia'
-                  : 'Angol Wikipédia'}
-              </span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
+            {activePerformer.wikipediaUrl !== activePerformer.wikipediaHuUrl && (
+              <a
+                href={activePerformer.wikipediaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="performer-wikipedia-link"
+                className="knowledge-wiki-footer__link"
+              >
+                <span>
+                  {activePerformer.wikipediaUrl.includes('nl.wikipedia.org')
+                    ? 'Holland Wikipédia'
+                    : activePerformer.wikipediaUrl.includes('hu.wikipedia.org')
+                      ? 'Magyar Wikipédia'
+                      : 'Angol Wikipédia'}
+                </span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </footer>
       </article>

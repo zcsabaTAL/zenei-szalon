@@ -855,6 +855,10 @@
   }
 }
 
+.knowledge-detail-hero__portrait.portrait-gallery-figure--museum {
+  max-width: 180px;
+}
+
 .knowledge-detail-hero__meta {
   display: flex;
   flex-direction: column;

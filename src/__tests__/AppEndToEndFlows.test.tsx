@@ -153,7 +153,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     );
 
     expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
 
     // 1. Mark Bach BWV 582 as listened
     const bachCard = getWorkCard('bach-bwv582');
@@ -171,7 +171,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       within(bachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
 
-    // 2. Open advanced filters and filter by "Meg nem hallgatott" (unlistened) -> 5 remaining works
+    // 2. Open advanced filters and filter by "Meg nem hallgatott" (unlistened) -> 11 remaining works
     await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
     const statusFilter = screen.getByTestId(
       'filter-listened-status',
@@ -181,7 +181,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     ).toEqual(['Összes', 'Még nem hallgatott', 'Már meghallgatott']);
 
     await user.selectOptions(statusFilter, 'unlistened');
-    expect(screen.getAllByTestId('work-card')).toHaveLength(5);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(11);
     expect(
       screen
         .getAllByTestId('work-card')
@@ -207,7 +207,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
 
     await user.click(screen.getByTestId('filter-reset-btn'));
     expect(screen.queryByTestId('catalog-empty-state')).not.toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
     expect(statusFilter).toHaveValue('all');
     expect(searchInput).toHaveValue('');
 
@@ -408,7 +408,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       'true',
     );
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(11);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(21);
 
     // Switch to Literature pillar and verify EBSCO verified citations
     await user.click(screen.getByTestId('pillar-tab-literature'));
@@ -441,14 +441,14 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       within(reppCard!).getByTestId('literature-citation'),
     ).toHaveTextContent('Bruno H. Repp (1990)');
 
-    // Layman callouts hidden initially, theme is parchment
+    // Layman callouts hidden initially, default theme is dark-salon
     expect(screen.queryByTestId('layman-callout')).not.toBeInTheDocument();
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',
-      'parchment',
+      'dark-salon',
     );
 
-    // Enable layman layer and dark-salon theme (via ProfileMenu)
+    // Enable layman layer and switch dark-salon -> parchment (via ProfileMenu)
     await user.click(screen.getByTestId('layman-layer-toggle'));
     await user.click(screen.getByTestId('profile-menu-trigger'));
     await user.click(screen.getByTestId('theme-toggle'));
@@ -456,21 +456,30 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(screen.getAllByTestId('layman-callout').length).toBeGreaterThan(0);
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',
-      'dark-salon',
+      'parchment',
     );
 
-    // Simulate reload (unmount + remount) and verify dark-salon + layman layer persist
+    // Simulate reload (unmount + remount) and verify parchment + layman layer persist
     unmount();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',
-      'dark-salon',
+      'parchment',
     );
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
+
+    // Switch back parchment -> dark-salon and verify
+    await user.click(screen.getByTestId('profile-menu-trigger'));
+    await user.click(screen.getByTestId('theme-toggle'));
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'dark-salon',
+    );
+    await user.keyboard('{Escape}');
 
     // Open KnowledgeGraph via nav-knowledge-graph and confirm layman-callout renders immediately
     await user.click(screen.getByTestId('nav-knowledge-graph'));

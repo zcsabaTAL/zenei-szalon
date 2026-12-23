@@ -34,6 +34,10 @@ export interface ComposersPillarProps {
   readonly onOpenLiterature: (citationId: string) => void;
 }
 
+function formatComposerYears(birthYear: number, deathYear?: number): string {
+  return deathYear ? `${birthYear} - ${deathYear}` : `szül. ${birthYear}`;
+}
+
 export function ComposersPillar({
   selectedComposerId,
   showLaymanLayer,
@@ -103,7 +107,7 @@ export function ComposersPillar({
                   {composer.shortName}
                 </span>
                 <span className="knowledge-ribbon-btn__meta tabular-nums">
-                  {composer.birthYear} - {composer.deathYear}
+                  {formatComposerYears(composer.birthYear, composer.deathYear)}
                 </span>
               </span>
             </button>
@@ -122,6 +126,7 @@ export function ComposersPillar({
               name={activeComposer.fullName}
               portrait={activeComposer.portrait}
               size="lg"
+              variant="museum"
               showCaption
               className="knowledge-detail-hero__portrait"
             />
@@ -131,7 +136,10 @@ export function ComposersPillar({
                   {ERA_LABELS[activeComposer.era]}
                 </span>
                 <span className="salon-badge salon-badge--genre tabular-nums">
-                  {activeComposer.birthYear} - {activeComposer.deathYear}
+                  {formatComposerYears(
+                    activeComposer.birthYear,
+                    activeComposer.deathYear,
+                  )}
                 </span>
               </div>
               <h3
@@ -149,10 +157,12 @@ export function ComposersPillar({
                   <dt>Született</dt>
                   <dd>{activeComposer.birthDateAndPlace}</dd>
                 </div>
-                <div className="knowledge-bio-facts__item">
-                  <dt>Elhunyt</dt>
-                  <dd>{activeComposer.deathDateAndPlace}</dd>
-                </div>
+                {activeComposer.deathDateAndPlace && (
+                  <div className="knowledge-bio-facts__item">
+                    <dt>Elhunyt</dt>
+                    <dd>{activeComposer.deathDateAndPlace}</dd>
+                  </div>
+                )}
                 <div className="knowledge-bio-facts__item">
                   <dt>Származás</dt>
                   <dd>{activeComposer.nationalityOrOrigin}</dd>
@@ -436,16 +446,22 @@ export function ComposersPillar({
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
             )}
-            <a
-              href={activeComposer.wikipediaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="composer-wikipedia-link"
-              className="knowledge-wiki-footer__link"
-            >
-              <span>Angol Wikipédia</span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
+            {activeComposer.wikipediaUrl !== activeComposer.wikipediaHuUrl && (
+              <a
+                href={activeComposer.wikipediaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="composer-wikipedia-link"
+                className="knowledge-wiki-footer__link"
+              >
+                <span>
+                  {activeComposer.wikipediaUrl.includes('hu.wikipedia.org')
+                    ? 'Magyar Wikipédia'
+                    : 'Angol Wikipédia'}
+                </span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </footer>
       </article>

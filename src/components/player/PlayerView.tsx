@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -6,6 +6,7 @@ import {
   FileMusic,
   Globe,
   Headphones,
+  Landmark,
   Network,
   Pause,
   Play,
@@ -16,6 +17,10 @@ import {
   GENRE_LABELS,
   getComposerById,
 } from '../../data/salonCatalog';
+import {
+  getWorkVisualMedia,
+  type WorkVisualMedia,
+} from '../../data/visualMedia';
 import { useSynchronizedPlayer } from '../../hooks/useSynchronizedPlayer';
 import type { PlayerControllerFactory } from '../../services/youtubePlayerAdapter';
 import { useSalonState } from '../../state/SalonStateContext';
@@ -28,6 +33,131 @@ import { InterpretationLab } from './InterpretationLab';
 import { ResumePlaybackBanner } from './ResumePlaybackBanner';
 import { YoutubeEmbedStage } from './YoutubeEmbedStage';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+
+interface ShowcaseMediaItem {
+  readonly key: 'gallery' | 'cover';
+  readonly path: string;
+  readonly alt: string;
+  readonly title?: string;
+  readonly caption: string;
+  readonly credit: string;
+  readonly sourceUrl: string;
+  readonly objectPosition?: string;
+}
+
+function PlayerVisualShowcase({
+  workId,
+  media,
+}: {
+  readonly workId: string;
+  readonly media: WorkVisualMedia;
+}) {
+  const [failedKeys, setFailedKeys] = useState<readonly string[]>([]);
+
+  useEffect(() => {
+    setFailedKeys([]);
+  }, [workId]);
+
+  const items: ShowcaseMediaItem[] = [];
+  if (media.galleryItem) {
+    items.push({
+      key: 'gallery',
+      path: media.galleryItem.path,
+      alt: media.galleryItem.alt,
+      title: media.galleryItem.title,
+      caption: media.galleryItem.caption,
+      credit: media.galleryItem.credit,
+      sourceUrl: media.galleryItem.sourceUrl,
+      objectPosition: media.galleryItem.objectPosition,
+    });
+  }
+  items.push({
+    key: 'cover',
+    path: media.coverPath,
+    alt: media.coverAlt,
+    caption: media.coverCaption,
+    credit: media.coverCredit,
+    sourceUrl: media.coverSourceUrl,
+    objectPosition: media.coverObjectPosition,
+  });
+
+  const visibleItems = items.filter((item) => !failedKeys.includes(item.key));
+  if (visibleItems.length === 0) {
+    return null;
+  }
+
+  return (
+    <section
+      data-testid="player-visual-showcase"
+      className="player-visual-showcase"
+      aria-labelledby="player-visual-showcase-heading"
+    >
+      <div className="player-visual-showcase__header">
+        <span className="salon-kicker">Történeti vizuális műhely</span>
+        <h3
+          id="player-visual-showcase-heading"
+          className="player-visual-showcase__title"
+        >
+          <Landmark size={18} aria-hidden="true" />
+          <span>Korabeli látvány és kézirat</span>
+        </h3>
+      </div>
+
+      <div className="player-visual-showcase__list">
+        {visibleItems.map((item) => (
+          <figure
+            key={item.key}
+            data-testid={`player-visual-showcase-item-${item.key}`}
+            className="player-visual-showcase__figure"
+          >
+            <div className="player-visual-showcase__frame">
+              <img
+                src={item.path}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                className="player-visual-showcase__img"
+                style={{
+                  objectPosition: item.objectPosition ?? 'center center',
+                }}
+                onError={() =>
+                  setFailedKeys((prev) =>
+                    prev.includes(item.key) ? prev : [...prev, item.key],
+                  )
+                }
+              />
+            </div>
+            <figcaption className="player-visual-showcase__caption">
+              {item.title && (
+                <strong className="player-visual-showcase__item-title">
+                  {item.title}
+                </strong>
+              )}
+              <span className="player-visual-showcase__caption-text">
+                {item.caption}
+              </span>
+              <div className="player-visual-showcase__attribution">
+                <span className="player-visual-showcase__credit">
+                  {item.credit}
+                </span>
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid={`player-visual-showcase-link-${item.key}`}
+                  className="player-visual-showcase__source-link"
+                >
+                  <span>Forrás és licenc</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export interface PlayerViewProps {
   readonly work: MusicalWork;
@@ -95,6 +225,7 @@ export function PlayerView({
   const composer = getComposerById(work.composerId);
   const workListened = isWorkListened(work.id);
   const externalSources = getWorkExternalSources(work.id);
+  const visualMedia = getWorkVisualMedia(work.id);
   const miniPlayerTitle = work.shortTitle || work.title;
   const miniPlayerSectionTitle =
     sectionSync.activeSection?.title ??
@@ -177,7 +308,11 @@ export function PlayerView({
                 size="sm"
               />
               <span className="player-header__composer">
-                {composer.fullName} ({composer.birthYear} - {composer.deathYear})
+                {composer.fullName} (
+                {composer.deathYear
+                  ? `${composer.birthYear} - ${composer.deathYear}`
+                  : `szül. ${composer.birthYear}`}
+                )
               </span>
             </button>
           </div>
@@ -320,6 +455,10 @@ export function PlayerView({
               toggleRecordingListened(recordingId, work.id)
             }
           />
+
+          {visualMedia && (
+            <PlayerVisualShowcase workId={work.id} media={visualMedia} />
+          )}
         </aside>
       </div>
       </section>

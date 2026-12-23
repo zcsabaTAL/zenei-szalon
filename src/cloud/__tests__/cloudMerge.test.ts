@@ -284,4 +284,33 @@ describe('Wave 8B: cloudMerge (Firestore /users/{uid} szerződés és veszteség
 
     expect(boundDoc.listenedWorkIds).toEqual(['bach-bwv582']);
   });
+
+  it('Wave 9A: hiányzó vagy érvénytelen téma esetén dark-salon alapértelmezett témára esik vissza', () => {
+    const parsedFallback = parseCloudUserProfileDoc({
+      version: 1,
+      displayName: 'Teszt Vendég',
+      photoURL: null,
+      theme: 'ismeretlen-tema',
+      showLaymanLayer: false,
+      listenedWorkIds: [],
+      listenedRecordingIds: [],
+      playbackPositions: {},
+      labCompletedExperiments: [],
+      updatedAt: '2026-12-23T00:00:00.000Z',
+    });
+    expect(parsedFallback).not.toBeNull();
+    expect(parsedFallback!.theme).toBe('dark-salon');
+
+    const invalidThemeState = {
+      ...createDefaultListenerState(),
+      theme: 'invalid' as unknown as ListenerState['theme'],
+    };
+    const builtFallback = buildCloudUserProfileDoc(
+      invalidThemeState,
+      [],
+      { displayName: 'Teszt Vendég', photoURL: null },
+      '2026-12-23T00:00:00.000Z',
+    );
+    expect(builtFallback.theme).toBe('dark-salon');
+  });
 });

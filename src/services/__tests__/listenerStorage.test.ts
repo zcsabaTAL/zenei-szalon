@@ -43,7 +43,7 @@ describe('listenerStorage P1 schema-validated persistence', () => {
 
     const state = createDefaultListenerState();
     expect(state.schemaVersion).toBe(1);
-    expect(state.theme).toBe('parchment');
+    expect(state.theme).toBe('dark-salon');
     expect(state.showLaymanLayer).toBe(false);
     expect(state.curatorMode).toBe(false);
     expect(state.activeProfileId).toBe('default');
@@ -68,7 +68,7 @@ describe('listenerStorage P1 schema-validated persistence', () => {
 
   it('persists and reloads multi-profile listener data in isolation on a shared tablet', () => {
     let state = createDefaultListenerState();
-    state = setTheme(state, 'dark-salon');
+    state = setTheme(state, 'parchment');
     state = setShowLaymanLayer(state, true);
     state = setCuratorMode(state, true);
 
@@ -106,7 +106,7 @@ describe('listenerStorage P1 schema-validated persistence', () => {
     expect(saveListenerState(state)).toBe(true);
 
     const reloaded = loadListenerState();
-    expect(reloaded.theme).toBe('dark-salon');
+    expect(reloaded.theme).toBe('parchment');
     expect(reloaded.showLaymanLayer).toBe(true);
     expect(reloaded.curatorMode).toBe(true);
     expect(reloaded.activeProfileId).toBe('nagybatyam');
@@ -244,7 +244,7 @@ describe('listenerStorage P1 schema-validated persistence', () => {
       },
     });
 
-    expect(dirty.theme).toBe('parchment');
+    expect(dirty.theme).toBe('dark-salon');
     expect(dirty.activeProfileId).toBe('default');
     expect(dirty.profiles).toHaveLength(5);
     const edesapa = dirty.profiles.find((p) => p.id === 'edesapa')!;

@@ -155,6 +155,15 @@ button {
   box-shadow: var(--portrait-shadow);
 }
 
+.portrait-avatar--museum {
+  width: 116px;
+  height: 145px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--museum-frame-inner-border);
+  box-shadow: var(--museum-frame-shadow);
+}
+
 .portrait-avatar__img {
   width: 100%;
   height: 100%;
@@ -167,6 +176,11 @@ button {
   color: var(--portrait-fallback-text);
   border-color: var(--accent-brass);
   box-shadow: inset 0 0 0 2px var(--bg-surface), var(--shadow-card);
+}
+
+.portrait-avatar--museum.portrait-avatar--fallback {
+  border-color: var(--museum-frame-inner-border);
+  box-shadow: inset 0 0 0 3px var(--museum-frame-mat-bg), var(--museum-frame-shadow);
 }
 
 .portrait-avatar__monogram {
@@ -189,6 +203,10 @@ button {
   font-size: var(--text-3xl);
 }
 
+.portrait-avatar--museum .portrait-avatar__monogram {
+  font-size: var(--text-2xl);
+}
+
 .portrait-gallery-figure {
   margin: 0;
   display: flex;
@@ -204,6 +222,22 @@ button {
   border-radius: calc(var(--radius-md) + 4px);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface-elevated);
+}
+
+.portrait-gallery-figure__frame--museum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 6px;
+  border-radius: calc(var(--radius-md) + 4px);
+  border: 1.5px solid var(--museum-frame-outer-border);
+  background-color: var(--museum-frame-mat-bg);
+  box-shadow: var(--museum-frame-shadow);
+}
+
+.portrait-gallery-figure__frame--museum .portrait-avatar--museum {
+  box-shadow: none;
 }
 
 .portrait-gallery-figure__caption {

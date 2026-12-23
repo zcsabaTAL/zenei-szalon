@@ -75,7 +75,7 @@ export function createBuiltInProfiles(): readonly ListenerProfile[] {
 export function createDefaultListenerState(): ListenerState {
   return {
     schemaVersion: 1,
-    theme: 'parchment',
+    theme: 'dark-salon',
     showLaymanLayer: false,
     curatorMode: false,
     activeProfileId: 'default',
@@ -469,7 +469,7 @@ export function validateAndSanitizeListenerState(raw: unknown): ListenerState {
   const theme: SalonTheme =
     raw.theme === 'dark-salon' || raw.theme === 'parchment'
       ? raw.theme
-      : 'parchment';
+      : 'dark-salon';
   const showLaymanLayer =
     typeof raw.showLaymanLayer === 'boolean' ? raw.showLaymanLayer : false;
   const curatorMode =

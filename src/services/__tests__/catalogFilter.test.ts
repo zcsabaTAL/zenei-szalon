@@ -41,19 +41,29 @@ describe('catalogFilter service', () => {
       filterCatalogWorks(SALON_WORKS, { era: 'barokk' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['bach-bwv582']);
+    ).toEqual([
+      'bach-bwv582',
+      'corelli-op6-8',
+      'vivaldi-four-seasons',
+      'bach-bwv248',
+    ]);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { era: 'romantika' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['liszt-sonata-bminor', 'brahms-sym4', 'mahler-sym5']);
+    ).toEqual([
+      'liszt-sonata-bminor',
+      'brahms-sym4',
+      'puccini-tosca',
+      'mahler-sym5',
+    ]);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'szimfonia' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['beethoven-sym7', 'brahms-sym4', 'mahler-sym5']);
+    ).toEqual(['haydn-sym94', 'beethoven-sym7', 'brahms-sym4', 'mahler-sym5']);
 
     expect(
       filterCatalogWorks(
@@ -64,10 +74,33 @@ describe('catalogFilter service', () => {
     ).toEqual(['liszt-sonata-bminor']);
 
     expect(
-      filterCatalogWorks(SALON_WORKS, { maxDurationMin: 32 }, COMPOSERS).map(
+      filterCatalogWorks(SALON_WORKS, { genre: 'opera' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['bach-bwv582', 'liszt-sonata-bminor', 'bartok-sz106']);
+    ).toEqual(['puccini-tosca']);
+
+    expect(
+      filterCatalogWorks(SALON_WORKS, { genre: 'oratorium' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['bach-bwv248']);
+
+    expect(
+      filterCatalogWorks(SALON_WORKS, { genre: 'zongoramu' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['dubrovay-fellini']);
+
+    expect(
+      filterCatalogWorks(SALON_WORKS, { maxDurationMin: 20 }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual([
+      'bach-bwv582',
+      'corelli-op6-8',
+      'puccini-tosca',
+      'dubrovay-fellini',
+    ]);
 
     expect(
       filterCatalogWorks(
@@ -166,10 +199,16 @@ describe('catalogFilter service', () => {
     ).toEqual([
       'mahler-sym5',
       'brahms-sym4',
+      'vivaldi-four-seasons',
       'beethoven-sym7',
       'liszt-sonata-bminor',
       'bartok-sz106',
+      'bach-bwv248',
+      'haydn-sym94',
+      'corelli-op6-8',
+      'dubrovay-fellini',
       'bach-bwv582',
+      'puccini-tosca',
     ]);
 
     expect(
@@ -179,10 +218,16 @@ describe('catalogFilter service', () => {
         COMPOSERS,
       ).map((w) => w.id),
     ).toEqual([
+      'puccini-tosca',
       'bach-bwv582',
+      'corelli-op6-8',
+      'dubrovay-fellini',
+      'haydn-sym94',
+      'bach-bwv248',
       'liszt-sonata-bminor',
       'bartok-sz106',
       'beethoven-sym7',
+      'vivaldi-four-seasons',
       'brahms-sym4',
       'mahler-sym5',
     ]);
@@ -191,10 +236,10 @@ describe('catalogFilter service', () => {
   it('computes accurate era, genre, and composer facets', () => {
     const facets = getAvailableFilterFacets(SALON_WORKS, COMPOSERS);
     expect(facets.eras).toEqual([
-      { id: 'barokk', count: 1 },
-      { id: 'klasszika', count: 1 },
-      { id: 'romantika', count: 3 },
-      { id: 'huszadik-szazad', count: 1 },
+      { id: 'barokk', count: 4 },
+      { id: 'klasszika', count: 2 },
+      { id: 'romantika', count: 4 },
+      { id: 'huszadik-szazad', count: 2 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
       'bach',
@@ -203,6 +248,11 @@ describe('catalogFilter service', () => {
       'brahms',
       'mahler',
       'bartok',
+      'corelli',
+      'vivaldi',
+      'haydn',
+      'puccini',
+      'dubrovay',
     ]);
   });
 });

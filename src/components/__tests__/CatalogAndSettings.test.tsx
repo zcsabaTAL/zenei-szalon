@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../App';
@@ -27,7 +27,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     render(<App />);
 
     const shell = screen.getByTestId('app-shell');
-    expect(shell).toHaveAttribute('data-theme', 'parchment');
+    expect(shell).toHaveAttribute('data-theme', 'dark-salon');
 
     // Noise-free TopSalonBar: layman toggle & profile trigger are visible, while theme & settings live inside profile-menu-panel
     expect(screen.getByTestId('layman-layer-toggle')).toBeInTheDocument();
@@ -82,9 +82,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     render(<App />);
 
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '6 / 6 mű',
+      '12 / 12 mű',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
 
     // Open advanced filters (collapsed by default in Wave 4)
     expect(
@@ -111,7 +111,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'node-passacaglia-ostinato',
     );
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '3 / 6 mű',
+      '3 / 12 mű',
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(3);
 
@@ -121,7 +121,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'carlos-kleiber',
     );
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 6 mű',
+      '1 / 12 mű',
     );
     expect(screen.getByTestId('work-card-title')).toHaveTextContent(
       'VII. (A-dúr) szimfónia, op. 92',
@@ -140,15 +140,15 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     // Conflicting filter triggers empty state
     await user.selectOptions(screen.getByTestId('filter-composer'), 'bach');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '0 / 6 mű',
+      '0 / 12 mű',
     );
     const emptyState = screen.getByTestId('catalog-empty-state');
     expect(emptyState).toBeInTheDocument();
 
-    // Reset via filter-reset-btn restores all 6 works and clears inputs
+    // Reset via filter-reset-btn restores all 12 works and clears inputs
     await user.click(screen.getByTestId('filter-reset-btn'));
     expect(screen.queryByTestId('catalog-empty-state')).not.toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
     expect(screen.getByTestId('catalog-search-input')).toHaveValue('');
     expect(screen.getByTestId('filter-composer')).toHaveValue('all');
     expect(screen.getByTestId('filter-era')).toHaveValue('all');
@@ -175,7 +175,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'false',
     );
 
-    // Enable layman layer and switch to dark-salon theme
+    // Enable layman layer and switch dark-salon -> parchment -> dark-salon -> parchment
     await user.click(screen.getByTestId('layman-layer-toggle'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
@@ -185,11 +185,17 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'data-active',
       'true',
     );
-    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(12);
 
     await user.click(screen.getByTestId('profile-menu-trigger'));
     const profilePanel = screen.getByTestId('profile-menu-panel');
     const themeBtn = within(profilePanel).getByTestId('theme-toggle');
+    expect(themeBtn).toHaveTextContent('Meleg pergamen');
+    await user.click(themeBtn);
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'parchment',
+    );
     expect(themeBtn).toHaveTextContent('Sötét szalon');
     await user.click(themeBtn);
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
@@ -197,6 +203,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'dark-salon',
     );
     expect(themeBtn).toHaveTextContent('Meleg pergamen');
+    await user.click(themeBtn);
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'parchment',
+    );
     await user.keyboard('{Escape}');
 
     // Mark Bach BWV 582 as listened
@@ -232,7 +243,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       screen.getByTestId('filter-listened-status'),
       'unlistened',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(5);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(11);
 
     // Simulate full browser reload by unmounting and mounting a fresh <App />
     unmount();
@@ -240,13 +251,13 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
 
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',
-      'dark-salon',
+      'parchment',
     );
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(12);
 
     const reloadedBachCard = screen
       .getAllByTestId('work-card')
@@ -470,18 +481,18 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     });
     expect(feedback).toHaveAttribute('role', 'status');
 
-    // Verify Beethoven is STILL marked as listened and theme is still parchment
+    // Verify Beethoven is STILL marked as listened and theme is still dark-salon
     expect(
       within(beethovenCard).getByTestId('work-card-listened-badge'),
     ).toBeInTheDocument();
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',
-      'parchment',
+      'dark-salon',
     );
 
     // 2. Valid v1 JSON import updates theme, layman layer, active profile, and localStorage
     let importedState = createDefaultListenerState();
-    importedState = setTheme(importedState, 'dark-salon');
+    importedState = setTheme(importedState, 'parchment');
     importedState = setShowLaymanLayer(importedState, true);
     importedState = setActiveProfile(importedState, 'nagybatyam');
     importedState = markWorkListened(importedState, 'bartok-sz106');
@@ -502,7 +513,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
 
     expect(screen.getByTestId('app-shell')).toHaveAttribute(
       'data-theme',
-      'dark-salon',
+      'parchment',
     );
     expect(screen.getByTestId('profile-selector')).toHaveValue('nagybatyam');
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
@@ -522,7 +533,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(storedRaw).toBeTruthy();
     expect(JSON.parse(storedRaw!)).toMatchObject({
       schemaVersion: 1,
-      theme: 'dark-salon',
+      theme: 'parchment',
       showLaymanLayer: true,
       activeProfileId: 'nagybatyam',
     });
@@ -765,16 +776,16 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(howToGuide).toHaveTextContent('Indítsd el a felvételt');
     expect(howToGuide).toHaveTextContent('Kövesd az élő elemzést');
 
-    // 3. Portrait quick-filter has "Összes mű (6)" + 6 composer portrait buttons
+    // 3. Portrait quick-filter has "Összes mű (12)" + 11 composer portrait buttons
     const quickFilter = screen.getByTestId('composer-quick-filter');
     const allBtn = within(quickFilter).getByTestId('composer-quick-filter-all');
-    expect(allBtn).toHaveTextContent('Összes mű (6)');
+    expect(allBtn).toHaveTextContent('Összes mű (12)');
     expect(allBtn).toHaveAttribute('aria-pressed', 'true');
 
     const composerBtns = within(quickFilter).getAllByTestId(
       'composer-quick-filter-btn',
     );
-    expect(composerBtns).toHaveLength(6);
+    expect(composerBtns).toHaveLength(11);
 
     // Advanced filter bar is collapsed by default
     const filtersToggle = screen.getByTestId('catalog-filters-toggle-btn');
@@ -807,7 +818,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(lisztBtn).toHaveAttribute('aria-pressed', 'true');
     expect(allBtn).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 6 mű',
+      '1 / 12 mű',
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(1);
     expect(screen.getByTestId('work-card-title')).toHaveTextContent(
@@ -818,26 +829,26 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     );
     expect(screen.getByTestId('catalog-quick-reset-btn')).toBeInTheDocument();
 
-    // Clicking the active Liszt button again restores 6 / 6 mű
+    // Clicking the active Liszt button again restores 12 / 12 mű
     await user.click(lisztBtn!);
     expect(lisztBtn).toHaveAttribute('aria-pressed', 'false');
     expect(allBtn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '6 / 6 mű',
+      '12 / 12 mű',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
 
-    // Filter to Bach, then restore via "Összes mű (6)"
+    // Filter to Bach (2 canonical works: BWV 582 + BWV 248), then restore via "Összes mű (12)"
     const bachBtn = composerBtns.find(
       (btn) => btn.getAttribute('data-composer-id') === 'bach',
     )!;
     await user.click(bachBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 6 mű',
+      '2 / 12 mű',
     );
     await user.click(allBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '6 / 6 mű',
+      '12 / 12 mű',
     );
 
     // Expand advanced filters via toggle button
@@ -849,5 +860,63 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     // WorkCard primary CTA uses clear action-oriented wording
     const openBtns = screen.getAllByTestId('work-card-open-btn');
     expect(openBtns[0]).toHaveTextContent('Hallgatás és elemzés indítása');
+  });
+
+  it('Wave 9A: minden műkártya 16:9-es borítóképet jelenít meg helyi ./covers/*.jpg forrással, onError visszalépéssel és Sötét szalon alapértelmezett témával', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByTestId('app-shell')).toHaveAttribute(
+      'data-theme',
+      'dark-salon',
+    );
+
+    const expectedCovers: Record<string, string> = {
+      'bach-bwv582': './covers/bach-bwv582.jpg',
+      'beethoven-sym7': './covers/beethoven-sym7.jpg',
+      'liszt-sonata-bminor': './covers/liszt-sonata-s178.jpg',
+      'brahms-sym4': './covers/brahms-sym4.jpg',
+      'mahler-sym5': './covers/mahler-sym5.jpg',
+      'bartok-sz106': './covers/bartok-sz106.jpg',
+      'puccini-tosca': './covers/puccini-tosca.jpg',
+      'dubrovay-fellini': './covers/dubrovay-fellini.jpg',
+      'vivaldi-four-seasons': './covers/vivaldi-four-seasons.jpg',
+      'haydn-sym94': './covers/haydn-sym94.jpg',
+      'bach-bwv248': './covers/bach-bwv248.jpg',
+      'corelli-op6-8': './covers/corelli-op6-8.jpg',
+    };
+
+    for (const [workId, expectedSrc] of Object.entries(expectedCovers)) {
+      const coverEl = screen.getByTestId(`work-cover-${workId}`);
+      const img = within(coverEl).getByRole('img');
+      expect(img).toHaveAttribute('src', expectedSrc);
+      expect(img).toHaveAttribute('loading', 'lazy');
+    }
+
+    // Marking Bach as listened shows listened badge cleanly on the cover overlay
+    const bachCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+    await user.click(
+      within(bachCard).getByTestId('work-card-listened-toggle'),
+    );
+    expect(
+      within(screen.getByTestId('work-cover-bach-bwv582')).getByTestId(
+        'work-card-listened-badge',
+      ),
+    ).toHaveTextContent('Meghallgatva');
+
+    // Image load error hides cover gracefully while preserving era & listened badges in card body
+    const bachImg = within(
+      screen.getByTestId('work-cover-bach-bwv582'),
+    ).getByRole('img');
+    fireEvent.error(bachImg);
+    expect(
+      screen.queryByTestId('work-cover-bach-bwv582'),
+    ).not.toBeInTheDocument();
+    expect(
+      within(bachCard).getByTestId('work-card-listened-badge'),
+    ).toHaveTextContent('Meghallgatva');
+    expect(bachCard).toHaveTextContent('Barokk');
   });
 });

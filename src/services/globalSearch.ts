@@ -175,7 +175,10 @@ export function searchSalonGlobal(
   }> = [];
   for (const composer of COMPOSERS) {
     const primaryText = `${composer.fullName} ${composer.shortName}`;
-    const secondaryText = `${composer.majorCenters.join(' ')} ${composer.nationalityOrOrigin} ${composer.birthYear} ${composer.deathYear}`;
+    const composerLifespan = composer.deathYear
+      ? `${composer.birthYear} - ${composer.deathYear}`
+      : `szül. ${composer.birthYear}`;
+    const secondaryText = `${composer.majorCenters.join(' ')} ${composer.nationalityOrOrigin} ${composer.birthYear}${composer.deathYear ? ` ${composer.deathYear}` : ''}`;
     const timelineText = composer.biographyTimeline
       .map((m) => `${m.period} ${m.place} ${m.title} ${m.detail}`)
       .join(' ');
@@ -193,14 +196,14 @@ export function searchSalonGlobal(
           category: 'composers',
           targetId: composer.id,
           title: composer.fullName,
-          subtitle: `${composer.birthYear} - ${composer.deathYear} · ${composer.majorCenters.slice(0, 3).join(', ')}`,
+          subtitle: `${composerLifespan} · ${composer.majorCenters.slice(0, 3).join(', ')}`,
           badge: ERA_LABELS[composer.era],
         },
       });
     }
   }
 
-  // 3. Concepts (all 28 KNOWLEDGE_NODES)
+  // 3. Concepts (all 33 KNOWLEDGE_NODES)
   const conceptMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;
@@ -227,7 +230,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 4. Performers (all 11 PERFORMERS)
+  // 4. Performers (all 21 PERFORMERS)
   const performerMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;
@@ -253,7 +256,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 5. Library (16 citations + 28 Wikipedia + 6 IMSLP scores)
+  // 5. Library (22 citations + 49 Wikipedia + 11 IMSLP scores = 82 sources)
   const libraryMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;

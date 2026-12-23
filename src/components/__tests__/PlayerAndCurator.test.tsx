@@ -699,4 +699,70 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(mockYt.players.length).toBeGreaterThanOrEqual(2);
     expect(screen.getByTestId('player-current-time')).toHaveTextContent('15:00');
   });
+
+  it('Wave 9A: a Hallgatóterem megjeleníti a Korabeli látvány és kézirat kártyát hitelesített Wikimedia Commons forráslinkekkel és hibakezeléssel', async () => {
+    const user = userEvent.setup();
+    const manualFactory: PlayerControllerFactory = (options) =>
+      createManualOnlyPlayerController(options);
+
+    render(<App playerControllerFactory={manualFactory} />);
+
+    // Open Bach BWV 582 (has galleryItem Thomaskirche + cover baroque organ)
+    await openWorkCard(user, 'bach-bwv582');
+
+    const showcase = screen.getByTestId('player-visual-showcase');
+    expect(showcase).toHaveTextContent('Korabeli látvány és kézirat');
+
+    const galleryFigure = within(showcase).getByTestId(
+      'player-visual-showcase-item-gallery',
+    );
+    expect(within(galleryFigure).getByRole('img')).toHaveAttribute(
+      'src',
+      './media/thomaskirche-leipzig.jpg',
+    );
+    expect(galleryFigure).toHaveTextContent('A lipcsei Tamás-templom');
+    const galleryLink = within(galleryFigure).getByTestId(
+      'player-visual-showcase-link-gallery',
+    );
+    expect(galleryLink).toHaveAttribute(
+      'href',
+      'https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche.jpg',
+    );
+    expect(galleryLink).toHaveAttribute('target', '_blank');
+    expect(galleryLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const coverFigure = within(showcase).getByTestId(
+      'player-visual-showcase-item-cover',
+    );
+    expect(within(coverFigure).getByRole('img')).toHaveAttribute(
+      'src',
+      './covers/bach-bwv582.jpg',
+    );
+
+    // Simulating an error on gallery image hides only the failed figure gracefully
+    fireEvent.error(within(galleryFigure).getByRole('img'));
+    expect(
+      within(showcase).queryByTestId('player-visual-showcase-item-gallery'),
+    ).not.toBeInTheDocument();
+    expect(
+      within(showcase).getByTestId('player-visual-showcase-item-cover'),
+    ).toBeInTheDocument();
+
+    // Switch back to catalog and open Mahler Sym 5 (cover artwork only, Caspar David Friedrich)
+    await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+    await openWorkCard(user, 'mahler-sym5');
+
+    const mahlerShowcase = screen.getByTestId('player-visual-showcase');
+    expect(
+      within(mahlerShowcase).queryByTestId('player-visual-showcase-item-gallery'),
+    ).not.toBeInTheDocument();
+    const mahlerCover = within(mahlerShowcase).getByTestId(
+      'player-visual-showcase-item-cover',
+    );
+    expect(within(mahlerCover).getByRole('img')).toHaveAttribute(
+      'src',
+      './covers/mahler-sym5.jpg',
+    );
+    expect(mahlerCover).toHaveTextContent('Caspar David Friedrich');
+  });
 });

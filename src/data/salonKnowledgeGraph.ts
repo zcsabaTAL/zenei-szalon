@@ -129,7 +129,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Alapvető elemzés a klasszikus szonátaelv drámai polaritásáról, valamint Beethoven terc-rokonságú hangnemi terveiről és ritmikai aránykiterjesztéséről.',
     laymanSummary:
       'Világhírű, magyarul is olvasható könyv arról, miért hat olyan drámainak és színházszerűnek Haydn, Mozart és Beethoven zenéje.',
-    relatedWorkIds: ['beethoven-sym7'],
+    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
     relatedConceptIds: [
       'node-sonata-slow-intro',
       'node-passacaglia-ostinato',
@@ -139,6 +139,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-sonata-form-architecture',
       'node-scherzo-trio-landler',
       'node-hemiola-polyrhythm',
+      'node-classical-surprise-variation',
     ],
   },
   {
@@ -156,11 +157,20 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A barokk és klasszikus zenei retorika, a beszédszerű artikuláció, a hangszertörténet és az élő előadói gesztus alapműve.',
     laymanSummary:
       'A korhű előadásmód egyik legnagyobb úttörője elmagyarázza, hogyan beszélt és szónokolt a régi korok zenéje pusztán hangokkal és hangsúlyokkal.',
-    relatedWorkIds: ['bach-bwv582', 'beethoven-sym7'],
+    relatedWorkIds: [
+      'bach-bwv582',
+      'beethoven-sym7',
+      'vivaldi-four-seasons',
+      'bach-bwv248',
+      'corelli-op6-8',
+    ],
     relatedConceptIds: [
       'node-neapolitan-picardy',
       'node-historic-organ-registration',
       'node-symphonic-tempo-dramaturgy',
+      'node-baroque-ritornello-program-music',
+      'node-concerto-grosso-pastorale',
+      'node-oratorio-parody-chorale',
     ],
   },
   {
@@ -420,6 +430,123 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-string-techniques',
     ],
   },
+  {
+    id: 'budden-2002',
+    author: 'Julian Budden',
+    year: 2002,
+    title: 'Puccini: His Life and Works.',
+    publisher: 'Oxford University Press',
+    city: 'Oxford / New York',
+    formattedCitation:
+      'Julian Budden (2002): Puccini: His Life and Works. Oxford University Press, Oxford / New York, 2002.',
+    relevanceSummary:
+      'A modern Puccini-kutatás mértékadó monográfiája, amely a Tosca színpadi dramaturgiáját, a verista lélektani realizmust és az „E lucevan le stelle” zenekari-énekesi szerepcseréjét is részletesen vizsgálja.',
+    laymanSummary:
+      'Átfogó, élvezetes monográfia Puccini életéről és operáiról, amely megmutatja, hogyan építette fel a zeneszerző a Tosca felejthetetlen színpadi feszültségét.',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy', 'node-rubato-agogics'],
+  },
+  {
+    id: 'talbot-2000',
+    author: 'Michael Talbot',
+    year: 2000,
+    title: 'Vivaldi.',
+    translatorOrEditionNote: 'The Master Musicians sorozat (átdolgozott kiadás)',
+    publisher: 'Oxford University Press',
+    city: 'Oxford',
+    originalPublicationNote: 'eredeti kiadás: J. M. Dent, London, 1978',
+    formattedCitation:
+      'Michael Talbot (2000): Vivaldi (The Master Musicians). Oxford University Press, Oxford, 2000 (eredeti kiadás: J. M. Dent, London, 1978).',
+    relevanceSummary:
+      'A velencei barokk versenymű-irodalom legfontosabb kézikönyve: elemzi Vivaldi ritornell-technikáját, az Ospedale della Pietà gyakorlatát és A négy évszak szonettes programzenéjét.',
+    laymanSummary:
+      'A legismertebb Vivaldi-kutató érthető összefoglalója a „Vörös Pap” életéről, velencei világáról és A négy évszak zenei képeiről.',
+    relatedWorkIds: ['vivaldi-four-seasons'],
+    relatedConceptIds: [
+      'node-baroque-ritornello-program-music',
+      'node-concerto-grosso-pastorale',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'landon-1976',
+    author: 'H. C. Robbins Landon',
+    year: 1976,
+    title: 'Haydn: Chronicle and Works (Vol. III: Haydn in England, 1791-1795).',
+    publisher: 'Thames and Hudson',
+    city: 'London',
+    formattedCitation:
+      'H. C. Robbins Landon (1976): Haydn: Chronicle and Works, Vol. III: Haydn in England, 1791-1795. Thames and Hudson, London, 1976.',
+    relevanceSummary:
+      'Monumentális dokumentum- és elemzésgyűjtemény Haydn londoni korszakáról, a Salomon-hangversenyekről és a 94. „Üstdob-szimfónia” keletkezéséről, fogadtatásáról és variációs művészetéről.',
+    laymanSummary:
+      'Korabeli levelek és koncertbeszámolók alapján meséli el Haydn diadalmas londoni éveit és az „Üstdob-szimfónia” 1792-es bemutatójának történetét.',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: [
+      'node-classical-surprise-variation',
+      'node-sonata-slow-intro',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'allsop-1999',
+    author: 'Peter Allsop',
+    year: 1999,
+    title: 'Arcangelo Corelli: New Orpheus of Our Times.',
+    publisher: 'Oxford University Press',
+    city: 'Oxford',
+    formattedCitation:
+      'Peter Allsop (1999): Arcangelo Corelli: New Orpheus of Our Times. Oxford University Press, Oxford, 1999.',
+    relevanceSummary:
+      'Alapvető forráskritikai és stílustörténeti monográfia Corelli római működéséről, hegedűiskolájáról és az op. 6-os concerto grosso kötet, köztük a Karácsonyi concerto formai arányairól.',
+    laymanSummary:
+      'Megismertet Corelli római palotakoncertjeinek világával és azzal, miért vált a Karácsonyi concerto a barokk vonószene örök mintaképévé.',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: [
+      'node-concerto-grosso-pastorale',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'wolff-2000',
+    author: 'Christoph Wolff',
+    year: 2000,
+    title: 'Johann Sebastian Bach: The Learned Musician.',
+    publisher: 'W. W. Norton & Company',
+    city: 'New York / London',
+    formattedCitation:
+      'Christoph Wolff (2000): Johann Sebastian Bach: The Learned Musician. W. W. Norton & Company, New York / London, 2000.',
+    relevanceSummary:
+      'A modern Bach-biográfia alapköve, amely a lipcsei Tamás-kántorság liturgiatörténeti hátterét, a Karácsonyi oratórium paródiaeljárását és a kórusszerkesztés teológiai-formai egységét tárja fel.',
+    laymanSummary:
+      'Lebilincselő életrajz, amelyből kiderül, hogyan dolgozott Bach Lipcsében a Karácsonyi oratóriumon, és hogyan alakította át saját korábbi dallamait ünnepi egyházi remekművekké.',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedConceptIds: [
+      'node-oratorio-parody-chorale',
+      'node-baroque-ritornello-program-music',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'dubrovay-mma-wiki',
+    author: 'Magyar Művészeti Akadémia / Magyar Wikipédia szerkesztőközösség',
+    year: 2021,
+    title:
+      'Dubrovay László: kortárs magyar zeneszerzői portré és műjegyzéki háttér.',
+    publisher: 'Magyar Művészeti Akadémia / Wikipédia (CC BY-SA 4.0)',
+    city: 'Budapest',
+    formattedCitation:
+      'Magyar Művészeti Akadémia / Magyar Wikipédia (2021): Dubrovay László alkotói portré és műjegyzéki háttér (Budapest, CC BY-SA 4.0).',
+    relevanceSummary:
+      'Összefoglalja Dubrovay László budapesti (Szabó Ferenc) és kölni (Karlheinz Stockhausen) tanulmányait, felhangalapú akusztikai műhelyét, valamint a magyar Zeneakadémia parafrázis-hagyományához kapcsolódó zongoraműveit.',
+    laymanSummary:
+      'Magyar nyelvű életrajzi és műjegyzéki áttekintés az élő, Kossuth-díjas zeneszerző pályájáról és kortárs zongoraműveinek hátteréről.',
+    relatedWorkIds: ['dubrovay-fellini'],
+    relatedConceptIds: [
+      'node-liszt-academy-tradition',
+      'node-double-function-sonata',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -473,9 +600,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Beethoven a VII. szimfónia élén 62 ütemesre tágítja a Poco sostenuto bevezetést: ez a szakasz nem puszta felütés, hanem önálló építészeti előcsarnok, amelyben az A-dúr alaphangnemből nyíló C-dúr és F-dúr kitérők előrevetítik a későbbi tételek hangnemeit, az átvezető e hang ismétlései pedig magát a 6/8-os Vivace mozgásenergiáját szülik meg.',
     laymanExplanation:
       'Mielőtt a gyors főrész elindulna, Beethoven egy hatalmas, ünnepélyes előcsarnokon vezet végig bennünket, ahol már elrejti azoknak a hangszíneknek és hangnemeknek a magvait, amelyek később teljes pompájukban térnek vissza.',
-    relatedWorkIds: ['beethoven-sym7'],
-    relatedSectionIds: ['sym7-mvt1'],
-    citationIds: ['rosen-1977', 'repp-1990'],
+    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
+    relatedSectionIds: ['sym7-mvt1', 'haydn94-mvt1'],
+    citationIds: ['rosen-1977', 'repp-1990', 'landon-1976'],
   },
   {
     id: 'node-arch-form-bartok',
@@ -501,14 +628,21 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Liszt Ferenc h-moll zongoraszonátája (S. 178) a kettős funkciójú forma (William S. Newman és Hamburger Klára, 1986 nyomán) legnagyobb alkotása: a megszakítás nélküli félórás mű egyszerre egyetlen szonátaforma (expozíció, kidolgozás, repríz, kóda) és egy teljes négytételes ciklus (nyitó Allegro, Fisz-dúr Andante sostenuto lassú tétel, b-moll fugato-scherzo és Presto finálé). Ennek motorja a tematikus transzformáció: a mély basszus fenyegető kalapácsütés-témája lírai szerelmi vallomássá, majd fúga-ellentémává alakul át, miközben Paul Merrick (2011) a poétikai-szimbolikus rétegben a Liszt életművén átívelő „kereszt”-motívum dramaturgiai jelenlétét is feltárja. Ugyanez a ciklikus metamorfózis-elv él tovább Bartók Sz. 106-os művének fináléjában, ahol a szűk kromatikus nyitófúga diatonikus himnusszá tágul.',
     laymanExplanation:
       'Liszt egyetlen összefüggő darabba sűrített négy külön tételt, és olyan zenei szereplőket teremtett, amelyek menet közben teljesen megváltoztatják a karakterüket: a sötét, viharos motívumból később gyengéd, szerelmes ének, majd szikrázó fúga lesz.',
-    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106'],
+    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106', 'dubrovay-fellini'],
     relatedSectionIds: [
       'liszt-s178-expo',
       'liszt-s178-andante',
       'liszt-s178-fugato-coda',
       'sz106-mvt4',
+      'dubrovay-fellini-full',
     ],
-    citationIds: ['hamburger-1986', 'walker-1989', 'kroo-1980', 'merrick-2011'],
+    citationIds: [
+      'hamburger-1986',
+      'walker-1989',
+      'kroo-1980',
+      'merrick-2011',
+      'dubrovay-mma-wiki',
+    ],
   },
   {
     id: 'node-neapolitan-picardy',
@@ -596,7 +730,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Beethoven VII. szimfóniája próbakő minden karmester számára: az Allegretto például nem lassú Adagio, mégis évtizedeken át túl súlyosan játszották. Bruno H. Repp (1990) oszcillogramos előadásvizsgálata is rávilágított, hogy a meggyőző Beethoven-interpretáció nem mechanikusan állandó felszíni pulzusra épül, hanem szerkezetet tagoló agogikai rugalmasságra, amelyet a hallgatók erő, egyéniség, mélység és tempó dimenzióiban értékelnek. Carlos Kleiber feszes, ruganyos alaplüktetéssel és megosztott hegedűszólamokkal hozza felszínre a belső feszültséget; Bernard Haitink szélesebb építészeti nyugalommal világítja meg a harmóniai átmeneteket; Andrés Orozco-Estrada pedig a historikus előadói gyakorlat karcsúbb, vibratószelektív vonóshangját ülteti át modern rádiózenekarra.',
     laymanExplanation:
       'Ugyanaz a kotta egészen más arcát mutatja három nagy karmester kezében: az egyik szikrázó táncos drámát, a másik nemes katedrális-arányokat, a harmadik kamarazenei átláthatóságot emel ki belőle.',
-    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5'],
+    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5', 'haydn-sym94'],
     relatedSectionIds: [
       'sym7-mvt2',
       'sym7-mvt3',
@@ -604,6 +738,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms4-mvt4',
       'mahler5-mvt1',
       'mahler5-mvt4',
+      'haydn94-mvt2',
+      'haydn94-mvt3',
+      'haydn94-mvt4',
     ],
     citationIds: ['harnoncourt-1989', 'rosen-1977', 'repp-1990', 'adorno-1960'],
   },
@@ -692,9 +829,20 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Liszt Ferenc nemcsak a weimari Altenburgban alakította ki modern európai zongoraiskoláját (amelynek tanítványi láncolata Martin Krausén keresztül közvetlenül Claudio Arrau 1970-es felvételéig vezet, Alan Walker, 1989), hanem 1875-ben megalapította a budapesti Zeneakadémiát is. Ebben az intézményben nevelkedett a huszadik századi magyar zene teljes élvonala, köztük Bartók Béla (Liszt-tanítvány Thomán István növendéke) és karmester-pályatársa, Fritz Reiner. A h-moll szonáta formai szigora, poétikai-szimbolikus „kereszt”-motívumának magyar zenetudományi vizsgálata (Paul Merrick, 2011) és a magyar zeneakadémiai iskola szöveghű, intellektuálisan fegyelmezett, mégis izzó előadói etosza szoros szellemi hidat képez Liszt és Bartók között (Hamburger Klára, 1986).',
     laymanExplanation:
       'Közvetlen szellemi és tanári láncolat köti össze Liszt Ferenc weimari és budapesti műhelyét Bartók Bélával és a nagy magyar előadóművészekkel: a Zeneakadémia alapítása óta ez a hagyomány egyszerre jelenti a ragyogó hangszeres tudást és a partitúra mély tiszteletét.',
-    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106'],
-    relatedSectionIds: ['liszt-s178-expo', 'liszt-s178-fugato-coda', 'sz106-mvt1'],
-    citationIds: ['hamburger-1986', 'walker-1989', 'kroo-1980', 'merrick-2011'],
+    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106', 'dubrovay-fellini'],
+    relatedSectionIds: [
+      'liszt-s178-expo',
+      'liszt-s178-fugato-coda',
+      'sz106-mvt1',
+      'dubrovay-fellini-full',
+    ],
+    citationIds: [
+      'hamburger-1986',
+      'walker-1989',
+      'kroo-1980',
+      'merrick-2011',
+      'dubrovay-mma-wiki',
+    ],
   },
   {
     id: 'node-sonata-form-architecture',
@@ -706,15 +854,22 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A szonátaforma (Charles Rosen, 1977) lényege nem merev tankönyvi séma, hanem dinamikus tonális polaritás. Az expozíció az alaphangnemű főtémával szembeállít egy kontrasztáló melléktémát új hangnemi térségben (dúrban leggyakrabban dominánson, mollban párhuzamos dúrban vagy domináns mollban). A kidolgozás (Durchführung) szétbontja, modulációkon és kontrapunktikus sűrítéseken hajszolja át a motivikus magokat, míg a visszatérés (repríz) az alaphangnemben oldja fel a feszültséget. Beethoven VII. szimfóniájában a kóda második kidolgozássá és súlyponttá nő, Liszt h-moll szonátájában a teljes négytételes ciklus egyetlen szonátaformába sűrűsödik (Hamburger Klára, 1986), Brahms IV. szimfóniájának I. tétele pedig lassított, álomszerű repríz-belépéssel és tragikus kódával újítja meg a modellt (Walter Frisch, 2003).',
     laymanExplanation:
       'A szonátaforma úgy működik, mint egy jól felépített dráma vagy regény: az expozícióban megismered a főszereplőket és a köztük lévő feszültséget, a kidolgozásban kalandokon és viharokon mennek keresztül, a visszatérésben hazaérkeznek, a kóda pedig felteszi a pontot a történet végére.',
-    relatedWorkIds: ['beethoven-sym7', 'liszt-sonata-bminor', 'brahms-sym4'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'liszt-sonata-bminor',
+      'brahms-sym4',
+      'haydn-sym94',
+    ],
     relatedSectionIds: [
       'sym7-mvt1',
       'sym7-mvt4',
       'liszt-s178-expo',
       'liszt-s178-fugato-coda',
       'brahms4-mvt1',
+      'haydn94-mvt1',
+      'haydn94-mvt4',
     ],
-    citationIds: ['rosen-1977', 'hamburger-1986', 'frisch-2003'],
+    citationIds: ['rosen-1977', 'hamburger-1986', 'frisch-2003', 'landon-1976'],
   },
   {
     id: 'node-fugue-architecture',
@@ -726,9 +881,25 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A fúga expozíciójában az elsőként megszólaló vezető szólam (dux) bemutatja a fúgatémát az alaphangnemben, amelyre a második szólam (comes) kvinttel feljebb, tonális vagy reális válasszal felel, miközben az első szólam önálló, visszatérő ellentémát (kontraszubjektum) sző mellé. A kidolgozó közjátékok (epizódok) után a drámai fokozás egyik legerősebb eszköze a stretto (torlódás), amikor a következő szólam már azelőtt belép a témával, hogy az előző befejezte volna. Bach BWV 582-es kettősfúgájában két állandó kontraszubjektum forog háromszoros fordítható kontrapunktban (Peter Williams, 2003; George B. Stauffer, 2024), Liszt h-moll szonátájában szarkasztikus b-moll fúga indítja a visszatérést (Alan Walker, 1989), Bartók Sz. 106-os nyitótétele pedig a kvintkör két irányába nyíló, majd tükörfordításban záruló legyező-fúgával újítja meg a barokk hagyományt (Lendvai Ernő, 1955).',
     laymanExplanation:
       'A fúga egy fegyelmezett, mégis izgalmas zenei beszélgetés: először egyetlen hang mond ki egy jellegzetes dallamot (dux), majd a többi szólam egymás után átveszi ugyanezt (comes), miközben az első már egy kísérő ellendallammal válaszol. A csúcspont közelében a belépések össze is torlódhatnak (stretto), mintha a szereplők izgatottan egymás szavába vágnának.',
-    relatedWorkIds: ['bach-bwv582', 'liszt-sonata-bminor', 'bartok-sz106'],
-    relatedSectionIds: ['bwv582-fuga', 'liszt-s178-fugato-coda', 'sz106-mvt1'],
-    citationIds: ['williams-2003', 'stauffer-2024', 'walker-1989', 'lendvai-1955'],
+    relatedWorkIds: [
+      'bach-bwv582',
+      'liszt-sonata-bminor',
+      'bartok-sz106',
+      'bach-bwv248',
+    ],
+    relatedSectionIds: [
+      'bwv582-fuga',
+      'liszt-s178-fugato-coda',
+      'sz106-mvt1',
+      'bwv248-1',
+    ],
+    citationIds: [
+      'williams-2003',
+      'stauffer-2024',
+      'walker-1989',
+      'lendvai-1955',
+      'wolff-2000',
+    ],
   },
   {
     id: 'node-chaconne-vs-passacaglia',
@@ -787,12 +958,16 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'liszt-sonata-bminor',
       'mahler-sym5',
       'bartok-sz106',
+      'puccini-tosca',
+      'dubrovay-fellini',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
       'liszt-s178-expo',
       'mahler5-mvt4',
       'sz106-mvt1',
+      'tosca-elucevan-full',
+      'dubrovay-fellini-full',
     ],
     citationIds: ['williams-2003', 'hamburger-1986', 'adorno-1960', 'lendvai-1955'],
   },
@@ -806,12 +981,20 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A hemiola (3:2 arányú metrikus átcsoportosítás, amikor két 3/4-es ütem ideiglenesen három 2/4-es egységgé áll össze) és a keresztritmus (eltérő lüktetések egyidejű megszólalása) a hangszeres zene legfontosabb ritmikai feszültségforrásai. Beethoven VII. szimfóniájának fináléjában a gyenge ütemrészekre helyezett akcentusok állandó metrikus súrlódást tartanak fenn (Charles Rosen, 1977). Brahms IV. szimfóniájában a hemiolák, szinkópák és 3:2 keresztritmusok szerves részét képezik a fejlesztő variálásnak, különösen az I. tétel csúcspontjain és a passacaglia-finálé fokozásaiban (Walter Frisch, 2003). Bartók Sz. 106-os művének II. tételében a váltakozó ütemmutatók és a kelet-európai (bolgár jellegű) aszimmetrikus ritmusképletek emelik még magasabbra a két vonóskar közötti ritmikai párbeszédet (Somfai László, 1996).',
     laymanExplanation:
       'Képzeld el, hogy háromra számolsz, de a zene hirtelen kettesével kezdi adni a hangsúlyokat, vagy az egyik hangszercsoport máshova teszi a súlyt, mint a másik. Ettől a láthatatlan billegéstől a zene izgalmasan előrelendül, mintha hirtelen megbillenne alattad a táncparkett.',
-    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'bartok-sz106'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'brahms-sym4',
+      'bartok-sz106',
+      'corelli-op6-8',
+    ],
     relatedSectionIds: [
       'sym7-mvt4',
       'brahms4-mvt1',
       'brahms4-mvt4',
       'sz106-mvt2',
+      'corelli-2',
+      'corelli-4',
+      'corelli-6',
     ],
     citationIds: ['rosen-1977', 'frisch-2003', 'somfai-1996'],
   },
@@ -825,9 +1008,21 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az agogika a tempó és a hanghosszúság finom, szerkezetet tagoló rugalmasságát jelenti, míg a rubato (olaszul elrabolt idő) a dallam szabadabb időbeli hajlékonyságát írja le egy szilárd belső pulzus felett. Bruno H. Repp (1990) empirikus oszcillogram-elemzései bizonyították, hogy a nagy Beethoven-előadók kifejező időkezelése nem önkényes, hanem a frázishatárok és harmóniai feszültségpontok pontos akusztikai kijelölése. Liszt weimari tanítványi hagyományában (Alan Walker, 1989) a h-moll szonáta Fisz-dúr Andante sostenuto szakaszának lélegző agogikája dönti el, hogy Arrau filozofikus tágassága vagy Horowitz izzó feszültsége érvényesül-e. Mahler V. szimfóniájának előadástörténetében (James L. Zychowicz, 2011) a kottán túlmutató tempórugalmasság és a frázisok megnyújtása az Adagietto karakterét is gyökeresen átalakítja.',
     laymanExplanation:
       'Ha egy verset gépiesen, egyenletes ütemben olvasnál fel, elveszne belőle minden érzelem. A zenében ugyanezt az élő lélegzést adja a rubato és az agogika: az előadó egy leheletnyit visszatart a legszebb fordulat előtt, majd újra megindítja a dallamot, és pontosan ettől válik emberivé két karmester vagy zongorista játéka.',
-    relatedWorkIds: ['beethoven-sym7', 'liszt-sonata-bminor', 'mahler-sym5'],
-    relatedSectionIds: ['sym7-mvt2', 'liszt-s178-andante', 'mahler5-mvt4'],
-    citationIds: ['repp-1990', 'walker-1989', 'zychowicz-2011'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'liszt-sonata-bminor',
+      'mahler-sym5',
+      'puccini-tosca',
+      'dubrovay-fellini',
+    ],
+    relatedSectionIds: [
+      'sym7-mvt2',
+      'liszt-s178-andante',
+      'mahler5-mvt4',
+      'tosca-elucevan-full',
+      'dubrovay-fellini-full',
+    ],
+    citationIds: ['repp-1990', 'walker-1989', 'zychowicz-2011', 'budden-2002'],
   },
   {
     id: 'node-string-techniques',
@@ -839,15 +1034,34 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 19. század végétől és a 20. században a vonós hangszíntechnika önálló szerkezetalkotó dimenzióvá vált. A pizzicato (pengetés) ritmikai élességet és levegőt ad a szövetnek, a con sordino (hangtompítóval játszott) hangzás fátyolos, távoli fényt hoz létre, a sul ponticello (közvetlenül a húrláb mellett húzott vonó) fémes, fagyos felhangokat szólaltat meg, a col legno (a vonó fájával történő megütés vagy húzás) pedig száraz, ütőhangszeres zörejt teremt. Mahler V. szimfóniájában a tompított vonósok, a III. tétel álomszerű pizzicato-triója és a vonós portamento-hagyomány (James L. Zychowicz, 2011) alapvető dramaturgiai szerepet kap. Bartók Sz. 106-os művében pedig a nyitófúga végig szordínós indításától a csúcspont tompítólevételén és a II. tétel csattanó Bartók-pizzicatóin át a III. tétel éjszakai tremolóiig és glissandóiig ezek a játékmódok építik fel a mű teljes hangszín-architektúráját (Somfai László, 1996; Kovács Sándor, 2013).',
     laymanExplanation:
       'Egy hegedű vagy cselló messze nem csak egyetlen módon tud szólni: ha az ujjal megpengetik (pizzicato), pattogó ritmust ad; ha apró fésűszerű tompítót tesznek a húrlábra (sordino), titokzatosan suttog; a húrláb mellé csúsztatott vonó (sul ponticello) borzongatóan üveges hangot ad, a vonó fájával való kopogtatás (col legno) pedig száraz ütőhangszerré varázsolja a vonóst.',
-    relatedWorkIds: ['mahler-sym5', 'bartok-sz106'],
+    relatedWorkIds: [
+      'mahler-sym5',
+      'bartok-sz106',
+      'vivaldi-four-seasons',
+      'corelli-op6-8',
+    ],
     relatedSectionIds: [
       'mahler5-mvt1',
       'mahler5-mvt3',
       'sz106-mvt1',
       'sz106-mvt2',
       'sz106-mvt3',
+      'vivaldi-spring-1',
+      'vivaldi-spring-2',
+      'vivaldi-summer-3',
+      'vivaldi-winter-1',
+      'vivaldi-winter-2',
+      'corelli-1',
+      'corelli-3',
+      'corelli-5',
     ],
-    citationIds: ['zychowicz-2011', 'somfai-1996', 'kovacs-2013'],
+    citationIds: [
+      'zychowicz-2011',
+      'somfai-1996',
+      'kovacs-2013',
+      'talbot-2000',
+      'allsop-1999',
+    ],
   },
   {
     id: 'node-war-of-romantics',
@@ -876,6 +1090,98 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     relatedWorkIds: ['bartok-sz106', 'brahms-sym4'],
     relatedSectionIds: ['sz106-mvt2', 'sz106-mvt4', 'brahms4-mvt2'],
     citationIds: ['kroo-1980', 'somfai-1996', 'loges-2012'],
+  },
+  {
+    id: 'node-verismo-aria-dramaturgy',
+    pillarId: 'historical-context',
+    title: 'Verizmus és a késő romantikus olasz operaária dramaturgiája',
+    summary:
+      'Hogyan olvasztja össze Puccini a nyers színpadi realizmust, a beszédszerű parlando-recitativót és a zenekari motívum-emlékezetet egyetlen katartikus monológáriában.',
+    deepExplanation:
+      'A 19. század végének olasz verista operaáramlata (Mascagni, Leoncavallo, és sajátos, kifinomult szintézissel Giacomo Puccini, Julian Budden, 2002) a mitológiai hősiesség helyett hús-vér szereplők szélsőséges lélektani pillanatait vitte színpadra. A Tosca III. felvonásában, Cavaradossi „E lucevan le stelle” áriájában a hagyományos zárt áriaforma teljesen átalakul: a zenekar szólóklarinétja idézi fel a szerelmi emlékmotívumot, miközben az énekes megtört parlando-deklamációval beszél fölötte, és csak a belső gát átszakadásakor („O dolci baci”) veszi át a fődallamot, amely a „Muoio disperato!” kétségbeesett csúcspontjában teljesedik ki.',
+    laymanExplanation:
+      'A verizmus az „igazság” operája: nem távoli hősökről, hanem valódi emberi félelemről, szerelemről és fájdalomról szól. Puccini ezért nem díszes, régimódi dalbetétet ír Cavaradossinak, hanem szinte filmszerűen követi a gondolatait a halk visszaemlékezéstől a szívbemarkoló kiáltásig.',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedSectionIds: ['tosca-elucevan-full'],
+    citationIds: ['budden-2002'],
+  },
+  {
+    id: 'node-baroque-ritornello-program-music',
+    pillarId: 'form-architecture',
+    title: 'Barokk ritornell-forma és hangszeres programzene',
+    summary:
+      'A visszatérő zenekari tutti-téma (ritornell) és a virtuóz szólóepizódok hangnemi váltakozása, amely Vivaldi szonettes évszakfestését és Bach oratórium-tételeit egyaránt hordozza.',
+    deepExplanation:
+      'Antonio Vivaldi tökéletesítette a késő barokk versenymű központi szerkezeti elvét, a ritornell-formát (Michael Talbot, 2000): egy karakteres, modulálható zenekari téma (ritornell) újra és újra visszatér különböző hangnemekben, keretbe foglalva a szólóhangszer vagy énekes egyre virtuózabb, moduláló epizódjait. A négy évszakban Vivaldi ezt a szilárd formai gerincet költői programmal (négy szonett pontos zenei képeivel) tölti meg, J. S. Bach pedig ugyanezt a vivaldiánus ritornell-elvet ültette át a Karácsonyi oratórium nyitókórusába és szólóáriáiba (Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989).',
+    laymanExplanation:
+      'A ritornell olyan, mint egy zenekari refrén: újra és újra felcsendül, de közben mindig más hangnemben tér vissza, a kettő között pedig a szólóhegedű (Vivaldinál) vagy az énekes (Bachnál) szabadon meséli el a saját kalandját, legyen az nyári zivatar vagy karácsonyi örömének.',
+    relatedWorkIds: ['vivaldi-four-seasons', 'bach-bwv248'],
+    relatedSectionIds: [
+      'vivaldi-spring-1',
+      'vivaldi-summer-3',
+      'vivaldi-autumn-1',
+      'vivaldi-winter-1',
+      'bwv248-1',
+      'bwv248-4',
+      'bwv248-8',
+    ],
+    citationIds: ['talbot-2000', 'wolff-2000', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-concerto-grosso-pastorale',
+    pillarId: 'form-architecture',
+    title: 'Concerto grosso (concertino és ripieno) és karácsonyi pastorale',
+    summary:
+      'A kis szólistacsoport (concertino) és a teljes vonóskar (ripieno) barokk párbeszéde, valamint a 12/8-os, dudabasszusos itáliai karácsonyi pastorale hagyománya.',
+    deepExplanation:
+      'Arcangelo Corelli op. 6-os sorozatával (Peter Allsop, 1999) vált klasszikussá a concerto grosso műfaja, amelyben három szólista (két hegedű és cselló: a concertino) lép kiegyensúlyozott térbeli és dinamikai párbeszédbe a teljes vonószenekarral (ripieno). A római karácsonyi hagyomány különleges gyöngyszeme a 12/8-os Pastorale: kitartott kvint- vagy tonika-orgonapont (dudabasszus) felett ringatózó terc-párhuzamok idézik meg az olasz pásztorok (pifferari) éjféli zenéjét, amely Corelli op. 6 Nr. 8 zárótételében és Vivaldi Tavasz-fináléjában egyaránt felejthetetlen formát öltött (Michael Talbot, 2000; Nikolaus Harnoncourt, 1989).',
+    laymanExplanation:
+      'A concerto grossóban nem egyetlen magányos szólista áll szemben a zenekarral, hanem egy háromtagú kis csapat beszélget barátságosan a nagy vonóskarral. A karácsonyi pastorale pedig a régi itáliai pásztorok éjféli dudazenéjét varázsolja vonósokra: mély, hosszan búgó alaphang felett két hegedű ringatózik, mint egy békés altatódal.',
+    relatedWorkIds: ['corelli-op6-8', 'vivaldi-four-seasons'],
+    relatedSectionIds: [
+      'corelli-1',
+      'corelli-2',
+      'corelli-3',
+      'corelli-6',
+      'vivaldi-spring-3',
+    ],
+    citationIds: ['allsop-1999', 'talbot-2000', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-oratorio-parody-chorale',
+    pillarId: 'historical-context',
+    title: 'Barokk oratórium, paródiaeljárás és evangélikus korál',
+    summary:
+      'Hogyan épít Bach az evangéliumi recitativóból, világi kantátákból átlényegített áriákból (paródia) és közösségi korálokból egységes karácsonyi zenedrámát.',
+    deepExplanation:
+      'A lutheránus barokk oratórium három eltérő nézőpontot sző egyetlen dramaturgiává (Christoph Wolff, 2000): a bibliai történetet elbeszélő Evangélista recitativóit, a személyes lelki reflexiót hordozó szólóáriákat és a gyülekezet közös imáját megtestesítő négyszólamú korálokat. A Karácsonyi oratórium (BWV 248) híres példája a barokk paródiaeljárásnak (amely a 18. században nem gúnyolódást, hanem igényes, új szövegre történő átkomponálást jelentett): Bach korábbi világi köszöntő-kantátáinak (BWV 213, BWV 214) legszebb tételeit emelte át gondos hangfestő és retorikai finomhangolással a karácsonyi ünnepkörbe (Nikolaus Harnoncourt, 1989).',
+    laymanExplanation:
+      'A zenetörténetben a „paródia” nem viccelődést jelent: Bach úgy gondolta, hogy a szász udvarnak írt ragyogó ünnepi zenéi túl értékesek ahhoz, hogy csak egyszer szólaljanak meg, ezért új, karácsonyi szöveggel és finom módosításokkal örök életű egyházi mesterművé emelte őket a Karácsonyi oratóriumban.',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedSectionIds: [
+      'bwv248-1',
+      'bwv248-2',
+      'bwv248-4',
+      'bwv248-5',
+      'bwv248-7',
+      'bwv248-8',
+      'bwv248-9',
+    ],
+    citationIds: ['wolff-2000', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-classical-surprise-variation',
+    pillarId: 'form-architecture',
+    title: 'Klasszikus témavariáció, menüett és szimfonikus humor',
+    summary:
+      'Hogyan teszi Joseph Haydn a várakozások játékos kijátszását, a karaktervariációt és a scherzo-sebességű menüettet a bécsi klasszika szerkezeti motorjává.',
+    deepExplanation:
+      'A bécsi klasszikus szimfóniában (Charles Rosen, 1977; H. C. Robbins Landon, 1976) a zenei humor nem külső geg, hanem formai intelligencia: pontosan azért működik, mert a hallgató világos klasszikus periódus- és dinamikai elvárásait fordítja ki. Haydn 94. szimfóniájának C-dúr Andante tétele az egyszerű, kétszer halkan elhangzó dallamot egyetlen fortissimo üstdobütéssel billenti ki, majd négy kontrasztos karaktervariációval (csipkefinom hegedű-ellenpont, viharos c-moll dráma, oboás díszítés, ünnepélyes rézfúvós apoteózis) bontja ki, míg a III. tétel szélsebes Allegro molto menüettje már a beethoveni scherzo közvetlen elődje.',
+    laymanExplanation:
+      'Haydn úgy játszik a hallgató fülével, mint egy zseniális történetmesélő: elaltatja a figyelmedet egy ártatlan, halk dallammal, majd rácsap az üstdobra, és utána négyszer is egészen új ruhába öltözteti ugyanazt a témát, a gyengéd suttogástól a viharos drámáig.',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedSectionIds: ['haydn94-mvt2', 'haydn94-mvt3'],
+    citationIds: ['landon-1976', 'rosen-1977'],
   },
 ];
 
@@ -949,6 +1255,66 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Szimfonikus dramaturgia, korál-áttörés és agogika',
     explanation:
       'Beethoven VII. szimfóniájának gyászmenet-karakterű Allegrettójától és ritmikai katarzisától egyenes út vezet Mahler V. szimfóniájának Trauermarsch-nyitányáig, korál-áttöréséig és az Adagietto előadói tempóvitájáig.',
+  },
+  {
+    id: 'edge-corelli-vivaldi-baroque-concerto',
+    sourceWorkId: 'corelli-op6-8',
+    targetWorkId: 'vivaldi-four-seasons',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-concerto-grosso-pastorale',
+    label: 'Római concerto grossótól a velencei szólóversenyműig',
+    explanation:
+      'Corelli kiegyensúlyozott concertino-ripieno párbeszéde és 12/8-os karácsonyi Pastoraléja közvetlenül nyitotta meg az utat Vivaldi virtuóz hegedűversenyei és a Tavasz záró pásztortánca felé.',
+  },
+  {
+    id: 'edge-vivaldi-bach-ritornello',
+    sourceWorkId: 'vivaldi-four-seasons',
+    targetWorkId: 'bach-bwv248',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-baroque-ritornello-program-music',
+    label: 'Vivaldi ritornell-formája Bach oratórium-műhelyében',
+    explanation:
+      'Bach fiatalkori Vivaldi-átiratai mélyen beépültek saját formanyelvébe: a Karácsonyi oratórium nyitókórusa és nagy szólóáriái ugyanarra a feszes barokk ritornell-architektúrára épülnek, mint A négy évszak tételei.',
+  },
+  {
+    id: 'edge-bach-oratorio-passacaglia',
+    sourceWorkId: 'bach-bwv582',
+    targetWorkId: 'bach-bwv248',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-fugue-architecture',
+    label: 'Weimari orgonapolifónia és lipcsei oratórium-ellenpont',
+    explanation:
+      'Bach két nagy korszakának találkozása: a weimari c-moll passacaglia és fúga szigorú billentyűs kontrapunktja Lipcsében ünnepi kórusszövetté, trombitás ritornellé és lutheránus korálharmonizációvá tágul.',
+  },
+  {
+    id: 'edge-haydn-beethoven-symphony',
+    sourceWorkId: 'haydn-sym94',
+    targetWorkId: 'beethoven-sym7',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-sonata-slow-intro',
+    label: 'Haydn londoni szimfóniájától Beethoven szonátadramaturgiájáig',
+    explanation:
+      'Haydn 94. szimfóniájának harmóniailag kétértelmű lassú bevezetése, szellemes dinamikai kontrasztjai és szélsebes Allegro molto menüettje közvetlen előzménye Beethoven VII. szimfóniájának 62 ütemes bevezetéséhez és scherzójához.',
+  },
+  {
+    id: 'edge-liszt-dubrovay-paraphrase',
+    sourceWorkId: 'liszt-sonata-bminor',
+    targetWorkId: 'dubrovay-fellini',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-liszt-academy-tradition',
+    label: 'A budapesti Zeneakadémia virtuóz zongora- és parafrázishagyománya',
+    explanation:
+      'Liszt Ferenc tematikus transzformációra épülő nagyromantikus zongoranyelve több mint másfél évszázad múltán is élő forrásként hat Dubrovay László kortárs parafrázisában és Balázs János zeneakadémiai előadóművészetében.',
+  },
+  {
+    id: 'edge-puccini-mahler-late-romantic',
+    sourceWorkId: 'puccini-tosca',
+    targetWorkId: 'mahler-sym5',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-rubato-agogics',
+    label: 'Századfordulós rubato, kromatika és lélektani csúcspont',
+    explanation:
+      'Mind az 1900-as Tosca „E lucevan le stelle” áriája, mind az 1902-es Mahler V. szimfónia Adagietto tétele a századforduló kifejező agogikájából, kromatikus sóvárgásából és intim hangszínpalettájából épít katartikus vallomást.',
   },
 ];
 

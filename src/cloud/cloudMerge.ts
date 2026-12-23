@@ -310,7 +310,7 @@ export function parseCloudUserProfileDoc(
   const theme: SalonTheme =
     raw.theme === 'dark-salon' || raw.theme === 'parchment'
       ? raw.theme
-      : 'parchment';
+      : 'dark-salon';
   const showLaymanLayer =
     typeof raw.showLaymanLayer === 'boolean' ? raw.showLaymanLayer : false;
 
@@ -345,7 +345,7 @@ export function buildCloudUserProfileDoc(
   const theme: SalonTheme =
     state.theme === 'dark-salon' || state.theme === 'parchment'
       ? state.theme
-      : 'parchment';
+      : 'dark-salon';
 
   return {
     version: CLOUD_PROFILE_VERSION,

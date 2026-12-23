@@ -7,12 +7,18 @@ import type {
   Recording,
   TimingSource,
 } from '../types/musicology';
+import { BACH_BWV248 } from './works/bach-bwv248';
 import { BACH_BWV582 } from './works/bach-bwv582';
 import { BARTOK_SZ106 } from './works/bartok-sz106';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
+import { CORELLI_OP6_8 } from './works/corelli-op6-8';
+import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
+import { HAYDN_SYM94 } from './works/haydn-sym94';
 import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
+import { PUCCINI_TOSCA } from './works/puccini-tosca';
+import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import {
   COMPOSER_BIOGRAPHIES,
   PERFORMER_BIOGRAPHIES,
@@ -32,6 +38,9 @@ export const GENRE_LABELS: Readonly<Record<GenreId, string>> = {
   'zenekari-mu': 'Zenekari mű',
   versenymu: 'Versenymű',
   kamarazene: 'Kamarazene',
+  opera: 'Operaária / színpadi zene',
+  oratorium: 'Oratórium / kantáta',
+  zongoramu: 'Zongoramű',
 };
 
 export const TIMING_SOURCE_LABELS: Readonly<Record<TimingSource, string>> = {
@@ -148,6 +157,96 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Éjszaka zenéje hangszínköltészet és antifonális térszervezés',
     ],
     ...COMPOSER_BIOGRAPHIES.bartok!,
+  },
+  {
+    id: 'corelli',
+    fullName: 'Arcangelo Corelli',
+    shortName: 'Corelli',
+    birthYear: 1653,
+    deathYear: 1713,
+    era: 'barokk',
+    portraitSummary:
+      'A barokk hegedűművészet, a triószonáta és a római concerto grosso klasszikus arányteremtője, akinél a szuszpenziós ellenpont és a dúr-moll tonalitás nemes egyensúlya két évszázadra mintává vált.',
+    laymanSummary:
+      'Az itáliai barokk vonószene nagy mestere, aki megteremtette a kis szólistacsoport és a nagy vonószenekar párbeszédét, és megajándékozta a világot a legbékésebb karácsonyi Pastorale dallamával.',
+    stylisticHallmarks: [
+      'Concertino és ripieno egyensúlyos párbeszéde (concerto grosso)',
+      'Kifejező szuszpenziók (késleltetett disszonanciák) és kvintkörös szekvenciák',
+      'Siciliana-pastorale 12/8-os ünnepi hangszínvilág',
+    ],
+    ...COMPOSER_BIOGRAPHIES.corelli!,
+  },
+  {
+    id: 'vivaldi',
+    fullName: 'Antonio Vivaldi',
+    shortName: 'Vivaldi',
+    birthYear: 1678,
+    deathYear: 1741,
+    era: 'barokk',
+    portraitSummary:
+      'A velencei késő barokk zseniális újítója, aki a háromtételes szólóversenyművet, a dinamikus ritornell-formát és a hangszeres programzenét világhírű, energiától szikrázó művészi nyelvre emelte.',
+    laymanSummary:
+      'A „Vörös Pap” néven ismert velencei hegedűvirtuóz, aki képes volt madárdalt, nyári vihart, ugató kutyát és téli fagyot is kristálytiszta, sodró lendületű barokk zenévé varázsolni.',
+    stylisticHallmarks: [
+      'Háromtételes szólóversenymű és szikrázó ritornell-architektúra',
+      'Szonettekre épülő, plasztikus hangszeres programzene',
+      'Virtuóz vonóstechnikák (bariolage, tremoló, pizzicato, sordinó)',
+    ],
+    ...COMPOSER_BIOGRAPHIES.vivaldi!,
+  },
+  {
+    id: 'haydn',
+    fullName: 'Joseph Haydn',
+    shortName: 'Haydn',
+    birthYear: 1732,
+    deathYear: 1809,
+    era: 'klasszika',
+    portraitSummary:
+      'A bécsi klasszikus szimfónia és vonósnégyes megteremtője, aki a tömör motivikus kidolgozást, a ragyogó szonátaforma-egyensúlyt és a szellemes zenei humort egységes nagyformai építészetté emelte.',
+    laymanSummary:
+      'A szimfónia atyja, aki csaknem harminc évig az Esterházy hercegek magyarországi kastélyában kísérletezett saját zenekarával, majd Londonban világsikerű, tréfás és életörömtől sugárzó mesterműveket alkotott.',
+    stylisticHallmarks: [
+      'Lassú bevezetések és tömör, szellemes szonátaforma-kidolgozás',
+      'Váratlan dinamikai, ritmikai és harmóniai meglepetések (szimfonikus humor)',
+      'Scherzo-sebességű menüettek és karaktergazdag variációsorozatok',
+    ],
+    ...COMPOSER_BIOGRAPHIES.haydn!,
+  },
+  {
+    id: 'puccini',
+    fullName: 'Giacomo Puccini',
+    shortName: 'Puccini',
+    birthYear: 1858,
+    deathYear: 1924,
+    era: 'romantika',
+    portraitSummary:
+      'A késő romantikus és verista olasz opera legnagyobb színházi géniusza, akinél a félreismerhetetlen dallamérzék, a wagneri motívumszövés és a lélektani pontosságú zenekari hangfestészet elsöprő erejű zenedrámává olvad.',
+    laymanSummary:
+      'Az olasz opera varázslója, aki olyan szívbemarkoló áriákat és filmszerűen feszült színpadi pillanatokat írt, hogy pár perc alatt mélyen átéljük szereplői szerelmét, félelmét és életvágyát.',
+    stylisticHallmarks: [
+      'Verista lélektani realizmus és filmszerű színpadi időzítés',
+      'Zenekari motívum-emlékezet és parlando-recitativo átcsapása lírai csúcspontba',
+      'Késő romantikus kromatika és bársonyos fafúvós-vonós hangszerelés',
+    ],
+    ...COMPOSER_BIOGRAPHIES.puccini!,
+  },
+  {
+    id: 'dubrovay',
+    fullName: 'Dubrovay László',
+    shortName: 'Dubrovay László',
+    birthYear: 1943,
+    deathYear: undefined,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'Kossuth-díjas magyar zeneszerző és a Nemzet Művésze, aki Stockhausen kölni elektronikus-akusztikai műhelyének felhang-gondolkodását a budapesti Zeneakadémia nagy virtuóz hangszeres és Liszt-parafrázis hagyományával ötvözte.',
+    laymanSummary:
+      'Élő, Kossuth-díjas magyar zeneszerző, aki a modern hangzásokat és a régi nagy virtuóz zongorastílust összekapcsolva rendkívül színes, színház- és filmszerű koncertműveket alkot.',
+    stylisticHallmarks: [
+      'Természetes felhangsorra és rezonanciára épülő kortárs harmóniavilág',
+      'Liszt-hagyományból táplálkozó virtuóz zongoratechnika és parafrázis-művészet',
+      'Filmes karakterváltások, költői-groteszk hangulatkontrasztok',
+    ],
+    ...COMPOSER_BIOGRAPHIES.dubrovay!,
   },
 ];
 
@@ -273,6 +372,116 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Érzékeny fülű mai karmester, aki különös gonddal emeli ki a halk, titokzatos hangszíneket és a színpadi tér hatását.',
     ...PERFORMER_BIOGRAPHIES['vasily-petrenko']!,
   },
+  {
+    id: 'luciano-pavarotti',
+    name: 'Luciano Pavarotti',
+    role: 'tenor',
+    activeTradition: 'Klasszikus olasz bel canto és verista tenorhagyomány',
+    artisticProfile:
+      'Napfényes, rendkívüli horderejű squillo-hangszínéről, makulátlan olasz dikciójáról és kristálytiszta magas regiszteréről híres legendás tenor.',
+    laymanProfile:
+      'A világ egyik legismertebb és legszeretettebb operaénekese: hangja olyan tiszta és ragyogó, hogy az első hangtól magával ragadja a hallgatót.',
+    ...PERFORMER_BIOGRAPHIES['luciano-pavarotti']!,
+  },
+  {
+    id: 'placido-domingo',
+    name: 'Plácido Domingo',
+    role: 'tenor',
+    activeTradition: 'Drámai-lírai olasz és spanyol operahagyomány',
+    artisticProfile:
+      'Meleg, baritonális színű tenorjával és lenyűgöző színészi jelenlétével a verista operaszínpad és az operafilmek egyik legnagyobb formátumú alakja.',
+    laymanProfile:
+      'Karizmatikus spanyol világsztár, aki nemcsak bársonyosan mély, erős hangjával, hanem átütő színészi játékával is felejthetetlenné teszi Puccini hőseit.',
+    ...PERFORMER_BIOGRAPHIES['placido-domingo']!,
+  },
+  {
+    id: 'balazs-janos',
+    name: 'Balázs János',
+    role: 'zongoraművész',
+    activeTradition: 'Budapesti Zeneakadémia: Liszt- és Cziffra-hagyomány',
+    artisticProfile:
+      'Kossuth-díjas magyar zongoraművész, akinek játékában a romantikus-virtuóz parafrázis-hagyomány és a kortárs magyar zongorairodalom ihletett hangszínérzékkel találkozik.',
+    laymanProfile:
+      'A fiatalabb generáció Kossuth-díjas magyar zongoravirtuóza, aki a Cziffra Fesztivál alapítójaként lélegzetelállító technikával és szívvel kelti életre a régi és a mai magyar zenét.',
+    ...PERFORMER_BIOGRAPHIES['balazs-janos']!,
+  },
+  {
+    id: 'janine-jansen',
+    name: 'Janine Jansen',
+    role: 'hegedűművész',
+    activeTradition: 'Holland és európai szólista-kamarazenei tradíció',
+    artisticProfile:
+      'Rendkívüli kifejezőerejű, szuggesztív színpadi jelenlétű holland hegedűművész, aki Vivaldi versenyműveit izzó drámaisággal és kamaraszerű közvetlenséggel formálja meg.',
+    laymanProfile:
+      'Világhírű holland hegedűművész, akinek játékában minden hang él és lélegzik: vele A négy évszak minden vihara és madárdala valóságos kalanddá válik.',
+    ...PERFORMER_BIOGRAPHIES['janine-jansen']!,
+  },
+  {
+    id: 'voices-of-music',
+    name: 'Voices of Music',
+    role: 'együttes',
+    activeTradition: 'Historikus régizenei előadási gyakorlat (korabeli hangszerek)',
+    artisticProfile:
+      'San Franciscó-i korabeli hangszeres barokk együttes, amely bélhúrokkal, barokk vonókkal és gazdag basso continuoval (teorb, csembaló) kelti életre Corelli és Vivaldi autentikus hangzásvilágát.',
+    laymanProfile:
+      'Különleges amerikai régizenei együttes, amely háromszáz éves típusú barokk hangszereken, csillogó csembalóval és lanttal mutatja meg, hogyan szóltak valaha Vivaldi és Corelli művei.',
+    ...PERFORMER_BIOGRAPHIES['voices-of-music']!,
+  },
+  {
+    id: 'adam-fischer',
+    name: 'Fischer Ádám',
+    role: 'karmester',
+    activeTradition: 'Bécsi-magyar klasszikus és Haydn-karmesteri tradíció',
+    artisticProfile:
+      'Kossuth-díjas magyar karmester, Haydn összes szimfóniájának lemezre vevője, aki szellemes retorikával, áttetsző kamarazenekari arányokkal és fertődi-bécsi stílusismerettel vezényli a bécsi klasszikát.',
+    laymanProfile:
+      'Világhírű magyar karmester, Haydn zenéjének egyik legnagyobb élő szakértője: nála minden klasszikus szimfónia friss, pajkos és kristálytiszta.',
+    ...PERFORMER_BIOGRAPHIES['adam-fischer']!,
+  },
+  {
+    id: 'andris-nelsons',
+    name: 'Andris Nelsons',
+    role: 'karmester',
+    activeTradition: 'Balti-német nagyzenekari és Gewandhaus tradíció',
+    artisticProfile:
+      'A Boston Symphony Orchestra és a lipcsei Gewandhausorchester karmestere, akinek meleg, gazdag tónusú, nagy ívű szimfonikus előadásai a klasszikus formát romantikus színgazdagsággal töltik meg.',
+    laymanProfile:
+      'A világ két vezető zenekarát (Boston és Lipcse) is irányító lett karmester, akinek keze alatt a klasszikus szimfóniák telt, ragyogó nagytermi hangzással szólnak.',
+    ...PERFORMER_BIOGRAPHIES['andris-nelsons']!,
+  },
+  {
+    id: 'shunske-sato',
+    name: 'Shunske Sato',
+    role: 'hegedűművész',
+    activeTradition: 'Holland historikus barokk iskola (Netherlands Bach Society)',
+    artisticProfile:
+      'Historikus barokk hegedűművész és zenekarvezető, a Netherlands Bach Society egykori művészeti vezetője, aki Bach kantátáiban és oratóriumaiban rugalmas táncritmussal és kamarazenei áttetszőséggel vezet.',
+    laymanProfile:
+      'Rendkívül energikus japán-holland hegedűs és zenekarvezető, aki a hegedűjével a kezében irányítja a holland Bach-együttest, könnyed, örömteli lendületet adva a Karácsonyi oratóriumnak.',
+    ...PERFORMER_BIOGRAPHIES['shunske-sato']!,
+  },
+  {
+    id: 'john-eliot-gardiner',
+    name: 'Sir John Eliot Gardiner',
+    role: 'karmester',
+    activeTradition: 'Brit historikus régizenei és kórusiskola (Monteverdi Choir)',
+    artisticProfile:
+      'A Monteverdi Choir és az English Baroque Soloists alapítója, a Bach Cantata Pilgrimage megálmodója, akinek Bach-interpretációit drámai kóruserő és kimeríthetetlen zenei intenzitás jellemzi.',
+    laymanProfile:
+      'A brit régizenei mozgalom legendás karmestere, aki világhírű kórusával a történelmi templomokban tette újra izgalmassá és ünnepélyessé Bach vokális remekműveit.',
+    ...PERFORMER_BIOGRAPHIES['john-eliot-gardiner']!,
+  },
+  {
+    id: 'hr-sinfonieorchester-baroque',
+    name: 'hr-Sinfonieorchester',
+    role: 'együttes',
+    activeTradition: 'Német rádió-szimfonikus és kamarazenekari tradíció (Frankfurt)',
+    artisticProfile:
+      'A Frankfurti Rádió Szimfonikus Zenekara, amely kamarazenekari összeállításban, csembaló-continuóval kísérve is rendkívüli tónuskultúrával és formai arányérzékkel tolmácsolja a barokk concerto grosso repertoárt.',
+    laymanProfile:
+      'Németország egyik legjobb rádiózenekara Frankfurtból, amely kis, meghitt kamarazenekari felállásban meleg, selymes hangzással kelti életre Corelli Karácsonyi concertóját.',
+    ...PERFORMER_BIOGRAPHIES['hr-sinfonieorchester-baroque']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -282,6 +491,12 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   BRAHMS_SYM4,
   MAHLER_SYM5,
   BARTOK_SZ106,
+  PUCCINI_TOSCA,
+  DUBROVAY_FELLINI,
+  VIVALDI_FOUR_SEASONS,
+  HAYDN_SYM94,
+  BACH_BWV248,
+  CORELLI_OP6_8,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

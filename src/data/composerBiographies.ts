@@ -7,7 +7,7 @@ import type {
 export interface ComposerBiographyData {
   readonly portrait?: PortraitMedia;
   readonly birthDateAndPlace: string;
-  readonly deathDateAndPlace: string;
+  readonly deathDateAndPlace?: string;
   readonly nationalityOrOrigin: string;
   readonly majorCenters: readonly string[];
   readonly biographyNarrative: string;
@@ -22,8 +22,9 @@ export interface ComposerBiographyData {
 
 export interface PerformerBiographyData {
   readonly portrait?: PortraitMedia;
-  readonly birthYear: number;
+  readonly birthYear?: number;
   readonly deathYear?: number;
+  readonly foundingYear?: number;
   readonly nationalityOrOrigin: string;
   readonly careerHighlights: readonly string[];
   readonly wikipediaUrl: string;
@@ -83,9 +84,10 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       {
         period: '1723 - 1750',
         place: 'Lipcse',
-        title: 'Tamás-kántorság, passiók és késői kontrapunktikus összegzés',
+        title: 'Tamás-kántorság, Karácsonyi oratórium és késői kontrapunktikus összegzés',
         detail:
-          'Lipcse négy templomának zenei vezetőjeként írta meg kantátaciklusait, a Máté-passiót, a h-moll misét, valamint utolsó éveiben a Musikalisches Opfer és A fúga művészete monumentális ciklusait; 1750-ben szemműtéte szövődményei következtében hunyt el.',
+          'Lipcse négy templomának zenei vezetőjeként írta meg kantátaciklusait, a Máté-passiót, az 1734-es Karácsonyi oratóriumot (BWV 248), a h-moll misét, valamint utolsó éveiben a Musikalisches Opfer és A fúga művészete monumentális ciklusait; 1750-ben szemműtéte szövődményei következtében hunyt el.',
+        highlightsSalonWorkId: 'bach-bwv248',
       },
     ],
     historicalInfluences: [
@@ -558,6 +560,396 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  corelli: {
+    portrait: {
+      fileName: 'corelli.jpg',
+      altText: 'Arcangelo Corelli portréja (Hugh Howard, 1697)',
+      caption: 'Hugh Howard festménye (1697)',
+      creator: 'Hugh Howard',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Arcangelo_Corelli,_portrait_by_Hugh_Howard_(1697).jpg',
+    },
+    birthDateAndPlace: '1653. február 17., Fusignano (Pápai Állam)',
+    deathDateAndPlace: '1713. január 8., Róma',
+    nationalityOrOrigin: 'Olasz (Romagna / Róma)',
+    majorCenters: ['Bologna', 'Róma'],
+    biographyNarrative:
+      'Arcangelo Corelli a barokk hegedűjáték és az olasz hangszeres kamarazene klasszikus törvényhozója volt. Bolognai tanulóévei után az 1670-es évek közepén telepedett le Rómában, ahol Krisztina volt svéd királynő, Benedetto Pamphili bíboros, majd Pietro Ottoboni bíboros palotájának zenei vezetőjeként az európai koncertélet egyik legtekintélyesebb egyéniségévé vált.\n\nÉletműve rendkívül koncentrált, mindössze hat nyomtatott opuszszámból áll (op. 1-4 triószonáták, op. 5 hegedű-continuo szonáták, op. 6 tizenkét concerto grosso), mégis egész nemzedékek tanulták belőle a modern dúr-moll tonalitás egyensúlyát, a dallamos hegedű-kettősfogásokat és a zenekari fegyelmet. Rómában a Pantheonban helyezték örök nyugalomra, közvetlenül Raffaello sírja mellett.',
+    biographyTimeline: [
+      {
+        period: '1653 - 1675',
+        place: 'Fusignano és Bologna',
+        title: 'Hegedűtanulmányok a bolognai iskolában',
+        detail:
+          'A bolognai Accademia Filarmonica körében sajátította el az itáliai vonóstechnika és a templomi szonáta (sonata da chiesa) mesterségét.',
+      },
+      {
+        period: '1675 - 1689',
+        place: 'Róma',
+        title: 'Római felemelkedés és az első triószonáták',
+        detail:
+          'Krisztina svéd királynő és Pamphili bíboros zenekarának vezetőjeként kiadta az op. 1-3 triószonátákat, amelyek Európa-szerte mintává váltak.',
+      },
+      {
+        period: '1690 - 1708',
+        place: 'Róma (Palazzo della Cancelleria)',
+        title: 'Ottoboni bíboros szolgálatában és az op. 5 szonáták',
+        detail:
+          'Pietro Ottoboni bíboros udvarában szervezte a híres római hétfői hangversenyeket és a karácsonyi zenekari előadásokat; 1700-ban jelent meg az op. 5 hegedűszonáta-sorozat.',
+      },
+      {
+        period: '1713 - 1714',
+        place: 'Róma és Amszterdam',
+        title: 'A Pantheon-síremlék és a posztumusz op. 6 concerto grosso kötet',
+        detail:
+          '1713 januárjában hunyt el; fő zenekari műve, az op. 6 tizenkét concerto grosso (köztük a 8. g-moll Karácsonyi concerto) 1714-ben jelent meg Amszterdamban.',
+        highlightsSalonWorkId: 'corelli-op6-8',
+      },
+    ],
+    historicalInfluences: [
+      'Bolognai hegedű- és szonátaiskola',
+      'Római templomi polifónia és operai énekstílus',
+      'Korai olasz triószonáta és basso continuo gyakorlat',
+    ],
+    historicalLegacy:
+      'Corelli művei adták meg a barokk tonalitás, a triószonáta és a concerto grosso kristálytiszta klasszikus arányait: közvetlenül hatott Vivaldira, Händelre, J. S. Bachra és az egész 18. századi hegedűiskolára.',
+    keyWorks: [
+      {
+        title: 'Tizenkét hegedűszonáta (köztük a „La Folia”)',
+        catalogOrYear: 'Op. 5 (1700)',
+        significance:
+          'A barokk szólóhegedű-irodalom legfontosabb pedagógiai és előadóművészi alapkönyve.',
+      },
+      {
+        title: 'Tizenkét concerto grosso',
+        catalogOrYear: 'Op. 6 (1714)',
+        significance:
+          'A római concerto grosso műfajának betetőzése, benne a 8. g-moll Karácsonyi concertóval.',
+      },
+      {
+        title: 'Templomi és kamara-triószonáták',
+        catalogOrYear: 'Op. 1 - Op. 4 (1681 - 1694)',
+        significance:
+          'Az európai kamarazene két évszázadra meghatározó, négytételes modellje.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Arcangelo_Corelli',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Arcangelo_Corelli',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  vivaldi: {
+    portrait: {
+      fileName: 'vivaldi.jpg',
+      altText: 'Antonio Vivaldi feltételezett portréja (François Morellon la Cave / bolognai portré)',
+      caption: 'Történeti portréfestmény (Bologna, Museo internazionale e biblioteca della musica)',
+      creator: 'Ismeretlen 18. századi mester (bolognai portré)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Vivaldi.jpg',
+    },
+    birthDateAndPlace: '1678. március 4., Velence',
+    deathDateAndPlace: '1741. július 28., Bécs',
+    nationalityOrOrigin: 'Olasz (Velencei Köztársaság)',
+    majorCenters: ['Velence', 'Mantova', 'Róma', 'Bécs'],
+    biographyNarrative:
+      'Antonio Lucio Vivaldi, a „Vörös Pap” (Il Prete Rosso) a késő barokk olasz versenymű legnagyobb megújítója és Velence hangzásvilágának világhírű mestere volt. Édesapjától, a Szent Márk-bazilika hegedűsétől tanulta a hangszerjáték alapjait, majd 1703-ban pappá szentelték, ugyanebben az évben pedig a velencei Ospedale della Pietà leányárvaház hegedűtanára és később zenekarvezetője lett.\n\nTöbb mint ötszáz versenyművet, negyvennél több operát és hatalmas egyházzenei életművet alkotott. Az 1711-es L\'estro armonico és az 1725-ös op. 8 (A négy évszak) gyűjteményei forradalmasították a háromtételes szólóversenyművet és a ritornell-formát, amelyeket maga J. S. Bach is orgonára és csembalóra írt át Weimarban. Élete végén Bécsbe utazott új mecénás reményében, ám 1741 nyarán elszegényedve hunyt el; életművét a 20. század fedezte fel újra teljes pompájában.',
+    biographyTimeline: [
+      {
+        period: '1678 - 1703',
+        place: 'Velence',
+        title: 'Hegedűs neveltetés és pappá szentelés',
+        detail:
+          'Giovanni Battista Vivaldi hegedűs fiaként nőtt fel Velencében; 1703-ban pappá szentelték, és megkezdte oktatói munkáját az Ospedale della Pietà intézetben.',
+      },
+      {
+        period: '1711 - 1717',
+        place: 'Velence és Amszterdam',
+        title: 'A L\'estro armonico és az európai hírnév',
+        detail:
+          'Az op. 3 hegedűverseny-kötet meghódította Európát, és döntő hatást gyakorolt J. S. Bach weimari versenymű-stílusára.',
+      },
+      {
+        period: '1718 - 1725',
+        place: 'Mantova, Róma és Amszterdam',
+        title: 'Udvari karmesterség és A négy évszak kiadása',
+        detail:
+          'Mantovai udvari szolgálata és operabemutatói után 1725-ben Amszterdamban jelent meg az op. 8-as gyűjtemény, élén A négy évszak négy szonettes hegedűversenyével.',
+        highlightsSalonWorkId: 'vivaldi-four-seasons',
+      },
+      {
+        period: '1726 - 1741',
+        place: 'Velence és Bécs',
+        title: 'Késői operák, utazások és bécsi végjáték',
+        detail:
+          'Egész Itáliában és Közép-Európában mutatta be műveit, végül 1741-ben Bécsben hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Arcangelo Corelli és a bolognai-velencei hegedűiskola',
+      'Velencei barokk opera és színházi hangszínfestészet',
+      'Ospedale della Pietà virtuóz vonós- és fúvós együttese',
+    ],
+    historicalLegacy:
+      'Vivaldi teremtette meg a modern háromtételes szólóversenymű (gyors-lassú-gyors) és a ritornell-forma klasszikus modelljét, valamint a hangszeres programzene egyik legmaradandóbb mintaképét.',
+    keyWorks: [
+      {
+        title: 'L\'estro armonico (12 versenymű)',
+        catalogOrYear: 'Op. 3 (1711)',
+        significance:
+          'A barokk szólóversenymű forradalmi gyűjteménye, amelyből J. S. Bach több darabot billentyűs átiratban dolgozott fel.',
+      },
+      {
+        title: 'D-dúr Gloria',
+        catalogOrYear: 'RV 589',
+        significance:
+          'A barokk egyházzene egyik legfényesebb, legnépszerűbb kórus-zenekari remekműve.',
+      },
+      {
+        title: 'Stabat Mater',
+        catalogOrYear: 'RV 621',
+        significance:
+          'Elmélyült, fájdalmas szépségű alt szólókantáta, amely Vivaldi komor, lírai arcát mutatja meg.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Antonio_Vivaldi',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Antonio_Vivaldi',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  haydn: {
+    portrait: {
+      fileName: 'haydn.jpg',
+      altText: 'Joseph Haydn portréja (Thomas Hardy, 1791)',
+      caption: 'Thomas Hardy londoni portréfestménye (1791)',
+      creator: 'Thomas Hardy',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Joseph_Haydn.jpg',
+    },
+    birthDateAndPlace: '1732. március 31., Rohrau (Alsó-Ausztria)',
+    deathDateAndPlace: '1809. május 31., Bécs',
+    nationalityOrOrigin: 'Osztrák (Habsburg Birodalom / Magyar Királyság udvari szolgálata)',
+    majorCenters: ['Bécs', 'Kismarton (Eisenstadt)', 'Eszterháza (Fertőd)', 'London'],
+    biographyNarrative:
+      'Franz Joseph Haydn a bécsi klasszika egyik legfőbb megteremtője, akit méltán nevez az utókor a szimfónia és a vonósnégyes atyjának. Gyermekkorában a bécsi Szent István-székesegyház kórusfiújaként nevelkedett, majd csaknem három évtizeden át (1761 - 1790) az Esterházy hercegi család karmestereként dolgozott Kismartonban és a fertődi Eszterháza kastélyban, ahol saját zenekara élén - híres szavai szerint a világtól elzárva - „kénytelen volt eredetivé válni”.\n\nMiután 1790-ben független művésszé vált, két diadalmas londoni utazása során (1791 - 1792 és 1794 - 1795) megalkotta tizenkét londoni szimfóniáját, köztük a 94., G-dúr „Üstdob-szimfóniát”. Utolsó bécsi éveiben Händel ihletésére megírta A teremtés és Az évszakok oratóriumokat; barátsága Mozarttal és tanítványa, a fiatal Beethoven iránti hatása az egész 19. századi szimfonikus zenét meghatározta.',
+    biographyTimeline: [
+      {
+        period: '1732 - 1760',
+        place: 'Rohrau és Bécs',
+        title: 'Kórusfiú évek és szabadúszó bécsi kezdetek',
+        detail:
+          'A bécsi Szent István-dóm énekkarából indulva, Nicola Porpora kísérőjeként és önképzéssel sajátította el a klasszikus kontrapunkt és formálás alapjait.',
+      },
+      {
+        period: '1761 - 1790',
+        place: 'Kismarton és Eszterháza (Fertőd)',
+        title: 'Három évtized az Esterházy udvarban',
+        detail:
+          'Az Esterházy hercegek karmestereként több mint nyolcvan szimfóniát, vonósnégyes-sorozatokat és operákat írt, megteremtve a klasszikus zenekari nyelvet.',
+      },
+      {
+        period: '1791 - 1795',
+        place: 'London',
+        title: 'A tizenkét londoni szimfónia diadala',
+        detail:
+          'Johann Peter Salomon meghívására két londoni évadban mutatta be érett szimfóniáit, köztük a 94. „Üstdob-szimfóniát” (Hob. I:94) hatalmas közönségsikerrel.',
+        highlightsSalonWorkId: 'haydn-sym94',
+      },
+      {
+        period: '1796 - 1809',
+        place: 'Bécs',
+        title: 'A nagy késői oratóriumok és a bécsi klasszika megkoronázása',
+        detail:
+          'A teremtés (1798), Az évszakok (1801), a kései misék és vonósnégyesek születése után 1809-ben, Bécs napóleoni ostroma idején hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'C. P. E. Bach érzelmes (Empfindsamer) billentyűs stílusa',
+      'Barokk kontrapunkt (Fux, Händel) és olasz opera buffa',
+      'Közép-európai és magyar-osztrák népzenei ritmikai fordulatok',
+    ],
+    historicalLegacy:
+      'Haydn 104 számozott szimfóniájával és 68 vonósnégyesével megalkotta a motivikus kidolgozás, a szonátaforma és a szimfonikus humor nyelvezetét, amelyből Mozart és Beethoven közvetlenül építkezett.',
+    keyWorks: [
+      {
+        title: '104. (D-dúr) „Londoni” szimfónia',
+        catalogOrYear: 'Hob. I:104 (1795)',
+        significance:
+          'Haydn utolsó szimfóniája, a klasszikus négytételes szimfonikus forma összegzése.',
+      },
+      {
+        title: 'A teremtés (Die Schöpfung)',
+        catalogOrYear: 'Hob. XXI:2 (1798)',
+        significance:
+          'A felvilágosodás és a klasszikus kórus-zenekari oratórium csúcsműve a híres Káosz-bevezetéssel.',
+      },
+      {
+        title: '„Császár” (C-dúr) vonósnégyes',
+        catalogOrYear: 'Op. 76 Nr. 3 (1797)',
+        significance:
+          'A négy hangszer egyenrangú kamarazenei párbeszédének mintaképe.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Joseph_Haydn',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Joseph_Haydn',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  puccini: {
+    portrait: {
+      fileName: 'puccini.jpg',
+      altText: 'Giacomo Puccini archív portréfotója (Library of Congress)',
+      caption: 'Archív portréfotó (Library of Congress)',
+      creator: 'Library of Congress (archív felvétel)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Giacomo_Puccini_LCCN2005685154_(1)_cropped.jpg',
+    },
+    birthDateAndPlace: '1858. december 22., Lucca (Toszkána)',
+    deathDateAndPlace: '1924. november 29., Brüsszel',
+    nationalityOrOrigin: 'Olasz (Toszkána)',
+    majorCenters: ['Lucca', 'Milánó', 'Torre del Lago', 'Róma'],
+    biographyNarrative:
+      'Giacomo Puccini az olasz operatörténet utolsó nagy klasszikusa, aki Giuseppe Verdi örökségét a századforduló verista színpadi realizmusával, wagneri motívumszövéssel és kifinomult impresszionista hangszerelési színekkel olvasztotta egybe. Öt nemzedéken át működő luccai templomi zenészcsaládból származott, majd a Milánói Konzervatóriumban Amilcare Ponchielli tanítványaként bontakozott ki.\n\nA Manon Lescaut (1893) áttörése után a toszkánai Torre del Lagóban komponálta világszerte játszott remekműveit: a Bohémélet (1896), a Tosca (1900) és a Pillangókisasszony (1904) az operaházak állandó alappillérei lettek. Késői éveiben a Nyugat lánya, a Triptichon és a befejezetlenül maradt Turandot már a 20. századi harmóniai és zenekari hangszínvilág felé nyitottak utat.',
+    biographyTimeline: [
+      {
+        period: '1858 - 1883',
+        place: 'Lucca és Milánó',
+        title: 'Zenészcsaládi gyökerek és a Milánói Konzervatórium',
+        detail:
+          'Luccai orgonista-dinasztia sarjaként, Verdi Aidájának hatására döntött az operaszínpad mellett; Milánóban Ponchiellinél tanult.',
+      },
+      {
+        period: '1893 - 1896',
+        place: 'Torino és Torre del Lago',
+        title: 'Manon Lescaut és a Bohémélet világsikere',
+        detail:
+          'A Manon Lescaut meghozta az anyagi függetlenséget, a Bohémélet (1896) pedig az olasz lírai opera új korszakát nyitotta meg.',
+      },
+      {
+        period: '1896 - 1900',
+        place: 'Torre del Lago és Róma',
+        title: 'A Tosca megszületése és római ősbemutatója',
+        detail:
+          'Victorien Sardou drámájából, Giacosa és Illica librettójára megírta a Toscát (1900), amelyben a verista színházi feszültség és Cavaradossi „E lucevan le stelle” áriája új drámai csúcsot ért el.',
+        highlightsSalonWorkId: 'puccini-tosca',
+      },
+      {
+        period: '1904 - 1924',
+        place: 'Milánó, Viareggio és Brüsszel',
+        title: 'Pillangókisasszony, Triptichon és a Turandot',
+        detail:
+          'A Pillangókisasszony, a Triptichon és a félbemaradt Turandot a késő romantikus opera zenekari és harmóniai csúcspontjai; 1924-ben Brüsszelben hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Giuseppe Verdi olasz operadramaturgiája és bel canto öröksége',
+      'Richard Wagner vezérmotívum-technikája és szimfonikus operazenekara',
+      'Olasz verizmus és francia (Debussy, Massenet) hangszínvilág',
+    ],
+    historicalLegacy:
+      'Puccini páratlan színpadi időzítése, lélektani pontosságú dallamvezetése és filmszerű zenekari hangfestészete nemcsak a modern operaszínpadot, hanem a 20. századi filmzene dramaturgiáját is mélyen formálta.',
+    keyWorks: [
+      {
+        title: 'Bohémélet (La bohème)',
+        catalogOrYear: '1896',
+        significance:
+          'A párizsi művészfiatalok életét megörökítő, bensőséges lírai operaremek.',
+      },
+      {
+        title: 'Pillangókisasszony (Madama Butterfly)',
+        catalogOrYear: '1904',
+        significance:
+          'Keleti pentaton színeket és mély lélektani tragédiát egyesítő operája.',
+      },
+      {
+        title: 'Turandot',
+        catalogOrYear: '1926 (posztumusz)',
+        significance:
+          'Utolsó, monumentális meseoperája, amelynek „Nessun dorma” áriája világszerte ismert.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Giacomo_Puccini',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Giacomo_Puccini',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  dubrovay: {
+    portrait: undefined,
+    birthDateAndPlace: '1943. március 23., Budapest',
+    deathDateAndPlace: undefined,
+    nationalityOrOrigin: 'Magyar',
+    majorCenters: ['Budapest', 'Köln'],
+    biographyNarrative:
+      'Dubrovay László Kossuth- és Erkel Ferenc-díjas magyar zeneszerző, a Nemzet Művésze és a Magyar Művészeti Akadémia tagja a kortárs magyar zeneszerzés egyik legeredetibb, legnagyobb műfaji ívet bejáró alkotója. A budapesti Liszt Ferenc Zeneművészeti Főiskolán Szabó Ferencnél szerzett zeneszerzői diplomát (1966), majd 1972 és 1974 között ösztöndíjjal Kölnben Karlheinz Stockhausen tanítványa volt, és a WDR elektronikus zenei stúdiójában végzett akusztikai kutatásokat.\n\nHazatérése után a budapesti Zeneakadémia zeneelmélet-tanáraként nemzedékeket nevelt, miközben kialakította jellegzetes, a természetes felhangsor akusztikai törvényeire és élő hangszeres virtuozitásra épülő saját zenei nyelvét. Életműve a szóló- és elektronikus daraboktól a szimfóniákig, versenyművekig, operákig (A képfaragó, Faust, az elkárhozott) és a Liszt-hagyományból táplálkozó virtuóz zongoraparafrázisokig ível.',
+    biographyTimeline: [
+      {
+        period: '1943 - 1966',
+        place: 'Budapest',
+        title: 'Zeneakadémiai tanulmányok Szabó Ferenc osztályában',
+        detail:
+          'Budapesten született; a Bartók Konzervatórium után a Liszt Ferenc Zeneművészeti Főiskolán szerzett zeneszerzői oklevelet.',
+      },
+      {
+        period: '1972 - 1974',
+        place: 'Köln',
+        title: 'Tanulmányok Karlheinz Stockhausennél és elektronikus kutatások',
+        detail:
+          'A kölni WDR elektronikus zenei stúdiójában végzett munkája döntően formálta akusztikai és felhangalapú zenei gondolkodását.',
+      },
+      {
+        period: '1976 - 2010-es évek',
+        place: 'Budapest (Zeneakadémia)',
+        title: 'Oktatói pálya, versenyművek és a Hommage à Fellini; Parafrázis',
+        detail:
+          'A Zeneakadémia tanáraként és a magyar kortárs koncertélet meghatározó szerzőjeként számos hangszeres és zongoraművet alkotott, köztük a Balázs János által előadott Hommage à Fellini és Parafrázis ciklust.',
+        highlightsSalonWorkId: 'dubrovay-fellini',
+      },
+      {
+        period: '2013 - jelenleg',
+        place: 'Budapest',
+        title: 'Kossuth-díj, a Nemzet Művésze és az MMA zenei közélete',
+        detail:
+          'Munkásságát Erkel-díjjal, Bartók-Pásztory-díjjal, Kossuth-díjjal (2013) és a Nemzet Művésze címmel ismerték el; művei rendszeresen szerepelnek a hazai és nemzetközi koncerttermekben.',
+      },
+    ],
+    historicalInfluences: [
+      'Bartók Béla és a budapesti Zeneakadémia zeneszerzőiskolája',
+      'Liszt Ferenc és a magyar virtuóz zongoraparafrázis-hagyomány',
+      'Karlheinz Stockhausen és a kölni akusztikai-elektronikus műhely',
+    ],
+    historicalLegacy:
+      'Dubrovay László bebizonyította, hogy a 20. századi akusztikai-avantgárd hangkutatás és a közvetlenül megszólító, nagy ívű hangszeres virtuozitás termékenyen egyesíthető a kortárs magyar koncertteremben.',
+    keyWorks: [
+      {
+        title: 'Matuzsálem (szimfonikus és elektronikus ciklusok / A2-es hangversenyművek)',
+        catalogOrYear: '1970-es - 1980-as évek',
+        significance:
+          'Az akusztikai felhangrendszer és a hangszeres hangszínkísérletek úttörő magyar sorozata.',
+      },
+      {
+        title: 'Faust, az elkárhozott (opera / balett)',
+        catalogOrYear: '1990-es évek',
+        significance:
+          'Nagyszabású színpadi összegzés drámai zenekari erővel és karakteres dallamívekkel.',
+      },
+      {
+        title: 'Versenyművek (zongora-, trombita-, hegedű- és ütőhangszeres koncertek)',
+        catalogOrYear: '1980-as - 2010-es évek',
+        significance:
+          'A kortárs magyar versenymű-irodalom virtuóz és közönségbarát alappillérei.',
+      },
+    ],
+    wikipediaUrl: 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -795,5 +1187,197 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'A londoni Royal Philharmonic Orchestra zeneigazgatójaként (valamint az Oslói Filharmonikusok élén készült felvételeivel) a 20. századi repertoár elismert tolmácsolója.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Vasily_Petrenko',
+  },
+
+  'luciano-pavarotti': {
+    portrait: {
+      fileName: 'luciano-pavarotti.jpg',
+      altText: 'Luciano Pavarotti portréfotója (2004)',
+      caption: 'Luciano Pavarotti portréfotója (2004)',
+      creator: 'Kingkongphoto & www.celebrity-photos.com',
+      license: 'CC BY-SA 2.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Luciano_Pavarotti_2004.jpg',
+    },
+    birthYear: 1935,
+    deathYear: 2007,
+    nationalityOrOrigin: 'Olaszország (Modena)',
+    careerHighlights: [
+      '1935-ben Modenában született; a 20. század egyik legismertebb és legnagyobb hatású lírai-spinto tenorja.',
+      '1961-es Reggio Emilia-i Bohémélet-bemutatkozása után a milánói Scala, a londoni Covent Garden és a New York-i Metropolitan Opera vezető csillaga lett.',
+      'A Három Tenor koncertjeivel és az 1993-as Central Park-i élő esttel milliók számára nyitotta meg az opera világát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Luciano_Pavarotti',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Luciano_Pavarotti',
+  },
+
+  'placido-domingo': {
+    portrait: {
+      fileName: 'placido-domingo.jpg',
+      altText: 'Plácido Domingo koncertportréja',
+      caption: 'Plácido Domingo portréfotója',
+      creator: 'Fotografías - archimadrid.es',
+      license: 'CC BY-SA 2.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Concierto_de_Pl%C3%A1cido_Domingo_(cropped).jpg',
+    },
+    birthYear: 1941,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Spanyolország (Madrid)',
+    careerHighlights: [
+      '1941-ben Madridban született spanyol operaénekes (tenor, később bariton szerepekben is) és karmester.',
+      'Több mint százötven operaszerepet énekelt el a világ vezető operaházaiban; Cavaradossi figuráját 1976-ban a római Angyalvárban forgatott legendás Tosca-filmben is megörökítette.',
+      'Többszörös Grammy-díjas művész, az Operalia nemzetközi énekverseny alapítója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Pl%C3%A1cido_Domingo',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Pl%C3%A1cido_Domingo',
+  },
+
+  'balazs-janos': {
+    portrait: {
+      fileName: 'balazs-janos.jpg',
+      altText: 'Balázs János zongoraművész portréfotója',
+      caption: 'Balázs János portréfotója',
+      creator: 'Balazsjanos1988',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Janos_Balazs_pianist.jpg',
+    },
+    birthYear: 1988,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Budapest)',
+    careerHighlights: [
+      '1988-ban Budapesten született Kossuth- és Liszt Ferenc-díjas magyar zongoraművész.',
+      'A budapesti Liszt Ferenc Zeneművészeti Egyetem oktatója, a Cziffra György Fesztivál alapítója és művészeti vezetője.',
+      'A romantikus virtuóz és parafrázis-hagyomány, valamint a kortárs magyar zongorairodalom (köztük Dubrovay László műveinek) világszerte elismert tolmácsolója.',
+    ],
+    wikipediaUrl:
+      'https://hu.wikipedia.org/wiki/Bal%C3%A1zs_J%C3%A1nos_(zongoram%C5%B1v%C3%A9sz,_1988)',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Bal%C3%A1zs_J%C3%A1nos_(zongoram%C5%B1v%C3%A9sz,_1988)',
+  },
+
+  'janine-jansen': {
+    portrait: {
+      fileName: 'janine-jansen.jpg',
+      altText: 'Janine Jansen hegedűművész portréfotója (Eric de Redelijkheid)',
+      caption: 'Eric de Redelijkheid portréfotója',
+      creator: 'Eric de Redelijkheid',
+      license: 'CC BY-SA 2.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Internationaal_Kamermuziek_Festival_Utrecht_2019_(49311215841)_(cropped).jpg',
+    },
+    birthYear: 1978,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Hollandia (Soest)',
+    careerHighlights: [
+      '1978-ban született holland hegedűművész, az utrechti Nemzetközi Kamarazenei Fesztivál alapítója.',
+      'A Berlini Filharmonikusok, a Concertgebouw Zenekar és a Bécsi Filharmonikusok rendszeres szólistája.',
+      '2004-es Vivaldi: A négy évszak lemezfelvétele és 2010-es utrechti élő koncertje nemzetközi hírnevet szerzett rendkívüli intenzitásával.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Janine_Jansen',
+  },
+
+  'voices-of-music': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2007,
+    nationalityOrOrigin: 'Egyesült Államok (San Francisco)',
+    careerHighlights: [
+      'San Franciscó-i székhelyű, nemzetközi hírű régizenei együttes, amelyet Hanneke van Proosdij és David Tayler vezet.',
+      'Kizárólag korabeli (barokk és reneszánsz) hangszereken és historikus előadási gyakorlat mentén rögzíti koncertjeit.',
+      'Nagy felbontású (4K és 8K) Vivaldi- és Corelli-felvételei világszerte több tízmillió hallgatóhoz juttatták el a historikus barokk előadásmódot.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Historically_informed_performance',
+  },
+
+  'adam-fischer': {
+    portrait: {
+      fileName: 'adam-fischer.jpg',
+      altText: 'Fischer Ádám karmester portréfotója',
+      caption: 'Fischer Ádám portréfotója',
+      creator: 'Andreas Praefcke',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Adam_Fischer.jpg',
+    },
+    birthYear: 1949,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Budapest)',
+    careerHighlights: [
+      '1949-ben Budapesten született Kossuth-díjas magyar karmester, a Bécsi Állami Operaház tiszteletbeli tagja.',
+      'Az Osztrák-Magyar Haydn Zenekar alapítójaként lemezre vette Joseph Haydn összes (104) szimfóniáját.',
+      'A Danish Chamber Orchestra vezető karmestereként és a Budapesti Wagner-napok művészeti vezetőjeként nemzetközi etalonokat teremtett.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/%C3%81d%C3%A1m_Fischer',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Fischer_%C3%81d%C3%A1m',
+  },
+
+  'andris-nelsons': {
+    portrait: {
+      fileName: 'andris-nelsons.jpg',
+      altText: 'Andris Nelsons karmester portréfotója',
+      caption: 'Andris Nelsons koncertportréja',
+      creator: 'Alexander Böhm',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Andris_Nelsons.JPG',
+    },
+    birthYear: 1978,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Lettország (Riga)',
+    careerHighlights: [
+      '1978-ban Rigában született többszörös Grammy-díjas lett karmester (Mariss Jansons tanítványa).',
+      'A Boston Symphony Orchestra zeneigazgatója (2014 óta) és a lipcsei Gewandhausorchester karmestere (Gewandhauskapellmeister, 2018 óta).',
+      'A Lucerne Festival Orchestra, a Bécsi és a Berlini Filharmonikusok rendszeres vendégkarmestere.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Andris_Nelsons',
+  },
+
+  'shunske-sato': {
+    portrait: undefined,
+    birthYear: 1984,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Japán (Tokió) / Hollandia',
+    careerHighlights: [
+      '1984-ben Tokióban született hegedűművész, historikus barokk hegedűs és zenekarvezető.',
+      '2018 és 2023 között a Netherlands Bach Society (Holland Bach Társaság) művészeti vezetője, az All of Bach sorozat meghatározó szólistája és koncertmestere.',
+      'A Concerto Köln koncertmestereként és az Amszterdami Konzervatórium barokk hegedűtanáraként a historikus előadói nemzedék egyik kiemelkedő alakja.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Shunske_Sato',
+  },
+
+  'john-eliot-gardiner': {
+    portrait: {
+      fileName: 'john-eliot-gardiner.jpg',
+      altText: 'Sir John Eliot Gardiner karmester portréfotója',
+      caption: 'Sir John Eliot Gardiner próbaportréja',
+      creator: 'Quincena Musical',
+      license: 'CC BY 2.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Gardiner_04_(28780455135)_(cropped).jpg',
+    },
+    birthYear: 1943,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság',
+    careerHighlights: [
+      '1943-ban született brit karmester, a 20. századi historikus régizenei mozgalom egyik úttörő alapítója.',
+      'A Monteverdi Choir (1964), az English Baroque Soloists (1978) és az Orchestre Révolutionnaire et Romantique alapítója.',
+      '2000-ben a Bach Cantata Pilgrimage keretében egyetlen év alatt Európa történelmi templomaiban szólaltatta meg J. S. Bach egyházi kantátáit.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/John_Eliot_Gardiner',
+  },
+
+  'hr-sinfonieorchester-baroque': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1929,
+    nationalityOrOrigin: 'Németország (Frankfurt am Main)',
+    careerHighlights: [
+      '1929-ben alapított német rádió-szimfonikus zenekar (Hessischer Rundfunk, Frankfurt am Main), nemzetközi nevén Frankfurt Radio Symphony.',
+      'Nagyzenekari Mahler- és Brahms-ciklusai mellett kamarazenekari összeállításban is kiemelkedő, nagy felbontású barokk és klasszikus koncertfelvételeket készít.',
+      'Szabadon hozzáférhető digitális koncertarchívuma a világ egyik legnézettebb komolyzenei oktatási és előadói csatornája.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Frankfurt_Radio_Symphony',
   },
 };
