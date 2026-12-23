@@ -37,7 +37,7 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     title: 'Zenetörténeti műhely és esztétika',
     subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A tizenkét mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
+      'A tizenöt mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -163,6 +163,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'vivaldi-four-seasons',
       'bach-bwv248',
       'corelli-op6-8',
+      'bach-bwv988',
     ],
     relatedConceptIds: [
       'node-neapolitan-picardy',
@@ -171,6 +172,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-baroque-ritornello-program-music',
       'node-concerto-grosso-pastorale',
       'node-oratorio-parody-chorale',
+      'node-goldberg-canon-architecture',
     ],
   },
   {
@@ -520,11 +522,12 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A modern Bach-biográfia alapköve, amely a lipcsei Tamás-kántorság liturgiatörténeti hátterét, a Karácsonyi oratórium paródiaeljárását és a kórusszerkesztés teológiai-formai egységét tárja fel.',
     laymanSummary:
       'Lebilincselő életrajz, amelyből kiderül, hogyan dolgozott Bach Lipcsében a Karácsonyi oratóriumon, és hogyan alakította át saját korábbi dallamait ünnepi egyházi remekművekké.',
-    relatedWorkIds: ['bach-bwv248'],
+    relatedWorkIds: ['bach-bwv248', 'bach-bwv988'],
     relatedConceptIds: [
       'node-oratorio-parody-chorale',
       'node-baroque-ritornello-program-music',
       'node-fugue-architecture',
+      'node-goldberg-canon-architecture',
     ],
   },
   {
@@ -670,6 +673,90 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-sonata-form-architecture',
       'node-classical-surprise-variation',
       'node-sonata-slow-intro',
+    ],
+  },
+  {
+    id: 'taruskin-1996',
+    author: 'Richard Taruskin',
+    year: 1996,
+    title:
+      'Stravinsky and the Russian Traditions: A Biography of the Works through Mavra.',
+    publisher: 'University of California Press',
+    city: 'Berkeley',
+    formattedCitation:
+      'Richard Taruskin (1996): Stravinsky and the Russian Traditions: A Biography of the Works through Mavra. University of California Press, Berkeley, 1996.',
+    relevanceSummary:
+      'Monumentális kétkötetes forrásmonográfia, amely azonosítja a Tavaszi áldozat litván és orosz népzenei forrásait (köztük a nyitó fagottszóló Juszkiewicz-dallamát), valamint feltárja Sztravinszkij oktatonikus-politonális technikájának és blokkformálásának orosz gyökereit.',
+    laymanSummary:
+      'Izgalmas zenetörténeti nyomozás, amelyből kiderül, hogyan nőtt ki a Tavaszi áldozat forradalmi, modern hangzása az ősi orosz és litván népdalokból, valamint Rimszkij-Korszakov hangszerelő iskolájából.',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'hill-2000',
+    author: 'Peter Hill',
+    year: 2000,
+    title: 'Stravinsky: The Rite of Spring.',
+    translatorOrEditionNote: 'Cambridge Music Handbooks',
+    publisher: 'Cambridge University Press',
+    city: 'Cambridge',
+    formattedCitation:
+      'Peter Hill (2000): Stravinsky: The Rite of Spring (Cambridge Music Handbooks). Cambridge University Press, Cambridge, 2000.',
+    relevanceSummary:
+      'Tömör, mégis mélyreható kézikönyv a Tavaszi áldozat vázlatairól, az 1913-as párizsi bemutató botrányáról, a Sacre-akkord és a Danse sacrale metrikus építészetéről, valamint a karmesteri előadástörténetről (Bernsteintől Sztravinszkij saját felvételeiig).',
+    laymanSummary:
+      'Jól követhető kalauz a Tavaszi áldozat világához: elmeséli az 1913-as párizsi ősbemutató botrányát, és megmutatja, hogyan tartják össze a nagy karmesterek a finálé szélsebesen változó ritmusait.',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-symphonic-tempo-dramaturgy',
+      'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'russ-1992',
+    author: 'Michael Russ',
+    year: 1992,
+    title: 'Musorgsky: Pictures at an Exhibition.',
+    translatorOrEditionNote: 'Cambridge Music Handbooks',
+    publisher: 'Cambridge University Press',
+    city: 'Cambridge',
+    formattedCitation:
+      'Michael Russ (1992): Musorgsky: Pictures at an Exhibition (Cambridge Music Handbooks). Cambridge University Press, Cambridge, 1992.',
+    relevanceSummary:
+      'Mérvadó elemzés Viktor Hartmann képeiről, Muszorgszkij 1874-es zongoraciklusának Promenád-dramaturgiájáról és orosz modalitásáról, valamint részletes összehasonlítás a zenekari hangszerelésekről, kiemelve Maurice Ravel 1922-es partitúrájának mesteri színpalettáját.',
+    laymanSummary:
+      'Megismertet Viktor Hartmann valódi festményeivel és építészeti terveivel, és érthetően mutatja be, hogyan varázsolta Maurice Ravel zseniális zenekari színekkel világsikerré Muszorgszkij zongoraciklusát.',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [
+      'node-orchestration-promenade-pictures',
+      'node-symphonic-tempo-dramaturgy',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'williams-2001',
+    author: 'Peter Williams',
+    year: 2001,
+    title: 'Bach: The Goldberg Variations.',
+    translatorOrEditionNote: 'Cambridge Music Handbooks',
+    publisher: 'Cambridge University Press',
+    city: 'Cambridge',
+    formattedCitation:
+      'Peter Williams (2001): Bach: The Goldberg Variations (Cambridge Music Handbooks). Cambridge University Press, Cambridge, 2001.',
+    relevanceSummary:
+      'Alapvető monográfia a BWV 988 1741-es kiadásáról, a 32 ütemes basszusváz harmóniai logikájáról, a prímről nónáig növekvő kilenc kánon építészetéről, a három g-moll csomópontról és a Quodlibet népdalforrásairól.',
+    laymanSummary:
+      'Felfedi a Goldberg-variációk mögött rejlő elképesztő belső rendet: megmutatja, hogyan épül fel a 30 variáció hármas csoportokra és egyre táguló kánonokra, és honnan ered az álmatlanságról szóló legenda.',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: [
+      'node-goldberg-canon-architecture',
+      'node-chaconne-vs-passacaglia',
+      'node-fugue-architecture',
     ],
   },
 ];
@@ -856,7 +943,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Beethoven VII. szimfóniája próbakő minden karmester számára: az Allegretto például nem lassú Adagio, mégis évtizedeken át túl súlyosan játszották. Bruno H. Repp (1990) oszcillogramos előadásvizsgálata is rávilágított, hogy a meggyőző Beethoven-interpretáció nem mechanikusan állandó felszíni pulzusra épül, hanem szerkezetet tagoló agogikai rugalmasságra, amelyet a hallgatók erő, egyéniség, mélység és tempó dimenzióiban értékelnek. Carlos Kleiber feszes, ruganyos alaplüktetéssel és megosztott hegedűszólamokkal hozza felszínre a belső feszültséget; Bernard Haitink szélesebb építészeti nyugalommal világítja meg a harmóniai átmeneteket; Andrés Orozco-Estrada pedig a historikus előadói gyakorlat karcsúbb, vibratószelektív vonóshangját ülteti át modern rádiózenekarra.',
     laymanExplanation:
       'Ugyanaz a kotta egészen más arcát mutatja három nagy karmester kezében: az egyik szikrázó táncos drámát, a másik nemes katedrális-arányokat, a harmadik kamarazenei átláthatóságot emel ki belőle.',
-    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5', 'haydn-sym94'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'brahms-sym4',
+      'mahler-sym5',
+      'haydn-sym94',
+      'stravinsky-sacre',
+      'mussorgsky-pictures',
+    ],
     relatedSectionIds: [
       'sym7-mvt2',
       'sym7-mvt3',
@@ -867,6 +961,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'haydn94-mvt2',
       'haydn94-mvt3',
       'haydn94-mvt4',
+      'sacre-p1-intro',
+      'sacre-p2-sacrificial',
+      'pictures-prom1',
+      'pictures-kiev',
     ],
     citationIds: [
       'harnoncourt-1989',
@@ -874,6 +972,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'repp-1990',
       'adorno-1960',
       'hodgson-2020',
+      'hill-2000',
+      'russ-1992',
     ],
   },
   {
@@ -1026,12 +1126,15 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'liszt-sonata-bminor',
       'bartok-sz106',
       'bach-bwv248',
+      'bach-bwv988',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
       'liszt-s178-fugato-coda',
       'sz106-mvt1',
       'bwv248-1',
+      'bwv988-var10',
+      'bwv988-var16',
     ],
     citationIds: [
       'williams-2003',
@@ -1039,6 +1142,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'walker-1989',
       'lendvai-1955',
       'wolff-2000',
+      'williams-2001',
     ],
   },
   {
@@ -1051,9 +1155,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 17-18. századi gyakorlatban a passacaglia és a chaconne határai gyakran összemosódtak, de a zenetudomány hasznos különbséget tesz: a passacaglia jellemzően karakteres, önállóan is felismerhető basszusdallamra (basso ostinato) épül, míg a chaconne inkább ismétlődő, hármas lüktetésű harmóniai menetre (akkordvázra) fűzi variációit. Bach BWV 582-es orgonaműve a francia és északnémet passacaglia-hagyomány monumentális összegzése (Peter Williams, 2003; George B. Stauffer, 2024), míg Brahms IV. szimfóniájának zárótétele Bach 150. kantátájának chaconne-témáját emeli be a szimfonikus zenekarba: az első nyolc ütemben a dallam legfelül, a fúvósok akkordos plénumában szólal meg, és csak később költözik le a basszusba, egyesítve a chaconne harmonikus és a passacaglia melodikus elvét (Walter Frisch, 2003).',
     laymanExplanation:
       'A passacaglia és a chaconne olyanok, mint két testvér: mindkettőben ugyanaz a rövid alapismétlődés fut végig megállás nélkül, csak a passacagliában egy markáns mély dallamot hallasz újra és újra, a chaconne-ban pedig inkább ugyanaz az akkordsor ismétlődik. Bach orgonaművében és Brahms negyedik szimfóniájának zárótételében gyönyörűen összehasonlíthatod ezt a két rokon világot.',
-    relatedWorkIds: ['bach-bwv582', 'brahms-sym4'],
-    relatedSectionIds: ['bwv582-passacaglia', 'brahms4-mvt4'],
-    citationIds: ['williams-2003', 'stauffer-2024', 'frisch-2003'],
+    relatedWorkIds: ['bach-bwv582', 'brahms-sym4', 'bach-bwv988'],
+    relatedSectionIds: [
+      'bwv582-passacaglia',
+      'brahms4-mvt4',
+      'bwv988-aria',
+      'bwv988-var25',
+    ],
+    citationIds: ['williams-2003', 'stauffer-2024', 'frisch-2003', 'williams-2001'],
   },
   {
     id: 'node-scherzo-trio-landler',
@@ -1079,9 +1188,21 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A modális hangsorok (egyházi és népi móduszok) az egész- és félhanglépések eltérő elrendezésével teremtenek egyedi hangulatot a szokásos dúr és moll mellett. A fríg hangsor meghatározó vonása a tonika fölötti leszállított kis szekund (e-f): pontosan erre az archaikus e-fríg színre épül Brahms IV. szimfóniájának II. tétele, amelyben Natasha Loges (2012) és Walter Frisch (2003) Brahms 1700 előtti régi zene és egyházi énekek iránti mély vonzódását mutatta ki. A 20. században Bartók a kelet-európai parasztzene dór, líd (bővített kvartos) és mixolíd (kis szeptimes) móduszait egyesítette az úgynevezett akusztikus skálában (a felhangsor 8-14. hangjait tükröző líd-mixolíd hangsorban, Lendvai Ernő, 1955; Kroó György, 1980), amely az Sz. 106 IV. tételének felszabadult rondótémáját is áthatja.',
     laymanExplanation:
       'A megszokott vidám dúr és szomorú moll mellett léteznek ősibb, különleges hangzású skálák is. A fríg skála az első lépésének sötét félhangjával ódon, legendás hangulatot kelt Brahms második tételének kürtnyitányában, míg Bartók zárótételében a népdalokból ismert líd és akusztikus skálák adnak friss, szikrázó szabadságérzetet.',
-    relatedWorkIds: ['brahms-sym4', 'bartok-sz106'],
-    relatedSectionIds: ['brahms4-mvt2', 'sz106-mvt4'],
-    citationIds: ['loges-2012', 'frisch-2003', 'lendvai-1955', 'kroo-1980'],
+    relatedWorkIds: ['brahms-sym4', 'bartok-sz106', 'mussorgsky-pictures'],
+    relatedSectionIds: [
+      'brahms4-mvt2',
+      'sz106-mvt4',
+      'pictures-prom1',
+      'pictures-castle',
+      'pictures-catacombs',
+    ],
+    citationIds: [
+      'loges-2012',
+      'frisch-2003',
+      'lendvai-1955',
+      'kroo-1980',
+      'russ-1992',
+    ],
   },
   {
     id: 'node-chromaticism-enharmony-tritone',
@@ -1100,6 +1221,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bartok-sz106',
       'puccini-tosca',
       'dubrovay-fellini',
+      'stravinsky-sacre',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -1108,6 +1230,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'sz106-mvt1',
       'tosca-elucevan-full',
       'dubrovay-fellini-full',
+      'sacre-p1-intro',
+      'sacre-p2-intro',
     ],
     citationIds: [
       'williams-2003',
@@ -1115,6 +1239,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'adorno-1960',
       'lendvai-1955',
       'solymosi-tari-2015',
+      'taruskin-1996',
     ],
   },
   {
@@ -1132,6 +1257,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms-sym4',
       'bartok-sz106',
       'corelli-op6-8',
+      'stravinsky-sacre',
     ],
     relatedSectionIds: [
       'sym7-mvt4',
@@ -1141,8 +1267,16 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli-2',
       'corelli-4',
       'corelli-6',
+      'sacre-p1-augurs',
+      'sacre-p2-sacrificial',
     ],
-    citationIds: ['rosen-1977', 'frisch-2003', 'somfai-1996'],
+    citationIds: [
+      'rosen-1977',
+      'frisch-2003',
+      'somfai-1996',
+      'taruskin-1996',
+      'hill-2000',
+    ],
   },
   {
     id: 'node-rubato-agogics',
@@ -1342,6 +1476,65 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'proksch-2009',
     ],
   },
+  {
+    id: 'node-polyrhythm-ostinato-sacre',
+    pillarId: 'harmony-tonality',
+    title: 'Poliritmia, blokkforma és politonalitás a Tavaszi áldozatban',
+    summary:
+      'Hogyan szakít Sztravinszkij a hagyományos szimfonikus fejlesztéssel egymásra rétegzett ostinatók, politonális akkordtömbök és folyton változó ütemmutatók segítségével.',
+    deepExplanation:
+      'A Tavaszi áldozatban (Richard Taruskin, 1996; Peter Hill, 2000) a ritmus nem a dallam kísérője, hanem önálló, elsődleges szerkezetalkotó erő. Sztravinszkij két alapvető újítást egyesít: a politonalitást (mint a híres „Tavaszi jóslatok” Fesz-dúr és Esz7 egyidejű ütközését, vagy a II. rész bevezetésének d-moll és cisz-moll lebegését), valamint a blokkszerű montázstechnikát, amelyben különböző hosszúságú ostinato-rétegek és kiszámíthatatlan akcentus-eltolások (3/16, 2/16, 5/16) ütköznek éles vágásokkal, egészen a záró Áldozati tánc extatikus csúcspontjáig.',
+    laymanExplanation:
+      'Sztravinszkij 1913-ban úgy bánt a zenekarral, mint egy hatalmas ritmusgéppel és színpalettával: egyszerre két különböző akkordot ütköztetett egymásnak, a dobok és kürtök hangsúlyait pedig teljesen kiszámíthatatlan helyekre tette. Ettől olyan friss, vad és elemi erejű a Tavaszi áldozat még ma is!',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedSectionIds: [
+      'sacre-p1-augurs',
+      'sacre-p1-earth',
+      'sacre-p2-sacrificial',
+    ],
+    citationIds: ['taruskin-1996', 'hill-2000'],
+  },
+  {
+    id: 'node-orchestration-promenade-pictures',
+    pillarId: 'performance-practice',
+    title: 'Szimfonikus hangszerelés és Promenád-dramaturgia (Muszorgszkij - Ravel)',
+    summary:
+      'Hogyan köt össze egy visszatérő, átalakuló sétadallam tíz önálló festményt, és hogyan alakítja át Maurice Ravel hangszerelése a zongoraszövetet zenekari hangszínpalettává.',
+    deepExplanation:
+      'Az Egy kiállítás képei kettős mestermű (Michael Russ, 1992): Muszorgszkij 1874-es zongoraciklusában a váltakozó 5/4-es és 6/4-es Promenád nem puszta közjáték, hanem pszichológiai kötőanyag, amely minden kép után átveszi az imént látott jelenet hangnemét és érzelmi súlyát, majd a Cum mortuis tételben és A kijevi nagykapuban szervesen összeolvad a képekkel. Maurice Ravel 1922-es zenekari átirata a modern hangszerelés tankönyvi csúcspontja: ahelyett, hogy egyenletesen szétosztaná a hangokat, minden karakterhez ikonikus szólószínt társít (szólótrombita a Promenádhoz, altszaxofon az Ódon várkastélyhoz, tenortuba a Bydlóhoz, szordínós pikolótrombita Schmuÿléhez, csőharangok és teljes rézfúvóskar Kijev nagykapujához).',
+    laymanExplanation:
+      'Gondolj Ravel hangszerelésére úgy, mint amikor egy fekete-fehér grafikasorozatot a világ legjobb festője káprázatos színekkel kelt életre: minden egyes festményhez pontosan a legbeszédesebb szólóhangszert választotta ki, a képek között visszatérő sétadallam (Promenád) pedig végig kézen fog és elárulja, milyen hangulatban lépsz tovább a galériában.',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedSectionIds: [
+      'pictures-prom1',
+      'pictures-castle',
+      'pictures-goldenberg',
+      'pictures-kiev',
+    ],
+    citationIds: ['russ-1992'],
+  },
+  {
+    id: 'node-goldberg-canon-architecture',
+    pillarId: 'form-architecture',
+    title: 'A Goldberg-variációk 32 ütemes basszusváza és kánon-építészete',
+    summary:
+      'Hármas ciklusok, prímről nónáig növekvő kilenc kánon, két félidőt elválasztó Francia nyitány, három g-moll mélység és a visszatérő Aria da Capo.',
+    deepExplanation:
+      'J. S. Bach 1741-es Goldberg-variációi (BWV 988) a barokk formai építészet legmérnökibb szimmetriáját valósítják meg (Peter Williams, 2001; Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989). Mind a harminc variáció az Ária 32 ütemes, ereszkedő basszusvázára épül, és szigorú hármas egységekbe (10 x 3) rendeződik: karakterdarab (tánc, fughetta, nyitány) -> virtuóz kétmanuálos arabeszk -> szigorú kánon. A kilenc kánon belépési hangköze lépcsőzetesen tágul a 3. variáció prímjétől a 27. variáció nónájáig (a 12. és 15. ráadásul tükörfordításban!), a 16. variáció Francia nyitánya pontosan két félidőre bontja a művet, a 15., 21. és 25. g-moll variációk mély drámai tengelyt alkotnak, a 30. Quodlibet után pedig a hangról hangra azonos Aria da Capo zárja be a kört.',
+    laymanExplanation:
+      'A Goldberg-variációk olyan, mint egy zenei építészeti csoda, amelyben minden tégla a helyén van: harminc változat fut végig ugyanazon a 32 ütemes alapvázon, és minden harmadik darab egy kánon (egymást kergető dallampár), amely mindig egy hanggal nagyobb távolságra nyílik szét. Félúton egy ünnepélyes nyitány indítja a második félidőt, három gyönyörű, szomorú moll tétel ad neki mélységet, a végén pedig a nyitó Ária csendes visszatérése koronázza meg az utazást.',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedSectionIds: [
+      'bwv988-aria',
+      'bwv988-var3',
+      'bwv988-var15',
+      'bwv988-var16',
+      'bwv988-var25',
+      'bwv988-var30',
+      'bwv988-aria-dacapo',
+    ],
+    citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
+  },
 ];
 
 export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
@@ -1474,6 +1667,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Századfordulós rubato, kromatika és lélektani csúcspont',
     explanation:
       'Mind az 1900-as Tosca „E lucevan le stelle” áriája, mind az 1902-es Mahler V. szimfónia Adagietto tétele a századforduló kifejező agogikájából, kromatikus sóvárgásából és intim hangszínpalettájából épít katartikus vallomást.',
+  },
+  {
+    id: 'edge-stravinsky-bartok-rhythm',
+    sourceWorkId: 'stravinsky-sacre',
+    targetWorkId: 'bartok-sz106',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-hemiola-polyrhythm',
+    label: '20. századi ritmusforradalom, ostinato és népzenei gyökerek',
+    explanation:
+      'Sztravinszkij Tavaszi áldozatának elemi poliritmiája, aszimmetrikus ütemváltásai és népzenei dallammagjai közvetlen szellemi rokonságban állnak Bartók Sz. 106-os művének II. és IV. tételével.',
+  },
+  {
+    id: 'edge-goldberg-bwv582-variation',
+    sourceWorkId: 'bach-bwv988',
+    targetWorkId: 'bach-bwv582',
+    relationType: 'ostinato-rokonsag',
+    bridgeNodeId: 'node-chaconne-vs-passacaglia',
+    label: 'Barokk basszusváz: weimari passacaglia és lipcsei Goldberg-variációk',
+    explanation:
+      'Bach korai weimari c-moll passacagliájának 8 ütemes ostinatója Lipcsében, 1741-ben 32 ütemes, 30 variációból és kilenc lépcsőzetes kánonból álló monumentális billentyűs építménnyé teljesedik ki.',
+  },
+  {
+    id: 'edge-goldberg-brahms-variation',
+    sourceWorkId: 'bach-bwv988',
+    targetWorkId: 'brahms-sym4',
+    relationType: 'ostinato-rokonsag',
+    bridgeNodeId: 'node-chaconne-vs-passacaglia',
+    label: 'Harminc variáció: Bach Goldbergjétől Brahms passacagliájáig',
+    explanation:
+      'Ahogyan Bach 30 variációval járja be a Goldberg-ária harmóniai vázát, úgy épít Brahms a IV. szimfónia zárótételében pontosan 30 szimfonikus variációt egyetlen barokk chaconne-témára.',
+  },
+  {
+    id: 'edge-pictures-mahler-orchestration',
+    sourceWorkId: 'mussorgsky-pictures',
+    targetWorkId: 'mahler-sym5',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-orchestration-promenade-pictures',
+    label: 'Nagyzenekari hangszínköltészet és szóló rézfúvós ragyogás',
+    explanation:
+      'Mind Mahler V. szimfóniájának nyitó trombitaszólója és rézfúvós-korálja, mind Ravel 1922-es Egy kiállítás képei hangszerelése (Promenád trombita, A kijevi nagykapu apoteózisa) a modern szimfonikus zenekar színpalettájának csúcspontja.',
+  },
+  {
+    id: 'edge-pictures-stravinsky-russian',
+    sourceWorkId: 'mussorgsky-pictures',
+    targetWorkId: 'stravinsky-sacre',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-modal-scales-phrygian-acoustic',
+    label: 'Orosz népzenei modalitás és nyers ritmika: Muszorgszkijtól Sztravinszkijig',
+    explanation:
+      'Muszorgszkij 5/4-es Promenádja, orosz egyházi modalitása és a Baba-Jaga félelmetes szinkópált ütései egyenesen előkészítették a talajt Sztravinszkij Tavaszi áldozatának pogány orosz világához.',
   },
 ];
 

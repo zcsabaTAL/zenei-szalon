@@ -9,6 +9,7 @@ import type {
 } from '../types/musicology';
 import { BACH_BWV248 } from './works/bach-bwv248';
 import { BACH_BWV582 } from './works/bach-bwv582';
+import { BACH_BWV988 } from './works/bach-bwv988';
 import { BARTOK_SZ106 } from './works/bartok-sz106';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
@@ -17,7 +18,9 @@ import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
 import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
+import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
+import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import {
   COMPOSER_BIOGRAPHIES,
@@ -32,7 +35,7 @@ export const ERA_LABELS: Readonly<Record<EraId, string>> = {
 };
 
 export const GENRE_LABELS: Readonly<Record<GenreId, string>> = {
-  'billentyus-variacio': 'Orgonamű / variáció és fúga',
+  'billentyus-variacio': 'Billentyűs variáció és fúga',
   szimfonia: 'Szimfónia',
   zongoraszonata: 'Zongoraszonáta',
   'zenekari-mu': 'Zenekari mű',
@@ -247,6 +250,60 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Filmes karakterváltások, költői-groteszk hangulatkontrasztok',
     ],
     ...COMPOSER_BIOGRAPHIES.dubrovay!,
+  },
+  {
+    id: 'stravinsky',
+    fullName: 'Igor Stravinsky',
+    shortName: 'Stravinsky',
+    birthYear: 1882,
+    deathYear: 1971,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi ritmus, metrum és zenekari hangszín legnagyobb forradalmára, akinek három stíluskorszaka (orosz balettek, neoklasszicizmus, kései szerializmus) alapjaiban rajzolta újra a modern zenét.',
+    laymanSummary:
+      'A modern zene nagy megújítója, aki 1913-ban a Tavaszi áldozat vad, kiszámíthatatlan dobütéseivel és elemi erejű zenekari színeivel a zenetörténet leghíresebb bemutatóbotrányát robbantotta ki.',
+    stylisticHallmarks: [
+      'Poliritmia, folyamatos aszimmetrikus ütemváltások és makacs ostinatók',
+      'Oktatonikus hangsorok és éles politonális akkordütközések',
+      'Blokkszerű montázsforma és extrém fafúvós-ütőhangszeres regiszterek',
+    ],
+    ...COMPOSER_BIOGRAPHIES.stravinsky!,
+  },
+  {
+    id: 'mussorgsky',
+    fullName: 'Modeszt Muszorgszkij',
+    shortName: 'Muszorgszkij',
+    birthYear: 1839,
+    deathYear: 1881,
+    era: 'romantika',
+    portraitSummary:
+      'Az orosz „Ötök” legmerészebb, önálló hangú realistája, aki az orosz beszéd lejtéséből, a paraszti népzenéből és a nyers modális harmóniákból teremtett felejthetetlen zenei képeket.',
+    laymanSummary:
+      'Rendkívül eredeti orosz zeneszerző, aki elhunyt festő barátja kiállítását járva tíz felejthetetlen zenei festményt és összekötő sétadallamot (Promenádot) írt zongorára.',
+    stylisticHallmarks: [
+      'Orosz népzenei és egyházi modalitás, pentaton dallammagok',
+      'Aszimmetrikus (5/4 - 6/4) sétaritmus és ciklikus visszatérő Promenád-forma',
+      'Nyers, plasztikus lélektani és groteszk karakterfestészet',
+    ],
+    ...COMPOSER_BIOGRAPHIES.mussorgsky!,
+  },
+  {
+    id: 'ravel',
+    fullName: 'Maurice Ravel',
+    shortName: 'Ravel',
+    birthYear: 1875,
+    deathYear: 1937,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A francia modernizmus órásmesteri pontosságú költője és minden idők egyik legnagyobb hangszerelője, aki Muszorgszkij Egy kiállítás képei zongoraciklusát 1922-ben a szimfonikus hangszínművészet csúcsára emelte.',
+    laymanSummary:
+      'A zenekari színek varázslója: olyan kifinomult füllel hallotta meg minden hangszer titkos erejét, hogy 1922-ben Muszorgszkij zongoradarabjából altszaxofonnal, tubával és csőharangokkal a világ egyik leglátványosabb nagyzenekari remekművét teremtette meg.',
+    stylisticHallmarks: [
+      'Órásmesteri pontosságú hangszerelés és összetéveszthetetlen szólóhangszínek',
+      'Modális francia harmóniák, spanyol-baszk ritmusok és áttetsző formafegyelem',
+      'Zongoratextúrák szimfonikus színpalettává való átlényegítése',
+    ],
+    ...COMPOSER_BIOGRAPHIES.ravel!,
   },
 ];
 
@@ -482,6 +539,94 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Németország egyik legjobb rádiózenekara Frankfurtból, amely kis, meghitt kamarazenekari felállásban meleg, selymes hangzással kelti életre Corelli Karácsonyi concertóját.',
     ...PERFORMER_BIOGRAPHIES['hr-sinfonieorchester-baroque']!,
   },
+  {
+    id: 'bernstein',
+    name: 'Leonard Bernstein',
+    role: 'karmester',
+    activeTradition: 'Amerikai és bécsi karizmatikus szimfonikus tradíció',
+    artisticProfile:
+      'Zeneszerző, karmester és zenepedagógus, aki a New York Philharmonic élén izzó drámai intenzitással, szélsőséges dinamikai ívekkel és elsöprő színházi ösztönnel vezényelte a 20. század főműveit.',
+    laymanProfile:
+      'A 20. század egyik legkarizmatikusabb karmestere és a West Side Story szerzője: vezénylése tele van tűzzel, lendülettel és magával ragadó drámai erővel.',
+    ...PERFORMER_BIOGRAPHIES.bernstein!,
+  },
+  {
+    id: 'stravinsky-cond',
+    name: 'Igor Stravinsky (karmester)',
+    role: 'karmester',
+    activeTradition: 'Szerzői előadói hagyomány (Columbia Symphony Orchestra)',
+    artisticProfile:
+      'Saját partitúráinak szigorú, szikár és borotvaéles ritmikai fegyelmű tolmácsolója, akinek 1960-as Columbia Symphony felvételei pótolhatatlan szerzői viszonyítási pontot adnak.',
+    laymanProfile:
+      'Különleges élmény magát a zeneszerzőt hallgatni a karmesteri pulton: Sztravinszkij feszesen, tisztán, minden felesleges romantikázás nélkül vezényli saját forradalmi művét.',
+    ...PERFORMER_BIOGRAPHIES['stravinsky-cond']!,
+  },
+  {
+    id: 'solti',
+    name: 'Solti György (Sir Georg Solti)',
+    role: 'karmester',
+    activeTradition: 'Budapesti Zeneakadémia és Chicago Symphony Orchestra',
+    artisticProfile:
+      'Bartók és Kodály egykori budapesti tanítványa, a 31-szeres Grammy-díjas karmesteróriás, aki a Chicago Symphony Orchestra élén páratlan rézfúvós-ragyogást és villamos ritmikai precizitást teremtett.',
+    laymanProfile:
+      'Minden idők egyik leghíresebb magyar származású karmestere: a chicagói zenekarral készült felvételei félelmetes energiával és csillogó rézfúvós-hangzással ragadnak magukkal.',
+    ...PERFORMER_BIOGRAPHIES.solti!,
+  },
+  {
+    id: 'fedoseyev',
+    name: 'Vladimir Fedoseyev',
+    role: 'karmester',
+    activeTradition: 'Moszkvai szimfonikus tradíció (Csajkovszkij Szimfonikus Zenekar)',
+    artisticProfile:
+      'Öt évtizeden át a moszkvai Rádió- és Csajkovszkij Szimfonikus Zenekar vezetője, akinek Muszorgszkij-tolmácsolását autentikus orosz súly, sötét rézfúvós színek és nagy ívű epikus erő jellemzi.',
+    laymanProfile:
+      'Legendás orosz karmester, aki hazai zenekarával mély, súlyos, igazi orosz drámaisággal kelti életre az Egy kiállítás képeit (ráadásul a videón futó partitúrával).',
+    ...PERFORMER_BIOGRAPHIES.fedoseyev!,
+  },
+  {
+    id: 'bychkov',
+    name: 'Semyon Bychkov',
+    role: 'karmester',
+    activeTradition: 'Szentpétervári Muszin-iskola és európai szimfonikus tradíció',
+    artisticProfile:
+      'A Cseh Filharmonikusok vezető karmestere, akinek értelmezéseit a szláv drámai mélység, az áttetsző zenekari egyensúly és a tágas, elmélyült formai lélegzés ötvözete jellemzi.',
+    laymanProfile:
+      'Kiváló mai karmester, aki nagy nyugalommal, gazdag színekkel és bámulatos részletességgel engedi kibontakozni az Egy kiállítás képei minden hangulatát.',
+    ...PERFORMER_BIOGRAPHIES.bychkov!,
+  },
+  {
+    id: 'altinoglu',
+    name: 'Alain Altinoglu',
+    role: 'karmester',
+    activeTradition: 'Francia karmesteriskola és frankfurti rádiózenekari precizitás',
+    artisticProfile:
+      'A brüsszeli La Monnaie és a frankfurti hr-Sinfonieorchester vezető karmestere, aki francia hangszínérzékkel és világos színházi dramaturgiával világítja meg Ravel hangszerelését.',
+    laymanProfile:
+      'Sziporkázó tehetségű francia karmester, akinek frankfurti koncertjén Ravel minden finom fafúvós-, hárfa- és szaxofonszíne kristálytisztán ragyog.',
+    ...PERFORMER_BIOGRAPHIES.altinoglu!,
+  },
+  {
+    id: 'ishizaka',
+    name: 'Kimiko Ishizaka',
+    role: 'zongoraművész',
+    activeTradition: 'Kortárs Bach-zongoraiskola és nyílt közkinccsé tett OpenGoldberg projekt',
+    artisticProfile:
+      'Német-japán zongoraművész, akinek 2012-es, CC0 licenccel közkinccsé tett berlini OpenGoldberg felvétele kristálytiszta kontrapunktjával, éneklő tónusával és őszinte kottahűségével világszerte etalonná vált.',
+    laymanProfile:
+      'Nagylelkű és kivételesen tiszta játékú zongoraművész, aki az egész világnak szabadon, közkincsként ajándékozta gyönyörű, nyugodt Goldberg-variációk felvételét.',
+    ...PERFORMER_BIOGRAPHIES.ishizaka!,
+  },
+  {
+    id: 'schiff',
+    name: 'Schiff András (Sir András Schiff)',
+    role: 'zongoraművész',
+    activeTradition: 'Budapesti Zeneakadémia és nemzetközi Bach-tolmácsolói tradíció',
+    artisticProfile:
+      'Kossuth-díjas magyar-brit zongoraművész és karmester, napjaink egyik legnagyobb tekintélyű Bach-előadója, akinek játékát beszédszerű artikuláció, spontán díszítésművészet és polifonikus szellem hatja át.',
+    laymanProfile:
+      'Világhírű, lovaggá ütött magyar zongoraművész, aki úgy játszik Bachot, mintha minden egyes szólam élő, vidám vagy meghitt történetet mesélne neked.',
+    ...PERFORMER_BIOGRAPHIES.schiff!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -497,6 +642,9 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   HAYDN_SYM94,
   BACH_BWV248,
   CORELLI_OP6_8,
+  STRAVINSKY_SACRE,
+  MUSSORGSKY_PICTURES,
+  BACH_BWV988,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {
@@ -505,6 +653,41 @@ export function getWorkById(workId: string): MusicalWork | undefined {
 
 export function getComposerById(composerId: string): ComposerProfile | undefined {
   return COMPOSERS.find((composer) => composer.id === composerId);
+}
+
+export function workMatchesComposer(
+  work: MusicalWork,
+  composerId: string,
+): boolean {
+  return (
+    work.composerId === composerId ||
+    Boolean(work.coComposerIds?.includes(composerId))
+  );
+}
+
+export function getWorksForComposer(composerId: string): readonly MusicalWork[] {
+  return SALON_WORKS.filter((work) => workMatchesComposer(work, composerId));
+}
+
+export function getWorkComposerIds(work: MusicalWork): readonly string[] {
+  return work.coComposerIds && work.coComposerIds.length > 0
+    ? [work.composerId, ...work.coComposerIds]
+    : [work.composerId];
+}
+
+export function formatWorkComposers(
+  work: MusicalWork,
+  mode: 'full' | 'short' = 'full',
+): string {
+  return getWorkComposerIds(work)
+    .map((id) => {
+      const profile = getComposerById(id);
+      if (!profile) {
+        return id;
+      }
+      return mode === 'short' ? profile.shortName : profile.fullName;
+    })
+    .join(' - ');
 }
 
 export function getPerformerById(

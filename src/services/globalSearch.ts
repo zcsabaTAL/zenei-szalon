@@ -8,6 +8,7 @@ import {
   ERA_LABELS,
   PERFORMERS,
   SALON_WORKS,
+  formatWorkComposers,
   getComposerById,
 } from '../data/salonCatalog';
 import {
@@ -142,8 +143,16 @@ export function searchSalonGlobal(
     [];
   for (const work of SALON_WORKS) {
     const composer = getComposerById(work.composerId);
+    const coComposers = (work.coComposerIds ?? [])
+      .map((coId) => getComposerById(coId))
+      .filter((profile): profile is NonNullable<typeof profile> =>
+        Boolean(profile),
+      );
+    const coComposerNames = coComposers
+      .map((profile) => `${profile.fullName} ${profile.shortName}`)
+      .join(' ');
     const primaryText = `${work.title} ${work.shortTitle} ${work.catalogNumber}`;
-    const secondaryText = `${composer?.fullName ?? ''} ${composer?.shortName ?? ''} ${work.keySignature} ${work.compositionYear}`;
+    const secondaryText = `${composer?.fullName ?? ''} ${composer?.shortName ?? ''} ${coComposerNames} ${work.keySignature} ${work.compositionYear}`;
     const sectionText = work.formalSections
       .map(
         (section) =>
@@ -161,7 +170,7 @@ export function searchSalonGlobal(
           category: 'works',
           targetId: work.id,
           title: work.title,
-          subtitle: `${composer?.shortName ?? work.composerId} · ${work.compositionYear} · ${work.keySignature}`,
+          subtitle: `${formatWorkComposers(work, 'short')} · ${work.compositionYear} · ${work.keySignature}`,
           badge: ERA_LABELS[work.era],
         },
       });
@@ -203,7 +212,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 3. Concepts (all 33 KNOWLEDGE_NODES)
+  // 3. Concepts (all 36 KNOWLEDGE_NODES)
   const conceptMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;
@@ -230,7 +239,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 4. Performers (all 21 PERFORMERS)
+  // 4. Performers (all 29 PERFORMERS)
   const performerMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;
@@ -256,7 +265,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 5. Library (28 citations + 49 Wikipedia + 11 IMSLP scores = 88 sources)
+  // 5. Library (32 citations + 62 Wikipedia + 13 IMSLP scores = 107 sources)
   const libraryMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;

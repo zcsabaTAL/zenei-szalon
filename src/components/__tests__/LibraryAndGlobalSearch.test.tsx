@@ -119,10 +119,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 88 items initially (12 journals + 16 monographs + 49 Wikipedia + 11 IMSLP)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(88);
+    // All 107 items initially (12 journals + 20 monographs + 62 Wikipedia + 13 IMSLP)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(107);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '88 / 88 forrás',
+      '107 / 107 forrás',
     );
 
     // Shelf: Szakfolyóirat-cikkek (12) with verified DOI / MTA REAL-J / EBSCO / WorldCat links
@@ -171,14 +171,14 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://real-j.mtak.hu/view/journal/Magyar_Zene.html',
     );
 
-    // Shelf: Monográfiák (16)
+    // Shelf: Monográfiák (20)
     await user.click(screen.getByTestId('library-shelf-filter-monographs'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(16);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(20);
 
-    // Shelf: Wikipédia EN/HU (49 = 11 composers + 12 works + 5 concepts + 21 performers)
+    // Shelf: Wikipédia EN/HU (62 = 14 composers + 15 works + 5 concepts + 28 performers)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
     const wikiCards = screen.getAllByTestId('library-card');
-    expect(wikiCards).toHaveLength(49);
+    expect(wikiCards).toHaveLength(62);
 
     const reinerWikiCard = wikiCards.find(
       (c) => c.getAttribute('data-library-id') === 'wiki-performer-fritz-reiner',
@@ -213,10 +213,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta',
     );
 
-    // Shelf: IMSLP Partitúrák (11)
+    // Shelf: IMSLP Partitúrák (13)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
     const scoreCards = screen.getAllByTestId('library-card');
-    expect(scoreCards).toHaveLength(11);
+    expect(scoreCards).toHaveLength(13);
 
     const bachScoreCard = scoreCards.find(
       (c) => c.getAttribute('data-library-id') === 'imslp-bach-bwv582',

@@ -3,6 +3,7 @@ import { BookOpen, CheckCircle2, Play } from 'lucide-react';
 import {
   ERA_LABELS,
   GENRE_LABELS,
+  formatWorkComposers,
   getComposerById,
 } from '../../data/salonCatalog';
 import { getWorkVisualMedia } from '../../data/visualMedia';
@@ -127,7 +128,7 @@ export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
                 size="sm"
               />
               <p className="work-card__composer">
-                {composer.fullName} ({work.compositionYear})
+                {formatWorkComposers(work, 'full')} ({work.compositionYear})
               </p>
             </div>
           )}

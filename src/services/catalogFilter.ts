@@ -80,6 +80,15 @@ function buildWorkSearchHaystack(
     parts.push(composer.fullName, composer.shortName);
   }
 
+  if (work.coComposerIds) {
+    for (const coComposerId of work.coComposerIds) {
+      const coComposer = composerMap.get(coComposerId);
+      if (coComposer) {
+        parts.push(coComposer.fullName, coComposer.shortName);
+      }
+    }
+  }
+
   for (const section of work.formalSections) {
     parts.push(section.title, section.structuralFunction, section.keySignature);
   }
@@ -128,7 +137,8 @@ export function filterCatalogWorks(
     if (
       criteria.composerId &&
       criteria.composerId !== 'all' &&
-      work.composerId !== criteria.composerId
+      work.composerId !== criteria.composerId &&
+      !work.coComposerIds?.includes(criteria.composerId)
     ) {
       return false;
     }
@@ -223,6 +233,14 @@ export function getAvailableFilterFacets(
       work.composerId,
       (composerCounts.get(work.composerId) ?? 0) + 1,
     );
+    if (work.coComposerIds) {
+      for (const coComposerId of work.coComposerIds) {
+        composerCounts.set(
+          coComposerId,
+          (composerCounts.get(coComposerId) ?? 0) + 1,
+        );
+      }
+    }
   }
 
   return {

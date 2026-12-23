@@ -200,6 +200,10 @@ export const CITATION_SOURCE_LINKS: Readonly<
       kind: 'doi',
     },
   ],
+  'taruskin-1996': [getCitationWorldCatLink('taruskin-1996')],
+  'hill-2000': [getCitationWorldCatLink('hill-2000')],
+  'russ-1992': [getCitationWorldCatLink('russ-1992')],
+  'williams-2001': [getCitationWorldCatLink('williams-2001')],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -264,11 +268,12 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'bach',
-    relatedWorkIds: ['bach-bwv582', 'bach-bwv248'],
+    relatedWorkIds: ['bach-bwv582', 'bach-bwv248', 'bach-bwv988'],
     relatedConceptIds: [
       'node-passacaglia-ostinato',
       'node-fugue-architecture',
       'node-oratorio-parody-chorale',
+      'node-goldberg-canon-architecture',
     ],
   },
   {
@@ -1417,6 +1422,332 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['corelli-op6-8'],
     relatedConceptIds: ['node-concerto-grosso-pastorale'],
   },
+  // Wave 14: 3 New Composers
+  {
+    id: 'wiki-composer-stravinsky',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző és karmester',
+    title: 'Igor Stravinsky (1882 - 1971)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1882 - 1971',
+    summary:
+      'Igor Sztravinszkij orosz balettkorszaka (Tavaszi áldozat), neoklasszicista és szeriális alkotásai, valamint saját műveinek karmesteri lemezöröksége.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Igor_Stravinsky',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Igor_Stravinsky',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'stravinsky',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'wiki-composer-mussorgsky',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Modeszt Petrovics Muszorgszkij (1839 - 1881)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1839 - 1881',
+    summary:
+      'Az orosz „Ötök” realista zeneszerzőjének élete, a Borisz Godunov és az 1874-es Egy kiállítás képei zongoraciklus keletkezéstörténete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Modeszt_Petrovics_Muszorgszkij',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Modest_Mussorgsky',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mussorgsky',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [
+      'node-orchestration-promenade-pictures',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'wiki-composer-ravel',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző és hangszerelő',
+    title: 'Maurice Ravel (1875 - 1937)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1875 - 1937',
+    summary:
+      'A francia mester pályája, zongora- és zenekari életműve (Daphnis et Chloé, Boléro), valamint Muszorgszkij Egy kiállítás képei című művének 1922-es hangszerelése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Maurice_Ravel',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Maurice_Ravel',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'ravel',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: ['node-orchestration-promenade-pictures'],
+  },
+  // Wave 14: 3 New Works
+  {
+    id: 'wiki-work-stravinsky-sacre',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'I. Stravinsky: Tavaszi áldozat (Le Sacre du printemps)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1913',
+    summary:
+      'Az 1913-as párizsi Orosz Balett-bemutató botránya, Nyikolaj Rerih és Vaszlav Nyizsinszkij közreműködése, a két felvonás felépítése és a mű 20. századi hatása.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Tavaszi_%C3%A1ldozat',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Rite_of_Spring',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'stravinsky',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'wiki-work-mussorgsky-pictures',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'M. Muszorgszkij - M. Ravel: Egy kiállítás képei',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1874 / 1922',
+    summary:
+      'Viktor Hartmann 1874-es emlékkiállításának festményei és tervei, a tíz kép és a Promenádok sorrendje, valamint Maurice Ravel 1922-es zenekari hangszerelése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Egy_ki%C3%A1ll%C3%ADt%C3%A1s_k%C3%A9pei',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mussorgsky',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [
+      'node-orchestration-promenade-pictures',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'wiki-work-bach-bwv988',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'J. S. Bach: Goldberg-variációk, BWV 988',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1741',
+    summary:
+      'A Clavier-Übung IV. kötetének 1741-es megjelenése, a 32 ütemes Ária basszusváza, a harminc variáció kánonrendje és az előadástörténet.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Goldberg-vari%C3%A1ci%C3%B3k_(Bach)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Goldberg_Variations',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: [
+      'node-goldberg-canon-architecture',
+      'node-chaconne-vs-passacaglia',
+    ],
+  },
+  // Wave 14: 7 New Performers
+  {
+    id: 'wiki-performer-bernstein',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Leonard Bernstein (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1918 - 1990',
+    summary:
+      'A világhírű amerikai karmester, zeneszerző és zenepedagógus pályája a New York Philharmonic és európai zenekarok élén.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Leonard_Bernstein',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Leonard_Bernstein',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bernstein',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-solti',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Solti György / Sir Georg Solti (karmester)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1912 - 1997',
+    summary:
+      'A budapesti Zeneakadémián nevelkedett, 31-szeres Grammy-díjas magyar-brit karmester élete a Covent Gardentől a Chicago Symphony Orchestra aranykoráig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Solti_Gy%C3%B6rgy',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Georg_Solti',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'solti',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [
+      'node-orchestration-promenade-pictures',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'wiki-performer-schiff',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Schiff András / Sir András Schiff (zongoraművész)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1953',
+    summary:
+      'A Kossuth-díjas magyar-brit zongoraművész és karmester zeneakadémiai gyökerei, nemzetközi karrierje és korszakos Bach-felvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Schiff_Andr%C3%A1s',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Andr%C3%A1s_Schiff',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'schiff',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: ['node-goldberg-canon-architecture'],
+  },
+  {
+    id: 'wiki-performer-ishizaka',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Kimiko Ishizaka (zongoraművész)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1976',
+    summary:
+      'A német-japán zongoraművész pályája és a közkinccsé tett (CC0) Open Goldberg Variations projekt története.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Kimiko_Ishizaka',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ishizaka',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: ['node-goldberg-canon-architecture'],
+  },
+  {
+    id: 'wiki-performer-bychkov',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Semyon Bychkov (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1952',
+    summary:
+      'A szentpétervári Muszin-iskolából induló karmester párizsi, kölni és prágai (Cseh Filharmonikusok) munkássága.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Semyon_Bychkov_(conductor)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bychkov',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: ['node-orchestration-promenade-pictures'],
+  },
+  {
+    id: 'wiki-performer-altinoglu',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Alain Altinoglu (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1975',
+    summary:
+      'A francia karmester párizsi tanulmányai, a brüsszeli La Monnaie és a frankfurti hr-Sinfonieorchester élén végzett munkája.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Alain_Altinoglu',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'altinoglu',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: ['node-orchestration-promenade-pictures'],
+  },
+  {
+    id: 'wiki-performer-fedoseyev',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadó',
+    title: 'Vladimir Fedoseyev (karmester)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1932',
+    summary:
+      'Az orosz karmester fél évszázados pályája a moszkvai Csajkovszkij Szimfonikus Zenekar és a Bécsi Szimfonikusok élén.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Vladimir_Fedoseyev',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'fedoseyev',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: ['node-orchestration-promenade-pictures'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -1437,11 +1768,12 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'bach',
-    relatedWorkIds: ['bach-bwv582', 'bach-bwv248'],
+    relatedWorkIds: ['bach-bwv582', 'bach-bwv248', 'bach-bwv988'],
     relatedConceptIds: [
       'node-passacaglia-ostinato',
       'node-fugue-architecture',
       'node-oratorio-parody-chorale',
+      'node-goldberg-canon-architecture',
     ],
   },
   {
@@ -1661,6 +1993,54 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedComposerId: 'corelli',
     relatedWorkIds: ['corelli-op6-8'],
     relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  {
+    id: 'imslp-bach-bwv988',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'J. S. Bach: Goldberg-variációk, BWV 988 (billentyűs kotta)',
+    subtitle:
+      'Petrucci Music Library (IMSLP / 1741-es első kiadás és Bach-Gesellschaft összkiadás)',
+    yearLabel: '1741',
+    summary:
+      'Balthasar Schmid 1741-es nürnbergi első kiadása, a Bach-Gesellschaft összkiadás és modern közreadások az Ária és a 30 variáció kánonjainak követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Goldberg-Variationen,_BWV_988_(Bach,_Johann_Sebastian)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: [
+      'node-goldberg-canon-architecture',
+      'node-chaconne-vs-passacaglia',
+    ],
+  },
+  {
+    id: 'imslp-mussorgsky-pictures',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs zongorakotta (1874)',
+    title: 'M. Muszorgszkij: Egy kiállítás képei (1874-es eredeti zongorakotta)',
+    subtitle:
+      'Petrucci Music Library (IMSLP / az 1874-es zongoraszvit közkincs; Ravel 1922-es zenekari átirata a Boosey & Hawkes kiadásában érhető el)',
+    yearLabel: '1874',
+    summary:
+      'Muszorgszkij eredeti, 1874-es zongoraciklusának közkincs kottái és Pavel Lamm kritikai kiadása (fontos jogi pontosítás: Maurice Ravel 1922-es zenekari hangszerelése több országban még kiadói védelem alatt áll, hivatalos kiadója a Boosey & Hawkes).',
+    externalLinks: [
+      {
+        label: 'Zongorakotta megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Pictures_at_an_Exhibition_(Mussorgsky,_Modest)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'mussorgsky',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [
+      'node-orchestration-promenade-pictures',
+      'node-modal-scales-phrygian-acoustic',
+    ],
   },
 ];
 
@@ -1996,6 +2376,32 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia',
       url: 'https://en.wikipedia.org/wiki/Variation_(music)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-polyrhythm-ostinato-sacre': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Polyrhythm',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-orchestration-promenade-pictures': [
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Orchestration',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-goldberg-canon-architecture': [
+    {
+      label: 'Magyar Wikipédia',
+      url: 'https://hu.wikipedia.org/wiki/K%C3%A1non_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia',
+      url: 'https://en.wikipedia.org/wiki/Canon_(music)',
       kind: 'wikipedia-en',
     },
   ],

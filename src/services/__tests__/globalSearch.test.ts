@@ -121,6 +121,51 @@ describe('Wave 6: globalSearch ékezetfüggetlen többkategóriás kereső', () 
     expect(solymosiLibraryIds).toContain('solymosi-tari-2015');
   });
 
+  it('Wave 14: megtalálja Stravinsky, Solti, Goldberg és Ravel (társszerzői szimmetriával!) kifejezéseit', () => {
+    const ravelRes = searchSalonGlobal('Ravel');
+    const ravelWorkIds =
+      ravelRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId) ?? [];
+    const ravelComposerIds =
+      ravelRes.groups
+        .find((g) => g.category === 'composers')
+        ?.items.map((i) => i.targetId) ?? [];
+    expect(ravelWorkIds).toContain('mussorgsky-pictures');
+    expect(ravelComposerIds).toContain('ravel');
+
+    const stravRes = searchSalonGlobal('Stravinsky');
+    expect(
+      stravRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('stravinsky-sacre');
+    expect(
+      stravRes.groups
+        .find((g) => g.category === 'composers')
+        ?.items.map((i) => i.targetId),
+    ).toContain('stravinsky');
+
+    const soltiRes = searchSalonGlobal('Solti');
+    expect(
+      soltiRes.groups
+        .find((g) => g.category === 'performers')
+        ?.items.map((i) => i.targetId),
+    ).toContain('solti');
+
+    const goldbergRes = searchSalonGlobal('Goldberg');
+    expect(
+      goldbergRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('bach-bwv988');
+    expect(
+      goldbergRes.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((i) => i.targetId),
+    ).toContain('node-goldberg-canon-architecture');
+  });
+
   it('nem létező kifejezésre 0 találatot ad vissza', () => {
     const res = searchSalonGlobal('nemletezokifejezes999');
     expect(res.totalCount).toBe(0);

@@ -270,6 +270,11 @@ export function PlayerView({
   } = useSynchronizedPlayer(work, playerControllerFactory);
 
   const composer = getComposerById(work.composerId);
+  const coComposers = (work.coComposerIds ?? [])
+    .map((coId) => getComposerById(coId))
+    .filter((profile): profile is NonNullable<typeof profile> =>
+      Boolean(profile),
+    );
   const workListened = isWorkListened(work.id);
   const externalSources = getWorkExternalSources(work.id);
   const visualMedia = getWorkVisualMedia(work.id);
@@ -408,6 +413,34 @@ export function PlayerView({
                   </span>
                 </button>
               )}
+
+              {coComposers.map((coComposer) => (
+                <button
+                  key={coComposer.id}
+                  type="button"
+                  data-testid={`player-cocomposer-portrait-btn-${coComposer.id}`}
+                  className="player-header__composer-btn"
+                  onClick={() =>
+                    openKnowledgeGraph({
+                      pillarTab: 'composers',
+                      entityId: coComposer.id,
+                    })
+                  }
+                >
+                  <PortraitAvatar
+                    name={coComposer.fullName}
+                    portrait={coComposer.portrait}
+                    size="sm"
+                  />
+                  <span className="player-header__composer">
+                    Hangszerelés: {coComposer.fullName} (
+                    {coComposer.deathYear
+                      ? `${coComposer.birthYear} - ${coComposer.deathYear}`
+                      : `szül. ${coComposer.birthYear}`}
+                    )
+                  </span>
+                </button>
+              ))}
 
               <h2 id="player-work-title" className="player-header__title">
                 {work.title}

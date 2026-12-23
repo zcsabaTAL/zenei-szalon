@@ -36,7 +36,7 @@ describe('catalogFilter service', () => {
     expect(batzOrganMatch.map((w) => w.id)).toEqual(['bach-bwv582']);
   });
 
-  it('filters by era, genre, composer, maxDurationMin, and favoritesOnly', () => {
+  it('filters by era, genre, composer (including coComposerIds), maxDurationMin, and favoritesOnly', () => {
     expect(
       filterCatalogWorks(SALON_WORKS, { era: 'barokk' }, COMPOSERS).map(
         (w) => w.id,
@@ -46,6 +46,7 @@ describe('catalogFilter service', () => {
       'corelli-op6-8',
       'vivaldi-four-seasons',
       'bach-bwv248',
+      'bach-bwv988',
     ]);
 
     expect(
@@ -54,10 +55,23 @@ describe('catalogFilter service', () => {
       ),
     ).toEqual([
       'liszt-sonata-bminor',
+      'mussorgsky-pictures',
       'brahms-sym4',
       'puccini-tosca',
       'mahler-sym5',
     ]);
+
+    // Co-composer filter: both Mussorgsky and Ravel match mussorgsky-pictures
+    expect(
+      filterCatalogWorks(SALON_WORKS, { composerId: 'mussorgsky' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['mussorgsky-pictures']);
+    expect(
+      filterCatalogWorks(SALON_WORKS, { composerId: 'ravel' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['mussorgsky-pictures']);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'szimfonia' }, COMPOSERS).map(
@@ -197,10 +211,13 @@ describe('catalogFilter service', () => {
         COMPOSERS,
       ).map((w) => w.id),
     ).toEqual([
+      'bach-bwv988',
       'mahler-sym5',
       'brahms-sym4',
       'vivaldi-four-seasons',
       'beethoven-sym7',
+      'mussorgsky-pictures',
+      'stravinsky-sacre',
       'liszt-sonata-bminor',
       'bartok-sz106',
       'bach-bwv248',
@@ -226,20 +243,23 @@ describe('catalogFilter service', () => {
       'bach-bwv248',
       'liszt-sonata-bminor',
       'bartok-sz106',
+      'stravinsky-sacre',
+      'mussorgsky-pictures',
       'beethoven-sym7',
       'vivaldi-four-seasons',
       'brahms-sym4',
       'mahler-sym5',
+      'bach-bwv988',
     ]);
   });
 
   it('computes accurate era, genre, and composer facets', () => {
     const facets = getAvailableFilterFacets(SALON_WORKS, COMPOSERS);
     expect(facets.eras).toEqual([
-      { id: 'barokk', count: 4 },
+      { id: 'barokk', count: 5 },
       { id: 'klasszika', count: 2 },
-      { id: 'romantika', count: 4 },
-      { id: 'huszadik-szazad', count: 2 },
+      { id: 'romantika', count: 5 },
+      { id: 'huszadik-szazad', count: 3 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
       'bach',
@@ -253,6 +273,11 @@ describe('catalogFilter service', () => {
       'haydn',
       'puccini',
       'dubrovay',
+      'stravinsky',
+      'mussorgsky',
+      'ravel',
     ]);
+    expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(1);
+    expect(facets.composers.find((c) => c.id === 'bach')?.count).toBe(3);
   });
 });

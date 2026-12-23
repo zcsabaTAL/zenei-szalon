@@ -193,6 +193,50 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       'https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg',
     coverObjectPosition: 'center 30%',
   },
+  'stravinsky-sacre': {
+    coverPath: './covers/stravinsky-sacre.jpg',
+    coverAlt:
+      'Nyikolaj Rerih díszletfestménye a Tavaszi áldozat 1913-as párizsi ősbemutatójához',
+    coverCaption:
+      'Nyikolaj Rerih: A Tavaszi áldozat díszletfestménye (1912 - 1913)',
+    coverCredit: 'Közkincs (Public domain) · Nicholas Roerich · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Roerich_Rite_of_Spring.jpg',
+    coverObjectPosition: 'center 42%',
+  },
+  'mussorgsky-pictures': {
+    coverPath: './covers/mussorgsky-pictures.jpg',
+    coverAlt:
+      'Viktor Hartmann: A kijevi nagykapu építészeti terve (1869), Muszorgszkij fináléjának ihletője',
+    coverCaption:
+      'Viktor Hartmann: A kijevi nagykapu terve (1869)',
+    coverCredit: 'Közkincs (Public domain) · Viktor Hartmann · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Hartmann_--_Plan_for_a_City_Gate.jpg',
+    coverObjectPosition: 'center 36%',
+  },
+  'bach-bwv988': {
+    coverPath: './covers/bach-bwv988.jpg',
+    coverAlt:
+      'Kétmanuálos történeti Ruckers-Taskin csembaló, a Goldberg-variációk 1741-es hangszervilága',
+    coverCaption:
+      'Kétmanuálos Ruckers-Taskin történeti csembaló',
+    coverCredit: 'CC BY-SA 3.0 · Gérard Janot · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:ClavecinRuckers%26Taskin.JPG',
+    coverObjectPosition: 'center 48%',
+    galleryItem: {
+      path: './media/bach-bwv988-aria-1741.jpg',
+      alt: 'Johann Sebastian Bach Goldberg-variációk Ária tételének 1741-es első nyomtatott kiadása (BnF)',
+      title: 'A Goldberg-variációk 1741-es első kiadása (Aria)',
+      caption:
+        'A nyitó Ária Balthasar Schmid 1741-es nürnbergi első kiadásában (Bibliothèque nationale de France)',
+      credit: 'Közkincs (Public domain) · J. S. Bach / BnF · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Goldberg_Variations_-_Aria_-_1st_edition_(BnF).png',
+      objectPosition: 'center 28%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

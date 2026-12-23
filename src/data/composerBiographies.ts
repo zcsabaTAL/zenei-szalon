@@ -82,12 +82,20 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
           'A kötheni udvar karmestereként születtek a Brandenburgi versenyek, a szólócselló-szvitek, valamint a szólóhegedűre írt szonáták és partiták.',
       },
       {
-        period: '1723 - 1750',
+        period: '1723 - 1740',
         place: 'Lipcse',
-        title: 'Tamás-kántorság, Karácsonyi oratórium és késői kontrapunktikus összegzés',
+        title: 'Tamás-kántorság, nagy passiók és a Karácsonyi oratórium',
         detail:
-          'Lipcse négy templomának zenei vezetőjeként írta meg kantátaciklusait, a Máté-passiót, az 1734-es Karácsonyi oratóriumot (BWV 248), a h-moll misét, valamint utolsó éveiben a Musikalisches Opfer és A fúga művészete monumentális ciklusait; 1750-ben szemműtéte szövődményei következtében hunyt el.',
+          'Lipcse négy templomának zenei vezetőjeként írta meg éves kantátaciklusait, a Máté-passiót, az 1734-es Karácsonyi oratóriumot (BWV 248) és a h-moll mise korai tételeit.',
         highlightsSalonWorkId: 'bach-bwv248',
+      },
+      {
+        period: '1741 - 1750',
+        place: 'Lipcse és Nürnberg',
+        title: 'A Goldberg-variációk és a késői kontrapunktikus összegzés',
+        detail:
+          '1741-ben jelent meg nyomtatásban a Clavier-Übung IV. köteteként a harminc variációból álló Goldberg-variációk (BWV 988), amelyet a Musikalisches Opfer és A fúga művészete monumentális ciklusai követtek; 1750-ben szemműtéte szövődményei következtében hunyt el.',
+        highlightsSalonWorkId: 'bach-bwv988',
       },
     ],
     historicalInfluences: [
@@ -950,6 +958,248 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  stravinsky: {
+    portrait: {
+      fileName: 'stravinsky.jpg',
+      altText:
+        'Igor Stravinsky archív portréfotója (George Grantham Bain Collection / Library of Congress)',
+      caption: 'Archív portréfotó (Bain Collection / Library of Congress)',
+      creator: 'George Grantham Bain Collection / Library of Congress',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Igor_Stravinsky_LOC_32392u.jpg',
+    },
+    birthDateAndPlace: '1882. június 17., Oranienbaum (ma Lomonoszov, Oroszország)',
+    deathDateAndPlace: '1971. április 6., New York (nyughelye: Velence)',
+    nationalityOrOrigin: 'Orosz / francia / amerikai',
+    majorCenters: ['Szentpétervár', 'Párizs', 'Clarens (Svájc)', 'Los Angeles', 'New York'],
+    biographyNarrative:
+      'Igor Fjodorovics Sztravinszkij a 20. századi zenetörténet egyik legmeghatározóbb és legváltozékonyabb zeneszerzője, karmestere és zongoraművésze volt. Szentpéterváron operaénekes édesapja mellett nőtt fel, jogot tanult, majd Nyikolaj Rimszkij-Korszakov magántanítványaként sajátította el a színgazdag orosz hangszerelés mesterségét. Nemzetközi áttörését Szergej Gyagilev Orosz Balettje (Ballets Russes) számára írt három legendás párizsi balettje hozta el: A tűzmadár (1910), a Petruska (1911) és az 1913-as Tavaszi áldozat.\n\nAz első világháború és az orosz forradalom után Svájcban, majd Franciaországban telepedett le, és a húszas évektől radikális stílusváltással a neoklasszicizmus vezető alakjává vált (Pulcinella, Oedipus Rex, Zsoltárszimfónia). 1939-ben az Egyesült Államokba költözött, ahol életének utolsó két évtizedében még egyszer teljesen megújította zenei nyelvét, sajátos egyéni úton fordulva a szeriális technika felé. Saját műveinek fáradhatatlan karmestereként hatalmas, felbecsülhetetlen értékű lemezörökséget hagyott hátra.',
+    biographyTimeline: [
+      {
+        period: '1882 - 1908',
+        place: 'Szentpétervár',
+        title: 'Orosz gyökerek és Rimszkij-Korszakov műhelye',
+        detail:
+          'A Mariinszkij Színház vezető basszistájának fiaként nőtt fel; Rimszkij-Korszakov növendékeként tanulta meg az orosz hangszerelést és az oktatonikus harmóniavilágot.',
+      },
+      {
+        period: '1910 - 1913',
+        place: 'Párizs és Clarens',
+        title: 'Orosz Balett-trilógia és a Tavaszi áldozat ősbemutatója',
+        detail:
+          'A tűzmadár és a Petruska után 1913. május 29-én Párizsban bemutatták a Tavaszi áldozatot (Le Sacre du printemps), amely forradalmasította a 20. századi ritmust és zenekari hangzást.',
+        highlightsSalonWorkId: 'stravinsky-sacre',
+      },
+      {
+        period: '1920 - 1939',
+        place: 'Párizs és Franciaország',
+        title: 'Neoklasszicista korszak és európai hangversenyturnék',
+        detail:
+          'A Pulcinellától a Zsoltárszimfóniáig új dialógust nyitott a barokk és klasszikus formákkal, miközben karmesterként és zongoristaként járta a világot.',
+      },
+      {
+        period: '1939 - 1971',
+        place: 'Los Angeles és New York',
+        title: 'Amerikai évek, szeriális kései korszak és szerzői lemezfelvételek',
+        detail:
+          'A The Rake’s Progress operája után kései szeriális alkotásokat írt, és a Columbia Symphony Orchestra élén (köztük 1960-ban a Tavaszi áldozatot is) lemezre vezényelte főműveit; 1971-ben New Yorkban hunyt el, sírja a velencei San Michele szigeten található.',
+      },
+    ],
+    historicalInfluences: [
+      'Nyikolaj Rimszkij-Korszakov és az orosz hangszerelő iskola',
+      'Orosz és litván népzenei dallam- és ritmusörökség',
+      'Claude Debussy hangszínvilága és a barokk-klasszikus formahagyomány',
+    ],
+    historicalLegacy:
+      'A Tavaszi áldozat ritmikai, metrikus és hangszerelési forradalma nélkül elképzelhetetlen a 20. századi szimfonikus zene, a modern táncművészet és a modern filmzene sem: Bartóktól Messiaenig és Boulezig egész nemzedékek építettek az ő blokkszerű formálására és poliritmikájára.',
+    keyWorks: [
+      {
+        title: 'A tűzmadár és Petruska',
+        catalogOrYear: '1910 / 1911',
+        significance:
+          'A párizsi Orosz Balett első két világsikere, az orosz korszak színgazdag nyitányai.',
+      },
+      {
+        title: 'Zsoltárszimfónia (Symphony of Psalms)',
+        catalogOrYear: '1930',
+        significance:
+          'A neoklasszicista korszak elmélyült, hegedűk és brácsák nélküli kórus-zenekari remekműve.',
+      },
+      {
+        title: 'A kéjenc útja (The Rake’s Progress)',
+        catalogOrYear: '1951',
+        significance:
+          'Mozart szellemében írt, szellemes neoklasszicista nagyopera W. H. Auden librettójára.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Igor_Stravinsky',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Igor_Stravinsky',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  mussorgsky: {
+    portrait: {
+      fileName: 'mussorgsky.jpg',
+      altText: 'Modeszt Petrovics Muszorgszkij archív portréfotója (1870)',
+      caption: 'Archív portréfotó (1870)',
+      creator: 'Wikimedia Commons (történeti felvétel, 1870)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Modest_Musorgskiy,_1870.jpg',
+    },
+    birthDateAndPlace: '1839. március 21., Karevo (Pszkovi kormányzóság, Oroszország)',
+    deathDateAndPlace: '1881. március 28., Szentpétervár',
+    nationalityOrOrigin: 'Orosz',
+    majorCenters: ['Karevo', 'Szentpétervár'],
+    biographyNarrative:
+      'Modeszt Petrovics Muszorgszkij az orosz „Ötök” (Balakirev, Borogyin, Kjui, Rimszkij-Korszakov és Muszorgszkij) legmerészebb, legeredetibb hangú alkotója volt, aki tudatosan elutasította az akadémikus nyugat-európai sablonokat, és az orosz beszéd lejtéséből, a paraszti népzenéből és a történelmi realizmusból teremtett utánozhatatlan zenei nyelvet. Katonatiszti neveltetés után Szentpéterváron csatlakozott Balakirev köréhez, miközben szerény hivatalnoki állásokból próbálta fenntartani magát.\n\nAlig negyvenkét évesen bekövetkezett halála ellenére olyan alapműveket hagyott az utókorra, mint a Borisz Godunov népdráma-opera, az Éj a kopár hegyen szimfonikus költemény, a Halál dalai és táncai ciklus, valamint 1874-ben, elhunyt barátja, Viktor Hartmann emlékére írt Egy kiállítás képei zongoraszvit. Merész modális harmóniái és nyers, őszinte zenei realizmusa mélyen lenyűgözte Debussyt, Ravelt, Sztravinszkijt és Sosztakovicsot is.',
+    biographyTimeline: [
+      {
+        period: '1839 - 1858',
+        place: 'Karevo és Szentpétervár',
+        title: 'Vidéki gyermekkor, gárdatiszti iskola és találkozás az Ötökkel',
+        detail:
+          'Gyermekkori dajkája orosz népmeséin nevelkedett; Szentpéterváron Balakirev körében fordult végleg a nemzeti orosz zeneszerzés felé.',
+      },
+      {
+        period: '1868 - 1874',
+        place: 'Szentpétervár',
+        title: 'A Borisz Godunov opera diadala',
+        detail:
+          'Puskin drámájából megalkotta az orosz operairodalom egyik legnagyobb történelmi lélektani remekművét (bemutató: 1874).',
+      },
+      {
+        period: '1874',
+        place: 'Szentpétervár',
+        title: 'Egy kiállítás képei: főhajtás Viktor Hartmann emléke előtt',
+        detail:
+          'Alig néhány hét leforgása alatt komponálta meg a tíz képből és visszatérő Promenádokból álló monumentális zongoraszvitet, amelyet később Maurice Ravel zenekari hangszerelése tett világhírűvé.',
+        highlightsSalonWorkId: 'mussorgsky-pictures',
+      },
+      {
+        period: '1875 - 1881',
+        place: 'Szentpétervár',
+        title: 'Dalciklusok, Hovanscsina és korai halál',
+        detail:
+          'Befejezetlenül maradt a Hovanscsina és a Szorocsinci vásár, miközben megírta a megrázó Halál dalai és táncai ciklust; 1881 márciusában, 42 éves korában hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Orosz paraszti népzene és ortodox liturgikus énekek',
+      'Mihail Glinka és Alekszandr Dargomizsszkij orosz beszéd-realizmusa',
+      'Milij Balakirev és a szentpétervári Ötök esztétikája',
+    ],
+    historicalLegacy:
+      'Muszorgszkij nyers, őszinte modális harmóniái és drámai karakterábrázolása közvetlenül felszabadította a francia impresszionizmust (Debussy és Ravel) és a 20. századi orosz zenét (Sztravinszkij, Prokofjev, Sosztakovics).',
+    keyWorks: [
+      {
+        title: 'Borisz Godunov',
+        catalogOrYear: '1869 / 1874',
+        significance:
+          'Az orosz népdráma-opera és lélektani zenedráma megkerülhetetlen csúcsa.',
+      },
+      {
+        title: 'Éj a kopár hegyen',
+        catalogOrYear: '1867',
+        significance:
+          'Démoni erejű orosz szimfonikus költemény, amely Rimszkij-Korszakov átdolgozásában is világhírű.',
+      },
+      {
+        title: 'Halál dalai és táncai',
+        catalogOrYear: '1875 - 1877',
+        significance:
+          'Négy megrázó erejű, drámai orosz ének-zongora dal, a realista vokális stílus csúcspontja.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Modest_Mussorgsky',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Modeszt_Petrovics_Muszorgszkij',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  ravel: {
+    portrait: {
+      fileName: 'ravel.jpg',
+      altText:
+        'Maurice Ravel portréfotója (1925, Bibliothèque nationale de France)',
+      caption: 'Portréfotó (1925, Bibliothèque nationale de France)',
+      creator: 'Bibliothèque nationale de France',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Maurice_Ravel_1925.jpg',
+    },
+    birthDateAndPlace: '1875. március 7., Ciboure (Baszkföld, Franciaország)',
+    deathDateAndPlace: '1937. december 28., Párizs',
+    nationalityOrOrigin: 'Francia (baszk-svájci gyökerekkel)',
+    majorCenters: ['Párizs', 'Montfort-l’Amaury'],
+    biographyNarrative:
+      'Joseph Maurice Ravel a 20. század egyik legnagyobb francia zeneszerzője és minden idők egyik legzseniálisabb hangszerelő művésze volt, akit Igor Sztravinszkij elismerően „svájci órásmesternek” nevezett formai pontossága és hangszín-kifinomultsága miatt. A Párizsi Konzervatóriumban Gabriel Fauré növendékeként formálta ki kristálytiszta, modális és spanyol-baszk elemekkel gazdagított stílusát, amelyet a zongoraművészetben (Gaspard de la nuit, Miroirs, Le Tombeau de Couperin) és a nagyzenekari balettben (Daphnis et Chloé, La Valse, Boléro) egyaránt tökélyre vitt.\n\nHangszerelői géniuszának egyik legünnepeltebb bizonyítéka 1922-es átirata: Serge Koussevitzky felkérésére zenekarra hangszerelte Modeszt Muszorgszkij 1874-es Egy kiállítás képei zongoraszvitjét. Ravel úgy tartotta tiszteletben Muszorgszkij nyers orosz karakterét, hogy közben minden egyes képhez összetéveszthetetlen hangszeres színeket (szólótrombitát, altszaxofont, tenortubát, szordínós pikolótrombitát, cselesztát és csőharangokat) rendelt, világszerte a szimfonikus repertoár egyik legnépszerűbb oszlopává emelve a művet.',
+    biographyTimeline: [
+      {
+        period: '1875 - 1905',
+        place: 'Ciboure és Párizs',
+        title: 'Baszk gyökerek és a Párizsi Konzervatórium',
+        detail:
+          'Gabriel Fauré tanítványaként már fiatalon megalkotta a Pavane egy infánsnő halálára, a Jeux d’eau és a Vonósnégyes ragyogó partitúráit.',
+      },
+      {
+        period: '1908 - 1914',
+        place: 'Párizs',
+        title: 'Gaspard de la nuit és a Daphnis et Chloé balett',
+        detail:
+          'A zongorairodalom egyik legnehezebb mesterműve után Gyagilev Orosz Balettje számára megírta lenyűgöző „koreografikus szimfóniáját”, a Daphnis et Chloét (1912).',
+      },
+      {
+        period: '1922',
+        place: 'Montfort-l’Amaury és Párizs',
+        title: 'Muszorgszkij Egy kiállítás képei című művének hangszerelése',
+        detail:
+          'Serge Koussevitzky megrendelésére elkészítette Muszorgszkij 1874-es zongoraciklusának páratlan szimfonikus hangszerelését (bemutató: Párizs, 1922. október 19.), örökre összeforrva a művel.',
+        highlightsSalonWorkId: 'mussorgsky-pictures',
+      },
+      {
+        period: '1928 - 1937',
+        place: 'Párizs és Amerika',
+        title: 'Boléro, a két zongoraverseny és utolsó évei',
+        detail:
+          'Az 1928-as Boléro és a jazz-elemekkel átszőtt G-dúr és bal kézre írt D-dúr zongoraversenyek után súlyos neurológiai betegsége elnémította; 1937 decemberében hunyt el Párizsban.',
+      },
+    ],
+    historicalInfluences: [
+      'Gabriel Fauré, Emmanuel Chabrier és a francia clavecinista hagyomány (Couperin)',
+      'Az orosz Ötök (Rimszkij-Korszakov és Muszorgszkij) hangszerelése és modalitása',
+      'Baszk-spanyol táncritmusok és amerikai jazz-harmóniák',
+    ],
+    historicalLegacy:
+      'Ravel a modern hangszerelés tudományának és művészetének máig elérhetetlen etalonja: Muszorgszkij Egy kiállítás képei partitúrája és a Boléro generációk számára mutatta meg, hogyan válhat maga a hangszín önálló szerkezetalkotó erővé.',
+    keyWorks: [
+      {
+        title: 'Daphnis et Chloé',
+        catalogOrYear: '1912',
+        significance:
+          'A francia szimfonikus hangszínköltészet és balettzene monumentális csúcsteljesítménye.',
+      },
+      {
+        title: 'Boléro',
+        catalogOrYear: '1928',
+        significance:
+          'Egyetlen dallamra és ostinato-ritmusra épülő, világhírű 15 perces hangszerelési crescendo-tanulmány.',
+      },
+      {
+        title: 'G-dúr és D-dúr (bal kézre) zongoraversenyek',
+        catalogOrYear: '1930 - 1931',
+        significance:
+          'Mozarti tisztaság, jazz-színek és drámai virtuozitás kései szintézise.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Maurice_Ravel',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Maurice_Ravel',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -1379,5 +1629,173 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'Szabadon hozzáférhető digitális koncertarchívuma a világ egyik legnézettebb komolyzenei oktatási és előadói csatornája.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Frankfurt_Radio_Symphony',
+  },
+
+  bernstein: {
+    portrait: {
+      fileName: 'bernstein.jpg',
+      altText: 'Leonard Bernstein portréfotója (Jack Mitchell)',
+      caption: 'Jack Mitchell portréfotója',
+      creator: 'Jack Mitchell',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Leonard_Bernstein_by_Jack_Mitchell_(high_quality).jpg',
+    },
+    birthYear: 1918,
+    deathYear: 1990,
+    nationalityOrOrigin: 'Egyesült Államok (Lawrence, Massachusetts)',
+    careerHighlights: [
+      '1918-ban született amerikai karmester, zeneszerző (West Side Story, Candide), zongoraművész és a televíziós Young People’s Concerts legendás zenepedagógusa.',
+      '1943-ban Bruno Walter hirtelen betegsége miatt, próba nélkül ugrott be a New York Philharmonic élére, egyetlen délután alatt világhírűvé válva.',
+      '1958 és 1969 között a New York Philharmonic zeneigazgatójaként készítette el etalon értékű Mahler- és 1958-as Sztravinszkij Tavaszi áldozat felvételeit.',
+      'Tizenhatszoros Grammy-díjas művész, a Bécsi Filharmonikusok és a világ vezető zenekarainak karizmatikus vendégkarmestere.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Leonard_Bernstein',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Leonard_Bernstein',
+  },
+
+  'stravinsky-cond': {
+    portrait: {
+      fileName: 'stravinsky.jpg',
+      altText:
+        'Igor Stravinsky karmesteri és zeneszerzői archív portréfotója (Bain Collection / Library of Congress)',
+      caption: 'Archív portréfotó (Bain Collection / Library of Congress)',
+      creator: 'George Grantham Bain Collection / Library of Congress',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Igor_Stravinsky_LOC_32392u.jpg',
+    },
+    birthYear: 1882,
+    deathYear: 1971,
+    nationalityOrOrigin: 'Oroszország / Franciaország / Egyesült Államok',
+    careerHighlights: [
+      'Az 1920-as évektől élete végéig saját műveinek egyik legfontosabb és legrendszeresebb karmestere volt Európában és Amerikában.',
+      'Az 1950-es és 1960-as években a Columbia Masterworks megbízásából a Columbia Symphony Orchestra élén sztereó lemezsorozatban rögzítette szinte teljes életművét.',
+      '1960-as Tavaszi áldozat felvétele páratlan történeti dokumentum: száraz, borotvaéles ritmikai fegyelme hiteles viszonyítási pontot ad minden későbbi karmester számára.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Igor_Stravinsky',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Igor_Stravinsky',
+  },
+
+  solti: {
+    portrait: {
+      fileName: 'solti.jpg',
+      altText: 'Sir Georg Solti (Solti György) portréfotója (Allan Warren)',
+      caption: 'Allan Warren portréfotója',
+      creator: 'Allan Warren',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Sir_George_Solti_6_Allan_Allan_Warren.jpg',
+    },
+    birthYear: 1912,
+    deathYear: 1997,
+    nationalityOrOrigin: 'Magyarország (Budapest) / Egyesült Királyság',
+    careerHighlights: [
+      '1912-ben Budapesten (Stern György néven) született; a budapesti Zeneakadémián Bartók Béla, Kodály Zoltán, Dohnányi Ernő és Weiner Leó tanítványa volt.',
+      'A müncheni, frankfurti és a londoni Royal Opera House (Covent Garden) zeneigazgatójaként, valamint Wagner teljes Ring-ciklusának első stúdiófelvételével szerzett halhatatlan hírnevet.',
+      '1969 és 1991 között huszonkét éven át vezette aranykorába a Chicago Symphony Orchestrát, amellyel 1990-ben Tokióban felejthetetlen Egy kiállítás képei koncertet adott.',
+      'Harmincegy Grammy-díjával évtizedeken át tartotta a klasszikus zenei rekordot; végakarata szerint a budapesti Farkasréti temetőben, Bartók Béla sírja mellett nyugszik.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Georg_Solti',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Solti_Gy%C3%B6rgy',
+  },
+
+  fedoseyev: {
+    portrait: undefined,
+    birthYear: 1932,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Leningrád / Moszkva)',
+    careerHighlights: [
+      '1932-ben Leningrádban született orosz karmester, a Moszkvai Konzervatórium növendéke (Leo Ginzburg osztályában).',
+      '1974-től öt évtizeden át volt a moszkvai Csajkovszkij Szimfonikus Zenekar (korábban az Össz-szövetségi Rádió és Televízió Nagy Szimfonikus Zenekara) művészeti vezetője és vezető karmestere.',
+      '1997 és 2005 között a Bécsi Szimfonikusok (Wiener Symphoniker) vezető karmestereként is kiemelkedő szláv és közép-európai repertoárt épített.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Vladimir_Fedoseyev',
+  },
+
+  bychkov: {
+    portrait: {
+      fileName: 'bychkov.jpg',
+      altText: 'Semyon Bychkov karmester portréfotója (Alexander Böhm)',
+      caption: 'Alexander Böhm portréfotója',
+      creator: 'Alexander Böhm',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Semjon_Bytschkow.jpg',
+    },
+    birthYear: 1952,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Leningrád) / Egyesült Államok',
+    careerHighlights: [
+      '1952-ben Leningrádban született karmester, a legendás Ilja Muszin tanítványa a Leningrádi Konzervatóriumban; 1975-ben emigrált az Egyesült Államokba.',
+      'Vezető karmestere volt az Orchestre de Paris (1989 - 1998) és a kölni WDR Szimfonikus Zenekar (1997 - 2010) együtteseinek.',
+      '2018 óta a Cseh Filharmonikusok (Česká filharmonie) vezető karmestere és zeneigazgatója, valamint a BBC Symphony és az Oslo Philharmonic ünnepelt vendégkarmestere.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Semyon_Bychkov_(conductor)',
+  },
+
+  altinoglu: {
+    portrait: {
+      fileName: 'altinoglu.jpg',
+      altText: 'Alain Altinoglu karmester portréfotója (Gerda Arendt)',
+      caption: 'Gerda Arendt portréfotója',
+      creator: 'Gerda Arendt',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:RM_interview_Alain_Altinoglu_(cropped).jpg',
+    },
+    birthYear: 1975,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Párizs, örmény gyökerekkel)',
+    careerHighlights: [
+      '1975-ben Párizsban született francia karmester, a Párizsi Konzervatórium (CNSMDP) növendéke és későbbi karmestertanára.',
+      '2016 óta a brüsszeli Királyi Operaház (Théâtre Royal de la Monnaie) zeneigazgatója.',
+      '2021 óta a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony) vezető karmestere, ahol 2022-ben nagy sikerrel rögzítette Muszorgszkij és Ravel Egy kiállítás képei című művét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Alain_Altinoglu',
+  },
+
+  ishizaka: {
+    portrait: {
+      fileName: 'ishizaka.jpg',
+      altText: 'Kimiko Douglass-Ishizaka zongoraművész portréfotója (RobertDouglass)',
+      caption: 'RobertDouglass portréfotója',
+      creator: 'RobertDouglass',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Kimiko_Douglass-Ishizaka.JPG',
+    },
+    birthYear: 1976,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország / Japán',
+    careerHighlights: [
+      '1976-ban Bonnban született német-japán zongoraművész, a kölni Zeneművészeti Főiskola növendéke és az Ishizaka Trio egykori tagja.',
+      '2012-ben a berlini Teldex Stúdióban, közösségi finanszírozással rögzítette az Open Goldberg Variations projektet egy Bösendorfer 290 Imperial zongorán, és a teljes mesterfelvételt CC0 licenccel közkinccsé tette.',
+      'Ezt követően Bach Das wohltemperierte Klavier I. kötetét és A fúga művészetét is hasonló nyílt szellemiségben, nagy szakmai elismeréssel vette lemezre.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Kimiko_Ishizaka',
+  },
+
+  schiff: {
+    portrait: {
+      fileName: 'schiff.jpg',
+      altText: 'Sir András Schiff (Schiff András) portréfotója (Aliaksei Lastouski, 2026)',
+      caption: 'Aliaksei Lastouski portréfotója (2026)',
+      creator: 'Aliaksei Lastouski',
+      license: 'CC0 (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Andr%C3%A1s_Schiff_(2026).jpg',
+    },
+    birthYear: 1953,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Budapest) / Egyesült Királyság',
+    careerHighlights: [
+      '1953-ban Budapesten született Kossuth-díjas magyar-brit zongoraművész és karmester; a budapesti Zeneakadémián Kadosa Pál, Kurtág György és Rados Ferenc növendéke volt.',
+      'A világ egyik legtekintélyesebb Bach-, Haydn-, Mozart-, Beethoven-, Schubert- és Bartók-tolmácsolója, kétszeres Grammy- és Gramophone-díjas művész.',
+      '1999-ben alapította a Cappella Andrea Barca kamarazenekart; 2014-ben a brit királynő lovaggá ütötte (Sir András Schiff).',
+      'Bach Goldberg-variációit (BWV 988) több korszakos lemezfelvételen és élő hangversenyen is a kotta beszédszerű, spontán díszítésű mestereként keltette életre.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Andr%C3%A1s_Schiff',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Schiff_Andr%C3%A1s',
   },
 };

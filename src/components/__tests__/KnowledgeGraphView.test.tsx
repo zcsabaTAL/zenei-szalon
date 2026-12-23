@@ -41,7 +41,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(11);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(14);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -74,7 +74,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(21);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(29);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -82,8 +82,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(28);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(28);
+    expect(litCards).toHaveLength(32);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(32);
 
     // Turn off layman layer -> all layman callouts disappear
     await user.click(screen.getByTestId('layman-layer-toggle'));
@@ -185,7 +185,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(28);
+    expect(litCards).toHaveLength(32);
 
     expect(
       litCards.find(
@@ -453,7 +453,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(28);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(32);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -614,11 +614,11 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       within(detailPanel).getByTestId('composer-wikipedia-attribution'),
     ).toHaveTextContent('CC BY-SA 4.0');
 
-    // Timeline highlighted work jump buttons open Bach BWV 582 and BWV 248 in PlayerView
+    // Timeline highlighted work jump buttons open Bach BWV 582, BWV 248 and BWV 988 in PlayerView
     const timelineOpenBtns = within(detailPanel).getAllByTestId(
       'timeline-open-work-btn',
     );
-    expect(timelineOpenBtns).toHaveLength(2);
+    expect(timelineOpenBtns).toHaveLength(3);
     const bwv582TimelineBtn = timelineOpenBtns.find(
       (btn) => btn.getAttribute('data-work-id') === 'bach-bwv582',
     )!;
@@ -753,10 +753,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 33 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 36 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('33');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(33);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('36');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(36);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -777,7 +777,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(33);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(36);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -787,7 +787,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     await user.click(screen.getByTestId('performer-role-filter-zongoramuvesz'));
     const pianistCards = screen.getAllByTestId('performer-card');
-    expect(pianistCards).toHaveLength(4);
+    expect(pianistCards).toHaveLength(6);
     expect(pianistCards[0]).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'Vladimir Horowitz',
@@ -956,5 +956,43 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(
       within(performerPanel).getByTestId('portrait-avatar-lg'),
     ).toHaveAttribute('data-variant', 'museum');
+  });
+
+  it('Wave 14: Maurice Ravel társszerzőként mutatja az Egy kiállítás képei művet, Vladimir Fedoseyev pedig jogtiszta VF monogramot kap', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+
+    // Select Maurice Ravel in ComposersPillar -> shows mussorgsky-pictures via coComposerIds
+    const ravelCard = screen
+      .getAllByTestId('composer-card')
+      .find((card) => card.getAttribute('data-composer-id') === 'ravel')!;
+    expect(ravelCard).toBeDefined();
+    await user.click(ravelCard);
+
+    const composerPanel = screen.getByTestId('composer-detail-panel');
+    expect(composerPanel).toHaveTextContent('Maurice Ravel');
+    const ravelOpenBtn = within(composerPanel).getByTestId(
+      'composer-open-work-btn',
+    );
+    expect(ravelOpenBtn).toHaveAttribute(
+      'data-work-id',
+      'mussorgsky-pictures',
+    );
+
+    // Switch to PerformersPillar and select Vladimir Fedoseyev -> VF monogram medallion
+    await user.click(screen.getByTestId('pillar-tab-performers'));
+    const fedoseyevCard = screen
+      .getAllByTestId('performer-card')
+      .find((card) => card.getAttribute('data-performer-id') === 'fedoseyev')!;
+    expect(fedoseyevCard).toBeDefined();
+    await user.click(fedoseyevCard);
+
+    const performerPanel = screen.getByTestId('performer-detail-panel');
+    expect(performerPanel).toHaveTextContent('Vladimir Fedoseyev');
+    expect(
+      within(performerPanel).getByTestId('portrait-fallback'),
+    ).toHaveTextContent('VF');
   });
 });

@@ -14,8 +14,8 @@ import {
   COMPOSERS,
   ERA_LABELS,
   GENRE_LABELS,
-  SALON_WORKS,
   getWorkById,
+  getWorksForComposer,
 } from '../../data/salonCatalog';
 import {
   getCitationsForWork,
@@ -54,9 +54,7 @@ export function ComposersPillar({
     return null;
   }
 
-  const composerWorks = SALON_WORKS.filter(
-    (work) => work.composerId === activeComposer.id,
-  );
+  const composerWorks = getWorksForComposer(activeComposer.id);
 
   const uniqueConcepts = new Map<string, KnowledgeNode>();
   const uniqueCitations = new Map<string, LiteratureCitation>();

@@ -133,6 +133,7 @@ export interface Recording {
 export interface MusicalWork {
   readonly id: string;
   readonly composerId: string;
+  readonly coComposerIds?: readonly string[];
   readonly catalogNumber: string;
   readonly title: string;
   readonly shortTitle: string;

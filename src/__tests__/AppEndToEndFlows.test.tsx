@@ -153,7 +153,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     );
 
     expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(15);
 
     // 1. Mark Bach BWV 582 as listened inside the centered editorial WorkDetailModal
     const bachCard = getWorkCard('bach-bwv582');
@@ -176,7 +176,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     ).toHaveTextContent('Meghallgatva');
     await user.click(within(bachModal).getByTestId('work-detail-modal-close'));
 
-    // 2. Open advanced filters and filter by "Meg nem hallgatott" (unlistened) -> 11 remaining works
+    // 2. Open advanced filters and filter by "Meg nem hallgatott" (unlistened) -> 14 remaining works
     await user.click(screen.getByTestId('catalog-filters-toggle-btn'));
     const statusFilter = screen.getByTestId(
       'filter-listened-status',
@@ -186,7 +186,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     ).toEqual(['Összes', 'Még nem hallgatott', 'Már meghallgatott']);
 
     await user.selectOptions(statusFilter, 'unlistened');
-    expect(screen.getAllByTestId('work-card')).toHaveLength(11);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(14);
     expect(
       screen
         .getAllByTestId('work-card')
@@ -212,7 +212,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
 
     await user.click(screen.getByTestId('filter-reset-btn'));
     expect(screen.queryByTestId('catalog-empty-state')).not.toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(12);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(15);
     expect(statusFilter).toHaveValue('all');
     expect(searchInput).toHaveValue('');
 
@@ -422,7 +422,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       'true',
     );
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(21);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(29);
 
     // Switch to Literature pillar and verify EBSCO verified citations
     await user.click(screen.getByTestId('pillar-tab-literature'));
