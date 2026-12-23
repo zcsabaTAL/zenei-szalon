@@ -368,7 +368,9 @@ describe('Wave 13: Acoustic Web Audio Engine 2.0 (labAudioEngine)', () => {
     const oscAfterPlay = stats.oscillators;
     labAudioEngine.setMuted(true);
     vi.advanceTimersByTime(5000);
-    expect(stepCb).not.toHaveBeenCalled();
+    // stopAll() immediately clears the UI playhead via onStepChange(null) and cancels all future beat timers
+    expect(stepCb).toHaveBeenCalledTimes(1);
+    expect(stepCb).toHaveBeenLastCalledWith(null);
 
     labAudioEngine.playPianoNote(440);
     expect(stats.oscillators).toBe(oscAfterPlay);

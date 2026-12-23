@@ -267,6 +267,7 @@ class SoundLabAudioEngine {
   private muted = false;
   private readonly activeSources = new Set<ScheduledSource>();
   private readonly activeTimers = new Set<ReturnType<typeof setTimeout>>();
+  private activeStepClearCallback: (() => void) | null = null;
 
   private getAudioContextConstructor(): typeof AudioContext | null {
     if (typeof window === 'undefined') {
@@ -565,6 +566,16 @@ class SoundLabAudioEngine {
       clearTimeout(timer);
     }
     this.activeTimers.clear();
+
+    if (this.activeStepClearCallback) {
+      const clearStep = this.activeStepClearCallback;
+      this.activeStepClearCallback = null;
+      try {
+        clearStep();
+      } catch {
+        // Ignore callback cleanup error during unmount.
+      }
+    }
 
     const now = this.ctx?.currentTime ?? 0;
     for (const entry of this.activeSources) {
@@ -1716,13 +1727,16 @@ class SoundLabAudioEngine {
     }
 
     if (layerSet.has('harmony')) {
+      const nonSubbassStops = activeStops.filter((s) => s !== 'subbass16');
+      const harmonyStops =
+        nonSubbassStops.length > 0 ? nonSubbassStops : activeStops;
       BACH_HARMONY_HZ.forEach((freq, idx) => {
         this.schedulePipeOrganNote(ctx, {
           freqHz: freq,
           startAt: base + idx * beatSec,
           durationSec: beatSec * 0.95,
           peakGain: 0.085,
-          stops: activeStops.filter((s) => s !== 'subbass16'),
+          stops: harmonyStops,
           space,
           pan: -0.22,
         });
@@ -1905,6 +1919,7 @@ class SoundLabAudioEngine {
     }
 
     if (onStepChange) {
+      this.activeStepClearCallback = () => onStepChange(null);
       const visualSteps = cadence ? 8 : totalBeats;
       for (let step = 0; step < visualSteps; step += 1) {
         this.scheduleTimer(step * beatSec * 1000 + 25, () => {
@@ -1917,6 +1932,7 @@ class SoundLabAudioEngine {
         });
       }
       this.scheduleTimer(totalDurationSec * 1000 + 80, () => {
+        this.activeStepClearCallback = null;
         onStepChange(null);
       });
     }

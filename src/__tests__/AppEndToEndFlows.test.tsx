@@ -859,7 +859,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       expect(scrollToSpy).toHaveBeenCalledWith({
         top: 0,
         left: 0,
-        behavior: 'auto',
+        behavior: 'instant',
       });
 
       await vi.waitFor(() => {
@@ -878,7 +878,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       expect(scrollToSpy).toHaveBeenCalledWith({
         top: 0,
         left: 0,
-        behavior: 'auto',
+        behavior: 'instant',
       });
       expect(screen.getByTestId('mini-player-dock')).toBeInTheDocument();
       expect(document.querySelector('.salon-main')).toHaveClass(
@@ -895,7 +895,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       expect(scrollToSpy).toHaveBeenCalledWith({
         top: 0,
         left: 0,
-        behavior: 'auto',
+        behavior: 'instant',
       });
 
       // 4. Switch to Library -> MiniPlayerDock appears, then Dismiss pauses YT and hides dock + padding
@@ -930,7 +930,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       expect(scrollToSpy).toHaveBeenCalledWith({
         top: 0,
         left: 0,
-        behavior: 'auto',
+        behavior: 'instant',
       });
 
       // Leaving Hallgatóterem again cleanly restores the MiniPlayerDock

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CloudSyncAdapter } from './cloud/cloudService';
 import { CatalogView } from './components/catalog/CatalogView';
 import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
@@ -38,22 +38,35 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
     }
   }, [activeView]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isInitialMountRef.current) {
       isInitialMountRef.current = false;
       return;
     }
 
     const scrollToTop = () => {
+      const rootEl =
+        typeof document !== 'undefined' ? document.documentElement : null;
+      const prevBehavior = rootEl ? rootEl.style.scrollBehavior : '';
+      if (rootEl) {
+        rootEl.style.scrollBehavior = 'auto';
+      }
       if (
         typeof window !== 'undefined' &&
         typeof window.scrollTo === 'function'
       ) {
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: 'instant' as ScrollBehavior,
+        });
       }
       if (typeof document !== 'undefined') {
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
+      }
+      if (rootEl) {
+        rootEl.style.scrollBehavior = prevBehavior;
       }
     };
 
