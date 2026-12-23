@@ -195,6 +195,16 @@ function PlayerVisualShowcase({
   );
 }
 
+function getDefaultPlayerTab(work: MusicalWork): PlayerTabId {
+  if (work.formalSections.length > 1) {
+    return 'structure';
+  }
+  if (work.recordings.length >= 2) {
+    return 'ab';
+  }
+  return 'sources';
+}
+
 export interface PlayerViewProps {
   readonly work: MusicalWork;
   readonly isVisible?: boolean;
@@ -224,11 +234,13 @@ export function PlayerView({
   const playerSectionRef = useRef<HTMLElement | null>(null);
   const backToCatalogBtnRef = useRef<HTMLButtonElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [activeTab, setActiveTab] = useState<PlayerTabId>('structure');
+  const [activeTab, setActiveTab] = useState<PlayerTabId>(() =>
+    getDefaultPlayerTab(work),
+  );
 
   useEffect(() => {
-    setActiveTab('structure');
-  }, [work.id]);
+    setActiveTab(getDefaultPlayerTab(work));
+  }, [work]);
 
   useEffect(() => {
     const sectionElement = playerSectionRef.current;
@@ -744,7 +756,9 @@ export function PlayerView({
                             className="player-header__source-link player-hungarian-card__source-link"
                           >
                             <span className="player-hungarian-card__source-tag">
-                              MEK OSZK
+                              {source.sourceType === 'mek-oszk'
+                                ? 'MEK OSZK'
+                                : 'Wikipédia HU'}
                             </span>
                             <span>{source.label}</span>
                             <ExternalLink size={13} aria-hidden="true" />

@@ -338,7 +338,9 @@ export function WorkDetailModal({ work, onClose }: WorkDetailModalProps) {
                     className="work-detail-modal__hungarian-link"
                   >
                     <span className="work-detail-modal__hungarian-tag">
-                      MEK OSZK
+                      {hungarianConnection.sources[0].sourceType === 'mek-oszk'
+                        ? 'MEK OSZK'
+                        : 'Wikipédia HU'}
                     </span>
                     <span>{hungarianConnection.sources[0].label}</span>
                     <ExternalLink size={13} aria-hidden="true" />

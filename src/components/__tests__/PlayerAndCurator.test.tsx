@@ -146,10 +146,20 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(directYoutubeLink.getAttribute('href')).toContain(
       'https://www.youtube.com/watch?v=zzBXZ__LN_M',
     );
+    // Wave 17: Advanced tools drawer starts collapsed on normal embed
+    const advancedToggle = screen.getByTestId('youtube-advanced-tools-toggle');
+    expect(advancedToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.queryByTestId('youtube-advanced-tools-panel'),
+    ).not.toBeInTheDocument();
+    await user.click(advancedToggle);
+    expect(advancedToggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByTestId('youtube-search-more-link')).toHaveAttribute(
       'target',
       '_blank',
     );
+    await user.click(advancedToggle);
+    expect(advancedToggle).toHaveAttribute('aria-expanded', 'false');
 
     const pills = screen.getAllByTestId('form-section-pill');
     expect(pills).toHaveLength(2);
@@ -731,7 +741,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       );
     });
 
-    // Click 1-click "Külső YouTube + szinkron időmérő" button
+    // Open advanced playback options drawer and click 1-click "Külső YouTube + szinkron időmérő" button
+    await user.click(screen.getByTestId('youtube-advanced-tools-toggle'));
     const switchManualBtn = screen.getByTestId('youtube-switch-manual-sync-btn');
     expect(switchManualBtn).toHaveTextContent('Külső YouTube + szinkron időmérő');
     await user.click(switchManualBtn);
@@ -886,6 +897,84 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     await user.keyboard('{Escape}');
     expect(
       within(playerHungarian).getByTestId('player-hungarian-layman'),
+    ).toBeInTheDocument();
+  });
+
+  it('Wave 17: alapértelmezetten összecsukott YouTube haladó fiók (hiba/egyéni link esetén automatikusan nyílik), okos alapértelmezett fül egyszakaszos műveknél és kompakt sűrű formatérkép hosszú ciklusoknál', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    render(<App playerControllerFactory={mockYt.factory} />);
+
+    // 1. Multi-section long cycle: Bach Goldberg (32 sections > 8) -> defaults to structure tab with dense scrollable grid
+    await openWorkCard(user, 'bach-bwv988');
+    await vi.waitFor(() => {
+      expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
+    });
+    expect(screen.getByTestId('player-tab-structure')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    const goldbergFormMap = screen.getByTestId('form-map');
+    expect(
+      within(goldbergFormMap).getByTestId('player-step-2-cue'),
+    ).toBeInTheDocument();
+    const goldbergPillsContainer =
+      goldbergFormMap.querySelector('.form-map__pills');
+    expect(goldbergPillsContainer).toHaveClass('form-map__pills--dense');
+    expect(goldbergPillsContainer).toHaveAttribute('data-dense', 'true');
+
+    // Advanced tools drawer starts collapsed on normal embed and auto-opens on fallback error
+    const advToggle = screen.getByTestId('youtube-advanced-tools-toggle');
+    expect(advToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.queryByTestId('youtube-advanced-tools-panel'),
+    ).not.toBeInTheDocument();
+
+    act(() => {
+      mockYt.getLatestPlayer().emitError(150);
+    });
+    await screen.findByTestId('embed-fallback-banner');
+    expect(advToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      screen.getByTestId('youtube-advanced-tools-panel'),
+    ).toBeInTheDocument();
+
+    // 2. Single-section work with 2 recordings: Puccini Tosca -> smart default tab is 'ab' (Másik előadó)
+    await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+    await openWorkCard(user, 'puccini-tosca');
+    expect(screen.getByTestId('player-tab-ab')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('interpretation-lab')).toBeInTheDocument();
+
+    // Clicking Formai térkép on 1-section work hides the "2. lépés" jump cue
+    await user.click(screen.getByTestId('player-tab-structure'));
+    expect(
+      screen.queryByTestId('player-step-2-cue'),
+    ).not.toBeInTheDocument();
+
+    // 3. Single-section work with 1 recording: Dubrovay Hommage a Fellini -> smart default tab is 'sources' (Kézirat és források)
+    await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+    await openWorkCard(user, 'dubrovay-fellini');
+    expect(screen.getByTestId('player-tab-sources')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('player-hungarian-connection')).toBeInTheDocument();
+
+    // 4. Saving custom video override keeps advanced tools drawer open automatically
+    await user.click(screen.getByTestId('youtube-advanced-tools-toggle'));
+    await user.type(
+      screen.getByTestId('custom-video-url-input'),
+      'https://youtu.be/Chkr59sB75c',
+    );
+    await user.click(screen.getByTestId('custom-video-url-save-btn'));
+    expect(
+      screen.getByTestId('youtube-advanced-tools-toggle'),
+    ).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      screen.getByTestId('youtube-advanced-tools-panel'),
     ).toBeInTheDocument();
   });
 });

@@ -270,7 +270,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 5. Library (35 citations + 62 Wikipedia + 13 IMSLP scores = 110 sources)
+  // 5. Library (35 citations + 62 Wikipedia + 13 IMSLP scores + 15 MEK OSZK = 125 sources)
   const libraryMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;

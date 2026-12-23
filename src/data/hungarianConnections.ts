@@ -183,7 +183,7 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
     headline:
       'Doborjántól a budapesti Zeneakadémia 1875-ös alapításáig: Liszt magyar öröksége',
     triviaBullets: [
-      'Liszt Ferenc 1811-ben a sopron vármegyei Doborjánban született, és 1875-ben Erkel Ferenccel együtt megalapította a budapesti Zeneakadémiát (a mai Liszt Ferenc Zeneművészeti Egyetemet).',
+      'Liszt Ferenc 1811-ben a Sopron vármegyei Doborjánban született, és 1875-ben Erkel Ferenccel együtt megalapította a budapesti Zeneakadémiát (a mai Liszt Ferenc Zeneművészeti Egyetemet).',
       'Az 1852 - 1853-ban Weimarban megalkotott h-moll szonáta tanítványi láncolata (Thomán István, Martin Krause, majd Claudio Arrau) közvetlenül összeköti Liszt weimari műhelyét Budapesttel és Bartók Bélával.',
       'A budapesti Zeneakadémia zongora- és zeneszerzés-iskolájában a h-moll szonáta mindmáig az egyik legfontosabb beavató mű: Dohnányi Ernőtől Bartók Bélán át a mai magyar zongoristákig generációk mércéje.',
     ],
@@ -211,7 +211,7 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       '1936 nyarán Budapesten született remekmű és Reiner Frigyes chicagói lemezlegendája',
     triviaBullets: [
       'Bartók Béla 1936 nyarán Budapesten, mindössze két hónap alatt komponálta meg a Zene húros hangszerekre, ütőkre és cselesztára című remekművét a bázeli Paul Sacher felkérésére.',
-      'A mű magyarországi bemutatója 1938-ban volt Budapesten, miközben a nemzetközi lemezkánon csúcsára Bartók Zeneakadémiai pályatársa, a budapesti születésű Reiner Frigyes (Fritz Reiner) 1958-as Chicago Symphony Orchestra felvétele emelte.',
+      'A mű magyarországi bemutatója 1938-ban volt Budapesten, miközben a nemzetközi lemezkánon csúcsára Bartók zeneakadémiai pályatársa, a budapesti születésű Reiner Frigyes (Fritz Reiner) 1958-as Chicago Symphony Orchestra felvétele emelte.',
       'A mű szerkezetében Bartók magyar és közép-európai népzenekutatásának ritmikai és hangsori tapasztalatai olvadnak össze a klasszikus kánon- és hídforma szigorú rendjével.',
     ],
     historicalAnalysis:

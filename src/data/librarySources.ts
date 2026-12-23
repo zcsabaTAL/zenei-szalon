@@ -2082,7 +2082,7 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     title: 'Bartók Béla (Magyar Életrajzi és Színházművészeti Lexikon)',
     subtitle: 'Országos Széchényi Könyvtár · Magyar Elektronikus Könyvtár',
     summary:
-      'Hitelesített magyar lexikonszócikkek Bartók Béla budapesti Zeneakadémiai éveiről, népzenekutatói munkásságáról és 1936-os budapesti főművéről (Sz. 106).',
+      'Hitelesített magyar lexikonszócikkek Bartók Béla budapesti zeneakadémiai éveiről, népzenekutatói munkásságáról és 1936-os budapesti főművéről (Sz. 106).',
     laymanSummary:
       'Innen egy kattintással elolvashatod a magyar nemzeti könyvtár online lexikonjában Bartók Béla teljes pályafutását.',
     externalLinks: [
@@ -2300,7 +2300,7 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     title: 'Reiner Frigyes (Fritz Reiner)',
     subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
     summary:
-      'Bartók Béla budapesti Zeneakadémiai pályatársa, a Chicago Symphony Orchestra legendás zeneigazgatója és az 1958-as Sz. 106 referencia-felvétel karmestere.',
+      'Bartók Béla budapesti zeneakadémiai pályatársa, a Chicago Symphony Orchestra legendás zeneigazgatója és az 1958-as Sz. 106 referencia-felvétel karmestere.',
     laymanSummary:
       'Ismerd meg a budapesti születésű karmestert, aki Bartók zenéjének egyik legnagyobb amerikai nagykövete lett.',
     externalLinks: [

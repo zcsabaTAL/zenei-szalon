@@ -848,4 +848,48 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(screen.getByTestId('lab-exp-staff')).toBeInTheDocument();
     expect(screen.getByTestId('lab-exp-bartok-arch')).toBeInTheDocument();
   });
+
+  it('Wave 17: mobil nézetben (<= 720px) alapértelmezetten becsukva indul a LabHud, és egy koppintással kinyitható', async () => {
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: (query: string) => ({
+        matches: query.includes('max-width: 720px'),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      await user.click(screen.getByTestId('nav-lab'));
+
+      const hud = screen.getByTestId('lab-hud');
+      const hudCollapseBtn = screen.getByTestId('lab-hud-collapse-toggle');
+      expect(hud).toHaveAttribute('data-collapsed', 'true');
+      expect(hudCollapseBtn).toHaveAttribute('aria-expanded', 'false');
+      expect(hudCollapseBtn).toHaveTextContent('Kinyit');
+
+      await user.click(hudCollapseBtn);
+      expect(hud).toHaveAttribute('data-collapsed', 'false');
+      expect(hudCollapseBtn).toHaveAttribute('aria-expanded', 'true');
+      expect(
+        within(hud).getByTestId('lab-jump-lab-module-bach'),
+      ).toBeInTheDocument();
+    } finally {
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: originalMatchMedia,
+      });
+    }
+  });
 });

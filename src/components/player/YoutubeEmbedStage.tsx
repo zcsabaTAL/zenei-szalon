@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import {
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   Link2,
   Pause,
@@ -47,13 +49,31 @@ export function YoutubeEmbedStage({
     readonly tone: 'idle' | 'success' | 'error';
     readonly text: string;
   }>({ tone: 'idle', text: '' });
+  const [isAdvancedToolsOpen, setIsAdvancedToolsOpen] = useState(false);
+  const [isManuallyCollapsed, setIsManuallyCollapsed] = useState(false);
+
+  const isFallback = snapshot.mode === 'fallback';
+  const autoOpenAdvanced =
+    isFallback ||
+    recording.hasCustomVideoOverride ||
+    overrideFeedback.tone !== 'idle';
 
   useEffect(() => {
     setVideoInput('');
     setOverrideFeedback({ tone: 'idle', text: '' });
+    setIsAdvancedToolsOpen(false);
+    setIsManuallyCollapsed(false);
   }, [recording.id]);
 
-  const isFallback = snapshot.mode === 'fallback';
+  useEffect(() => {
+    if (autoOpenAdvanced) {
+      setIsManuallyCollapsed(false);
+    }
+  }, [autoOpenAdvanced]);
+
+  const showAdvancedTools = isManuallyCollapsed
+    ? false
+    : isAdvancedToolsOpen || autoOpenAdvanced;
   const searchQuery = encodeURIComponent(
     `${composerName} ${workTitle} ${recording.performerSummary}`,
   );
@@ -190,92 +210,138 @@ export function YoutubeEmbedStage({
             <ExternalLink size={15} aria-hidden="true" />
             <span>Megnyitás a YouTube-on</span>
           </a>
-
-          {!isFallback && (
-            <button
-              type="button"
-              data-testid="youtube-switch-manual-sync-btn"
-              className="salon-btn youtube-stage__manual-sync-btn"
-              onClick={onSwitchToManualSync}
-            >
-              <Timer size={15} aria-hidden="true" />
-              <span>Külső YouTube + szinkron időmérő</span>
-            </button>
-          )}
-
-          <a
-            data-testid="youtube-search-more-link"
-            href={youtubeSearchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="youtube-stage__search-link"
-          >
-            <ExternalLink size={15} aria-hidden="true" />
-            <span>További előadások a YouTube-on</span>
-          </a>
         </div>
       </div>
 
-      <form
-        className="video-override-bar"
-        onSubmit={handleVideoOverrideSubmit}
-        aria-label="Egyéni YouTube-link csere"
-      >
-        <div className="video-override-bar__header">
-          <label
-            htmlFor="custom-video-url-field"
-            className="video-override-bar__label"
-          >
-            <Link2 size={15} aria-hidden="true" />
-            <span>Egyéni YouTube-link csere (ha a felvétel elérhetetlenné válna)</span>
-          </label>
-          {recording.hasCustomVideoOverride && (
-            <span className="salon-badge salon-badge--era">
-              Egyéni link aktív
-            </span>
+      <div className="youtube-stage__advanced">
+        <button
+          type="button"
+          data-testid="youtube-advanced-tools-toggle"
+          className="youtube-stage__advanced-toggle"
+          aria-expanded={showAdvancedTools}
+          aria-controls="youtube-advanced-tools-panel"
+          onClick={() => {
+            if (showAdvancedTools) {
+              setIsAdvancedToolsOpen(false);
+              setIsManuallyCollapsed(autoOpenAdvanced);
+            } else {
+              setIsAdvancedToolsOpen(true);
+              setIsManuallyCollapsed(false);
+            }
+          }}
+        >
+          <span className="youtube-stage__advanced-toggle-label">
+            <span>Lejátszási opciók / egyéni link</span>
+            {recording.hasCustomVideoOverride && (
+              <span className="salon-badge salon-badge--era">
+                Egyéni link aktív
+              </span>
+            )}
+          </span>
+          {showAdvancedTools ? (
+            <ChevronUp size={16} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={16} aria-hidden="true" />
           )}
-        </div>
+        </button>
 
-        <div className="video-override-bar__controls">
-          <input
-            id="custom-video-url-field"
-            type="text"
-            data-testid="custom-video-url-input"
-            className="salon-input video-override-bar__input"
-            placeholder="https://www.youtube.com/watch?v=... vagy 11 karakteres ID"
-            value={videoInput}
-            onChange={(event) => setVideoInput(event.target.value)}
-          />
-          <button
-            type="submit"
-            data-testid="custom-video-url-save-btn"
-            className="salon-btn"
+        {showAdvancedTools && (
+          <div
+            id="youtube-advanced-tools-panel"
+            data-testid="youtube-advanced-tools-panel"
+            className="youtube-stage__advanced-panel"
           >
-            Link mentése
-          </button>
-          {recording.hasCustomVideoOverride && (
-            <button
-              type="button"
-              data-testid="custom-video-url-reset-btn"
-              className="salon-btn"
-              onClick={handleResetVideo}
+            <div className="youtube-stage__advanced-actions">
+              {!isFallback && (
+                <button
+                  type="button"
+                  data-testid="youtube-switch-manual-sync-btn"
+                  className="salon-btn youtube-stage__manual-sync-btn"
+                  onClick={onSwitchToManualSync}
+                >
+                  <Timer size={15} aria-hidden="true" />
+                  <span>Külső YouTube + szinkron időmérő</span>
+                </button>
+              )}
+
+              <a
+                data-testid="youtube-search-more-link"
+                href={youtubeSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="youtube-stage__search-link"
+              >
+                <ExternalLink size={15} aria-hidden="true" />
+                <span>További előadások a YouTube-on</span>
+              </a>
+            </div>
+
+            <form
+              className="video-override-bar"
+              onSubmit={handleVideoOverrideSubmit}
+              aria-label="Egyéni YouTube-link csere"
             >
-              <RotateCcw size={15} aria-hidden="true" />
-              <span>Visszaállítás</span>
-            </button>
-          )}
-        </div>
+              <div className="video-override-bar__header">
+                <label
+                  htmlFor="custom-video-url-field"
+                  className="video-override-bar__label"
+                >
+                  <Link2 size={15} aria-hidden="true" />
+                  <span>
+                    Egyéni YouTube-link csere (ha a felvétel elérhetetlenné
+                    válna)
+                  </span>
+                </label>
+                {recording.hasCustomVideoOverride && (
+                  <span className="salon-badge salon-badge--era">
+                    Egyéni link aktív
+                  </span>
+                )}
+              </div>
 
-        {overrideFeedback.tone !== 'idle' && (
-          <p
-            role="status"
-            data-testid="custom-video-url-feedback"
-            className={`video-override-bar__feedback video-override-bar__feedback--${overrideFeedback.tone}`}
-          >
-            {overrideFeedback.text}
-          </p>
+              <div className="video-override-bar__controls">
+                <input
+                  id="custom-video-url-field"
+                  type="text"
+                  data-testid="custom-video-url-input"
+                  className="salon-input video-override-bar__input"
+                  placeholder="https://www.youtube.com/watch?v=... vagy 11 karakteres ID"
+                  value={videoInput}
+                  onChange={(event) => setVideoInput(event.target.value)}
+                />
+                <button
+                  type="submit"
+                  data-testid="custom-video-url-save-btn"
+                  className="salon-btn"
+                >
+                  Link mentése
+                </button>
+                {recording.hasCustomVideoOverride && (
+                  <button
+                    type="button"
+                    data-testid="custom-video-url-reset-btn"
+                    className="salon-btn"
+                    onClick={handleResetVideo}
+                  >
+                    <RotateCcw size={15} aria-hidden="true" />
+                    <span>Visszaállítás</span>
+                  </button>
+                )}
+              </div>
+
+              {overrideFeedback.tone !== 'idle' && (
+                <p
+                  role="status"
+                  data-testid="custom-video-url-feedback"
+                  className={`video-override-bar__feedback video-override-bar__feedback--${overrideFeedback.tone}`}
+                >
+                  {overrideFeedback.text}
+                </p>
+              )}
+            </form>
+          </div>
         )}
-      </form>
+      </div>
     </section>
   );
 }

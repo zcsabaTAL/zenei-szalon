@@ -23,7 +23,15 @@ export function LabHud({
   onToggleMute,
   onJumpToSection,
 }: LabHudProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function'
+    ) {
+      return window.matchMedia('(max-width: 720px)').matches;
+    }
+    return false;
+  });
   const totalCount = ALL_LAB_EXPERIMENTS.length;
   const completedCount = completedExperiments.size;
   const progressPct = Math.round((completedCount / totalCount) * 100);

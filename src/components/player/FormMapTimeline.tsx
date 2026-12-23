@@ -23,6 +23,7 @@ export function FormMapTimeline({
     (sum, item) => sum + Math.max(1, item.endSec - item.startSec),
     0,
   );
+  const isDense = formalSections.length > 8;
 
   return (
     <section
@@ -43,18 +44,25 @@ export function FormMapTimeline({
           </span>
         </div>
 
-        <p
-          data-testid="player-step-2-cue"
-          className="player-step-cue player-step-cue--inline"
-        >
-          <span className="player-step-cue__badge">2. lépés</span>
-          <span className="player-step-cue__text">
-            Kattints bármelyik tételre vagy szakaszra az azonnali ugráshoz
-          </span>
-        </p>
+        {formalSections.length > 1 && (
+          <p
+            data-testid="player-step-2-cue"
+            className="player-step-cue player-step-cue--inline"
+          >
+            <span className="player-step-cue__badge">2. lépés</span>
+            <span className="player-step-cue__text">
+              Kattints bármelyik tételre vagy szakaszra az azonnali ugráshoz
+            </span>
+          </p>
+        )}
       </div>
 
-      <div className="form-map__pills" role="group" aria-label="Formai szakaszok">
+      <div
+        className={`form-map__pills${isDense ? ' form-map__pills--dense' : ''}`}
+        data-dense={String(isDense)}
+        role="group"
+        aria-label="Formai szakaszok"
+      >
         {formalSections.map((section) => {
           const timing = timingBySectionId.get(section.id);
           const isActive = sectionSync.activeSection?.id === section.id;
@@ -75,7 +83,7 @@ export function FormMapTimeline({
               data-active={isActive ? 'true' : 'false'}
               aria-current={isActive ? 'step' : undefined}
               className="form-map__pill"
-              style={{ flexGrow: proportionalWeight }}
+              style={isDense ? undefined : { flexGrow: proportionalWeight }}
               onClick={() => onSeekToSection(section.id)}
             >
               <span className="form-map__pill-top">

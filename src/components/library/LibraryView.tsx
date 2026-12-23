@@ -180,8 +180,9 @@ export function LibraryView() {
           </h2>
           <p className="knowledge-view__lead">
             Szakfolyóirat-cikkek DOI-hivatkozásai, kanonikus monográfiák, angol
-            és magyar Wikipédia-szócikkek, valamint szabadon hozzáférhető IMSLP
-            partitúrák egyetlen rendezett polcon.
+            és magyar Wikipédia-szócikkek, szabadon hozzáférhető IMSLP
+            partitúrák, valamint a Magyar Elektronikus Könyvtár (MEK OSZK)
+            szabadon olvasható magyar lexikonforrásai egyetlen rendezett polcon.
           </p>
         </div>
 
@@ -219,8 +220,9 @@ export function LibraryView() {
         <span>
           Az előfizetéses szakfolyóirat-cikkekhez a hivatalos kiadói/DOI vagy
           archívumi linket adjuk meg a Szalon saját, részletes magyar elemzésével
-          együtt; a Wikipédia-szócikkek és az IMSLP közkincs partitúrák
-          közvetlenül, szabadon olvashatók.
+          együtt; a Wikipédia-szócikkek és az IMSLP közkincs partitúrák,
+          valamint a MEK OSZK (Országos Széchényi Könyvtár) magyar lexikon- és
+          kézikönyv-forrásai közvetlenül, szabadon olvashatók.
         </span>
       </p>
 
