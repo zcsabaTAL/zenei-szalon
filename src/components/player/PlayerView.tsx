@@ -28,6 +28,10 @@ import {
   type WorkVisualMedia,
 } from '../../data/visualMedia';
 import { useSynchronizedPlayer } from '../../hooks/useSynchronizedPlayer';
+import {
+  buildAbsoluteSalonUrl,
+  type PlayerTabId,
+} from '../../services/salonRouter';
 import type { PlayerControllerFactory } from '../../services/youtubePlayerAdapter';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
@@ -39,8 +43,7 @@ import { InterpretationLab } from './InterpretationLab';
 import { ResumePlaybackBanner } from './ResumePlaybackBanner';
 import { YoutubeEmbedStage } from './YoutubeEmbedStage';
 import { PortraitAvatar } from '../common/PortraitAvatar';
-
-type PlayerTabId = 'structure' | 'ab' | 'sources';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 
 interface PlayerTabDefinition {
   readonly id: PlayerTabId;
@@ -222,6 +225,8 @@ export function PlayerView({
 }: PlayerViewProps) {
   const {
     state,
+    requestedPlayerTab,
+    clearRequestedPlayerTab,
     isWorkListened,
     toggleWorkListened,
     isRecordingListened,
@@ -234,13 +239,23 @@ export function PlayerView({
   const playerSectionRef = useRef<HTMLElement | null>(null);
   const backToCatalogBtnRef = useRef<HTMLButtonElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [activeTab, setActiveTab] = useState<PlayerTabId>(() =>
-    getDefaultPlayerTab(work),
+  const [activeTab, setActiveTab] = useState<PlayerTabId>(
+    () => requestedPlayerTab ?? getDefaultPlayerTab(work),
   );
+  const previousWorkIdRef = useRef<string>(work.id);
 
   useEffect(() => {
-    setActiveTab(getDefaultPlayerTab(work));
-  }, [work]);
+    if (requestedPlayerTab) {
+      setActiveTab(requestedPlayerTab);
+      clearRequestedPlayerTab();
+      previousWorkIdRef.current = work.id;
+      return;
+    }
+    if (previousWorkIdRef.current !== work.id) {
+      previousWorkIdRef.current = work.id;
+      setActiveTab(getDefaultPlayerTab(work));
+    }
+  }, [work, requestedPlayerTab, clearRequestedPlayerTab]);
 
   useEffect(() => {
     const sectionElement = playerSectionRef.current;
@@ -298,6 +313,18 @@ export function PlayerView({
     sectionSync.nextSection?.title ??
     work.formalSections[0]?.title ??
     '';
+
+  const roundedCurrentSec = Math.floor(snapshot.currentTimeSec);
+  const playerShareUrl = buildAbsoluteSalonUrl({
+    view: 'player',
+    workId: work.id,
+    recordingId: activeRecording.id,
+    seekSec: roundedCurrentSec > 0 ? roundedCurrentSec : undefined,
+  });
+  const playerShareLabel =
+    roundedCurrentSec > 0
+      ? `Link másolása (${formatTime(roundedCurrentSec, { padMinutes: true })})`
+      : 'Link másolása';
 
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -382,6 +409,13 @@ export function PlayerView({
               )}
             </button>
 
+            <ShareLinkButton
+              url={playerShareUrl}
+              label={playerShareLabel}
+              testId="player-share-link-btn"
+              ariaLabel={`Mű linkjének másolása: ${work.shortTitle}`}
+            />
+
             <button
               type="button"
               className="salon-btn"
@@ -447,7 +481,10 @@ export function PlayerView({
                     size="sm"
                   />
                   <span className="player-header__composer">
-                    Hangszerelés: {coComposer.fullName} (
+                    {work.id === 'mussorgsky-pictures'
+                      ? 'Hangszerelés'
+                      : 'Eredeti mű'}
+                    : {coComposer.fullName} (
                     {coComposer.deathYear
                       ? `${coComposer.birthYear} - ${coComposer.deathYear}`
                       : `szül. ${coComposer.birthYear}`}

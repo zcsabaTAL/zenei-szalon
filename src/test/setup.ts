@@ -65,4 +65,14 @@ if (typeof window !== 'undefined') {
 
 afterEach(() => {
   cleanup();
+  if (typeof window !== 'undefined' && window.location.hash) {
+    window.history.replaceState(
+      null,
+      '',
+      window.location.pathname + window.location.search,
+    );
+  }
+  if (typeof document !== 'undefined') {
+    document.title = 'Zenei Szalon';
+  }
 });

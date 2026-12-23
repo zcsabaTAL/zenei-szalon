@@ -113,12 +113,19 @@ function buildResumeCandidate(
   return null;
 }
 
-function createInitialSnapshot(recording: ResolvedRecording): PlayerSnapshot {
+function createInitialSnapshot(
+  recording: ResolvedRecording,
+  initialStartSec = 0,
+): PlayerSnapshot {
+  const safeStartSec =
+    Number.isFinite(initialStartSec) && initialStartSec > 0
+      ? Math.min(Math.floor(initialStartSec), recording.totalDurationSec)
+      : 0;
   return {
     mode: recording.embedRestricted ? 'fallback' : 'loading',
     status: recording.embedRestricted ? 'paused' : 'idle',
     videoId: recording.youtubeVideoId,
-    currentTimeSec: 0,
+    currentTimeSec: safeStartSec,
     durationSec: recording.totalDurationSec,
     isPlaying: false,
     fallbackReason: recording.embedRestricted ? 'embed-restricted' : null,
@@ -168,7 +175,7 @@ export function useSynchronizedPlayer(
     null,
   );
   const [snapshot, setSnapshot] = useState<PlayerSnapshot>(() =>
-    createInitialSnapshot(activeRecording),
+    createInitialSnapshot(activeRecording, pendingSeekSec ?? 0),
   );
   const snapshotRef = useRef<PlayerSnapshot>(snapshot);
   snapshotRef.current = snapshot;
@@ -225,7 +232,16 @@ export function useSynchronizedPlayer(
     const unsubscribe = instance.subscribe((nextSnapshot) => {
       setSnapshot(nextSnapshot);
     });
-    setSnapshot(instance.getSnapshot());
+    const initialSnap = instance.getSnapshot();
+    const pendingStart = pendingSeekSecRef.current;
+    if (pendingStart !== null && pendingStart > 0 && initialSnap.currentTimeSec === 0) {
+      setSnapshot({
+        ...initialSnap,
+        currentTimeSec: pendingStart,
+      });
+    } else {
+      setSnapshot(initialSnap);
+    }
     setController(instance);
 
     return () => {

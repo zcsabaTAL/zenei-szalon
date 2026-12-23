@@ -20,12 +20,14 @@ import {
   LITERATURE_CITATIONS,
 } from '../../data/salonKnowledgeGraph';
 import { normalizeGlobalSearchText } from '../../services/globalSearch';
+import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { resolveRecordingEffectiveState } from '../../services/structureSync';
 import type { OpenWorkInPlayerOptions } from '../../state/SalonStateContext';
 import type { ListenerState } from '../../types/listenerState';
 import type { KnowledgePillarId } from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 
 export interface ConceptsPillarProps {
   readonly selectedConceptId: string;
@@ -338,16 +340,29 @@ export function ConceptsPillar({
         aria-labelledby="concept-detail-heading"
       >
           <header className="knowledge-detail-panel__header">
-            {activePillarMeta && (
-              <div className="knowledge-detail-panel__badges">
-                <span className="salon-badge salon-badge--era">
-                  {activePillarMeta.title}
-                </span>
-                <span className="salon-badge salon-badge--genre">
-                  {activePillarMeta.subtitle}
-                </span>
-              </div>
-            )}
+            <div className="knowledge-detail-panel__top-row">
+              {activePillarMeta ? (
+                <div className="knowledge-detail-panel__badges">
+                  <span className="salon-badge salon-badge--era">
+                    {activePillarMeta.title}
+                  </span>
+                  <span className="salon-badge salon-badge--genre">
+                    {activePillarMeta.subtitle}
+                  </span>
+                </div>
+              ) : (
+                <div />
+              )}
+              <ShareLinkButton
+                url={buildAbsoluteSalonUrl({
+                  view: 'knowledge-graph',
+                  pillarTab: 'concepts',
+                  entityId: activeConcept.id,
+                })}
+                testId="concept-share-link-btn"
+                ariaLabel={`Zenei fogalom linkjének másolása: ${activeConcept.title}`}
+              />
+            </div>
             <h3
               id="concept-detail-heading"
               className="knowledge-detail-panel__title"

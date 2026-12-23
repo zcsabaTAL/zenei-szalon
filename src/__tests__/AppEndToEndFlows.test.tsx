@@ -498,7 +498,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
 
     // Open KnowledgeGraph via nav-knowledge-graph and confirm layman-callout renders immediately
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
+    expect(screen.getAllByTestId('layman-callout').length).toBeGreaterThan(0);
   });
 
   it('Folyamat 5 (SettingsDrawer + Kurator kalibralo + JSON mentes): kurator kalibracio, hibas JSON elutasitas es ervenyes exportalt JSON visszatoltes', async () => {

@@ -31,7 +31,9 @@ import {
 } from '../../data/salonCatalog';
 import { KNOWLEDGE_NODES } from '../../data/salonKnowledgeGraph';
 import { normalizeGlobalSearchText } from '../../services/globalSearch';
+import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { useSalonState } from '../../state/SalonStateContext';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 
 interface ShelfFilterDef {
   readonly id: LibraryShelfId;
@@ -164,6 +166,13 @@ export function LibraryView() {
     });
   }, [libraryShelf, libraryQuery]);
 
+  const trimmedQuery = libraryQuery.trim();
+  const libraryShareUrl = buildAbsoluteSalonUrl({
+    view: 'library',
+    shelf: libraryShelf,
+    ...(trimmedQuery.length > 0 ? { query: trimmedQuery } : {}),
+  });
+
   return (
     <section
       data-testid="library-view"
@@ -280,13 +289,20 @@ export function LibraryView() {
               </button>
             )}
           </div>
-          <p
-            data-testid="library-results-count"
-            className="catalog-view__results-count tabular-nums"
-            aria-live="polite"
-          >
-            {filteredItems.length} / {LIBRARY_SOURCES.length} forrás
-          </p>
+          <div className="library-search-row__meta">
+            <p
+              data-testid="library-results-count"
+              className="catalog-view__results-count tabular-nums"
+              aria-live="polite"
+            >
+              {filteredItems.length} / {LIBRARY_SOURCES.length} forrás
+            </p>
+            <ShareLinkButton
+              url={libraryShareUrl}
+              testId="library-share-link-btn"
+              ariaLabel="Aktuális könyvtári nézet linkjének másolása"
+            />
+          </div>
         </div>
       </div>
 

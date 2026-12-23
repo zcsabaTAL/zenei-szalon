@@ -13,6 +13,8 @@ import {
   KNOWLEDGE_NODES,
   LITERATURE_CITATIONS,
 } from '../../data/salonKnowledgeGraph';
+import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 
 export interface LiteraturePillarProps {
   readonly focusedCitationId: string | null;
@@ -152,16 +154,28 @@ export function LiteraturePillar({
                       <span>{citation.author}</span>
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    data-testid="literature-focus-btn"
-                    data-citation-id={citation.id}
-                    aria-pressed={isFocused}
-                    className={`knowledge-lit-card__focus-btn${isFocused ? ' knowledge-lit-card__focus-btn--active' : ''}`}
-                    onClick={() => onSelectCitation(citation.id)}
-                  >
-                    {isFocused ? 'Kiemelt forrás' : 'Forrás kiemelése'}
-                  </button>
+                  <div className="knowledge-lit-card__actions">
+                    <ShareLinkButton
+                      url={buildAbsoluteSalonUrl({
+                        view: 'knowledge-graph',
+                        pillarTab: 'literature',
+                        entityId: citation.id,
+                      })}
+                      testId="citation-share-link-btn"
+                      ariaLabel={`Szakirodalmi forrás linkjének másolása: ${citation.author} (${citation.year})`}
+                      className="share-link-btn--compact"
+                    />
+                    <button
+                      type="button"
+                      data-testid="literature-focus-btn"
+                      data-citation-id={citation.id}
+                      aria-pressed={isFocused}
+                      className={`knowledge-lit-card__focus-btn${isFocused ? ' knowledge-lit-card__focus-btn--active' : ''}`}
+                      onClick={() => onSelectCitation(citation.id)}
+                    >
+                      {isFocused ? 'Kiemelt forrás' : 'Forrás kiemelése'}
+                    </button>
+                  </div>
                 </div>
 
                 <p

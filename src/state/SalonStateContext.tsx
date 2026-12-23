@@ -49,6 +49,13 @@ import {
   toggleListenedRecording,
   toggleListenedWork,
 } from '../services/listenerStorage';
+import {
+  formatSalonDocumentTitle,
+  formatSalonHash,
+  parseSalonHash,
+  type PlayerTabId,
+  type SalonRoute,
+} from '../services/salonRouter';
 import type {
   ListenerProfile,
   ListenerState,
@@ -86,6 +93,7 @@ export interface KnowledgeFocus {
 export interface OpenWorkInPlayerOptions {
   readonly recordingId?: string;
   readonly seekSec?: number;
+  readonly tab?: PlayerTabId;
 }
 
 export interface OpenKnowledgeGraphOptions {
@@ -205,6 +213,8 @@ export interface SalonStateContextValue {
   readonly selectedRecordingId: string | null;
   readonly pendingSeekSec: number | null;
   readonly clearPendingSeek: () => void;
+  readonly requestedPlayerTab: PlayerTabId | null;
+  readonly clearRequestedPlayerTab: () => void;
   readonly knowledgeFocus: KnowledgeFocus;
   readonly libraryFocusId: string | null;
   readonly libraryShelf: LibraryShelfId;
@@ -285,20 +295,270 @@ export function SalonStateProvider({
   const skipNextDebouncedSaveRef = useRef<boolean>(false);
   const isMountedRef = useRef<boolean>(true);
 
-  const [activeView, setActiveView] = useState<SalonViewId>(initialView);
-  const [selectedWorkId, setSelectedWorkId] = useState<string>(fallbackWorkId);
-  const [selectedRecordingId, setSelectedRecordingId] = useState<string | null>(
-    fallbackRecordingId,
-  );
-  const [pendingSeekSec, setPendingSeekSec] = useState<number | null>(null);
-  const [knowledgeFocus, setKnowledgeFocus] = useState<KnowledgeFocus>({
-    pillarTab: 'composers',
-    entityId: null,
+  const [initialHashRoute] = useState<SalonRoute | null>(() => {
+    if (
+      initialView !== 'catalog' ||
+      initialWorkId ||
+      typeof window === 'undefined'
+    ) {
+      return null;
+    }
+    return parseSalonHash(window.location.hash);
   });
-  const [libraryFocusId, setLibraryFocusId] = useState<string | null>(null);
-  const [libraryShelf, setLibraryShelf] = useState<LibraryShelfId>('all');
-  const [libraryQuery, setLibraryQuery] = useState<string>('');
+
+  const [activeView, setActiveView] = useState<SalonViewId>(() =>
+    initialHashRoute ? initialHashRoute.view : initialView,
+  );
+  const [selectedWorkId, setSelectedWorkId] = useState<string>(() =>
+    initialHashRoute?.view === 'player'
+      ? initialHashRoute.workId
+      : fallbackWorkId,
+  );
+  const [selectedRecordingId, setSelectedRecordingId] = useState<string | null>(
+    () => {
+      if (initialHashRoute?.view === 'player') {
+        const work = getWorkById(initialHashRoute.workId);
+        return (
+          initialHashRoute.recordingId ??
+          work?.recordings[0]?.id ??
+          fallbackRecordingId
+        );
+      }
+      return fallbackRecordingId;
+    },
+  );
+  const [pendingSeekSec, setPendingSeekSec] = useState<number | null>(() =>
+    initialHashRoute?.view === 'player' &&
+    initialHashRoute.seekSec !== undefined
+      ? initialHashRoute.seekSec
+      : null,
+  );
+  const [requestedPlayerTab, setRequestedPlayerTab] =
+    useState<PlayerTabId | null>(() =>
+      initialHashRoute?.view === 'player' && initialHashRoute.tab
+        ? initialHashRoute.tab
+        : null,
+    );
+  const [knowledgeFocus, setKnowledgeFocus] = useState<KnowledgeFocus>(() =>
+    initialHashRoute?.view === 'knowledge-graph'
+      ? {
+          pillarTab: initialHashRoute.pillarTab,
+          entityId: initialHashRoute.entityId ?? null,
+        }
+      : {
+          pillarTab: 'composers',
+          entityId: null,
+        },
+  );
+  const [libraryFocusId, setLibraryFocusId] = useState<string | null>(() =>
+    initialHashRoute?.view === 'library'
+      ? (initialHashRoute.itemId ?? null)
+      : null,
+  );
+  const [libraryShelf, setLibraryShelf] = useState<LibraryShelfId>(() =>
+    initialHashRoute?.view === 'library' ? initialHashRoute.shelf : 'all',
+  );
+  const [libraryQuery, setLibraryQuery] = useState<string>(() =>
+    initialHashRoute?.view === 'library'
+      ? (initialHashRoute.query ?? '')
+      : '',
+  );
   const [externalPauseSignal, setExternalPauseSignal] = useState<number>(0);
+
+  const isFirstUrlSyncRef = useRef<boolean>(true);
+  const lastAppliedUrlHashRef = useRef<string | null>(null);
+  const previousRouteMetaRef = useRef<{
+    view: SalonViewId;
+    libraryShelf: LibraryShelfId;
+    libraryFocusId: string | null;
+    libraryQuery: string;
+  }>({
+    view: activeView,
+    libraryShelf,
+    libraryFocusId,
+    libraryQuery,
+  });
+
+  const currentRoute = useMemo<SalonRoute>(() => {
+    switch (activeView) {
+      case 'catalog':
+        return { view: 'catalog' };
+      case 'player':
+        return {
+          view: 'player',
+          workId: selectedWorkId,
+          ...(selectedRecordingId ? { recordingId: selectedRecordingId } : {}),
+        };
+      case 'knowledge-graph':
+        return {
+          view: 'knowledge-graph',
+          pillarTab: knowledgeFocus.pillarTab,
+          entityId: knowledgeFocus.entityId ?? null,
+        };
+      case 'library':
+        return {
+          view: 'library',
+          shelf: libraryShelf,
+          itemId: libraryFocusId,
+          ...(libraryQuery.trim().length > 0
+            ? { query: libraryQuery.trim() }
+            : {}),
+        };
+      case 'lab':
+        return { view: 'lab' };
+    }
+  }, [
+    activeView,
+    selectedWorkId,
+    selectedRecordingId,
+    knowledgeFocus.pillarTab,
+    knowledgeFocus.entityId,
+    libraryShelf,
+    libraryFocusId,
+    libraryQuery,
+  ]);
+
+  const applyParsedRoute = useCallback(
+    (route: SalonRoute) => {
+      const canonicalSyncedRoute: SalonRoute =
+        route.view === 'player'
+          ? {
+              view: 'player',
+              workId: route.workId,
+              ...(route.recordingId ? { recordingId: route.recordingId } : {}),
+            }
+          : route;
+      lastAppliedUrlHashRef.current = formatSalonHash(canonicalSyncedRoute);
+      switch (route.view) {
+        case 'catalog':
+          setActiveView('catalog');
+          break;
+        case 'lab':
+          setActiveView('lab');
+          break;
+        case 'player': {
+          const resolvedWork = getWorkById(route.workId) ?? SALON_WORKS[0];
+          if (resolvedWork) {
+            setSelectedWorkId(resolvedWork.id);
+            setSelectedRecordingId(
+              route.recordingId ?? resolvedWork.recordings[0]?.id ?? null,
+            );
+          }
+          setPendingSeekSec(
+            route.seekSec !== undefined ? route.seekSec : null,
+          );
+          setRequestedPlayerTab(route.tab ?? null);
+          setActiveView('player');
+          break;
+        }
+        case 'knowledge-graph':
+          setKnowledgeFocus({
+            pillarTab: route.pillarTab,
+            entityId: route.entityId ?? null,
+          });
+          setActiveView('knowledge-graph');
+          break;
+        case 'library':
+          setLibraryShelf(route.shelf);
+          setLibraryFocusId(route.itemId ?? null);
+          setLibraryQuery(route.query ?? '');
+          setActiveView('library');
+          break;
+      }
+    },
+    [],
+  );
+
+  // Sync URL -> state on browser hashchange / Back / Forward (preserving mounted PlayerView).
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const handleLocationChange = () => {
+      const parsed = parseSalonHash(window.location.hash) ?? {
+        view: 'catalog',
+      };
+      applyParsedRoute(parsed);
+    };
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
+  }, [applyParsedRoute]);
+
+  // Sync state -> URL & document.title (never including live playback time t= in history).
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = formatSalonDocumentTitle(currentRoute);
+    }
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const targetHash = formatSalonHash(currentRoute);
+    const prevMeta = previousRouteMetaRef.current;
+    previousRouteMetaRef.current = {
+      view: activeView,
+      libraryShelf,
+      libraryFocusId,
+      libraryQuery,
+    };
+
+    if (lastAppliedUrlHashRef.current === targetHash) {
+      lastAppliedUrlHashRef.current = null;
+      if (window.location.hash && window.location.hash !== targetHash) {
+        try {
+          window.history.replaceState(null, '', targetHash);
+        } catch {
+          // Ignore restricted history API environments.
+        }
+      }
+      isFirstUrlSyncRef.current = false;
+      return;
+    }
+    lastAppliedUrlHashRef.current = null;
+
+    if (isFirstUrlSyncRef.current) {
+      isFirstUrlSyncRef.current = false;
+      if (window.location.hash && window.location.hash !== targetHash) {
+        try {
+          window.history.replaceState(null, '', targetHash);
+        } catch {
+          // Ignore restricted history API environments.
+        }
+      }
+      return;
+    }
+
+    if (window.location.hash === targetHash) {
+      return;
+    }
+
+    const isLibraryQueryOnlyChange =
+      activeView === 'library' &&
+      prevMeta.view === 'library' &&
+      prevMeta.libraryShelf === libraryShelf &&
+      prevMeta.libraryFocusId === libraryFocusId &&
+      prevMeta.libraryQuery !== libraryQuery;
+
+    try {
+      if (isLibraryQueryOnlyChange) {
+        window.history.replaceState(null, '', targetHash);
+      } else {
+        window.history.pushState(null, '', targetHash);
+      }
+    } catch {
+      // Ignore restricted history API environments.
+    }
+  }, [
+    currentRoute,
+    activeView,
+    libraryShelf,
+    libraryFocusId,
+    libraryQuery,
+  ]);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -787,6 +1047,10 @@ export function SalonStateProvider({
     setPendingSeekSec(null);
   }, []);
 
+  const clearRequestedPlayerTab = useCallback(() => {
+    setRequestedPlayerTab(null);
+  }, []);
+
   const selectRecording = useCallback((recordingId: string | null) => {
     setSelectedRecordingId(recordingId);
   }, []);
@@ -828,6 +1092,12 @@ export function SalonStateProvider({
         setPendingSeekSec(null);
       }
 
+      if (options?.tab) {
+        setRequestedPlayerTab(options.tab);
+      } else {
+        setRequestedPlayerTab(null);
+      }
+
       setActiveView('player');
     },
     [],
@@ -839,7 +1109,9 @@ export function SalonStateProvider({
         setKnowledgeFocus((prev) => ({
           pillarTab: options.pillarTab ?? prev.pillarTab,
           entityId:
-            options.entityId !== undefined ? options.entityId : prev.entityId,
+            options.entityId !== undefined
+              ? options.entityId || null
+              : prev.entityId,
         }));
       }
       setActiveView('knowledge-graph');
@@ -909,6 +1181,8 @@ export function SalonStateProvider({
       selectedRecordingId,
       pendingSeekSec,
       clearPendingSeek,
+      requestedPlayerTab,
+      clearRequestedPlayerTab,
       knowledgeFocus,
       libraryFocusId,
       libraryShelf,
@@ -962,6 +1236,8 @@ export function SalonStateProvider({
       selectedRecordingId,
       pendingSeekSec,
       clearPendingSeek,
+      requestedPlayerTab,
+      clearRequestedPlayerTab,
       knowledgeFocus,
       libraryFocusId,
       libraryShelf,

@@ -21,10 +21,12 @@ import {
   getCitationsForWork,
   getNodesForWork,
 } from '../../data/salonKnowledgeGraph';
+import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import type { KnowledgeNode, LiteratureCitation } from '../../types/musicology';
 import { formatMinutesHu } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 
 export interface ComposersPillarProps {
   readonly selectedComposerId: string;
@@ -132,16 +134,27 @@ export function ComposersPillar({
               className="knowledge-detail-hero__portrait"
             />
             <div className="knowledge-detail-hero__meta">
-              <div className="knowledge-detail-panel__badges">
-                <span className="salon-badge salon-badge--era">
-                  {ERA_LABELS[activeComposer.era]}
-                </span>
-                <span className="salon-badge salon-badge--genre tabular-nums">
-                  {formatComposerYears(
-                    activeComposer.birthYear,
-                    activeComposer.deathYear,
-                  )}
-                </span>
+              <div className="knowledge-detail-panel__top-row">
+                <div className="knowledge-detail-panel__badges">
+                  <span className="salon-badge salon-badge--era">
+                    {ERA_LABELS[activeComposer.era]}
+                  </span>
+                  <span className="salon-badge salon-badge--genre tabular-nums">
+                    {formatComposerYears(
+                      activeComposer.birthYear,
+                      activeComposer.deathYear,
+                    )}
+                  </span>
+                </div>
+                <ShareLinkButton
+                  url={buildAbsoluteSalonUrl({
+                    view: 'knowledge-graph',
+                    pillarTab: 'composers',
+                    entityId: activeComposer.id,
+                  })}
+                  testId="composer-share-link-btn"
+                  ariaLabel={`Zeneszerző linkjének másolása: ${activeComposer.fullName}`}
+                />
               </div>
               <h3
                 id="composer-detail-heading"

@@ -3400,6 +3400,18 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
   ],
 };
 
+export const WORK_SUPPLEMENTAL_LINKS: Readonly<
+  Record<string, readonly LibraryExternalLink[]>
+> = {
+  'richter-recomposed': [
+    {
+      label: 'Hivatalos DG YouTube-album (18 tétel)',
+      url: 'https://www.youtube.com/playlist?list=OLAK5uy_nlVsyX0dWJn0qJiTWyyxgw7nu_Z7AjeYU',
+      kind: 'archive',
+    },
+  ],
+};
+
 export function getWorkExternalSources(
   workId: string,
 ): readonly LibraryExternalLink[] {
@@ -3409,6 +3421,7 @@ export function getWorkExternalSources(
   const imslpItem = IMSLP_SCORE_ITEMS.find(
     (item) => item.id === `imslp-${workId}`,
   );
+  const supplementalLinks = WORK_SUPPLEMENTAL_LINKS[workId] ?? [];
   const links: LibraryExternalLink[] = [];
   if (wikiWorkItem) {
     links.push(...wikiWorkItem.externalLinks);
@@ -3420,6 +3433,9 @@ export function getWorkExternalSources(
         label: 'IMSLP Partitúra',
       });
     }
+  }
+  if (supplementalLinks.length > 0) {
+    links.push(...supplementalLinks);
   }
   return links;
 }

@@ -13,6 +13,7 @@ import {
   SALON_WORKS,
   getComposerById,
 } from '../../data/salonCatalog';
+import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import type {
   MusicalWork,
   PerformerProfile,
@@ -21,6 +22,7 @@ import type {
 import { formatTime } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 
 type PerformerRoleFilter = 'all' | PerformerProfile['role'];
 
@@ -251,13 +253,24 @@ export function PerformersPillar({
               className="knowledge-detail-hero__portrait"
             />
             <div className="knowledge-detail-hero__meta">
-              <div className="knowledge-detail-panel__badges">
-                <span className="salon-badge salon-badge--era">
-                  {activePerformer.role}
-                </span>
-                <span className="salon-badge salon-badge--genre tabular-nums">
-                  {formatPerformerYears(activePerformer)}
-                </span>
+              <div className="knowledge-detail-panel__top-row">
+                <div className="knowledge-detail-panel__badges">
+                  <span className="salon-badge salon-badge--era">
+                    {activePerformer.role}
+                  </span>
+                  <span className="salon-badge salon-badge--genre tabular-nums">
+                    {formatPerformerYears(activePerformer)}
+                  </span>
+                </div>
+                <ShareLinkButton
+                  url={buildAbsoluteSalonUrl({
+                    view: 'knowledge-graph',
+                    pillarTab: 'performers',
+                    entityId: activePerformer.id,
+                  })}
+                  testId="performer-share-link-btn"
+                  ariaLabel={`Előadó linkjének másolása: ${activePerformer.name}`}
+                />
               </div>
               <h3
                 id="performer-detail-heading"
