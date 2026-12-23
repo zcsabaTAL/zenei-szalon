@@ -94,7 +94,10 @@ export const BACH_BWV988: MusicalWork = {
         'A két felső szólam pontos, együtemes késleltetésű követése azonos hangon',
         'A 12/8-os, ringatózó, pasztorális alaphangulat',
       ],
-      relatedConceptIds: ['node-goldberg-canon-architecture'],
+      relatedConceptIds: [
+        'node-goldberg-canon-architecture',
+        'node-canon-quodlibet-french-overture',
+      ],
     },
     {
       id: 'bwv988-var4',
@@ -307,6 +310,7 @@ export const BACH_BWV988: MusicalWork = {
       relatedConceptIds: [
         'node-goldberg-canon-architecture',
         'node-chaconne-vs-passacaglia',
+        'node-canon-quodlibet-french-overture',
       ],
     },
     {
@@ -327,6 +331,7 @@ export const BACH_BWV988: MusicalWork = {
       relatedConceptIds: [
         'node-goldberg-canon-architecture',
         'node-fugue-architecture',
+        'node-canon-quodlibet-french-overture',
       ],
     },
     {
@@ -518,7 +523,10 @@ export const BACH_BWV988: MusicalWork = {
         'A kíséret nélküli, levegős, tiszta kétszólamú szövés',
         'A két dallam 6/8-os, fürge, nóna-távolságú követése',
       ],
-      relatedConceptIds: ['node-goldberg-canon-architecture'],
+      relatedConceptIds: [
+        'node-goldberg-canon-architecture',
+        'node-canon-quodlibet-french-overture',
+      ],
     },
     {
       id: 'bwv988-var28',
@@ -572,6 +580,7 @@ export const BACH_BWV988: MusicalWork = {
       relatedConceptIds: [
         'node-goldberg-canon-architecture',
         'node-fugue-architecture',
+        'node-canon-quodlibet-french-overture',
       ],
     },
     {
@@ -703,6 +712,7 @@ export const BACH_BWV988: MusicalWork = {
     'node-goldberg-canon-architecture',
     'node-chaconne-vs-passacaglia',
     'node-fugue-architecture',
+    'node-canon-quodlibet-french-overture',
   ],
   citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
 };

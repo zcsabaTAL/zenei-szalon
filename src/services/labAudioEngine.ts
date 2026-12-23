@@ -41,6 +41,21 @@ export type FestiveStageVoiceId =
 
 export type FeedbackChimeKind = 'badge' | 'correct' | 'gentle';
 
+export type BartokMirrorMode = 'palindrome' | 'inversion' | 'fibonacci';
+
+export type BartokScaleWorld = 'chromatic' | 'acoustic' | 'night';
+
+export type BartokTimbreId = 'strings' | 'celesta' | 'piano';
+
+export interface BartokArchPlayOptions {
+  readonly heightA: number;
+  readonly heightB: number;
+  readonly mirrorMode?: BartokMirrorMode;
+  readonly scaleWorld?: BartokScaleWorld;
+  readonly timbre?: BartokTimbreId;
+  readonly onStepChange?: (stepIndex: number | null) => void;
+}
+
 type WindowWithWebkitAudio = Window & {
   AudioContext?: typeof AudioContext;
   webkitAudioContext?: typeof AudioContext;
@@ -160,14 +175,36 @@ const MAHLER_ADAGIETTO_MELODY_HZ: readonly number[] = [
 
 const MAHLER_HARP_CHORD_HZ: readonly number[] = [174.61, 220.0, 261.63, 349.23];
 
-// Bartok arch-form modal pitch table (heights 1..5)
-const BARTOK_PILLAR_A_HZ: readonly number[] = [
-  220.0, 246.94, 261.63, 293.66, 329.63,
-];
-const BARTOK_PILLAR_B_HZ: readonly number[] = [
-  293.66, 329.63, 369.99, 392.0, 440.0,
-];
-const BARTOK_CENTER_C_HZ = 554.37; // C#5 / tritone pole shimmer
+// Bartok arch-form pitch worlds (heights 1..5)
+const BARTOK_SCALE_TABLES: Readonly<
+  Record<
+    BartokScaleWorld,
+    {
+      readonly pillarA: readonly number[];
+      readonly pillarB: readonly number[];
+      readonly centerC: number;
+    }
+  >
+> = {
+  // Sz. 106 I. movement chromatic fugue world centered on A - Eb tritone pole
+  chromatic: {
+    pillarA: [220.0, 233.08, 246.94, 261.63, 277.18],
+    pillarB: [293.66, 311.13, 329.63, 349.23, 369.99],
+    centerC: 622.25, // Eb5 tritone pole
+  },
+  // Bartokian Lydian-Mixolydian acoustic scale (A - B - C# - D# - E - F# - G)
+  acoustic: {
+    pillarA: [220.0, 246.94, 277.18, 311.13, 329.63],
+    pillarB: [329.63, 369.99, 392.0, 440.0, 493.88],
+    centerC: 622.25, // D#5 bright Lydian peak
+  },
+  // Atmospheric Night Music wide intervals with high crystalline shimmer
+  night: {
+    pillarA: [220.0, 261.63, 311.13, 369.99, 440.0],
+    pillarB: [369.99, 440.0, 523.25, 622.25, 739.99],
+    centerC: 880.0, // A5 starlight peak
+  },
+};
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
@@ -2106,41 +2143,248 @@ class SoundLabAudioEngine {
     });
   }
 
-  playArchMelody(heightA: number, heightB: number): void {
+  playArchMelody(
+    heightA: number,
+    heightB: number,
+    options?: Omit<BartokArchPlayOptions, 'heightA' | 'heightB'>,
+  ): void {
     const ctx = this.ensureContext();
     if (!ctx) {
       return;
     }
 
     this.stopAll();
+    const mirrorMode: BartokMirrorMode = options?.mirrorMode ?? 'palindrome';
+    const scaleWorld: BartokScaleWorld = options?.scaleWorld ?? 'chromatic';
+    const timbre: BartokTimbreId = options?.timbre ?? 'strings';
+    const onStepChange = options?.onStepChange;
+
+    const table = BARTOK_SCALE_TABLES[scaleWorld];
     const idxA = clamp(Math.round(heightA) - 1, 0, 4);
     const idxB = clamp(Math.round(heightB) - 1, 0, 4);
-    const pitchA = BARTOK_PILLAR_A_HZ[idxA] ?? 261.63;
-    const pitchB = BARTOK_PILLAR_B_HZ[idxB] ?? 369.99;
+    const invIdxA = 4 - idxA;
+    const invIdxB = 4 - idxB;
 
-    // Palindromic A - B - C - B' - A' (bowed strings framing crystalline celesta center)
-    const sequence = [pitchA, pitchB, BARTOK_CENTER_C_HZ, pitchB, pitchA];
-    const base = ctx.currentTime + 0.02;
+    const pitchA = table.pillarA[idxA] ?? 261.63;
+    const pitchB = table.pillarB[idxB] ?? 369.99;
+    const pitchC = table.centerC;
+    const pitchBPrime =
+      mirrorMode === 'inversion'
+        ? (table.pillarB[invIdxB] ?? pitchB)
+        : pitchB;
+    const pitchAPrime =
+      mirrorMode === 'inversion'
+        ? (table.pillarA[invIdxA] ?? pitchA)
+        : pitchA;
+
+    const sequence: readonly number[] = [
+      pitchA,
+      pitchB,
+      pitchC,
+      pitchBPrime,
+      pitchAPrime,
+    ];
+
+    // Golden-Ratio / Fibonacci proportional swell (1 : 2 : 3 : 2 : 1) vs balanced mirror steps
+    const stepDurations: readonly number[] =
+      mirrorMode === 'fibonacci'
+        ? [0.18, 0.34, 0.56, 0.34, 0.24]
+        : mirrorMode === 'inversion'
+          ? [0.3, 0.3, 0.48, 0.3, 0.38]
+          : [0.3, 0.3, 0.48, 0.3, 0.36];
+
+    const base = ctx.currentTime + 0.025;
+    let cursorOffsetSec = 0;
+    const stepStartOffsetsSec: number[] = [];
 
     sequence.forEach((freq, idx) => {
-      const startAt = base + idx * 0.3;
-      if (idx === 2) {
-        this.scheduleCelestaNote(ctx, freq, startAt, 0.55, 0.16, 0);
-      } else {
-        const pan = idx < 2 ? -0.32 : 0.32;
-        this.scheduleBowedStringNote(ctx, {
-          freqHz: freq,
-          startAt,
-          durationSec: 0.34,
-          peakGain: 0.125,
-          attackSec: 0.045,
-          releaseSec: 0.12,
+      const stepDur = stepDurations[idx] ?? 0.3;
+      const startAt = base + cursorOffsetSec;
+      stepStartOffsetsSec.push(cursorOffsetSec);
+      const pan = idx < 2 ? -0.38 : idx === 2 ? 0 : 0.38;
+
+      if (timbre === 'celesta') {
+        this.scheduleCelestaNote(ctx, freq * 2, startAt, stepDur + 0.24, 0.145, pan);
+        this.scheduleHarpPluck(ctx, freq, startAt + 0.01, stepDur + 0.35, 0.085, -pan * 0.5);
+      } else if (timbre === 'piano') {
+        this.schedulePianoVoice(ctx, freq, startAt, stepDur + 0.22, 0.165, {
+          brightness: idx === 2 ? 1.25 : 1.0,
           pan,
           space: 'salon',
           reverbMix: 0.34,
         });
+        if (idx === 2) {
+          this.scheduleTimpaniBoom(ctx, startAt, 0.14, 118, 88, 0.42);
+        }
+      } else {
+        // Bowed strings framing crystalline celesta halo on center C
+        if (idx === 2) {
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt,
+            durationSec: stepDur + 0.14,
+            peakGain: 0.125,
+            attackSec: 0.05,
+            releaseSec: 0.16,
+            pan: 0,
+            space: 'salon',
+            reverbMix: 0.38,
+          });
+          this.scheduleCelestaNote(ctx, freq * 2, startAt + 0.015, stepDur + 0.24, 0.095, 0);
+        } else {
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt,
+            durationSec: stepDur + 0.08,
+            peakGain: 0.125,
+            attackSec: 0.045,
+            releaseSec: 0.12,
+            pan,
+            space: 'salon',
+            reverbMix: 0.34,
+          });
+        }
       }
+
+      // Atmospheric Night Music overtones & soft nocturnal timpani pulse
+      if (scaleWorld === 'night') {
+        if (timbre !== 'celesta') {
+          this.scheduleCelestaNote(
+            ctx,
+            freq * 2,
+            startAt + 0.04,
+            stepDur + 0.18,
+            0.06,
+            -pan * 0.6,
+          );
+        }
+        if (idx === 2 && timbre !== 'piano') {
+          this.scheduleTimpaniBoom(ctx, startAt, 0.11, 110, 78, 0.45);
+        }
+      }
+
+      cursorOffsetSec += stepDur;
     });
+
+    if (onStepChange) {
+      this.activeStepClearCallback = () => onStepChange(null);
+      stepStartOffsetsSec.forEach((offsetSec, idx) => {
+        this.scheduleTimer(offsetSec * 1000 + 20, () => {
+          onStepChange(idx);
+        });
+      });
+      this.scheduleTimer((cursorOffsetSec + 0.22) * 1000, () => {
+        this.activeStepClearCallback = null;
+        onStepChange(null);
+      });
+    }
+  }
+
+  playBartokAntiphonalDialogue(
+    onZoneChange?: (zone: 'left' | 'center' | 'right' | null) => void,
+  ): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.03;
+
+    // 1. Left String Orchestra I call (hard-panned left)
+    const leftMotif = [220.0, 261.63, 311.13, 293.66];
+    leftMotif.forEach((freq, idx) => {
+      this.scheduleBowedStringNote(ctx, {
+        freqHz: freq,
+        startAt: base + idx * 0.15,
+        durationSec: idx === leftMotif.length - 1 ? 0.28 : 0.17,
+        peakGain: 0.125,
+        attackSec: 0.024,
+        releaseSec: 0.09,
+        lowpassHz: 2500,
+        vibrato: false,
+        pan: -0.85,
+        space: 'salon',
+        reverbMix: 0.34,
+      });
+    });
+
+    // 2. Center Celesta + Timpani + Harp bridge (center)
+    const centerAt = base + 0.72;
+    this.scheduleTimpaniBoom(ctx, centerAt, 0.15, 124, 92, 0.44);
+    this.scheduleHarpPluck(ctx, 220.0, centerAt + 0.04, 0.65, 0.09, 0);
+    [622.25, 880.0, 1046.5].forEach((freq, idx) => {
+      this.scheduleCelestaNote(
+        ctx,
+        freq,
+        centerAt + 0.08 + idx * 0.13,
+        0.48,
+        0.115,
+        0,
+      );
+    });
+
+    // 3. Right String Orchestra II answering higher (hard-panned right)
+    const rightAt = base + 1.44;
+    const rightMotif = [329.63, 392.0, 466.16, 440.0];
+    rightMotif.forEach((freq, idx) => {
+      this.scheduleBowedStringNote(ctx, {
+        freqHz: freq,
+        startAt: rightAt + idx * 0.15,
+        durationSec: idx === rightMotif.length - 1 ? 0.28 : 0.17,
+        peakGain: 0.125,
+        attackSec: 0.024,
+        releaseSec: 0.09,
+        lowpassHz: 2800,
+        vibrato: false,
+        pan: 0.85,
+        space: 'salon',
+        reverbMix: 0.34,
+      });
+    });
+
+    // 4. Full Stereo Tutti resolution uniting left + center + right
+    const tuttiAt = base + 2.16;
+    this.scheduleTimpaniBoom(ctx, tuttiAt, 0.16, 110, 82.41, 0.58);
+    [220.0, 329.63].forEach((freq) => {
+      this.scheduleBowedStringNote(ctx, {
+        freqHz: freq,
+        startAt: tuttiAt,
+        durationSec: 0.82,
+        peakGain: 0.11,
+        attackSec: 0.04,
+        releaseSec: 0.26,
+        pan: -0.78,
+        space: 'salon',
+        reverbMix: 0.4,
+      });
+    });
+    [440.0, 622.25].forEach((freq) => {
+      this.scheduleBowedStringNote(ctx, {
+        freqHz: freq,
+        startAt: tuttiAt,
+        durationSec: 0.82,
+        peakGain: 0.105,
+        attackSec: 0.04,
+        releaseSec: 0.26,
+        pan: 0.78,
+        space: 'salon',
+        reverbMix: 0.4,
+      });
+    });
+    this.scheduleCelestaNote(ctx, 880.0, tuttiAt + 0.04, 0.75, 0.11, 0);
+
+    if (onZoneChange) {
+      this.activeStepClearCallback = () => onZoneChange(null);
+      this.scheduleTimer(20, () => onZoneChange('left'));
+      this.scheduleTimer(740, () => onZoneChange('center'));
+      this.scheduleTimer(1460, () => onZoneChange('right'));
+      this.scheduleTimer(2180, () => onZoneChange('center'));
+      this.scheduleTimer(3050, () => {
+        this.activeStepClearCallback = null;
+        onZoneChange(null);
+      });
+    }
   }
 
   playSpatialStagePing(lensPosition01: number): void {

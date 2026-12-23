@@ -92,7 +92,10 @@ export const MAHLER_SYM5: MusicalWork = {
         'A középső lassú trió varázslatos, pengetett (pizzicato) vonósok fölött lebegő szólókürt-álma',
         'A záró szakasz virtuóz kürt-fokozása, amely már a finálé D-dúr ragyogását előlegezi meg',
       ],
-      relatedConceptIds: ['node-late-romantic-polyphony-adagietto'],
+      relatedConceptIds: [
+        'node-late-romantic-polyphony-adagietto',
+        'node-timbral-blend-stratification',
+      ],
     },
     {
       id: 'mahler5-mvt4',
@@ -202,6 +205,7 @@ export const MAHLER_SYM5: MusicalWork = {
     'node-chromaticism-enharmony-tritone',
     'node-rubato-agogics',
     'node-string-techniques',
+    'node-timbral-blend-stratification',
   ],
-  citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011'],
+  citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011', 'mcadams-2022'],
 };

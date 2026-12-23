@@ -28,7 +28,7 @@ export interface PortraitMedia {
   readonly caption: string;
   readonly creator: string;
   readonly license: string;
-  readonly commonsUrl: string;
+  readonly commonsUrl?: string;
   readonly objectPosition?: string;
 }
 

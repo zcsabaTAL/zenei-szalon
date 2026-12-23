@@ -687,4 +687,98 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       consoleErrorSpy.mockRestore();
     }
   });
+
+  it('Wave 15: Bartók Tükör-komponáló 2.0 presetek, inverzió, Fibonacci arányok, hangvilág, hangszerelés és Antifonális párbeszéd', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    const playArchSpy = vi.spyOn(labAudioEngine, 'playArchMelody');
+    const playDialogueSpy = vi.spyOn(
+      labAudioEngine,
+      'playBartokAntiphonalDialogue',
+    );
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      await user.click(screen.getByTestId('nav-lab'));
+
+      // 1. One-click preset: Éjszaka csillagai -> palindrome + night + celesta
+      await user.click(screen.getByTestId('bartok-preset-night'));
+      expect(screen.getByTestId('bartok-mode-palindrome')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bartok-scale-night')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bartok-timbre-celesta')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(playArchSpy).toHaveBeenLastCalledWith(
+        2,
+        5,
+        expect.objectContaining({
+          mirrorMode: 'palindrome',
+          scaleWorld: 'night',
+          timbre: 'celesta',
+        }),
+      );
+
+      // 2. Preset: Bázeli fúga-tükör -> inversion mode visibly flips B' and A' pillar heights!
+      await user.click(screen.getByTestId('bartok-preset-fugue'));
+      expect(screen.getByTestId('bartok-mode-inversion')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bartok-mirror-badge')).toHaveTextContent(
+        'Tükörfordítás (Inverzió)',
+      );
+      // heightA=1 -> A' is 6-1=5, so A' height > A height
+      expect(
+        Number(screen.getByTestId("bartok-pillar-A'").getAttribute('height')),
+      ).toBeGreaterThan(
+        Number(screen.getByTestId('bartok-pillar-A').getAttribute('height')),
+      );
+
+      // 3. Preset: Népdal-finálé -> fibonacci mode with ratio badge and wider center C pillar
+      await user.click(screen.getByTestId('bartok-preset-finale'));
+      expect(screen.getByTestId('bartok-mode-fibonacci')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bartok-scale-acoustic')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bartok-timbre-piano')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bartok-mirror-badge')).toHaveTextContent(
+        '1 · 2 · 3 · 5 · 8',
+      );
+      expect(
+        Number(screen.getByTestId('bartok-pillar-C').getAttribute('width')),
+      ).toBeGreaterThan(
+        Number(screen.getByTestId('bartok-pillar-A').getAttribute('width')),
+      );
+
+      // Play and stop buttons work cleanly
+      await user.click(screen.getByTestId('bartok-arch-play-btn'));
+      await user.click(screen.getByTestId('bartok-arch-stop-btn'));
+
+      // 4. Experiment 8: Antiphonal Dialogue button invokes stereo call-and-response
+      await user.click(screen.getByTestId('bartok-antiphonal-play-btn'));
+      expect(playDialogueSpy).toHaveBeenCalledTimes(1);
+      expect(screen.getByTestId('lab-done-bartok-xray')).toBeInTheDocument();
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      playArchSpy.mockRestore();
+      playDialogueSpy.mockRestore();
+      consoleErrorSpy.mockRestore();
+    }
+  });
 });

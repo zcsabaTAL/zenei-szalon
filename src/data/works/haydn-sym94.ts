@@ -67,6 +67,7 @@ export const HAYDN_SYM94: MusicalWork = {
       relatedConceptIds: [
         'node-classical-surprise-variation',
         'node-symphonic-tempo-dramaturgy',
+        'node-timbral-blend-stratification',
       ],
     },
     {
@@ -166,6 +167,7 @@ export const HAYDN_SYM94: MusicalWork = {
     'node-sonata-slow-intro',
     'node-sonata-form-architecture',
     'node-symphonic-tempo-dramaturgy',
+    'node-timbral-blend-stratification',
   ],
   citationIds: [
     'landon-1976',
@@ -173,5 +175,6 @@ export const HAYDN_SYM94: MusicalWork = {
     'hodgson-2020',
     'friedman-2025',
     'proksch-2009',
+    'mcadams-2022',
   ],
 };

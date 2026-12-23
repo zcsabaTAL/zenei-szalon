@@ -119,16 +119,46 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 107 items initially (12 journals + 20 monographs + 62 Wikipedia + 13 IMSLP)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(107);
+    // All 110 items initially (15 journals + 20 monographs + 62 Wikipedia + 13 IMSLP)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(110);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '107 / 107 forrás',
+      '110 / 110 forrás',
     );
 
-    // Shelf: Szakfolyóirat-cikkek (12) with verified DOI / MTA REAL-J / EBSCO / WorldCat links
+    // Shelf: Szakfolyóirat-cikkek (15) with verified DOI / MTO / MTA REAL-J / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
     const journalCards = screen.getAllByTestId('library-card');
-    expect(journalCards).toHaveLength(12);
+    expect(journalCards).toHaveLength(15);
+
+    const mcadamsCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'mcadams-2022',
+    )!;
+    expect(
+      within(mcadamsCard).getAllByTestId('library-external-link')[0],
+    ).toHaveAttribute(
+      'href',
+      'https://www.mtosmt.org/issues/mto.22.28.3/mto.22.28.3.mcadams.php',
+    );
+
+    const weirCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'weir-2013',
+    )!;
+    expect(
+      within(weirCard).getAllByTestId('library-external-link')[0],
+    ).toHaveAttribute(
+      'href',
+      'https://research.ebsco.com/plink/caf22dee-a311-352b-a133-f9f4fce47229',
+    );
+
+    const jarvinenCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'jarvinen-2013',
+    )!;
+    expect(
+      within(jarvinenCard).getAllByTestId('library-external-link')[0],
+    ).toHaveAttribute(
+      'href',
+      'https://research.ebsco.com/plink/5a96e4d4-b17b-3baa-9482-7e571d79f0b0',
+    );
 
     const prokschCard = journalCards.find(
       (c) => c.getAttribute('data-library-id') === 'proksch-2009',

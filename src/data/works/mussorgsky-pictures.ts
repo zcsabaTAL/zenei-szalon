@@ -17,7 +17,7 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
     'Nagy szimfonikus zenekar (Ravel 1922-es partitúrája): 3 fuvola (pikolóval), 3 oboa (angolkürttel), 2 klarinét, basszusklarinét, 2 fagott, kontrafagott, altszaxofon, 4 kürt, 3 trombita, 3 harsona, tuba, üstdobok, pergődob, nagydob, cintányérok, triangulum, tam-tam, kereplő, ostor, harangjáték, xilofon, csőharangok, celesta, 2 hárfa és teljes vonóskar',
   estimatedDurationMin: 34,
   synopsisMusicological:
-    'Modeszt Muszorgszkij 1874-es zongoraciklusa és Maurice Ravel 1922-es zenekari hangszerelése a 19. és 20. századi zenetörténet egyik legtermékenyebb kettős alkotása (Michael Russ, 1992). Muszorgszkij tíz karakterdarabban idézi meg fiatalon elhunyt barátja, Viktor Hartmann építészeti terveit, akvarelljeit és jelmezvázlatait, a képek közötti sétát pedig a visszatérő, váltakozó ütemű (5/4 és 6/4) Promenád-témával fűzi egyetlen nagy drámai ívvé: a séta minden újabb megjelenéskor alkalmazkodik az imént látott kép érzelmi lenyomatához, míg a Katakombák után a Cum mortuis in lingua mortua tételben átszellemült, földöntúli gyászzenévé alakul, majd A kijevi nagykapuban monumentális orosz harangzúgássá magasztosul. Maurice Ravel hangszerelése páratlan akusztikai érzékkel emeli ki minden egyes kép hangszínkarakterét: a nyitó szólótrombitától az ódon várkastély melankolikus altszaxofonján és Bydlo nehézkes tenortuba-szólóján át a szordínós pikolótrombita csipogó Schmuÿle-karikatúrájáig és a finálé ragyogó rézfúvós-csőharang apoteózisáig.',
+    'Modeszt Muszorgszkij 1874-es zongoraciklusa és Maurice Ravel 1922-es zenekari hangszerelése a 19. és 20. századi zenetörténet egyik legtermékenyebb kettős alkotása (Michael Russ, 1992). Muszorgszkij tíz karakterdarabban idézi meg fiatalon elhunyt barátja, Viktor Hartmann építészeti terveit, akvarelljeit és jelmezvázlatait, a képek közötti sétát pedig a visszatérő, váltakozó ütemű (5/4 és 6/4) Promenád-témával fűzi egyetlen nagy drámai ívvé: a séta minden újabb megjelenéskor alkalmazkodik az imént látott kép érzelmi lenyomatához, míg a Katakombák után a Cum mortuis in lingua mortua tételben átszellemült, földöntúli gyászzenévé alakul, majd A kijevi nagykapuban monumentális orosz harangzúgássá magasztosul. Maurice Ravel hangszerelése páratlan akusztikai érzékkel emeli ki minden egyes kép hangszínkarakterét: a nyitó szólótrombitától az ódon várkastély melankolikus altszaxofonján és Bydlo nehézkes tenortuba-szólóján át a szordínós pikolótrombita csipogó Schmuÿle-karikatúrájáig és a finálé ragyogó rézfúvós-csőharang apoteózisáig. Stephen McAdams, Meghan Goodchild és Kit Soden (2022) halláspszichológiai TOGE-taxonómiája éppen Ravel 1922-es partitúráján mutatja be a stabil szólam-integráció (stream integration) iskolapéldáját: a fafúvósok hajszálpontos indítási szinkronnal és párhuzamos hangmagasság-vezetéssel erősítik meg a vonóskart, hogy hallásunk egyetlen folytonos, összeolvadó hangszínszálként érzékelje őket.',
   synopsisLayman:
     'Képzeld el, hogy belépsz egy 19. századi szentpétervári galériába, ahol egy fiatalon elhunyt festő és építész barátod, Viktor Hartmann képei lógnak a falon. Ahogy egyik festménytől a másikig sétálsz, minden kép más világba repít: előbb egy groteszk, sántikáló diótörő gnómot látsz, aztán egy középkori olasz várkastély előtt éneklő trubadúrt, a párizsi parkban csivitelő gyerekeket, egy nyikorgó, hatalmas kerekű lengyel ökrösszekeret, tojásból bújó kiscsibéket, két vitatkozó embert, nyüzsgő francia piacot, sötét római katakombákat és a seprűn száguldó Baba-Jaga boszorkányt, míg végül megállsz Kijev monumentális, aranykupolás városkapuja előtt. A képek között visszatérő sétadallam (Promenád) minden alkalommal elárulja, milyen hangulatban lépsz tovább, Maurice Ravel zseniális zenekari hangszerelése pedig minden egyes festményhez külön szólóhangszert és lenyűgöző színpalettát választott.',
   comparativeListeningGuide:
@@ -33,18 +33,19 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
       keySignature: 'B-dúr (pentaton színezetű)',
       measureRange: '1 - 24. ütem',
       musicologicalAnalysis:
-        'A ciklust a szólótrombita büszke, tiszta B-dúr felütése nyitja meg, amelyet a teljes rézfúvóskar, majd a vonósok és fafúvósok meleg akkordjai vesznek körül (Michael Russ, 1992). Muszorgszkij az orosz népdalok szabad lélegzését idézi meg az 5/4-es és 6/4-es ütemek állandó váltakozásával, szimbolizálva a galériában kissé nehézkesen, elgondolkodva lépdelő látogatót, magát a zeneszerzőt.',
+        'A ciklust a szólótrombita büszke, tiszta B-dúr felütése nyitja meg, amelyet a teljes rézfúvóskar, majd a vonósok és fafúvósok meleg akkordjai vesznek körül (Michael Russ, 1992). Ahogyan Stephen McAdams, Meghan Goodchild és Kit Soden (2022) TOGE-elemzése is rámutat, Ravel itt tökéletes indítási szinkronnal és párhuzamos szólamvezetéssel olvasztja egyetlen stabil, folyamatos hangszínszálba (stream integration) a fafúvósok és vonósok válaszát. Muszorgszkij az orosz népdalok szabad lélegzését idézi meg az 5/4-es és 6/4-es ütemek állandó váltakozásával, szimbolizálva a galériában kissé nehézkesen, elgondolkodva lépdelő látogatót, magát a zeneszerzőt.',
       laymanGuide:
         'Egyetlen magabiztos szólótrombita hív be a kiállítóterembe, majd sorra belép a többi rézfúvós és a vonóskar. Ha megpróbálsz rászámolni a sétadallamra, észreveszed, hogy hol ötre, hol hatra lép: pontosan olyan, mint amikor egy kiállításon meg-megállsz egy kép előtt, aztán továbbindulsz.',
       listeningFocus: [
         'A szólótrombita ikonikus, tiszta nyitó dallamíve',
         'A váltakozó 5/4-es és 6/4-es lépések enyhén billegő, emberi járásritmusa',
-        'A rézfúvósok és vonósok gazdag, oroszos harmóniájú felelgetése',
+        'A rézfúvósok és a fafúvós-vonós összeolvadó (blend) akkordok gazdag felelgetése',
       ],
       relatedConceptIds: [
         'node-orchestration-promenade-pictures',
         'node-modal-scales-phrygian-acoustic',
         'node-symphonic-tempo-dramaturgy',
+        'node-timbral-blend-stratification',
       ],
     },
     {
@@ -107,6 +108,7 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
       relatedConceptIds: [
         'node-orchestration-promenade-pictures',
         'node-modal-scales-phrygian-acoustic',
+        'node-timbral-blend-stratification',
       ],
     },
     {
@@ -304,6 +306,7 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
       relatedConceptIds: [
         'node-orchestration-promenade-pictures',
         'node-symphonic-tempo-dramaturgy',
+        'node-octatonic-polytonality',
       ],
     },
     {
@@ -326,6 +329,7 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
         'node-orchestration-promenade-pictures',
         'node-symphonic-tempo-dramaturgy',
         'node-modal-scales-phrygian-acoustic',
+        'node-timbral-blend-stratification',
       ],
     },
   ],
@@ -472,6 +476,8 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
     'node-orchestration-promenade-pictures',
     'node-symphonic-tempo-dramaturgy',
     'node-modal-scales-phrygian-acoustic',
+    'node-octatonic-polytonality',
+    'node-timbral-blend-stratification',
   ],
-  citationIds: ['russ-1992'],
+  citationIds: ['russ-1992', 'mcadams-2022'],
 };

@@ -64,6 +64,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-fugue-architecture',
       'node-modal-scales-phrygian-acoustic',
       'node-chromaticism-enharmony-tritone',
+      'node-octatonic-polytonality',
     ],
   },
   {
@@ -173,6 +174,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-concerto-grosso-pastorale',
       'node-oratorio-parody-chorale',
       'node-goldberg-canon-architecture',
+      'node-canon-quodlibet-french-overture',
     ],
   },
   {
@@ -364,6 +366,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-symphonic-tempo-dramaturgy',
       'node-scherzo-trio-landler',
       'node-chromaticism-enharmony-tritone',
+      'node-timbral-blend-stratification',
     ],
   },
   {
@@ -528,6 +531,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-baroque-ritornello-program-music',
       'node-fugue-architecture',
       'node-goldberg-canon-architecture',
+      'node-canon-quodlibet-french-overture',
     ],
   },
   {
@@ -694,6 +698,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-polyrhythm-ostinato-sacre',
       'node-hemiola-polyrhythm',
       'node-chromaticism-enharmony-tritone',
+      'node-octatonic-polytonality',
     ],
   },
   {
@@ -715,6 +720,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-polyrhythm-ostinato-sacre',
       'node-symphonic-tempo-dramaturgy',
       'node-hemiola-polyrhythm',
+      'node-octatonic-polytonality',
     ],
   },
   {
@@ -736,6 +742,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-orchestration-promenade-pictures',
       'node-symphonic-tempo-dramaturgy',
       'node-modal-scales-phrygian-acoustic',
+      'node-octatonic-polytonality',
+      'node-timbral-blend-stratification',
     ],
   },
   {
@@ -757,6 +765,77 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-goldberg-canon-architecture',
       'node-chaconne-vs-passacaglia',
       'node-fugue-architecture',
+      'node-canon-quodlibet-french-overture',
+    ],
+  },
+  {
+    id: 'mcadams-2022',
+    author: 'Stephen McAdams, Meghan Goodchild és Kit Soden',
+    year: 2022,
+    title:
+      '„A Taxonomy of Orchestral Grouping Effects Derived from Principles of Auditory Perception”.',
+    translatorOrEditionNote:
+      'Music Theory Online, 28. évf., 3. sz., 2022. szeptember',
+    publisher: 'Society for Music Theory',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Stephen McAdams, Meghan Goodchild és Kit Soden (2022): „A Taxonomy of Orchestral Grouping Effects Derived from Principles of Auditory Perception”. Music Theory Online, 28. évf., 3. sz., 2022. szeptember, Society for Music Theory, Bloomington, IN.',
+    relevanceSummary:
+      'Albert Bregman halláspszichológiai jelenetelemzésére építve megalkotja a zenekari csoportosítási hatások taxonómiáját (TOGE): egyidejű csoportosítás (hangszín-összeolvadás / blend: erősítés, új szín keletkezése, heterogenitás), szekvenciális csoportosítás (szólam-integráció, felszíni textúrák, szólam-elkülönülés és zenekari rétegződés előtérre, középtérre és háttérre), valamint szegmentális csoportosítás (hangszínváltások, visszhangok, antifonális kontrasztok és formai szakaszhatárok). Konkrét példákon elemzi Maurice Ravel 1922-es Egy kiállítás képei hangszerelésének stabil szólam-integrációját (ahol a fafúvósok tökéletes indítási szinkronnal és párhuzamos szólamvezetéssel erősítik a vonósokat egyetlen folyamatos zenei szálba), a Boléro felhangsoros „orgonaregiszter” összeolvadását, Sztravinszkij átalakuló szólam-elkülönülését, Mahler háromrétegű szimfonikus rétegződését és Haydn londoni szimfóniáinak szakaszhatár-kontrasztjait.',
+    laymanSummary:
+      'Izgalmas, nyílt hozzáférésű kutatás arról, hogyan rendezi össze a fülünk a nagyzenekar hangjait: megmutatja, miért hallunk Ravel Egy kiállítás képei hangszerelésében vagy a Boléróban több hangszert egyetlen varázslatos új színként összeolvadni, és hogyan választja szét a hallásunk Mahler, Sztravinszkij vagy Haydn zenéjében az előtérben éneklő dallamot a kísérő háttértől.',
+    relatedWorkIds: [
+      'mussorgsky-pictures',
+      'stravinsky-sacre',
+      'haydn-sym94',
+      'mahler-sym5',
+    ],
+    relatedConceptIds: [
+      'node-timbral-blend-stratification',
+      'node-orchestration-promenade-pictures',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'weir-2013',
+    author: 'Lucy Weir',
+    year: 2013,
+    title:
+      "„Primitive Rituals, Contemporary Aftershocks: Evocations of the Orientalist 'Other' in four productions of Le Sacre du printemps”.",
+    translatorOrEditionNote: 'Avant, 2013. október',
+    publisher: 'Centre for Philosophical Research',
+    city: 'Toruń',
+    formattedCitation:
+      "Lucy Weir (2013): „Primitive Rituals, Contemporary Aftershocks: Evocations of the Orientalist 'Other' in four productions of Le Sacre du printemps”. Avant (Centre for Philosophical Research, Toruń), 2013. október.",
+    relevanceSummary:
+      'A Tavaszi áldozat négy korszakos színpadi feldolgozását veti össze, feltárva, hogyan formálta Sztravinszkij zenéje és Nyikolaj Rerih rituális primitivizmusa a modern táncművészet, a színházi sokkhatás és a kulturális értelmezés egy teljes évszázadát.',
+    laymanSummary:
+      'Négy híres színpadi rendezésen át meséli el, miért maradt a Tavaszi áldozat pogány tavaszi rituáléja több mint száz év után is a modern tánc és színház egyik legmegrázóbb erőpróbája.',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'jarvinen-2013',
+    author: 'Hanna Järvinen',
+    year: 2013,
+    title:
+      '„"They Never Dance": The Choreography of Le Sacre du Printemps, 1913”.',
+    translatorOrEditionNote: 'Avant, 2013. október',
+    publisher: 'Centre for Philosophical Research',
+    city: 'Toruń',
+    formattedCitation:
+      'Hanna Järvinen (2013): „"They Never Dance": The Choreography of Le Sacre du Printemps, 1913”. Avant (Centre for Philosophical Research, Toruń), 2013. október.',
+    relevanceSummary:
+      'Történeti forrásokból rekonstruálja Vaszlav Nizsinszkij forradalmi 1913-as koreográfiáját (befelé fordított lábfejek, súlyos, földhöz ragadt topogás, a klasszikus balett kecsességének tudatos elutasítása), és megmagyarázza, miért robbantotta ki a párizsi bemutató heves nézőtéri botrányát a tánc és Sztravinszkij kíméletlen partitúrájának ütközése.',
+    laymanSummary:
+      'Elárulja az 1913-as párizsi botrány igazi kulcsát: a közönséget nemcsak Sztravinszkij vad ritmusai, hanem Vaszlav Nizsinszkij koreográfiája is sokkolta, ahol a táncosok kecses balettugrások helyett befelé fordított lábbal, súlyosan topogva adták elő a pogány szertartást.',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
     ],
   },
 ];
@@ -974,6 +1053,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'hodgson-2020',
       'hill-2000',
       'russ-1992',
+      'mcadams-2022',
+      'weir-2013',
     ],
   },
   {
@@ -1276,6 +1357,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'somfai-1996',
       'taruskin-1996',
       'hill-2000',
+      'jarvinen-2013',
     ],
   },
   {
@@ -1492,7 +1574,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'sacre-p1-earth',
       'sacre-p2-sacrificial',
     ],
-    citationIds: ['taruskin-1996', 'hill-2000'],
+    citationIds: ['taruskin-1996', 'hill-2000', 'weir-2013', 'jarvinen-2013'],
   },
   {
     id: 'node-orchestration-promenade-pictures',
@@ -1511,7 +1593,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'pictures-goldenberg',
       'pictures-kiev',
     ],
-    citationIds: ['russ-1992'],
+    citationIds: ['russ-1992', 'mcadams-2022'],
   },
   {
     id: 'node-goldberg-canon-architecture',
@@ -1532,6 +1614,79 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv988-var25',
       'bwv988-var30',
       'bwv988-aria-dacapo',
+    ],
+    citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-octatonic-polytonality',
+    pillarId: 'harmony-tonality',
+    title: 'Oktatónia, politonalitás és a „Tavaszi jóslatok” akkordja',
+    summary:
+      'A váltakozó egész- és félhanglépésekből épülő nyolcfokú skála és a két különböző hangnem egyidejű ütköztetése Sztravinszkij, Muszorgszkij és Bartók világában.',
+    deepExplanation:
+      'Az oktatonikus skála (egész- és félhanglépések szigorú váltakozása, amelyet az orosz iskolában Rimszkij-Korszakov honosított meg, majd Richard Taruskin, 1996 részletesen feltárt) négy szimmetrikus tengelypontot kínál, amelyek természetes módon teszik lehetővé két különböző dúr vagy moll akkord egyidejű megszólaltatását (politonalitás). A Tavaszi áldozat „Tavaszi jóslatok” tételében Sztravinszkij mély Fesz-dúr hármashangzatra rétegez felső Esz-dúr domináns szeptimakkordot (Peter Hill, 2000), a II. rész bevezetésében pedig d-moll és cisz-moll akkordokat csúsztat egymásra. Ennek a szimmetrikus hangrendszernek közvetlen rokonai bukkannak fel Muszorgszkij Baba-Jaga tételének kromatikus-oktatonikus ugrásaiban (Michael Russ, 1992) és Bartók Sz. 106-os művének poláris tengelyrendszerében (Lendvai Ernő, 1955).',
+    laymanExplanation:
+      'Képzeld el, hogy egyszerre két teljesen más hangnemű akkordot ütsz le a zongorán vagy a nagyzenekaron, és ahelyett, hogy zavaros zaj születne, feszült, mágikus, modern színt kapsz! Ezt a trükköt teszi lehetővé az oktatonikus (egész- és félhangokat váltogató) skála: Sztravinszkij híres „Tavaszi jóslatok” akkordjától Muszorgszkij boszorkánytáncán át Bartók legyező-fúgájáig ez adja a 20. század elejének villanyozó erejét.',
+    relatedWorkIds: [
+      'stravinsky-sacre',
+      'mussorgsky-pictures',
+      'bartok-sz106',
+    ],
+    relatedSectionIds: [
+      'sacre-p1-augurs',
+      'sacre-p1-abduction',
+      'sacre-p2-intro',
+      'pictures-babayaga',
+      'sz106-mvt1',
+    ],
+    citationIds: ['taruskin-1996', 'hill-2000', 'russ-1992', 'lendvai-1955'],
+  },
+  {
+    id: 'node-timbral-blend-stratification',
+    pillarId: 'performance-practice',
+    title: 'Hangszín-összeolvadás (blend), szólam-integráció és zenekari rétegződés',
+    summary:
+      'Hogyan olvaszt össze vagy választ külön a hallásunk hangszeres rétegeket: a modern hangszerelés halláspszichológiai taxonómiája (TOGE).',
+    deepExplanation:
+      'Stephen McAdams, Meghan Goodchild és Kit Soden (2022) halláspszichológiai TOGE-taxonómiája Albert Bregman jelenetelemzése alapján három fő zenekari hatást különböztet meg: egyidejű csoportosítást (hangszín-összeolvadás / blend, például Ravel Bolérójának felhangsoros „orgonaregiszter” keverése), szekvenciális csoportosítást (szólam-integráció és több rétegre bontott előtér-középtér-háttér rétegződés) és szegmentális csoportosítást (hangszínváltások, visszhangok és szakaszhatárok). Maurice Ravel 1922-es Egy kiállítás képei hangszerelése (Michael Russ, 1992) a stabil szólam-integráció iskolapéldája, ahol a fafúvósok pontos indítási szinkronnal és párhuzamos mozgással olvadnak össze a vonósokkal; Mahler V. szimfóniája (Theodor W. Adorno, 1960) a többrétegű szimfonikus rétegződés, Sztravinszkij az átalakuló szólam-elkülönülés, Haydn londoni szimfóniái pedig a világos hangszín-kontrasztú szakaszhatárok mesterművei, míg Bartók az Sz. 106 III. tételében a celesta, hárfa és vonósok irizáló keverésével teremt új, összetett hangszínt.',
+    laymanExplanation:
+      'Amikor egy nagyzenekart hallgatsz, az agyad villámgyorsan dönt: ha két hangszer pontosan egyszerre indul és együtt mozog, akkor egyetlen vadonatúj, gazdag színként olvadnak össze (ezt hívják blendnek, aminek Maurice Ravel volt a legnagyobb mestere az Egy kiállítás képeiben). Ha viszont eltérő ritmusban és színnel szólnak, a füled tisztán szétválasztja a fődallam előterét a háttér kíséretétől, mint Mahler, Bartók, Sztravinszkij vagy Haydn nagyzenekari festményein.',
+    relatedWorkIds: [
+      'mussorgsky-pictures',
+      'stravinsky-sacre',
+      'mahler-sym5',
+      'haydn-sym94',
+      'bartok-sz106',
+    ],
+    relatedSectionIds: [
+      'pictures-prom1',
+      'pictures-castle',
+      'pictures-kiev',
+      'sacre-p1-intro',
+      'mahler5-mvt3',
+      'haydn94-mvt2',
+      'sz106-mvt3',
+    ],
+    citationIds: ['mcadams-2022', 'russ-1992', 'adorno-1960'],
+  },
+  {
+    id: 'node-canon-quodlibet-french-overture',
+    pillarId: 'form-architecture',
+    title: 'Kánon-sorozat, Francia nyitány és Quodlibet (BWV 988)',
+    summary:
+      'Hogyan koronázza meg Bach a Goldberg-variációk kilenc lépcsőzetes kánonját királyi Francia nyitánnyal félúton és népdalokat összefonó Quodlibettel a fináléban.',
+    deepExplanation:
+      'A Goldberg-variációk (BWV 988) belső dramaturgiáját három pillér tartja tökéletes egyensúlyban (Peter Williams, 2001; Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989). A kilenc kánon a 3. variáció prímjétől a 27. variáció nónájáig minden harmadik tételben egy hanggal táguló belépési távolságot jár be (a 12. és 15. ráadásul tükörfordításban, a 27. pedig kísérő basszus nélkül, tiszta kétszólamúságban). A ciklus pontos felezőpontján a 16. variáció ünnepélyes, élesen pontozott ritmusú Francia nyitánya (Lully-stílusú lassú bevezetés és 3/8-os fugato) nyitja meg a második félidőt. A 30. variációban a várt tizedik kánon helyett Bach humoros, emberi melegséggel teli Quodlibetben fűz össze két korabeli német népdalt az Ária 32 ütemes basszusvázára, megmutatva, hogyan találkozik a legmagasabb bachi kontrapunkt (amely már a weimari BWV 582 fúgájában is ragyogott) a derűs életörömmel.',
+    laymanExplanation:
+      'Bach a Goldberg-variációkba három olyan zenei meglepetést épített, amitől egy órán át sem lankad a figyelmed: minden harmadik darab egy egyre táguló kánon (egymást kergető dallampár), pontosan félúton egy királyi Francia nyitány húzza fel újra a függönyt, a harmincadik variációban pedig egy újabb szigorú kánon helyett vidám népdal-egyveleggel (Quodlibettel) mosolyog ránk a mester!',
+    relatedWorkIds: ['bach-bwv988', 'bach-bwv582'],
+    relatedSectionIds: [
+      'bwv988-var3',
+      'bwv988-var15',
+      'bwv988-var16',
+      'bwv988-var27',
+      'bwv988-var30',
+      'bwv582-fuga',
     ],
     citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
   },
@@ -1717,6 +1872,36 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Orosz népzenei modalitás és nyers ritmika: Muszorgszkijtól Sztravinszkijig',
     explanation:
       'Muszorgszkij 5/4-es Promenádja, orosz egyházi modalitása és a Baba-Jaga félelmetes szinkópált ütései egyenesen előkészítették a talajt Sztravinszkij Tavaszi áldozatának pogány orosz világához.',
+  },
+  {
+    id: 'edge-stravinsky-mussorgsky-octatonic',
+    sourceWorkId: 'stravinsky-sacre',
+    targetWorkId: 'mussorgsky-pictures',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-octatonic-polytonality',
+    label: 'Oktatonikus hangrendszer és politonális feszültség',
+    explanation:
+      'Az orosz zenei iskola szimmetrikus nyolcfokú skálája köti össze Muszorgszkij Baba-Jagájának nyers harmóniáit és Sztravinszkij Tavaszi áldozatának híres politonális Sacre-akkordját.',
+  },
+  {
+    id: 'edge-pictures-mahler-timbral-blend',
+    sourceWorkId: 'mussorgsky-pictures',
+    targetWorkId: 'mahler-sym5',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-timbral-blend-stratification',
+    label: 'Hangszín-összeolvadás (blend) és háromrétegű zenekari rétegződés',
+    explanation:
+      'McAdams, Goodchild és Soden (2022) TOGE-taxonómiája szerint Ravel Egy kiállítás képei hangszerelése a fafúvós-vonós szólam-integráció, Mahler V. szimfóniája pedig az előtér-középtér-háttér zenekari rétegződés klasszikus csúcspontja.',
+  },
+  {
+    id: 'edge-goldberg-bwv582-canon-quodlibet',
+    sourceWorkId: 'bach-bwv988',
+    targetWorkId: 'bach-bwv582',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-canon-quodlibet-french-overture',
+    label: 'Kánon-építészet, Francia nyitány és Quodlibet a bachi polifóniában',
+    explanation:
+      'A weimari c-moll fúga szigorú permutációs kontrapunktjától Lipcséig ível Bach műhelye, ahol a Goldberg-variációk kilenc kánonja, a 16. Francia nyitány és a 30. Quodlibet tökéletes formai egységbe áll össze.',
   },
 ];
 

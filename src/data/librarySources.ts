@@ -63,6 +63,9 @@ const JOURNAL_CITATION_IDS = new Set<string>([
   'hodgson-2020',
   'friedman-2025',
   'proksch-2009',
+  'mcadams-2022',
+  'weir-2013',
+  'jarvinen-2013',
 ]);
 
 function buildWorldCatUrl(author: string, title: string): string {
@@ -204,6 +207,30 @@ export const CITATION_SOURCE_LINKS: Readonly<
   'hill-2000': [getCitationWorldCatLink('hill-2000')],
   'russ-1992': [getCitationWorldCatLink('russ-1992')],
   'williams-2001': [getCitationWorldCatLink('williams-2001')],
+  'mcadams-2022': [
+    {
+      label: 'Nyílt hozzáférésű cikk és hangpéldák (Music Theory Online)',
+      url: 'https://www.mtosmt.org/issues/mto.22.28.3/mto.22.28.3.mcadams.php',
+      kind: 'archive',
+    },
+    getCitationWorldCatLink('mcadams-2022'),
+  ],
+  'weir-2013': [
+    {
+      label: 'EBSCO / Wikipédia Könyvtár rekord (könyvtári hozzáféréssel)',
+      url: 'https://research.ebsco.com/plink/caf22dee-a311-352b-a133-f9f4fce47229',
+      kind: 'archive',
+    },
+    getCitationWorldCatLink('weir-2013'),
+  ],
+  'jarvinen-2013': [
+    {
+      label: 'EBSCO / Wikipédia Könyvtár rekord (könyvtári hozzáféréssel)',
+      url: 'https://research.ebsco.com/plink/5a96e4d4-b17b-3baa-9482-7e571d79f0b0',
+      kind: 'archive',
+    },
+    getCitationWorldCatLink('jarvinen-2013'),
+  ],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -2402,6 +2429,52 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia',
       url: 'https://en.wikipedia.org/wiki/Canon_(music)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-octatonic-polytonality': [
+    {
+      label: 'Angol Wikipédia · Octatonic scale',
+      url: 'https://en.wikipedia.org/wiki/Octatonic_scale',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Polytonality',
+      url: 'https://en.wikipedia.org/wiki/Polytonality',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-timbral-blend-stratification': [
+    {
+      label: 'Magyar Wikipédia · Hangszerelés',
+      url: 'https://hu.wikipedia.org/wiki/Hangszerel%C3%A9s',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Orchestration',
+      url: 'https://en.wikipedia.org/wiki/Orchestration',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Timbre',
+      url: 'https://en.wikipedia.org/wiki/Timbre',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-canon-quodlibet-french-overture': [
+    {
+      label: 'Magyar Wikipédia · Kánon (zene)',
+      url: 'https://hu.wikipedia.org/wiki/K%C3%A1non_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Canon (music)',
+      url: 'https://en.wikipedia.org/wiki/Canon_(music)',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Quodlibet',
+      url: 'https://en.wikipedia.org/wiki/Quodlibet',
       kind: 'wikipedia-en',
     },
   ],

@@ -66,6 +66,7 @@ export const BACH_BWV582: MusicalWork = {
         'node-double-fugue-permutation',
         'node-neapolitan-picardy',
         'node-historic-organ-registration',
+        'node-canon-quodlibet-french-overture',
       ],
     },
   ],
@@ -123,6 +124,7 @@ export const BACH_BWV582: MusicalWork = {
     'node-fugue-architecture',
     'node-chaconne-vs-passacaglia',
     'node-chromaticism-enharmony-tritone',
+    'node-canon-quodlibet-french-overture',
   ],
   citationIds: ['williams-2003', 'stauffer-2024', 'harnoncourt-1989'],
 };

@@ -82,8 +82,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(32);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(32);
+    expect(litCards).toHaveLength(35);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(35);
 
     // Turn off layman layer -> all layman callouts disappear
     await user.click(screen.getByTestId('layman-layer-toggle'));
@@ -185,7 +185,23 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(32);
+    expect(litCards).toHaveLength(35);
+
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'mcadams-2022',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'weir-2013',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'jarvinen-2013',
+      ),
+    ).toBeDefined();
 
     expect(
       litCards.find(
@@ -453,7 +469,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(32);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(35);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -753,10 +769,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 36 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 39 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('36');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(36);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('39');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(39);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -777,7 +793,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(36);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(39);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -804,7 +820,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'alapítva: 2007',
     );
 
-    // Living composer Dubrovay László renders "szül. 1943" without undefined and shows monogram DL
+    // Living composer Dubrovay László renders "szül. 1943" without undefined and displays painterly portrait dubrovay.jpg
     await user.click(screen.getByTestId('pillar-tab-composers'));
     const dubrovayCard = screen
       .getAllByTestId('composer-card')
@@ -816,7 +832,23 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(dubrovayDetail).toHaveTextContent('szül. 1943');
     expect(dubrovayDetail).not.toHaveTextContent('undefined');
     expect(dubrovayDetail).not.toHaveTextContent('Elhunyt');
-    expect(within(dubrovayDetail).getByTestId('portrait-fallback')).toHaveTextContent('DL');
+    const dubrovayFigure = within(dubrovayDetail).getByTestId(
+      'portrait-gallery-figure',
+    );
+    const dubrovayImg = within(dubrovayFigure).getByRole('img');
+    expect(dubrovayImg).toHaveAttribute(
+      'src',
+      expect.stringContaining('portraits/dubrovay.jpg'),
+    );
+    expect(dubrovayImg).toHaveStyle({ objectPosition: 'center 20%' });
+    expect(dubrovayFigure).toHaveTextContent('Családi kurátori portré · Zenei Szalon');
+    expect(
+      within(dubrovayFigure).queryByTestId('portrait-commons-link'),
+    ).not.toBeInTheDocument();
+    fireEvent.error(dubrovayImg);
+    expect(within(dubrovayFigure).getByTestId('portrait-fallback')).toHaveTextContent(
+      'DL',
+    );
     expect(
       within(dubrovayDetail).getByTestId('composer-wikipedia-hu-link'),
     ).toHaveAttribute('href', 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3');

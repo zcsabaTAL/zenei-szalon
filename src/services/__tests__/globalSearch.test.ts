@@ -166,6 +166,51 @@ describe('Wave 6: globalSearch ékezetfüggetlen többkategóriás kereső', () 
     ).toContain('node-goldberg-canon-architecture');
   });
 
+  it('Wave 15: megtalálja McAdams, Nizsinszkij, oktatónia és Quodlibet kifejezéseit a Könyvtárban, fogalmakban és művekben', () => {
+    const mcadamsRes = searchSalonGlobal('McAdams');
+    expect(
+      mcadamsRes.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId),
+    ).toContain('mcadams-2022');
+    expect(
+      mcadamsRes.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((i) => i.targetId),
+    ).toContain('node-timbral-blend-stratification');
+
+    const nijinskyRes = searchSalonGlobal('Nizsinszkij');
+    expect(
+      nijinskyRes.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId),
+    ).toContain('jarvinen-2013');
+    expect(
+      nijinskyRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('stravinsky-sacre');
+
+    const octatonicRes = searchSalonGlobal('oktatónia');
+    expect(
+      octatonicRes.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((i) => i.targetId),
+    ).toContain('node-octatonic-polytonality');
+
+    const quodlibetRes = searchSalonGlobal('Quodlibet');
+    expect(
+      quodlibetRes.groups
+        .find((g) => g.category === 'concepts')
+        ?.items.map((i) => i.targetId),
+    ).toContain('node-canon-quodlibet-french-overture');
+    expect(
+      quodlibetRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId),
+    ).toContain('bach-bwv988');
+  });
+
   it('nem létező kifejezésre 0 találatot ad vissza', () => {
     const res = searchSalonGlobal('nemletezokifejezes999');
     expect(res.totalCount).toBe(0);

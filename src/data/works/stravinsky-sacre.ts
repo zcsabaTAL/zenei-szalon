@@ -11,12 +11,12 @@ export const STRAVINSKY_SACRE: MusicalWork = {
   keySignature: 'Politonalitás / oktatónia',
   compositionYear: 1913,
   compositionPlaceAndContext:
-    'Clarens (Svájc) és Usztyilug, 1911 - 1913, Szergej Gyagilev Orosz Balettje (Ballets Russes) és Nyikolaj Rerih látványtervei számára; hírhedten botrányos ősbemutató 1913. május 29-én a párizsi Théâtre des Champs-Élysées-ben, Pierre Monteux vezényletével és Vaszlav Nyizsinszkij koreográfiájával.',
+    'Clarens (Svájc) és Usztyilug, 1911 - 1913, Szergej Gyagilev Orosz Balettje (Ballets Russes) és Nyikolaj Rerih látványtervei számára; hírhedten botrányos ősbemutató 1913. május 29-én a párizsi Théâtre des Champs-Élysées-ben, Pierre Monteux vezényletével és Vaszlav Nizsinszkij koreográfiájával.',
   instrumentationSummary:
     'Gigantikus szimfonikus zenekar: ötszörös fafúvóskar (pikolókkal, altfuvolával, két angolkürttel, Esz- és basszusklarinéttal, két kontrafagottal), 8 kürt (kettő Wagner-tubával), 5 trombita, 3 harsona, 2 basszustuba, két üstdob-játékos (5 üstdobbal), nagydob, tam-tam, guiro, antik cintányérok és nagy vonóskar',
   estimatedDurationMin: 33,
   synopsisMusicological:
-    'Igor Sztravinszkij 1913-as balettpartitúrája, a Tavaszi áldozat (Le Sacre du printemps: Képek a pogány Oroszországból) a huszadik századi zenetörténet legmélyebb töréspontja, amely egy csapásra átírta a ritmus, a metrum, a harmónia és a nagyzenekari hangszín határait (Richard Taruskin, 1996; Peter Hill, 2000). A két nagy részre (I. A Föld imádata, II. Az áldozat) tagolt mű litván és orosz népzenei dallammagokat (például a nyitó szólófagott magas regiszterű, szűk ambitusú dallamát) rétegez oktatonikus skálákra, politonális akkordtömbökre (mint a híres „Tavaszi jóslatok” Fesz-dúr és Esz7 egyidejű ütközésére) és folyamatosan változó, aszimmetrikus ritmusképletekre. A hagyományos fejlesztő tematikus munkát blokkszerű montázstechnika, szilaj ostinatók és brutális metrikus eltolások váltják fel, amelyek a záró Áldozati táncban (Danse sacrale) 3/16, 2/16, 5/16 és 3/8-os ütemváltásokkal csúcsosodnak ki.',
+    'Igor Sztravinszkij 1913-as balettpartitúrája, a Tavaszi áldozat (Le Sacre du printemps: Képek a pogány Oroszországból) a huszadik századi zenetörténet legmélyebb töréspontja, amely egy csapásra átírta a ritmus, a metrum, a harmónia és a nagyzenekari hangszín határait (Richard Taruskin, 1996; Peter Hill, 2000). A két nagy részre (I. A Föld imádata, II. Az áldozat) tagolt mű litván és orosz népzenei dallammagokat (például a nyitó szólófagott magas regiszterű, szűk ambitusú dallamát) rétegez oktatonikus skálákra, politonális akkordtömbökre (mint a híres „Tavaszi jóslatok” Fesz-dúr és Esz7 egyidejű ütközésére) és folyamatosan változó, aszimmetrikus ritmusképletekre. A hagyományos fejlesztő tematikus munkát blokkszerű montázstechnika, átalakuló szólam-elkülönülés (Stephen McAdams, Meghan Goodchild és Kit Soden, 2022), szilaj ostinatók és brutális metrikus eltolások váltják fel, amelyek a záró Áldozati táncban (Danse sacrale) 3/16, 2/16, 5/16 és 3/8-os ütemváltásokkal csúcsosodnak ki. A párizsi ősbemutató viharában kulcsszerepet játszott Vaszlav Nizsinszkij radikális koreográfiája is, amely befelé fordított lábfejekkel és súlyos topogással utasította el a klasszikus balett kecsességét (Hanna Järvinen, 2013), elindítva a rituális primitivizmus százéves modern táncszínpadi utóhatását (Lucy Weir, 2013).',
   synopsisLayman:
     'Képzeld el 1913 májusát Párizsban: a közönség élégáns balettre ült be, ehelyett egy feszült, földöntúli magasságban síró fagottszóló, majd olyan elemi erejű, kiszámíthatatlan dobütések és rézfúvós-robbanások fogadták, hogy a nézőtéren kitört a zenetörténet leghíresebb botránya. A Tavaszi áldozat két nagy felvonásban egy ősi pogány tavaszünnep rituáléját meséli el: az első részben a természet felébredését, a törzsek vad játékait és a Föld csókját hallod, a másodikban pedig az éjszakai misztériumot és a kiválasztott lány mindent elsöprő, halálig tartó áldozati táncát. Nem dallamokat érdemes benne keresned, hanem magát a lüktető, nyers ritmust és a hatalmas zenekar lenyűgöző hangszíneit.',
   comparativeListeningGuide:
@@ -44,6 +44,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
         'node-polyrhythm-ostinato-sacre',
         'node-chromaticism-enharmony-tritone',
         'node-symphonic-tempo-dramaturgy',
+        'node-timbral-blend-stratification',
       ],
     },
     {
@@ -54,9 +55,9 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       keySignature: 'Fesz-dúr / Esz7 politonális ütközés',
       measureRange: 'I. rész, 13 - 37. próbajel',
       musicologicalAnalysis:
-        'A 20. századi ritmusforradalom jelképe: a vonóskar szinte ütőhangszerként, szünet nélküli nyolcadokkal kalapálja a híres „Sacre-akkordot” (mélyben Fesz-dúr, felül Esz-dúr domináns szeptim, Peter Hill, 2000), miközben nyolc kürt kiszámíthatatlan, szabálytalan közökben vág bele az egyenletes lüktetésbe. A szilaj akkordtömb fölé rövid, fafúvós és trombita népdaltöredékek és a „Khorovod” (körtánc) diatonikusabb dallamai rétegződnek, állandó ostinato-hajtóerővel.',
+        'A 20. századi ritmusforradalom jelképe: a vonóskar szinte ütőhangszerként, szünet nélküli nyolcadokkal kalapálja a híres „Sacre-akkordot” (mélyben Fesz-dúr, felül Esz-dúr domináns szeptim, Peter Hill, 2000), miközben nyolc kürt kiszámíthatatlan, szabálytalan közökben vág bele az egyenletes lüktetésbe. Hanna Järvinen (2013) koreográfiatörténeti rekonstrukciója megmutatja, hogy Vaszlav Nizsinszkij ezen az ostinatón ugráltatta befelé fordított lábfejekkel, nehéz topogással a lányok csoportját, a klasszikus balettesztétika tudatos szembefordításával. A szilaj akkordtömb fölé rövid, fafúvós és trombita népdaltöredékek és a „Khorovod” (körtánc) diatonikusabb dallamai rétegződnek, állandó ostinato-hajtóerővel.',
       laymanGuide:
-        'Itt csap le a mű leghíresebb ritmushulláma: a vonósok dübörgő, gépies nyolcadokat vernek, de a kürtök teljesen kiszámíthatatlan pillanatokban vágnak rájuk éles ütésekkel, így sosem tudod előre, hova esik a következő hangsúly. Ez a vad, földet döngölő ritmus rázta fel alapjaiban az 1913-as párizsi közönséget.',
+        'Itt csap le a mű leghíresebb ritmushulláma: a vonósok dübörgő, gépies nyolcadokat vernek, de a kürtök teljesen kiszámíthatatlan pillanatokban vágnak rájuk éles ütésekkel, így sosem tudod előre, hova esik a következő hangsúly. Ez a vad, földet döngölő ritmus és Vaszlav Nizsinszkij súlyosan topogó, szokatlan koreográfiája együtt rázta fel alapjaiban az 1913-as párizsi közönséget.',
       listeningFocus: [
         'A vonósok dübörgő „Sacre-akkordja” és a kürtök kiszámíthatatlan, éles beütései',
         'A szigorú ostinato felett felbukkanó rövid fafúvós- és kürtdallamok',
@@ -65,6 +66,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       relatedConceptIds: [
         'node-polyrhythm-ostinato-sacre',
         'node-hemiola-polyrhythm',
+        'node-octatonic-polytonality',
       ],
     },
     {
@@ -86,6 +88,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       relatedConceptIds: [
         'node-polyrhythm-ostinato-sacre',
         'node-hemiola-polyrhythm',
+        'node-octatonic-polytonality',
       ],
     },
     {
@@ -191,6 +194,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       relatedConceptIds: [
         'node-chromaticism-enharmony-tritone',
         'node-symphonic-tempo-dramaturgy',
+        'node-octatonic-polytonality',
       ],
     },
     {
@@ -285,7 +289,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       keySignature: 'd-moll / politonális katarzis',
       measureRange: 'II. rész, 142 - 201. próbajel',
       musicologicalAnalysis:
-        'A 20. századi zenekari irodalom egyik legnehezebb és leghíresebb fináléja (Peter Hill, 2000). A nagyívű rondóformában (A-B-A-C-A) az A-szakasz sebesen váltakozó tizenhatodos ütemei (3/16, 2/16, 3/16, 2/8, 5/16) minden szabályos táncmetrumot szétzúznak: a teljes zenekar feszült csendek és üstdob-nagydob csapások között ugrik előre. A középső epizódokban a kürtök és az üstdobok hipnotikus, szaggatott párbeszéde fokozza a kimerülésig tartó extázist, majd az utolsó visszatérés után a fuvolák felfelé süvítő skáláját egyetlen brutális, mély záróütés metszi el: a Kiválasztott összeesik.',
+        'A 20. századi zenekari irodalom egyik legnehezebb és leghíresebb fináléja (Peter Hill, 2000), amely Lucy Weir (2013) színpadtörténeti elemzése szerint a 20. század négy nagy balettrendezésében is a modern táncművészet legfőbb fizikai és szimbolikus erőpróbájává vált. A nagyívű rondóformában (A-B-A-C-A) az A-szakasz sebesen váltakozó tizenhatodos ütemei (3/16, 2/16, 3/16, 2/8, 5/16) minden szabályos táncmetrumot szétzúznak: a teljes zenekar feszült csendek és üstdob-nagydob csapások között ugrik előre. A középső epizódokban a kürtök és az üstdobok hipnotikus, szaggatott párbeszéde fokozza a kimerülésig tartó extázist, majd az utolsó visszatérés után a fuvolák felfelé süvítő skáláját egyetlen brutális, mély záróütés metszi el: a Kiválasztott összeesik.',
       laymanGuide:
         'Elérkeztél a 20. századi zene egyik legelképesztőbb fináléjához: a Kiválasztott lány addig táncol, míg holtan össze nem esik. A karmesternek itt másodpercenként változó, törött ritmusokat kell összetartania: hallgasd meg előbb Bernstein tüzes, drámai olvasatát, majd válts át Sztravinszkij saját 1960-as felvételére, és érezni fogod, milyen borotvaéles, kíméletlen energiával zárul a mű egyetlen végső dobbanással!',
       listeningFocus: [
@@ -371,6 +375,14 @@ export const STRAVINSKY_SACRE: MusicalWork = {
     'node-hemiola-polyrhythm',
     'node-symphonic-tempo-dramaturgy',
     'node-chromaticism-enharmony-tritone',
+    'node-octatonic-polytonality',
+    'node-timbral-blend-stratification',
   ],
-  citationIds: ['taruskin-1996', 'hill-2000'],
+  citationIds: [
+    'taruskin-1996',
+    'hill-2000',
+    'mcadams-2022',
+    'weir-2013',
+    'jarvinen-2013',
+  ],
 };

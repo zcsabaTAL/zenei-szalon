@@ -115,16 +115,18 @@ export function PortraitAvatar({
                 <span>
                   {portrait.creator} · {portrait.license}
                 </span>
-                <a
-                  href={portrait.commonsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="portrait-commons-link"
-                  className="portrait-gallery-figure__link"
-                >
-                  <span>Wikimedia Commons</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                </a>
+                {portrait.commonsUrl && (
+                  <a
+                    href={portrait.commonsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="portrait-commons-link"
+                    className="portrait-gallery-figure__link"
+                  >
+                    <span>Wikimedia Commons</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
               </span>
             </>
           ) : (

@@ -1,13 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  ArrowLeftRight,
   CheckCircle2,
   Compass,
   Headphones,
   Play,
   ScanSearch,
+  Sparkles,
+  Square,
 } from 'lucide-react';
 import type { LabExperimentId } from '../../data/soundLabContent';
-import { labAudioEngine } from '../../services/labAudioEngine';
+import {
+  labAudioEngine,
+  type BartokMirrorMode,
+  type BartokScaleWorld,
+  type BartokTimbreId,
+} from '../../services/labAudioEngine';
 
 export interface BartokMirrorModuleProps {
   readonly completedExperiments: ReadonlySet<LabExperimentId>;
@@ -15,6 +23,73 @@ export interface BartokMirrorModuleProps {
   readonly onBeforePlaySound: () => void;
   readonly onOpenWork: (workId: string) => void;
 }
+
+interface BartokPreset {
+  readonly id: 'night' | 'fugue' | 'finale';
+  readonly label: string;
+  readonly heightA: number;
+  readonly heightB: number;
+  readonly mirrorMode: BartokMirrorMode;
+  readonly scaleWorld: BartokScaleWorld;
+  readonly timbre: BartokTimbreId;
+}
+
+const BARTOK_PRESETS: readonly BartokPreset[] = [
+  {
+    id: 'night',
+    label: 'Éjszaka csillagai',
+    heightA: 2,
+    heightB: 5,
+    mirrorMode: 'palindrome',
+    scaleWorld: 'night',
+    timbre: 'celesta',
+  },
+  {
+    id: 'fugue',
+    label: 'Bázeli fúga-tükör',
+    heightA: 1,
+    heightB: 4,
+    mirrorMode: 'inversion',
+    scaleWorld: 'chromatic',
+    timbre: 'strings',
+  },
+  {
+    id: 'finale',
+    label: 'Népdal-finálé',
+    heightA: 3,
+    heightB: 5,
+    mirrorMode: 'fibonacci',
+    scaleWorld: 'acoustic',
+    timbre: 'piano',
+  },
+];
+
+const MIRROR_MODE_OPTIONS: readonly {
+  readonly id: BartokMirrorMode;
+  readonly label: string;
+}[] = [
+  { id: 'palindrome', label: 'Tükör-híd (Palindrom)' },
+  { id: 'inversion', label: 'Tükörfordítás (Inverzió)' },
+  { id: 'fibonacci', label: 'Aranymetszés (Fibonacci)' },
+];
+
+const SCALE_WORLD_OPTIONS: readonly {
+  readonly id: BartokScaleWorld;
+  readonly label: string;
+}[] = [
+  { id: 'chromatic', label: 'Kromatikus' },
+  { id: 'acoustic', label: 'Akusztikus skála' },
+  { id: 'night', label: 'Éjszaka zenéje' },
+];
+
+const TIMBRE_OPTIONS: readonly {
+  readonly id: BartokTimbreId;
+  readonly label: string;
+}[] = [
+  { id: 'strings', label: 'Vonószenekar' },
+  { id: 'celesta', label: 'Celesta & Hárfa' },
+  { id: 'piano', label: 'Zongora & Ütős' },
+];
 
 function getStageFocusInfo(lensPct: number): {
   readonly zone: 'left' | 'center' | 'right';
@@ -53,7 +128,18 @@ export function BartokMirrorModule({
 }: BartokMirrorModuleProps) {
   const [heightA, setHeightA] = useState<number>(2);
   const [heightB, setHeightB] = useState<number>(4);
+  const [mirrorMode, setMirrorMode] = useState<BartokMirrorMode>('palindrome');
+  const [scaleWorld, setScaleWorld] = useState<BartokScaleWorld>('chromatic');
+  const [timbre, setTimbre] = useState<BartokTimbreId>('strings');
+  const [activeArchStep, setActiveArchStep] = useState<number | null>(null);
   const [lensPct, setLensPct] = useState<number>(50);
+  const [dialogueActive, setDialogueActive] = useState<boolean>(false);
+
+  useEffect(() => {
+    return () => {
+      labAudioEngine.stopAll();
+    };
+  }, []);
 
   const exp7Done = completedExperiments.has('bartok-arch');
   const exp8Done = completedExperiments.has('bartok-xray');
@@ -68,10 +154,52 @@ export function BartokMirrorModule({
     onCompleteExperiment('bartok-arch');
   };
 
+  const handleSelectMirrorMode = (nextMode: BartokMirrorMode) => {
+    setMirrorMode(nextMode);
+    onCompleteExperiment('bartok-arch');
+  };
+
+  const handleSelectScaleWorld = (nextScale: BartokScaleWorld) => {
+    setScaleWorld(nextScale);
+    onCompleteExperiment('bartok-arch');
+  };
+
+  const handleSelectTimbre = (nextTimbre: BartokTimbreId) => {
+    setTimbre(nextTimbre);
+    onCompleteExperiment('bartok-arch');
+  };
+
+  const handleApplyPreset = (preset: BartokPreset) => {
+    setHeightA(preset.heightA);
+    setHeightB(preset.heightB);
+    setMirrorMode(preset.mirrorMode);
+    setScaleWorld(preset.scaleWorld);
+    setTimbre(preset.timbre);
+    onBeforePlaySound();
+    onCompleteExperiment('bartok-arch');
+    labAudioEngine.playArchMelody(preset.heightA, preset.heightB, {
+      mirrorMode: preset.mirrorMode,
+      scaleWorld: preset.scaleWorld,
+      timbre: preset.timbre,
+      onStepChange: (step) => setActiveArchStep(step),
+    });
+  };
+
   const handlePlayArch = () => {
     onBeforePlaySound();
     onCompleteExperiment('bartok-arch');
-    labAudioEngine.playArchMelody(heightA, heightB);
+    labAudioEngine.playArchMelody(heightA, heightB, {
+      mirrorMode,
+      scaleWorld,
+      timbre,
+      onStepChange: (step) => setActiveArchStep(step),
+    });
+  };
+
+  const handleStopAudio = () => {
+    labAudioEngine.stopAll();
+    setActiveArchStep(null);
+    setDialogueActive(false);
   };
 
   const handleLensChange = (nextPct: number) => {
@@ -82,24 +210,103 @@ export function BartokMirrorModule({
   const handlePlaySpatial = () => {
     onBeforePlaySound();
     onCompleteExperiment('bartok-xray');
+    setDialogueActive(false);
     labAudioEngine.playSpatialStagePing(lensPct / 100);
   };
 
-  // Arch pillar heights in SVG pixels (mirrored A - B - C - B' - A')
+  const handlePlayAntiphonalDialogue = () => {
+    onBeforePlaySound();
+    onCompleteExperiment('bartok-xray');
+    setDialogueActive(true);
+    labAudioEngine.playBartokAntiphonalDialogue((zone) => {
+      if (zone === 'left') {
+        setLensPct(15);
+      } else if (zone === 'center') {
+        setLensPct(50);
+      } else if (zone === 'right') {
+        setLensPct(85);
+      } else {
+        setDialogueActive(false);
+      }
+    });
+  };
+
+  // Arch pillar heights in SVG pixels (mirrored A - B - C - B' - A' or inverted B' = 6 - B, A' = 6 - A)
+  const rightLevelB = mirrorMode === 'inversion' ? 6 - heightB : heightB;
+  const rightLevelA = mirrorMode === 'inversion' ? 6 - heightA : heightA;
+
   const hA = 26 + heightA * 14;
   const hB = 26 + heightB * 14;
-  const hC = 112;
-  const baseY = 136;
+  const hC = 108;
+  const hBPrime = 26 + rightLevelB * 14;
+  const hAPrime = 26 + rightLevelA * 14;
+  const baseY = 142;
+
+  const pillarWidths =
+    mirrorMode === 'fibonacci'
+      ? [28, 40, 62, 40, 28]
+      : [44, 44, 44, 44, 44];
+  const pillarXs =
+    mirrorMode === 'fibonacci'
+      ? [28, 76, 149, 244, 304]
+      : [34, 96, 158, 220, 282];
+  const fibonacciTags = ['1', '2', '3 · 5', '2', '1'];
 
   const pillars = [
-    { label: 'A', x: 34, h: hA, fill: 'var(--lab-teal)' },
-    { label: 'B', x: 96, h: hB, fill: 'var(--lab-amber)' },
-    { label: 'C', x: 158, h: hC, fill: 'var(--lab-terracotta)' },
-    { label: "B'", x: 220, h: hB, fill: 'var(--lab-amber)' },
-    { label: "A'", x: 282, h: hA, fill: 'var(--lab-teal)' },
+    {
+      label: 'A',
+      x: pillarXs[0]!,
+      w: pillarWidths[0]!,
+      h: hA,
+      fill: 'var(--lab-teal)',
+      fib: fibonacciTags[0]!,
+    },
+    {
+      label: 'B',
+      x: pillarXs[1]!,
+      w: pillarWidths[1]!,
+      h: hB,
+      fill: 'var(--lab-amber)',
+      fib: fibonacciTags[1]!,
+    },
+    {
+      label: 'C',
+      x: pillarXs[2]!,
+      w: pillarWidths[2]!,
+      h: hC,
+      fill: 'var(--lab-terracotta)',
+      fib: fibonacciTags[2]!,
+    },
+    {
+      label: "B'",
+      x: pillarXs[3]!,
+      w: pillarWidths[3]!,
+      h: hBPrime,
+      fill: 'var(--lab-amber)',
+      fib: fibonacciTags[3]!,
+    },
+    {
+      label: "A'",
+      x: pillarXs[4]!,
+      w: pillarWidths[4]!,
+      h: hAPrime,
+      fill: 'var(--lab-teal)',
+      fib: fibonacciTags[4]!,
+    },
   ];
 
-  const archCurve = `M ${pillars[0]!.x + 22} ${baseY - hA} Q ${pillars[1]!.x + 22} ${baseY - hB - 14}, ${pillars[2]!.x + 22} ${baseY - hC - 6} Q ${pillars[3]!.x + 22} ${baseY - hB - 14}, ${pillars[4]!.x + 22} ${baseY - hA}`;
+  const cx = (idx: number) => pillars[idx]!.x + pillars[idx]!.w / 2;
+  const archCurve = `M ${cx(0)} ${baseY - hA} Q ${cx(1)} ${baseY - hB - 14}, ${cx(2)} ${baseY - hC - 6} Q ${cx(3)} ${baseY - hBPrime - 14}, ${cx(4)} ${baseY - hAPrime}`;
+
+  const activePresetId =
+    BARTOK_PRESETS.find(
+      (preset) =>
+        preset.heightA === heightA &&
+        preset.heightB === heightB &&
+        preset.mirrorMode === mirrorMode &&
+        preset.scaleWorld === scaleWorld &&
+        preset.timbre === timbre,
+    )?.id ?? null;
 
   // X-ray lens center X on the 360px stage map
   const lensX = 48 + (lensPct / 100) * 264;
@@ -118,18 +325,19 @@ export function BartokMirrorModule({
             4. modul · Bartók Béla
           </span>
           <h3 id="lab-module-bartok-title" className="lab-module-card__title">
-            Bartók Tükör-híd és Röntgen-lencse
+            Bartók Tükör-komponáló és Röntgen-lencse
           </h3>
         </div>
         <p className="lab-micro-text">
           Bartók imádta a <strong>tükörszimmetriát</strong>: nemcsak a dallamok
-          visszafelé olvasott <strong>hídformáját</strong> tervezte meg, hanem a
-          zenekar két oldalát is tükörképbe ültette a színpadon.
+          visszafelé olvasott <strong>hídformáját</strong> és tükörfordítását
+          tervezte meg, hanem a zenekar két oldalát is tükörképbe ültette a
+          színpadon.
         </p>
       </header>
 
       <div className="lab-experiments-grid">
-        {/* Experiment 7: Mirror Bridge Builder */}
+        {/* Experiment 7: Bartok Mirror Composer 2.0 */}
         <article
           data-testid="lab-exp-bartok-arch"
           className="lab-experiment-box"
@@ -137,7 +345,7 @@ export function BartokMirrorModule({
           <div className="lab-experiment-box__head">
             <h4 className="lab-experiment-box__title">
               <Compass size={18} aria-hidden="true" />
-              <span>7. kísérlet: Tükör-híd szerkesztő</span>
+              <span>7. kísérlet: Bartók Tükör-komponáló</span>
             </h4>
             {exp7Done && (
               <span
@@ -151,11 +359,90 @@ export function BartokMirrorModule({
           </div>
 
           <p className="lab-micro-text">
-            Mozgasd az <strong>A pillér</strong> és a <strong>B ív</strong>{' '}
-            csúszkáját! A híd jobb oldala (<strong>B&apos;</strong> és{' '}
-            <strong>A&apos;</strong>) automatikusan tükörben követi a bal
-            oldalt.
+            Állítsd be az <strong>A</strong> és <strong>B</strong> pillért,
+            válassz <strong>tükör-szabályt</strong>, <strong>hangvilágot</strong>{' '}
+            és <strong>hangszerelést</strong>, vagy próbálj ki egyetlen
+            kattintással egy kész Bartók-képet!
           </p>
+
+          {/* 1-click Bartok Presets */}
+          <div className="lab-bartok-selector-group">
+            <span className="lab-organ-console__label">
+              Gyors Bartók-hangképek
+            </span>
+            <div className="lab-preset-row">
+              {BARTOK_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  data-testid={`bartok-preset-${preset.id}`}
+                  aria-pressed={activePresetId === preset.id}
+                  className={`lab-preset-btn${activePresetId === preset.id ? ' lab-preset-btn--active' : ''}`}
+                  onClick={() => handleApplyPreset(preset)}
+                >
+                  <Sparkles size={13} aria-hidden="true" />
+                  <span>{preset.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 3 compact tactile selector groups */}
+          <div className="lab-bartok-controls-grid">
+            <div className="lab-bartok-selector-group">
+              <span className="lab-organ-console__label">Tükör-szabály</span>
+              <div className="lab-preset-row">
+                {MIRROR_MODE_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    data-testid={`bartok-mode-${option.id}`}
+                    aria-pressed={mirrorMode === option.id}
+                    className={`lab-preset-btn${mirrorMode === option.id ? ' lab-preset-btn--active' : ''}`}
+                    onClick={() => handleSelectMirrorMode(option.id)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lab-bartok-selector-group">
+              <span className="lab-organ-console__label">Hangvilág</span>
+              <div className="lab-preset-row">
+                {SCALE_WORLD_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    data-testid={`bartok-scale-${option.id}`}
+                    aria-pressed={scaleWorld === option.id}
+                    className={`lab-preset-btn${scaleWorld === option.id ? ' lab-preset-btn--active' : ''}`}
+                    onClick={() => handleSelectScaleWorld(option.id)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lab-bartok-selector-group">
+              <span className="lab-organ-console__label">Hangszerelés</span>
+              <div className="lab-preset-row">
+                {TIMBRE_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    data-testid={`bartok-timbre-${option.id}`}
+                    aria-pressed={timbre === option.id}
+                    className={`lab-preset-btn${timbre === option.id ? ' lab-preset-btn--active' : ''}`}
+                    onClick={() => handleSelectTimbre(option.id)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
 
           <div className="lab-dual-sliders">
             <div className="lab-slider-block">
@@ -203,29 +490,62 @@ export function BartokMirrorModule({
 
           <div className="lab-svg-stage">
             <svg
-              viewBox="0 0 360 160"
+              viewBox="0 0 360 172"
               className="lab-svg"
               role="img"
-              aria-label={`Bartók A-B-C-B'-A' tükörszimmetrikus hídforma, A=${heightA}, B=${heightB}`}
+              aria-label={`Bartók A-B-C-B'-A' tükörszimmetrikus hídforma, mód: ${mirrorMode}, A=${heightA}, B=${heightB}`}
             >
               <rect
                 x="0"
                 y="0"
                 width="360"
-                height="160"
+                height="172"
                 rx="10"
                 fill="var(--lab-svg-bg)"
               />
-              {/* Symmetry axis */}
+
+              {/* Mode badge inside SVG */}
+              <text
+                data-testid="bartok-mirror-badge"
+                x="180"
+                y="16"
+                textAnchor="middle"
+                fontSize="10"
+                fontWeight="700"
+                fill="var(--lab-terracotta)"
+              >
+                {mirrorMode === 'inversion'
+                  ? `Tükörfordítás (Inverzió): B'=${rightLevelB}, A'=${rightLevelA}`
+                  : mirrorMode === 'fibonacci'
+                    ? 'Aranymetszés-arány: 1 · 2 · 3 · 5 · 8'
+                    : `Tükör-híd (Palindrom): A=${heightA}, B=${heightB}`}
+              </text>
+
+              {/* Horizontal reflection axis in inversion mode */}
+              {mirrorMode === 'inversion' && (
+                <line
+                  x1="18"
+                  y1="74"
+                  x2="342"
+                  y2="74"
+                  stroke="var(--lab-amber)"
+                  strokeWidth="1.25"
+                  strokeDasharray="3 3"
+                  opacity="0.7"
+                />
+              )}
+
+              {/* Central vertical symmetry axis */}
               <line
                 x1="180"
-                y1="10"
+                y1="22"
                 x2="180"
-                y2="146"
+                y2="152"
                 stroke="var(--lab-terracotta)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
+
               {/* Connecting arch curve */}
               <path
                 d={archCurve}
@@ -234,45 +554,76 @@ export function BartokMirrorModule({
                 strokeWidth="2.5"
                 strokeDasharray="5 3"
               />
+
               {/* Pillars */}
-              {pillars.map((p) => (
-                <g key={p.label}>
-                  <rect
-                    data-testid={`bartok-pillar-${p.label}`}
-                    x={p.x}
-                    y={baseY - p.h}
-                    width="44"
-                    height={p.h}
-                    rx="7"
-                    fill={p.fill}
-                  />
-                  <text
-                    x={p.x + 22}
-                    y="153"
-                    textAnchor="middle"
-                    fontSize="11"
-                    fontWeight="700"
-                    fill="var(--text-primary)"
-                  >
-                    {p.label}
-                  </text>
-                </g>
-              ))}
+              {pillars.map((p, idx) => {
+                const isActive = activeArchStep === idx;
+                return (
+                  <g key={p.label}>
+                    <rect
+                      data-testid={`bartok-pillar-${p.label}`}
+                      data-active-step={isActive ? 'true' : 'false'}
+                      className={`lab-bartok-pillar${isActive ? ' lab-bartok-pillar--active' : ''}`}
+                      x={p.x}
+                      y={baseY - p.h}
+                      width={p.w}
+                      height={p.h}
+                      rx="7"
+                      fill={p.fill}
+                      stroke={isActive ? 'var(--text-primary)' : 'none'}
+                      strokeWidth={isActive ? 3 : 0}
+                    />
+                    {mirrorMode === 'fibonacci' && (
+                      <text
+                        x={p.x + p.w / 2}
+                        y={baseY - p.h + 15}
+                        textAnchor="middle"
+                        fontSize="9.5"
+                        fontWeight="700"
+                        fill="var(--lab-on-accent)"
+                      >
+                        {p.fib}
+                      </text>
+                    )}
+                    <text
+                      x={p.x + p.w / 2}
+                      y="160"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight="700"
+                      fill="var(--text-primary)"
+                    >
+                      {p.label}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           </div>
 
-          <button
-            type="button"
-            data-testid="bartok-arch-play-btn"
-            className="lab-btn lab-btn--emerald"
-            onClick={handlePlayArch}
-          >
-            <Play size={16} aria-hidden="true" />
-            <span>Tükördallam lejátszása</span>
-          </button>
+          <div className="lab-btn-row">
+            <button
+              type="button"
+              data-testid="bartok-arch-play-btn"
+              className="lab-btn lab-btn--emerald"
+              onClick={handlePlayArch}
+            >
+              <Play size={16} aria-hidden="true" />
+              <span>Tükördallam lejátszása</span>
+            </button>
+            <button
+              type="button"
+              data-testid="bartok-arch-stop-btn"
+              className="lab-btn lab-btn--stop"
+              onClick={handleStopAudio}
+            >
+              <Square size={15} aria-hidden="true" />
+              <span>Leállítás</span>
+            </button>
+          </div>
         </article>
 
-        {/* Experiment 8: Stage X-Ray Lens */}
+        {/* Experiment 8: Stage X-Ray Lens & Antiphonal Dialogue */}
         <article
           data-testid="lab-exp-bartok-xray"
           className="lab-experiment-box"
@@ -280,7 +631,7 @@ export function BartokMirrorModule({
           <div className="lab-experiment-box__head">
             <h4 className="lab-experiment-box__title">
               <ScanSearch size={18} aria-hidden="true" />
-              <span>8. kísérlet: Színpadi Röntgen-lencse</span>
+              <span>8. kísérlet: Színpadi Röntgen-lencse és Antifonális Párbeszéd</span>
             </h4>
             {exp8Done && (
               <span
@@ -295,8 +646,9 @@ export function BartokMirrorModule({
 
           <p className="lab-micro-text">
             Csúsztasd végig a <strong>Röntgen-lencsét</strong> Bartók 1936-os
-            bázeli színpadrajzán! Fülessel még a bal-közép-jobb{' '}
-            <strong>sztereó teret</strong> is hallod.
+            bázeli színpadrajzán, vagy indítsd el az élő{' '}
+            <strong>antifonális párbeszédet</strong>, és nézd meg fülessel,
+            hogyan válaszol egymásnak a bal és jobb vonóskar!
           </p>
 
           <div className="lab-preset-row">
@@ -458,15 +810,27 @@ export function BartokMirrorModule({
             <strong>{stageFocus.title}:</strong> {stageFocus.detail}
           </p>
 
-          <button
-            type="button"
-            data-testid="bartok-xray-play-btn"
-            className="lab-btn lab-btn--teal"
-            onClick={handlePlaySpatial}
-          >
-            <Play size={16} aria-hidden="true" />
-            <span>Hangzó próba (sztereó)</span>
-          </button>
+          <div className="lab-btn-row">
+            <button
+              type="button"
+              data-testid="bartok-xray-play-btn"
+              className="lab-btn lab-btn--teal"
+              onClick={handlePlaySpatial}
+            >
+              <Play size={16} aria-hidden="true" />
+              <span>Hangzó próba (sztereó)</span>
+            </button>
+            <button
+              type="button"
+              data-testid="bartok-antiphonal-play-btn"
+              aria-pressed={dialogueActive}
+              className="lab-btn lab-btn--amber"
+              onClick={handlePlayAntiphonalDialogue}
+            >
+              <ArrowLeftRight size={16} aria-hidden="true" />
+              <span>Antifonális párbeszéd (Bal -&gt; Közép -&gt; Jobb)</span>
+            </button>
+          </div>
         </article>
       </div>
 

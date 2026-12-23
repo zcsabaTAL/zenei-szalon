@@ -44,6 +44,7 @@ export const BARTOK_SZ106: MusicalWork = {
         'node-arch-form-bartok',
         'node-axis-system-chromatic-diatonic',
         'node-double-fugue-permutation',
+        'node-octatonic-polytonality',
       ],
     },
     {
@@ -87,6 +88,7 @@ export const BARTOK_SZ106: MusicalWork = {
         'node-arch-form-bartok',
         'node-antiphonal-spatial-orchestra',
         'node-basel-1936-night-music',
+        'node-timbral-blend-stratification',
       ],
     },
     {
@@ -174,6 +176,8 @@ export const BARTOK_SZ106: MusicalWork = {
     'node-hemiola-polyrhythm',
     'node-string-techniques',
     'node-ethnomusicology-folk-research',
+    'node-octatonic-polytonality',
+    'node-timbral-blend-stratification',
   ],
   citationIds: ['lendvai-1955', 'kroo-1980', 'somfai-1996', 'kovacs-2013'],
 };

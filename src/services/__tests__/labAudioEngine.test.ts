@@ -276,8 +276,44 @@ describe('Wave 13: Acoustic Web Audio Engine 2.0 (labAudioEngine)', () => {
       labAudioEngine.playLisztTransformation('lyrical');
       labAudioEngine.playLisztTransformation('triumphant');
 
-      // 6. Bartok Arch & Spatial Stage (left, center celesta+timpani, right)
+      // 6. Bartok Arch 2.0 (palindrome, inversion, fibonacci, night/acoustic/chromatic, strings/celesta/piano) & Antiphonal Dialogue
       labAudioEngine.playArchMelody(4, 2);
+      const archSteps: Array<number | null> = [];
+      labAudioEngine.playArchMelody(1, 4, {
+        mirrorMode: 'inversion',
+        scaleWorld: 'chromatic',
+        timbre: 'strings',
+        onStepChange: (step) => archSteps.push(step),
+      });
+      vi.advanceTimersByTime(3000);
+      expect(archSteps).toContain(0);
+      expect(archSteps).toContain(4);
+      expect(archSteps[archSteps.length - 1]).toBeNull();
+
+      labAudioEngine.playArchMelody(2, 5, {
+        mirrorMode: 'palindrome',
+        scaleWorld: 'night',
+        timbre: 'celesta',
+      });
+      labAudioEngine.playArchMelody(3, 5, {
+        mirrorMode: 'fibonacci',
+        scaleWorld: 'acoustic',
+        timbre: 'piano',
+      });
+
+      const antiphonalZones: Array<'left' | 'center' | 'right' | null> = [];
+      labAudioEngine.playBartokAntiphonalDialogue((zone) =>
+        antiphonalZones.push(zone),
+      );
+      vi.advanceTimersByTime(3500);
+      expect(antiphonalZones).toEqual([
+        'left',
+        'center',
+        'right',
+        'center',
+        null,
+      ]);
+
       labAudioEngine.playSpatialStagePing(0.1);
       labAudioEngine.playSpatialStagePing(0.5);
       labAudioEngine.playSpatialStagePing(0.9);
@@ -332,6 +368,12 @@ describe('Wave 13: Acoustic Web Audio Engine 2.0 (labAudioEngine)', () => {
         labAudioEngine.playAdagiettoMotif(9);
         labAudioEngine.playHemiolaPattern(true);
         labAudioEngine.playLisztTransformation('triumphant');
+        labAudioEngine.playArchMelody(2, 5, {
+          mirrorMode: 'fibonacci',
+          scaleWorld: 'night',
+          timbre: 'celesta',
+        });
+        labAudioEngine.playBartokAntiphonalDialogue();
         labAudioEngine.playSpatialStagePing(0.5);
         labAudioEngine.playHaydnSurprisePhrase('ff');
         labAudioEngine.playVivaldiSeasonCue('summer');

@@ -888,7 +888,15 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
   },
 
   dubrovay: {
-    portrait: undefined,
+    portrait: {
+      fileName: 'dubrovay.jpg',
+      altText:
+        'Dubrovay László festményszerű portréja zongora és kéziratos kották mellett',
+      caption: 'Festményszerű portré zongora és kéziratos kották mellett',
+      creator: 'Családi kurátori portré',
+      license: 'Zenei Szalon',
+      objectPosition: 'center 20%',
+    },
     birthDateAndPlace: '1943. március 23., Budapest',
     deathDateAndPlace: undefined,
     nationalityOrOrigin: 'Magyar',
@@ -1013,7 +1021,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       'Claude Debussy hangszínvilága és a barokk-klasszikus formahagyomány',
     ],
     historicalLegacy:
-      'A Tavaszi áldozat ritmikai, metrikus és hangszerelési forradalma nélkül elképzelhetetlen a 20. századi szimfonikus zene, a modern táncművészet és a modern filmzene sem: Bartóktól Messiaenig és Boulezig egész nemzedékek építettek az ő blokkszerű formálására és poliritmikájára.',
+      'A Tavaszi áldozat ritmikai, metrikus és hangszerelési forradalma nélkül elképzelhetetlen a 20. századi szimfonikus zene, a modern táncművészet és a modern filmzene sem: Bartóktól Messiaenig és Boulezig egész nemzedékek építettek az ő blokkszerű formálására és poliritmikájára. A modern tánc- és recepciótörténeti kutatások (Hanna Järvinen, 2013; Lucy Weir, 2013) azt is bizonyították, hogy az 1913-as párizsi bemutató megrázkódtatása Vaszlav Nizsinszkij radikális, a klasszikus balett kecsességét befelé fordított lábfejekkel és súlyos topogással elutasító koreográfiájának és Sztravinszkij partitúrájának ütközéséből született, amely egy teljes évszázad táncszínpadi újításait indította el.',
     keyWorks: [
       {
         title: 'A tűzmadár és Petruska',
@@ -1174,7 +1182,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       'Baszk-spanyol táncritmusok és amerikai jazz-harmóniák',
     ],
     historicalLegacy:
-      'Ravel a modern hangszerelés tudományának és művészetének máig elérhetetlen etalonja: Muszorgszkij Egy kiállítás képei partitúrája és a Boléro generációk számára mutatta meg, hogyan válhat maga a hangszín önálló szerkezetalkotó erővé.',
+      'Ravel a modern hangszerelés tudományának és művészetének máig elérhetetlen etalonja: Stephen McAdams, Meghan Goodchild és Kit Soden (2022) halláspszichológiai TOGE-taxonómiája is kiemeli, hogyan teremt Ravel Muszorgszkij Egy kiállítás képei partitúrájában tökéletes indítási szinkronnal és párhuzamos szólamvezetéssel stabil fafúvós-vonós szólam-integrációt (blend), míg a Boléróban a természetes felhangsorra épülő „orgonaregiszter-összeolvadással” mutatta meg, hogyan válhat maga a hangszín önálló szerkezetalkotó erővé.',
     keyWorks: [
       {
         title: 'Daphnis et Chloé',

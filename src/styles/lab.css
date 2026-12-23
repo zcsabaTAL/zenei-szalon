@@ -1181,11 +1181,47 @@
   background-color: var(--accent-burgundy-soft);
 }
 
+/* Wave 15: Bartok Mirror Composer 2.0 controls & active pillar pulse */
+.lab-bartok-controls-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lab-bartok-selector-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--lab-surface);
+}
+
+.lab-bartok-selector-group .lab-preset-btn {
+  gap: var(--space-1);
+}
+
+.lab-bartok-pillar {
+  transition:
+    y var(--transition-fast),
+    height var(--transition-fast),
+    width var(--transition-fast),
+    x var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.lab-bartok-pillar--active {
+  filter: drop-shadow(0 0 8px var(--lab-amber));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lab-btn:active,
   .lab-myth-card:hover,
   .lab-quiz-dot--current,
-  .lab-organ-stop-btn--active {
+  .lab-organ-stop-btn--active,
+  .lab-bartok-pillar {
     transform: none;
+    transition: none;
   }
 }
