@@ -614,7 +614,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       'Korai olasz triószonáta és basso continuo gyakorlat',
     ],
     historicalLegacy:
-      'Corelli művei adták meg a barokk tonalitás, a triószonáta és a concerto grosso kristálytiszta klasszikus arányait: közvetlenül hatott Vivaldira, Händelre, J. S. Bachra és az egész 18. századi hegedűiskolára.',
+      "Corelli művei adták meg a barokk tonalitás, a triószonáta és a concerto grosso kristálytiszta klasszikus arányait: közvetlenül hatott Vivaldira, Händelre, J. S. Bachra és az egész 18. századi hegedűiskolára. Angol recepciója is rendkívüli volt: John Walsh és Joseph Hare londoni kiadók már 1725 körül furulyaátiratban is kiadták az op. 6-os sorozatot (XII Concertos Transpos'd for Flutes), bevive a Karácsonyi Pastorale zenéjét az angol otthonokba (Oliver Smith, 2016).",
     keyWorks: [
       {
         title: 'Tizenkét hegedűszonáta (köztük a „La Folia”)',
@@ -772,7 +772,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       'Közép-európai és magyar-osztrák népzenei ritmikai fordulatok',
     ],
     historicalLegacy:
-      'Haydn 104 számozott szimfóniájával és 68 vonósnégyesével megalkotta a motivikus kidolgozás, a szonátaforma és a szimfonikus humor nyelvezetét, amelyből Mozart és Beethoven közvetlenül építkezett.',
+      "Haydn 104 számozott szimfóniájával és 68 vonósnégyesével megalkotta a motivikus kidolgozás, a szonátaforma és a szimfonikus humor nyelvezetét, amelyből Mozart, Beethoven és később Arnold Schönberg is közvetlenül építkezett. A modern recepciótörténet (Simon P. Keefe és Jacob Friedman, 2025) cáfolja Haydn 19. századi feledésbe merülésének mítoszát, folyamatos „megújulások” (renewals) soraként írva le utóéletét Mozartéval párhuzamosan; Vincent d'Indy pedig már 1909-ben szembeszállt a leegyszerűsítő „Papa Haydn” klisével, a londoni szimfóniák merész szerkezeti átalakulását és szellemes megszakításait méltatva (Bryan Proksch, 2009).",
     keyWorks: [
       {
         title: '104. (D-dúr) „Londoni” szimfónia',
@@ -924,7 +924,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       'Karlheinz Stockhausen és a kölni akusztikai-elektronikus műhely',
     ],
     historicalLegacy:
-      'Dubrovay László bebizonyította, hogy a 20. századi akusztikai-avantgárd hangkutatás és a közvetlenül megszólító, nagy ívű hangszeres virtuozitás termékenyen egyesíthető a kortárs magyar koncertteremben.',
+      'Solymosi Tari Emőke (2015) találó portréja szerint Dubrovay László igazi „hagyományőrző újító” („un novateur traditionaliste”): érett életművében bebizonyította, hogy a klasszikus és magyar szerkezeti fegyelem, a hagyományos műfajok és a 20. századi akusztikai felhangkutatás termékenyen egyesíthető a kortárs magyar koncertteremben.',
     keyWorks: [
       {
         title: 'Matuzsálem (szimfonikus és elektronikus ciklusok / A2-es hangversenyművek)',

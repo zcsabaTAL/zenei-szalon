@@ -310,7 +310,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(restrictedCount).toBe(3);
   });
 
-  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 22 bibliography citations', () => {
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 28 bibliography citations', () => {
     expect(KNOWLEDGE_PILLARS).toHaveLength(4);
     expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
       'form-architecture',
@@ -329,7 +329,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(6);
     }
 
-    expect(LITERATURE_CITATIONS).toHaveLength(22);
+    expect(LITERATURE_CITATIONS).toHaveLength(28);
     expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
       'lendvai-1955',
       'kroo-1980',
@@ -353,6 +353,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'allsop-1999',
       'wolff-2000',
       'dubrovay-mma-wiki',
+      'solymosi-tari-2015',
+      'smith-2016',
+      'van-boer-2017',
+      'hodgson-2020',
+      'friedman-2025',
+      'proksch-2009',
     ]);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
@@ -427,6 +433,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getWorkById('brahms-sym4')?.citationIds).toContain('loges-2012');
     expect(getWorkById('mahler-sym5')?.citationIds).toContain('adorno-1960');
     expect(getWorkById('mahler-sym5')?.citationIds).toContain('zychowicz-2011');
+    expect(getWorkById('dubrovay-fellini')?.citationIds).toContain(
+      'solymosi-tari-2015',
+    );
+    expect(getWorkById('corelli-op6-8')?.citationIds).toContain('smith-2016');
+    expect(getWorkById('corelli-op6-8')?.citationIds).toContain('van-boer-2017');
+    expect(getWorkById('haydn-sym94')?.citationIds).toContain('hodgson-2020');
+    expect(getWorkById('haydn-sym94')?.citationIds).toContain('friedman-2025');
+    expect(getWorkById('haydn-sym94')?.citationIds).toContain('proksch-2009');
+    expect(getWorkById('beethoven-sym7')?.citationIds).toContain('proksch-2009');
 
     for (const section of getWorkById('mahler-sym5')!.formalSections) {
       expect(section.listeningFocus.length).toBeGreaterThanOrEqual(5);
@@ -496,12 +511,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 9B LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (6 journals, 16 monographs, 49 Wikipedia, 11 IMSLP scores, 33 concepts)', () => {
-    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(6);
+  it('validates Wave 12 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (12 journals, 16 monographs, 49 Wikipedia, 11 IMSLP scores, 33 concepts)', () => {
+    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(12);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(16);
     expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(49);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(11);
-    expect(LIBRARY_SOURCES).toHaveLength(82);
+    expect(LIBRARY_SOURCES).toHaveLength(88);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -510,7 +525,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/)/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/)/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);
@@ -586,6 +601,17 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     for (const citation of LITERATURE_CITATIONS) {
       expect(CITATION_SOURCE_LINKS[citation.id]?.length).toBeGreaterThan(0);
     }
+
+    // Verify exact Wave 12 verified DOI and EBSCO links
+    expect(CITATION_SOURCE_LINKS['proksch-2009']?.[0]?.url).toBe(
+      'https://doi.org/10.1080/01411890902913131',
+    );
+    expect(CITATION_SOURCE_LINKS['friedman-2025']?.[0]?.url).toBe(
+      'https://doi.org/10.1093/ml/gcaf024',
+    );
+    expect(CITATION_SOURCE_LINKS['solymosi-tari-2015']?.[0]?.url).toBe(
+      'https://research.ebsco.com/plink/6b272287-068d-325f-9f53-d3fad506508e',
+    );
 
     // Verify exact Hungarian Wikipedia absences (no guessed HU links)
     const bachWiki = WIKIPEDIA_LIBRARY_ITEMS.find(

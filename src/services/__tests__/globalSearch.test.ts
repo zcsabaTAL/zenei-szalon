@@ -93,6 +93,34 @@ describe('Wave 6: globalSearch ékezetfüggetlen többkategóriás kereső', () 
     expect(libraryIds).toContain('walker-1989');
   });
 
+  it('megtalálja a Wave 12 új szakfolyóirat-forrásait (Eugen Jochum, d\'Indy, Solymosi Tari)', () => {
+    const jochumRes = searchSalonGlobal('Jochum');
+    const jochumLibraryIds =
+      jochumRes.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId) ?? [];
+    const jochumWorkIds =
+      jochumRes.groups
+        .find((g) => g.category === 'works')
+        ?.items.map((i) => i.targetId) ?? [];
+    expect(jochumLibraryIds).toContain('hodgson-2020');
+    expect(jochumWorkIds).toContain('haydn-sym94');
+
+    const dindyRes = searchSalonGlobal("d'Indy");
+    const dindyLibraryIds =
+      dindyRes.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId) ?? [];
+    expect(dindyLibraryIds).toContain('proksch-2009');
+
+    const solymosiRes = searchSalonGlobal('Solymosi Tari');
+    const solymosiLibraryIds =
+      solymosiRes.groups
+        .find((g) => g.category === 'library')
+        ?.items.map((i) => i.targetId) ?? [];
+    expect(solymosiLibraryIds).toContain('solymosi-tari-2015');
+  });
+
   it('nem létező kifejezésre 0 találatot ad vissza', () => {
     const res = searchSalonGlobal('nemletezokifejezes999');
     expect(res.totalCount).toBe(0);

@@ -16,7 +16,7 @@ export const HAYDN_SYM94: MusicalWork = {
     'Klasszikus szimfonikus zenekar: 2 fuvola, 2 oboa, 2 fagott, 2 kürt, 2 trombita, üstdob és vonóskar',
   estimatedDurationMin: 24,
   synopsisMusicological:
-    'Joseph Haydn 94., G-dúr szimfóniája (németül „Mit dem Paukenschlag”, angolul „Surprise Symphony”) 1791-ben született a mester első londoni tartózkodása idején, miután három évtizednyi eszterházai szolgálat után szabad művészként meghódította a korabeli Európa legpezsgőbb koncertközönségét. A mű hírnevét a C-dúr Andante második tételének legendás fortissimo üstdobütése alapozta meg, amely az ártatlan, pianissimo megismételt népdalszerű téma végén csattan fel, majd négy gazdagon kidolgozott variációban bontakozik tovább. A szimfónia zsenialitása azonban messze túlmutat ezen az egyetlen poénon: az Adagio cantabile lassú bevezetés harmóniai kétértelműségéből szikrázó 6/8-os Vivace assai szonátaforma születik, a III. tétel szélsebes Allegro molto menüettje már Beethoven scherzóinak közvetlen előfutára, a finálé pedig briliáns szonátarondóban zárja a ciklust.',
+    "Joseph Haydn 94., G-dúr szimfóniája (németül „Mit dem Paukenschlag”, angolul „Surprise Symphony”) 1791-ben született a mester első londoni tartózkodása idején, miután három évtizednyi eszterházai szolgálat után szabad művészként meghódította a korabeli Európa legpezsgőbb koncertközönségét. A mű hírnevét a C-dúr Andante második tételének legendás fortissimo üstdobütése alapozta meg, amely az ártatlan, pianissimo megismételt népdalszerű téma végén csattan fel, majd négy gazdagon kidolgozott variációban bontakozik tovább. A szimfónia zsenialitása azonban messze túlmutat ezen az egyetlen poénon, és cáfolja a 19. századi „Papa Haydn” klisét: Vincent d'Indy már 1909-ben „valódi átalakulásként” ünnepelte a londoni szimfóniák szerves lassú bevezetéseit, monotematikus szonátalogikáját és csintalan megszakításait (Bryan Proksch, 2009), Eugen Jochum karmester pedig a IV. finálé halk dobpergésből kirobbanó üstdobszólóját nevezte „az igazi meglepetésnek a Meglepetés-szimfóniában”, amelynek hiteles szövegét a 20. századi kottakritika (Helmut Schulz és H. C. Robbins Landon) állította helyre (Anthony Hodgson, 2020).",
   synopsisLayman:
     'Haydn 1791-ben, közel hatvanévesen utazott először Londonba, ahol hatalmas sikert aratott, és elhatározta, hogy valami egészen szellemes meglepetéssel lepi meg a vacsora után néha elszunyókáló koncertközönséget. A II. tétel ártatlanul, halkan, szinte gyermekdal-szerűen indul, aztán amikor másodszor még halkabban visszatér, váratlanul egy hatalmas, mennydörgő üstdobütéssel ugrik fel a teljes zenekar! De a többi tétel is tele van életörömmel, vidám zenei csínytevésekkel és sodró táncos lendülettel.',
   comparativeListeningGuide:
@@ -33,7 +33,7 @@ export const HAYDN_SYM94: MusicalWork = {
       keySignature: 'G-dúr',
       measureRange: 'I. tétel (1-257. ütem)',
       musicologicalAnalysis:
-        'A tétel lírai, 3/4-es Adagio cantabile bevezetéssel nyit, amelyben a fafúvósok és vonósok békés párbeszéde kromatikus g-moll árnyékokon át D-dúr dominánsra feszül. Az ebből kibomló 6/8-os Vivace assai szonátaforma főtémája szellemes harmóniai trükkel indul: csak a negyedik ütemben érkezik meg a biztos G-dúr tonikára. A kidolgozási szakasz tömör ellenpontos sűrítésekkel és energikus ritmikus szinkópákkal játszik, megmutatva Charles Rosen klasszikus stíluselméletének lényegét: a formai arány és a zenei dráma tökéletes egységét.',
+        "A tétel lírai, 3/4-es Adagio cantabile bevezetéssel nyit, amelyben a fafúvósok és vonósok békés párbeszéde kromatikus g-moll árnyékokon át D-dúr dominánsra feszül. Az ebből szervesen kibomló 6/8-os Vivace assai szonátaforma főtémája szellemes harmóniai trükkel indul: csak a negyedik ütemben érkezik meg a biztos G-dúr tonikára. Vincent d'Indy éppen a londoni szimfóniák ilyen szervesen kapcsolódó lassú bevezetéseiben, monotematikus sűrítésében és táguló hangszerelésében látta Haydn szimfonikus művészetének „valódi átalakulását”, amely közvetlenül előkészítette Beethoven építészetét és Arnold Schönberg aszimmetrikus fráziselemzéseit (Bryan Proksch, 2009). A kidolgozási szakasz tömör ellenpontos sűrítésekkel és energikus ritmikus szinkópákkal játszik, megmutatva Charles Rosen klasszikus stíluselméletének lényegét: a formai arány és a zenei dráma tökéletes egységét.",
       laymanGuide:
         'A szimfónia először lassú, álmodozó, szinte kérdő hangsúlyokkal indul, mintha lassan felhúznák a függönyt. Aztán váratlanul halkan besurran egy pattogó, táncos dallam, amelyből pillanatokon belül teljes zenekari jókedv és ragyogó, játékos energia robban ki.',
       listeningFocus: [
@@ -99,9 +99,9 @@ export const HAYDN_SYM94: MusicalWork = {
       keySignature: 'G-dúr',
       measureRange: 'IV. tétel (1-268. ütem)',
       musicologicalAnalysis:
-        'A szikrázó 2/4-es finálé a szonátaforma és a rondó szintézise (szonátarondó): a könnyed, pattogó főtéma minden visszatérésnél új hangszereléssel és egyre feszültebb szinkópás-ellenpontos kidolgozással tér vissza. A kódában egy váratlan, hirtelen elhalkuló Esz-dúr kitérő (klasszikus tercekkel tágított meglepetés) még egyszer megtéveszti a hallgatót, mielőtt a teljes zenekar diadalmas G-dúr fanfárral zárja a szimfóniát.',
+        "A szikrázó 2/4-es finálé a szonátaforma és a rondó szintézise (szonátarondó): a könnyed, pattogó főtéma minden visszatérésnél új hangszereléssel és egyre feszültebb szinkópás-ellenpontos kidolgozással tér vissza. A kódában egy váratlan, hirtelen elhalkuló Esz-dúr kitérő (Vincent d'Indy szavával a kódák előtti hirtelen, csintalan megszakítás, amely felébreszti a hallgatót, Bryan Proksch, 2009) még egyszer megtéveszti a közönséget. Anthony Hodgson (2020) felidézi Eugen Jochum neves karmester felismerését is: a tételben a halk üstdobpergésből hirtelen kirobbanó, erőteljes üstdobszólót Jochum egyenesen „az igazi meglepetésnek” nevezte „a Meglepetés-szimfóniában”, és mivel a régebbi, torzított kiadásokban hiányzott a pontos dinamikai jelzés, intenzív üstdob-crescendóval valósította meg Haydn drámai szándékát, mielőtt a teljes zenekar diadalmas G-dúr fanfárral zárja a szimfóniát.",
       laymanGuide:
-        'Pörgős, sziporkázó zárótétel, amelyben a fődallam szélsebesen szalad körbe a hegedűkön és fafúvósokon. A legvégén Haydn még egy utolsó tréfát is elsüt: hirtelen elhalkul és ismeretlen hangnembe kanyarodik a zene, majd hatalmas, örömteli fináléban zárja le a szimfóniát.',
+        'Pörgős, sziporkázó zárótétel, amelyben a fődallam szélsebesen szalad körbe a hegedűkön és fafúvósokon. A legvégén Haydn még egy utolsó csintalan tréfát is elsüt: hirtelen elhalkul és ismeretlen hangnembe kanyarodik a zene, a halk dobpergésből pedig kirobban egy heves üstdobszóló (amit Eugen Jochum karmester „az igazi meglepetésnek” nevezett!), mielőtt hatalmas, örömteli fináléban zárul a szimfónia.',
       listeningFocus: [
         'A fürge, pattogó 2/4-es főtéma visszatérései a szonátarondó ívén',
         'A viharos kidolgozás sűrű vonós- és üstdob-párbeszédei',
@@ -167,5 +167,11 @@ export const HAYDN_SYM94: MusicalWork = {
     'node-sonata-form-architecture',
     'node-symphonic-tempo-dramaturgy',
   ],
-  citationIds: ['landon-1976', 'rosen-1977'],
+  citationIds: [
+    'landon-1976',
+    'rosen-1977',
+    'hodgson-2020',
+    'friedman-2025',
+    'proksch-2009',
+  ],
 };

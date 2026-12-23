@@ -16,7 +16,7 @@ export const CORELLI_OP6_8: MusicalWork = {
     'Concertino (2 szólóhegedű és szólócselló), ripieno vonószenekar és basso continuo (csembaló, teorb / orgona)',
   estimatedDurationMin: 16,
   synopsisMusicological:
-    'Arcangelo Corelli op. 6-os, tizenkét darabból álló concerto grosso sorozata (posztumusz kiadás 1714-ben) megszilárdította a barokk zenekari versenymű alapelvét: a háromtagú szólistacsoport (concertino: két hegedű és cselló) és a teljes vonóskar (ripieno / concerto grosso) nemes, kiegyensúlyozott párbeszédét. A 8., g-moll darab a partitúrán viseli a „Fatto per la notte di Natale” (Karácsony éjszakájára készült) feliratot. A templomi szonáta (sonata da chiesa) komoly, feszült g-moll nyitótételei, ellenpontos Allegrói, ragyogó Esz-dúr Adagio-kerete és táncos Gavotte-karakterű V. tétele után Corelli egyetlen varázslatos hangnemi átfordulással G-dúrba emeli a művet: a záró, 12/8-os Pastorale ad libitum lágy dudabasszus-orgonapontja és ringatózó terc-párhuzamai az olasz pifferari (dudás pásztorok) éjféli zenéjét idézik meg.',
+    "Arcangelo Corelli op. 6-os, tizenkét darabból álló concerto grosso sorozata (posztumusz kiadás 1714-ben Amszterdamban) megszilárdította a barokk zenekari versenymű alapelvét: a háromtagú szólistacsoport (concertino: két hegedű és cselló) és a teljes vonóskar (ripieno / concerto grosso) nemes, kiegyensúlyozott párbeszédét. A 8., g-moll darab a partitúrán viseli a „Fatto per la notte di Natale” (Karácsony éjszakájára készült) feliratot. A sorozat már a 18. század első évtizedeiben hatalmas sikert aratott Angliában is: John Walsh és Joseph Hare londoni kiadók 1725 körül furulyára átírt kiadásban (XII Concertos Transpos'd for Flutes) vitték be Corelli műveit, köztük a Karácsonyi Pastorale dallamát a polgári otthoni muzsikálásba (Oliver Smith, 2016). A templomi szonáta (sonata da chiesa) komoly, feszült g-moll nyitótételei, ellenpontos Allegrói, ragyogó Esz-dúr Adagio-kerete és táncos Gavotte-karakterű V. tétele után Corelli egyetlen varázslatos hangnemi átfordulással G-dúrba emeli a művet: a záró, 12/8-os Pastorale ad libitum lágy dudabasszus-orgonapontja és ringatózó terc-párhuzamai az olasz pifferari (dudás pásztorok) éjféli zenéjét idézik meg.",
   synopsisLayman:
     'Corelli több mint háromszáz éve, római karácsony estékre írta ezt a rövid, ragyogó vonós művet. A zene titka a barátságos párbeszéd: három szólóhangszer (két hegedű és egy cselló) finoman felelget a mögöttük ülő egész vonószenekarnak. Eleinte komoly, drámai, aztán játékos és pattogó tételek váltják egymást, míg a legvégén megtörténik a csoda: a komor g-moll egyszer csak meleg, napsütéses G-dúrba vált, és megszólal a világhírű, altatódal-szerű karácsonyi Pastorale.',
   comparativeListeningGuide:
@@ -137,7 +137,7 @@ export const CORELLI_OP6_8: MusicalWork = {
       keySignature: 'G-dúr',
       measureRange: 'Op. 6 Nr. 8, VI. tétel (Pastorale)',
       musicologicalAnalysis:
-        'A mű világhírű koronája: a „ad libitum” (tetszés szerint) megjelölés azt jelezte, hogy az év többi részében elhagyható, karácsony éjszakáján azonban elmaradhatatlan. Az öt g-moll tétel után kinyíló, meleg G-dúr 12/8-os ringatózásban a két szólóhegedű édes terc- és szextpárhuzamokban énekel a hosszan kitartott mély G-dudabasszus felett, megidézve az itáliai pásztordudák éjféli muzsikáját. A finoman átsuhanó e-moll és a-moll árnyékok után a tétel égi nyugalomban, halk G-dúr akkordban pihen meg.',
+        "A mű világhírű koronája: a „ad libitum” (tetszés szerint) megjelölés azt jelezte, hogy az év többi részében elhagyható, karácsony éjszakáján azonban elmaradhatatlan. Az öt g-moll tétel után kinyíló, meleg G-dúr 12/8-os ringatózásban a két szólóhegedű édes terc- és szextpárhuzamokban énekel a hosszan kitartott mély G-dudabasszus felett, megidézve az itáliai pásztordudák éjféli muzsikáját. Bertil van Boer (2017) elemzése arra is felhívja a figyelmet, milyen tiszta Corelli eredeti 1714-es, kizárólag vonósokra és basso continuóra írt hangszerelése (fafúvósok, rézfúvósok és hárfa nélkül) a későbbi, fúvósszínekkel dúsított zenekari és historikus átiratokkal szemben, miközben a londoni Walsh és Hare 1725 körüli furulyaátirata (Oliver Smith, 2016) a tétel azonnali európai népszerűségét tanúsítja. A finoman átsuhanó e-moll és a-moll árnyékok után a tétel égi nyugalomban, halk G-dúr akkordban pihen meg.",
       laymanGuide:
         'Megérkezett a karácsony éjszakája! A komoly g-moll hangnem hirtelen meleg, aranyló G-dúrba fordul, a mély hangszerek hosszan búgnak, mint a régi itáliai pásztordudák, a két szólóhegedű pedig együtt ringatózva énekli a barokk kor egyik legbékésebb altatódalát.',
       listeningFocus: [
@@ -211,5 +211,5 @@ export const CORELLI_OP6_8: MusicalWork = {
     'node-string-techniques',
     'node-hemiola-polyrhythm',
   ],
-  citationIds: ['allsop-1999', 'harnoncourt-1989'],
+  citationIds: ['allsop-1999', 'harnoncourt-1989', 'smith-2016', 'van-boer-2017'],
 };

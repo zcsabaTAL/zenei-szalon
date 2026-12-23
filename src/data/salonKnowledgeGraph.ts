@@ -37,7 +37,7 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     title: 'Zenetörténeti műhely és esztétika',
     subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A hat mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
+      'A tizenkét mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -547,6 +547,131 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-double-function-sonata',
     ],
   },
+  {
+    id: 'solymosi-tari-2015',
+    author: 'Solymosi Tari Emőke',
+    year: 2015,
+    title: '„László Dubrovay : un novateur traditionaliste”.',
+    translatorOrEditionNote: 'Dissonance / Dissonanz, 2015. március',
+    publisher: 'ASM / STV (Association suisse des musiciens)',
+    city: 'Zürich',
+    formattedCitation:
+      'Solymosi Tari Emőke (2015): „László Dubrovay : un novateur traditionaliste”. Dissonance / Dissonanz (ASM / STV, Zürich), 2015. március.',
+    relevanceSummary:
+      'Dubrovay Lászlót „hagyományőrző újítóként” („un novateur traditionaliste”) rajzolja meg: megmutatja, hogyan szintetizálja érett zeneszerzői stílusa a klasszikus és magyar szerkezeti fegyelmet, valamint a hagyományos műfajokat az akusztikai felhangkutatással és a modern kompozíciós újításokkal.',
+    laymanSummary:
+      'Solymosi Tari Emőke portréja érthetően magyarázza meg, miért nevezhető Dubrovay László „hagyományőrző újítónak”: zenéjében a klasszikus magyar mesterek formafegyelme és hagyományos műfajai találkoznak a modern akusztikai hangkísérletekkel.',
+    relatedWorkIds: ['dubrovay-fellini'],
+    relatedConceptIds: [
+      'node-liszt-academy-tradition',
+      'node-double-function-sonata',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'smith-2016',
+    author: 'Oliver Smith',
+    year: 2016,
+    title:
+      "„Arcangelo Corelli: Concerto 1 & XII Concertos Transpos'd for Flutes (Walsh and Hare c. 1725), Ed. Andrew Robinson”.",
+    translatorOrEditionNote: 'The Recorder Magazine, 2016. tavasz, 17. o.',
+    publisher: 'Ruxbury Publications',
+    city: 'Hebden Bridge',
+    formattedCitation:
+      "Oliver Smith (2016): „Arcangelo Corelli: Concerto 1 & XII Concertos Transpos'd for Flutes (Walsh and Hare c. 1725), Ed. Andrew Robinson”. The Recorder Magazine (Ruxbury Publications, Hebden Bridge), 2016. tavasz, 17. o.",
+    relevanceSummary:
+      "Dokumentálja Corelli hatalmas 18. századi londoni fogadtatását: John Walsh és Joseph Hare londoni kiadók 1725 körül furulyára átírt kiadásban (XII Concertos Transpos'd for Flutes) jelentették meg az op. 6-os kötetet, köztük a Karácsonyi concerto (op. 6 Nr. 8) híres Pastoraléját, közvetlenül az angol otthoni muzsikálás világába emelve a római concerto grossót.",
+    laymanSummary:
+      'Megmutatja, mekkora kedvenc volt Corelli a 18. századi Londonban: 1725 körül Walsh és Hare kiadók furulyaátiratban is kiadták az op. 6-os sorozatot, így a híres Karácsonyi Pastorale hamar az angol nappalik kedvelt muzsikája lett.',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  {
+    id: 'van-boer-2017',
+    author: 'Bertil van Boer',
+    year: 2017,
+    title:
+      '„Corelli: Concerti grossi, Op. 6 (Christmas Concerto); Bach; Telemann [Höör Barock / Dan Laurin, BIS 2235]”.',
+    translatorOrEditionNote: 'Fanfare, 2017. július-augusztus, 236-237. o.',
+    publisher: 'Fanfare, Inc.',
+    city: 'Tenafly, NJ',
+    formattedCitation:
+      'Bertil van Boer (2017): „Corelli: Concerti grossi, Op. 6 (Christmas Concerto); Bach; Telemann [Höör Barock / Dan Laurin, BIS 2235]”. Fanfare (Fanfare, Inc., Tenafly, NJ), 2017. július-augusztus, 236-237. o.',
+    relevanceSummary:
+      'Szembeállítja Corelli 1714-es amszterdami kiadásának tisztán vonós concerto grosso hangszerelését (két hegedű és cselló concertino, vonós ripieno és basso continuo, fafúvósok, rézfúvósok vagy hárfa nélkül a Pastoraléban) a fúvósszínekkel bővítő későbbi zenekari és historikus átiratokkal, rávilágítva az op. 6 Nr. 8 eredeti vonós áttetszőségére.',
+    laymanSummary:
+      'Segít meghallani, milyen különleges Corelli 1714-es Karácsonyi concertójának (op. 6 Nr. 8) eredeti hangzása: a mester fúvósok és hárfa nélkül, tisztán vonósokra és continuóra írta a Pastoralét, amelyhez csak későbbi átdolgozások adtak fúvósszíneket.',
+    relatedWorkIds: ['corelli-op6-8'],
+    relatedConceptIds: [
+      'node-concerto-grosso-pastorale',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'hodgson-2020',
+    author: 'Anthony Hodgson',
+    year: 2020,
+    title: '„Franz Josef Haydn: 25 Symphonies [BBC Broadcasts 1952-1960]”.',
+    translatorOrEditionNote:
+      'Musical Opinion Quarterly, 2020. október-december, 42-45. o.',
+    publisher: 'Musical Opinion',
+    city: 'London',
+    formattedCitation:
+      'Anthony Hodgson (2020): „Franz Josef Haydn: 25 Symphonies [BBC Broadcasts 1952-1960]”. Musical Opinion Quarterly (Musical Opinion, London), 2020. október-december, 42-45. o.',
+    relevanceSummary:
+      'Végigköveti a 20. század közepi kottakritikai áttörést a romlott 19. századi zenekari szólamoktól a hiteles Haydn-partitúrákig (Helmut Schulz előmunkálatai és H. C. Robbins Landon 12 kötetes Philharmonia / Universal Edition összkiadása), és idézi Eugen Jochum meglátását a 94. „Üstdob-szimfóniáról”: a IV. fináléban a halk dobpergés után felcsattanó, heves üstdobszóló Jochum szerint „az igazi meglepetés a Meglepetés-szimfóniában”, amelyhez a régi kották hiányzó dinamikai jelzése helyett intenzív üstdob-crescendóval adta vissza Haydn drámai szándékát.',
+    laymanSummary:
+      'Izgalmas karmesteri műhelytitkot oszt meg a 94. „Üstdob-szimfóniáról”: Eugen Jochum szerint az igazi meglepetés nem is csak a híres II. tételben, hanem a IV. finálé hirtelen kirobbanó üstdobszólójában rejtőzik, és bemutatja azt is, hogyan állították helyre a 20. századi kutatók Haydn eredeti partitúráit.',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: [
+      'node-classical-surprise-variation',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'friedman-2025',
+    author: 'Jacob Friedman',
+    year: 2025,
+    title:
+      '„Simon P. Keefe: Haydn and Mozart in the Long Nineteenth Century: Parallel and Intersecting Patterns of Reception [recenzió]”.',
+    translatorOrEditionNote:
+      'Music & Letters, 106. évf., 2. sz., 2025, 336-338. o. (recenzált kötet: Cambridge University Press, 2023)',
+    publisher: 'Oxford University Press',
+    city: 'Oxford',
+    formattedCitation:
+      'Jacob Friedman (2025): „Simon P. Keefe: Haydn and Mozart in the Long Nineteenth Century: Parallel and Intersecting Patterns of Reception [recenzió]”. Music & Letters, 106. évf., 2. sz., 2025, 336-338. o., Oxford University Press (recenzált kötet: Cambridge University Press, 2023).',
+    relevanceSummary:
+      'Simon P. Keefe 2023-as cambridge-i monográfiáját méltatva megcáfolja Haydn 19. századi „elhalványulásának” vagy „feledésbe merülésének” régi mítoszát: amellett érvel, hogy a Haydn-befogadás történetét a hosszú 19. században nem megkésett „újjáéledések” (revivals), hanem a Mozart-recepcióval párhuzamosan és azzal összefonódva zajló, folyamatos „megújulások” (renewals) jellemezték.',
+    laymanSummary:
+      'Eloszlat egy régi zenetörténeti tévhitet: Haydn zenéje valójában sosem tűnt el a 19. században, hanem Mozart műveivel párhuzamosan újra és újra friss „megújulásokon” keresztül maradt élő a hangversenytermekben.',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: [
+      'node-classical-surprise-variation',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'proksch-2009',
+    author: 'Bryan Proksch',
+    year: 2009,
+    title: "„Vincent d'Indy as Harbinger of the Haydn Revival”.",
+    translatorOrEditionNote:
+      'Journal of Musicological Research, 28. évf., 2-3. sz., 2009, 162-188. o.',
+    publisher: 'Taylor & Francis / Routledge',
+    city: 'London / Philadelphia',
+    formattedCitation:
+      "Bryan Proksch (2009): „Vincent d'Indy as Harbinger of the Haydn Revival”. Journal of Musicological Research, 28. évf., 2-3. sz., 2009, 162-188. o., Taylor & Francis / Routledge.",
+    relevanceSummary:
+      "Alapvető recepciótörténeti tanulmány arról, hogyan lépett fel Vincent d'Indy (Cours de composition musicale, 1909, valamint az 1909-es bécsi Haydn-centenárium) már évtizedekkel az 1930-as évek német Haydn-reneszánsza előtt a leereszkedő 19. századi „Papa Haydn” és „gyermeki derű” kliséje ellen, tiltakozott a torzító 19. századi kiadói húzások ellen (például a 45. szimfóniából kihúzott 37 ütem miatt), és „valódi átalakulásként” ünnepelte a londoni („angol”) szimfóniák monotematikus szonátaszerkesztését, szerves lassú bevezetéseit, táguló hangszerelését és a kódák előtti hirtelen, csintalan megszakításait. Rámutat arra is, hogy Arnold Schönberg tervezett hangszereléstankönyve példáinak 12%-át Haydntól vette, és aszimmetrikus frázisszerkesztése révén közvetlenül Beethoven szimfonikus építészetéhez kötötte.",
+    laymanSummary:
+      "Bemutatja, hogyan cáfolta meg Vincent d'Indy már 1909-ben a kedélyes „Papa Haydn” leegyszerűsítő képét: megmutatta, milyen merész, csintalan meglepetésekkel és modern szerkesztéssel újították meg Haydn londoni szimfóniái a szimfonikus zenét, egészen Beethovenig és Arnold Schönbergig hatva.",
+    relatedWorkIds: ['haydn-sym94', 'beethoven-sym7'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-classical-surprise-variation',
+      'node-sonata-slow-intro',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -602,7 +727,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Mielőtt a gyors főrész elindulna, Beethoven egy hatalmas, ünnepélyes előcsarnokon vezet végig bennünket, ahol már elrejti azoknak a hangszíneknek és hangnemeknek a magvait, amelyek később teljes pompájukban térnek vissza.',
     relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
     relatedSectionIds: ['sym7-mvt1', 'haydn94-mvt1'],
-    citationIds: ['rosen-1977', 'repp-1990', 'landon-1976'],
+    citationIds: ['rosen-1977', 'repp-1990', 'landon-1976', 'proksch-2009'],
   },
   {
     id: 'node-arch-form-bartok',
@@ -642,6 +767,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kroo-1980',
       'merrick-2011',
       'dubrovay-mma-wiki',
+      'solymosi-tari-2015',
     ],
   },
   {
@@ -742,7 +868,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'haydn94-mvt3',
       'haydn94-mvt4',
     ],
-    citationIds: ['harnoncourt-1989', 'rosen-1977', 'repp-1990', 'adorno-1960'],
+    citationIds: [
+      'harnoncourt-1989',
+      'rosen-1977',
+      'repp-1990',
+      'adorno-1960',
+      'hodgson-2020',
+    ],
   },
   {
     id: 'node-late-romantic-polyphony-adagietto',
@@ -842,6 +974,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kroo-1980',
       'merrick-2011',
       'dubrovay-mma-wiki',
+      'solymosi-tari-2015',
     ],
   },
   {
@@ -869,7 +1002,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'haydn94-mvt1',
       'haydn94-mvt4',
     ],
-    citationIds: ['rosen-1977', 'hamburger-1986', 'frisch-2003', 'landon-1976'],
+    citationIds: [
+      'rosen-1977',
+      'hamburger-1986',
+      'frisch-2003',
+      'landon-1976',
+      'friedman-2025',
+      'proksch-2009',
+    ],
   },
   {
     id: 'node-fugue-architecture',
@@ -969,7 +1109,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'tosca-elucevan-full',
       'dubrovay-fellini-full',
     ],
-    citationIds: ['williams-2003', 'hamburger-1986', 'adorno-1960', 'lendvai-1955'],
+    citationIds: [
+      'williams-2003',
+      'hamburger-1986',
+      'adorno-1960',
+      'lendvai-1955',
+      'solymosi-tari-2015',
+    ],
   },
   {
     id: 'node-hemiola-polyrhythm',
@@ -1061,6 +1207,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kovacs-2013',
       'talbot-2000',
       'allsop-1999',
+      'van-boer-2017',
     ],
   },
   {
@@ -1145,7 +1292,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli-6',
       'vivaldi-spring-3',
     ],
-    citationIds: ['allsop-1999', 'talbot-2000', 'harnoncourt-1989'],
+    citationIds: [
+      'allsop-1999',
+      'talbot-2000',
+      'harnoncourt-1989',
+      'smith-2016',
+      'van-boer-2017',
+    ],
   },
   {
     id: 'node-oratorio-parody-chorale',
@@ -1181,7 +1334,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Haydn úgy játszik a hallgató fülével, mint egy zseniális történetmesélő: elaltatja a figyelmedet egy ártatlan, halk dallammal, majd rácsap az üstdobra, és utána négyszer is egészen új ruhába öltözteti ugyanazt a témát, a gyengéd suttogástól a viharos drámáig.',
     relatedWorkIds: ['haydn-sym94'],
     relatedSectionIds: ['haydn94-mvt2', 'haydn94-mvt3'],
-    citationIds: ['landon-1976', 'rosen-1977'],
+    citationIds: [
+      'landon-1976',
+      'rosen-1977',
+      'hodgson-2020',
+      'friedman-2025',
+      'proksch-2009',
+    ],
   },
 ];
 

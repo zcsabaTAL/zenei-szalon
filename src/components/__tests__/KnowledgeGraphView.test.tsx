@@ -82,8 +82,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(22);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(22);
+    expect(litCards).toHaveLength(28);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(28);
 
     // Turn off layman layer -> all layman callouts disappear
     await user.click(screen.getByTestId('layman-layer-toggle'));
@@ -185,7 +185,38 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(22);
+    expect(litCards).toHaveLength(28);
+
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'solymosi-tari-2015',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'smith-2016',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'van-boer-2017',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'hodgson-2020',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'friedman-2025',
+      ),
+    ).toBeDefined();
+    expect(
+      litCards.find(
+        (card) => card.getAttribute('data-citation-id') === 'proksch-2009',
+      ),
+    ).toBeDefined();
 
     expect(
       litCards.find(
@@ -422,7 +453,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(22);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(28);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')

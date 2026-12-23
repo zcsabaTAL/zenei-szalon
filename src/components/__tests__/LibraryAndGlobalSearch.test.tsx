@@ -119,16 +119,40 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 82 items initially (6 journals + 16 monographs + 49 Wikipedia + 11 IMSLP)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(82);
+    // All 88 items initially (12 journals + 16 monographs + 49 Wikipedia + 11 IMSLP)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(88);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '82 / 82 forrás',
+      '88 / 88 forrás',
     );
 
-    // Shelf: Szakfolyóirat-cikkek (6) with verified DOI / MTA REAL-J links
+    // Shelf: Szakfolyóirat-cikkek (12) with verified DOI / MTA REAL-J / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
     const journalCards = screen.getAllByTestId('library-card');
-    expect(journalCards).toHaveLength(6);
+    expect(journalCards).toHaveLength(12);
+
+    const prokschCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'proksch-2009',
+    )!;
+    expect(
+      within(prokschCard).getByTestId('library-external-link'),
+    ).toHaveAttribute('href', 'https://doi.org/10.1080/01411890902913131');
+
+    const friedmanCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'friedman-2025',
+    )!;
+    expect(
+      within(friedmanCard).getByTestId('library-external-link'),
+    ).toHaveAttribute('href', 'https://doi.org/10.1093/ml/gcaf024');
+
+    const solymosiCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'solymosi-tari-2015',
+    )!;
+    expect(
+      within(solymosiCard).getAllByTestId('library-external-link')[0],
+    ).toHaveAttribute(
+      'href',
+      'https://research.ebsco.com/plink/6b272287-068d-325f-9f53-d3fad506508e',
+    );
 
     const reppCard = journalCards.find(
       (c) => c.getAttribute('data-library-id') === 'repp-1990',

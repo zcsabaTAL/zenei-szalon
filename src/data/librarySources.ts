@@ -57,6 +57,12 @@ const JOURNAL_CITATION_IDS = new Set<string>([
   'loges-2012',
   'zychowicz-2011',
   'stauffer-2024',
+  'solymosi-tari-2015',
+  'smith-2016',
+  'van-boer-2017',
+  'hodgson-2020',
+  'friedman-2025',
+  'proksch-2009',
 ]);
 
 function buildWorldCatUrl(author: string, title: string): string {
@@ -167,6 +173,31 @@ export const CITATION_SOURCE_LINKS: Readonly<
       label: 'Dubrovay László (Magyar Wikipédia)',
       url: 'https://hu.wikipedia.org/wiki/Dubrovay_L%C3%A1szl%C3%B3',
       kind: 'wikipedia-hu',
+    },
+  ],
+  'solymosi-tari-2015': [
+    {
+      label: 'EBSCO / Wikipédia Könyvtár rekord (könyvtári hozzáféréssel)',
+      url: 'https://research.ebsco.com/plink/6b272287-068d-325f-9f53-d3fad506508e',
+      kind: 'archive',
+    },
+    getCitationWorldCatLink('solymosi-tari-2015'),
+  ],
+  'smith-2016': [getCitationWorldCatLink('smith-2016')],
+  'van-boer-2017': [getCitationWorldCatLink('van-boer-2017')],
+  'hodgson-2020': [getCitationWorldCatLink('hodgson-2020')],
+  'friedman-2025': [
+    {
+      label: 'Eredeti cikk (Music & Letters, OUP / DOI)',
+      url: 'https://doi.org/10.1093/ml/gcaf024',
+      kind: 'doi',
+    },
+  ],
+  'proksch-2009': [
+    {
+      label: 'Eredeti cikk (Journal of Musicological Research / DOI)',
+      url: 'https://doi.org/10.1080/01411890902913131',
+      kind: 'doi',
     },
   ],
 };
