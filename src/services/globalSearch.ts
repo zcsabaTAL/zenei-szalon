@@ -212,7 +212,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 3. Concepts (all 36 KNOWLEDGE_NODES)
+  // 3. Concepts (all 39 KNOWLEDGE_NODES)
   const conceptMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;

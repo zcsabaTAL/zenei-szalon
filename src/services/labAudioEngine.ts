@@ -2285,6 +2285,7 @@ class SoundLabAudioEngine {
   ): void {
     const ctx = this.ensureContext();
     if (!ctx) {
+      onZoneChange?.(null);
       return;
     }
 
