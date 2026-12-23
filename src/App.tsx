@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CloudSyncAdapter } from './cloud/cloudService';
 import { CatalogView } from './components/catalog/CatalogView';
 import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
@@ -28,17 +28,56 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
   const [hasOpenedPlayer, setHasOpenedPlayer] = useState(
     () => activeView === 'player',
   );
+  const [isMiniPlayerDismissed, setIsMiniPlayerDismissed] = useState(false);
+  const isInitialMountRef = useRef(true);
 
   useEffect(() => {
     if (activeView === 'player') {
       setHasOpenedPlayer(true);
+      setIsMiniPlayerDismissed(false);
     }
   }, [activeView]);
+
+  useEffect(() => {
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      return;
+    }
+
+    const scrollToTop = () => {
+      if (
+        typeof window !== 'undefined' &&
+        typeof window.scrollTo === 'function'
+      ) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
+      if (typeof document !== 'undefined') {
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+    };
+
+    scrollToTop();
+
+    if (
+      activeView === 'player' &&
+      typeof window !== 'undefined' &&
+      typeof window.requestAnimationFrame === 'function'
+    ) {
+      const rafId = window.requestAnimationFrame(scrollToTop);
+      return () => {
+        window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    return undefined;
+  }, [activeView, selectedWorkId]);
 
   const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
   const isPlayerMounted =
     (hasOpenedPlayer || activeView === 'player') && Boolean(selectedWork);
-  const hasMiniPlayer = isPlayerMounted && activeView !== 'player';
+  const hasMiniPlayer =
+    isPlayerMounted && activeView !== 'player' && !isMiniPlayerDismissed;
 
   return (
     <AppShell hasMiniPlayer={hasMiniPlayer}>
@@ -48,6 +87,8 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
         <PlayerView
           work={selectedWork}
           isVisible={activeView === 'player'}
+          isMiniPlayerDismissed={isMiniPlayerDismissed}
+          onDismissMiniPlayer={() => setIsMiniPlayerDismissed(true)}
           playerControllerFactory={playerControllerFactory}
         />
       )}

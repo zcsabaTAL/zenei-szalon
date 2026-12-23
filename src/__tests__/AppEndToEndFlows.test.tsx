@@ -842,4 +842,105 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       consoleErrorSpy.mockRestore();
     }
   });
+
+  it('Folyamat 8 (Wave 13): nezetvaltaskor gorgetes az oldal tetejere (Catalog, WorkDetailModal, MiniPlayerDock) es a MiniPlayerDock bezarasa/visszaallitasa', async () => {
+    const user = userEvent.setup();
+    const mockYt = createMockYoutubeFactory();
+    const scrollToSpy = vi
+      .spyOn(window, 'scrollTo')
+      .mockImplementation(() => {});
+
+    try {
+      render(<App playerControllerFactory={mockYt.factory} />);
+
+      // 1. Open work from Catalog -> window.scrollTo resets to top
+      scrollToSpy.mockClear();
+      await openWorkFromCatalog(user, 'bach-bwv582');
+      expect(scrollToSpy).toHaveBeenCalledWith({
+        top: 0,
+        left: 0,
+        behavior: 'auto',
+      });
+
+      await vi.waitFor(() => {
+        expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
+      });
+      const ytPlayer = mockYt.getLatestPlayer();
+      await user.click(screen.getByTestId('player-toggle-play-btn'));
+      act(() => {
+        ytPlayer.currentTimeSec = 45;
+        ytPlayer.emitStateChange(1);
+      });
+
+      // 2. Navigate to Catalog -> MiniPlayerDock is visible and salon-main has mini-player padding
+      scrollToSpy.mockClear();
+      await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+      expect(scrollToSpy).toHaveBeenCalledWith({
+        top: 0,
+        left: 0,
+        behavior: 'auto',
+      });
+      expect(screen.getByTestId('mini-player-dock')).toBeInTheDocument();
+      expect(document.querySelector('.salon-main')).toHaveClass(
+        'salon-main--with-mini-player',
+      );
+
+      // 3. Return to PlayerView via MiniPlayerDock -> scrolls back to top
+      scrollToSpy.mockClear();
+      await user.click(screen.getByTestId('mini-player-return-btn'));
+      expect(screen.getByTestId('player-view')).toHaveAttribute(
+        'data-visible',
+        'true',
+      );
+      expect(scrollToSpy).toHaveBeenCalledWith({
+        top: 0,
+        left: 0,
+        behavior: 'auto',
+      });
+
+      // 4. Switch to Library -> MiniPlayerDock appears, then Dismiss pauses YT and hides dock + padding
+      await user.click(screen.getByTestId('nav-library'));
+      const miniDock = screen.getByTestId('mini-player-dock');
+      expect(miniDock).toBeInTheDocument();
+      expect(ytPlayer.playerState).toBe(1);
+
+      const dismissBtn = within(miniDock).getByTestId(
+        'mini-player-dismiss-btn',
+      );
+      await user.click(dismissBtn);
+
+      expect(screen.queryByTestId('mini-player-dock')).not.toBeInTheDocument();
+      expect(document.querySelector('.salon-main')).not.toHaveClass(
+        'salon-main--with-mini-player',
+      );
+      expect(ytPlayer.playerState).toBe(2);
+
+      // 5. Open a work via WorkDetailModal -> scrolls to top and resets dismissed state
+      await user.click(screen.getByTestId('nav-catalog'));
+      const bartokCard = getWorkCard('bartok-sz106');
+      await user.click(
+        within(bartokCard).getByTestId('work-card-details-toggle'),
+      );
+      scrollToSpy.mockClear();
+      await user.click(screen.getByTestId('work-detail-modal-open-btn'));
+      expect(screen.getByTestId('player-view')).toHaveAttribute(
+        'data-visible',
+        'true',
+      );
+      expect(scrollToSpy).toHaveBeenCalledWith({
+        top: 0,
+        left: 0,
+        behavior: 'auto',
+      });
+
+      // Leaving Hallgatóterem again cleanly restores the MiniPlayerDock
+      await user.click(screen.getByTestId('nav-knowledge-graph'));
+      expect(screen.getByTestId('mini-player-dock')).toBeInTheDocument();
+      expect(document.querySelector('.salon-main')).toHaveClass(
+        'salon-main--with-mini-player',
+      );
+    } finally {
+      scrollToSpy.mockRestore();
+    }
+  });
 });

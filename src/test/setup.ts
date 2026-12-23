@@ -55,6 +55,14 @@ function ensureWorkingLocalStorage(): void {
 
 ensureWorkingLocalStorage();
 
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'scrollTo', {
+    value: () => {},
+    configurable: true,
+    writable: true,
+  });
+}
+
 afterEach(() => {
   cleanup();
 });

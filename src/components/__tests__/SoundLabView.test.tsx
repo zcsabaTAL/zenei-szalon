@@ -535,4 +535,156 @@ describe('Wave 7-11: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     });
     expect(ytPlayer.playerState).toBe(2);
   });
+
+  it('Wave 13: Bach Katedrális-építő 2.0 orgonaregiszterek, presetek, akusztikus tér, Picardiai C-dúr zárlat és élő gótikus SVG rétegek', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    const playSpy = vi.spyOn(labAudioEngine, 'playPassacagliaLayers');
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      await user.click(screen.getByTestId('nav-lab'));
+
+      // Gothic Cathedral SVG initial layer states (bass + counter active; harmony + fugue inactive)
+      expect(screen.getByTestId('bach-cathedral-svg')).toBeInTheDocument();
+      expect(screen.getByTestId('bach-arch-bass')).toHaveAttribute(
+        'data-layer-active',
+        'true',
+      );
+      expect(screen.getByTestId('bach-arch-counter')).toHaveAttribute(
+        'data-layer-active',
+        'true',
+      );
+      expect(screen.getByTestId('bach-arch-harmony')).toHaveAttribute(
+        'data-layer-active',
+        'false',
+      );
+      expect(screen.getByTestId('bach-arch-fugue')).toHaveAttribute(
+        'data-layer-active',
+        'false',
+      );
+
+      // Activate harmony and fugue -> Cathedral columns, rose window and twin spires light up
+      await user.click(screen.getByTestId('bach-layer-toggle-harmony'));
+      await user.click(screen.getByTestId('bach-layer-toggle-fugue'));
+      expect(screen.getByTestId('bach-arch-harmony')).toHaveAttribute(
+        'data-layer-active',
+        'true',
+      );
+      expect(screen.getByTestId('bach-arch-fugue')).toHaveAttribute(
+        'data-layer-active',
+        'true',
+      );
+
+      // Organ stops console: toggle 8' Trombita on and verify pipe rank SVG attribute
+      const stopsConsole = screen.getByTestId('bach-organ-stops');
+      expect(stopsConsole).toBeInTheDocument();
+      expect(screen.getByTestId('bach-stop-trumpet8')).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+      expect(screen.getByTestId('bach-pipe-rank-trumpet8')).toHaveAttribute(
+        'data-stop-active',
+        'false',
+      );
+
+      await user.click(screen.getByTestId('bach-stop-trumpet8'));
+      expect(screen.getByTestId('bach-stop-trumpet8')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-pipe-rank-trumpet8')).toHaveAttribute(
+        'data-stop-active',
+        'true',
+      );
+
+      // Presets: Kamarafuvola -> 2 stops in chapel, then Dóm Tutti -> all 6 stops in cathedral
+      await user.click(screen.getByTestId('bach-preset-chamber'));
+      expect(screen.getByTestId('bach-stop-subbass16')).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+      expect(screen.getByTestId('bach-stop-principal8')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-stop-flute4')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-space-chapel')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+
+      await user.click(screen.getByTestId('bach-preset-tutti'));
+      expect(screen.getByTestId('bach-stop-subbass16')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-stop-nazard223')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-stop-mixture')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-stop-trumpet8')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(screen.getByTestId('bach-space-cathedral')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+
+      // Variation selector + Picardy cadence toggle -> sunlit glow activates
+      await user.click(screen.getByTestId('bach-variation-virtuoso'));
+      expect(screen.getByTestId('bach-variation-virtuoso')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+
+      expect(screen.getByTestId('bach-picardy-glow')).toHaveAttribute(
+        'data-active',
+        'false',
+      );
+      const cadenceBtn = screen.getByTestId('bach-cadence-toggle');
+      expect(cadenceBtn).toHaveTextContent('c-moll zárlat');
+      await user.click(cadenceBtn);
+      expect(cadenceBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(cadenceBtn).toHaveTextContent('Nápolyi szext + Picardiai C-dúr!');
+      expect(screen.getByTestId('bach-picardy-glow')).toHaveAttribute(
+        'data-active',
+        'true',
+      );
+
+      // Play passes all upgraded options into labAudioEngine
+      await user.click(screen.getByTestId('bach-layers-play-btn'));
+      expect(playSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          space: 'cathedral',
+          variation: 'virtuoso',
+          cadence: 'picardy',
+          stops: expect.arrayContaining([
+            'subbass16',
+            'principal8',
+            'flute4',
+            'nazard223',
+            'mixture',
+            'trumpet8',
+          ]),
+        }),
+      );
+
+      await user.click(screen.getByTestId('bach-layers-stop-btn'));
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      playSpy.mockRestore();
+      consoleErrorSpy.mockRestore();
+    }
+  });
 });

@@ -14,6 +14,7 @@ import {
   Network,
   Pause,
   Play,
+  X,
 } from 'lucide-react';
 import { getWorkExternalSources } from '../../data/librarySources';
 import {
@@ -196,12 +197,16 @@ function PlayerVisualShowcase({
 export interface PlayerViewProps {
   readonly work: MusicalWork;
   readonly isVisible?: boolean;
+  readonly isMiniPlayerDismissed?: boolean;
+  readonly onDismissMiniPlayer?: () => void;
   readonly playerControllerFactory?: PlayerControllerFactory;
 }
 
 export function PlayerView({
   work,
   isVisible = true,
+  isMiniPlayerDismissed = false,
+  onDismissMiniPlayer,
   playerControllerFactory,
 }: PlayerViewProps) {
   const {
@@ -249,6 +254,7 @@ export function PlayerView({
     stageContainerRef,
     resumeCandidate,
     structureSyncMessage,
+    pause,
     togglePlay,
     seekTo,
     seekToSection,
@@ -299,6 +305,18 @@ export function PlayerView({
       setActiveTab(targetTab.id);
       tabRefs.current[nextIndex]?.focus();
     }
+  };
+
+  const handleReturnFromMiniPlayer = () => {
+    openWorkInPlayer(work.id);
+    requestAnimationFrame(() => {
+      backToCatalogBtnRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const handleDismissMiniPlayer = () => {
+    pause();
+    onDismissMiniPlayer?.();
   };
 
   return (
@@ -675,31 +693,42 @@ export function PlayerView({
         )}
       </section>
 
-      {!isVisible && (
+      {!isVisible && !isMiniPlayerDismissed && (
         <aside
           data-testid="mini-player-dock"
           className="mini-player-dock"
           aria-label="Háttérben futó lejátszó"
         >
           <div className="mini-player-dock__inner">
-            <div className="mini-player-dock__identity">
+            <button
+              type="button"
+              className="mini-player-dock__identity"
+              onClick={handleReturnFromMiniPlayer}
+              aria-label={`Vissza a Hallgatóterembe: ${miniPlayerTitle}`}
+            >
               {composer && (
                 <PortraitAvatar
                   name={composer.fullName}
                   portrait={composer.portrait}
                   size="sm"
+                  className="mini-player-dock__avatar"
                 />
               )}
-              <div className="mini-player-dock__meta">
-                <div className="mini-player-dock__title-row">
+              <span className="mini-player-dock__meta">
+                <span className="mini-player-dock__title-row">
                   <strong className="mini-player-dock__work">
                     {miniPlayerTitle}
                   </strong>
-                  <span className="mini-player-dock__performer">
-                    {activeRecording.performerSummary}
-                  </span>
-                </div>
-                <div className="mini-player-dock__status-row">
+                </span>
+                <span className="mini-player-dock__status-row">
+                  <span
+                    className={`mini-player-dock__status-dot${
+                      snapshot.isPlaying
+                        ? ' mini-player-dock__status-dot--playing'
+                        : ' mini-player-dock__status-dot--paused'
+                    }`}
+                    aria-hidden="true"
+                  />
                   <span
                     className={`mini-player-dock__status-badge${
                       snapshot.isPlaying
@@ -708,6 +737,9 @@ export function PlayerView({
                     }`}
                   >
                     {snapshot.isPlaying ? 'Most szól' : 'Szüneteltetve'}
+                  </span>
+                  <span className="mini-player-dock__performer">
+                    {activeRecording.performerSummary}
                   </span>
                   {miniPlayerSectionTitle && (
                     <span className="mini-player-dock__section">
@@ -718,26 +750,34 @@ export function PlayerView({
                     {formatTime(snapshot.currentTimeSec, { padMinutes: true })}{' '}
                     / {formatTime(effectiveDurationSec, { padMinutes: true })}
                   </span>
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+            </button>
 
             <div className="mini-player-dock__actions">
               <button
                 type="button"
                 data-testid="mini-player-toggle-btn"
                 className="salon-btn mini-player-dock__toggle-btn"
+                aria-label={
+                  snapshot.isPlaying
+                    ? 'Lejátszás szüneteltetése'
+                    : 'Lejátszás indítása'
+                }
+                title={snapshot.isPlaying ? 'Szünet' : 'Lejátszás'}
                 onClick={togglePlay}
               >
                 {snapshot.isPlaying ? (
                   <>
                     <Pause size={16} aria-hidden="true" />
-                    <span>Szünet</span>
+                    <span className="mini-player-dock__btn-label">Szünet</span>
                   </>
                 ) : (
                   <>
                     <Play size={16} aria-hidden="true" />
-                    <span>Lejátszás</span>
+                    <span className="mini-player-dock__btn-label">
+                      Lejátszás
+                    </span>
                   </>
                 )}
               </button>
@@ -746,15 +786,25 @@ export function PlayerView({
                 type="button"
                 data-testid="mini-player-return-btn"
                 className="salon-btn salon-btn--primary mini-player-dock__return-btn"
-                onClick={() => {
-                  openWorkInPlayer(work.id);
-                  requestAnimationFrame(() => {
-                    backToCatalogBtnRef.current?.focus();
-                  });
-                }}
+                aria-label="Vissza a Hallgatóterembe"
+                title="Vissza a Hallgatóterembe"
+                onClick={handleReturnFromMiniPlayer}
               >
                 <Headphones size={16} aria-hidden="true" />
-                <span>Vissza a Hallgatóterembe</span>
+                <span className="mini-player-dock__btn-label">
+                  Vissza a Hallgatóterembe
+                </span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="mini-player-dismiss-btn"
+                className="salon-btn mini-player-dock__dismiss-btn"
+                aria-label="Lejátszósáv bezárása"
+                title="Lejátszósáv bezárása"
+                onClick={handleDismissMiniPlayer}
+              >
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
           </div>

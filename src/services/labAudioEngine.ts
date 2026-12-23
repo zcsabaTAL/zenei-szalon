@@ -1,8 +1,28 @@
 export type PassacagliaLayerId = 'bass' | 'counter' | 'harmony' | 'fugue';
 
+export type OrganStopId =
+  | 'subbass16'
+  | 'principal8'
+  | 'flute4'
+  | 'nazard223'
+  | 'mixture'
+  | 'trumpet8';
+
+export type CathedralSpaceId = 'chapel' | 'salon' | 'cathedral';
+
+export type PassacagliaVariationId = 'foundation' | 'flowing' | 'virtuoso';
+
+export type PassacagliaCadenceId = 'minor' | 'picardy';
+
 export interface PassacagliaPlayOptions {
   readonly layers: readonly PassacagliaLayerId[];
   readonly strettoOffsetBeats: 1 | 2 | 4;
+  readonly stops?: readonly OrganStopId[];
+  readonly space?: CathedralSpaceId;
+  readonly variation?: PassacagliaVariationId;
+  readonly cadence?: PassacagliaCadenceId;
+  readonly tempoBpm?: number;
+  readonly onStepChange?: (stepIndex: number | null) => void;
 }
 
 export type LisztCharacterId = 'stormy' | 'lyrical' | 'triumphant';
@@ -26,10 +46,54 @@ type WindowWithWebkitAudio = Window & {
   webkitAudioContext?: typeof AudioContext;
 };
 
-interface ScheduledVoice {
-  readonly osc: OscillatorNode;
-  readonly gain: GainNode;
+interface ScheduledSource {
+  readonly source: AudioScheduledSourceNode;
+  readonly gain?: GainNode;
 }
+
+interface MasterAudioBus {
+  readonly dryInput: GainNode;
+  readonly reverbSends: Partial<Record<CathedralSpaceId, GainNode>>;
+}
+
+interface SpaceAcousticProfile {
+  readonly durationSec: number;
+  readonly decayRate: number;
+  readonly dampingHz: number;
+  readonly wetReturnGain: number;
+  readonly defaultMix: number;
+}
+
+const SPACE_PROFILES: Readonly<Record<CathedralSpaceId, SpaceAcousticProfile>> =
+  {
+    chapel: {
+      durationSec: 1.1,
+      decayRate: 4.2,
+      dampingHz: 4600,
+      wetReturnGain: 0.42,
+      defaultMix: 0.28,
+    },
+    salon: {
+      durationSec: 1.85,
+      decayRate: 3.1,
+      dampingHz: 4000,
+      wetReturnGain: 0.5,
+      defaultMix: 0.36,
+    },
+    cathedral: {
+      durationSec: 3.4,
+      decayRate: 2.15,
+      dampingHz: 3200,
+      wetReturnGain: 0.62,
+      defaultMix: 0.52,
+    },
+  };
+
+const DEFAULT_ORGAN_STOPS: readonly OrganStopId[] = [
+  'subbass16',
+  'principal8',
+  'flute4',
+];
 
 // Bach BWV 582 C minor 8-note passacaglia ostinato (C3 - G2 - C3 - D3 - Eb3 - F3 - G2 - C3)
 const BACH_OSTINATO_HZ: readonly number[] = [
@@ -41,6 +105,28 @@ const BACH_COUNTER_HZ: readonly number[] = [
   392.0, 349.23, 311.13, 293.66, 311.13, 349.23, 392.0, 523.25,
 ];
 
+// Running eighth-note passing tones between counter-melody beats (flowing variation)
+const BACH_FLOWING_PASSING_HZ: readonly number[] = [
+  369.99, 329.63, 293.66, 311.13, 349.23, 392.0, 466.16, 493.88,
+];
+
+// Virtuoso sixteenth-note baroque figuration cells per ostinato beat
+const BACH_VIRTUOSO_FIGURES_HZ: readonly (readonly [
+  number,
+  number,
+  number,
+  number,
+])[] = [
+  [392.0, 466.16, 523.25, 392.0],
+  [349.23, 392.0, 493.88, 392.0],
+  [311.13, 392.0, 523.25, 392.0],
+  [293.66, 349.23, 493.88, 349.23],
+  [311.13, 392.0, 523.25, 622.25],
+  [349.23, 415.3, 523.25, 415.3],
+  [392.0, 493.88, 587.33, 493.88],
+  [523.25, 622.25, 587.33, 523.25],
+];
+
 // Warm chordal harmony voice
 const BACH_HARMONY_HZ: readonly number[] = [
   261.63, 246.94, 261.63, 293.66, 311.13, 261.63, 246.94, 261.63,
@@ -49,6 +135,22 @@ const BACH_HARMONY_HZ: readonly number[] = [
 // Fugue answer transposed a fifth higher (G minor)
 const BACH_FUGUE_ANSWER_HZ: readonly number[] = [
   392.0, 293.66, 392.0, 440.0, 466.16, 523.25, 293.66, 392.0,
+];
+
+// Third stretto entry an octave above the bass (C4)
+const BACH_FUGUE_THIRD_HZ: readonly number[] = [
+  261.63, 196.0, 261.63, 293.66, 311.13, 349.23, 196.0, 261.63,
+];
+
+// Cadence voicings for BWV 582
+const BACH_MINOR_CADENCE_HZ: readonly number[] = [
+  65.41, 130.81, 196.0, 311.13, 392.0, 523.25,
+];
+const BACH_NEAPOLITAN_6TH_HZ: readonly number[] = [
+  87.31, 138.59, 207.65, 349.23, 415.3,
+];
+const BACH_PICARDY_MAJOR_HZ: readonly number[] = [
+  65.41, 130.81, 196.0, 261.63, 329.63, 392.0, 523.25,
 ];
 
 // Mahler V. Adagietto opening F major string melody arch
@@ -67,10 +169,103 @@ const BARTOK_PILLAR_B_HZ: readonly number[] = [
 ];
 const BARTOK_CENTER_C_HZ = 554.37; // C#5 / tritone pole shimmer
 
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+function setParamValue(
+  param: AudioParam | undefined,
+  value: number,
+  time: number,
+): void {
+  if (!param) {
+    return;
+  }
+  if (typeof param.setValueAtTime === 'function') {
+    param.setValueAtTime(value, time);
+  } else {
+    param.value = value;
+  }
+}
+
+function createHallImpulseResponse(
+  ctx: AudioContext,
+  durationSec: number,
+  decayRate: number,
+  dampingHz: number,
+): AudioBuffer | null {
+  if (typeof ctx.createBuffer !== 'function') {
+    return null;
+  }
+  try {
+    const sampleRate = clamp(ctx.sampleRate || 44100, 8000, 96000);
+    const length = Math.max(64, Math.floor(sampleRate * durationSec));
+    const buffer = ctx.createBuffer(2, length, sampleRate);
+
+    // Deterministic stereo early-reflection taps (in seconds, amplitude, stereo bias)
+    const earlyTaps: readonly {
+      readonly delaySec: number;
+      readonly gain: number;
+      readonly leftBias: number;
+    }[] = [
+      { delaySec: 0.014, gain: 0.48, leftBias: 0.65 },
+      { delaySec: 0.023, gain: 0.42, leftBias: 0.35 },
+      { delaySec: 0.034, gain: 0.34, leftBias: 0.62 },
+      { delaySec: 0.047, gain: 0.28, leftBias: 0.38 },
+      { delaySec: 0.061, gain: 0.22, leftBias: 0.58 },
+      { delaySec: 0.076, gain: 0.17, leftBias: 0.42 },
+    ];
+
+    const baseAlpha = clamp((2 * Math.PI * dampingHz) / sampleRate, 0.04, 0.82);
+
+    for (let ch = 0; ch < 2; ch += 1) {
+      const channel = buffer.getChannelData(ch);
+      // Simple deterministic LCG per channel for warm decorrelated stereo diffusion
+      let seed = ch === 0 ? 0x1a2b3c4d : 0x5e6f7a8b;
+      let lpState = 0;
+      let lpState2 = 0;
+
+      for (let i = 0; i < length; i += 1) {
+        const progress = i / length;
+        const envelope = Math.exp(-decayRate * progress);
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        const white = (seed / 0xffffffff) * 2 - 1;
+
+        // Progressive high-frequency air absorption over the reverb tail
+        const dynamicAlpha = baseAlpha * (1 - 0.62 * progress);
+        lpState += dynamicAlpha * (white - lpState);
+        lpState2 += dynamicAlpha * 0.75 * (lpState - lpState2);
+
+        // Smooth fade-in over first 10ms so diffuse tail never clicks
+        const fadeIn = i < sampleRate * 0.01 ? i / (sampleRate * 0.01) : 1;
+        channel[i] = lpState2 * envelope * fadeIn * 0.52;
+      }
+
+      for (const tap of earlyTaps) {
+        const tapIdx = Math.floor(tap.delaySec * sampleRate);
+        if (tapIdx > 0 && tapIdx < length - 2) {
+          const chGain = ch === 0 ? tap.leftBias : 1 - tap.leftBias;
+          const amp = tap.gain * chGain * 0.55;
+          channel[tapIdx] = (channel[tapIdx] ?? 0) + amp;
+          channel[tapIdx + 1] = (channel[tapIdx + 1] ?? 0) + amp * 0.45;
+        }
+      }
+    }
+
+    return buffer;
+  } catch {
+    return null;
+  }
+}
+
 class SoundLabAudioEngine {
   private ctx: AudioContext | null = null;
+  private busCtx: AudioContext | null = null;
+  private masterBus: MasterAudioBus | null = null;
+  private noiseBufferCtx: AudioContext | null = null;
+  private sharedNoiseBuffer: AudioBuffer | null = null;
   private muted = false;
-  private readonly activeVoices = new Set<ScheduledVoice>();
+  private readonly activeSources = new Set<ScheduledSource>();
   private readonly activeTimers = new Set<ReturnType<typeof setTimeout>>();
 
   private getAudioContextConstructor(): typeof AudioContext | null {
@@ -96,12 +291,262 @@ class SoundLabAudioEngine {
         return null;
       }
     }
-    if (this.ctx.state === 'suspended' && typeof this.ctx.resume === 'function') {
+    if (
+      this.ctx.state === 'suspended' &&
+      typeof this.ctx.resume === 'function'
+    ) {
       void this.ctx.resume().catch(() => {
         // Ignore browser autoplay resume rejection when triggered outside gesture.
       });
     }
     return this.ctx;
+  }
+
+  private ensureMasterBus(ctx: AudioContext): MasterAudioBus | null {
+    if (this.masterBus && this.busCtx === ctx) {
+      return this.masterBus;
+    }
+
+    try {
+      const dryInput = ctx.createGain();
+      dryInput.gain.value = 1;
+
+      const masterOut = ctx.createGain();
+      masterOut.gain.value = 0.92;
+      masterOut.connect(ctx.destination);
+
+      let glueTarget: AudioNode = masterOut;
+
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const airLowpass = ctx.createBiquadFilter();
+        airLowpass.type = 'lowpass';
+        setParamValue(airLowpass.frequency, 8800, ctx.currentTime);
+        setParamValue(airLowpass.Q, 0.65, ctx.currentTime);
+        airLowpass.connect(masterOut);
+
+        const warmLowShelf = ctx.createBiquadFilter();
+        warmLowShelf.type = 'lowshelf';
+        setParamValue(warmLowShelf.frequency, 160, ctx.currentTime);
+        setParamValue(warmLowShelf.gain, 2.2, ctx.currentTime);
+        warmLowShelf.connect(airLowpass);
+
+        glueTarget = warmLowShelf;
+      }
+
+      if (typeof ctx.createDynamicsCompressor === 'function') {
+        const compressor = ctx.createDynamicsCompressor();
+        setParamValue(compressor.threshold, -14, ctx.currentTime);
+        setParamValue(compressor.knee, 18, ctx.currentTime);
+        setParamValue(compressor.ratio, 4, ctx.currentTime);
+        setParamValue(compressor.attack, 0.006, ctx.currentTime);
+        setParamValue(compressor.release, 0.16, ctx.currentTime);
+        compressor.connect(glueTarget);
+        glueTarget = compressor;
+      }
+
+      dryInput.connect(glueTarget);
+
+      const reverbSends: Partial<Record<CathedralSpaceId, GainNode>> = {};
+      if (
+        typeof ctx.createConvolver === 'function' &&
+        typeof ctx.createBuffer === 'function'
+      ) {
+        const spaces: readonly CathedralSpaceId[] = [
+          'chapel',
+          'salon',
+          'cathedral',
+        ];
+        for (const spaceId of spaces) {
+          const profile = SPACE_PROFILES[spaceId];
+          const ir = createHallImpulseResponse(
+            ctx,
+            profile.durationSec,
+            profile.decayRate,
+            profile.dampingHz,
+          );
+          if (!ir) {
+            continue;
+          }
+          const sendGain = ctx.createGain();
+          sendGain.gain.value = 1;
+          const convolver = ctx.createConvolver();
+          convolver.buffer = ir;
+          const wetReturn = ctx.createGain();
+          wetReturn.gain.value = profile.wetReturnGain;
+
+          sendGain.connect(convolver);
+          convolver.connect(wetReturn);
+          wetReturn.connect(glueTarget);
+          reverbSends[spaceId] = sendGain;
+        }
+      }
+
+      this.busCtx = ctx;
+      this.masterBus = { dryInput, reverbSends };
+      return this.masterBus;
+    } catch {
+      return null;
+    }
+  }
+
+  private getNoiseBuffer(ctx: AudioContext): AudioBuffer | null {
+    if (this.sharedNoiseBuffer && this.noiseBufferCtx === ctx) {
+      return this.sharedNoiseBuffer;
+    }
+    if (typeof ctx.createBuffer !== 'function') {
+      return null;
+    }
+    try {
+      const sampleRate = clamp(ctx.sampleRate || 44100, 8000, 96000);
+      const length = Math.max(64, Math.floor(sampleRate * 0.25));
+      const buffer = ctx.createBuffer(1, length, sampleRate);
+      const channel = buffer.getChannelData(0);
+      let seed = 0x2468ace1;
+      for (let i = 0; i < length; i += 1) {
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        channel[i] = (seed / 0xffffffff) * 2 - 1;
+      }
+      this.noiseBufferCtx = ctx;
+      this.sharedNoiseBuffer = buffer;
+      return buffer;
+    } catch {
+      return null;
+    }
+  }
+
+  private registerSource(
+    source: AudioScheduledSourceNode,
+    gain?: GainNode,
+  ): void {
+    const entry: ScheduledSource = { source, gain };
+    this.activeSources.add(entry);
+    source.onended = () => {
+      this.activeSources.delete(entry);
+    };
+  }
+
+  private scheduleTimer(delayMs: number, fn: () => void): void {
+    const timer = setTimeout(() => {
+      this.activeTimers.delete(timer);
+      fn();
+    }, Math.max(0, Math.round(delayMs)));
+    this.activeTimers.add(timer);
+  }
+
+  private routeOutput(
+    ctx: AudioContext,
+    node: AudioNode,
+    options?: {
+      readonly startAt?: number;
+      readonly pan?: number;
+      readonly space?: CathedralSpaceId;
+      readonly reverbMix?: number;
+    },
+  ): void {
+    let tailNode: AudioNode = node;
+    const startAt = options?.startAt ?? ctx.currentTime;
+
+    if (
+      typeof options?.pan === 'number' &&
+      typeof ctx.createStereoPanner === 'function'
+    ) {
+      try {
+        const panner = ctx.createStereoPanner();
+        setParamValue(panner.pan, clamp(options.pan, -1, 1), startAt);
+        tailNode.connect(panner);
+        tailNode = panner;
+      } catch {
+        // Ignore stereo panner failure on partial mocks.
+      }
+    }
+
+    const bus = this.ensureMasterBus(ctx);
+    if (!bus) {
+      tailNode.connect(ctx.destination);
+      return;
+    }
+
+    tailNode.connect(bus.dryInput);
+
+    const space = options?.space ?? 'salon';
+    const reverbMix = options?.reverbMix ?? SPACE_PROFILES[space].defaultMix;
+    const reverbSend = bus.reverbSends[space];
+    if (reverbSend && reverbMix > 0.001) {
+      try {
+        const send = ctx.createGain();
+        setParamValue(send.gain, clamp(reverbMix, 0, 1), startAt);
+        tailNode.connect(send);
+        send.connect(reverbSend);
+      } catch {
+        // Ignore send routing failure on partial mocks.
+      }
+    }
+  }
+
+  private scheduleNoiseTransient(
+    ctx: AudioContext,
+    options: {
+      readonly startAt: number;
+      readonly durationSec: number;
+      readonly peakGain: number;
+      readonly filterType: BiquadFilterType;
+      readonly filterFreqHz: number;
+      readonly filterQ?: number;
+      readonly space?: CathedralSpaceId;
+      readonly reverbMix?: number;
+      readonly pan?: number;
+    },
+  ): void {
+    if (
+      typeof ctx.createBufferSource !== 'function' ||
+      typeof ctx.createBiquadFilter !== 'function'
+    ) {
+      return;
+    }
+    const noiseBuffer = this.getNoiseBuffer(ctx);
+    if (!noiseBuffer) {
+      return;
+    }
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = options.filterType;
+      setParamValue(
+        filter.frequency,
+        clamp(options.filterFreqHz, 80, 12000),
+        options.startAt,
+      );
+      if (typeof options.filterQ === 'number') {
+        setParamValue(filter.Q, options.filterQ, options.startAt);
+      }
+
+      const gain = ctx.createGain();
+      const peak = Math.max(0.0008, options.peakGain);
+      const dur = Math.max(0.008, options.durationSec);
+      gain.gain.setValueAtTime(0.0001, options.startAt);
+      gain.gain.linearRampToValueAtTime(
+        peak,
+        options.startAt + Math.min(0.004, dur * 0.25),
+      );
+      gain.gain.exponentialRampToValueAtTime(0.0001, options.startAt + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      this.routeOutput(ctx, gain, {
+        startAt: options.startAt,
+        pan: options.pan,
+        space: options.space ?? 'salon',
+        reverbMix: options.reverbMix ?? 0.16,
+      });
+
+      this.registerSource(src, gain);
+      src.start(options.startAt);
+      src.stop(options.startAt + dur + 0.015);
+    } catch {
+      // Gracefully ignore noise-transient failure in minimal mocks.
+    }
   }
 
   isMuted(): boolean {
@@ -122,16 +567,22 @@ class SoundLabAudioEngine {
     this.activeTimers.clear();
 
     const now = this.ctx?.currentTime ?? 0;
-    for (const voice of this.activeVoices) {
+    for (const entry of this.activeSources) {
       try {
-        voice.gain.gain.cancelScheduledValues(now);
-        voice.gain.gain.setTargetAtTime(0.0001, now, 0.015);
-        voice.osc.stop(now + 0.06);
+        if (entry.gain) {
+          entry.gain.gain.cancelScheduledValues(now);
+          if (typeof entry.gain.gain.setTargetAtTime === 'function') {
+            entry.gain.gain.setTargetAtTime(0.0001, now, 0.015);
+          } else {
+            entry.gain.gain.setValueAtTime(0.0001, now);
+          }
+        }
+        entry.source.stop(now + 0.055);
       } catch {
-        // Ignore already stopped oscillators.
+        // Ignore already stopped sources.
       }
     }
-    this.activeVoices.clear();
+    this.activeSources.clear();
   }
 
   private scheduleTone(
@@ -144,7 +595,10 @@ class SoundLabAudioEngine {
       readonly wave: OscillatorType;
       readonly attackSec?: number;
       readonly releaseSec?: number;
+      readonly detuneCents?: number;
       readonly pan?: number;
+      readonly space?: CathedralSpaceId;
+      readonly reverbMix?: number;
     },
   ): void {
     try {
@@ -152,9 +606,15 @@ class SoundLabAudioEngine {
       const gain = ctx.createGain();
 
       osc.type = options.wave;
-      osc.frequency.setValueAtTime(options.freqHz, options.startAt);
+      setParamValue(osc.frequency, options.freqHz, options.startAt);
+      if (typeof options.detuneCents === 'number' && osc.detune) {
+        setParamValue(osc.detune, options.detuneCents, options.startAt);
+      }
 
-      const attack = Math.min(options.attackSec ?? 0.03, options.durationSec * 0.4);
+      const attack = Math.min(
+        options.attackSec ?? 0.03,
+        options.durationSec * 0.4,
+      );
       const release = Math.min(
         options.releaseSec ?? 0.08,
         options.durationSec * 0.5,
@@ -176,62 +636,19 @@ class SoundLabAudioEngine {
       );
 
       osc.connect(gain);
+      this.routeOutput(ctx, gain, {
+        startAt: options.startAt,
+        pan: options.pan,
+        space: options.space ?? 'salon',
+        reverbMix: options.reverbMix ?? 0.24,
+      });
 
-      if (
-        typeof options.pan === 'number' &&
-        typeof ctx.createStereoPanner === 'function'
-      ) {
-        const panner = ctx.createStereoPanner();
-        panner.pan.setValueAtTime(
-          Math.max(-1, Math.min(1, options.pan)),
-          options.startAt,
-        );
-        gain.connect(panner);
-        panner.connect(ctx.destination);
-      } else {
-        gain.connect(ctx.destination);
-      }
-
-      const voice: ScheduledVoice = { osc, gain };
-      this.activeVoices.add(voice);
-
-      osc.onended = () => {
-        this.activeVoices.delete(voice);
-      };
-
+      this.registerSource(osc, gain);
       osc.start(options.startAt);
       osc.stop(options.startAt + options.durationSec + 0.02);
     } catch {
       // Gracefully ignore partial Web Audio implementations.
     }
-  }
-
-  private scheduleOrganNote(
-    ctx: AudioContext,
-    freqHz: number,
-    startAt: number,
-    durationSec: number,
-    peakGain: number,
-  ): void {
-    // Warm pipe-organ timbre: fundamental triangle + soft octave sine
-    this.scheduleTone(ctx, {
-      freqHz,
-      startAt,
-      durationSec,
-      peakGain,
-      wave: 'triangle',
-      attackSec: 0.04,
-      releaseSec: 0.09,
-    });
-    this.scheduleTone(ctx, {
-      freqHz: freqHz * 2,
-      startAt,
-      durationSec,
-      peakGain: peakGain * 0.25,
-      wave: 'sine',
-      attackSec: 0.05,
-      releaseSec: 0.09,
-    });
   }
 
   private schedulePianoVoice(
@@ -240,35 +657,974 @@ class SoundLabAudioEngine {
     startAt: number,
     durationSec: number,
     peakGain: number,
+    options?: {
+      readonly brightness?: number;
+      readonly pan?: number;
+      readonly space?: CathedralSpaceId;
+      readonly reverbMix?: number;
+    },
   ): void {
-    // Warm acoustic piano-like envelope: fundamental triangle + soft body sine + gentle 2nd harmonic
     const safeDuration = Math.max(0.18, durationSec);
-    this.scheduleTone(ctx, {
-      freqHz,
+    const brightness = options?.brightness ?? 1.0;
+    const space = options?.space ?? 'salon';
+    const reverbMix = options?.reverbMix ?? 0.26;
+
+    try {
+      const voiceGain = ctx.createGain();
+      const attack = 0.008;
+      const decayTarget = Math.max(0.001, peakGain * 0.52);
+
+      voiceGain.gain.setValueAtTime(0.0001, startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, peakGain),
+        startAt + attack,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(
+        decayTarget,
+        startAt + Math.min(0.28, safeDuration * 0.45),
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, startAt + safeDuration);
+
+      let inputTarget: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const toneFilter = ctx.createBiquadFilter();
+        toneFilter.type = 'lowpass';
+        const openHz = clamp(freqHz * 6.0 * brightness, 900, 9600);
+        const warmHz = clamp(freqHz * 2.2 * brightness, 420, 4200);
+        toneFilter.frequency.setValueAtTime(openHz, startAt);
+        toneFilter.frequency.exponentialRampToValueAtTime(
+          warmHz,
+          startAt + Math.min(0.55, safeDuration * 0.72),
+        );
+        setParamValue(toneFilter.Q, 0.7, startAt);
+        toneFilter.connect(voiceGain);
+        inputTarget = toneFilter;
+      }
+
+      const partials: readonly {
+        readonly ratio: number;
+        readonly detuneCents: number;
+        readonly wave: OscillatorType;
+        readonly level: number;
+        readonly lenScale: number;
+      }[] = [
+        {
+          ratio: 1,
+          detuneCents: -1.8,
+          wave: 'triangle',
+          level: 0.44,
+          lenScale: 1.0,
+        },
+        {
+          ratio: 1,
+          detuneCents: 1.8,
+          wave: 'triangle',
+          level: 0.42,
+          lenScale: 1.0,
+        },
+        {
+          ratio: 1,
+          detuneCents: 0,
+          wave: 'sine',
+          level: 0.34,
+          lenScale: 0.96,
+        },
+        {
+          ratio: 2,
+          detuneCents: 0.7,
+          wave: 'sine',
+          level: 0.22,
+          lenScale: 0.62,
+        },
+        {
+          ratio: 3,
+          detuneCents: -0.9,
+          wave: 'sine',
+          level: 0.08,
+          lenScale: 0.42,
+        },
+      ];
+
+      for (const partial of partials) {
+        const osc = ctx.createOscillator();
+        const pGain = ctx.createGain();
+        osc.type = partial.wave;
+        setParamValue(osc.frequency, freqHz * partial.ratio, startAt);
+        if (osc.detune) {
+          setParamValue(osc.detune, partial.detuneCents, startAt);
+        }
+        pGain.gain.setValueAtTime(partial.level, startAt);
+        osc.connect(pGain);
+        pGain.connect(inputTarget);
+
+        this.registerSource(osc, voiceGain);
+        osc.start(startAt);
+        osc.stop(startAt + safeDuration * partial.lenScale + 0.025);
+      }
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt,
+        pan: options?.pan,
+        space,
+        reverbMix,
+      });
+    } catch {
+      // Fallback to simple tone if partial Web Audio mock lacks features.
+      this.scheduleTone(ctx, {
+        freqHz,
+        startAt,
+        durationSec: safeDuration,
+        peakGain,
+        wave: 'triangle',
+        attackSec: 0.01,
+        releaseSec: safeDuration * 0.48,
+        pan: options?.pan,
+        space,
+        reverbMix,
+      });
+    }
+
+    // Subtle 10ms felt-hammer attack transient
+    this.scheduleNoiseTransient(ctx, {
       startAt,
-      durationSec: safeDuration,
-      peakGain: peakGain * 0.72,
-      wave: 'triangle',
-      attackSec: 0.012,
-      releaseSec: safeDuration * 0.48,
+      durationSec: 0.012,
+      peakGain: peakGain * 0.14 * brightness,
+      filterType: 'bandpass',
+      filterFreqHz: clamp(freqHz * 3.5, 900, 3200),
+      filterQ: 1.6,
+      space,
+      reverbMix: reverbMix * 0.6,
+      pan: options?.pan,
     });
-    this.scheduleTone(ctx, {
-      freqHz,
-      startAt,
-      durationSec: safeDuration * 0.92,
-      peakGain: peakGain * 0.42,
-      wave: 'sine',
-      attackSec: 0.016,
-      releaseSec: safeDuration * 0.46,
+  }
+
+  private schedulePipeOrganNote(
+    ctx: AudioContext,
+    options: {
+      readonly freqHz: number;
+      readonly startAt: number;
+      readonly durationSec: number;
+      readonly peakGain: number;
+      readonly stops?: readonly OrganStopId[];
+      readonly space?: CathedralSpaceId;
+      readonly pan?: number;
+    },
+  ): void {
+    const activeStops =
+      options.stops && options.stops.length > 0
+        ? options.stops
+        : DEFAULT_ORGAN_STOPS;
+    const stopSet = new Set(activeStops);
+    const space = options.space ?? 'cathedral';
+    const reverbMix = SPACE_PROFILES[space].defaultMix;
+    const safeDuration = Math.max(0.14, options.durationSec);
+    // Gentle polyphonic stop normalization so 6-stop Tutti sounds grand without harshness
+    const stopScale = 1 / Math.sqrt(Math.max(1, stopSet.size * 0.62));
+    const scaledGain = options.peakGain * stopScale;
+
+    try {
+      const voiceGain = ctx.createGain();
+      const attack = Math.min(0.032, safeDuration * 0.28);
+      const release = Math.min(0.095, safeDuration * 0.42);
+      const sustainEnd = Math.max(
+        options.startAt + attack,
+        options.startAt + safeDuration - release,
+      );
+
+      voiceGain.gain.setValueAtTime(0.0001, options.startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, scaledGain),
+        options.startAt + attack,
+      );
+      voiceGain.gain.setValueAtTime(Math.max(0.001, scaledGain), sustainEnd);
+      voiceGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        options.startAt + safeDuration,
+      );
+
+      const addPipeOsc = (
+        freq: number,
+        wave: OscillatorType,
+        level: number,
+        detuneCents: number,
+        target: AudioNode,
+      ) => {
+        if (freq < 28 || freq > 14000) {
+          return;
+        }
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = wave;
+        setParamValue(osc.frequency, freq, options.startAt);
+        if (osc.detune) {
+          setParamValue(osc.detune, detuneCents, options.startAt);
+        }
+        g.gain.setValueAtTime(level, options.startAt);
+        osc.connect(g);
+        g.connect(target);
+        this.registerSource(osc, voiceGain);
+        osc.start(options.startAt);
+        osc.stop(options.startAt + safeDuration + 0.03);
+      };
+
+      const canFilter = typeof ctx.createBiquadFilter === 'function';
+
+      // 16' Subbass: octave-below wooden foundation
+      if (stopSet.has('subbass16')) {
+        let subTarget: AudioNode = voiceGain;
+        if (canFilter) {
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          setParamValue(
+            lp.frequency,
+            clamp(options.freqHz * 2.6, 320, 1800),
+            options.startAt,
+          );
+          lp.connect(voiceGain);
+          subTarget = lp;
+        }
+        addPipeOsc(options.freqHz * 0.5, 'sine', 0.56, 0, subTarget);
+        addPipeOsc(options.freqHz * 0.5, 'triangle', 0.24, 1.5, subTarget);
+      }
+
+      // 8' Principal: warm baroque chorus rank (detuned unison + 2x/3x harmonics)
+      if (stopSet.has('principal8')) {
+        let prinTarget: AudioNode = voiceGain;
+        if (canFilter) {
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          setParamValue(
+            lp.frequency,
+            clamp(options.freqHz * 5.2, 1200, 5200),
+            options.startAt,
+          );
+          setParamValue(lp.Q, 0.75, options.startAt);
+          lp.connect(voiceGain);
+          prinTarget = lp;
+        }
+        addPipeOsc(options.freqHz, 'triangle', 0.48, -2.0, prinTarget);
+        addPipeOsc(options.freqHz, 'triangle', 0.46, 2.0, prinTarget);
+        addPipeOsc(options.freqHz * 2, 'sine', 0.26, 0.5, prinTarget);
+        addPipeOsc(options.freqHz * 3, 'sine', 0.11, -0.8, prinTarget);
+      }
+
+      // 4' Oktav / Flute: airy wooden octave pipe
+      if (stopSet.has('flute4')) {
+        let fluteTarget: AudioNode = voiceGain;
+        if (canFilter) {
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          setParamValue(lp.frequency, 4600, options.startAt);
+          lp.connect(voiceGain);
+          fluteTarget = lp;
+        }
+        addPipeOsc(options.freqHz * 2, 'sine', 0.42, 0.9, fluteTarget);
+        addPipeOsc(options.freqHz * 4, 'sine', 0.06, -1.1, fluteTarget);
+      }
+
+      // 2 2/3' Nazard: colorful baroque quint mutation
+      if (stopSet.has('nazard223')) {
+        addPipeOsc(options.freqHz * 3, 'sine', 0.18, 1.4, voiceGain);
+      }
+
+      // Mixtura: shimmering cathedral crown (4x + 6x sculpted to sparkle smoothly)
+      if (stopSet.has('mixture')) {
+        let mixTarget: AudioNode = voiceGain;
+        if (canFilter) {
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          setParamValue(lp.frequency, 6200, options.startAt);
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          setParamValue(hp.frequency, 850, options.startAt);
+          hp.connect(lp);
+          lp.connect(voiceGain);
+          mixTarget = hp;
+        }
+        addPipeOsc(options.freqHz * 4, 'sine', 0.12, -1.5, mixTarget);
+        addPipeOsc(options.freqHz * 6, 'sine', 0.065, 2.2, mixTarget);
+      }
+
+      // 8' Trombita: fiery baroque reed rank with nasal brass formant
+      if (stopSet.has('trumpet8')) {
+        let reedTarget: AudioNode = voiceGain;
+        if (canFilter) {
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          setParamValue(lp.frequency, 3600, options.startAt);
+          lp.connect(voiceGain);
+
+          const formant = ctx.createBiquadFilter();
+          formant.type = 'peaking';
+          setParamValue(formant.frequency, 1350, options.startAt);
+          setParamValue(formant.Q, 2.2, options.startAt);
+          setParamValue(formant.gain, 5.5, options.startAt);
+          formant.connect(lp);
+          reedTarget = formant;
+        }
+        addPipeOsc(options.freqHz, 'sawtooth', 0.34, -1.2, reedTarget);
+        addPipeOsc(options.freqHz, 'sawtooth', 0.24, 1.4, reedTarget);
+      }
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt: options.startAt,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz: options.freqHz,
+        startAt: options.startAt,
+        durationSec: safeDuration,
+        peakGain: scaledGain,
+        wave: 'triangle',
+        attackSec: 0.035,
+        releaseSec: 0.09,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+    }
+
+    // Subtle 16ms baroque pipe-speech "chiff" breath transient
+    this.scheduleNoiseTransient(ctx, {
+      startAt: options.startAt,
+      durationSec: 0.016,
+      peakGain: scaledGain * 0.16,
+      filterType: 'bandpass',
+      filterFreqHz: clamp(options.freqHz * 2.4, 650, 4200),
+      filterQ: 2.6,
+      space,
+      reverbMix: reverbMix * 0.7,
+      pan: options.pan,
     });
-    this.scheduleTone(ctx, {
-      freqHz: freqHz * 2,
+  }
+
+  private scheduleBowedStringNote(
+    ctx: AudioContext,
+    options: {
+      readonly freqHz: number;
+      readonly startAt: number;
+      readonly durationSec: number;
+      readonly peakGain: number;
+      readonly attackSec?: number;
+      readonly releaseSec?: number;
+      readonly lowpassHz?: number;
+      readonly vibrato?: boolean;
+      readonly pan?: number;
+      readonly space?: CathedralSpaceId;
+      readonly reverbMix?: number;
+    },
+  ): void {
+    const safeDuration = Math.max(0.08, options.durationSec);
+    const space = options.space ?? 'salon';
+    const reverbMix = options.reverbMix ?? 0.34;
+
+    try {
+      const voiceGain = ctx.createGain();
+      const attack = Math.min(options.attackSec ?? 0.075, safeDuration * 0.42);
+      const release = Math.min(options.releaseSec ?? 0.14, safeDuration * 0.48);
+      const sustainEnd = Math.max(
+        options.startAt + attack,
+        options.startAt + safeDuration - release,
+      );
+
+      voiceGain.gain.setValueAtTime(0.0001, options.startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, options.peakGain),
+        options.startAt + attack,
+      );
+      voiceGain.gain.setValueAtTime(
+        Math.max(0.001, options.peakGain),
+        sustainEnd,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        options.startAt + safeDuration,
+      );
+
+      let inputTarget: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const silkyLp = ctx.createBiquadFilter();
+        silkyLp.type = 'lowpass';
+        setParamValue(
+          silkyLp.frequency,
+          options.lowpassHz ?? 2400,
+          options.startAt,
+        );
+        setParamValue(silkyLp.Q, 0.7, options.startAt);
+        silkyLp.connect(voiceGain);
+
+        const bodyFormant = ctx.createBiquadFilter();
+        bodyFormant.type = 'peaking';
+        setParamValue(bodyFormant.frequency, 420, options.startAt);
+        setParamValue(bodyFormant.Q, 1.2, options.startAt);
+        setParamValue(bodyFormant.gain, 3.5, options.startAt);
+        bodyFormant.connect(silkyLp);
+
+        inputTarget = bodyFormant;
+      }
+
+      const oscLeft = ctx.createOscillator();
+      const oscRight = ctx.createOscillator();
+      const oscBody = ctx.createOscillator();
+      oscLeft.type = 'sawtooth';
+      oscRight.type = 'sawtooth';
+      oscBody.type = 'triangle';
+
+      setParamValue(oscLeft.frequency, options.freqHz, options.startAt);
+      setParamValue(oscRight.frequency, options.freqHz, options.startAt);
+      setParamValue(oscBody.frequency, options.freqHz, options.startAt);
+      if (oscLeft.detune) {
+        setParamValue(oscLeft.detune, -5.0, options.startAt);
+      }
+      if (oscRight.detune) {
+        setParamValue(oscRight.detune, 5.0, options.startAt);
+      }
+
+      const gLeft = ctx.createGain();
+      const gRight = ctx.createGain();
+      const gBody = ctx.createGain();
+      gLeft.gain.setValueAtTime(0.38, options.startAt);
+      gRight.gain.setValueAtTime(0.38, options.startAt);
+      gBody.gain.setValueAtTime(0.28, options.startAt);
+
+      oscLeft.connect(gLeft);
+      oscRight.connect(gRight);
+      oscBody.connect(gBody);
+      gLeft.connect(inputTarget);
+      gRight.connect(inputTarget);
+      gBody.connect(inputTarget);
+
+      // Expressive delayed vibrato LFO on longer singing notes
+      if ((options.vibrato ?? true) && safeDuration >= 0.28) {
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = 'sine';
+        setParamValue(lfo.frequency, 5.2, options.startAt);
+        const vibratoDepthHz = options.freqHz * 0.0075;
+        lfoGain.gain.setValueAtTime(0.0001, options.startAt);
+        lfoGain.gain.linearRampToValueAtTime(
+          vibratoDepthHz,
+          options.startAt + Math.min(0.22, safeDuration * 0.45),
+        );
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscLeft.frequency);
+        lfoGain.connect(oscRight.frequency);
+        this.registerSource(lfo);
+        lfo.start(options.startAt);
+        lfo.stop(options.startAt + safeDuration + 0.03);
+      }
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt: options.startAt,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+
+      this.registerSource(oscLeft, voiceGain);
+      this.registerSource(oscRight, voiceGain);
+      this.registerSource(oscBody, voiceGain);
+      oscLeft.start(options.startAt);
+      oscRight.start(options.startAt);
+      oscBody.start(options.startAt);
+      oscLeft.stop(options.startAt + safeDuration + 0.03);
+      oscRight.stop(options.startAt + safeDuration + 0.03);
+      oscBody.stop(options.startAt + safeDuration + 0.03);
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz: options.freqHz,
+        startAt: options.startAt,
+        durationSec: safeDuration,
+        peakGain: options.peakGain,
+        wave: 'triangle',
+        attackSec: options.attackSec ?? 0.06,
+        releaseSec: options.releaseSec ?? 0.14,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+    }
+  }
+
+  private scheduleHarpPluck(
+    ctx: AudioContext,
+    freqHz: number,
+    startAt: number,
+    durationSec: number,
+    peakGain: number,
+    pan = 0,
+  ): void {
+    const safeDuration = Math.max(0.35, durationSec);
+    try {
+      const voiceGain = ctx.createGain();
+      voiceGain.gain.setValueAtTime(0.0001, startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, peakGain),
+        startAt + 0.012,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(
+        Math.max(0.001, peakGain * 0.32),
+        startAt + safeDuration * 0.36,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, startAt + safeDuration);
+
+      let inputTarget: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const pluckFilter = ctx.createBiquadFilter();
+        pluckFilter.type = 'lowpass';
+        pluckFilter.frequency.setValueAtTime(3200, startAt);
+        pluckFilter.frequency.exponentialRampToValueAtTime(
+          550,
+          startAt + Math.min(0.65, safeDuration * 0.65),
+        );
+        pluckFilter.connect(voiceGain);
+        inputTarget = pluckFilter;
+      }
+
+      const oscTri = ctx.createOscillator();
+      const oscSine = ctx.createOscillator();
+      oscTri.type = 'triangle';
+      oscSine.type = 'sine';
+      setParamValue(oscTri.frequency, freqHz, startAt);
+      setParamValue(oscSine.frequency, freqHz * 2, startAt);
+
+      const gTri = ctx.createGain();
+      const gSine = ctx.createGain();
+      gTri.gain.setValueAtTime(0.74, startAt);
+      gSine.gain.setValueAtTime(0.26, startAt);
+
+      oscTri.connect(gTri);
+      oscSine.connect(gSine);
+      gTri.connect(inputTarget);
+      gSine.connect(inputTarget);
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt,
+        pan,
+        space: 'salon',
+        reverbMix: 0.42,
+      });
+
+      this.registerSource(oscTri, voiceGain);
+      this.registerSource(oscSine, voiceGain);
+      oscTri.start(startAt);
+      oscSine.start(startAt);
+      oscTri.stop(startAt + safeDuration + 0.03);
+      oscSine.stop(startAt + safeDuration * 0.6 + 0.03);
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz,
+        startAt,
+        durationSec: safeDuration,
+        peakGain,
+        wave: 'sine',
+        attackSec: 0.015,
+        releaseSec: safeDuration * 0.6,
+        pan,
+        space: 'salon',
+        reverbMix: 0.42,
+      });
+    }
+  }
+
+  private scheduleCelestaNote(
+    ctx: AudioContext,
+    freqHz: number,
+    startAt: number,
+    durationSec: number,
+    peakGain: number,
+    pan = 0,
+  ): void {
+    const safeDuration = Math.max(0.18, durationSec);
+    try {
+      const partials: readonly {
+        readonly ratio: number;
+        readonly level: number;
+        readonly lenScale: number;
+      }[] = [
+        { ratio: 1.0, level: 0.72, lenScale: 1.0 },
+        { ratio: 2.0, level: 0.28, lenScale: 0.62 },
+        { ratio: 4.01, level: 0.1, lenScale: 0.34 },
+      ];
+
+      for (const partial of partials) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        setParamValue(osc.frequency, freqHz * partial.ratio, startAt);
+        const dur = safeDuration * partial.lenScale;
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.linearRampToValueAtTime(
+          Math.max(0.001, peakGain * partial.level),
+          startAt + 0.006,
+        );
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+        osc.connect(gain);
+        this.routeOutput(ctx, gain, {
+          startAt,
+          pan,
+          space: 'salon',
+          reverbMix: 0.38,
+        });
+        this.registerSource(osc, gain);
+        osc.start(startAt);
+        osc.stop(startAt + dur + 0.02);
+      }
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz,
+        startAt,
+        durationSec: safeDuration,
+        peakGain,
+        wave: 'sine',
+        attackSec: 0.006,
+        releaseSec: safeDuration * 0.7,
+        pan,
+        space: 'salon',
+        reverbMix: 0.38,
+      });
+    }
+
+    // Delicate felt-mallet tine tap
+    this.scheduleNoiseTransient(ctx, {
       startAt,
-      durationSec: safeDuration * 0.55,
-      peakGain: peakGain * 0.16,
-      wave: 'sine',
-      attackSec: 0.01,
-      releaseSec: safeDuration * 0.26,
+      durationSec: 0.009,
+      peakGain: peakGain * 0.14,
+      filterType: 'bandpass',
+      filterFreqHz: clamp(freqHz * 3.2, 1800, 6200),
+      filterQ: 2.4,
+      space: 'salon',
+      reverbMix: 0.2,
+      pan,
+    });
+  }
+
+  private scheduleBaroqueTrumpetNote(
+    ctx: AudioContext,
+    options: {
+      readonly freqHz: number;
+      readonly startAt: number;
+      readonly durationSec: number;
+      readonly peakGain: number;
+      readonly space?: CathedralSpaceId;
+      readonly pan?: number;
+      readonly warmHorn?: boolean;
+    },
+  ): void {
+    const safeDuration = Math.max(0.12, options.durationSec);
+    const space = options.space ?? 'cathedral';
+    const reverbMix = options.warmHorn ? 0.36 : 0.46;
+
+    try {
+      const voiceGain = ctx.createGain();
+      const attack = 0.018;
+      const release = Math.min(0.1, safeDuration * 0.4);
+      const sustainEnd = Math.max(
+        options.startAt + attack,
+        options.startAt + safeDuration - release,
+      );
+
+      voiceGain.gain.setValueAtTime(0.0001, options.startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, options.peakGain),
+        options.startAt + attack,
+      );
+      voiceGain.gain.setValueAtTime(
+        Math.max(0.001, options.peakGain),
+        sustainEnd,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        options.startAt + safeDuration,
+      );
+
+      let inputTarget: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const brassFilter = ctx.createBiquadFilter();
+        brassFilter.type = 'lowpass';
+        const peakCutoff = options.warmHorn ? 2100 : 3200;
+        const holdCutoff = options.warmHorn ? 1400 : 2100;
+        brassFilter.frequency.setValueAtTime(800, options.startAt);
+        brassFilter.frequency.exponentialRampToValueAtTime(
+          peakCutoff,
+          options.startAt + 0.045,
+        );
+        brassFilter.frequency.exponentialRampToValueAtTime(
+          holdCutoff,
+          options.startAt + Math.min(0.24, safeDuration * 0.8),
+        );
+        setParamValue(brassFilter.Q, 1.3, options.startAt);
+        brassFilter.connect(voiceGain);
+        inputTarget = brassFilter;
+      }
+
+      const oscSaw = ctx.createOscillator();
+      const oscTri = ctx.createOscillator();
+      oscSaw.type = 'sawtooth';
+      oscTri.type = 'triangle';
+      setParamValue(oscSaw.frequency, options.freqHz, options.startAt);
+      setParamValue(oscTri.frequency, options.freqHz, options.startAt);
+      if (oscTri.detune) {
+        setParamValue(oscTri.detune, 1.6, options.startAt);
+      }
+
+      const gSaw = ctx.createGain();
+      const gTri = ctx.createGain();
+      gSaw.gain.setValueAtTime(options.warmHorn ? 0.45 : 0.65, options.startAt);
+      gTri.gain.setValueAtTime(options.warmHorn ? 0.58 : 0.42, options.startAt);
+
+      oscSaw.connect(gSaw);
+      oscTri.connect(gTri);
+      gSaw.connect(inputTarget);
+      gTri.connect(inputTarget);
+
+      if (safeDuration >= 0.25) {
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = 'sine';
+        setParamValue(lfo.frequency, 5.4, options.startAt);
+        lfoGain.gain.setValueAtTime(0.0001, options.startAt);
+        lfoGain.gain.linearRampToValueAtTime(
+          options.freqHz * 0.006,
+          options.startAt + 0.14,
+        );
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscSaw.frequency);
+        lfoGain.connect(oscTri.frequency);
+        this.registerSource(lfo);
+        lfo.start(options.startAt);
+        lfo.stop(options.startAt + safeDuration + 0.03);
+      }
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt: options.startAt,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+
+      this.registerSource(oscSaw, voiceGain);
+      this.registerSource(oscTri, voiceGain);
+      oscSaw.start(options.startAt);
+      oscTri.start(options.startAt);
+      oscSaw.stop(options.startAt + safeDuration + 0.03);
+      oscTri.stop(options.startAt + safeDuration + 0.03);
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz: options.freqHz,
+        startAt: options.startAt,
+        durationSec: safeDuration,
+        peakGain: options.peakGain,
+        wave: 'sawtooth',
+        attackSec: 0.016,
+        releaseSec: 0.09,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+    }
+  }
+
+  private scheduleClarinetNote(
+    ctx: AudioContext,
+    freqHz: number,
+    startAt: number,
+    durationSec: number,
+    peakGain: number,
+    pan = 0,
+  ): void {
+    const safeDuration = Math.max(0.14, durationSec);
+    try {
+      const voiceGain = ctx.createGain();
+      const attack = Math.min(0.045, safeDuration * 0.35);
+      const release = Math.min(0.11, safeDuration * 0.4);
+      const sustainEnd = Math.max(
+        startAt + attack,
+        startAt + safeDuration - release,
+      );
+
+      voiceGain.gain.setValueAtTime(0.0001, startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, peakGain),
+        startAt + attack,
+      );
+      voiceGain.gain.setValueAtTime(Math.max(0.001, peakGain), sustainEnd);
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, startAt + safeDuration);
+
+      let inputTarget: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        setParamValue(lp.frequency, 2600, startAt);
+        lp.connect(voiceGain);
+
+        const woody = ctx.createBiquadFilter();
+        woody.type = 'peaking';
+        setParamValue(woody.frequency, 950, startAt);
+        setParamValue(woody.Q, 1.4, startAt);
+        setParamValue(woody.gain, 3.8, startAt);
+        woody.connect(lp);
+        inputTarget = woody;
+      }
+
+      // True chalumeau odd-harmonic woodwind spectrum: 1x + 3x + subtle 5x
+      const harmonics: readonly { readonly ratio: number; readonly level: number }[] =
+        [
+          { ratio: 1, level: 0.78 },
+          { ratio: 3, level: 0.24 },
+          { ratio: 5, level: 0.07 },
+        ];
+
+      const oscs: OscillatorNode[] = [];
+      for (const h of harmonics) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        setParamValue(osc.frequency, freqHz * h.ratio, startAt);
+        g.gain.setValueAtTime(h.level, startAt);
+        osc.connect(g);
+        g.connect(inputTarget);
+        this.registerSource(osc, voiceGain);
+        osc.start(startAt);
+        osc.stop(startAt + safeDuration + 0.03);
+        oscs.push(osc);
+      }
+
+      if (safeDuration >= 0.24 && oscs[0]) {
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = 'sine';
+        setParamValue(lfo.frequency, 4.8, startAt);
+        lfoGain.gain.setValueAtTime(0.0001, startAt);
+        lfoGain.gain.linearRampToValueAtTime(freqHz * 0.0055, startAt + 0.14);
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscs[0].frequency);
+        this.registerSource(lfo);
+        lfo.start(startAt);
+        lfo.stop(startAt + safeDuration + 0.03);
+      }
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt,
+        pan,
+        space: 'salon',
+        reverbMix: 0.34,
+      });
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz,
+        startAt,
+        durationSec: safeDuration,
+        peakGain,
+        wave: 'sine',
+        attackSec: 0.045,
+        releaseSec: 0.1,
+        pan,
+        space: 'salon',
+        reverbMix: 0.34,
+      });
+    }
+
+    // Delicate breath-reed attack puff
+    this.scheduleNoiseTransient(ctx, {
+      startAt,
+      durationSec: 0.022,
+      peakGain: peakGain * 0.11,
+      filterType: 'bandpass',
+      filterFreqHz: 1600,
+      filterQ: 2.0,
+      space: 'salon',
+      reverbMix: 0.22,
+      pan,
+    });
+  }
+
+  private schedulePizzicatoHit(
+    ctx: AudioContext,
+    freqHz: number,
+    startAt: number,
+    durationSec: number,
+    peakGain: number,
+    isAccent: boolean,
+  ): void {
+    const safeDuration = Math.max(0.1, durationSec);
+    try {
+      const voiceGain = ctx.createGain();
+      voiceGain.gain.setValueAtTime(0.0001, startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, peakGain),
+        startAt + 0.005,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, startAt + safeDuration);
+
+      let inputTarget: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(isAccent ? 3000 : 1800, startAt);
+        filter.frequency.exponentialRampToValueAtTime(
+          420,
+          startAt + safeDuration * 0.85,
+        );
+        filter.connect(voiceGain);
+        inputTarget = filter;
+      }
+
+      const oscMain = ctx.createOscillator();
+      const oscWood = ctx.createOscillator();
+      oscMain.type = 'triangle';
+      oscWood.type = 'sine';
+      setParamValue(oscMain.frequency, freqHz, startAt);
+      setParamValue(oscWood.frequency, freqHz * 2.76, startAt);
+
+      const gMain = ctx.createGain();
+      const gWood = ctx.createGain();
+      gMain.gain.setValueAtTime(0.8, startAt);
+      gWood.gain.setValueAtTime(isAccent ? 0.24 : 0.12, startAt);
+
+      oscMain.connect(gMain);
+      oscWood.connect(gWood);
+      gMain.connect(inputTarget);
+      gWood.connect(inputTarget);
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt,
+        space: 'salon',
+        reverbMix: 0.24,
+      });
+
+      this.registerSource(oscMain, voiceGain);
+      this.registerSource(oscWood, voiceGain);
+      oscMain.start(startAt);
+      oscWood.start(startAt);
+      oscMain.stop(startAt + safeDuration + 0.02);
+      oscWood.stop(startAt + safeDuration * 0.55 + 0.02);
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz,
+        startAt,
+        durationSec: safeDuration,
+        peakGain,
+        wave: isAccent ? 'triangle' : 'sine',
+        attackSec: 0.006,
+        releaseSec: 0.08,
+        space: 'salon',
+        reverbMix: 0.24,
+      });
+    }
+
+    this.scheduleNoiseTransient(ctx, {
+      startAt,
+      durationSec: 0.008,
+      peakGain: peakGain * (isAccent ? 0.22 : 0.12),
+      filterType: 'bandpass',
+      filterFreqHz: isAccent ? 2100 : 1400,
+      filterQ: 2.2,
+      space: 'salon',
+      reverbMix: 0.14,
     });
   }
 
@@ -280,7 +1636,7 @@ class SoundLabAudioEngine {
 
     this.stopAll();
     const startAt = ctx.currentTime + 0.015;
-    this.schedulePianoVoice(ctx, freqHz, startAt, durationSec, 0.16);
+    this.schedulePianoVoice(ctx, freqHz, startAt, durationSec, 0.19);
   }
 
   playChord(freqsHz: readonly number[], mode: ChordPlayMode): void {
@@ -292,12 +1648,17 @@ class SoundLabAudioEngine {
 
     this.stopAll();
     const base = ctx.currentTime + 0.025;
-    const perNoteGain = Math.min(0.105, 0.27 / validFreqs.length);
+    const perNoteGain = Math.min(0.13, 0.34 / validFreqs.length);
 
     if (mode === 'block') {
       validFreqs.forEach((freq, idx) => {
-        // Tiny 5ms acoustic micro-spread prevents phase spikes and sounds warm
-        this.schedulePianoVoice(ctx, freq, base + idx * 0.005, 1.05, perNoteGain);
+        const pan =
+          validFreqs.length > 1
+            ? (idx / (validFreqs.length - 1)) * 0.4 - 0.2
+            : 0;
+        this.schedulePianoVoice(ctx, freq, base + idx * 0.006, 1.15, perNoteGain, {
+          pan,
+        });
       });
       return;
     }
@@ -307,14 +1668,26 @@ class SoundLabAudioEngine {
     const totalSpan = (validFreqs.length - 1) * stepSec;
     validFreqs.forEach((freq, idx) => {
       const startAt = base + idx * stepSec;
-      const sustainRemaining = totalSpan - idx * stepSec + 0.68;
-      this.schedulePianoVoice(ctx, freq, startAt, sustainRemaining, perNoteGain);
+      const sustainRemaining = totalSpan - idx * stepSec + 0.78;
+      const pan =
+        validFreqs.length > 1
+          ? (idx / (validFreqs.length - 1)) * 0.44 - 0.22
+          : 0;
+      this.schedulePianoVoice(ctx, freq, startAt, sustainRemaining, perNoteGain, {
+        pan,
+      });
     });
   }
 
   playPassacagliaLayers({
     layers,
     strettoOffsetBeats,
+    stops = DEFAULT_ORGAN_STOPS,
+    space = 'cathedral',
+    variation = 'foundation',
+    cadence,
+    tempoBpm = 108,
+    onStepChange,
   }: PassacagliaPlayOptions): void {
     const ctx = this.ensureContext();
     if (!ctx || layers.length === 0) {
@@ -323,51 +1696,228 @@ class SoundLabAudioEngine {
 
     this.stopAll();
     const base = ctx.currentTime + 0.03;
-    const beatSec = 0.34;
+    const clampedBpm = clamp(tempoBpm, 60, 180);
+    const beatSec = (60 / clampedBpm) * 0.66;
     const layerSet = new Set(layers);
+    const activeStops = stops.length > 0 ? stops : DEFAULT_ORGAN_STOPS;
 
     if (layerSet.has('bass')) {
       BACH_OSTINATO_HZ.forEach((freq, idx) => {
-        this.scheduleOrganNote(ctx, freq, base + idx * beatSec, beatSec * 0.94, 0.14);
-      });
-    }
-
-    if (layerSet.has('counter')) {
-      BACH_COUNTER_HZ.forEach((freq, idx) => {
-        this.scheduleOrganNote(
-          ctx,
-          freq,
-          base + idx * beatSec + 0.02,
-          beatSec * 0.88,
-          0.085,
-        );
+        this.schedulePipeOrganNote(ctx, {
+          freqHz: freq,
+          startAt: base + idx * beatSec,
+          durationSec: beatSec * 0.96,
+          peakGain: 0.145,
+          stops: activeStops,
+          space,
+          pan: 0,
+        });
       });
     }
 
     if (layerSet.has('harmony')) {
       BACH_HARMONY_HZ.forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
+        this.schedulePipeOrganNote(ctx, {
           freqHz: freq,
           startAt: base + idx * beatSec,
           durationSec: beatSec * 0.95,
-          peakGain: 0.065,
-          wave: 'sine',
-          attackSec: 0.05,
-          releaseSec: 0.08,
+          peakGain: 0.085,
+          stops: activeStops.filter((s) => s !== 'subbass16'),
+          space,
+          pan: -0.22,
         });
       });
     }
 
+    if (layerSet.has('counter')) {
+      if (variation === 'foundation') {
+        BACH_COUNTER_HZ.forEach((freq, idx) => {
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: freq,
+            startAt: base + idx * beatSec + 0.015,
+            durationSec: beatSec * 0.9,
+            peakGain: 0.105,
+            stops: activeStops,
+            space,
+            pan: 0.24,
+          });
+        });
+      } else if (variation === 'flowing') {
+        BACH_COUNTER_HZ.forEach((freq, idx) => {
+          const halfBeat = beatSec * 0.5;
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: freq,
+            startAt: base + idx * beatSec,
+            durationSec: halfBeat * 0.94,
+            peakGain: 0.105,
+            stops: activeStops,
+            space,
+            pan: 0.24,
+          });
+          const passingFreq = BACH_FLOWING_PASSING_HZ[idx] ?? freq;
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: passingFreq,
+            startAt: base + idx * beatSec + halfBeat,
+            durationSec: halfBeat * 0.92,
+            peakGain: 0.085,
+            stops: activeStops,
+            space,
+            pan: 0.28,
+          });
+        });
+      } else {
+        // Virtuoso sixteenth-note baroque cascades
+        BACH_VIRTUOSO_FIGURES_HZ.forEach((cell, idx) => {
+          const sixteenth = beatSec * 0.25;
+          cell.forEach((freq, subIdx) => {
+            this.schedulePipeOrganNote(ctx, {
+              freqHz: freq,
+              startAt: base + idx * beatSec + subIdx * sixteenth,
+              durationSec: sixteenth * 0.92,
+              peakGain: subIdx === 0 ? 0.1 : 0.078,
+              stops: activeStops,
+              space,
+              pan: 0.18 + subIdx * 0.06,
+            });
+          });
+        });
+      }
+    } else if (variation !== 'foundation' && layerSet.has('bass')) {
+      // Even if only bass is toggled on, let flowing/virtuoso variation shimmer softly above
+      BACH_COUNTER_HZ.forEach((freq, idx) => {
+        if (variation === 'flowing') {
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: freq,
+            startAt: base + idx * beatSec + beatSec * 0.5,
+            durationSec: beatSec * 0.45,
+            peakGain: 0.07,
+            stops: activeStops,
+            space,
+            pan: 0.2,
+          });
+        } else {
+          const cell = BACH_VIRTUOSO_FIGURES_HZ[idx];
+          if (cell) {
+            cell.forEach((cFreq, subIdx) => {
+              this.schedulePipeOrganNote(ctx, {
+                freqHz: cFreq,
+                startAt: base + idx * beatSec + subIdx * beatSec * 0.25,
+                durationSec: beatSec * 0.23,
+                peakGain: 0.065,
+                stops: activeStops,
+                space,
+                pan: 0.2,
+              });
+            });
+          }
+        }
+      });
+    }
+
+    let totalBeats = 8;
+
     if (layerSet.has('fugue')) {
       const offsetSec = strettoOffsetBeats * beatSec;
-      BACH_FUGUE_ANSWER_HZ.forEach((freq, idx) => {
-        this.scheduleOrganNote(
-          ctx,
-          freq,
-          base + offsetSec + idx * beatSec,
-          beatSec * 0.86,
-          0.095,
-        );
+      const fugueNotes = cadence
+        ? BACH_FUGUE_ANSWER_HZ.slice(0, Math.max(1, 8 - strettoOffsetBeats))
+        : BACH_FUGUE_ANSWER_HZ;
+
+      fugueNotes.forEach((freq, idx) => {
+        this.schedulePipeOrganNote(ctx, {
+          freqHz: freq,
+          startAt: base + offsetSec + idx * beatSec,
+          durationSec: beatSec * 0.88,
+          peakGain: 0.105,
+          stops: activeStops,
+          space,
+          pan: -0.32,
+        });
+      });
+
+      // In Stretto mode (no explicit cadence), schedule the 3rd overlapping entry!
+      if (!cadence) {
+        const thirdOffsetSec = strettoOffsetBeats * 2 * beatSec;
+        BACH_FUGUE_THIRD_HZ.forEach((freq, idx) => {
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: freq,
+            startAt: base + thirdOffsetSec + idx * beatSec,
+            durationSec: beatSec * 0.86,
+            peakGain: 0.095,
+            stops: activeStops,
+            space,
+            pan: 0.34,
+          });
+        });
+        totalBeats = Math.max(8, strettoOffsetBeats * 2 + 8);
+      }
+    }
+
+    // Schedule cadence resolution when requested
+    let totalDurationSec = totalBeats * beatSec;
+    if (cadence === 'minor') {
+      const cadenceStart = base + 8 * beatSec;
+      const cadenceDur = 1.35;
+      BACH_MINOR_CADENCE_HZ.forEach((freq, idx) => {
+        this.schedulePipeOrganNote(ctx, {
+          freqHz: freq,
+          startAt: cadenceStart + idx * 0.006,
+          durationSec: cadenceDur,
+          peakGain: idx === 0 ? 0.13 : 0.078,
+          stops: activeStops,
+          space,
+          pan: (idx / (BACH_MINOR_CADENCE_HZ.length - 1)) * 0.5 - 0.25,
+        });
+      });
+      totalDurationSec = 8 * beatSec + cadenceDur;
+    } else if (cadence === 'picardy') {
+      // Iconic BWV 582 Neapolitan 6th -> dramatic cathedral pause -> sunlit C major Picardy resolution
+      const neapStart = base + 8 * beatSec;
+      const neapDur = beatSec * 1.15;
+      const pauseSec = 0.18;
+      const picardyStart = neapStart + neapDur + pauseSec;
+      const picardyDur = 1.65;
+
+      BACH_NEAPOLITAN_6TH_HZ.forEach((freq, idx) => {
+        this.schedulePipeOrganNote(ctx, {
+          freqHz: freq,
+          startAt: neapStart + idx * 0.007,
+          durationSec: neapDur,
+          peakGain: idx === 0 ? 0.125 : 0.082,
+          stops: activeStops,
+          space,
+          pan: (idx / (BACH_NEAPOLITAN_6TH_HZ.length - 1)) * 0.48 - 0.24,
+        });
+      });
+
+      BACH_PICARDY_MAJOR_HZ.forEach((freq, idx) => {
+        this.schedulePipeOrganNote(ctx, {
+          freqHz: freq,
+          startAt: picardyStart + idx * 0.008,
+          durationSec: picardyDur,
+          peakGain: idx === 0 ? 0.14 : 0.08,
+          stops: activeStops,
+          space,
+          pan: (idx / (BACH_PICARDY_MAJOR_HZ.length - 1)) * 0.64 - 0.32,
+        });
+      });
+
+      totalDurationSec = 8 * beatSec + neapDur + pauseSec + picardyDur;
+    }
+
+    if (onStepChange) {
+      const visualSteps = cadence ? 8 : totalBeats;
+      for (let step = 0; step < visualSteps; step += 1) {
+        this.scheduleTimer(step * beatSec * 1000 + 25, () => {
+          onStepChange(step);
+        });
+      }
+      if (cadence) {
+        this.scheduleTimer(8 * beatSec * 1000 + 25, () => {
+          onStepChange(8);
+        });
+      }
+      this.scheduleTimer(totalDurationSec * 1000 + 80, () => {
+        onStepChange(null);
       });
     }
   }
@@ -379,40 +1929,43 @@ class SoundLabAudioEngine {
     }
 
     this.stopAll();
-    const clampedMin = Math.max(7, Math.min(14, durationMinutes));
+    const clampedMin = clamp(durationMinutes, 7, 14);
     // Proportional tempo mapping: 7 min -> brisk 0.24s/step, 14 min -> solemn 0.56s/step
     const stepSec = 0.24 + ((clampedMin - 7) / 7) * 0.32;
     const base = ctx.currentTime + 0.03;
 
-    // Gentle harp arpeggio in F major
+    // Lush F major harp arpeggio
     MAHLER_HARP_CHORD_HZ.forEach((freq, idx) => {
-      this.scheduleTone(ctx, {
-        freqHz: freq,
-        startAt: base + idx * (stepSec * 0.35),
-        durationSec: stepSec * 4.5,
-        peakGain: 0.05,
-        wave: 'sine',
-        attackSec: 0.02,
-        releaseSec: stepSec * 2.5,
-      });
+      this.scheduleHarpPluck(
+        ctx,
+        freq,
+        base + idx * (stepSec * 0.35),
+        stepSec * 4.8,
+        0.085,
+        -0.3 + idx * 0.16,
+      );
     });
 
-    // Singing string arch melody
+    // Singing bowed chamber string arch melody
     MAHLER_ADAGIETTO_MELODY_HZ.forEach((freq, idx) => {
-      const noteLen = idx === 3 || idx === 8 ? stepSec * 1.45 : stepSec * 0.96;
+      const noteLen = idx === 3 || idx === 8 ? stepSec * 1.55 : stepSec * 1.02;
       const startAt =
         base +
         stepSec * 0.3 +
         idx * stepSec +
         (idx > 3 ? stepSec * 0.45 : 0);
-      this.scheduleTone(ctx, {
+      this.scheduleBowedStringNote(ctx, {
         freqHz: freq,
         startAt,
         durationSec: noteLen,
-        peakGain: 0.11,
-        wave: 'triangle',
-        attackSec: Math.min(0.11, noteLen * 0.3),
-        releaseSec: Math.min(0.16, noteLen * 0.35),
+        peakGain: 0.135,
+        attackSec: Math.min(0.12, noteLen * 0.32),
+        releaseSec: Math.min(0.18, noteLen * 0.36),
+        lowpassHz: 2250,
+        vibrato: true,
+        pan: 0.12,
+        space: 'salon',
+        reverbMix: 0.38,
       });
     });
   }
@@ -433,15 +1986,14 @@ class SoundLabAudioEngine {
       for (let beat = 0; beat < 6; beat += 1) {
         const isAccent = accentIndices.has(beat);
         const startAt = base + (cycle * 6 + beat) * beatSec;
-        this.scheduleTone(ctx, {
-          freqHz: isAccent ? 587.33 : 293.66,
+        this.schedulePizzicatoHit(
+          ctx,
+          isAccent ? 587.33 : 293.66,
           startAt,
-          durationSec: isAccent ? 0.16 : 0.1,
-          peakGain: isAccent ? 0.17 : 0.075,
-          wave: isAccent ? 'triangle' : 'sine',
-          attackSec: 0.008,
-          releaseSec: 0.09,
-        });
+          isAccent ? 0.19 : 0.12,
+          isAccent ? 0.19 : 0.095,
+          isAccent,
+        );
       }
     }
   }
@@ -456,81 +2008,61 @@ class SoundLabAudioEngine {
     const base = ctx.currentTime + 0.03;
 
     if (character === 'stormy') {
-      // Jagged low B minor / diminished drive
+      // Jagged low B minor / diminished drive on weighted concert grand bass octaves
       const notes = [123.47, 146.83, 138.59, 185.0, 123.47, 116.54, 123.47];
       notes.forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
-          freqHz: freq,
-          startAt: base + idx * 0.16,
-          durationSec: 0.14,
-          peakGain: 0.14,
-          wave: 'sawtooth',
-          attackSec: 0.01,
-          releaseSec: 0.06,
+        const startAt = base + idx * 0.16;
+        this.schedulePianoVoice(ctx, freq, startAt, 0.22, 0.15, {
+          brightness: 1.35,
+          pan: -0.18,
+        });
+        this.schedulePianoVoice(ctx, freq * 2, startAt + 0.004, 0.19, 0.11, {
+          brightness: 1.4,
+          pan: 0.12,
         });
       });
       return;
     }
 
     if (character === 'lyrical') {
-      // Singing legato cantando in warm D major
+      // Singing legato cantando in warm D major on concert grand piano
       const notes = [293.66, 369.99, 329.63, 440.0, 369.99];
       notes.forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
-          freqHz: freq,
-          startAt: base + idx * 0.42,
-          durationSec: 0.5,
-          peakGain: 0.11,
-          wave: 'sine',
-          attackSec: 0.08,
-          releaseSec: 0.2,
+        this.schedulePianoVoice(ctx, freq, base + idx * 0.42, 0.68, 0.15, {
+          brightness: 0.78,
+          reverbMix: 0.34,
         });
       });
       return;
     }
 
-    // Triumphant B major grandioso chords
+    // Triumphant B major grandioso concert piano chords
     const melody = [246.94, 311.13, 277.18, 369.99, 493.88];
     melody.forEach((freq, idx) => {
       const startAt = base + idx * 0.34;
-      this.scheduleOrganNote(ctx, freq, startAt, 0.32, 0.11);
-      this.scheduleTone(ctx, {
-        freqHz: freq * 1.5,
-        startAt,
-        durationSec: 0.32,
-        peakGain: 0.06,
-        wave: 'triangle',
-        attackSec: 0.02,
-        releaseSec: 0.1,
+      this.schedulePianoVoice(ctx, freq * 0.5, startAt, 0.46, 0.13, {
+        brightness: 1.15,
+        pan: -0.22,
+      });
+      this.schedulePianoVoice(ctx, freq, startAt + 0.005, 0.46, 0.13, {
+        brightness: 1.25,
+        pan: 0,
+      });
+      this.schedulePianoVoice(ctx, freq * 1.5, startAt + 0.01, 0.44, 0.095, {
+        brightness: 1.2,
+        pan: 0.22,
       });
     });
   }
 
   playScaleNote(freqHz: number): void {
     const ctx = this.ensureContext();
-    if (!ctx) {
+    if (!ctx || !Number.isFinite(freqHz) || freqHz <= 0) {
       return;
     }
 
     const now = ctx.currentTime + 0.01;
-    this.scheduleTone(ctx, {
-      freqHz,
-      startAt: now,
-      durationSec: 0.42,
-      peakGain: 0.14,
-      wave: 'triangle',
-      attackSec: 0.012,
-      releaseSec: 0.24,
-    });
-    this.scheduleTone(ctx, {
-      freqHz: freqHz * 2,
-      startAt: now,
-      durationSec: 0.24,
-      peakGain: 0.035,
-      wave: 'sine',
-      attackSec: 0.01,
-      releaseSec: 0.16,
-    });
+    this.schedulePianoVoice(ctx, freqHz, now, 0.52, 0.17);
   }
 
   playScaleSequence(freqsHz: readonly number[]): void {
@@ -545,15 +2077,16 @@ class SoundLabAudioEngine {
 
     freqsHz.forEach((freq, idx) => {
       const startAt = base + idx * stepSec;
-      this.scheduleTone(ctx, {
-        freqHz: freq,
+      const pan =
+        freqsHz.length > 1 ? (idx / (freqsHz.length - 1)) * 0.44 - 0.22 : 0;
+      this.schedulePianoVoice(
+        ctx,
+        freq,
         startAt,
-        durationSec: idx === freqsHz.length - 1 ? 0.5 : 0.26,
-        peakGain: 0.13,
-        wave: 'triangle',
-        attackSec: 0.012,
-        releaseSec: 0.15,
-      });
+        idx === freqsHz.length - 1 ? 0.62 : 0.32,
+        0.155,
+        { pan },
+      );
     });
   }
 
@@ -564,26 +2097,33 @@ class SoundLabAudioEngine {
     }
 
     this.stopAll();
-    const idxA = Math.max(0, Math.min(4, Math.round(heightA) - 1));
-    const idxB = Math.max(0, Math.min(4, Math.round(heightB) - 1));
+    const idxA = clamp(Math.round(heightA) - 1, 0, 4);
+    const idxB = clamp(Math.round(heightB) - 1, 0, 4);
     const pitchA = BARTOK_PILLAR_A_HZ[idxA] ?? 261.63;
     const pitchB = BARTOK_PILLAR_B_HZ[idxB] ?? 369.99;
 
-    // Palindromic A - B - C - B' - A'
+    // Palindromic A - B - C - B' - A' (bowed strings framing crystalline celesta center)
     const sequence = [pitchA, pitchB, BARTOK_CENTER_C_HZ, pitchB, pitchA];
     const base = ctx.currentTime + 0.02;
 
     sequence.forEach((freq, idx) => {
-      const isCenter = idx === 2;
-      this.scheduleTone(ctx, {
-        freqHz: freq,
-        startAt: base + idx * 0.3,
-        durationSec: isCenter ? 0.44 : 0.28,
-        peakGain: isCenter ? 0.14 : 0.11,
-        wave: isCenter ? 'sine' : 'triangle',
-        attackSec: 0.02,
-        releaseSec: 0.14,
-      });
+      const startAt = base + idx * 0.3;
+      if (idx === 2) {
+        this.scheduleCelestaNote(ctx, freq, startAt, 0.55, 0.16, 0);
+      } else {
+        const pan = idx < 2 ? -0.32 : 0.32;
+        this.scheduleBowedStringNote(ctx, {
+          freqHz: freq,
+          startAt,
+          durationSec: 0.34,
+          peakGain: 0.125,
+          attackSec: 0.045,
+          releaseSec: 0.12,
+          pan,
+          space: 'salon',
+          reverbMix: 0.34,
+        });
+      }
     });
   }
 
@@ -594,65 +2134,56 @@ class SoundLabAudioEngine {
     }
 
     this.stopAll();
-    const pos = Math.max(0, Math.min(1, lensPosition01));
+    const pos = clamp(lensPosition01, 0, 1);
     const pan = pos * 2 - 1;
     const base = ctx.currentTime + 0.02;
 
     if (pos < 0.35) {
-      // Left: String Orchestra I warm low-mid chord
+      // Left: String Orchestra I warm low-mid bowed chord
       [196.0, 246.94, 293.66].forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
+        this.scheduleBowedStringNote(ctx, {
           freqHz: freq,
-          startAt: base + idx * 0.04,
-          durationSec: 0.65,
-          peakGain: 0.09,
-          wave: 'triangle',
-          attackSec: 0.06,
+          startAt: base + idx * 0.035,
+          durationSec: 0.72,
+          peakGain: 0.105,
+          attackSec: 0.07,
           releaseSec: 0.25,
           pan,
+          space: 'salon',
+          reverbMix: 0.36,
         });
       });
       return;
     }
 
     if (pos <= 0.65) {
-      // Center: Silvery celesta shimmer + soft timpani pulse
-      this.scheduleTone(ctx, {
-        freqHz: 110.0,
-        startAt: base,
-        durationSec: 0.35,
-        peakGain: 0.12,
-        wave: 'sine',
-        attackSec: 0.01,
-        releaseSec: 0.22,
-        pan: 0,
-      });
+      // Center: Silvery celesta shimmer + orchestral timpani pulse
+      this.scheduleTimpaniBoom(ctx, base, 0.15, 118, 98, 0.44);
       [1046.5, 1318.5, 1567.98].forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
-          freqHz: freq,
-          startAt: base + 0.08 + idx * 0.12,
-          durationSec: 0.45,
-          peakGain: 0.08,
-          wave: 'sine',
-          attackSec: 0.008,
-          releaseSec: 0.3,
+        this.scheduleCelestaNote(
+          ctx,
+          freq,
+          base + 0.08 + idx * 0.12,
+          0.54,
+          0.11,
           pan,
-        });
+        );
       });
       return;
     }
 
-    // Right: String Orchestra II answering upper chord
+    // Right: String Orchestra II answering upper bowed chord
     [329.63, 392.0, 493.88].forEach((freq, idx) => {
-      this.scheduleTone(ctx, {
+      this.scheduleBowedStringNote(ctx, {
         freqHz: freq,
-        startAt: base + idx * 0.04,
-        durationSec: 0.65,
-        peakGain: 0.09,
-        wave: 'triangle',
-        attackSec: 0.06,
+        startAt: base + idx * 0.035,
+        durationSec: 0.72,
+        peakGain: 0.105,
+        attackSec: 0.07,
         releaseSec: 0.25,
         pan,
+        space: 'salon',
+        reverbMix: 0.36,
       });
     });
   }
@@ -665,74 +2196,62 @@ class SoundLabAudioEngine {
     endHz = 65,
     durationSec = 0.55,
   ): void {
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(startHz, startAt);
-      osc.frequency.exponentialRampToValueAtTime(
-        Math.max(30, endHz),
-        startAt + Math.min(0.22, durationSec * 0.6),
-      );
+    const safeDuration = Math.max(0.18, durationSec);
+    // Multi-mode circular drumhead resonances: fundamental (1.0x) + overtones (1.5x, 1.98x)
+    const drumModes: readonly {
+      readonly ratio: number;
+      readonly level: number;
+      readonly lenScale: number;
+    }[] = [
+      { ratio: 1.0, level: 1.0, lenScale: 1.0 },
+      { ratio: 1.5, level: 0.26, lenScale: 0.65 },
+      { ratio: 1.98, level: 0.12, lenScale: 0.42 },
+    ];
 
-      gain.gain.setValueAtTime(0.0001, startAt);
-      gain.gain.linearRampToValueAtTime(
-        Math.max(0.001, peakGain),
-        startAt + 0.012,
-      );
-      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
+    for (const mode of drumModes) {
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(startHz * mode.ratio, startAt);
+        osc.frequency.exponentialRampToValueAtTime(
+          Math.max(30, endHz * mode.ratio),
+          startAt + Math.min(0.22, safeDuration * 0.6),
+        );
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
+        const modeDur = safeDuration * mode.lenScale;
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.linearRampToValueAtTime(
+          Math.max(0.001, peakGain * mode.level),
+          startAt + 0.012,
+        );
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + modeDur);
 
-      const voice: ScheduledVoice = { osc, gain };
-      this.activeVoices.add(voice);
-      osc.onended = () => {
-        this.activeVoices.delete(voice);
-      };
+        osc.connect(gain);
+        this.routeOutput(ctx, gain, {
+          startAt,
+          space: 'salon',
+          reverbMix: 0.34,
+        });
 
-      osc.start(startAt);
-      osc.stop(startAt + durationSec + 0.03);
-    } catch {
-      // Gracefully ignore partial Web Audio implementations.
-    }
-
-    // Soft filtered mallet-strike noise burst for realistic kettle attack
-    try {
-      if (
-        typeof ctx.createBuffer === 'function' &&
-        typeof ctx.createBufferSource === 'function' &&
-        typeof ctx.createBiquadFilter === 'function'
-      ) {
-        const sampleRate = ctx.sampleRate || 44100;
-        const length = Math.max(1, Math.floor(sampleRate * 0.09));
-        const buffer = ctx.createBuffer(1, length, sampleRate);
-        const channel = buffer.getChannelData(0);
-        for (let i = 0; i < length; i += 1) {
-          const decay = 1 - i / length;
-          channel[i] = (Math.random() * 2 - 1) * decay;
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(340, startAt);
-
-        const noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(Math.max(0.001, peakGain * 0.42), startAt);
-        noiseGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.085);
-
-        noise.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(ctx.destination);
-
-        noise.start(startAt);
-        noise.stop(startAt + 0.1);
+        this.registerSource(osc, gain);
+        osc.start(startAt);
+        osc.stop(startAt + modeDur + 0.03);
+      } catch {
+        // Gracefully ignore partial Web Audio implementations.
       }
-    } catch {
-      // Ignore noise-burst failure in minimal audio mocks.
     }
+
+    // Soft filtered felt-mallet strike burst for realistic kettle attack
+    this.scheduleNoiseTransient(ctx, {
+      startAt,
+      durationSec: 0.085,
+      peakGain: peakGain * 0.44,
+      filterType: 'lowpass',
+      filterFreqHz: 340,
+      space: 'salon',
+      reverbMix: 0.3,
+    });
   }
 
   playHaydnSurprisePhrase(boomLevel: HaydnBoomLevel): void {
@@ -745,40 +2264,35 @@ class SoundLabAudioEngine {
     const base = ctx.currentTime + 0.03;
     const stepSec = 0.21;
 
-    // Haydn Sym. 94 II. Andante tiptoeing C-major motif: C4-C4-E4-E4-G4-G4-E4
+    // Haydn Sym. 94 II. Andante tiptoeing C-major string pizzicato/staccato motif
     const motifHz: readonly number[] = [
       261.63, 261.63, 329.63, 329.63, 392.0, 392.0, 329.63,
     ];
     motifHz.forEach((freq, idx) => {
-      this.scheduleTone(ctx, {
-        freqHz: freq,
-        startAt: base + idx * stepSec,
-        durationSec: 0.14,
-        peakGain: 0.055,
-        wave: 'triangle',
-        attackSec: 0.01,
-        releaseSec: 0.07,
-      });
+      this.schedulePizzicatoHit(ctx, freq, base + idx * stepSec, 0.14, 0.075, false);
     });
 
-    // Beat 8 surprise G-H-D chord + timpani kettle boom scaled by boomLevel
+    // Beat 8 surprise G-H-D orchestral chord + timpani kettle boom scaled by boomLevel
     const boomAt = base + motifHz.length * stepSec + 0.03;
     const chordGain =
-      boomLevel === 'ff' ? 0.12 : boomLevel === 'mf' ? 0.07 : 0.035;
+      boomLevel === 'ff' ? 0.14 : boomLevel === 'mf' ? 0.08 : 0.04;
     const timpaniGain =
-      boomLevel === 'ff' ? 0.24 : boomLevel === 'mf' ? 0.11 : 0.035;
-    const chordWave: OscillatorType = boomLevel === 'ff' ? 'sawtooth' : 'triangle';
+      boomLevel === 'ff' ? 0.26 : boomLevel === 'mf' ? 0.12 : 0.04;
 
-    // G3, G4, H4, D5 chord
+    // G3, G4, H4, D5 tutti chord
     [196.0, 392.0, 493.88, 587.33].forEach((freq, idx) => {
-      this.scheduleTone(ctx, {
+      this.scheduleBowedStringNote(ctx, {
         freqHz: freq,
         startAt: boomAt + idx * 0.004,
-        durationSec: boomLevel === 'ff' ? 0.62 : 0.36,
-        peakGain: idx === 0 ? chordGain * 0.9 : chordGain * 0.72,
-        wave: idx === 0 ? 'triangle' : chordWave,
-        attackSec: 0.008,
-        releaseSec: 0.22,
+        durationSec: boomLevel === 'ff' ? 0.68 : 0.4,
+        peakGain: idx === 0 ? chordGain * 0.95 : chordGain * 0.78,
+        attackSec: 0.014,
+        releaseSec: 0.24,
+        lowpassHz: boomLevel === 'ff' ? 3800 : 2200,
+        vibrato: false,
+        pan: (idx / 3) * 0.5 - 0.25,
+        space: 'salon',
+        reverbMix: 0.38,
       });
     });
 
@@ -788,7 +2302,7 @@ class SoundLabAudioEngine {
       timpaniGain,
       98,
       65,
-      boomLevel === 'ff' ? 0.65 : 0.35,
+      boomLevel === 'ff' ? 0.68 : 0.38,
     );
   }
 
@@ -802,102 +2316,101 @@ class SoundLabAudioEngine {
     const base = ctx.currentTime + 0.025;
 
     if (season === 'spring') {
-      // Bright E-major bird-trill alternation: H5-C#6-H5-C#6-E5
+      // Bright E-major solo violin bird-trill alternation: H5-C#6-H5-C#6-E5
       const trillNotes: readonly number[] = [
         987.77, 1108.73, 987.77, 1108.73, 987.77, 1108.73, 659.25,
       ];
       trillNotes.forEach((freq, idx) => {
         const isFinal = idx === trillNotes.length - 1;
-        this.scheduleTone(ctx, {
+        this.scheduleBowedStringNote(ctx, {
           freqHz: freq,
           startAt: base + idx * 0.1,
-          durationSec: isFinal ? 0.42 : 0.095,
-          peakGain: isFinal ? 0.12 : 0.095,
-          wave: isFinal ? 'triangle' : 'sine',
-          attackSec: 0.008,
-          releaseSec: isFinal ? 0.18 : 0.04,
+          durationSec: isFinal ? 0.48 : 0.095,
+          peakGain: isFinal ? 0.13 : 0.105,
+          attackSec: 0.012,
+          releaseSec: isFinal ? 0.2 : 0.035,
+          lowpassHz: 3400,
+          vibrato: isFinal,
+          pan: idx % 2 === 0 ? -0.14 : 0.14,
+          space: 'salon',
+          reverbMix: 0.34,
         });
       });
       return;
     }
 
     if (season === 'summer') {
-      // Rapid dramatic G-minor storm tremolo + descending scale flash
+      // Rapid dramatic G-minor storm string tremolo + descending scale flash + thunder timpani
       const stormScale: readonly number[] = [
         392.0, 440.0, 466.16, 523.25, 587.33, 523.25, 466.16, 440.0, 392.0,
       ];
       stormScale.forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
+        this.scheduleBowedStringNote(ctx, {
           freqHz: freq,
           startAt: base + idx * 0.085,
-          durationSec: 0.1,
-          peakGain: 0.11,
-          wave: 'sawtooth',
-          attackSec: 0.008,
+          durationSec: 0.11,
+          peakGain: 0.125,
+          attackSec: 0.012,
           releaseSec: 0.045,
+          lowpassHz: 3600,
+          vibrato: false,
+          pan: (idx / (stormScale.length - 1)) * 0.6 - 0.3,
+          space: 'salon',
+          reverbMix: 0.36,
         });
       });
       // Storm rumble on G2
-      this.scheduleTimpaniBoom(ctx, base, 0.15, 110, 98, 0.45);
-      this.scheduleTimpaniBoom(ctx, base + 0.42, 0.18, 98, 73.42, 0.5);
+      this.scheduleTimpaniBoom(ctx, base, 0.17, 110, 98, 0.48);
+      this.scheduleTimpaniBoom(ctx, base + 0.42, 0.2, 98, 73.42, 0.54);
       return;
     }
 
     if (season === 'autumn') {
-      // Buoyant F-major 3/8 hunting-horn fifths: F4-C5-A4-F4-C5
-      const hornPattern: readonly { freq: number; delay: number; dur: number }[] = [
-        { freq: 349.23, delay: 0.0, dur: 0.18 },
-        { freq: 523.25, delay: 0.19, dur: 0.18 },
-        { freq: 440.0, delay: 0.38, dur: 0.18 },
-        { freq: 349.23, delay: 0.57, dur: 0.18 },
-        { freq: 523.25, delay: 0.76, dur: 0.44 },
+      // Buoyant F-major 3/8 baroque hunting-horn fifths: F4-C5-A4-F4-C5
+      const hornPattern: readonly {
+        readonly freq: number;
+        readonly delay: number;
+        readonly dur: number;
+      }[] = [
+        { freq: 349.23, delay: 0.0, dur: 0.19 },
+        { freq: 523.25, delay: 0.19, dur: 0.19 },
+        { freq: 440.0, delay: 0.38, dur: 0.19 },
+        { freq: 349.23, delay: 0.57, dur: 0.19 },
+        { freq: 523.25, delay: 0.76, dur: 0.48 },
       ];
-      hornPattern.forEach((note) => {
-        this.scheduleTone(ctx, {
+      hornPattern.forEach((note, idx) => {
+        this.scheduleBaroqueTrumpetNote(ctx, {
           freqHz: note.freq,
           startAt: base + note.delay,
           durationSec: note.dur,
-          peakGain: 0.12,
-          wave: 'triangle',
-          attackSec: 0.015,
-          releaseSec: 0.08,
-        });
-        this.scheduleTone(ctx, {
-          freqHz: note.freq * 1.5,
-          startAt: base + note.delay,
-          durationSec: note.dur * 0.9,
-          peakGain: 0.045,
-          wave: 'sine',
-          attackSec: 0.02,
-          releaseSec: 0.07,
+          peakGain: 0.125,
+          space: 'salon',
+          pan: idx % 2 === 0 ? -0.18 : 0.18,
+          warmHorn: true,
         });
       });
       return;
     }
 
-    // 'winter': crisp icy detached F-minor staccato repeated eighth notes
+    // 'winter': crisp icy detached F-minor spiccato strings + frost shimmer
     const winterNotes: readonly number[] = [
       349.23, 349.23, 392.0, 392.0, 415.3, 415.3, 523.25,
     ];
     winterNotes.forEach((freq, idx) => {
-      this.scheduleTone(ctx, {
+      const startAt = base + idx * 0.145;
+      this.scheduleBowedStringNote(ctx, {
         freqHz: freq,
-        startAt: base + idx * 0.145,
-        durationSec: idx === winterNotes.length - 1 ? 0.28 : 0.08,
-        peakGain: 0.12,
-        wave: 'triangle',
-        attackSec: 0.006,
-        releaseSec: 0.035,
+        startAt,
+        durationSec: idx === winterNotes.length - 1 ? 0.3 : 0.09,
+        peakGain: 0.125,
+        attackSec: 0.008,
+        releaseSec: 0.04,
+        lowpassHz: 3200,
+        vibrato: false,
+        space: 'salon',
+        reverbMix: 0.3,
       });
-      this.scheduleTone(ctx, {
-        freqHz: freq * 2,
-        startAt: base + idx * 0.145,
-        durationSec: 0.065,
-        peakGain: 0.035,
-        wave: 'sine',
-        attackSec: 0.005,
-        releaseSec: 0.03,
-      });
+      this.scheduleCelestaNote(ctx, freq * 2, startAt, 0.14, 0.045, 0.15);
     });
   }
 
@@ -911,49 +2424,47 @@ class SoundLabAudioEngine {
     const base = ctx.currentTime + 0.025;
 
     if (voice === 'bach-trumpet') {
-      // Jubilant D-major Baroque trumpet fanfare (D5-F#5-A5-D6) + festive timpani
-      const fanfare: readonly { freq: number; delay: number; dur: number }[] = [
+      // Jubilant D-major Baroque clarino trumpet fanfare (D5-F#5-A5-D6) + festive timpani
+      const fanfare: readonly {
+        readonly freq: number;
+        readonly delay: number;
+        readonly dur: number;
+      }[] = [
         { freq: 587.33, delay: 0.0, dur: 0.18 },
         { freq: 739.99, delay: 0.18, dur: 0.18 },
         { freq: 880.0, delay: 0.36, dur: 0.18 },
-        { freq: 1174.66, delay: 0.54, dur: 0.52 },
+        { freq: 1174.66, delay: 0.54, dur: 0.58 },
       ];
       fanfare.forEach((note) => {
-        this.scheduleTone(ctx, {
+        this.scheduleBaroqueTrumpetNote(ctx, {
           freqHz: note.freq,
           startAt: base + note.delay,
           durationSec: note.dur,
-          peakGain: 0.095,
-          wave: 'sawtooth',
-          attackSec: 0.014,
-          releaseSec: 0.1,
-        });
-        this.scheduleTone(ctx, {
-          freqHz: note.freq,
-          startAt: base + note.delay,
-          durationSec: note.dur,
-          peakGain: 0.08,
-          wave: 'triangle',
-          attackSec: 0.012,
-          releaseSec: 0.1,
+          peakGain: 0.125,
+          space: 'cathedral',
+          pan: 0.12,
         });
       });
-      this.scheduleTimpaniBoom(ctx, base, 0.16, 146.83, 146.83, 0.24);
-      this.scheduleTimpaniBoom(ctx, base + 0.36, 0.14, 110.0, 110.0, 0.24);
-      this.scheduleTimpaniBoom(ctx, base + 0.54, 0.18, 146.83, 146.83, 0.45);
+      this.scheduleTimpaniBoom(ctx, base, 0.17, 146.83, 146.83, 0.28);
+      this.scheduleTimpaniBoom(ctx, base + 0.36, 0.15, 110.0, 110.0, 0.28);
+      this.scheduleTimpaniBoom(ctx, base + 0.54, 0.2, 146.83, 146.83, 0.5);
       return;
     }
 
     if (voice === 'corelli-pastorale') {
-      // Gentle rocking G-major 12/8 pastorale thirds over warm G3 bagpipe drone
-      this.scheduleTone(ctx, {
+      // Gentle rocking G-major 12/8 pastorale thirds over warm bowed G3 drone
+      this.scheduleBowedStringNote(ctx, {
         freqHz: 196.0,
         startAt: base,
-        durationSec: 1.55,
-        peakGain: 0.07,
-        wave: 'sine',
-        attackSec: 0.12,
-        releaseSec: 0.35,
+        durationSec: 1.62,
+        peakGain: 0.085,
+        attackSec: 0.14,
+        releaseSec: 0.36,
+        lowpassHz: 1500,
+        vibrato: false,
+        pan: 0,
+        space: 'chapel',
+        reverbMix: 0.34,
       });
       const thirds: readonly (readonly [number, number])[] = [
         [392.0, 493.88],
@@ -963,64 +2474,57 @@ class SoundLabAudioEngine {
       ];
       thirds.forEach(([low, high], idx) => {
         const startAt = base + idx * 0.34;
-        const dur = idx === thirds.length - 1 ? 0.52 : 0.36;
-        this.scheduleTone(ctx, {
+        const dur = idx === thirds.length - 1 ? 0.58 : 0.37;
+        this.scheduleBowedStringNote(ctx, {
           freqHz: low,
           startAt,
           durationSec: dur,
-          peakGain: 0.08,
-          wave: 'triangle',
-          attackSec: 0.05,
-          releaseSec: 0.12,
+          peakGain: 0.095,
+          attackSec: 0.06,
+          releaseSec: 0.14,
+          lowpassHz: 2200,
+          vibrato: true,
+          pan: -0.2,
+          space: 'chapel',
+          reverbMix: 0.34,
         });
-        this.scheduleTone(ctx, {
+        this.scheduleBowedStringNote(ctx, {
           freqHz: high,
           startAt,
           durationSec: dur,
-          peakGain: 0.075,
-          wave: 'sine',
-          attackSec: 0.05,
-          releaseSec: 0.12,
+          peakGain: 0.09,
+          attackSec: 0.06,
+          releaseSec: 0.14,
+          lowpassHz: 2400,
+          vibrato: true,
+          pan: 0.2,
+          space: 'chapel',
+          reverbMix: 0.34,
         });
       });
       return;
     }
 
     if (voice === 'puccini-clarinet') {
-      // Warm expressive B-minor solo clarinet lyrical phrase: F#4-D4-H3-C#4-D4-F#4-E4-D4
+      // Warm expressive B-minor solo operatic clarinet lyrical phrase
       const melody: readonly number[] = [
         369.99, 293.66, 246.94, 277.18, 293.66, 369.99, 329.63, 293.66,
       ];
       melody.forEach((freq, idx) => {
         const startAt = base + idx * 0.24;
-        const dur = idx === melody.length - 1 ? 0.58 : 0.27;
-        // Clarinet character: strong fundamental + subtle 3rd odd harmonic
-        this.scheduleTone(ctx, {
-          freqHz: freq,
-          startAt,
-          durationSec: dur,
-          peakGain: 0.12,
-          wave: 'sine',
-          attackSec: 0.045,
-          releaseSec: 0.1,
-        });
-        this.scheduleTone(ctx, {
-          freqHz: freq * 3,
-          startAt,
-          durationSec: dur * 0.85,
-          peakGain: 0.028,
-          wave: 'sine',
-          attackSec: 0.05,
-          releaseSec: 0.09,
-        });
+        const dur = idx === melody.length - 1 ? 0.62 : 0.28;
+        this.scheduleClarinetNote(ctx, freq, startAt, dur, 0.145, 0);
       });
       return;
     }
 
-    // 'dubrovay-cinema': playful staccato motif (E4-Bb4-F#5) -> shimmering wide-pedaled overtone chord
+    // 'dubrovay-cinema': playful staccato concert piano motif -> shimmering wide-pedaled overtone chord
     const motif: readonly number[] = [329.63, 466.16, 739.99];
     motif.forEach((freq, idx) => {
-      this.schedulePianoVoice(ctx, freq, base + idx * 0.13, 0.18, 0.13);
+      this.schedulePianoVoice(ctx, freq, base + idx * 0.13, 0.22, 0.15, {
+        brightness: 1.25,
+        pan: -0.2 + idx * 0.2,
+      });
     });
     const overtoneChord: readonly number[] = [
       130.81, 196.0, 293.66, 440.0, 659.25,
@@ -1031,8 +2535,13 @@ class SoundLabAudioEngine {
         ctx,
         freq,
         chordStart + idx * 0.03,
-        1.15,
-        0.075,
+        1.28,
+        0.095,
+        {
+          brightness: 1.1,
+          pan: (idx / (overtoneChord.length - 1)) * 0.6 - 0.3,
+          reverbMix: 0.36,
+        },
       );
     });
   }
@@ -1045,45 +2554,35 @@ class SoundLabAudioEngine {
 
     const base = ctx.currentTime + 0.01;
     if (kind === 'badge') {
-      [523.25, 659.25, 783.99].forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
-          freqHz: freq,
-          startAt: base + idx * 0.09,
-          durationSec: 0.26,
-          peakGain: 0.08,
-          wave: 'sine',
-          attackSec: 0.01,
-          releaseSec: 0.15,
-        });
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        this.scheduleCelestaNote(
+          ctx,
+          freq,
+          base + idx * 0.085,
+          0.34,
+          0.095,
+          -0.2 + idx * 0.13,
+        );
       });
       return;
     }
 
     if (kind === 'correct') {
       [440.0, 554.37].forEach((freq, idx) => {
-        this.scheduleTone(ctx, {
-          freqHz: freq,
-          startAt: base + idx * 0.08,
-          durationSec: 0.2,
-          peakGain: 0.07,
-          wave: 'sine',
-          attackSec: 0.01,
-          releaseSec: 0.12,
-        });
+        this.scheduleCelestaNote(
+          ctx,
+          freq,
+          base + idx * 0.08,
+          0.26,
+          0.085,
+          idx === 0 ? -0.1 : 0.1,
+        );
       });
       return;
     }
 
-    // Gentle neutral tap for learning explanations
-    this.scheduleTone(ctx, {
-      freqHz: 329.63,
-      startAt: base,
-      durationSec: 0.16,
-      peakGain: 0.06,
-      wave: 'sine',
-      attackSec: 0.01,
-      releaseSec: 0.1,
-    });
+    // Gentle neutral celesta tap for learning explanations
+    this.scheduleCelestaNote(ctx, 392.0, base, 0.2, 0.075, 0);
   }
 }
 
