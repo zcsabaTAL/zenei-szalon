@@ -2,9 +2,11 @@ import { useCallback, useMemo, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
+  HelpCircle,
   Library,
   RotateCcw,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import { COMPOSERS, SALON_WORKS } from '../../data/salonCatalog';
 import { filterCatalogWorks } from '../../services/catalogFilter';
@@ -17,12 +19,46 @@ import {
 } from './CatalogFilterBar';
 import { WorkCard } from './WorkCard';
 
+export const CATALOG_GUIDE_DISMISSED_KEY = 'zenei-szalon:v1:guide-dismissed';
+
+function readGuideDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(CATALOG_GUIDE_DISMISSED_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function writeGuideDismissed(dismissed: boolean): void {
+  try {
+    if (dismissed) {
+      window.localStorage.setItem(CATALOG_GUIDE_DISMISSED_KEY, 'true');
+    } else {
+      window.localStorage.removeItem(CATALOG_GUIDE_DISMISSED_KEY);
+    }
+  } catch {
+    // Ignore storage errors in private browsing mode
+  }
+}
+
 export function CatalogView() {
   const { activeProfile } = useSalonState();
   const [filters, setFilters] = useState<CatalogFilterValues>(
     DEFAULT_CATALOG_FILTERS,
   );
   const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false);
+  const [isGuideDismissed, setIsGuideDismissed] =
+    useState<boolean>(readGuideDismissed);
+
+  const handleDismissGuide = useCallback(() => {
+    setIsGuideDismissed(true);
+    writeGuideDismissed(true);
+  }, []);
+
+  const handleRestoreGuide = useCallback(() => {
+    setIsGuideDismissed(false);
+    writeGuideDismissed(false);
+  }, []);
 
   const activeFilterCount = useMemo(() => {
     let count = 0;
@@ -74,68 +110,85 @@ export function CatalogView() {
       aria-labelledby="catalog-view-heading"
       className="catalog-view"
     >
-      <section
-        data-testid="salon-how-to-guide"
-        className="salon-how-to-guide"
-        aria-labelledby="salon-how-to-heading"
-      >
-        <h2 id="salon-how-to-heading" className="salon-how-to-guide__heading">
-          Így használd a Szalont
-        </h2>
-        <ol className="salon-how-to-guide__steps">
-          <li className="salon-how-to-guide__step">
-            <span
-              className="salon-how-to-guide__num tabular-nums"
-              aria-hidden="true"
+      {!isGuideDismissed && (
+        <section
+          data-testid="catalog-guide"
+          className="salon-how-to-guide"
+          aria-labelledby="salon-how-to-heading"
+        >
+          <div className="salon-how-to-guide__header">
+            <h2
+              id="salon-how-to-heading"
+              className="salon-how-to-guide__heading"
             >
-              1
-            </span>
-            <div className="salon-how-to-guide__body">
-              <strong className="salon-how-to-guide__step-title">
-                Válassz egy művet
-              </strong>
-              <p className="salon-how-to-guide__step-desc">
-                Kattints alább egy zeneszerző portréjára, vagy a műkártya
-                „Hallgatás és elemzés indítása” gombjára.
-              </p>
-            </div>
-          </li>
-          <li className="salon-how-to-guide__step">
-            <span
-              className="salon-how-to-guide__num tabular-nums"
-              aria-hidden="true"
+              Így használd a Szalont
+            </h2>
+            <button
+              type="button"
+              data-testid="guide-dismiss-btn"
+              className="salon-btn salon-how-to-guide__dismiss-btn"
+              aria-label="Útmutató bezárása"
+              onClick={handleDismissGuide}
             >
-              2
-            </span>
-            <div className="salon-how-to-guide__body">
-              <strong className="salon-how-to-guide__step-title">
-                Indítsd el a felvételt
-              </strong>
-              <p className="salon-how-to-guide__step-desc">
-                A Hallgatóteremben nyomd meg a lejátszást, és hallgasd végig a
-                művet.
-              </p>
-            </div>
-          </li>
-          <li className="salon-how-to-guide__step">
-            <span
-              className="salon-how-to-guide__num tabular-nums"
-              aria-hidden="true"
-            >
-              3
-            </span>
-            <div className="salon-how-to-guide__body">
-              <strong className="salon-how-to-guide__step-title">
-                Kövesd az élő elemzést
-              </strong>
-              <p className="salon-how-to-guide__step-desc">
-                A zenével együtt frissül a magyarázat, és bármikor válthatsz
-                másik előadóra.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </section>
+              <X size={16} aria-hidden="true" />
+              <span>Elrejtés</span>
+            </button>
+          </div>
+          <ol className="salon-how-to-guide__steps">
+            <li className="salon-how-to-guide__step">
+              <span
+                className="salon-how-to-guide__num tabular-nums"
+                aria-hidden="true"
+              >
+                1
+              </span>
+              <div className="salon-how-to-guide__body">
+                <strong className="salon-how-to-guide__step-title">
+                  Válassz egy művet
+                </strong>
+                <p className="salon-how-to-guide__step-desc">
+                  Kattints egy mű borítóképére vagy a „Hallgatás” gombra, a
+                  portrékkal pedig zeneszerzőre szűrhetsz.
+                </p>
+              </div>
+            </li>
+            <li className="salon-how-to-guide__step">
+              <span
+                className="salon-how-to-guide__num tabular-nums"
+                aria-hidden="true"
+              >
+                2
+              </span>
+              <div className="salon-how-to-guide__body">
+                <strong className="salon-how-to-guide__step-title">
+                  Indítsd el a felvételt
+                </strong>
+                <p className="salon-how-to-guide__step-desc">
+                  A Hallgatóteremben nyomd meg a lejátszást, és hallgasd végig a
+                  művet.
+                </p>
+              </div>
+            </li>
+            <li className="salon-how-to-guide__step">
+              <span
+                className="salon-how-to-guide__num tabular-nums"
+                aria-hidden="true"
+              >
+                3
+              </span>
+              <div className="salon-how-to-guide__body">
+                <strong className="salon-how-to-guide__step-title">
+                  Kövesd az élő elemzést
+                </strong>
+                <p className="salon-how-to-guide__step-desc">
+                  A zenével együtt frissül a magyarázat, alul pedig válthatsz
+                  másik előadóra vagy forrásokra.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      )}
 
       <div className="catalog-controls-card">
         <div className="catalog-view__intro">
@@ -159,6 +212,18 @@ export function CatalogView() {
             >
               Találatok: {filteredWorks.length} / {SALON_WORKS.length} mű
             </p>
+
+            {isGuideDismissed && (
+              <button
+                type="button"
+                data-testid="guide-restore-btn"
+                className="salon-btn catalog-guide-restore-btn"
+                onClick={handleRestoreGuide}
+              >
+                <HelpCircle size={16} aria-hidden="true" />
+                <span>Segítség megjelenítése</span>
+              </button>
+            )}
 
             <button
               type="button"

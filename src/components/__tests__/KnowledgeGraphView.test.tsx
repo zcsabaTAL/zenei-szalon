@@ -168,6 +168,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(openRecBtn);
 
     expect(screen.getByTestId('player-view')).toBeInTheDocument();
+    await user.click(screen.getByTestId('player-tab-ab'));
     const recordingOptions = screen.getAllByTestId('recording-option');
     const haitinkOption = recordingOptions.find(
       (opt) =>
@@ -316,7 +317,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     await openWorkFromCatalog(user, 'bartok-sz106');
 
-    // 1. Click performer portrait button in InterpretationLab (Vasily Petrenko)
+    // 1. Click performer portrait button in InterpretationLab (Tab 2: Másik előadó A/B)
+    await user.click(screen.getByTestId('player-tab-ab'));
     const petrenkoPortraitBtn = screen
       .getAllByTestId('recording-performer-portrait-btn')
       .find(
@@ -450,6 +452,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Open Bartók Sz. 106 and switch recording to Vasily Petrenko (III. Adagio = 1104s -> 18:24, vs Reiner 848s -> 14:08)
     await openWorkFromCatalog(user, 'bartok-sz106');
+    await user.click(screen.getByTestId('player-tab-ab'));
     const petrenkoOption = screen
       .getAllByTestId('recording-option')
       .find(
@@ -491,6 +494,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'III. Adagio',
     );
+    await user.click(screen.getByTestId('player-tab-ab'));
     const activePetrenko = screen
       .getAllByTestId('recording-option')
       .find(

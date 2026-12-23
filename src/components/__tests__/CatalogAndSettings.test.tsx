@@ -162,7 +162,10 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const user = userEvent.setup();
     const { unmount } = render(<App />);
 
-    // Layman layer is initially hidden
+    // Layman layer is initially hidden; WorkCard details are also collapsed by default (Wave 10)
+    expect(
+      screen.queryByTestId('work-card-details'),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByTestId('work-card-layman-synopsis'),
     ).not.toBeInTheDocument();
@@ -175,7 +178,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'false',
     );
 
-    // Enable layman layer and switch dark-salon -> parchment -> dark-salon -> parchment
+    // Enable layman layer: WorkCard synopses stay cleanly hidden until "Részletek" is clicked
     await user.click(screen.getByTestId('layman-layer-toggle'));
     expect(screen.getByTestId('layman-layer-toggle')).toHaveAttribute(
       'aria-pressed',
@@ -185,7 +188,19 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'data-active',
       'true',
     );
-    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(12);
+    expect(
+      screen.queryByTestId('work-card-layman-synopsis'),
+    ).not.toBeInTheDocument();
+
+    const bachCard = screen
+      .getAllByTestId('work-card')
+      .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+    await user.click(
+      within(bachCard).getByTestId('work-card-details-toggle'),
+    );
+    expect(
+      within(bachCard).getByTestId('work-card-layman-synopsis'),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByTestId('profile-menu-trigger'));
     const profilePanel = screen.getByTestId('profile-menu-panel');
@@ -210,10 +225,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     );
     await user.keyboard('{Escape}');
 
-    // Mark Bach BWV 582 as listened
-    const bachCard = screen
-      .getAllByTestId('work-card')
-      .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+    // Mark Bach BWV 582 as listened inside its expanded details panel
     const listenedToggle = within(bachCard).getByTestId(
       'work-card-listened-toggle',
     );
@@ -257,7 +269,6 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'aria-pressed',
       'true',
     );
-    expect(screen.getAllByTestId('work-card-layman-synopsis')).toHaveLength(12);
 
     const reloadedBachCard = screen
       .getAllByTestId('work-card')
@@ -265,6 +276,12 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(
       within(reloadedBachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
+    await user.click(
+      within(reloadedBachCard).getByTestId('work-card-details-toggle'),
+    );
+    expect(
+      within(reloadedBachCard).getByTestId('work-card-layman-synopsis'),
+    ).toBeInTheDocument();
     expect(
       within(reloadedBachCard).getByTestId('work-card-listened-toggle'),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -330,6 +347,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
 
     await user.click(
       within(getWorkCard('bach-bwv582')).getByTestId(
+        'work-card-details-toggle',
+      ),
+    );
+    await user.click(
+      within(getWorkCard('bach-bwv582')).getByTestId(
         'work-card-listened-toggle',
       ),
     );
@@ -365,6 +387,11 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     ).not.toBeInTheDocument();
 
     // Mark Bartók as listened under 'edesapa'
+    await user.click(
+      within(getWorkCard('bartok-sz106')).getByTestId(
+        'work-card-details-toggle',
+      ),
+    );
     await user.click(
       within(getWorkCard('bartok-sz106')).getByTestId(
         'work-card-listened-toggle',
@@ -415,6 +442,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     const beethovenCard = screen
       .getAllByTestId('work-card')
       .find((card) => card.getAttribute('data-work-id') === 'beethoven-sym7')!;
+    await user.click(
+      within(beethovenCard).getByTestId('work-card-details-toggle'),
+    );
     await user.click(
       within(beethovenCard).getByTestId('work-card-listened-toggle'),
     );
@@ -765,14 +795,14 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     await user.click(laymanToggle);
     expect(laymanToggle).toHaveTextContent('KI');
 
-    // 2. Always-visible 3-step how-to guide (<ol> with 3 items)
-    const howToGuide = screen.getByTestId('salon-how-to-guide');
+    // 2. Dismissible 3-step how-to guide (<ol> with 3 items)
+    const howToGuide = screen.getByTestId('catalog-guide');
     expect(howToGuide).toHaveTextContent('Így használd a Szalont');
     const stepList = within(howToGuide).getByRole('list');
     expect(stepList.tagName).toBe('OL');
     expect(within(stepList).getAllByRole('listitem')).toHaveLength(3);
     expect(howToGuide).toHaveTextContent('Válassz egy művet');
-    expect(howToGuide).toHaveTextContent('Hallgatás és elemzés indítása');
+    expect(howToGuide).toHaveTextContent('Hallgatás');
     expect(howToGuide).toHaveTextContent('Indítsd el a felvételt');
     expect(howToGuide).toHaveTextContent('Kövesd az élő elemzést');
 
@@ -857,9 +887,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(screen.getByTestId('catalog-search-input')).toBeInTheDocument();
     expect(screen.getByTestId('filter-composer')).toBeInTheDocument();
 
-    // WorkCard primary CTA uses clear action-oriented wording
+    // WorkCard primary CTA uses concise action-oriented wording
     const openBtns = screen.getAllByTestId('work-card-open-btn');
-    expect(openBtns[0]).toHaveTextContent('Hallgatás és elemzés indítása');
+    expect(openBtns[0]).toHaveTextContent('Hallgatás');
   });
 
   it('Wave 9A: minden műkártya 16:9-es borítóképet jelenít meg helyi ./covers/*.jpg forrással, onError visszalépéssel és Sötét szalon alapértelmezett témával', async () => {
@@ -898,6 +928,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       .getAllByTestId('work-card')
       .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
     await user.click(
+      within(bachCard).getByTestId('work-card-details-toggle'),
+    );
+    await user.click(
       within(bachCard).getByTestId('work-card-listened-toggle'),
     );
     expect(
@@ -918,5 +951,101 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       within(bachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
     expect(bachCard).toHaveTextContent('Barokk');
+  });
+
+  it('Wave 10: elrejthető és visszaállítható 3 lépéses útmutató (localStorage), letisztult galéria műkártyák és borítókép-kattintás', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+      const user = userEvent.setup();
+      const { unmount } = render(<App />);
+
+      // 1. Guide is visible initially, restore button is absent
+      expect(screen.getByTestId('catalog-guide')).toBeInTheDocument();
+      expect(
+        screen.queryByTestId('guide-restore-btn'),
+      ).not.toBeInTheDocument();
+
+      // Dismiss guide -> persists in localStorage and shows compact restore button
+      await user.click(screen.getByTestId('guide-dismiss-btn'));
+      expect(screen.queryByTestId('catalog-guide')).not.toBeInTheDocument();
+      expect(screen.getByTestId('guide-restore-btn')).toHaveTextContent(
+        'Segítség megjelenítése',
+      );
+      expect(
+        window.localStorage.getItem('zenei-szalon:v1:guide-dismissed'),
+      ).toBe('true');
+
+      // Reload preserves dismissed guide state
+      unmount();
+      render(<App />);
+      expect(screen.queryByTestId('catalog-guide')).not.toBeInTheDocument();
+      expect(screen.getByTestId('guide-restore-btn')).toBeInTheDocument();
+
+      // Restore guide in 1 click -> removes localStorage key
+      await user.click(screen.getByTestId('guide-restore-btn'));
+      expect(screen.getByTestId('catalog-guide')).toBeInTheDocument();
+      expect(
+        screen.queryByTestId('guide-restore-btn'),
+      ).not.toBeInTheDocument();
+      expect(
+        window.localStorage.getItem('zenei-szalon:v1:guide-dismissed'),
+      ).toBeNull();
+
+      // 2. Gallery-first WorkCard: details are hidden by default until Részletek is clicked
+      const bachCard = screen
+        .getAllByTestId('work-card')
+        .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+      expect(
+        within(bachCard).queryByTestId('work-card-details'),
+      ).not.toBeInTheDocument();
+      const detailsToggle = within(bachCard).getByTestId(
+        'work-card-details-toggle',
+      );
+      expect(detailsToggle).toHaveAttribute('aria-expanded', 'false');
+      expect(detailsToggle).toHaveTextContent('Részletek');
+
+      await user.click(detailsToggle);
+      expect(detailsToggle).toHaveAttribute('aria-expanded', 'true');
+      expect(detailsToggle).toHaveTextContent('Kevesebb');
+      expect(
+        within(bachCard).getByTestId('work-card-details'),
+      ).toHaveTextContent('Zenetudományi szinopszis');
+
+      await user.click(detailsToggle);
+      expect(
+        within(bachCard).queryByTestId('work-card-details'),
+      ).not.toBeInTheDocument();
+
+      // 3. Clicking the 16:9 artwork cover opens Hallgatóterem directly
+      const mahlerCard = screen
+        .getAllByTestId('work-card')
+        .find((card) => card.getAttribute('data-work-id') === 'mahler-sym5')!;
+      await user.click(
+        within(mahlerCard).getByTestId('work-card-cover-btn'),
+      );
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'V. (cisz-moll) szimfónia',
+      );
+
+      // Return to catalog and click the work title button -> opens Hallgatóterem directly
+      await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+      const vivaldiCard = screen
+        .getAllByTestId('work-card')
+        .find(
+          (card) => card.getAttribute('data-work-id') === 'vivaldi-four-seasons',
+        )!;
+      await user.click(
+        within(vivaldiCard).getByTestId('work-card-title-btn'),
+      );
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'A négy évszak',
+      );
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 });

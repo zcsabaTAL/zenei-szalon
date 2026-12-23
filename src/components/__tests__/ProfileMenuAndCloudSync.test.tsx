@@ -166,6 +166,9 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         .getAllByTestId('work-card')
         .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
       await user.click(
+        within(bachCard).getByTestId('work-card-details-toggle'),
+      );
+      await user.click(
         within(bachCard).getByTestId('work-card-listened-toggle'),
       );
 
@@ -487,6 +490,9 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       const bachCard = screen
         .getAllByTestId('work-card')
         .find((card) => card.getAttribute('data-work-id') === 'bach-bwv582')!;
+      await user.click(
+        within(bachCard).getByTestId('work-card-details-toggle'),
+      );
       await user.click(
         within(bachCard).getByTestId('work-card-listened-toggle'),
       );

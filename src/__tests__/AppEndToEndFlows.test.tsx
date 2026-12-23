@@ -155,8 +155,11 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(screen.getByTestId('catalog-view')).toBeInTheDocument();
     expect(screen.getAllByTestId('work-card')).toHaveLength(12);
 
-    // 1. Mark Bach BWV 582 as listened
+    // 1. Mark Bach BWV 582 as listened inside its on-demand details panel
     const bachCard = getWorkCard('bach-bwv582');
+    await user.click(
+      within(bachCard).getByTestId('work-card-details-toggle'),
+    );
     const listenedToggle = within(bachCard).getByTestId(
       'work-card-listened-toggle',
     );
@@ -220,6 +223,9 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(
       within(reloadedBachCard).getByTestId('work-card-listened-badge'),
     ).toHaveTextContent('Meghallgatva');
+    await user.click(
+      within(reloadedBachCard).getByTestId('work-card-details-toggle'),
+    );
     expect(
       within(reloadedBachCard).getByTestId('work-card-listened-toggle'),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -267,7 +273,8 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       );
     });
 
-    // Switch A/B recording to Vasily Petrenko (2054s total; III. Adagio: 1104s - 1563s, 50% = 1333.5s -> 22:13)
+    // Switch A/B recording to Vasily Petrenko (Tab 2: Másik előadó A/B; 2054s total; III. Adagio: 1104s - 1563s, 50% = 1333.5s -> 22:13)
+    await user.click(screen.getByTestId('player-tab-ab'));
     const recordingOptions = screen.getAllByTestId('recording-option');
     expect(recordingOptions).toHaveLength(2);
     const petrenkoOption = recordingOptions.find(
@@ -286,10 +293,6 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(syncIndicator).toHaveTextContent('III. Adagio');
 
     // Same formal section (III. Adagio) stays active despite different tempo
-    const petrenkoAdagioPill = screen
-      .getAllByTestId('form-section-pill')
-      .find((pill) => pill.getAttribute('data-section-id') === 'sz106-mvt3');
-    expect(petrenkoAdagioPill).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'III. Adagio',
     );
@@ -312,6 +315,13 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(
       within(petrenkoOption!).getByTestId('recording-listened-toggle'),
     ).toHaveAttribute('aria-pressed', 'true');
+
+    // Confirm Formai térkép tab shows the final section active at 29:20
+    await user.click(screen.getByTestId('player-tab-structure'));
+    const petrenkoMvt4Pill = screen
+      .getAllByTestId('form-section-pill')
+      .find((pill) => pill.getAttribute('data-section-id') === 'sz106-mvt4');
+    expect(petrenkoMvt4Pill).toHaveAttribute('data-active', 'true');
 
     // Navigate back to CatalogView and verify Bartok work card displays the listened badge
     await user.click(screen.getByTestId('player-back-to-catalog-btn'));
@@ -774,5 +784,54 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(screen.getByTestId('player-current-time')).toHaveTextContent(
       '07:26',
     );
+  });
+
+  it('Folyamat 7 (Wave 10): elrejtheto utmutato, galeria-kartya boritokepes megnyitasa es 3 fules Hallgatoterem 0 console.error mellett', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      // 1. Dismiss the 3-step guide and verify compact restore button
+      expect(screen.getByTestId('catalog-guide')).toBeInTheDocument();
+      await user.click(screen.getByTestId('guide-dismiss-btn'));
+      expect(screen.queryByTestId('catalog-guide')).not.toBeInTheDocument();
+      expect(screen.getByTestId('guide-restore-btn')).toBeInTheDocument();
+
+      // 2. Gallery WorkCard: synopses hidden by default, click cover to enter Hallgatóterem
+      const bachCard = getWorkCard('bach-bwv582');
+      expect(
+        within(bachCard).queryByTestId('work-card-details'),
+      ).not.toBeInTheDocument();
+      await user.click(within(bachCard).getByTestId('work-card-cover-btn'));
+
+      // 3. Focused 3-tab PlayerView: structure (default) -> ab -> sources
+      expect(screen.getByTestId('player-view')).toBeInTheDocument();
+      expect(screen.getByTestId('active-section-card')).toBeInTheDocument();
+      expect(screen.getByTestId('player-tab-structure')).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      expect(screen.getByTestId('form-map')).toBeInTheDocument();
+
+      await user.click(screen.getByTestId('player-tab-ab'));
+      expect(screen.getByTestId('interpretation-lab')).toBeInTheDocument();
+
+      await user.click(screen.getByTestId('player-tab-sources'));
+      expect(screen.getByTestId('player-work-synopsis')).toBeInTheDocument();
+      expect(screen.getByTestId('player-visual-showcase')).toBeInTheDocument();
+      expect(screen.getByTestId('player-external-sources')).toBeInTheDocument();
+
+      // 4. Return to catalog and restore guide
+      await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+      await user.click(screen.getByTestId('guide-restore-btn'));
+      expect(screen.getByTestId('catalog-guide')).toBeInTheDocument();
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 });

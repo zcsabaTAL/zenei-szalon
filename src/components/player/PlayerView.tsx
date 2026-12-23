@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   ArrowLeft,
+  ArrowLeftRight,
+  BookOpen,
   CheckCircle2,
+  Circle,
   ExternalLink,
   FileMusic,
   Globe,
   Headphones,
   Landmark,
+  ListMusic,
   Network,
   Pause,
   Play,
@@ -33,6 +37,36 @@ import { InterpretationLab } from './InterpretationLab';
 import { ResumePlaybackBanner } from './ResumePlaybackBanner';
 import { YoutubeEmbedStage } from './YoutubeEmbedStage';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+
+type PlayerTabId = 'structure' | 'ab' | 'sources';
+
+interface PlayerTabDefinition {
+  readonly id: PlayerTabId;
+  readonly testId: string;
+  readonly panelTestId: string;
+  readonly label: string;
+}
+
+const PLAYER_TABS: readonly PlayerTabDefinition[] = [
+  {
+    id: 'structure',
+    testId: 'player-tab-structure',
+    panelTestId: 'player-tabpanel-structure',
+    label: 'Formai térkép',
+  },
+  {
+    id: 'ab',
+    testId: 'player-tab-ab',
+    panelTestId: 'player-tabpanel-ab',
+    label: 'Másik előadó (A/B)',
+  },
+  {
+    id: 'sources',
+    testId: 'player-tab-sources',
+    panelTestId: 'player-tabpanel-sources',
+    label: 'Kézirat és források',
+  },
+];
 
 interface ShowcaseMediaItem {
   readonly key: 'gallery' | 'cover';
@@ -173,6 +207,7 @@ export function PlayerView({
   const {
     state,
     isWorkListened,
+    toggleWorkListened,
     isRecordingListened,
     toggleRecordingListened,
     openCatalog,
@@ -182,6 +217,12 @@ export function PlayerView({
 
   const playerSectionRef = useRef<HTMLElement | null>(null);
   const backToCatalogBtnRef = useRef<HTMLButtonElement | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeTab, setActiveTab] = useState<PlayerTabId>('structure');
+
+  useEffect(() => {
+    setActiveTab('structure');
+  }, [work.id]);
 
   useEffect(() => {
     const sectionElement = playerSectionRef.current;
@@ -233,6 +274,33 @@ export function PlayerView({
     work.formalSections[0]?.title ??
     '';
 
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % PLAYER_TABS.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + PLAYER_TABS.length) % PLAYER_TABS.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = PLAYER_TABS.length - 1;
+    }
+
+    if (nextIndex === null) {
+      return;
+    }
+
+    event.preventDefault();
+    const targetTab = PLAYER_TABS[nextIndex];
+    if (targetTab) {
+      setActiveTab(targetTab.id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
   return (
     <>
       <section
@@ -243,58 +311,43 @@ export function PlayerView({
         className={`player-view${!isVisible ? ' player-view--background' : ''}`}
         aria-labelledby="player-work-title"
       >
-      <div className="player-view__top-bar">
-        <button
-          ref={backToCatalogBtnRef}
-          type="button"
-          data-testid="player-back-to-catalog-btn"
-          className="salon-btn"
-          onClick={openCatalog}
-        >
-          <ArrowLeft size={18} aria-hidden="true" />
-          <span>Vissza a műtárhoz</span>
-        </button>
+        <div className="player-view__top-bar">
+          <button
+            ref={backToCatalogBtnRef}
+            type="button"
+            data-testid="player-back-to-catalog-btn"
+            className="salon-btn"
+            onClick={openCatalog}
+          >
+            <ArrowLeft size={18} aria-hidden="true" />
+            <span>Vissza a művekhez</span>
+          </button>
 
-        <button
-          type="button"
-          className="salon-btn"
-          onClick={() =>
-            openKnowledgeGraph({
-              pillarTab: 'composers',
-              entityId: work.composerId,
-            })
-          }
-        >
-          <Network size={18} aria-hidden="true" />
-          <span>Portrék és Fogalmak</span>
-        </button>
-      </div>
-
-      <header className="player-header">
-        <div className="player-header__badges">
-          <span className="salon-badge salon-badge--era">
-            {ERA_LABELS[work.era]}
-          </span>
-          <span className="salon-badge salon-badge--genre">
-            {GENRE_LABELS[work.genre]}
-          </span>
-          {workListened && (
-            <span
-              data-testid="player-work-listened-badge"
-              className="salon-badge salon-badge--listened"
-            >
-              <CheckCircle2 size={14} aria-hidden="true" />
-              <span>Meghallgatva</span>
-            </span>
-          )}
-        </div>
-
-        {composer && (
-          <div className="player-header__composer-row">
+          <div className="player-view__top-actions">
             <button
               type="button"
-              data-testid="player-composer-portrait-btn"
-              className="player-header__composer-btn"
+              data-testid="player-work-listened-toggle"
+              className="salon-btn player-view__listened-btn"
+              aria-pressed={workListened}
+              data-active={String(workListened)}
+              onClick={() => toggleWorkListened(work.id)}
+            >
+              {workListened ? (
+                <>
+                  <CheckCircle2 size={17} aria-hidden="true" />
+                  <span>Meghallgatva</span>
+                </>
+              ) : (
+                <>
+                  <Circle size={17} aria-hidden="true" />
+                  <span>Megjelölés meghallgatottként</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className="salon-btn"
               onClick={() =>
                 openKnowledgeGraph({
                   pillarTab: 'composers',
@@ -302,96 +355,99 @@ export function PlayerView({
                 })
               }
             >
-              <PortraitAvatar
-                name={composer.fullName}
-                portrait={composer.portrait}
-                size="sm"
-              />
-              <span className="player-header__composer">
-                {composer.fullName} (
-                {composer.deathYear
-                  ? `${composer.birthYear} - ${composer.deathYear}`
-                  : `szül. ${composer.birthYear}`}
-                )
-              </span>
+              <Network size={18} aria-hidden="true" />
+              <span>Portrék és Fogalmak</span>
             </button>
           </div>
-        )}
+        </div>
 
-        <h2 id="player-work-title" className="player-header__title">
-          {work.title}
-        </h2>
-
-        <dl className="player-header__facts">
-          <div className="player-header__fact">
-            <dt>Műjegyzék</dt>
-            <dd>{work.catalogNumber}</dd>
-          </div>
-          <div className="player-header__fact">
-            <dt>Keletkezés</dt>
-            <dd className="tabular-nums">{work.compositionYear}</dd>
-          </div>
-          <div className="player-header__fact">
-            <dt>Hangnem</dt>
-            <dd>{work.keySignature}</dd>
-          </div>
-          <div className="player-header__fact player-header__fact--wide">
-            <dt>Hangszerelés</dt>
-            <dd>{work.instrumentationSummary}</dd>
-          </div>
-        </dl>
-
-        {externalSources.length > 0 && (
-          <div
-            data-testid="player-external-sources"
-            className="player-header__sources"
-            aria-label="További olvasnivaló és kotta"
-          >
-            <span className="player-header__sources-label">
-              További olvasnivaló és kotta:
-            </span>
-            <div className="player-header__sources-links">
-              {externalSources.map((source) => (
-                <a
-                  key={source.url}
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid={`player-external-source-${source.kind}`}
-                  className="player-header__source-link"
+        <header className="player-header player-header--compact">
+          <div className="player-header__top-row">
+            <div className="player-header__identity">
+              {composer && (
+                <button
+                  type="button"
+                  data-testid="player-composer-portrait-btn"
+                  className="player-header__composer-btn"
+                  onClick={() =>
+                    openKnowledgeGraph({
+                      pillarTab: 'composers',
+                      entityId: work.composerId,
+                    })
+                  }
                 >
-                  {source.kind === 'imslp' ? (
-                    <FileMusic size={14} aria-hidden="true" />
-                  ) : (
-                    <Globe size={14} aria-hidden="true" />
-                  )}
-                  <span>{source.label}</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                </a>
-              ))}
+                  <PortraitAvatar
+                    name={composer.fullName}
+                    portrait={composer.portrait}
+                    size="sm"
+                  />
+                  <span className="player-header__composer">
+                    {composer.fullName} (
+                    {composer.deathYear
+                      ? `${composer.birthYear} - ${composer.deathYear}`
+                      : `szül. ${composer.birthYear}`}
+                    )
+                  </span>
+                </button>
+              )}
+
+              <h2 id="player-work-title" className="player-header__title">
+                {work.title}
+              </h2>
+            </div>
+
+            <div className="player-header__badges">
+              <span className="salon-badge salon-badge--era">
+                {ERA_LABELS[work.era]}
+              </span>
+              <span className="salon-badge salon-badge--genre">
+                {GENRE_LABELS[work.genre]}
+              </span>
+              <span className="salon-badge salon-badge--genre tabular-nums">
+                {activeRecording.performerSummary} ({activeRecording.recordingYear})
+              </span>
+              {workListened && (
+                <span
+                  data-testid="player-work-listened-badge"
+                  className="salon-badge salon-badge--listened"
+                >
+                  <CheckCircle2 size={14} aria-hidden="true" />
+                  <span>Meghallgatva</span>
+                </span>
+              )}
             </div>
           </div>
-        )}
-      </header>
 
-      {resumeCandidate && (
-        <ResumePlaybackBanner
-          candidate={resumeCandidate}
-          performerSummary={activeRecording.performerSummary}
-          onResume={resumePlayback}
-          onDismiss={dismissResumeBanner}
-        />
-      )}
+          <dl className="player-header__facts player-header__facts--compact">
+            <div className="player-header__fact">
+              <dt>Műjegyzék</dt>
+              <dd>{work.catalogNumber}</dd>
+            </div>
+            <div className="player-header__fact">
+              <dt>Keletkezés</dt>
+              <dd className="tabular-nums">{work.compositionYear}</dd>
+            </div>
+            <div className="player-header__fact">
+              <dt>Hangnem</dt>
+              <dd>{work.keySignature}</dd>
+            </div>
+            <div className="player-header__fact player-header__fact--wide">
+              <dt>Hangszerelés</dt>
+              <dd>{work.instrumentationSummary}</dd>
+            </div>
+          </dl>
+        </header>
 
-      <div className="player-layout">
-        <div className="player-layout__primary">
-          <div className="player-stage-group">
-            <p data-testid="player-step-1-cue" className="player-step-cue">
-              <span className="player-step-cue__badge">1. lépés</span>
-              <span className="player-step-cue__text">
-                Indítsd el a lejátszást a videón, vagy az alatta lévő gombbal
-              </span>
-            </p>
+        <div className="player-stage">
+          <div className="player-stage__video">
+            {resumeCandidate && (
+              <ResumePlaybackBanner
+                candidate={resumeCandidate}
+                performerSummary={activeRecording.performerSummary}
+                onResume={resumePlayback}
+                onDismiss={dismissResumeBanner}
+              />
+            )}
 
             <YoutubeEmbedStage
               stageContainerRef={stageContainerRef}
@@ -409,58 +465,214 @@ export function PlayerView({
             />
           </div>
 
-          <FormMapTimeline
-            formalSections={work.formalSections}
-            sectionTimings={activeRecording.sectionTimings}
-            sectionSync={sectionSync}
-            onSeekToSection={seekToSection}
-          />
-
-          <ActiveSectionCard
-            formalSections={work.formalSections}
-            sectionSync={sectionSync}
-            showLaymanLayer={state.showLaymanLayer}
-            onOpenConcept={(conceptId) =>
-              openKnowledgeGraph({
-                pillarTab: 'concepts',
-                entityId: conceptId,
-              })
-            }
-          />
-
-          {state.curatorMode && (
-            <CuratorCalibratorPanel
+          <div className="player-stage__analysis">
+            <ActiveSectionCard
               formalSections={work.formalSections}
-              recording={activeRecording}
-              currentTimeSec={snapshot.currentTimeSec}
-              onStampSectionStart={stampSectionStart}
-              onResetTimings={resetTimings}
+              sectionSync={sectionSync}
+              showLaymanLayer={state.showLaymanLayer}
+              onOpenConcept={(conceptId) =>
+                openKnowledgeGraph({
+                  pillarTab: 'concepts',
+                  entityId: conceptId,
+                })
+              }
             />
-          )}
+          </div>
         </div>
 
-        <aside
-          className="player-layout__secondary"
-          aria-label="Interpretációs labor és összevető elemzés"
+        <section
+          className="player-tabs-dock"
+          aria-label="Műelemzés és háttérfülek"
         >
-          <InterpretationLab
-            work={work}
-            recordings={resolvedRecordings}
-            activeRecordingId={activeRecording.id}
-            structureSyncMessage={structureSyncMessage}
-            showLaymanLayer={state.showLaymanLayer}
-            isRecordingListened={isRecordingListened}
-            onSwitchRecording={switchRecording}
-            onToggleRecordingListened={(recordingId) =>
-              toggleRecordingListened(recordingId, work.id)
-            }
-          />
+          <div
+            data-testid="player-tabs"
+            role="tablist"
+            aria-label="Műelemzés és háttérfülek"
+            className="player-tabs-dock__tablist"
+          >
+            {PLAYER_TABS.map((tab, index) => {
+              const isSelected = activeTab === tab.id;
+              const pillCount =
+                tab.id === 'structure'
+                  ? work.formalSections.length
+                  : tab.id === 'ab'
+                    ? resolvedRecordings.length
+                    : null;
 
-          {visualMedia && (
-            <PlayerVisualShowcase workId={work.id} media={visualMedia} />
+              return (
+                <button
+                  key={tab.id}
+                  ref={(node) => {
+                    tabRefs.current[index] = node;
+                  }}
+                  id={tab.testId}
+                  type="button"
+                  role="tab"
+                  data-testid={tab.testId}
+                  aria-selected={isSelected}
+                  aria-controls={tab.panelTestId}
+                  tabIndex={isSelected ? 0 : -1}
+                  data-active={String(isSelected)}
+                  className="player-tabs-dock__tab"
+                  onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                >
+                  {tab.id === 'structure' && (
+                    <ListMusic size={17} aria-hidden="true" />
+                  )}
+                  {tab.id === 'ab' && (
+                    <ArrowLeftRight size={17} aria-hidden="true" />
+                  )}
+                  {tab.id === 'sources' && (
+                    <Landmark size={17} aria-hidden="true" />
+                  )}
+                  <span>{tab.label}</span>
+                  {pillCount !== null && (
+                    <span className="player-tabs-dock__count tabular-nums">
+                      {pillCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeTab === 'structure' && (
+            <div
+              id="player-tabpanel-structure"
+              role="tabpanel"
+              aria-labelledby="player-tab-structure"
+              data-testid="player-tabpanel-structure"
+              className="player-tabs-dock__panel"
+            >
+              <FormMapTimeline
+                formalSections={work.formalSections}
+                sectionTimings={activeRecording.sectionTimings}
+                sectionSync={sectionSync}
+                onSeekToSection={seekToSection}
+              />
+            </div>
           )}
-        </aside>
-      </div>
+
+          {activeTab === 'ab' && (
+            <div
+              id="player-tabpanel-ab"
+              role="tabpanel"
+              aria-labelledby="player-tab-ab"
+              data-testid="player-tabpanel-ab"
+              className="player-tabs-dock__panel"
+            >
+              <InterpretationLab
+                work={work}
+                recordings={resolvedRecordings}
+                activeRecordingId={activeRecording.id}
+                structureSyncMessage={structureSyncMessage}
+                showLaymanLayer={state.showLaymanLayer}
+                isRecordingListened={isRecordingListened}
+                onSwitchRecording={switchRecording}
+                onToggleRecordingListened={(recordingId) =>
+                  toggleRecordingListened(recordingId, work.id)
+                }
+              />
+            </div>
+          )}
+
+          {activeTab === 'sources' && (
+            <div
+              id="player-tabpanel-sources"
+              role="tabpanel"
+              aria-labelledby="player-tab-sources"
+              data-testid="player-tabpanel-sources"
+              className="player-tabs-dock__panel player-sources-panel"
+            >
+              <article
+                data-testid="player-work-synopsis"
+                className="player-synopsis-card"
+                aria-labelledby="player-work-synopsis-heading"
+              >
+                <span className="salon-kicker">Műismertető</span>
+                <h3
+                  id="player-work-synopsis-heading"
+                  className="player-synopsis-card__title"
+                >
+                  Zenetudományi szinopszis
+                </h3>
+                <p className="essay-prose player-synopsis-card__prose">
+                  {work.synopsisMusicological}
+                </p>
+
+                {state.showLaymanLayer && (
+                  <aside
+                    data-testid="player-work-synopsis-layman"
+                    className="player-synopsis-card__layman"
+                    aria-label="Közérthető kalauz"
+                  >
+                    <div className="player-synopsis-card__layman-header">
+                      <BookOpen size={16} aria-hidden="true" />
+                      <span>Közérthető kalauz</span>
+                    </div>
+                    <p className="essay-prose player-synopsis-card__layman-text">
+                      {work.synopsisLayman}
+                    </p>
+                  </aside>
+                )}
+              </article>
+
+              {visualMedia && (
+                <PlayerVisualShowcase workId={work.id} media={visualMedia} />
+              )}
+
+              {externalSources.length > 0 && (
+                <section
+                  data-testid="player-external-sources"
+                  className="player-sources-card"
+                  aria-labelledby="player-external-sources-heading"
+                >
+                  <div className="player-sources-card__header">
+                    <span className="salon-kicker">Hitelesített hivatkozások</span>
+                    <h3
+                      id="player-external-sources-heading"
+                      className="player-sources-card__title"
+                    >
+                      További olvasmányok és források
+                    </h3>
+                  </div>
+
+                  <div className="player-header__sources-links">
+                    {externalSources.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid={`player-external-source-${source.kind}`}
+                        className="player-header__source-link"
+                      >
+                        {source.kind === 'imslp' ? (
+                          <FileMusic size={15} aria-hidden="true" />
+                        ) : (
+                          <Globe size={15} aria-hidden="true" />
+                        )}
+                        <span>{source.label}</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          )}
+        </section>
+
+        {state.curatorMode && (
+          <CuratorCalibratorPanel
+            formalSections={work.formalSections}
+            recording={activeRecording}
+            currentTimeSec={snapshot.currentTimeSec}
+            onStampSectionStart={stampSectionStart}
+            onResetTimings={resetTimings}
+          />
+        )}
       </section>
 
       {!isVisible && (

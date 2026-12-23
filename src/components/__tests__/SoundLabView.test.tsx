@@ -310,6 +310,7 @@ describe('Wave 7-8A: 5. Hanglabor (Alapozó modul + 4 mestermodul, 11 kísérlet
     expect(screen.getByTestId('player-view')).toHaveTextContent(
       'V. (cisz-moll) szimfónia',
     );
+    await user.click(screen.getByTestId('player-tab-ab'));
     const orozcoRecordingOption = screen
       .getAllByTestId('recording-option')
       .find(

@@ -169,7 +169,9 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(screen.getByTestId('active-section-layman-text')).toHaveTextContent(
       'Mit érdemes itt megfigyelni?',
     );
+    await user.click(screen.getByTestId('player-tab-ab'));
     expect(screen.getByTestId('comparison-essay-layman')).toBeInTheDocument();
+    await user.click(screen.getByTestId('player-tab-structure'));
 
     // Toggle layman layer back off
     await user.click(screen.getByTestId('layman-layer-toggle'));
@@ -178,7 +180,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     ).not.toBeInTheDocument();
 
     // Click second formal section pill (Thema fugatum starts at 446s -> 07:26)
-    await user.click(pills[1]!);
+    const structurePills = screen.getAllByTestId('form-section-pill');
+    await user.click(structurePills[1]!);
 
     expect(screen.getByTestId('player-current-time')).toHaveTextContent(
       '07:26',
@@ -186,9 +189,9 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(
       screen.getByTestId('youtube-open-direct-link').getAttribute('href'),
     ).toBe('https://www.youtube.com/watch?v=zzBXZ__LN_M&t=446s');
-    expect(pills[1]).toHaveAttribute('data-active', 'true');
-    expect(pills[1]).toHaveAttribute('aria-current', 'step');
-    expect(pills[0]).toHaveAttribute('data-active', 'false');
+    expect(structurePills[1]).toHaveAttribute('data-active', 'true');
+    expect(structurePills[1]).toHaveAttribute('aria-current', 'step');
+    expect(structurePills[0]).toHaveAttribute('data-active', 'false');
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'II. Thema fugatum: Kettősfúga az ostinato témára',
     );
@@ -208,7 +211,7 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
         '02:00',
       );
     });
-    expect(pills[0]).toHaveAttribute('data-active', 'true');
+    expect(structurePills[0]).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'I. Passacaglia: Ostinato téma és húsz folyamatos variáció',
     );
@@ -295,6 +298,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       'II. Allegretto',
     );
 
+    // Switch to Tab 2: Másik előadó (A/B)
+    await user.click(screen.getByTestId('player-tab-ab'));
     const recordingCards = screen.getAllByTestId('recording-option');
     expect(recordingCards).toHaveLength(3);
     expect(recordingCards[0]).toHaveAttribute(
@@ -322,6 +327,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       'II. Allegretto',
     );
 
+    // Switch back to Tab 1 (Formai térkép) and confirm II. Allegretto pill is active
+    await user.click(screen.getByTestId('player-tab-structure'));
     const activePill = screen
       .getAllByTestId('form-section-pill')
       .find((pill) => pill.getAttribute('data-section-id') === 'sym7-mvt2');
@@ -336,6 +343,7 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     render(<App playerControllerFactory={manualFactory} />);
     await openWorkCard(user, 'bach-bwv582');
 
+    await user.click(screen.getByTestId('player-tab-ab'));
     const firstRecordingCard = screen.getAllByTestId('recording-option')[0]!;
     const listenedBtn = within(firstRecordingCard).getByTestId(
       'recording-listened-toggle',
@@ -491,7 +499,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(formPills[0]).toHaveTextContent('00:07 - 07:40');
     expect(formPills[1]).toHaveTextContent('07:40 - 12:41');
 
-    // Recording authenticity badge updates to Kurátori kalibráció
+    // Recording authenticity badge updates to Kurátori kalibráció in Tab 2 (A/B)
+    await user.click(screen.getByTestId('player-tab-ab'));
     expect(screen.getAllByTestId('recording-option')[0]).toHaveTextContent(
       'Kurátori kalibráció',
     );
@@ -578,6 +587,7 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     await user.click(screen.getByTestId('custom-video-url-save-btn'));
     expect(screen.getByTestId('custom-video-url-feedback')).toBeInTheDocument();
 
+    await user.click(screen.getByTestId('player-tab-ab'));
     const goodeOption = screen
       .getAllByTestId('recording-option')
       .find((opt) => opt.getAttribute('data-recording-id') === 'bach-bwv582-goode');
@@ -589,47 +599,90 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     ).not.toBeInTheDocument();
   });
 
-  it('Wave 4: a Hallgatóterem megjeleníti az 1., 2. és 3. lépés útmutatóit és az előadóváltó egyértelmű feliratait', async () => {
-    const user = userEvent.setup();
-    const manualFactory: PlayerControllerFactory = (options) =>
-      createManualOnlyPlayerController(options);
+  it('Wave 10: a Hallgatóterem 3 tiszta fülbe rendezi a Formai térképet, a Másik előadó (A/B) labort és a Kézirat és forrásokat, billentyűzettel is vezérelhetően', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+      const user = userEvent.setup();
+      const manualFactory: PlayerControllerFactory = (options) =>
+        createManualOnlyPlayerController(options);
 
-    render(<App playerControllerFactory={manualFactory} />);
-    await openWorkCard(user, 'beethoven-sym7');
+      render(<App playerControllerFactory={manualFactory} />);
+      await openWorkCard(user, 'beethoven-sym7');
 
-    const step1 = screen.getByTestId('player-step-1-cue');
-    expect(step1).toHaveTextContent('1. lépés');
-    expect(step1).toHaveTextContent(
-      'Indítsd el a lejátszást a videón, vagy az alatta lévő gombbal',
-    );
+      // Live commentary (ActiveSectionCard) is always visible alongside the video stage
+      expect(screen.getByTestId('active-section-card')).toBeInTheDocument();
 
-    const step2 = screen.getByTestId('player-step-2-cue');
-    expect(step2).toHaveTextContent('2. lépés');
-    expect(step2).toHaveTextContent(
-      'Kattints bármelyik tételre vagy szakaszra az azonnali ugráshoz',
-    );
+      const tabStructure = screen.getByTestId('player-tab-structure');
+      const tabAb = screen.getByTestId('player-tab-ab');
+      const tabSources = screen.getByTestId('player-tab-sources');
 
-    const step3 = screen.getByTestId('player-step-3-cue');
-    expect(step3).toHaveTextContent('3. lépés');
-    expect(step3).toHaveTextContent(
-      'Válassz másik előadót az összehasonlításhoz: a zene ugyanott folytatódik',
-    );
+      // Default tab is Formai térkép
+      expect(tabStructure).toHaveAttribute('aria-selected', 'true');
+      expect(tabStructure).toHaveTextContent('Formai térkép');
+      expect(tabAb).toHaveAttribute('aria-selected', 'false');
+      expect(tabAb).toHaveTextContent('Másik előadó (A/B)');
+      expect(tabSources).toHaveAttribute('aria-selected', 'false');
+      expect(tabSources).toHaveTextContent('Kézirat és források');
 
-    const recordingOptions = screen.getAllByTestId('recording-option');
-    expect(recordingOptions[0]).toHaveTextContent('Jelenleg ez szól');
-    expect(recordingOptions[1]).toHaveTextContent(
-      'Hallgatás ezzel az előadóval',
-    );
+      expect(screen.getByTestId('player-tabpanel-structure')).toBeInTheDocument();
+      expect(screen.getByTestId('form-map')).toBeInTheDocument();
+      expect(
+        screen.queryByTestId('player-tabpanel-ab'),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId('player-tabpanel-sources'),
+      ).not.toBeInTheDocument();
 
-    // Switching recording swaps the everyday labels cleanly
-    await user.click(recordingOptions[1]!);
-    expect(recordingOptions[1]).toHaveTextContent('Jelenleg ez szól');
-    expect(recordingOptions[0]).toHaveTextContent(
-      'Hallgatás ezzel az előadóval',
-    );
+      // Keyboard navigation across tabs (ArrowRight -> End -> ArrowLeft -> Home)
+      tabStructure.focus();
+      await user.keyboard('{ArrowRight}');
+      expect(tabAb).toHaveAttribute('aria-selected', 'true');
+      expect(tabAb).toHaveFocus();
+      expect(screen.getByTestId('player-tabpanel-ab')).toBeInTheDocument();
+
+      const recordingOptions = screen.getAllByTestId('recording-option');
+      expect(recordingOptions[0]).toHaveTextContent('Jelenleg ez szól');
+      expect(recordingOptions[1]).toHaveTextContent(
+        'Hallgatás ezzel az előadóval',
+      );
+      await user.click(recordingOptions[1]!);
+      expect(recordingOptions[1]).toHaveTextContent('Jelenleg ez szól');
+      expect(recordingOptions[0]).toHaveTextContent(
+        'Hallgatás ezzel az előadóval',
+      );
+
+      tabAb.focus();
+      await user.keyboard('{End}');
+      expect(tabSources).toHaveAttribute('aria-selected', 'true');
+      expect(tabSources).toHaveFocus();
+      expect(screen.getByTestId('player-tabpanel-sources')).toBeInTheDocument();
+      expect(screen.getByTestId('player-work-synopsis')).toBeInTheDocument();
+      expect(screen.getByTestId('player-visual-showcase')).toBeInTheDocument();
+      expect(screen.getByTestId('player-external-sources')).toBeInTheDocument();
+
+      await user.keyboard('{Home}');
+      expect(tabStructure).toHaveAttribute('aria-selected', 'true');
+      expect(tabStructure).toHaveFocus();
+
+      // Switching to another work resets activeTab back to structure
+      await user.click(tabSources);
+      expect(tabSources).toHaveAttribute('aria-selected', 'true');
+      await user.click(screen.getByTestId('player-back-to-catalog-btn'));
+      await openWorkCard(user, 'bach-bwv582');
+      expect(screen.getByTestId('player-tab-structure')).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 
-  it('Wave 7: 1 kattintásos Külső YouTube + szinkron időmérő átváltás, visszatérés beágyazott módba, és hitelesített Wikipédia + IMSLP források a fejlécben', async () => {
+  it('Wave 7: 1 kattintásos Külső YouTube + szinkron időmérő átváltás, visszatérés beágyazott módba, és hitelesített Wikipédia + IMSLP források a Kézirat és források fülön', async () => {
     const user = userEvent.setup();
     const mockYt = createMockYoutubeFactory();
     render(<App playerControllerFactory={mockYt.factory} />);
@@ -640,7 +693,8 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       expect(mockYt.players.length).toBeGreaterThanOrEqual(1);
     });
 
-    // Verify player-external-sources in header (HU + EN + IMSLP)
+    // Verify player-external-sources inside Tab 3: Kézirat és források (HU + EN + IMSLP)
+    await user.click(screen.getByTestId('player-tab-sources'));
     const externalSources = screen.getByTestId('player-external-sources');
     expect(
       within(externalSources).getByTestId('player-external-source-wikipedia-hu'),
@@ -709,6 +763,7 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
 
     // Open Bach BWV 582 (has galleryItem Thomaskirche + cover baroque organ)
     await openWorkCard(user, 'bach-bwv582');
+    await user.click(screen.getByTestId('player-tab-sources'));
 
     const showcase = screen.getByTestId('player-visual-showcase');
     expect(showcase).toHaveTextContent('Korabeli látvány és kézirat');
@@ -751,6 +806,7 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     // Switch back to catalog and open Mahler Sym 5 (cover artwork only, Caspar David Friedrich)
     await user.click(screen.getByTestId('player-back-to-catalog-btn'));
     await openWorkCard(user, 'mahler-sym5');
+    await user.click(screen.getByTestId('player-tab-sources'));
 
     const mahlerShowcase = screen.getByTestId('player-visual-showcase');
     expect(
