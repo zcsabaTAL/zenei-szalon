@@ -86,7 +86,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
     labAudioEngine.stopAll();
   });
 
-  it('vendég módban mutatja a Profil menüt, a Közérthető magyarázat kapcsolót és a v23 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
+  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v24 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -124,8 +124,23 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(panel).getByTestId('settings-toggle-btn'),
       ).toBeInTheDocument();
       expect(within(panel).getByTestId('app-version-badge')).toHaveTextContent(
-        'Zenei Szalon · v23',
+        'Zenei Szalon · v24',
       );
+
+      // Wave 24: printable A4 help guide links present in top bar, Profile menu, and footer
+      for (const linkTestId of [
+        'top-help-guide-link',
+        'profile-help-guide-link',
+        'footer-help-guide-link',
+      ]) {
+        const helpLink = screen.getByTestId(linkTestId);
+        expect(helpLink).toHaveAttribute(
+          'href',
+          expect.stringContaining('hasznalati-utmutato.html'),
+        );
+        expect(helpLink).toHaveAttribute('target', '_blank');
+        expect(helpLink).toHaveAttribute('rel', 'noopener noreferrer');
+      }
 
       // Escape closes panel and returns focus to trigger
       await user.keyboard('{Escape}');

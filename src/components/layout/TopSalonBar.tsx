@@ -3,6 +3,7 @@ import {
   AudioWaveform,
   BookMarked,
   Headphones,
+  HelpCircle,
   Library,
   Network,
 } from 'lucide-react';
@@ -31,6 +32,8 @@ export function TopSalonBar({
     openSoundLab,
   } = useSalonState();
 
+  const helpGuideUrl = `${import.meta.env.BASE_URL}hasznalati-utmutato.html`;
+
   return (
     <header className="top-salon-bar">
       <div className="top-salon-bar__top-row">
@@ -49,8 +52,20 @@ export function TopSalonBar({
         <div
           className="top-salon-bar__utilities"
           role="group"
-          aria-label="Profil és beállítások"
+          aria-label="Súgó, profil és beállítások"
         >
+          <a
+            href={helpGuideUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="top-help-guide-link"
+            className="salon-utility-btn top-salon-bar__help-link"
+            aria-label="Képes használati útmutató és súgó megnyitása új lapon"
+          >
+            <HelpCircle size={18} aria-hidden="true" />
+            <span>Súgó</span>
+          </a>
+
           <ProfileMenu
             isSettingsOpen={isSettingsOpen}
             onToggleSettings={onToggleSettings}

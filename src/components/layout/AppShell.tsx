@@ -73,10 +73,21 @@ export function AppShell({
         </main>
 
         <footer className="salon-footer">
-          <p className="salon-footer__text">
-            Zenei Szalon: zenetudományi műhely, összehasonlító interpretációtár és
-            hitelesített szakirodalmi tudásgráf.
-          </p>
+          <div className="salon-footer__inner">
+            <p className="salon-footer__text">
+              Zenei Szalon: zenetudományi műhely, összehasonlító interpretációtár
+              és hitelesített szakirodalmi tudásgráf.
+            </p>
+            <a
+              href={`${import.meta.env.BASE_URL}hasznalati-utmutato.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-help-guide-link"
+              className="salon-footer__guide-link"
+            >
+              Képes használati útmutató (nyomtatható A4) →
+            </a>
+          </div>
         </footer>
       </div>
 

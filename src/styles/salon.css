@@ -58,10 +58,47 @@
   border-top: 1px solid var(--border-subtle);
 }
 
+.salon-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .salon-footer__text {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--text-sm);
+}
+
+.salon-footer__guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--accent-brass);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.salon-footer__guide-link:hover {
+  border-color: var(--accent-brass);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+.top-salon-bar__help-link,
+.profile-menu__help-link {
+  text-decoration: none;
 }
 
 /* Noise-free TopSalonBar (Wave 17: compact desktop & mobile header) */

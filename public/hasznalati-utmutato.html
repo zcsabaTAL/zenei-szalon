@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenei Szalon - Családi használati útmutató és súgó (A4)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8mm 9.5mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background: #14100E;
+      color: #231C16;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only toolbar (hidden automatically on print / PDF export) */
+    .screen-toolbar {
+      max-width: 191mm;
+      margin: 14px auto 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #1E1916;
+      border: 1px solid #54463B;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .screen-toolbar__group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .screen-toolbar__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid #725D48;
+      background: #28211D;
+      color: #F3ECDC;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .screen-toolbar__btn:hover {
+      background: #362C25;
+      border-color: #DCA847;
+    }
+
+    .screen-toolbar__btn--primary {
+      background: #CE6169;
+      border-color: #CE6169;
+      color: #14100E;
+    }
+
+    .screen-toolbar__btn--primary:hover {
+      background: #E07A81;
+      border-color: #E07A81;
+    }
+
+    .screen-toolbar__note {
+      font-size: 13px;
+      color: #D6C9B4;
+    }
+
+    .sheet-wrapper {
+      padding: 0 10px 24px;
+    }
+
+    .sheet {
+      width: 191mm;
+      max-width: 100%;
+      min-height: 279mm;
+      margin: 0 auto;
+      padding: 3.8mm 4.6mm;
+      background: #FDFBF6;
+      border: 0.4mm solid #D7C9B0;
+      border-radius: 2.8mm;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF;
+      }
+      .screen-toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+      }
+      .sheet {
+        width: 100%;
+        height: 279mm;
+        min-height: 279mm;
+        max-height: 279mm;
+        box-shadow: none;
+        border: 0.35mm solid #D7C9B0;
+        overflow: hidden;
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 4.5mm;
+      padding-bottom: 2.4mm;
+      border-bottom: 0.45mm solid #8A5A19;
+    }
+
+    .header__left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8mm;
+    }
+
+    .kicker {
+      font-size: 6.6pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A5A19;
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19.5pt;
+      font-weight: 700;
+      line-height: 1.04;
+      color: #7A1C24;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 8.1pt;
+      line-height: 1.32;
+      color: #4A3E35;
+    }
+
+    .url-box {
+      width: 62mm;
+      flex-shrink: 0;
+      padding: 2.1mm 3mm;
+      border-radius: 2mm;
+      background: #1E1916;
+      border: 0.45mm solid #DCA847;
+      color: #F3ECDC;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.7mm;
+      text-decoration: none;
+    }
+
+    .url-box__label {
+      font-size: 6.1pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #DCA847;
+    }
+
+    .url-box__link {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.22;
+    }
+
+    .url-box__note {
+      font-size: 6.5pt;
+      color: #D6C9B4;
+      line-height: 1.22;
+    }
+
+    /* Intro + 5-menu overview */
+    .overview {
+      display: grid;
+      grid-template-columns: 0.94fr 1.26fr;
+      gap: 3mm;
+    }
+
+    .panel {
+      background: #F7F2E7;
+      border: 0.3mm solid #DED3BE;
+      border-radius: 2mm;
+      padding: 2.1mm 2.8mm;
+    }
+
+    .panel__heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #7A1C24;
+      margin-bottom: 1.1mm;
+    }
+
+    .panel__text {
+      font-size: 7.45pt;
+      line-height: 1.35;
+      color: #352B23;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1mm;
+      margin-top: 1.5mm;
+    }
+
+    .stat-pill {
+      font-size: 6.45pt;
+      font-weight: 700;
+      padding: 0.5mm 1.6mm;
+      border-radius: 10mm;
+      background: #FDFBF6;
+      border: 0.25mm solid #C4B497;
+      color: #5E141B;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75mm;
+    }
+
+    .menu-list li {
+      font-size: 7.3pt;
+      line-height: 1.28;
+      color: #352B23;
+      display: flex;
+      align-items: baseline;
+      gap: 1.4mm;
+    }
+
+    .menu-num {
+      display: inline-block;
+      min-width: 19.5mm;
+      font-weight: 700;
+      color: #7A1C24;
+      flex-shrink: 0;
+    }
+
+    /* 2x2 Visual Guide Grid */
+    .guide-section__bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.4mm;
+    }
+
+    .guide-section__title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 10.1pt;
+      font-weight: 700;
+      color: #231C16;
+    }
+
+    .guide-section__hint {
+      font-size: 6.9pt;
+      color: #6B5B4E;
+      font-weight: 600;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.6mm;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 0.35mm solid #D7C9B0;
+      border-radius: 2.2mm;
+      padding: 2mm 2.3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35mm;
+    }
+
+    .step-card__head {
+      display: flex;
+      align-items: center;
+      gap: 1.7mm;
+    }
+
+    .step-badge {
+      width: 4.9mm;
+      height: 4.9mm;
+      border-radius: 50%;
+      background: #7A1C24;
+      color: #FDFBF6;
+      font-size: 7.7pt;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card__title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 8.9pt;
+      font-weight: 700;
+      color: #231C16;
+      line-height: 1.15;
+    }
+
+    .shot-frame {
+      width: 100%;
+      height: 41.5mm;
+      border-radius: 1.5mm;
+      overflow: hidden;
+      border: 0.38mm solid #8A5A19;
+      background: #14100E;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .step-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+
+    .step-bullets li {
+      font-size: 7.15pt;
+      line-height: 1.3;
+      color: #352B23;
+      padding-left: 2.5mm;
+      position: relative;
+    }
+
+    .step-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0.35mm;
+      color: #8A5A19;
+      font-weight: 700;
+    }
+
+    .step-bullets strong {
+      color: #231C16;
+    }
+
+    /* Bottom Tips Strip */
+    .tips {
+      background: #F4ECDD;
+      border: 0.35mm solid #C49B54;
+      border-radius: 2mm;
+      padding: 2mm 2.6mm;
+    }
+
+    .tips__heading {
+      font-size: 6.9pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7A1C24;
+      margin-bottom: 1.3mm;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.3mm;
+    }
+
+    .tip-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45mm;
+    }
+
+    .tip-item__title {
+      font-size: 7.3pt;
+      font-weight: 700;
+      color: #231C16;
+    }
+
+    .tip-item__text {
+      font-size: 6.8pt;
+      line-height: 1.28;
+      color: #4A3E35;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.5pt;
+      color: #6B5B4E;
+      padding-top: 0.8mm;
+      border-top: 0.25mm solid #DED3BE;
+    }
+
+    @media screen and (max-width: 720px) {
+      .sheet {
+        min-height: auto;
+        padding: 14px;
+        gap: 14px;
+      }
+      .header,
+      .overview,
+      .grid-2x2,
+      .tips-grid,
+      .footer {
+        display: flex;
+        flex-direction: column;
+      }
+      .url-box {
+        width: 100%;
+      }
+      .shot-frame {
+        height: auto;
+        aspect-ratio: 16 / 10;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="screen-toolbar" aria-label="Útmutató vezérlők">
+    <div class="screen-toolbar__group">
+      <a href="./" class="screen-toolbar__btn">← Vissza a Zenei Szalonba</a>
+      <span class="screen-toolbar__note">1 oldalas, nyomtatható A4-es családi használati útmutató</span>
+    </div>
+    <button type="button" class="screen-toolbar__btn screen-toolbar__btn--primary" onclick="window.print()">
+      Nyomtatás / Mentés PDF-be (A4)
+    </button>
+  </nav>
+
+  <div class="sheet-wrapper">
+    <main class="sheet">
+      <header class="header">
+        <div class="header__left">
+          <div class="kicker">Családi zenetudományi műhely és interpretációtár</div>
+          <h1 class="title">Zenei Szalon</h1>
+          <p class="subtitle">
+            Zaj- és algoritmusmentes klasszikus zenei szalon a családnak: teljes koncertfelvételek,
+            élő zenetudományi elemzés, előadó-összehasonlítás, forrástár és interaktív Hanglabor egyetlen felületen.
+          </p>
+        </div>
+        <a href="./" class="url-box">
+          <div class="url-box__label">Megnyitás böngészőben</div>
+          <div class="url-box__link">zcsabatal.github.io/zenei-szalon</div>
+          <div class="url-box__note">Számítógépen, tableten és telefonon is működik, telepítés nélkül. (v24)</div>
+        </a>
+      </header>
+
+      <section class="overview">
+        <div class="panel">
+          <h2 class="panel__heading">Mi ez az alkalmazás?</h2>
+          <p class="panel__text">
+            A <strong>Zenei Szalon</strong> a nyugodt, elmélyült zenehallgatást köti össze a zenetörténettel.
+            Miközben egy mű szól, a képernyő követi a tételszerkezetet, egy kattintással összevethetők a legendás
+            karmesterek és szólisták, a háttérben pedig portrék, kiadástörténeti érdekességek és archív filmek segítik a felfedezést.
+          </p>
+          <div class="stats-row">
+            <span class="stat-pill">24 kanonikus mű</span>
+            <span class="stat-pill">57 ellenőrzött felvétel</span>
+            <span class="stat-pill">22 zeneszerző · 54 előadó</span>
+            <span class="stat-pill">199 forrás · 11 archív videó</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__heading">Az 5 fő menüpont a felső sávban</h2>
+          <ul class="menu-list">
+            <li><span class="menu-num">1. Művek</span><span>Nyitó galéria festményborítókkal, zeneszerzői szűrővel és szabad szavas keresővel.</span></li>
+            <li><span class="menu-num">2. Hallgatóterem</span><span>Koncertvideó + zenével szinkronban frissülő elemzés, Formai térkép, A/B labor és Kézirattár.</span></li>
+            <li><span class="menu-num">3. Portrék</span><span>Zeneszerzők, karmesterek, 46 zenei fogalom, szakirodalom, valamint Idővonal és 6 hatáslánc.</span></li>
+            <li><span class="menu-num">4. Könyvtár</span><span>Szakfolyóiratok, monográfiák, Wikipédia, IMSLP kották, MEK OSZK és Videótár egy polcon.</span></li>
+            <li><span class="menu-num">5. Hanglabor</span><span>Játékos, valódi hangzású zenei kísérletek, kotta- és ritmusjáték, kvíz (főleg a gyerekeknek).</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="guide-section__bar">
+          <h2 class="guide-section__title">Használat 4 egyszerű lépésben</h2>
+          <span class="guide-section__hint">Minden fő funkció 1-2 kattintással elérhető</span>
+        </div>
+
+        <div class="grid-2x2">
+          <article class="step-card">
+            <div class="step-card__head">
+              <span class="step-badge">1</span>
+              <h3 class="step-card__title">Válassz művet a Galériából (1. Művek)</h3>
+            </div>
+            <div class="shot-frame">
+              <img src="./guide/gallery.png" alt="Zenei Szalon nyitó galéria" />
+            </div>
+            <ul class="step-bullets">
+              <li>Kattints bármelyik festményre vagy a <strong>Hallgatás</strong> gombra: azonnal megnyílik a Hallgatóterem.</li>
+              <li>A felső sávban zeneszerző szerint szűrhetsz (<strong>Mind (22)</strong> gombbal mindenki látszik), a kereső pedig bármilyen fogalomra vagy előadóra rálel.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__head">
+              <span class="step-badge">2</span>
+              <h3 class="step-card__title">Hallgass és ugorj tételre (2. Hallgatóterem)</h3>
+            </div>
+            <div class="shot-frame">
+              <img src="./guide/player.png" alt="Hallgatóterem és Formai térkép" />
+            </div>
+            <ul class="step-bullets">
+              <li>Indítsd el a felvételt: a videó mellett élőben frissül az éppen szóló tétel elemzése és hallgatási szempontjai.</li>
+              <li>Alul 3 fül vár: a <strong>Formai térképen</strong> egy kattintással ugorhatsz tételre; a <strong>Kézirat és források</strong> fülön forrástörténet, magyar vonatkozás és archív videók találhatók.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__head">
+              <span class="step-badge">3</span>
+              <h3 class="step-card__title">Hasonlíts össze előadókat (A/B labor)</h3>
+            </div>
+            <div class="shot-frame">
+              <img src="./guide/ab-chart.png" alt="Tempó- és aránytérkép a Goldberg-variációkon" />
+            </div>
+            <ul class="step-bullets">
+              <li>A <strong>Tempó- és aránytérképen</strong> azonnal látszik, ki milyen tempóban játszik (pl. Gould 38 perc vs. Rondeau 94 perc a Goldbergben).</li>
+              <li>Bármely színes tételsávra vagy előadókártyára kattintva a másik felvétel pontosan ugyanott, annál a tételnél szólal meg.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__head">
+              <span class="step-badge">4</span>
+              <h3 class="step-card__title">Idővonal, hatásláncok és Videótár</h3>
+            </div>
+            <div class="shot-frame">
+              <img src="./guide/lineage.png" alt="Zenetörténeti idővonal és 6 hatáslánc" />
+            </div>
+            <ul class="step-bullets">
+              <li>A <strong>Portrék -> Idővonal és hatásláncok</strong> fülön 1653-tól napjainkig követhetők a mester-tanítvány láncok, a magyar zenetörténeti ív és Bach modern öröksége.</li>
+              <li>A <strong>Könyvtár -> Videótár</strong> polcon 11 archív interjú és film (pl. Kodály saját hangján Bartókról) nézhető meg helyben.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="tips">
+        <h2 class="tips__heading">4 hasznos családi tipp</h2>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <div class="tip-item__title">Profil és beállítások</div>
+            <p class="tip-item__text">A jobb felső <strong>Profil</strong> gombban válthatsz világos/sötét témát, bekapcsolhatod a <strong>Közérthető magyarázatot</strong>, és Google-belépéssel mentheted a haladásodat.</p>
+          </div>
+          <div class="tip-item">
+            <div class="tip-item__title">Folyamatos háttérzene</div>
+            <p class="tip-item__text">Ha hallgatás közben portrékat vagy forrásokat olvasol, a zene nem áll le: alul egy kis sávon tovább szól, és 1 kattintással visszatérhetsz.</p>
+          </div>
+          <div class="tip-item">
+            <div class="tip-item__title">Pillanat megosztása</div>
+            <p class="tip-item__text">A <strong>Link másolása</strong> gomb a pontos másodpercet és előadót is beleteszi a linkbe, így bárkinek elküldhetsz egy kedvenc zenei fordulópontot.</p>
+          </div>
+          <div class="tip-item">
+            <div class="tip-item__title">Gyerekeknek: 5. Hanglabor</div>
+            <p class="tip-item__text">Valódi hangszerhangokkal működő kotta- és ritmusjáték, Bach-katedrális és Bartók-tükörjáték, ahol hallva és játszva fedezhetők fel a zene titkai.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Zenei Szalon · Családi kiadás (v24) · Teljesen ingyenes, regisztráció nélkül is használható</span>
+        <span>https://zcsabatal.github.io/zenei-szalon/</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

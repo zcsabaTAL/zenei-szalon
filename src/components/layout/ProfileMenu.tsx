@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Cloud,
   CloudAlert,
+  HelpCircle,
   LogIn,
   LogOut,
   Moon,
@@ -371,8 +372,31 @@ export function ProfileMenu({
 
           <section
             className="profile-menu__section"
-            aria-label="Szalonbeállítások"
+            aria-label="Súgó és szalonbeállítások"
           >
+            <a
+              href={`${import.meta.env.BASE_URL}hasznalati-utmutato.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="profile-help-guide-link"
+              className="profile-menu__settings-btn profile-menu__help-link"
+              onClick={closeMenu}
+            >
+              <HelpCircle
+                size={18}
+                aria-hidden="true"
+                className="profile-menu__settings-icon"
+              />
+              <span className="profile-menu__settings-text">
+                <span className="profile-menu__settings-title">
+                  Használati útmutató (A4 súgó)
+                </span>
+                <span className="profile-menu__settings-subtitle">
+                  Képes, 1 oldalas családi útmutató és nyomtatható nézet
+                </span>
+              </span>
+            </a>
+
             <button
               type="button"
               data-testid="settings-toggle-btn"
