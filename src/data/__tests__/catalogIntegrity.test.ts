@@ -1053,6 +1053,13 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(CITATION_SOURCE_LINKS['jarvinen-2013']?.[0]?.url).toBe(
       'https://research.ebsco.com/plink/5a96e4d4-b17b-3baa-9482-7e571d79f0b0',
     );
+    // Verify exact 9 processed Open Music Theory (OMT) chapter links across 3 citations (5 + 2 + 2)
+    expect(CITATION_SOURCE_LINKS['omt-sonata-theory']).toHaveLength(5);
+    expect(CITATION_SOURCE_LINKS['omt-sonata-theory']?.[3]?.url).toBe(
+      'https://openmusictheory.github.io/sonataThematicModules.html',
+    );
+    expect(CITATION_SOURCE_LINKS['omt-modal-mixture']).toHaveLength(2);
+    expect(CITATION_SOURCE_LINKS['omt-meter-rhythm']).toHaveLength(2);
 
     // Verify exact Hungarian Wikipedia absences (no guessed HU links)
     const bachWiki = WIKIPEDIA_LIBRARY_ITEMS.find(

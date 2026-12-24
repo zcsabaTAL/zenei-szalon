@@ -131,7 +131,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1897,
     era: 'romantika',
     portraitSummary:
-      'A romantikus szimfónia és kamarazene klasszikus arányőrzője és belső megújítója, aki Bach kontrapunktját, Beethoven szonátadramaturgiáját és a fejlesztő variálás sűrű motivikus hálóját forrasztotta egybe. Harmóniavilágának mélységét a párhuzamos dúr-moll kölcsönzés (modal mixture: ♭VI, iv, Picardiai terc kadenciális moduláció nélküli árnyalatai) és a dominánst feszülten előkészítő kromatikusan alterált szubdominánsok (nápolyi N6 és bővített szextakkordok le-fi feszültsége; Open Music Theory, Shaffer, Hughes, Moseley, 2014) teszik összetéveszthetetlenné.',
+      'A romantikus szimfónia és kamarazene klasszikus arányőrzője és belső megújítója, aki Bach kontrapunktját, Beethoven szonátadramaturgiáját és a fejlesztő variálás sűrű motivikus hálóját forrasztotta egybe. Harmóniavilágának mélységét a névrokon (azonos alaphangú) dúr-moll kölcsönzés (modal mixture: ♭VI, iv, Picardiai terc kadenciális moduláció nélküli árnyalatai) és a dominánst feszülten előkészítő kromatikusan alterált szubdominánsok (nápolyi N6 és bővített szextakkordok le-fi feszültsége; Open Music Theory, Shaffer, Hughes, Moseley, 2014) teszik összetéveszthetetlenné.',
     laymanSummary:
       'A nagy romantikus mester, aki a régi korok (Bach és Beethoven) szilárd építészetét mély, őszi romantikus szenvedéllyel töltötte meg: zenéjében minden apró dallammagból gazdag, összefüggő világ nő ki. Ha figyeled a harmóniáit, érezni fogod a jellegzetes „brahmsi” borzongást: bátran kölcsönöz sötétebb moll vagy fényesebb dúr színeket anélkül, hogy elhagyná az alaphangnemet, és feszült, sűrű előkészítő akkordokkal mélyíti el a fordulópontokat.',
     stylisticHallmarks: [
@@ -221,7 +221,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1809,
     era: 'klasszika',
     portraitSummary:
-      'A bécsi klasszikus szimfónia és vonósnégyes megteremtője, aki a tömör motivikus kidolgozást, a ragyogó szonátaforma-egyensúlyt és a szellemes zenei humort egységes nagyformai építészetté emelte. A modern szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) tükrében művei állandó, szellemes párbeszédben állnak a klasszikus normákkal (defaults) és eltérésekkel (deformations): az expozíción kívüli lassú bevezetések, a retorikus medial caesura (MC), az EEC és ESC kadenciális pillérek és a monotematikus melléktémák (S kibontása P-ből) mestere.',
+      'A bécsi klasszikus szimfónia és vonósnégyes megteremtője, aki a tömör motivikus kidolgozást, a ragyogó szonátaforma-egyensúlyt és a szellemes zenei humort egységes nagyformai építészetté emelte. A modern szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) tükrében művei állandó, szellemes párbeszédben állnak a klasszikus normákkal (defaults) és eltérésekkel (deformations): az expozíción kívüli lassú bevezetések, a retorikus mediális cezúra (MC), az EEC és ESC kadenciális pillérek és a monotematikus melléktémák (S kibontása P-ből) mestere.',
     laymanSummary:
       'A szimfónia atyja, aki csaknem harminc évig az Esterházy hercegek magyarországi kastélyában kísérletezett saját zenekarával, majd Londonban világsikerű, tréfás és életörömtől sugárzó mesterműveket alkotott. Ha figyeled, hogyan építi fel a szonátáit, észre fogod venni a pajkos zenei humorát: egy lassú, kíváncsi bevezetéssel felhúzza a függönyt, feszült kis szünettel készíti elő az új dallamot, sőt gyakran ugyanabból az egyetlen dallamötletből növeszt ki egész tételrészeket!',
     stylisticHallmarks: [
@@ -239,7 +239,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1924,
     era: 'romantika',
     portraitSummary:
-      'A késő romantikus és verista olasz opera legnagyobb színházi géniusza, akinél a félreismerhetetlen dallamérzék, a wagneri motívumszövés és a lélektani pontosságú zenekari hangfestészet elsöprő erejű zenedrámává olvad. Harmóniai eszköztárában a párhuzamos dúr-moll kölcsönzések (modal mixture) és a kromatikusan alterált szubdominánsok (nápolyi és bővített szextakkordok; Open Music Theory, Shaffer, Hughes, Moseley, 2014) a tonális központ megtartása mellett válnak azonnali színpadi lélektanná.',
+      'A késő romantikus és verista olasz opera legnagyobb színházi géniusza, akinél a félreismerhetetlen dallamérzék, a wagneri motívumszövés és a lélektani pontosságú zenekari hangfestészet elsöprő erejű zenedrámává olvad. Harmóniai eszköztárában a névrokon (azonos alaphangú) dúr-moll kölcsönzések (modal mixture) és a kromatikusan alterált szubdominánsok (nápolyi és bővített szextakkordok; Open Music Theory, Shaffer, Hughes, Moseley, 2014) a tonális központ megtartása mellett válnak azonnali színpadi lélektanná.',
     laymanSummary:
       'Az olasz opera varázslója, aki olyan szívbemarkoló áriákat és filmszerűen feszült színpadi pillanatokat írt, hogy pár perc alatt mélyen átélheted szereplői szerelmét, félelmét és életvágyát. Titka a harmóniáiban is rejlik: egyetlen váratlanul kölcsönzött, elsötétülő vagy hirtelen felragyogó akkorddal képes azonnal elszorítani a torkodat anélkül, hogy elveszítenéd a dallam biztos talaját.',
     stylisticHallmarks: [
@@ -491,7 +491,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1856,
     era: 'romantika',
     portraitSummary:
-      'A párizsi romantikus balettzene (Giselle) és a francia opéra-comique mestere, akinek 1847-es Cantique de Noël (O Holy Night) című karácsonyi himnusza operai ívvel, 12/8-os összetett négyes metrumú (négy pontozott negyedre osztott) pasztorális lüktetéssel és a középrész kifejező moll kölcsönzésével (modal mixture; Open Music Theory, Shaffer, Hughes, Moseley, 2014) hódította meg a világot.',
+      'A párizsi romantikus balettzene (Giselle) és a francia opéra-comique mestere, akinek 1847-es Cantique de Noël (O Holy Night) című karácsonyi himnusza operai ívvel, 12/8-os összetett négyes metrumú (compound quadruple, négy pontozott negyedre osztott; Open Music Theory, Shaffer, Hughes, Moseley, 2014) pasztorális lüktetéssel, valamint a középrész diatonikus párhuzamos moll és mediáns árnyékolásával (vi - iii - ii - vi, élénk kontrasztban a későbbi romantikus feldolgozások névrokon modal mixture színeivel) hódította meg a világot.',
     laymanSummary:
       'A világhírű Giselle balett francia zeneszerzője, aki 1847-ben egy dél-franciaországi kisváros felkérésére megkomponálta a világ egyik legünnepélyesebb, libabőrös karácsonyi énekét, az O Holy Night (Ó, szent éj) dallamát. Két zseniális eszközzel ragad magával: a 12/8-os, négy nagy éjszakai hullámban ringatózó lüktetéssel és a „Fall on your knees!” sor hirtelen elsötétülő moll fordulatával, amelyből az égig szárnyal a csúcspont!',
     stylisticHallmarks: [

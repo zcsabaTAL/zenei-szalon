@@ -615,6 +615,11 @@ export const CITATION_SOURCE_LINKS: Readonly<
       kind: 'portal',
     },
     {
+      label: 'Tematikus modulok (P, TR, S, C, RT)',
+      url: 'https://openmusictheory.github.io/sonataThematicModules.html',
+      kind: 'portal',
+    },
+    {
       label: 'Keretmodulok (Bevezetés és Kóda)',
       url: 'https://openmusictheory.github.io/sonataFramingModules.html',
       kind: 'portal',

@@ -241,12 +241,16 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     const omtSonataLinks = within(omtSonataCard).getAllByTestId(
       'library-external-link',
     );
-    expect(omtSonataLinks).toHaveLength(4);
+    expect(omtSonataLinks).toHaveLength(5);
     expect(omtSonataLinks[0]).toHaveAttribute(
       'href',
       'https://openmusictheory.github.io/SonataTheory-intro.html',
     );
     expect(omtSonataLinks[3]).toHaveAttribute(
+      'href',
+      'https://openmusictheory.github.io/sonataThematicModules.html',
+    );
+    expect(omtSonataLinks[4]).toHaveAttribute(
       'href',
       'https://openmusictheory.github.io/sonataFramingModules.html',
     );

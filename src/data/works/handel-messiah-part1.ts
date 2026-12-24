@@ -55,7 +55,7 @@ export const HANDEL_MESSIAH_PART1: MusicalWork = {
       keySignature: 'E-dúr',
       measureRange: 'HWV 56, Nr. 2 - 3',
       musicologicalAnalysis:
-        'Az e-moll nyitány után a párhuzamos névrokon E-dúrban megszólaló „Comfort ye my people” a barokk hangnemi dramaturgia egyik legkatartikusabb fényváltása. A vonósok puha, ismétlődő nyolcadpulzusa fölött a tenor recitativo beszédszerű, gyengéd vigasztalása átcsap a ragyogó „Ev\'ry valley shall be exalted” áriába, ahol Händel minden képet plasztikus barokk szófestéssel ábrázol: emelkedő melizmák a völgyek felemelésénél, alábukó hangközök a hegyek lesüllyedésénél és kanyargó futamok a görbe utak kiegyenesedésénél.',
+        'Az e-moll nyitány után a névrokon (azonos alaphangú) E-dúrban megszólaló „Comfort ye my people” a barokk hangnemi dramaturgia egyik legkatartikusabb fényváltása. A vonósok puha, ismétlődő nyolcadpulzusa fölött a tenor recitativo beszédszerű, gyengéd vigasztalása átcsap a ragyogó „Ev\'ry valley shall be exalted” áriába, ahol Händel minden képet plasztikus barokk szófestéssel ábrázol: emelkedő melizmák a völgyek felemelésénél, alábukó hangközök a hegyek lesüllyedésénél és kanyargó futamok a görbe utak kiegyenesedésénél.',
       laymanGuide:
         'Ez a pillanat olyan, mintha a sötét nyitány után hirtelen elhúznák a függönyt, és besütne a napfény! A lágyan lüktető vonósok felett a tenor először gyengéden vigasztal („Vigasztaljátok népemet”), majd egy lendületes, ujjongó áriában festi le a hegyek és völgyek kisimulását: figyeld, ahogyan a dallam ténylegesen felfelé szökik a „magasba emelkedik”, és lefelé ereszkedik a „lesüllyed” szavaknál!',
       listeningFocus: [
