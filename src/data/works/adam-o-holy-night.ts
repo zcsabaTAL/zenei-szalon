@@ -119,5 +119,5 @@ export const ADAM_O_HOLY_NIGHT: MusicalWork = {
     'node-concerto-grosso-pastorale',
     'node-rubato-agogics',
   ],
-  citationIds: ['studwell-1995'],
+  citationIds: ['studwell-1995', 'lebel-1996', 'omt-modal-mixture'],
 };

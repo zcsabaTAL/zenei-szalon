@@ -317,5 +317,10 @@ export const HANDEL_MESSIAH_PART1: MusicalWork = {
     'node-concerto-grosso-pastorale',
     'node-fugue-architecture',
   ],
-  citationIds: ['burrows-1991', 'harnoncourt-1989'],
+  citationIds: [
+    'burrows-1991',
+    'harnoncourt-1989',
+    'willner-1996',
+    'omt-meter-rhythm',
+  ],
 };

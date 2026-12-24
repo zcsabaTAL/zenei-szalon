@@ -176,5 +176,7 @@ export const HAYDN_SYM94: MusicalWork = {
     'friedman-2025',
     'proksch-2009',
     'mcadams-2022',
+    'mastic-2015',
+    'omt-sonata-theory',
   ],
 };

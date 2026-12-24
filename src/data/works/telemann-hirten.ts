@@ -293,5 +293,5 @@ export const TELEMANN_HIRTEN: MusicalWork = {
     'node-concerto-grosso-pastorale',
     'node-clarino-baroque-trumpet-telemann',
   ],
-  citationIds: ['zohn-2008', 'harnoncourt-1989'],
+  citationIds: ['zohn-2008', 'harnoncourt-1989', 'boyle-2017'],
 };

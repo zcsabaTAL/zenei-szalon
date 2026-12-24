@@ -126,5 +126,11 @@ export const BACH_BWV582: MusicalWork = {
     'node-chromaticism-enharmony-tritone',
     'node-canon-quodlibet-french-overture',
   ],
-  citationIds: ['williams-2003', 'stauffer-2024', 'harnoncourt-1989'],
+  citationIds: [
+    'williams-2003',
+    'stauffer-2024',
+    'harnoncourt-1989',
+    'peach-2015',
+    'marlowe-2020',
+  ],
 };

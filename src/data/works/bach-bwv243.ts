@@ -345,5 +345,11 @@ export const BACH_BWV243: MusicalWork = {
     'node-oratorio-parody-chorale',
     'node-baroque-ritornello-program-music',
   ],
-  citationIds: ['wolff-2000', 'durr-2005', 'harnoncourt-1989'],
+  citationIds: [
+    'wolff-2000',
+    'durr-2005',
+    'harnoncourt-1989',
+    'marlowe-2020',
+    'coca-2013',
+  ],
 };

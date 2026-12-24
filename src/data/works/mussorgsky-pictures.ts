@@ -479,5 +479,5 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
     'node-octatonic-polytonality',
     'node-timbral-blend-stratification',
   ],
-  citationIds: ['russ-1992', 'mcadams-2022'],
+  citationIds: ['russ-1992', 'mcadams-2022', 'beavers-2021'],
 };

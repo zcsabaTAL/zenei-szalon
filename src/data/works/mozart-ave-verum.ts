@@ -117,5 +117,5 @@ export const MOZART_AVE_VERUM: MusicalWork = {
     'node-classical-motet-sotto-voce',
     'node-chromaticism-enharmony-tritone',
   ],
-  citationIds: ['einstein-1945', 'rosen-1977'],
+  citationIds: ['einstein-1945', 'rosen-1977', 'suurpaa-2024'],
 };

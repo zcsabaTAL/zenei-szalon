@@ -266,5 +266,5 @@ export const TCHAIKOVSKY_NUTCRACKER: MusicalWork = {
     'node-orchestration-promenade-pictures',
     'node-timbral-blend-stratification',
   ],
-  citationIds: ['wiley-1985'],
+  citationIds: ['wiley-1985', 'komarov-2025'],
 };

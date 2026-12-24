@@ -177,5 +177,11 @@ export const LISZT_SONATA_BMINOR: MusicalWork = {
     'node-rubato-agogics',
     'node-war-of-romantics',
   ],
-  citationIds: ['hamburger-1986', 'walker-1989', 'merrick-2011'],
+  citationIds: [
+    'hamburger-1986',
+    'walker-1989',
+    'merrick-2011',
+    'wells-2017',
+    'omt-sonata-theory',
+  ],
 };

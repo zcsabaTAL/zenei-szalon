@@ -653,7 +653,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(restrictedCount).toBe(3);
   });
 
-  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 44 bibliography citations', () => {
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 74 bibliography citations', () => {
     expect(KNOWLEDGE_PILLARS).toHaveLength(4);
     expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
       'form-architecture',
@@ -672,7 +672,41 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(8);
     }
 
-    expect(LITERATURE_CITATIONS).toHaveLength(44);
+    const wave27OpenAccessCitationIds = [
+      'peach-2015',
+      'marlowe-2020',
+      'caplin-2010',
+      'wells-2017',
+      'petersen-2013',
+      'baileyshea-2012',
+      'horlacher-2001',
+      'baragwanath-2008',
+      'grabocz-2006',
+      'mastic-2015',
+      'melamed-2015',
+      'braunschweig-2023',
+      'woodruff-2006',
+      'beavers-2021',
+      'rector-2021',
+      'suurpaa-2024',
+      'izergina-2020',
+      'peresunko-2019',
+      'pavai-2022',
+      'komarov-2025',
+      'willner-1996',
+      'pakozdi-2013',
+      'horez-2020',
+      'boyle-2017',
+      'coca-2013',
+      'remes-2020',
+      'lebel-1996',
+      'omt-sonata-theory',
+      'omt-modal-mixture',
+      'omt-meter-rhythm',
+    ];
+    const wave27OpenAccessSet = new Set(wave27OpenAccessCitationIds);
+
+    expect(LITERATURE_CITATIONS).toHaveLength(74);
     expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
       'lendvai-1955',
       'kroo-1980',
@@ -718,6 +752,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'studwell-1995',
       'zohn-2008',
       'durr-2005',
+      ...wave27OpenAccessCitationIds,
     ]);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
@@ -760,7 +795,11 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     for (const work of SALON_WORKS) {
       expect(getNodesForWork(work.id).length).toBeGreaterThan(0);
       expect(getEdgesForWork(work.id).length).toBeGreaterThan(0);
-      expect(getCitationsForWork(work.id).length).toBeGreaterThan(0);
+      const workCitations = getCitationsForWork(work.id);
+      expect(workCitations.length).toBeGreaterThanOrEqual(2);
+      expect(
+        workCitations.some((citation) => wave27OpenAccessSet.has(citation.id)),
+      ).toBe(true);
 
       for (const nodeId of work.knowledgeNodeIds) {
         expect(nodeIds.has(nodeId)).toBe(true);
@@ -891,15 +930,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 26 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 29 monographs, 122 Wikipedia, 24 IMSLP scores, 30 MEK OSZK, 11 videos, 12 portals = 243, 50 concepts)', () => {
-    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(15);
-    expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(29);
+  it('validates Wave 27 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (42 journals, 32 monographs, 122 Wikipedia, 24 IMSLP scores, 30 MEK OSZK, 11 videos, 12 portals = 273, 50 concepts)', () => {
+    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(42);
+    expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(32);
     expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(122);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(24);
     expect(MEK_LIBRARY_ITEMS).toHaveLength(30);
     expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
     expect(PORTAL_LIBRARY_ITEMS).toHaveLength(12);
-    expect(LIBRARY_SOURCES).toHaveLength(243);
+    expect(LIBRARY_SOURCES).toHaveLength(273);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -908,7 +947,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}|doaj\.org\/|matthewfrankemusicology\.com\/|openmusictheory\.github\.io\/|viva\.pressbooks\.pub\/openmusictheory\/|www\.open\.edu\/openlearn\/|openlibrary\.org\/subjects\/music_theory|guides\.lib\.virginia\.edu\/|play\.google\.com\/store\/apps\/details\?id=com\.imslp\.app|oszk\.hu\/zenemuvek|hangtar\.oszk\.hu\/|fszek\.hu\/music\/|lfze\.hu\/data\/LFZE\.HU\/|zeneigyujtemeny\.wordpress\.com\/)/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|real\.mtak\.hu\/|magyarzene\.eu\/|(www\.)?mtosmt\.org\/|ojs\.zrc-sazu\.si\/|www\.gmth\.de\/|doiserbia\.nb\.rs\/|elischolar\.library\.yale\.edu\/|taju\.uniarts\.fi\/|manuscript-journal\.ru\/|kmhj\.ukma\.edu\.ua\/|www\.akjournals\.com\/|imti\.sias\.ru\/|reference-global\.com\/|studia\.reviste\.ubbcluj\.ro\/|www\.erudit\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}|doaj\.org\/|matthewfrankemusicology\.com\/|openmusictheory\.github\.io\/|viva\.pressbooks\.pub\/openmusictheory\/|www\.open\.edu\/openlearn\/|openlibrary\.org\/subjects\/music_theory|guides\.lib\.virginia\.edu\/|play\.google\.com\/store\/apps\/details\?id=com\.imslp\.app|oszk\.hu\/zenemuvek|hangtar\.oszk\.hu\/|fszek\.hu\/music\/|lfze\.hu\/data\/LFZE\.HU\/|zeneigyujtemeny\.wordpress\.com\/)/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);

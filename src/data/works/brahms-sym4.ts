@@ -180,5 +180,11 @@ export const BRAHMS_SYM4: MusicalWork = {
     'node-war-of-romantics',
     'node-ethnomusicology-folk-research',
   ],
-  citationIds: ['frisch-2003', 'williams-2003', 'loges-2012'],
+  citationIds: [
+    'frisch-2003',
+    'williams-2003',
+    'loges-2012',
+    'petersen-2013',
+    'omt-modal-mixture',
+  ],
 };

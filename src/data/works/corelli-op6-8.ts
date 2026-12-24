@@ -211,5 +211,11 @@ export const CORELLI_OP6_8: MusicalWork = {
     'node-string-techniques',
     'node-hemiola-polyrhythm',
   ],
-  citationIds: ['allsop-1999', 'harnoncourt-1989', 'smith-2016', 'van-boer-2017'],
+  citationIds: [
+    'allsop-1999',
+    'harnoncourt-1989',
+    'smith-2016',
+    'van-boer-2017',
+    'braunschweig-2023',
+  ],
 };

@@ -100,5 +100,5 @@ export const PUCCINI_TOSCA: MusicalWork = {
     'node-rubato-agogics',
     'node-chromaticism-enharmony-tritone',
   ],
-  citationIds: ['budden-2002'],
+  citationIds: ['budden-2002', 'baragwanath-2008', 'omt-modal-mixture'],
 };

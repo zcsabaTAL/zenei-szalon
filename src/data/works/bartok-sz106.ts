@@ -179,5 +179,11 @@ export const BARTOK_SZ106: MusicalWork = {
     'node-octatonic-polytonality',
     'node-timbral-blend-stratification',
   ],
-  citationIds: ['lendvai-1955', 'kroo-1980', 'somfai-1996', 'kovacs-2013'],
+  citationIds: [
+    'lendvai-1955',
+    'kroo-1980',
+    'somfai-1996',
+    'kovacs-2013',
+    'horlacher-2001',
+  ],
 };

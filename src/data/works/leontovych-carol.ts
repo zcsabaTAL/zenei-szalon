@@ -116,5 +116,5 @@ export const LEONTOVYCH_CAROL: MusicalWork = {
     'node-passacaglia-ostinato',
     'node-ethnomusicology-folk-research',
   ],
-  citationIds: ['studwell-1995'],
+  citationIds: ['studwell-1995', 'peresunko-2019'],
 };

@@ -78,5 +78,5 @@ export const DUBROVAY_FELLINI: MusicalWork = {
     'node-chromaticism-enharmony-tritone',
     'node-rubato-agogics',
   ],
-  citationIds: ['dubrovay-mma-wiki', 'solymosi-tari-2015'],
+  citationIds: ['dubrovay-mma-wiki', 'solymosi-tari-2015', 'grabocz-2006'],
 };

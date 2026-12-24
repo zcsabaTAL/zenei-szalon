@@ -169,5 +169,5 @@ export const TELEMANN_TRUMPET_D: MusicalWork = {
     'node-baroque-ritornello-program-music',
     'node-concerto-grosso-pastorale',
   ],
-  citationIds: ['zohn-2008', 'harnoncourt-1989'],
+  citationIds: ['zohn-2008', 'harnoncourt-1989', 'horez-2020'],
 };

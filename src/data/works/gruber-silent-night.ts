@@ -98,5 +98,5 @@ export const GRUBER_SILENT_NIGHT: MusicalWork = {
     'node-concerto-grosso-pastorale',
     'node-classical-motet-sotto-voce',
   ],
-  citationIds: ['studwell-1995'],
+  citationIds: ['studwell-1995', 'pakozdi-2013'],
 };

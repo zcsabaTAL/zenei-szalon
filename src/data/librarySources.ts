@@ -66,6 +66,42 @@ export const LIBRARY_SHELF_LABELS: Readonly<Record<LibraryShelfId, string>> = {
   portals: 'Adatbázisok és szakportálok',
 };
 
+const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
+  'peach-2015',
+  'marlowe-2020',
+  'caplin-2010',
+  'wells-2017',
+  'petersen-2013',
+  'baileyshea-2012',
+  'horlacher-2001',
+  'baragwanath-2008',
+  'grabocz-2006',
+  'mastic-2015',
+  'melamed-2015',
+  'braunschweig-2023',
+  'woodruff-2006',
+  'beavers-2021',
+  'rector-2021',
+  'suurpaa-2024',
+  'izergina-2020',
+  'peresunko-2019',
+  'pavai-2022',
+  'komarov-2025',
+  'willner-1996',
+  'pakozdi-2013',
+  'horez-2020',
+  'boyle-2017',
+  'coca-2013',
+  'remes-2020',
+  'lebel-1996',
+]);
+
+const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
+  'omt-sonata-theory',
+  'omt-modal-mixture',
+  'omt-meter-rhythm',
+]);
+
 const JOURNAL_CITATION_IDS = new Set<string>([
   'kovacs-2013',
   'merrick-2011',
@@ -82,6 +118,7 @@ const JOURNAL_CITATION_IDS = new Set<string>([
   'mcadams-2022',
   'weir-2013',
   'jarvinen-2013',
+  ...OPEN_ACCESS_JOURNAL_IDS,
 ]);
 
 function buildWorldCatUrl(author: string, title: string): string {
@@ -256,6 +293,327 @@ export const CITATION_SOURCE_LINKS: Readonly<
   'studwell-1995': [getCitationWorldCatLink('studwell-1995')],
   'zohn-2008': [getCitationWorldCatLink('zohn-2008')],
   'durr-2005': [getCitationWorldCatLink('durr-2005')],
+  // Wave 27: 30 live-verified Open Access scholarly articles and Open Music Theory chapters
+  'peach-2015': [
+    {
+      label: 'Teljes cikk (DOAJ / De Musica Disserenda)',
+      url: 'https://ojs.zrc-sazu.si/dmd/article/view/2099',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.3986/dmd06.2.02',
+      kind: 'doi',
+    },
+  ],
+  'marlowe-2020': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.20.26.3/mto.20.26.3.marlowe.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.26.3.5',
+      kind: 'doi',
+    },
+  ],
+  'caplin-2010': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.10.16.2/mto.10.16.2.caplin.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.16.2.6',
+      kind: 'doi',
+    },
+  ],
+  'wells-2017': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.17.23.4/mto.17.23.4.wells.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.23.4.9',
+      kind: 'doi',
+    },
+  ],
+  'petersen-2013': [
+    {
+      label: 'Teljes cikk (ZGMTH / DOAJ)',
+      url: 'https://www.gmth.de/zeitschrift/artikel/710.aspx',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.31751/710',
+      kind: 'doi',
+    },
+  ],
+  'baileyshea-2012': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.12.18.3/mto.12.18.3.baileyshea.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.18.3.2',
+      kind: 'doi',
+    },
+  ],
+  'horlacher-2001': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.01.7.1/mto.01.7.1.horlacher.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.7.1.1',
+      kind: 'doi',
+    },
+  ],
+  'baragwanath-2008': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.08.14.2/mto.08.14.2.baragwanath.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.14.2.1',
+      kind: 'doi',
+    },
+  ],
+  'grabocz-2006': [
+    {
+      label: 'Teljes cikk (Muzikologija / DOAJ)',
+      url: 'https://doiserbia.nb.rs/Article.aspx?ID=1450-98140606219G',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.2298/MUZ0606219G',
+      kind: 'doi',
+    },
+  ],
+  'mastic-2015': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.15.21.2/mto.15.21.2.mastic.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.21.2.7',
+      kind: 'doi',
+    },
+  ],
+  'melamed-2015': [
+    {
+      label: 'Teljes cikk (Yale Journal of Music & Religion)',
+      url: 'https://elischolar.library.yale.edu/yjmr/vol1/iss1/6/',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.17132/2377-231x.1011',
+      kind: 'doi',
+    },
+  ],
+  'braunschweig-2023': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.23.29.4/mto.23.29.4.braunschweig.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.29.4.1',
+      kind: 'doi',
+    },
+  ],
+  'woodruff-2006': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.06.12.1/mto.06.12.1.woodruff.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.12.1.1',
+      kind: 'doi',
+    },
+  ],
+  'beavers-2021': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://www.mtosmt.org/issues/mto.21.27.1/mto.21.27.1.beavers.php',
+      kind: 'archive',
+    },
+  ],
+  'rector-2021': [
+    {
+      label: 'Teljes cikk (ZGMTH / DOAJ)',
+      url: 'https://www.gmth.de/zeitschrift/artikel/1121.aspx',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.31751/1121',
+      kind: 'doi',
+    },
+  ],
+  'suurpaa-2024': [
+    {
+      label: 'Teljes PDF (Uniarts Helsinki Taju OA)',
+      url: 'https://taju.uniarts.fi/bitstreams/d696f1aa-d70d-4676-8216-1671d0577b54/download',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.1017/S1478570623000258',
+      kind: 'doi',
+    },
+  ],
+  'izergina-2020': [
+    {
+      label: 'Teljes cikk (Manuscript OA)',
+      url: 'https://manuscript-journal.ru/en/article/mns20200184/fulltext',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30853/manuscript.2020.4.34',
+      kind: 'doi',
+    },
+  ],
+  'peresunko-2019': [
+    {
+      label: 'Teljes cikk (Kyiv-Mohyla Humanities Journal)',
+      url: 'https://kmhj.ukma.edu.ua/article/view/189010',
+      kind: 'archive',
+    },
+  ],
+  'pavai-2022': [
+    {
+      label: 'Teljes cikk (Studia Musicologica OA)',
+      url: 'https://www.akjournals.com/view/journals/6/62/3-4/article-p309.xml',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.1556/6.2021.00020',
+      kind: 'doi',
+    },
+  ],
+  'komarov-2025': [
+    {
+      label: 'Teljes PDF (DOAJ / IMTI)',
+      url: 'https://imti.sias.ru/upload/iblock/f6d/7mtjkvire7oq8fv0my9qo8tfszsdbqrd/imti_2025_33_35.pdf',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.51678/2307-5015-2025-33-34-73',
+      kind: 'doi',
+    },
+  ],
+  'willner-1996': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.96.2.3/mto.96.2.3.willner.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.2.3.1',
+      kind: 'doi',
+    },
+  ],
+  'pakozdi-2013': [
+    {
+      label: 'Teljes magyar cikk (MTA REAL)',
+      url: 'https://real.mtak.hu/23890/',
+      kind: 'archive',
+    },
+  ],
+  'horez-2020': [
+    {
+      label: 'Teljes cikk (DOAJ / Review of Artistic Education)',
+      url: 'https://reference-global.com/article/10.2478/rae-2020-0016',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.2478/rae-2020-0016',
+      kind: 'doi',
+    },
+  ],
+  'boyle-2017': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.17.23.2/mto.17.23.2.boyle.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.23.2.1',
+      kind: 'doi',
+    },
+  ],
+  'coca-2013': [
+    {
+      label: 'Teljes cikk (SUBB Musica / DOAJ)',
+      url: 'https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/view/8859',
+      kind: 'archive',
+    },
+  ],
+  'remes-2020': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.20.26.3/mto.20.26.3.remes.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.26.3.7',
+      kind: 'doi',
+    },
+  ],
+  'lebel-1996': [
+    {
+      label: 'Teljes cikk (Érudit OA)',
+      url: 'https://www.erudit.org/fr/revues/cd/1996-n47-cd1041940/8235ac/',
+      kind: 'archive',
+    },
+  ],
+  'omt-sonata-theory': [
+    {
+      label: 'Online fejezet (Open Music Theory)',
+      url: 'https://openmusictheory.github.io/SonataTheory-intro.html',
+      kind: 'portal',
+    },
+  ],
+  'omt-modal-mixture': [
+    {
+      label: 'Online fejezet (Open Music Theory)',
+      url: 'https://openmusictheory.github.io/modalMixture.html',
+      kind: 'portal',
+    },
+  ],
+  'omt-meter-rhythm': [
+    {
+      label: 'Online fejezet (Open Music Theory)',
+      url: 'https://openmusictheory.github.io/meter.html',
+      kind: 'portal',
+    },
+  ],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -264,7 +622,9 @@ export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
   ).map((citation) => ({
     id: citation.id,
     shelf: 'journals' as const,
-    categoryBadge: 'Szakfolyóirat és forrástanulmány',
+    categoryBadge: OPEN_ACCESS_JOURNAL_IDS.has(citation.id)
+      ? 'Szakfolyóirat · Nyílt hozzáférés'
+      : 'Szakfolyóirat és forrástanulmány',
     title: citation.title,
     subtitle: `${citation.author} (${citation.year}) · ${citation.publisher}`,
     yearLabel: String(citation.year),
@@ -283,7 +643,9 @@ export const MONOGRAPH_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
   ).map((citation) => ({
     id: citation.id,
     shelf: 'monographs' as const,
-    categoryBadge: 'Kanonikus monográfia',
+    categoryBadge: OPEN_TEXTBOOK_CITATION_IDS.has(citation.id)
+      ? 'Nyílt tankönyv · Open Music Theory'
+      : 'Kanonikus monográfia',
     title: citation.title,
     subtitle: `${citation.author} (${citation.year}) · ${citation.publisher}`,
     yearLabel: String(citation.year),

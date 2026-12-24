@@ -117,5 +117,5 @@ export const VAUGHAN_WILLIAMS_LARK: MusicalWork = {
     'node-ethnomusicology-folk-research',
     'node-modal-scales-phrygian-acoustic',
   ],
-  citationIds: ['kennedy-1964'],
+  citationIds: ['kennedy-1964', 'omt-modal-mixture'],
 };

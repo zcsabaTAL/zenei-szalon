@@ -1041,6 +1041,580 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-oratorio-parody-chorale',
     ],
   },
+  {
+    id: 'peach-2015',
+    author: 'Katarina Larissa Peach',
+    year: 2015,
+    title:
+      'Pachelbels d-Moll-Ciacona als strukturelles Vorbild für eine Aemulatio: zur Form der Passacaglia in c-Moll von J. S. Bach',
+    publisher: 'De Musica Disserenda (DOAJ, nyílt hozzáférés)',
+    city: 'Ljubljana',
+    formattedCitation:
+      'Katarina Larissa Peach (2015): Pachelbels d-Moll-Ciacona als strukturelles Vorbild für eine Aemulatio: zur Form der Passacaglia in c-Moll von J. S. Bach. De Musica Disserenda (DOAJ, nyílt hozzáférés).',
+    relevanceSummary:
+      'Komparatív formatani elemzés Johann Pachelbel d-moll ciaconája és J. S. Bach c-moll passacagliája (BWV 582) szerkezeti viszonyáról: a barokk aemulatio (alkotó versengés) fogalmán keresztül vizsgálja az ostinato-variációk csoportosítását, a regiszteríveket, valamint a passacaglia és a chaconne hagyományainak találkozását.',
+    laymanSummary:
+      'Ebből a nyílt hozzáférésű, online szabadon elolvasható tanulmányból megtudhatod, hogyan tanult Bach a nála idősebb Pachelbel híres d-moll chaconne-jából, és hogyan szárnyalta túl előképét a c-moll passacaglia lenyűgöző formai ívével.',
+    relatedWorkIds: ['bach-bwv582'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-chaconne-vs-passacaglia',
+    ],
+  },
+  {
+    id: 'marlowe-2020',
+    author: 'Sarah Marlowe',
+    year: 2020,
+    title:
+      "Resolving Tensions between Outer Form and Inner Form in Fugue: A Comparative Analysis of J. S. Bach's Fugue in D minor (WTC I)",
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Sarah Marlowe (2020): Resolving Tensions between Outer Form and Inner Form in Fugue: A Comparative Analysis of J. S. Bach's Fugue in D minor (WTC I). Music Theory Online (MTO, nyílt hozzáférés).",
+    relevanceSummary:
+      'Módszertani összehasonlító fúgaelemzés a külső tematikus tagolás (outer form: témabelépések, epizódok, stretto) és a belső tonális-szólamvezetési szerkezet (inner form) közötti feszültségről Bach fúgaművészetében, amely közvetlen fogalmi keretet kínál a BWV 582 Thema fugatum és a D-dúr Magnificat (BWV 243) fúgatételeinek hallgatásához is.',
+    laymanSummary:
+      'A teljes szöveggel ingyenesen olvasható tanulmány megmutatja neked, miért izgalmasabb egy Bach-fúga puszta témakergetésnél: a felszíni belépések alatt mélyebb hangnemi feszültség húzódik, amit a BWV 582 és a Magnificat fúgáiban is tisztán kihallhatsz.',
+    relatedWorkIds: ['bach-bwv582', 'bach-bwv243'],
+    relatedConceptIds: [
+      'node-fugue-architecture',
+      'node-double-fugue-permutation',
+    ],
+  },
+  {
+    id: 'caplin-2010',
+    author: 'William E. Caplin',
+    year: 2010,
+    title: 'Beethoven\'s "Tempest" Exposition: A Response to Janet Schmalfeldt',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'William E. Caplin (2010): Beethoven\'s "Tempest" Exposition: A Response to Janet Schmalfeldt. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'A modern klasszikus formatan (formai funkciók elmélete) egyik meghatározó vitacikke Beethoven szonáta-expozícióinak és lassú bevezetéseinek folyamatjellegű átalakulásáról („becoming”), amely árnyalt elemzési szempontokat ad a VII. szimfónia monumentális Poco sostenuto bevezetése és a Vivace főtéma összekapcsolásához is.',
+    laymanSummary:
+      'Ebben a neten teljesen ingyen elolvasható cikkben bepillanthatsz a klasszikus szonátaformáról szóló egyik leghíresebb zenetudományi vitába, és könnyebben megértheted, hogyan alakul át Beethoven zenéjében a lassú bevezetés lendületes főtémává.',
+    relatedWorkIds: ['beethoven-sym7'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-sonata-slow-intro',
+    ],
+  },
+  {
+    id: 'wells-2017',
+    author: 'Robert L. Wells',
+    year: 2017,
+    title: 'A Generalized Intervallic Approach to Metric Conflict in Liszt',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Robert L. Wells (2017): A Generalized Intervallic Approach to Metric Conflict in Liszt. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'Általánosított hangköz- és metrumelméleti keretben vizsgálja a metrikus konfliktus, az eltolt súlypontok és a rétegzett időérzékelés szerepét Liszt Ferenc érett zongorazenéjében, pontos eszköztárat adva a h-moll szonáta kettős funkciójú formai fordulatainak és agogikai feszültségíveinek elemzéséhez.',
+    laymanSummary:
+      'Ebből a szabadon hozzáférhető, online ingyen elolvasható tanulmányból felfedezheted, hogyan játszik Liszt a belső lüktetéssel és a hangsúlyok eltolásával, amitől a h-moll szonáta egyszerre hat sodróan szabadnak és acélosan megtervezettnek.',
+    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedConceptIds: ['node-double-function-sonata', 'node-rubato-agogics'],
+  },
+  {
+    id: 'petersen-2013',
+    author: 'Peter Petersen',
+    year: 2013,
+    title:
+      "Absicht oder Zufall? Über Terzen- und andere Intervallketten in Brahms' 4. Sinfonie samt einer neuen Deutung des Zitats im Variationen-Finale",
+    publisher:
+      'Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH / DOAJ, nyílt hozzáférés)',
+    city: 'Berlin',
+    formattedCitation:
+      "Peter Petersen (2013): Absicht oder Zufall? Über Terzen- und andere Intervallketten in Brahms' 4. Sinfonie samt einer neuen Deutung des Zitats im Variationen-Finale. Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH / DOAJ, nyílt hozzáférés).",
+    relevanceSummary:
+      'Részletes elemzés Brahms IV. (e-moll) szimfóniájának tercláncolatairól és más szisztematikus hangközláncairól, valamint a zárótétel Bach BWV 150-es kantátájából átvett chaconne-témájának új szerkezeti és poétikai értelmezése a szimfónia teljes motivikus hálójában.',
+    laymanSummary:
+      'A teljes terjedelemben ingyen elolvasható német szakcikkben izgalmas nyomozást követhetsz végig: megtudhatod, véletlen vagy zseniális tervezés-e, hogy Brahms IV. szimfóniáját rejtett tercláncok szövik át, és mit üzen a zárótétel híres Bach-idézete.',
+    relatedWorkIds: ['brahms-sym4'],
+    relatedConceptIds: [
+      'node-symphonic-passacaglia-variation',
+      'node-third-relations-pedal',
+    ],
+  },
+  {
+    id: 'baileyshea-2012',
+    author: 'Matthew L. BaileyShea',
+    year: 2012,
+    title:
+      'Musical Forces and Interpretation: Some Thoughts on a Measure in Mahler',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Matthew L. BaileyShea (2012): Musical Forces and Interpretation: Some Thoughts on a Measure in Mahler. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'A zenei erőtér-metaforák (gravitáció, tehetetlenség, mágnesesség) és az előadói interpretáció kapcsolatát elemzi Gustav Mahler szimfonikus nyelvében, rámutatva, hogyan dönthet egyetlen ütem agogikája, szólamvezetési feszültsége és karmesteri tempóválasztása egy teljes tétel drámai karakteréről.',
+    laymanSummary:
+      'Ez az online szabadon olvasható tanulmány megmutatja neked, miért tud egyetlen Mahler-ütemben is világokat megmozgató feszültség sűrűsödni, és hogyan befolyásolja a karmester tempó- és hangszínkezelése az V. szimfónia érzelmi ívét.',
+    relatedWorkIds: ['mahler-sym5'],
+    relatedConceptIds: [
+      'node-late-romantic-polyphony-adagietto',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'horlacher-2001',
+    author: 'Gretchen G. Horlacher',
+    year: 2001,
+    title: 'Bartók\'s "Change of Time": Coming Unfixed',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Gretchen G. Horlacher (2001): Bartók\'s "Change of Time": Coming Unfixed. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'Metrikus-ritmikai elemzés Bartók Béla váltakozó ütemmutatójú szerkesztésmódjáról: azt vizsgálja, hogyan lazul fel a kötött periodikus lüktetés („coming unfixed”) motivikus ismétlések és eltolt hangsúlyok révén, közvetlen analitikai párhuzamot kínálva az Sz. 106 II. és IV. tételének poliritmikus építkezéséhez és a mű hídformai arányaihoz.',
+    laymanSummary:
+      'A neten teljes terjedelmében ingyenesen elolvasható cikkben megnézheted, hogyan szabadítja ki Bartók a ritmust a megszokott ütemhatárok ketrecéből, ami a Zene húros hangszerekre, ütőkre és celestára táncos tételeiben is azonnal magával ragad.',
+    relatedWorkIds: ['bartok-sz106'],
+    relatedConceptIds: ['node-arch-form-bartok', 'node-hemiola-polyrhythm'],
+  },
+  {
+    id: 'baragwanath-2008',
+    author: 'Nicholas Baragwanath',
+    year: 2008,
+    title: 'Analytical Approaches to Melody in Selected Arias by Puccini',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Nicholas Baragwanath (2008): Analytical Approaches to Melody in Selected Arias by Puccini. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'A 19. századi itáliai konzervatóriumi hagyomány (solfeggio, lírai dallamprototípusok) és a modern lineáris-harmóniai elemzés szemszögéből vizsgálja Giacomo Puccini operáriáinak dallamépítését, feltárva a kromatikus feszültségpontok és a verista lélektani deklamáció összjátékát, amely a Tosca „E lucevan le stelle” áriájában is megrendítő erővel érvényesül.',
+    laymanSummary:
+      'Ebből a teljesen ingyenesen olvasható online tanulmányból kiderül számodra, mi a titka Puccini szívszorító dallamainak: hogyan ötvözi a régi olasz énekiskola fortélyait a Tosca nyers, drámai érzelmeivel.',
+    relatedWorkIds: ['puccini-tosca'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'grabocz-2006',
+    author: 'Grabócz Márta',
+    year: 2006,
+    title:
+      'Entre avant-garde et trans-avant-garde: Sur quelques oeuvres de László Dubrovay des années 1980',
+    publisher: 'Muzikologija (DOAJ / doiSerbia, nyílt hozzáférés)',
+    city: 'Belgrád',
+    formattedCitation:
+      'Grabócz Márta (2006): Entre avant-garde et trans-avant-garde: Sur quelques oeuvres de László Dubrovay des années 1980. Muzikologija (DOAJ / doiSerbia, nyílt hozzáférés).',
+    relevanceSummary:
+      'Grabócz Márta francia nyelvű tanulmánya Dubrovay László 1980-as évekbeli alkotói fordulatát elemzi az avantgárd és a transz-avantgárd határmezsgyéjén, bemutatva, hogyan kapcsolódik össze a felhangalapú hangszínkutatás és a zenekari-hangszeres rétegzés a magyar zeneakadémiai hagyomány kifejező erejével.',
+    laymanSummary:
+      'Grabócz Márta online szabadon elolvasható tanulmánya segít megértened, hogyan találkozik Dubrovay László zenéjében a bátor modern hangszínkísérletezés a nagy magyar zongora- és zeneszerzői hagyománnyal.',
+    relatedWorkIds: ['dubrovay-fellini'],
+    relatedConceptIds: [
+      'node-liszt-academy-tradition',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'mastic-2015',
+    author: 'Timothy R. Mastic',
+    year: 2015,
+    title: "Normative Wit: Haydn's Recomposed Recapitulations",
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Timothy R. Mastic (2015): Normative Wit: Haydn's Recomposed Recapitulations. Music Theory Online (MTO, nyílt hozzáférés).",
+    relevanceSummary:
+      'A klasszikus szonátaforma visszatéréseinek (reprízeinek) rendszerező vizsgálata Joseph Haydn műhelyében: kimutatja, hogy Haydn újrakomponált reprízei és szellemes formai meglepetései nem esetleges kivételek, hanem a hallgatói elvárásokkal játszó „normatív szellem” szerkezeti alappillérei, ami a 94. „Üstdob-szimfónia” dramaturgiáját is új fénybe helyezi.',
+    laymanSummary:
+      'Ez az ingyenesen elérhető online cikk megmutatja neked, miért olyan szellemes és kiszámíthatatlan Haydn zenéje: a visszatérő részekben sosem elégszik meg az egyszerű ismétléssel, hanem mindig új csavarral lepi meg a füledet.',
+    relatedWorkIds: ['haydn-sym94'],
+    relatedConceptIds: [
+      'node-classical-surprise-variation',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'melamed-2015',
+    author: 'Daniel R. Melamed',
+    year: 2015,
+    title: "Bach's Christmas Oratorio, BWV 248, and the Jews",
+    publisher: 'Yale Journal of Music & Religion (EliScholar, nyílt hozzáférés)',
+    city: 'New Haven, CT',
+    formattedCitation:
+      "Daniel R. Melamed (2015): Bach's Christmas Oratorio, BWV 248, and the Jews. Yale Journal of Music & Religion (EliScholar, nyílt hozzáférés).",
+    relevanceSummary:
+      'Forráskritikai és librettótörténeti tanulmány J. S. Bach Karácsonyi oratóriumának (BWV 248) 18. századi lipcsei teológiai-történeti hátteréről: bemutatja a bibliai szövegválasztás, a költői kommentáráriák és az evangélikus korálbetétek liturgikus összefüggéseit.',
+    laymanSummary:
+      'A Yale Egyetem nyílt archívumában ingyenesen elolvasható tanulmány mélyebb történelmi és szövegértési hátteret ad neked Bach Karácsonyi oratóriumához, megmutatva, hogyan gondolkodott a lipcsei közösség a bibliai történetről és a korálokról.',
+    relatedWorkIds: ['bach-bwv248'],
+    relatedConceptIds: ['node-oratorio-parody-chorale'],
+  },
+  {
+    id: 'braunschweig-2023',
+    author: 'Karl Braunschweig',
+    year: 2023,
+    title:
+      'Embedded Dissonance in Eighteenth- and Nineteenth-Century Harmonic Theory and Practice',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Karl Braunschweig (2023): Embedded Dissonance in Eighteenth- and Nineteenth-Century Harmonic Theory and Practice. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'A 18. és 19. századi harmóniaelmélet és zeneszerzői gyakorlat beágyazott disszonanciáit (szuszpenzió-láncok, szeptim-szekvenciák és több szintű előkék) vizsgálja, rávilágítva az itáliai barokk vonós kontrapunkt (Corelli concerto grosso és Vivaldi ritornell-technikája) harmóniai feszültségkezelésére.',
+    laymanSummary:
+      'Ebből az online szabadon olvasható tanulmányból megtudhatod, hogyan adnak a lágyan egymásba fonódó, késleltetett feloldású disszonanciák ellenállhatatlan sodrást és érzelmi mélységet Corelli és Vivaldi barokk vonószenéjének.',
+    relatedWorkIds: ['corelli-op6-8', 'vivaldi-four-seasons'],
+    relatedConceptIds: [
+      'node-concerto-grosso-pastorale',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
+  {
+    id: 'woodruff-2006',
+    author: 'Ghofur Eliot Woodruff',
+    year: 2006,
+    title: "Metrical Phase Shifts in Stravinsky's The Rite of Spring",
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Ghofur Eliot Woodruff (2006): Metrical Phase Shifts in Stravinsky's The Rite of Spring. Music Theory Online (MTO, nyílt hozzáférés).",
+    relevanceSummary:
+      'A Tavaszi áldozat metrikus fáziseltolódásait és egymásra rétegzett ostinato-ciklusait modellező zeneelméleti tanulmány: világosan leírja, hogyan keletkeznek az előre nem jelezhető hangsúlyütközések és poliritmikus torlódások Sztravinszkij partitúrájában.',
+    laymanSummary:
+      'Ebben a teljes szöveggel ingyen elérhető cikkben átláthatóan követheted, hogyan csúsztatja el egymáson Sztravinszkij az ismétlődő ritmushurkokat a Tavaszi áldozatban, és miért érzed közben azt a vad, kiszámíthatatlan energiát.',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'beavers-2021',
+    author: 'Jennifer P. Beavers',
+    year: 2021,
+    title: "Ravel's Sound: Timbre and Orchestration in His Late Works",
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Jennifer P. Beavers (2021): Ravel's Sound: Timbre and Orchestration in His Late Works. Music Theory Online (MTO, nyílt hozzáférés).",
+    relevanceSummary:
+      'Maurice Ravel kései hangszerelési nyelvének hangszín- és textúraelemzése: bemutatja, hogyan emeli Ravel a hangszínt, a regiszter-egyensúlyt és a zenekari rétegződést önálló formateremtő dimenzióvá, ami az Egy kiállítás képei 1922-es zenekari átiratának hallgatásához is alapvető kulcsot nyújt.',
+    laymanSummary:
+      'A szabadon olvasható online tanulmány megmutatja neked, miért ismerhető fel pillanatok alatt Ravel egyedi zenekari hangzása, és hogyan keveri a hangszerek színeit ugyanazzal a festői érzékkel, amit az Egy kiállítás képeiben is csodálhatsz.',
+    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedConceptIds: [
+      'node-orchestration-promenade-pictures',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'rector-2021',
+    author: 'Michael Rector',
+    year: 2021,
+    title: 'Performing Structure. Tempo in Glenn Gould\'s "Goldberg Variations"',
+    publisher:
+      'Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH / DOAJ, nyílt hozzáférés)',
+    city: 'Berlin',
+    formattedCitation:
+      'Michael Rector (2021): Performing Structure. Tempo in Glenn Gould\'s "Goldberg Variations". Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH / DOAJ, nyílt hozzáférés).',
+    relevanceSummary:
+      'Empirikus tempó- és előadáselemzés Glenn Gould 1955-ös és 1981-es Goldberg-variációk felvételeiről: azt vizsgálja, hogyan jeleníti meg a tempóarányok és a kánon-csoportosítások időbeli rendje Bach BWV 988-as ciklusának harminc variáción átívelő nagyformai architektúráját.',
+    laymanSummary:
+      'Ebből az online teljesen ingyen elolvasható cikkből felfedezheted, hogyan használta Glenn Gould a tempókat építészeti eszközként a Goldberg-variációkban, hogy a harminc rövid tétel egyetlen hatalmas, összefüggő ívvé álljon össze a füledben.',
+    relatedWorkIds: ['bach-bwv988'],
+    relatedConceptIds: [
+      'node-goldberg-canon-architecture',
+      'node-canon-quodlibet-french-overture',
+    ],
+  },
+  {
+    id: 'suurpaa-2024',
+    author: 'Lauri Suurpää',
+    year: 2024,
+    title:
+      "A Foretaste of Heaven: Musical Teleology in Mozart's Ave verum corpus, K. 618",
+    publisher:
+      'Eighteenth-Century Music (Uniarts Helsinki Taju, nyílt hozzáférés)',
+    city: 'Helsinki / Cambridge',
+    formattedCitation:
+      "Lauri Suurpää (2024): A Foretaste of Heaven: Musical Teleology in Mozart's Ave verum corpus, K. 618. Eighteenth-Century Music (Uniarts Helsinki Taju, nyílt hozzáférés).",
+    relevanceSummary:
+      'Szöveg-zene és szólamvezetési (teleologikus) elemzés Mozart 1791-es Ave verum corpus, K. 618 motettájáról: feltárja, hogyan vezeti a 46 ütemes mű a sotto voce homofóniától a középrész kromatikus-enharmonikus megrendülésén át az „Esto nobis” imitatív megnyugvásáig és a megdicsőült D-dúr lezárásig.',
+    laymanSummary:
+      'A Helsinki Művészeti Egyetem nyílt tárában ingyenesen letölthető és elolvasható tanulmány lépésről lépésre megmutatja neked, hogyan sűrít bele Mozart alig három percbe és 46 ütembe egy egész lelki utazást a fájdalomtól a mennyei megnyugvásig.',
+    relatedWorkIds: ['mozart-ave-verum'],
+    relatedConceptIds: [
+      'node-classical-motet-sotto-voce',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'izergina-2020',
+    author: 'Alina Rashitovna Izergina',
+    year: 2020,
+    title:
+      "Conception of Time in Max Richter's Re-Composed Version of Antonio Vivaldi's Masterpiece",
+    publisher: 'Manuscript (nyílt hozzáférés)',
+    city: 'Tambov',
+    formattedCitation:
+      "Alina Rashitovna Izergina (2020): Conception of Time in Max Richter's Re-Composed Version of Antonio Vivaldi's Masterpiece. Manuscript (nyílt hozzáférés).",
+    relevanceSummary:
+      'A zenei időkezelés átalakulását elemzi Antonio Vivaldi 1725-ös A négy évszak ciklusa és Max Richter 2012-es Recomposed újrakomponálása között: szembeállítja a barokk ritornell-forma célirányos dramaturgiáját a posztminimalista hurkok ciklikus, meditatív időtapasztalatával.',
+    laymanSummary:
+      'Ebből a nyílt hozzáférésű, online szabadon olvasható cikkből értheted meg igazán, hogyan változtatta meg Max Richter a zenei idő érzetét: miközben Vivaldi barokk évszakai előre száguldanak, Richter hipnotikus ismétlései szinte megállítják körülötted az időt.',
+    relatedWorkIds: ['richter-recomposed', 'vivaldi-four-seasons'],
+    relatedConceptIds: [
+      'node-postminimalism-recomposition',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
+  {
+    id: 'peresunko-2019',
+    author: 'Tina Peresunko',
+    year: 2019,
+    title:
+      "100 Years of Ukraine's Cultural Diplomacy: The European Mission of the Ukrainian Republican Capella (1919 - 1921)",
+    publisher: 'Kyiv-Mohyla Humanities Journal (DOAJ, nyílt hozzáférés)',
+    city: 'Kijev',
+    formattedCitation:
+      "Tina Peresunko (2019): 100 Years of Ukraine's Cultural Diplomacy: The European Mission of the Ukrainian Republican Capella (1919 - 1921). Kyiv-Mohyla Humanities Journal (DOAJ, nyílt hozzáférés).",
+    relevanceSummary:
+      'Levéltári forrásokra épülő kultúrdiplomáciai és zenetörténeti tanulmány az Ukrán Köztársasági Kápolnakórus 1919 és 1921 közötti nyugat-európai turnéjáról, amelyen Mikola Leontovics népdal-ostinatóra épülő Scsedrikje meghódította a nemzetközi közönséget és elindult a Carol of the Bells világhíre felé.',
+    laymanSummary:
+      'A teljes szöveggel ingyen elolvasható történelmi tanulmány elmeséli neked a Carol of the Bells (Scsedrik) kalandos európai hódító útját: hogyan vitte el egy ukrán kórus 1919 után a kis négyhangos népdalt Európa és Amerika nagy hangversenytermeibe.',
+    relatedWorkIds: ['leontovych-carol'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'pavai-2022',
+    author: 'Pávai István',
+    year: 2022,
+    title: 'Zoltán Kodály and Hungarian Dance',
+    publisher: 'Studia Musicologica (Akadémiai Kiadó, nyílt hozzáférés)',
+    city: 'Budapest',
+    formattedCitation:
+      'Pávai István (2022): Zoltán Kodály and Hungarian Dance. Studia Musicologica (Akadémiai Kiadó, nyílt hozzáférés).',
+    relevanceSummary:
+      'Pávai István népzenekutató nyílt hozzáférésű tanulmánya Kodály Zoltán és a magyar hangszeres tánczene (verbunkos, csárdás, régi rétegű népi táncdallamok) kapcsolatát tárja fel, népzenetudományi keretbe helyezve a Galántai táncok és a Háry János-szvit táncdramaturgiáját.',
+    laymanSummary:
+      'Pávai István online szabadon olvasható tanulmányából megismerheted, mennyire mélyen gyökerezik Kodály Zoltán művészete az élő magyar néptáncban és a verbunkos világában, ami a Galántai táncokban és a Háry Jánosban is azonnal táncra perdíti a zenekart.',
+    relatedWorkIds: ['kodaly-galanta', 'kodaly-hary-janos'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'komarov-2025',
+    author: 'A. V. Komarov',
+    year: 2025,
+    title:
+      "P. I. Tchaikovsky's Suite and Ballet The Nutcracker in Russian-Language Periodicals of 1892 - 93",
+    publisher: 'Iskusstvo muzyki: teoriâ i istoriâ (DOAJ, nyílt hozzáférés)',
+    city: 'Moszkva',
+    formattedCitation:
+      "A. V. Komarov (2025): P. I. Tchaikovsky's Suite and Ballet The Nutcracker in Russian-Language Periodicals of 1892 - 93. Iskusstvo muzyki: teoriâ i istoriâ (DOAJ, nyílt hozzáférés).",
+    relevanceSummary:
+      'Sajtó- és recepciótörténeti forrástanulmány Csajkovszkij A diótörő-szvitje (op. 71a) és a teljes balett 1892-1893-as korabeli orosz nyelvű kritikáiról: dokumentálja, miként fogadta a szentpétervári zenei közvélemény a koncertszvit hangszerelési újításait és a cseleszta első nyilvános megszólalását.',
+    laymanSummary:
+      'Ebből a nyílt hozzáférésű, PDF-ben ingyenesen letölthető friss tanulmányból megtudhatod, mit írtak a korabeli orosz újságok 1892-1893-ban A diótörő-szvit és a balett bemutatójáról, amikor a közönség először hallotta a varázslatos cseleszta hangját.',
+    relatedWorkIds: ['tchaikovsky-nutcracker'],
+    relatedConceptIds: ['node-ballet-suite-celesta-tchaikovsky'],
+  },
+  {
+    id: 'willner-1996',
+    author: 'Channan Willner',
+    year: 1996,
+    title: 'More on Handel and the Hemiola: Overlapping Hemiolas',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Channan Willner (1996): More on Handel and the Hemiola: Overlapping Hemiolas. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'A barokk metrikus tágítás és az egymást átfedő hemiolák (3:2 arányú ritmikai átcsoportosítások) működését elemzi Georg Friedrich Händel vokális és hangszeres műveiben, segítve a Messiás I. részének pasztorális-prófétikus tételeiben és a Halleluja kórus zárlataiban rejlő ünnepélyes kadencia-fékezések felismerését.',
+    laymanSummary:
+      'Ez az ingyenesen elolvasható online cikk elárulja neked Händel egyik kedvenc ritmikai trükkjét, az egymásba csúszó hemiolát, amelytől a Messiás nagy kórusainak befejezései olyan méltóságteljesen szélesednek ki.',
+    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
+    relatedConceptIds: [
+      'node-baroque-oratorio-chorus-handel',
+      'node-messiah-part1-prophecy-pastorale',
+    ],
+  },
+  {
+    id: 'pakozdi-2013',
+    author: 'Pákozdi István',
+    year: 2013,
+    title: 'A „Stille Nacht” lelkisége',
+    publisher: 'Vigilia / MTA REAL repozitórium (nyílt hozzáférés)',
+    city: 'Budapest',
+    formattedCitation:
+      'Pákozdi István (2013): A „Stille Nacht” lelkisége. Vigilia / MTA REAL repozitórium (nyílt hozzáférés).',
+    relevanceSummary:
+      'Magyar nyelvű liturgika- és kultúrtörténeti tanulmány Joseph Mohr 1816-os verse és Franz Xaver Gruber 1818-as oberndorfi dallama (Stille Nacht / Csendes éj) lelki, teológiai és pasztorális világáról, amely a népi-egyházi egyszerűségben az egyetemes karácsonyi énekkultúra alapművét mutatja fel.',
+    laymanSummary:
+      'A Magyar Tudományos Akadémia nyílt tárában magyarul, teljesen ingyen elolvasható cikk segít elmélyülnöd a Csendes éj eredeti sorainak békés üzenetében és abban, miért maradt ez az egyszerű alpesi pasztorál több mint kétszáz éve a karácsony jelképe.',
+    relatedWorkIds: ['gruber-silent-night'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  {
+    id: 'horez-2020',
+    author: 'Iulian Horez',
+    year: 2020,
+    title:
+      'Trumpet and Orchestra Concert in D Major by Georg Philipp Telemann in Interpretation Vision of Wynton Marsalis and Rafael Méndez',
+    publisher: 'Review of Artistic Education (DOAJ, nyílt hozzáférés)',
+    city: 'Iași',
+    formattedCitation:
+      'Iulian Horez (2020): Trumpet and Orchestra Concert in D Major by Georg Philipp Telemann in Interpretation Vision of Wynton Marsalis and Rafael Méndez. Review of Artistic Education (DOAJ, nyílt hozzáférés).',
+    relevanceSummary:
+      'Összehasonlító előadáselemzés Georg Philipp Telemann D-dúr trombitaversenyének (TWV 51:D7) két emblematikus modern interpretációjáról (Wynton Marsalis és Rafael Méndez): vizsgálja a clarino-regiszter artikulációját, a díszítést, a tempóválasztást és a négy tétel (sonata da chiesa) karakterkontrasztjait.',
+    laymanSummary:
+      'Ebből az online szabadon olvasható tanulmányból izgalmas összehasonlítást kapsz arról, hogyan szólaltatta meg két világhírű trombitás Telemann D-dúr versenyművét, és milyen hatalmas szerepe van a díszítésnek és a levegővételnek a csillogó magas regiszterben.',
+    relatedWorkIds: ['telemann-trumpet-d'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'boyle-2017',
+    author: 'Matthew L. C. Boyle',
+    year: 2017,
+    title:
+      'Johann Georg Sulzer\'s "Recitativ" and North German Musical Aesthetics: Context, Translation, Commentary',
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Matthew L. C. Boyle (2017): Johann Georg Sulzer\'s "Recitativ" and North German Musical Aesthetics: Context, Translation, Commentary. Music Theory Online (MTO, nyílt hozzáférés).',
+    relevanceSummary:
+      'Forráskiadás és kommentár Johann Georg Sulzer „Recitativ” szócikkéhez és a 18. század közepi északnémet érzékeny (Empfindsamkeit) zeneesztétikához: közvetlen történeti kontextust teremt Georg Philipp Telemann kései hamburgi karácsonyi kantátája, a Die Hirten an der Krippe zu Bethlehem (TWV 1:797) kifejező recitativóinak és pasztorális drámájának megértéséhez.',
+    laymanSummary:
+      'Ebben a teljes egészében ingyenesen olvasható online cikkben megismerheted a 18. századi északnémet zeneesztétika kulisszáit, és jobban értheted, miért olyan emberi és színházszerű Telemann hamburgi karácsonyi pásztorkantátájának szövegmondása.',
+    relatedWorkIds: ['telemann-hirten'],
+    relatedConceptIds: [
+      'node-oratorio-parody-chorale',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
+  {
+    id: 'coca-2013',
+    author: 'Gabriela Coca',
+    year: 2013,
+    title:
+      'The Tonal and the Instrumental Symbolism in "Magnificat" (BWV 243), D Major, of J. S. Bach',
+    publisher:
+      'Studia Universitatis Babeş-Bolyai. Musica (DOAJ, nyílt hozzáférés)',
+    city: 'Kolozsvár',
+    formattedCitation:
+      'Gabriela Coca (2013): The Tonal and the Instrumental Symbolism in "Magnificat" (BWV 243), D Major, of J. S. Bach. Studia Universitatis Babeş-Bolyai. Musica (DOAJ, nyílt hozzáférés).',
+    relevanceSummary:
+      'A hangnemi terv és a hangszeres szimbolika részletes elemzése J. S. Bach D-dúr Magnificatjában (BWV 243): bemutatja, hogyan erősíti fel a három D-trombita, a fuvolák, az oboák és az ötszólamú (SSATB) kórusszövés a tizenkét tétel teológiai és retorikai üzenetét.',
+    laymanSummary:
+      'A kolozsvári egyetem nyílt hozzáférésű folyóiratában ingyenesen elolvasható cikk megmutatja neked, hogyan választott Bach minden egyes hangnemet és szólóhangszert tudatos jelképként a D-dúr Magnificat tizenkét ragyogó tételében.',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedConceptIds: ['node-magnificat-five-voice-polyphony'],
+  },
+  {
+    id: 'remes-2020',
+    author: 'Derek Remeš',
+    year: 2020,
+    title:
+      "Harmonizing Chorales Systematically: A Translation of G. H. Stölzel's Kurzer und gründlicher Unterricht (c. 1719 - 1749)",
+    publisher: 'Music Theory Online (MTO, nyílt hozzáférés)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Derek Remeš (2020): Harmonizing Chorales Systematically: A Translation of G. H. Stölzel's Kurzer und gründlicher Unterricht (c. 1719 - 1749). Music Theory Online (MTO, nyílt hozzáférés).",
+    relevanceSummary:
+      'Bach kortársa, Gottfried Heinrich Stölzel korálharmonizálási traktátusának kritikai fordítása és elemzése: történetileg hiteles betekintést ad a középnémet barokk generálbasszus- és korálszerkesztési gyakorlatba, amely a Wachet auf (BWV 140) és a Karácsonyi oratórium (BWV 248) koráltételeinek harmonizálási műhelyét is megvilágítja.',
+    laymanSummary:
+      'Ebből az ingyenesen olvasható, nyílt hozzáférésű online forrástanulmányból beleláthatsz a barokk zeneszerzők valódi korálíró műhelyébe, és érthetőbbé válik számodra, milyen szabályok és finom fordulatok teszik olyan gazdaggá Bach Wachet auf és Karácsonyi oratórium koráljait.',
+    relatedWorkIds: ['bach-bwv140', 'bach-bwv248'],
+    relatedConceptIds: [
+      'node-chorale-cantata-wachet-auf',
+      'node-oratorio-parody-chorale',
+    ],
+  },
+  {
+    id: 'lebel-1996',
+    author: 'Jean-Marie Lebel',
+    year: 1996,
+    title: "D'où viens-tu bergère? Nos cantiques de Noël",
+    publisher: 'Cap-aux-Diamants (Érudit, nyílt hozzáférés)',
+    city: 'Québec',
+    formattedCitation:
+      "Jean-Marie Lebel (1996): D'où viens-tu bergère? Nos cantiques de Noël. Cap-aux-Diamants (Érudit, nyílt hozzáférés).",
+    relevanceSummary:
+      'Francia nyelvű kultúrtörténeti tanulmány a frankofón karácsonyi énekhagyomány (cantiques de Noël) kialakulásáról és továbbéléséről, amely történeti háttérbe ágyazza Adolphe Adam 1847-es Cantique de Noël (Minuit, chrétiens / O Holy Night) című művének párizsi és québeci népszerűségét, valamint romantikus-operai előadói stílusát.',
+    laymanSummary:
+      'Az Érudit nyílt archívumában ingyen elolvasható kultúrtörténeti cikk megmutatja neked azt a francia nyelvű karácsonyi énekhagyományt, amelyből Adolphe Adam 1847-es O Holy Night (Minuit, chrétiens) himnusza is kinőtt és meghódította a világot.',
+    relatedWorkIds: ['adam-o-holy-night'],
+    relatedConceptIds: ['node-rubato-agogics'],
+  },
+  {
+    id: 'omt-sonata-theory',
+    author: 'Kris Shaffer, Bryn Hughes és Brian Moseley',
+    year: 2014,
+    title: 'Open Music Theory: Introduction to Sonata Theory',
+    publisher: 'Open Music Theory (nyílt egyetemi zeneelméleti tankönyv)',
+    city: 'Online (nyílt hozzáférés)',
+    formattedCitation:
+      'Kris Shaffer, Bryn Hughes és Brian Moseley (2014): Open Music Theory: Introduction to Sonata Theory. Open Music Theory (nyílt egyetemi zeneelméleti tankönyv).',
+    relevanceSummary:
+      'Világos, egyetemi szintű bevezetés a modern szonátaelméletbe (Hepokoski és Darcy rotációs és zóna-modellje, mediális cezúra, alapvető expozíciós zárlat): közvetlen elemzési eszköztárat kínál Haydn 94., Beethoven VII. szimfóniája és Liszt h-moll zongoraszonátája nagyformájának megértéséhez.',
+    laymanSummary:
+      'Ez az ingyenesen böngészhető, nyílt egyetemi zeneelméleti tankönyvfejezet közérthető térképet ad a kezedbe a szonátaformához, amellyel Haydn, Beethoven és Liszt nagy műveinek minden fontos fordulópontját magabiztosan követheted.',
+    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94', 'liszt-sonata-bminor'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-double-function-sonata',
+    ],
+  },
+  {
+    id: 'omt-modal-mixture',
+    author: 'Kris Shaffer, Bryn Hughes és Brian Moseley',
+    year: 2014,
+    title: 'Open Music Theory: Modal Mixture',
+    publisher: 'Open Music Theory (nyílt egyetemi zeneelméleti tankönyv)',
+    city: 'Online (nyílt hozzáférés)',
+    formattedCitation:
+      'Kris Shaffer, Bryn Hughes és Brian Moseley (2014): Open Music Theory: Modal Mixture. Open Music Theory (nyílt egyetemi zeneelméleti tankönyv).',
+    relevanceSummary:
+      'A dúr-moll és modális keveredés (modal mixture, kölcsönakkordok a párhuzamos és névrokon móduszokból) rendszerezett egyetemi összefoglalása, amely érthető harmóniai keretet nyújt Vaughan Williams pasztorális modalitásához, Brahms fríg-romantikus színezéséhez, Puccini drámai elborulásaihoz és Adolphe Adam O Holy Night moll-dúr fordulatához.',
+    laymanSummary:
+      'A teljesen ingyenes, online olvasható zeneelméleti tankönyvfejezetből könnyen megértheted, mi történik, amikor egy zeneszerző hirtelen kölcsönvesz egy akkordot a sötétebb vagy ősibb móduszból: pontosan ettől borzongsz meg Brahms, Puccini, Vaughan Williams és az O Holy Night legszebb pillanatainál.',
+    relatedWorkIds: [
+      'vaughan-williams-lark',
+      'brahms-sym4',
+      'puccini-tosca',
+      'adam-o-holy-night',
+    ],
+    relatedConceptIds: [
+      'node-english-pastoral-modality',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'omt-meter-rhythm',
+    author: 'Kris Shaffer, Bryn Hughes és Brian Moseley',
+    year: 2014,
+    title: 'Open Music Theory: Meter and Rhythmic Values',
+    publisher: 'Open Music Theory (nyílt egyetemi zeneelméleti tankönyv)',
+    city: 'Online (nyílt hozzáférés)',
+    formattedCitation:
+      'Kris Shaffer, Bryn Hughes és Brian Moseley (2014): Open Music Theory: Meter and Rhythmic Values. Open Music Theory (nyílt egyetemi zeneelméleti tankönyv).',
+    relevanceSummary:
+      'Alapvető nyílt egyetemi tananyag az egyszerű, összetett és aszimmetrikus metrumokról, a szinkópáról és a ritmikai csoportosításról: segít szisztematikusan értelmezni Vivaldi barokk lüktetését, Händel Messiás I. részének pasztorális 12/8-os és hemiolás tételeit, Sztravinszkij Tavaszi áldozatának váltakozó ütemmutatóit, valamint Max Richter Recomposed 7/8-os hurkait.',
+    laymanSummary:
+      'Ebből az online ingyen elolvasható egyetemi tananyagból tisztán átláthatod az egyszerű, az összetett és a páratlan ütemmutatók logikáját, így Vivaldi, Händel, Sztravinszkij és Max Richter izgalmas ritmusjátékait is sokkal tudatosabban hallgathatod.',
+    relatedWorkIds: [
+      'stravinsky-sacre',
+      'vivaldi-four-seasons',
+      'richter-recomposed',
+      'handel-messiah-part1',
+    ],
+    relatedConceptIds: [
+      'node-hemiola-polyrhythm',
+      'node-polyrhythm-ostinato-sacre',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -1066,7 +1640,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms4-mvt4',
       'leontovych-carol-full',
     ],
-    citationIds: ['williams-2003', 'stauffer-2024', 'rosen-1977', 'frisch-2003'],
+    citationIds: [
+      'williams-2003',
+      'stauffer-2024',
+      'rosen-1977',
+      'frisch-2003',
+      'peach-2015',
+    ],
   },
   {
     id: 'node-double-fugue-permutation',
@@ -1092,7 +1672,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mahler5-mvt5',
       'sz106-mvt1',
     ],
-    citationIds: ['williams-2003', 'stauffer-2024', 'lendvai-1955'],
+    citationIds: ['williams-2003', 'stauffer-2024', 'lendvai-1955', 'marlowe-2020'],
   },
   {
     id: 'node-sonata-slow-intro',
@@ -1106,7 +1686,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Mielőtt a gyors főrész elindulna, Beethoven egy hatalmas, ünnepélyes előcsarnokon vezet végig bennünket, ahol már elrejti azoknak a hangszíneknek és hangnemeknek a magvait, amelyek később teljes pompájukban térnek vissza.',
     relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
     relatedSectionIds: ['sym7-mvt1', 'haydn94-mvt1'],
-    citationIds: ['rosen-1977', 'repp-1990', 'landon-1976', 'proksch-2009'],
+    citationIds: [
+      'rosen-1977',
+      'repp-1990',
+      'landon-1976',
+      'proksch-2009',
+      'caplin-2010',
+    ],
   },
   {
     id: 'node-arch-form-bartok',
@@ -1120,7 +1706,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A hídforma olyan, mint egy hegycsúcs megmászása és a visszatérés: a zene szakaszról szakaszra emelkedik a középső csúcspontig, majd fordított sorrendben halad végig a korábbi állomásokon a kezdő nyugalomig.',
     relatedWorkIds: ['bartok-sz106'],
     relatedSectionIds: ['sz106-mvt1', 'sz106-mvt3', 'sz106-mvt4'],
-    citationIds: ['lendvai-1955', 'kroo-1980', 'somfai-1996', 'kovacs-2013'],
+    citationIds: [
+      'lendvai-1955',
+      'kroo-1980',
+      'somfai-1996',
+      'kovacs-2013',
+      'horlacher-2001',
+    ],
   },
   {
     id: 'node-double-function-sonata',
@@ -1147,6 +1739,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'merrick-2011',
       'dubrovay-mma-wiki',
       'solymosi-tari-2015',
+      'wells-2017',
+      'omt-sonata-theory',
     ],
   },
   {
@@ -1181,7 +1775,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms4-mvt1',
       'brahms4-mvt2',
     ],
-    citationIds: ['rosen-1977', 'frisch-2003'],
+    citationIds: ['rosen-1977', 'frisch-2003', 'petersen-2013'],
   },
   {
     id: 'node-symphonic-passacaglia-variation',
@@ -1195,7 +1789,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Brahms egyszerre tekint hátra Bach barokk rendjére és előre a modern zenére: az első tételben egyetlen sóhajszerű kéthangos lépésből növeszt ki egész drámát, a zárótételben pedig harminc változatot épít ugyanarra a nyolc fúvósakkordra.',
     relatedWorkIds: ['brahms-sym4', 'bach-bwv582'],
     relatedSectionIds: ['brahms4-mvt1', 'brahms4-mvt4', 'bwv582-passacaglia'],
-    citationIds: ['frisch-2003', 'williams-2003', 'loges-2012'],
+    citationIds: ['frisch-2003', 'williams-2003', 'loges-2012', 'petersen-2013'],
   },
   {
     id: 'node-axis-system-chromatic-diatonic',
@@ -1268,6 +1862,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'russ-1992',
       'mcadams-2022',
       'weir-2013',
+      'baileyshea-2012',
     ],
   },
   {
@@ -1287,7 +1882,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mahler5-mvt5',
       'sym7-mvt2',
     ],
-    citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011'],
+    citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011', 'baileyshea-2012'],
   },
   {
     id: 'node-antiphonal-spatial-orchestra',
@@ -1376,6 +1971,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dubrovay-mma-wiki',
       'solymosi-tari-2015',
       'eosze-1977',
+      'grabocz-2006',
     ],
   },
   {
@@ -1410,6 +2006,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'landon-1976',
       'friedman-2025',
       'proksch-2009',
+      'caplin-2010',
+      'mastic-2015',
+      'omt-sonata-theory',
     ],
   },
   {
@@ -1457,6 +2056,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'wolff-2000',
       'williams-2001',
       'burrows-1991',
+      'marlowe-2020',
     ],
   },
   {
@@ -1476,7 +2076,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv988-aria',
       'bwv988-var25',
     ],
-    citationIds: ['williams-2003', 'stauffer-2024', 'frisch-2003', 'williams-2001'],
+    citationIds: [
+      'williams-2003',
+      'stauffer-2024',
+      'frisch-2003',
+      'williams-2001',
+      'peach-2015',
+    ],
   },
   {
     id: 'node-scherzo-trio-landler',
@@ -1523,6 +2129,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kroo-1980',
       'russ-1992',
       'kennedy-1964',
+      'omt-modal-mixture',
     ],
   },
   {
@@ -1564,6 +2171,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'solymosi-tari-2015',
       'taruskin-1996',
       'einstein-1945',
+      'baragwanath-2008',
+      'suurpaa-2024',
     ],
   },
   {
@@ -1601,6 +2210,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'taruskin-1996',
       'hill-2000',
       'jarvinen-2013',
+      'horlacher-2001',
+      'woodruff-2006',
+      'omt-meter-rhythm',
     ],
   },
   {
@@ -1629,7 +2241,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dubrovay-fellini-full',
       'adam-ohn-full',
     ],
-    citationIds: ['repp-1990', 'walker-1989', 'zychowicz-2011', 'budden-2002'],
+    citationIds: [
+      'repp-1990',
+      'walker-1989',
+      'zychowicz-2011',
+      'budden-2002',
+      'wells-2017',
+      'lebel-1996',
+    ],
   },
   {
     id: 'node-string-techniques',
@@ -1724,6 +2343,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'loges-2012',
       'kennedy-1964',
       'eosze-1977',
+      'peresunko-2019',
+      'pavai-2022',
     ],
   },
   {
@@ -1738,7 +2359,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A verizmus az „igazság” operája: nem távoli hősökről, hanem valódi emberi félelemről, szerelemről és fájdalomról szól. Puccini ezért nem díszes, régimódi dalbetétet ír Cavaradossinak, hanem szinte filmszerűen követi a gondolatait a halk visszaemlékezéstől a szívbemarkoló kiáltásig.',
     relatedWorkIds: ['puccini-tosca'],
     relatedSectionIds: ['tosca-elucevan-full'],
-    citationIds: ['budden-2002'],
+    citationIds: ['budden-2002', 'baragwanath-2008'],
   },
   {
     id: 'node-baroque-ritornello-program-music',
@@ -1784,6 +2405,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'harnoncourt-1989',
       'fink-2005',
       'zohn-2008',
+      'braunschweig-2023',
+      'izergina-2020',
     ],
   },
   {
@@ -1829,6 +2452,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'van-boer-2017',
       'studwell-1995',
       'zohn-2008',
+      'braunschweig-2023',
+      'pakozdi-2013',
+      'boyle-2017',
     ],
   },
   {
@@ -1867,7 +2493,15 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv140-4',
       'bwv140-7',
     ],
-    citationIds: ['wolff-2000', 'harnoncourt-1989', 'burrows-1991', 'durr-2005'],
+    citationIds: [
+      'wolff-2000',
+      'harnoncourt-1989',
+      'burrows-1991',
+      'durr-2005',
+      'melamed-2015',
+      'boyle-2017',
+      'remes-2020',
+    ],
   },
   {
     id: 'node-classical-surprise-variation',
@@ -1887,6 +2521,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'hodgson-2020',
       'friedman-2025',
       'proksch-2009',
+      'mastic-2015',
     ],
   },
   {
@@ -1905,7 +2540,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'sacre-p1-earth',
       'sacre-p2-sacrificial',
     ],
-    citationIds: ['taruskin-1996', 'hill-2000', 'weir-2013', 'jarvinen-2013'],
+    citationIds: [
+      'taruskin-1996',
+      'hill-2000',
+      'weir-2013',
+      'jarvinen-2013',
+      'woodruff-2006',
+      'omt-meter-rhythm',
+    ],
   },
   {
     id: 'node-orchestration-promenade-pictures',
@@ -1933,7 +2575,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'nutcracker-3-sugarplum',
       'nutcracker-8-flowers',
     ],
-    citationIds: ['russ-1992', 'mcadams-2022', 'wiley-1985'],
+    citationIds: ['russ-1992', 'mcadams-2022', 'wiley-1985', 'beavers-2021'],
   },
   {
     id: 'node-goldberg-canon-architecture',
@@ -1955,7 +2597,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv988-var30',
       'bwv988-aria-dacapo',
     ],
-    citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
+    citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989', 'rector-2021'],
   },
   {
     id: 'node-octatonic-polytonality',
@@ -2012,7 +2654,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'nutcracker-6-chinese',
       'nutcracker-8-flowers',
     ],
-    citationIds: ['mcadams-2022', 'russ-1992', 'adorno-1960', 'wiley-1985'],
+    citationIds: [
+      'mcadams-2022',
+      'russ-1992',
+      'adorno-1960',
+      'wiley-1985',
+      'grabocz-2006',
+      'beavers-2021',
+    ],
   },
   {
     id: 'node-canon-quodlibet-french-overture',
@@ -2033,7 +2682,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv988-var30',
       'bwv582-fuga',
     ],
-    citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
+    citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989', 'rector-2021'],
   },
   {
     id: 'node-english-pastoral-modality',
@@ -2047,7 +2696,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Azért érzed úgy, mintha tényleg egy madár lebegne a felhők között, mert Vaughan Williams elhagyta a szokásos, sürgető dúr-moll akkordlépéseket és az ütemvonalakat is! Az ősi öthangos (pentaton) és modális népdalskáláknak nincs merev „gravitációjuk”, ezért a hegedű szabadon, súlytalanul kanyaroghat egészen a csendig.',
     relatedWorkIds: ['vaughan-williams-lark'],
     relatedSectionIds: ['vaughan-williams-lark-full'],
-    citationIds: ['kennedy-1964'],
+    citationIds: ['kennedy-1964', 'omt-modal-mixture'],
   },
   {
     id: 'node-classical-motet-sotto-voce',
@@ -2061,7 +2710,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A „sotto voce” azt jelenti: suttogó, fojtott, befelé figyelő hangon. Mozart ebben a mindössze háromperces motettában megmutatta, hogy a legnagyobb érzelmi erőhöz nem hangos zenekari robbanás kell, hanem egy halkan lélegző kórus és néhány szívbemarkolóan meglepő harmóniaváltás a darab közepén.',
     relatedWorkIds: ['mozart-ave-verum', 'gruber-silent-night'],
     relatedSectionIds: ['mozart-ave-verum-full', 'gruber-silent-night-full'],
-    citationIds: ['einstein-1945', 'rosen-1977'],
+    citationIds: ['einstein-1945', 'rosen-1977', 'suurpaa-2024'],
   },
   {
     id: 'node-postminimalism-recomposition',
@@ -2080,7 +2729,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'richter-autumn-1',
       'richter-winter-1',
     ],
-    citationIds: ['fink-2005', 'talbot-2000'],
+    citationIds: ['fink-2005', 'talbot-2000', 'izergina-2020'],
   },
   {
     id: 'node-verbunkos-cimbalom-kodaly',
@@ -2100,7 +2749,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'hary-5-intermezzo',
       'hary-6-emperor',
     ],
-    citationIds: ['eosze-1977'],
+    citationIds: ['eosze-1977', 'pavai-2022'],
   },
   {
     id: 'node-baroque-oratorio-chorus-handel',
@@ -2120,7 +2769,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'messiah1-8',
       'messiah1-9',
     ],
-    citationIds: ['burrows-1991', 'harnoncourt-1989'],
+    citationIds: ['burrows-1991', 'harnoncourt-1989', 'willner-1996'],
   },
   {
     id: 'node-ballet-suite-celesta-tchaikovsky',
@@ -2143,7 +2792,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'nutcracker-7-reedflutes',
       'nutcracker-8-flowers',
     ],
-    citationIds: ['wiley-1985'],
+    citationIds: ['wiley-1985', 'komarov-2025'],
   },
   {
     id: 'node-carol-ostinato-shchedryk',
@@ -2165,7 +2814,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'gruber-silent-night-full',
       'adam-ohn-full',
     ],
-    citationIds: ['studwell-1995'],
+    citationIds: ['studwell-1995', 'peresunko-2019'],
   },
   {
     id: 'node-messiah-part1-prophecy-pastorale',
@@ -2189,7 +2838,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'messiah1-9',
       'messiah1-10',
     ],
-    citationIds: ['burrows-1991', 'harnoncourt-1989'],
+    citationIds: ['burrows-1991', 'harnoncourt-1989', 'willner-1996'],
   },
   {
     id: 'node-clarino-baroque-trumpet-telemann',
@@ -2209,7 +2858,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'telemann-td-4',
       'telemann-hirten-12',
     ],
-    citationIds: ['zohn-2008', 'harnoncourt-1989'],
+    citationIds: ['zohn-2008', 'harnoncourt-1989', 'horez-2020'],
   },
   {
     id: 'node-magnificat-five-voice-polyphony',
@@ -2231,7 +2880,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv243-11',
       'bwv243-12',
     ],
-    citationIds: ['wolff-2000', 'durr-2005', 'harnoncourt-1989'],
+    citationIds: ['wolff-2000', 'durr-2005', 'harnoncourt-1989', 'coca-2013'],
   },
   {
     id: 'node-chorale-cantata-wachet-auf',
@@ -2251,7 +2900,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv140-6',
       'bwv140-7',
     ],
-    citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989'],
+    citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989', 'remes-2020'],
   },
 ];
 

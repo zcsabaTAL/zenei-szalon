@@ -207,5 +207,11 @@ export const MAHLER_SYM5: MusicalWork = {
     'node-string-techniques',
     'node-timbral-blend-stratification',
   ],
-  citationIds: ['adorno-1960', 'repp-1990', 'zychowicz-2011', 'mcadams-2022'],
+  citationIds: [
+    'adorno-1960',
+    'repp-1990',
+    'zychowicz-2011',
+    'mcadams-2022',
+    'baileyshea-2012',
+  ],
 };

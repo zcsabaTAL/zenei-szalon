@@ -101,5 +101,5 @@ export const HANDEL_MESSIAH: MusicalWork = {
     'node-oratorio-parody-chorale',
     'node-fugue-architecture',
   ],
-  citationIds: ['burrows-1991', 'harnoncourt-1989'],
+  citationIds: ['burrows-1991', 'harnoncourt-1989', 'willner-1996'],
 };

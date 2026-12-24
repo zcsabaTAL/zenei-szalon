@@ -818,5 +818,5 @@ export const BACH_BWV988: MusicalWork = {
     'node-fugue-architecture',
     'node-canon-quodlibet-french-overture',
   ],
-  citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989'],
+  citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989', 'rector-2021'],
 };

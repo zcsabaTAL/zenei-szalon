@@ -84,8 +84,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(44);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(44);
+    expect(litCards).toHaveLength(74);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(74);
 
     // Turn off layman layer via ProfileMenu -> all layman callouts disappear
     await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -189,7 +189,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(44);
+    expect(litCards).toHaveLength(74);
 
     expect(
       litCards.find(
@@ -473,7 +473,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(44);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(74);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')

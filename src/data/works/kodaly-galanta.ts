@@ -100,5 +100,5 @@ export const KODALY_GALANTA: MusicalWork = {
     'node-ethnomusicology-folk-research',
     'node-liszt-academy-tradition',
   ],
-  citationIds: ['eosze-1977'],
+  citationIds: ['eosze-1977', 'pavai-2022'],
 };

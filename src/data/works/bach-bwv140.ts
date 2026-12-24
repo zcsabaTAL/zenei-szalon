@@ -232,5 +232,5 @@ export const BACH_BWV140: MusicalWork = {
     'node-fugue-architecture',
     'node-baroque-ritornello-program-music',
   ],
-  citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989'],
+  citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989', 'remes-2020'],
 };

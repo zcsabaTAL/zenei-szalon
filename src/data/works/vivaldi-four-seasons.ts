@@ -343,5 +343,11 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
     'node-concerto-grosso-pastorale',
     'node-string-techniques',
   ],
-  citationIds: ['talbot-2000', 'harnoncourt-1989'],
+  citationIds: [
+    'talbot-2000',
+    'harnoncourt-1989',
+    'braunschweig-2023',
+    'izergina-2020',
+    'omt-meter-rhythm',
+  ],
 };

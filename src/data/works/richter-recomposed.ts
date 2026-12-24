@@ -386,5 +386,5 @@ export const RICHTER_RECOMPOSED: MusicalWork = {
     'node-baroque-ritornello-program-music',
     'node-string-techniques',
   ],
-  citationIds: ['fink-2005', 'talbot-2000'],
+  citationIds: ['fink-2005', 'talbot-2000', 'izergina-2020', 'omt-meter-rhythm'],
 };

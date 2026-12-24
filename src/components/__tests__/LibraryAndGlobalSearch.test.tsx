@@ -121,16 +121,40 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 243 items initially (15 journals + 29 monographs + 122 Wikipedia + 24 IMSLP + 30 MEK OSZK + 11 videos + 12 open-access portals)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(243);
+    // All 273 items initially (42 journals + 32 monographs + 122 Wikipedia + 24 IMSLP + 30 MEK OSZK + 11 videos + 12 open-access portals)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(273);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '243 / 243 forrás',
+      '273 / 273 forrás',
     );
 
-    // Shelf: Szakfolyóirat-cikkek (15) with verified DOI / MTO / MTA REAL-J / EBSCO / WorldCat links
+    // Shelf: Szakfolyóirat-cikkek (42) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / DOI / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
     const journalCards = screen.getAllByTestId('library-card');
-    expect(journalCards).toHaveLength(15);
+    expect(journalCards).toHaveLength(42);
+
+    const peachCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'peach-2015',
+    )!;
+    expect(peachCard).toBeDefined();
+    expect(peachCard).toHaveTextContent('Szakfolyóirat · Nyílt hozzáférés');
+    const peachLinks = within(peachCard).getAllByTestId('library-external-link');
+    expect(peachLinks).toHaveLength(2);
+    expect(peachLinks[0]).toHaveAttribute(
+      'href',
+      'https://ojs.zrc-sazu.si/dmd/article/view/2099',
+    );
+    expect(peachLinks[1]).toHaveAttribute(
+      'href',
+      'https://doi.org/10.3986/dmd06.2.02',
+    );
+
+    const pakozdiCard = journalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'pakozdi-2013',
+    )!;
+    expect(pakozdiCard).toBeDefined();
+    expect(
+      within(pakozdiCard).getByTestId('library-external-link'),
+    ).toHaveAttribute('href', 'https://real.mtak.hu/23890/');
 
     const mcadamsCard = journalCards.find(
       (c) => c.getAttribute('data-library-id') === 'mcadams-2022',
@@ -203,9 +227,23 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://real-j.mtak.hu/view/journal/Magyar_Zene.html',
     );
 
-    // Shelf: Monográfiák (29)
+    // Shelf: Monográfiák (32, including 3 Open Music Theory open textbook chapters)
     await user.click(screen.getByTestId('library-shelf-filter-monographs'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(29);
+    const monographCards = screen.getAllByTestId('library-card');
+    expect(monographCards).toHaveLength(32);
+    const omtSonataCard = monographCards.find(
+      (c) => c.getAttribute('data-library-id') === 'omt-sonata-theory',
+    )!;
+    expect(omtSonataCard).toBeDefined();
+    expect(omtSonataCard).toHaveTextContent(
+      'Nyílt tankönyv · Open Music Theory',
+    );
+    expect(
+      within(omtSonataCard).getByTestId('library-external-link'),
+    ).toHaveAttribute(
+      'href',
+      'https://openmusictheory.github.io/SonataTheory-intro.html',
+    );
 
     // Shelf: Wikipédia EN/HU (122)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));

@@ -212,5 +212,5 @@ export const KODALY_HARY_JANOS: MusicalWork = {
     'node-ethnomusicology-folk-research',
     'node-orchestration-promenade-pictures',
   ],
-  citationIds: ['eosze-1977'],
+  citationIds: ['eosze-1977', 'pavai-2022'],
 };

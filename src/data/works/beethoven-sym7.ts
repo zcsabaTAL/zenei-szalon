@@ -196,5 +196,12 @@ export const BEETHOVEN_SYM7: MusicalWork = {
     'node-hemiola-polyrhythm',
     'node-rubato-agogics',
   ],
-  citationIds: ['rosen-1977', 'harnoncourt-1989', 'repp-1990', 'proksch-2009'],
+  citationIds: [
+    'rosen-1977',
+    'harnoncourt-1989',
+    'repp-1990',
+    'proksch-2009',
+    'caplin-2010',
+    'omt-sonata-theory',
+  ],
 };
