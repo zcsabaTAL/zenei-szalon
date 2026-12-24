@@ -818,15 +818,20 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       within(showcase).getByTestId('player-visual-showcase-item-cover'),
     ).toBeInTheDocument();
 
-    // Switch back to catalog and open Mahler Sym 5 (cover artwork only, Caspar David Friedrich)
+    // Switch back to catalog and open Mahler Sym 5 (v29: both Caspar David Friedrich cover and Wiener Musikverein gallery)
     await user.click(screen.getByTestId('player-back-to-catalog-btn'));
     await openWorkCard(user, 'mahler-sym5');
     await user.click(screen.getByTestId('player-tab-sources'));
 
     const mahlerShowcase = screen.getByTestId('player-visual-showcase');
-    expect(
-      within(mahlerShowcase).queryByTestId('player-visual-showcase-item-gallery'),
-    ).not.toBeInTheDocument();
+    const mahlerGallery = within(mahlerShowcase).getByTestId(
+      'player-visual-showcase-item-gallery',
+    );
+    expect(within(mahlerGallery).getByRole('img')).toHaveAttribute(
+      'src',
+      './media/musikverein-vienna.jpg',
+    );
+    expect(mahlerGallery).toHaveTextContent('A bécsi Musikverein');
     const mahlerCover = within(mahlerShowcase).getByTestId(
       'player-visual-showcase-item-cover',
     );

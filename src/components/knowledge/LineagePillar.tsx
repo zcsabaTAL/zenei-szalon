@@ -26,10 +26,12 @@ import {
   KNOWLEDGE_NODES,
   LITERATURE_CITATIONS,
 } from '../../data/salonKnowledgeGraph';
+import { getWorkVisualMedia, type WorkVisualMedia } from '../../data/visualMedia';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import { ShareLinkButton } from '../common/ShareLinkButton';
+import '../../styles/v29-visual-illustrations.css';
 
 export interface LineagePillarProps {
   readonly activeThreadId: string;
@@ -82,6 +84,32 @@ export function LineagePillar({
     pillarTab: 'lineage',
     entityId: activeThread.id,
   });
+
+  const seenWorkIds = new Set<string>();
+  const triptychItems: Array<{
+    readonly work: NonNullable<ReturnType<typeof getWorkById>>;
+    readonly media: WorkVisualMedia;
+    readonly yearOrPeriod: string;
+  }> = [];
+
+  for (const step of activeThread.steps) {
+    if (triptychItems.length >= 3) {
+      break;
+    }
+    if (!step.workId || seenWorkIds.has(step.workId)) {
+      continue;
+    }
+    const work = getWorkById(step.workId);
+    const media = getWorkVisualMedia(step.workId);
+    if (work && media) {
+      seenWorkIds.add(step.workId);
+      triptychItems.push({
+        work,
+        media,
+        yearOrPeriod: step.yearOrPeriod,
+      });
+    }
+  }
 
   return (
     <div className="lineage-pillar">
@@ -252,6 +280,58 @@ export function LineagePillar({
               {activeThread.thesis}
             </p>
           </header>
+
+          {triptychItems.length > 0 && (
+            <div
+              data-testid="lineage-artwork-triptych"
+              data-count={String(triptychItems.length)}
+              className="lineage-artwork-triptych"
+              role="group"
+              aria-label={`A hatáslánc kiemelt művei: ${activeThread.title}`}
+            >
+              {triptychItems.map((item) => (
+                <button
+                  key={item.work.id}
+                  type="button"
+                  data-testid="lineage-triptych-card"
+                  data-work-id={item.work.id}
+                  className="lineage-triptych-card"
+                  onClick={() => onOpenWork(item.work.id)}
+                >
+                  <span className="lineage-triptych-card__media">
+                    <img
+                      src={item.media.coverPath}
+                      alt={item.media.coverAlt}
+                      loading="lazy"
+                      className="lineage-triptych-card__img"
+                      style={{
+                        objectPosition:
+                          item.media.coverObjectPosition ?? 'center',
+                      }}
+                    />
+                    <span
+                      className="lineage-triptych-card__vignette"
+                      aria-hidden="true"
+                    />
+                    <span className="lineage-triptych-card__period tabular-nums">
+                      {item.yearOrPeriod}
+                    </span>
+                  </span>
+                  <span className="lineage-triptych-card__footer">
+                    <span className="lineage-triptych-card__caption">
+                      {item.work.shortTitle}
+                    </span>
+                    <span
+                      className="lineage-triptych-card__cue"
+                      aria-hidden="true"
+                    >
+                      <Headphones size={14} />
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
 
           {showLaymanLayer && (
             <div

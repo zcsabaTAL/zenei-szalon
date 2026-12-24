@@ -1076,7 +1076,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(warWiki?.externalLinks).toHaveLength(1);
   });
 
-  it('validates Wave 25 composer (24/24 portraits!) and performer (64) biographies, verified portraits (68 assignments across 67 files), and living-composer / ensemble / monogram fields', () => {
+  it('validates Wave 29 composer (24/24 portraits!) and performer (64) biographies, verified portraits (69 assignments across 68 files), and living-composer / ensemble / monogram fields', () => {
     const portraitsDir = path.resolve(process.cwd(), 'public/portraits');
     let composerPortraitCount = 0;
     let performerPortraitCount = 0;
@@ -1163,7 +1163,6 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'ludger-remy',
       'emoke-barath',
       'makris-orfelin',
-      'kings-college-choir',
     ]);
     const customPerformerPortraitIds = new Set([
       'voices-of-music',
@@ -1256,10 +1255,16 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getPerformerById('carlos-kleiber')?.portrait?.objectPosition).toBe(
       '52% 32%',
     );
-    expect(monogramPerformerIds.size).toBe(20);
+    expect(getPerformerById('kings-college-choir')?.portrait?.fileName).toBe(
+      'kings-college-choir.jpg',
+    );
+    expect(
+      getPerformerById('kings-college-choir')?.portrait?.objectPosition,
+    ).toBe('center 42%');
+    expect(monogramPerformerIds.size).toBe(19);
     expect(composerPortraitCount).toBe(24);
-    expect(performerPortraitCount).toBe(44);
-    expect(composerPortraitCount + performerPortraitCount).toBe(68);
+    expect(performerPortraitCount).toBe(45);
+    expect(composerPortraitCount + performerPortraitCount).toBe(69);
   });
 
   it('validates Wave 25 HUNGARIAN_CONNECTIONS integrity for all 30 canonical works and verified MEK OSZK URLs', () => {
@@ -1352,7 +1357,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 9A WORK_VISUAL_MEDIA local cover and gallery assets on disk and Wikimedia Commons links', () => {
+  it('validates Wave 29 WORK_VISUAL_MEDIA local cover and 30/30 gallery assets on disk and distinct Wikimedia Commons links', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     expect(Object.keys(WORK_VISUAL_MEDIA)).toHaveLength(SALON_WORKS.length);
 
@@ -1369,17 +1374,17 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         ),
       ).toBe(true);
 
-      if (media!.galleryItem) {
-        expect(media!.galleryItem.path).toMatch(/^\.\/media\/[a-z0-9-]+\.jpg$/);
-        expect(media!.galleryItem.sourceUrl).toMatch(
-          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-        );
-        expect(
-          fs.existsSync(
-            path.join(publicDir, media!.galleryItem.path.replace(/^\.\//, '')),
-          ),
-        ).toBe(true);
-      }
+      expect(media!.galleryItem).toBeDefined();
+      expect(media!.galleryItem!.path).toMatch(/^\.\/media\/[a-z0-9-]+\.jpg$/);
+      expect(media!.galleryItem!.sourceUrl).toMatch(
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+      );
+      expect(media!.galleryItem!.sourceUrl).not.toBe(media!.coverSourceUrl);
+      expect(
+        fs.existsSync(
+          path.join(publicDir, media!.galleryItem!.path.replace(/^\.\//, '')),
+        ),
+      ).toBe(true);
     }
   });
 });

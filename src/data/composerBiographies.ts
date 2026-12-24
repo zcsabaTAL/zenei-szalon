@@ -3300,7 +3300,17 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
   },
 
   'kings-college-choir': {
-    portrait: undefined,
+    portrait: {
+      fileName: 'kings-college-choir.jpg',
+      altText: 'A cambridge-i King\'s College kápolna gótikus kóruspadjai',
+      caption:
+        'A cambridge-i King\'s College kápolnájának kóruspadjai, az együttes 1441 óta élő otthona',
+      creator: 'Jean-Christophe BENOIST',
+      license: 'CC BY 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_Chapel_-_stalles.jpg',
+      objectPosition: 'center 42%',
+    },
     birthYear: undefined,
     foundingYear: 1441,
     nationalityOrOrigin: 'Egyesült Királyság (Cambridge)',

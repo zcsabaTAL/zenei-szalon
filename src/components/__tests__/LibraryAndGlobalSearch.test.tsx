@@ -573,4 +573,127 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'true',
     );
   });
+
+  it('Wave 29 WP29-C: LibraryVisualBanner polcváltáskor frissül, a könyvtári kártyák pedig hiteles borítót, portrét vagy SVG medaliont kapnak', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-library'));
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+
+    // 1. Visual banner renders on "all" shelf with 3 curated miniatures
+    const banner = screen.getByTestId('library-visual-banner');
+    expect(banner).toHaveAttribute('data-shelf', 'all');
+    expect(banner).toHaveTextContent('Múzeumi forráskatalógus');
+    const allMiniatures = within(banner).getAllByTestId(
+      'library-banner-miniature',
+    );
+    expect(allMiniatures).toHaveLength(3);
+    expect(allMiniatures[0]!.querySelector('img')).toHaveAttribute(
+      'src',
+      './covers/beethoven-sym7.jpg',
+    );
+
+    // Every rendered library card has a [data-testid="library-card-visual"] slot
+    const allCards = screen.getAllByTestId('library-card');
+    expect(screen.getAllByTestId('library-card-visual')).toHaveLength(
+      allCards.length,
+    );
+
+    // 2. Switch to "portals" shelf: banner updates and all 12 portal cards render bespoke inline SVG medallions
+    await user.click(screen.getByTestId('library-shelf-filter-portals'));
+    expect(screen.getByTestId('library-visual-banner')).toHaveAttribute(
+      'data-shelf',
+      'portals',
+    );
+    expect(screen.getByTestId('library-visual-banner')).toHaveTextContent(
+      'Nyílt hozzáférésű szakportálok',
+    );
+    const portalCards = screen.getAllByTestId('library-card');
+    expect(portalCards).toHaveLength(12);
+    for (const card of portalCards) {
+      const visual = within(card).getByTestId('library-card-visual');
+      expect(visual).toHaveAttribute('data-visual-kind', 'medallion');
+      expect(visual.querySelector('svg')).not.toBeNull();
+    }
+
+    // 3. Switch to "scores" shelf: banner updates to autograph miniatures and IMSLP cards render ./covers/ artwork
+    await user.click(screen.getByTestId('library-shelf-filter-scores'));
+    expect(screen.getByTestId('library-visual-banner')).toHaveAttribute(
+      'data-shelf',
+      'scores',
+    );
+    expect(screen.getByTestId('library-visual-banner')).toHaveTextContent(
+      'Közkincs kottatár',
+    );
+    const bachScoreCard = screen
+      .getAllByTestId('library-card')
+      .find((c) => c.getAttribute('data-library-id') === 'imslp-bach-bwv582')!;
+    const bachScoreVisual = within(bachScoreCard).getByTestId(
+      'library-card-visual',
+    );
+    expect(bachScoreVisual).toHaveAttribute('data-visual-kind', 'artwork');
+    expect(bachScoreVisual.querySelector('img')).toHaveAttribute(
+      'src',
+      './covers/bach-bwv582.jpg',
+    );
+
+    // 4. Switch to "monographs" shelf: Open Music Theory card renders textbook SVG medallion
+    await user.click(screen.getByTestId('library-shelf-filter-monographs'));
+    const omtCard = screen
+      .getAllByTestId('library-card')
+      .find((c) => c.getAttribute('data-library-id') === 'omt-sonata-theory')!;
+    const omtVisual = within(omtCard).getByTestId('library-card-visual');
+    expect(omtVisual).toHaveAttribute('data-visual-kind', 'medallion');
+    expect(omtVisual.querySelector('svg')).toHaveAttribute(
+      'data-medallion-kind',
+      'textbook',
+    );
+
+    // 5. Switch to "wikipedia" shelf: banner displays composer portraits and biography cards render ./portraits/
+    await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
+    const wikiBanner = screen.getByTestId('library-visual-banner');
+    expect(wikiBanner).toHaveAttribute('data-shelf', 'wikipedia');
+    const wikiMiniatures = within(wikiBanner).getAllByTestId(
+      'library-banner-miniature',
+    );
+    expect(wikiMiniatures[0]!.querySelector('img')).toHaveAttribute(
+      'src',
+      './portraits/bach.jpg',
+    );
+
+    const bachWikiCard = screen
+      .getAllByTestId('library-card')
+      .find((c) => c.getAttribute('data-library-id') === 'wiki-composer-bach')!;
+    const bachWikiVisual = within(bachWikiCard).getByTestId(
+      'library-card-visual',
+    );
+    expect(bachWikiVisual).toHaveAttribute('data-visual-kind', 'portrait');
+    expect(bachWikiVisual.querySelector('img')).toHaveAttribute(
+      'src',
+      './portraits/bach.jpg',
+    );
+
+    const reinerWikiCard = screen
+      .getAllByTestId('library-card')
+      .find(
+        (c) =>
+          c.getAttribute('data-library-id') === 'wiki-performer-fritz-reiner',
+      )!;
+    const reinerWikiVisual = within(reinerWikiCard).getByTestId(
+      'library-card-visual',
+    );
+    expect(reinerWikiVisual).toHaveAttribute('data-visual-kind', 'portrait');
+    expect(reinerWikiVisual.querySelector('img')).toHaveAttribute(
+      'src',
+      './portraits/fritz-reiner.jpg',
+    );
+
+    // 6. Clicking a banner miniature navigates directly to that composer in KnowledgeGraph
+    await user.click(wikiMiniatures[1]!);
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(screen.getByTestId('composer-detail-panel')).toHaveTextContent(
+      'Liszt Ferenc',
+    );
+  });
 });

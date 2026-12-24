@@ -33,6 +33,7 @@ import {
   VIDEO_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   type LibraryShelfId,
+  type LibrarySourceItem,
 } from '../../data/librarySources';
 import {
   SALON_WORKS,
@@ -41,12 +42,20 @@ import {
   getWorkById,
 } from '../../data/salonCatalog';
 import { KNOWLEDGE_NODES } from '../../data/salonKnowledgeGraph';
+import { getWorkVisualMedia } from '../../data/visualMedia';
 import { normalizeGlobalSearchText } from '../../services/globalSearch';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { useSalonState } from '../../state/SalonStateContext';
+import type { ComposerProfile, PerformerProfile } from '../../types/musicology';
 import { buildYoutubeEmbedUrl } from '../../utils/youtubeLinks';
 import { ShareLinkButton } from '../common/ShareLinkButton';
+import {
+  LibraryScholarlyMedallion,
+  LibraryVisualBanner,
+  type ScholarlyMedallionKind,
+} from './LibraryVisualBanner';
 import '../../styles/v26-portals.css';
+import '../../styles/v29-library-visuals.css';
 
 interface ShelfFilterDef {
   readonly id: LibraryShelfId;
@@ -98,6 +107,119 @@ const SHELF_FILTERS: readonly ShelfFilterDef[] = [
 ];
 
 const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
+
+type ResolvedLibraryCardVisual =
+  | {
+      readonly kind: 'artwork';
+      readonly src: string;
+      readonly objectPosition: string;
+    }
+  | {
+      readonly kind: 'portrait';
+      readonly src: string;
+      readonly objectPosition: string;
+    }
+  | {
+      readonly kind: 'medallion';
+      readonly medallionKind: ScholarlyMedallionKind;
+    };
+
+function resolveMedallionKind(item: LibrarySourceItem): ScholarlyMedallionKind {
+  if (
+    item.id === 'portal-doaj' ||
+    item.id === 'portal-loamj' ||
+    item.shelf === 'journals'
+  ) {
+    return 'journal';
+  }
+  if (
+    item.id.startsWith('omt-') ||
+    item.id === 'portal-open-music-theory' ||
+    item.id === 'portal-openlearn-music-theory' ||
+    item.id === 'portal-open-library-music-theory' ||
+    item.id === 'portal-zeneigyujtemeny-szakkonyvek' ||
+    item.shelf === 'monographs'
+  ) {
+    return 'textbook';
+  }
+  if (item.id === 'portal-imslp' || item.shelf === 'scores') {
+    return 'score';
+  }
+  if (
+    item.id === 'portal-oszk-zenemutar' ||
+    item.id === 'portal-oszk-hangtar' ||
+    item.id === 'portal-fszek-zgy' ||
+    item.id === 'portal-lfze-adatbazisok-2025' ||
+    item.shelf === 'mek'
+  ) {
+    return 'archive';
+  }
+  if (item.shelf === 'videos') {
+    return 'video';
+  }
+  return 'encyclopedia';
+}
+
+function resolveLibraryCardVisual(
+  item: LibrarySourceItem,
+  relatedComposers: readonly ComposerProfile[],
+  relatedPerformer: PerformerProfile | undefined,
+): ResolvedLibraryCardVisual {
+  // Priority 3 explicitly covers Open-Access Portals and Open Music Theory textbook entries
+  if (item.shelf === 'portals' || item.id.startsWith('omt-')) {
+    return {
+      kind: 'medallion',
+      medallionKind: resolveMedallionKind(item),
+    };
+  }
+
+  const firstPortrait =
+    relatedPerformer?.portrait?.fileName
+      ? relatedPerformer.portrait
+      : relatedComposers.find((composer) => Boolean(composer.portrait?.fileName))
+          ?.portrait;
+
+  const firstWorkMedia = item.relatedWorkIds
+    .map((workId) => getWorkVisualMedia(workId))
+    .find((media): media is NonNullable<typeof media> => Boolean(media));
+
+  // Composer and performer biography cards lead with their historical portrait
+  const isBiographyCard =
+    item.id.startsWith('wiki-composer-') ||
+    item.id.startsWith('wiki-performer-');
+
+  if (isBiographyCard && firstPortrait?.fileName) {
+    return {
+      kind: 'portrait',
+      src: `./portraits/${firstPortrait.fileName}`,
+      objectPosition: firstPortrait.objectPosition ?? 'center 20%',
+    };
+  }
+
+  // Priority 1: Work-linked cards use the verified local museum artwork cover
+  if (firstWorkMedia) {
+    return {
+      kind: 'artwork',
+      src: firstWorkMedia.coverPath,
+      objectPosition: firstWorkMedia.coverObjectPosition ?? 'center',
+    };
+  }
+
+  // Priority 2: Composer or performer portrait when no work cover is linked
+  if (firstPortrait?.fileName) {
+    return {
+      kind: 'portrait',
+      src: `./portraits/${firstPortrait.fileName}`,
+      objectPosition: firstPortrait.objectPosition ?? 'center 20%',
+    };
+  }
+
+  // Priority 3: Bespoke inline SVG scholarly medallion fallback
+  return {
+    kind: 'medallion',
+    medallionKind: resolveMedallionKind(item),
+  };
+}
 
 function renderShelfIcon(shelfId: LibraryShelfId) {
   switch (shelfId) {
@@ -260,6 +382,12 @@ export function LibraryView() {
           </div>
         )}
       </header>
+
+      <LibraryVisualBanner
+        activeShelf={libraryShelf}
+        onOpenWork={openWorkInPlayer}
+        onOpenKnowledgeEntity={openKnowledgeGraph}
+      />
 
       {state.showGuidanceTips && (
         <p
@@ -448,6 +576,11 @@ export function LibraryView() {
               ? getPerformerById(item.relatedPerformerId)
               : undefined;
             const isPortalCard = item.shelf === 'portals';
+            const cardVisual = resolveLibraryCardVisual(
+              item,
+              relatedComposers,
+              relatedPerformer,
+            );
             const hasInternalJumps =
               relatedComposers.length > 0 ||
               Boolean(relatedPerformer) ||
@@ -515,16 +648,43 @@ export function LibraryView() {
                     </button>
                   </div>
 
-                  <h3 className="library-card__title">{item.title}</h3>
-                  <p className="library-card__subtitle">{item.subtitle}</p>
-                  {item.formattedCitation && (
-                    <p
-                      data-testid="library-citation"
-                      className="library-card__citation"
+                  <div className="library-card__header-grid">
+                    <div
+                      data-testid="library-card-visual"
+                      data-visual-kind={cardVisual.kind}
+                      className={`library-card__visual-slot library-card__visual-slot--${cardVisual.kind}`}
+                      aria-hidden="true"
                     >
-                      {item.formattedCitation}
-                    </p>
-                  )}
+                      {cardVisual.kind === 'medallion' ? (
+                        <LibraryScholarlyMedallion
+                          kind={cardVisual.medallionKind}
+                        />
+                      ) : (
+                        <img
+                          className="library-card__thumb-img"
+                          src={cardVisual.src}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          style={{ objectPosition: cardVisual.objectPosition }}
+                        />
+                      )}
+                    </div>
+
+                    <div className="library-card__header-text">
+                      <h3 className="library-card__title">{item.title}</h3>
+                      <p className="library-card__subtitle">{item.subtitle}</p>
+                      {item.formattedCitation && (
+                        <p
+                          data-testid="library-citation"
+                          className="library-card__citation"
+                        >
+                          {item.formattedCitation}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </header>
 
                 <div className="knowledge-lit-card__body">

@@ -86,6 +86,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Bosendorfer_185.JPG',
     coverObjectPosition: 'center 52%',
+    galleryItem: {
+      path: './media/liszt-weimar-house.jpg',
+      alt: 'A weimari Liszt-ház (Liszthaus) homlokzata, Liszt Ferenc egykori otthona',
+      title: 'A weimari Liszt-ház (Liszthaus)',
+      caption:
+        'Liszt Ferenc egykori weimari otthona (1869 - 1886), a weimari műhely emlékhelye',
+      credit: 'CC BY-SA 3.0 · Lucas Friese · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Liszthaus_Weimar.jpg',
+      objectPosition: 'center 42%',
+    },
   },
   'brahms-sym4': {
     coverPath: './covers/brahms-sym4.jpg',
@@ -95,6 +105,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Wien_-_Haus_des_Wiener_Musikvereins_(2).JPG',
     coverObjectPosition: 'center 45%',
+    galleryItem: {
+      path: './media/meiningen-court-theatre.jpg',
+      alt: 'A meiningeni Udvari Színház homlokzata, Brahms IV. szimfóniája ősbemutatójának helyszíne',
+      title: 'A meiningeni Udvari Színház',
+      caption:
+        'A meiningeni Udvari Színház, ahol Brahms 1885. október 25-én vezényelte a IV. szimfónia ősbemutatóját',
+      credit: 'CC BY-SA 4.0 · foto-ed · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Das_Meininger_Theater_-_Fassade.jpg',
+      objectPosition: 'center 40%',
+    },
   },
   'mahler-sym5': {
     coverPath: './covers/mahler-sym5.jpg',
@@ -106,6 +127,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg',
     coverObjectPosition: 'center 26%',
+    galleryItem: {
+      path: './media/musikverein-vienna.jpg',
+      alt: 'A bécsi Musikverein hangversenypalotája külső nézetben',
+      title: 'A bécsi Musikverein hangversenypalotája',
+      caption:
+        'A bécsi Musikverein, Mahler bécsi szimfonikus világának központi hangversenyterme',
+      credit: 'CC BY-SA 4.0 · C.Stadler/Bwag · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Wien_-_Haus_des_Wiener_Musikvereins_(1).JPG',
+      objectPosition: 'center 42%',
+    },
   },
   'puccini-tosca': {
     coverPath: './covers/puccini-tosca.jpg',
@@ -117,6 +149,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Roma_-_Castel_Sant%27Angelo_-_202209222015.jpg',
     coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/tosca-1900-poster.jpg',
+      alt: 'Adolfo Hohenstein 1899-1900-as Ricordi-bemutatóplakátja Giacomo Puccini Tosca operájához',
+      title: 'A Tosca eredeti 1899-1900-as bemutatóplakátja',
+      caption:
+        'Adolfo Hohenstein ikonikus Ricordi-plakátja a Tosca 1900-as római ősbemutatójához',
+      credit:
+        'Közkincs (Public domain) · Adolfo Hohenstein · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tosca_(1899).jpg',
+      objectPosition: 'center 25%',
+    },
   },
   'dubrovay-fellini': {
     coverPath: './covers/dubrovay-fellini.jpg',
@@ -128,6 +171,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Liszt_Ferenc_Zenem%C5%B1v%C3%A9szeti_Egyetem_2013-ban_fel%C3%BAj%C3%ADtott_homlokzata.JPG',
     coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/budapest-opera-house.jpg',
+      alt: 'A budapesti Magyar Állami Operaház esti fényben kivilágított neoreneszánsz homlokzata',
+      title: 'A budapesti Magyar Állami Operaház',
+      caption:
+        'A Magyar Állami Operaház, a kortárs magyar szimfonikus és színpadi zenei élet központja',
+      credit: 'CC BY-SA 3.0 · Snóbli Iván · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Opera_blue.jpg',
+      objectPosition: 'center 40%',
+    },
   },
   'vivaldi-four-seasons': {
     coverPath: './covers/vivaldi-four-seasons.jpg',
@@ -139,6 +192,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Entrance_to_the_Grand_Canal,_Venice_-_Google_Art_Project.jpg',
     coverObjectPosition: 'center 45%',
+    galleryItem: {
+      path: './media/venice-ospedale-pieta.jpg',
+      alt: 'A velencei Santa Maria della Pietà templom homlokzata a Riva degli Schiavonin',
+      title: 'Santa Maria della Pietà, Velence',
+      caption:
+        'A velencei Pietà templom, ahol Vivaldi közel négy évtizeden át tanított és zenélt',
+      credit: 'CC BY-SA 4.0 · Didier Descouens · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Chiesa_della_Piet%C3%A0_Venezia.jpg',
+      objectPosition: 'center 38%',
+    },
   },
   'haydn-sym94': {
     coverPath: './covers/haydn-sym94.jpg',
@@ -192,6 +256,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg',
     coverObjectPosition: 'center 30%',
+    galleryItem: {
+      path: './media/palazzo-cancelleria-roma.jpg',
+      alt: 'A római Palazzo della Cancelleria reneszánsz palotahomlokzata',
+      title: 'Palazzo della Cancelleria, Róma',
+      caption:
+        'Ottoboni bíboros római palotája, ahol Corelli legendás vonószenekara a karácsonyi koncertet játszotta',
+      credit: 'Közkincs (Public domain) · Lalupa · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Parione_-_palazzo_Riario_o_Cancelleria_nuova_1628.JPG',
+      objectPosition: 'center 44%',
+    },
   },
   'stravinsky-sacre': {
     coverPath: './covers/stravinsky-sacre.jpg',
@@ -203,6 +278,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Roerich_Rite_of_Spring.jpg',
     coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/theatre-champs-elysees.jpg',
+      alt: 'A párizsi Théâtre des Champs-Élysées art deco homlokzata',
+      title: 'Théâtre des Champs-Élysées, Párizs',
+      caption:
+        'A párizsi Théâtre des Champs-Élysées homlokzata, a Tavaszi áldozat 1913. május 29-i botrányos ősbemutatójának helyszíne',
+      credit: 'CC BY 3.0 · Coldcreation · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_des_Champs-%C3%89lys%C3%A9es,_21_April_2013.jpg',
+      objectPosition: 'center 38%',
+    },
   },
   'mussorgsky-pictures': {
     coverPath: './covers/mussorgsky-pictures.jpg',
@@ -214,6 +300,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Hartmann_--_Plan_for_a_City_Gate.jpg',
     coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/hartmann-artwork.jpg',
+      alt: 'Viktor Hartmann orosz építész és festő portréja',
+      title: 'Viktor Hartmann (1834 - 1873) arcképe',
+      caption:
+        'Viktor Hartmann orosz építész és festő, akinek 1874-es szentpétervári emlékkiállítása Muszorgszkij ciklusát ihlette',
+      credit: 'Közkincs (Public domain) · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Viktor_Gartman.jpg',
+      objectPosition: 'center 22%',
+    },
   },
   'bach-bwv988': {
     coverPath: './covers/bach-bwv988.jpg',
@@ -246,6 +342,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821)_-_National_Gallery.jpg',
     coverObjectPosition: 'center 55%',
+    galleryItem: {
+      path: './media/skylark-england.jpg',
+      alt: 'Mezei pacsirta (Alauda arvensis) természetes környezetben',
+      title: 'Mezei pacsirta (Alauda arvensis)',
+      caption:
+        'A magasba szálló mezei pacsirta, amely George Meredith versét és Vaughan Williams szólóhegedű-kadenciáit ihlette',
+      credit: 'CC BY-SA 3.0 · Ken Billington · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Skylark_(Alauda_arvensis)_(14).JPG',
+      objectPosition: 'center 35%',
+    },
   },
   'mozart-ave-verum': {
     coverPath: './covers/mozart-ave-verum.jpg',
@@ -257,6 +364,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Ave_verum_corpus.png',
     coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/baden-st-stephan.jpg',
+      alt: 'A Szent István-plébániatemplom Baden bei Wienben',
+      title: 'Szent István-plébániatemplom, Baden bei Wien',
+      caption:
+        'A badeni plébániatemplom, ahol Mozart 1791 júniusában Anton Stoll kórusa számára megírta az Ave verum corpust',
+      credit: 'CC BY-SA 4.0 · C.Stadler/Bwag · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Baden_bei_Wien_-_Stadtpfarrkirche.JPG',
+      objectPosition: 'center 38%',
+    },
   },
   'richter-recomposed': {
     coverPath: './covers/richter-recomposed.jpg',
@@ -268,6 +386,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_San_Giorgio_Maggiore_yn_y_Gwyll_-_San_Giorgio_Maggiore,_Twilight_-_220983.jpeg',
     coverObjectPosition: 'center 48%',
+    galleryItem: {
+      path: './media/venice-ospedale-pieta.jpg',
+      alt: 'A velencei Santa Maria della Pietà templom homlokzata, Vivaldi eredeti működési helye',
+      title: 'A velencei Pietà: Vivaldi eredeti forrása',
+      caption:
+        'A velencei Santa Maria della Pietà templom, amelynek 1725-ös Vivaldi-motívumait Max Richter 2012-ben újrakomponálta',
+      credit: 'CC BY-SA 4.0 · Didier Descouens · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Chiesa_della_Piet%C3%A0_Venezia.jpg',
+      objectPosition: 'center 38%',
+    },
   },
   'kodaly-galanta': {
     coverPath: './covers/kodaly-galanta.jpg',
@@ -278,6 +407,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Galantsk%C3%BD_opevnen%C3%BD_ka%C5%A1tie%C4%BE_II_(rt-008).JPG',
     coverObjectPosition: 'center 44%',
+    galleryItem: {
+      path: './media/zeneakademia-budapest.jpg',
+      alt: 'A budapesti Liszt Ferenc Zeneművészeti Egyetem felújított szecessziós homlokzata',
+      title: 'Liszt Ferenc Zeneművészeti Egyetem, Budapest',
+      caption:
+        'A budapesti Zeneakadémia, ahol Kodály Zoltán évtizedeken át formálta a magyar zeneszerző- és karmesteriskolát',
+      credit: 'CC BY-SA 3.0 · Thaler · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Liszt_Ferenc_Zenem%C5%B1v%C3%A9szeti_Egyetem_2013-ban_fel%C3%BAj%C3%ADtott_homlokzata.JPG',
+      objectPosition: 'center 36%',
+    },
   },
   'kodaly-hary-janos': {
     coverPath: './covers/kodaly-hary-janos.jpg',
@@ -289,6 +429,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Cimbalom_(from_Emil_Richards_Collection).jpg',
     coverObjectPosition: 'center 48%',
+    galleryItem: {
+      path: './media/budapest-opera-house.jpg',
+      alt: 'A budapesti Magyar Állami Operaház esti fényben, Kodály Háry János daljátéka ősbemutatójának helyszíne',
+      title: 'A budapesti Magyar Állami Operaház',
+      caption:
+        'A budapesti Operaház, ahol 1926. október 16-án bemutatták Kodály Háry János daljátékát',
+      credit: 'CC BY-SA 3.0 · Snóbli Iván · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Opera_blue.jpg',
+      objectPosition: 'center 40%',
+    },
   },
   'leontovych-carol': {
     coverPath: './covers/leontovych-carol.jpg',
@@ -299,6 +449,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Hendrick_Avercamp_-_Winterlandschap_met_ijsvermaak.jpg',
     coverObjectPosition: 'center 45%',
+    galleryItem: {
+      path: './media/carnegie-hall-ny.jpg',
+      alt: 'A New York-i Carnegie Hall téglahomlokzata',
+      title: 'Carnegie Hall, New York',
+      caption:
+        'A New York-i Carnegie Hall, ahol 1922. október 5-én az Ukrán Nemzeti Kórus világhírűvé tette Leontovych Scsedrikjét',
+      credit: 'CC BY 2.0 · Ajay Suresh · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Carnegie_Hall_-_Full_(48155558466).jpg',
+      objectPosition: 'center 38%',
+    },
   },
   'tchaikovsky-nutcracker': {
     coverPath: './covers/tchaikovsky-nutcracker.jpg',
@@ -310,6 +471,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Nutcracker1892.jpg',
     coverObjectPosition: 'center 35%',
+    galleryItem: {
+      path: './media/mariinsky-theatre-st-petersburg.jpg',
+      alt: 'A szentpétervári Mariinszkij Színház történelmi homlokzata',
+      title: 'A szentpétervári Mariinszkij Színház',
+      caption:
+        'A Mariinszkij Színház homlokzata, ahol 1892. december 18-án felcsendült A diótörő ősbemutatója',
+      credit: 'CC BY-SA 4.0 · Nikolai Bulykin · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3,_%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80,_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_(edited_version).jpg',
+      objectPosition: 'center 42%',
+    },
   },
   'handel-messiah': {
     coverPath: './covers/handel-messiah.jpg',
@@ -320,6 +492,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Messiah-titlepage.jpg',
     coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/foundling-hospital-london.jpg',
+      alt: 'A londoni Foundling Hospital 18. századi madártávlati rézmetszete',
+      title: 'A londoni Foundling Hospital (18. századi rézmetszet)',
+      caption:
+        'A londoni Foundling Hospital, ahol Händel 1750-től évente jótékonysági Messiás-előadásokat vezényelt',
+      credit: 'CC BY 4.0 · Wellcome Collection · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:The_Foundling_Hospital,_Holborn,_London;_a_bird%27s-eye_view_o_Wellcome_V0013461.jpg',
+      objectPosition: 'center 45%',
+    },
   },
   'gruber-silent-night': {
     coverPath: './covers/gruber-silent-night.jpg',
@@ -329,6 +512,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverCredit: 'CC BY-SA 3.0 · Wikimedia Commons',
     coverSourceUrl: 'https://commons.wikimedia.org/wiki/File:Chapel2.jpg',
     coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/salzburg-cathedral.jpg',
+      alt: 'A salzburgi dóm barokk homlokzata és tornyai',
+      title: 'A salzburgi dóm homlokzata',
+      caption:
+        'A salzburgi dóm és egyházzenei öröksége, amelynek vonzáskörében Joseph Mohr és Franz Xaver Gruber 1818-ban megalkotta a Csendes éjt',
+      credit: 'CC BY-SA 3.0 · Bede735c · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Salzburg_Cathedral_1.jpg',
+      objectPosition: 'center 35%',
+    },
   },
   'handel-messiah-part1': {
     coverPath: './covers/handel-messiah-part1.jpg',
@@ -339,6 +532,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg',
     coverObjectPosition: 'center 35%',
+    galleryItem: {
+      path: './media/handel-messiah-autograph.jpg',
+      alt: 'Georg Friedrich Händel Messiás (HWV 56) 1741-es saját kezű kéziratának címlapja',
+      title: 'A Messiás 1741-es autográf címlapja',
+      caption:
+        'Georg Friedrich Händel saját kezű Messiás-kéziratának címlapja, amelyet 24 nap alatt komponált meg 1741 nyarán',
+      credit: 'Közkincs (Public domain) · G. F. Händel · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Messiah-titlepage.jpg',
+      objectPosition: 'center 38%',
+    },
   },
   'telemann-trumpet-d': {
     coverPath: './covers/telemann-trumpet-d.jpg',
@@ -349,6 +552,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Baroque_trumpet_and_horn_Berlin.jpg',
     coverObjectPosition: 'center 48%',
+    galleryItem: {
+      path: './media/hamburg-st-michaelis.jpg',
+      alt: 'A hamburgi Szent Mihály-templom (St. Michaelis) barokk tornya a kikötő felől',
+      title: 'A hamburgi Szent Mihály-templom (St. Michaelis)',
+      caption:
+        'Hamburg barokk templomtornya: Telemann 1721-től 46 éven át irányította a város öt főtemplomának zenéjét',
+      credit: 'CC BY-SA 3.0 · Heidas · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Hamburg-Michaeliskirche-Hafen.jpg',
+      objectPosition: 'center 35%',
+    },
   },
   'telemann-hirten': {
     coverPath: './covers/telemann-hirten.jpg',
@@ -359,6 +573,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Caravaggio_-_Adorazione_dei_pastori.jpg',
     coverObjectPosition: 'center 25%',
+    galleryItem: {
+      path: './media/hamburg-st-michaelis.jpg',
+      alt: 'A hamburgi Szent Mihály-templom barokk tornya, Telemann egyházzenei működésének központja',
+      title: 'Hamburg barokk egyházzenei központja (St. Michaelis)',
+      caption:
+        'Telemann 1759-ben Hamburgban, idős kori kísérletező kedvének csúcsán írta meg Die Hirten an der Krippe karácsonyi kantátáját',
+      credit: 'CC BY-SA 3.0 · Heidas · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Hamburg-Michaeliskirche-Hafen.jpg',
+      objectPosition: 'center 35%',
+    },
   },
   'bach-bwv243': {
     coverPath: './covers/bach-bwv243.jpg',
@@ -369,6 +594,16 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche.jpg',
     coverObjectPosition: 'center 34%',
+    galleryItem: {
+      path: './media/bach-magnificat-autograph.jpg',
+      alt: 'Johann Sebastian Bach D-dúr Magnificat (BWV 243) nyitókórusának autográf kézirata',
+      title: 'A D-dúr Magnificat (BWV 243) autográf kézirata',
+      caption:
+        'Johann Sebastian Bach saját kezű kézirata az ötszólamú nyitókórusból (Lipcse, 1733 körül)',
+      credit: 'Közkincs (Public domain) · J. S. Bach · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:BWV243-coro.jpg',
+      objectPosition: 'center 32%',
+    },
   },
   'bach-bwv140': {
     coverPath: './covers/bach-bwv140.jpg',
@@ -379,6 +614,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Blake_Wise_And_Foolish_Virgins_1826.jpg',
     coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/thomaskirche-leipzig.jpg',
+      alt: 'A lipcsei Tamás-templom épülete, a Wachet auf kantáta 1731-es bemutatójának helyszíne',
+      title: 'A lipcsei Tamás-templom (Thomaskirche)',
+      caption:
+        'A lipcsei Tamás-templom, ahol 1731. november 25-én (Szentháromság utáni 27. vasárnap) bemutatták a Wachet auf kantátát',
+      credit: 'Közkincs (Public domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche.jpg',
+      objectPosition: 'center 32%',
+    },
   },
   'adam-o-holy-night': {
     coverPath: './covers/adam-o-holy-night.jpg',
@@ -389,6 +635,17 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',
     coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/palais-garnier-paris.jpg',
+      alt: 'A párizsi Palais Garnier operaház díszes főhomlokzata',
+      title: 'A párizsi Opéra hagyománya (Palais Garnier)',
+      caption:
+        'A párizsi operavilág, amelynek ünnepelt mestereként Adolphe Adam 1847-ben megírta a Cantique de Noël (O Holy Night) himnikus dallamát',
+      credit: 'CC BY 2.0 · Peter Rivera · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg',
+      objectPosition: 'center 40%',
+    },
   },
 };
 

@@ -33,6 +33,8 @@ import type { KnowledgePillarId } from '../../types/musicology';
 import { formatTime } from '../../utils/formatTime';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import { ShareLinkButton } from '../common/ShareLinkButton';
+import { ConceptDiagram, hasConceptDiagram } from './ConceptDiagram';
+import '../../styles/v29-visual-illustrations.css';
 
 export interface ConceptsPillarProps {
   readonly selectedConceptId: string;
@@ -407,8 +409,13 @@ export function ConceptsPillar({
                   onSelectConcept(node.id);
                 }}
               >
-                <span className="knowledge-concept-chip__pillar">
-                  {shortPillarLabel}
+                <span className="knowledge-concept-chip__top">
+                  <span className="knowledge-concept-chip__pillar">
+                    {shortPillarLabel}
+                  </span>
+                  {hasConceptDiagram(node.id) && (
+                    <span className="concept-diagram-micro-badge">Ábra</span>
+                  )}
                 </span>
                 <span className="knowledge-concept-chip__title">
                   {node.title}
@@ -451,6 +458,9 @@ export function ConceptsPillar({
                     </span>
                   </span>
                   <span className="knowledge-index-row__badges">
+                    {hasConceptDiagram(node.id) && (
+                      <span className="concept-diagram-micro-badge">Ábra</span>
+                    )}
                     <span className="knowledge-index-row__count tabular-nums">
                       {node.relatedWorkIds.length} mű
                     </span>
@@ -513,6 +523,8 @@ export function ConceptsPillar({
                 {activeConcept.deepExplanation}
               </p>
             </section>
+
+            <ConceptDiagram conceptId={activeConcept.id} />
 
             {showLaymanLayer && (
               <div

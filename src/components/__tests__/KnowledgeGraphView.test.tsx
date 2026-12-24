@@ -1276,4 +1276,92 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'h-moll zongoraszonáta',
     );
   });
+
+  it('WP29-B: a ConceptDiagram hozzáférhető SVG zeneelméleti ábrákat jelenít meg a leképezett fogalmaknál', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-concepts'));
+
+    const mappedCases = [
+      {
+        conceptId: 'node-sonata-form-architecture',
+        diagramId: 'sonata-architecture',
+      },
+      {
+        conceptId: 'node-fugue-architecture',
+        diagramId: 'fugue-polyphony',
+      },
+      {
+        conceptId: 'node-arch-form-bartok',
+        diagramId: 'bartok-arch-form',
+      },
+      {
+        conceptId: 'node-goldberg-canon-architecture',
+        diagramId: 'goldberg-canon-matrix',
+      },
+    ];
+
+    for (const testCase of mappedCases) {
+      const card = screen
+        .getAllByTestId('concept-card')
+        .find(
+          (element) =>
+            element.getAttribute('data-concept-id') === testCase.conceptId,
+        );
+      expect(card).toBeDefined();
+      await user.click(card!);
+
+      const diagram = screen.getByTestId('concept-diagram');
+      expect(diagram).toHaveAttribute('data-diagram-id', testCase.diagramId);
+
+      const svg = within(diagram).getByRole('img');
+      expect(svg.tagName.toLowerCase()).toBe('svg');
+      expect(svg).toHaveAttribute('aria-label');
+      expect(svg.getAttribute('aria-label')?.length).toBeGreaterThan(20);
+    }
+
+    // Unmapped concept does not render a diagram card
+    const rubatoCard = screen
+      .getAllByTestId('concept-card')
+      .find(
+        (element) =>
+          element.getAttribute('data-concept-id') === 'node-rubato-agogics',
+      );
+    expect(rubatoCard).toBeDefined();
+    await user.click(rubatoCard!);
+    expect(screen.queryByTestId('concept-diagram')).not.toBeInTheDocument();
+  });
+
+  it('WP29-B: a LineagePillar helyi borítóképes műalkotás-triptichont jelenít meg és kattintással megnyitja a művet', async () => {
+    const user = userEvent.setup();
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+
+    await user.click(screen.getByTestId('nav-knowledge-graph'));
+    await user.click(screen.getByTestId('pillar-tab-lineage'));
+
+    const triptych = screen.getByTestId('lineage-artwork-triptych');
+    const cards = within(triptych).getAllByTestId('lineage-triptych-card');
+    expect(cards).toHaveLength(3);
+
+    for (const card of cards) {
+      const img = within(card).getByRole('img');
+      expect(img.getAttribute('src')).toMatch(/^\.\/covers\/.+\.jpg$/);
+      expect(img.getAttribute('alt')?.length).toBeGreaterThan(5);
+    }
+
+    // Clicking a triptych card opens that work directly in the Listening Room
+    const firstWorkId = cards[0]!.getAttribute('data-work-id');
+    expect(firstWorkId).toBe('liszt-sonata-bminor');
+    await user.click(cards[0]!);
+
+    expect(screen.getByTestId('player-view')).toHaveAttribute(
+      'data-visible',
+      'true',
+    );
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+      'h-moll zongoraszonáta',
+    );
+  });
 });

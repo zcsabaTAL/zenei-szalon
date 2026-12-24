@@ -1,0 +1,3118 @@
+import type { ReactElement } from 'react';
+
+export type ConceptDiagramId =
+  | 'sonata-architecture'
+  | 'fugue-polyphony'
+  | 'bartok-arch-form'
+  | 'passacaglia-ostinato'
+  | 'meter-grouping'
+  | 'modal-mixture-chords'
+  | 'goldberg-canon-matrix'
+  | 'antiphonal-stage';
+
+export interface ConceptDiagramMeta {
+  readonly id: ConceptDiagramId;
+  readonly kicker: string;
+  readonly title: string;
+  readonly ariaLabel: string;
+  readonly caption: string;
+}
+
+export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
+  // 1. Sonata Theory timeline
+  'node-sonata-form-architecture': 'sonata-architecture',
+  'node-sonata-slow-intro': 'sonata-architecture',
+  'node-double-function-sonata': 'sonata-architecture',
+
+  // 2. 4-voice fugue polyphony
+  'node-fugue-architecture': 'fugue-polyphony',
+  'node-double-fugue-permutation': 'fugue-polyphony',
+  'node-magnificat-five-voice-polyphony': 'fugue-polyphony',
+
+  // 3. Bartok symmetric arch form
+  'node-arch-form-bartok': 'bartok-arch-form',
+  'node-chorale-cantata-wachet-auf': 'bartok-arch-form',
+
+  // 4. Passacaglia bass ostinato + variation arches
+  'node-passacaglia-ostinato': 'passacaglia-ostinato',
+  'node-symphonic-passacaglia-variation': 'passacaglia-ostinato',
+  'node-chaconne-vs-passacaglia': 'passacaglia-ostinato',
+  'node-carol-ostinato-shchedryk': 'passacaglia-ostinato',
+
+  // 5. Meter matrix + Hemiola
+  'node-hemiola-polyrhythm': 'meter-grouping',
+  'node-polyrhythm-ostinato-sacre': 'meter-grouping',
+
+  // 6. Modal mixture + altered subdominants
+  'node-neapolitan-picardy': 'modal-mixture-chords',
+  'node-chromaticism-enharmony-tritone': 'modal-mixture-chords',
+  'node-modal-scales-phrygian-acoustic': 'modal-mixture-chords',
+  'node-third-relations-pedal': 'modal-mixture-chords',
+
+  // 7. Goldberg 10x3 canon matrix
+  'node-goldberg-canon-architecture': 'goldberg-canon-matrix',
+  'node-canon-quodlibet-french-overture': 'goldberg-canon-matrix',
+
+  // 8. Antiphonal concert stage blueprint
+  'node-antiphonal-spatial-orchestra': 'antiphonal-stage',
+  'node-timbral-blend-stratification': 'antiphonal-stage',
+  'node-concerto-grosso-pastorale': 'antiphonal-stage',
+};
+
+const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
+  'sonata-architecture': {
+    id: 'sonata-architecture',
+    kicker: 'Formai alaprajz',
+    title: 'A szonátaforma idővonala és tonalitási íve',
+    ariaLabel:
+      'A szonátaforma felépítése: Expozíció (főtéma, átvezetés, mediális cezúra, melléktéma az V. vagy III. fokon, zárótéma), Kidolgozás, Repríz (melléktéma feloldása a tonikán) és Kóda.',
+    caption:
+      'A melléktéma (S) expozíciós feszültsége (V vagy III) a reprízben a tonikára (I) oldódik fel, a mediális cezúra (MC) és a lényegi szerkezeti zárlat (ESC) mentén.',
+  },
+  'fugue-polyphony': {
+    id: 'fugue-polyphony',
+    kicker: 'Polifonikus szerkezet',
+    title: 'Négyszólamú fúga: Dux, Comes, kontraszubjektum és stretto',
+    ariaLabel:
+      'Négyszólamú fúga szólamtérképe (Szoprán, Alt, Tenor, Basszus): lépcsőzetes Dux és Comes belépések kontraszubjektummal, közjáték epizód és sűrített stretto finálé.',
+    caption:
+      'Az expozíció lépcsőzetes Dux (I) és Comes (V) belépéseit állandó kontraszubjektum (CS) kíséri, a moduláló közjáték után pedig a stretto egymásra torlódó belépései hozzák el a csúcspontot.',
+  },
+  'bartok-arch-form': {
+    id: 'bartok-arch-form',
+    kicker: 'Szimmetria és arány',
+    title: 'Ötszakaszos hídforma (A - B - C - B\' - A\') és aranymetszés',
+    ariaLabel:
+      'Tükörszimmetrikus ötszakaszos hídforma: A, B, középponti C tengelypont, B vessző és A vessző visszatérése, összekötő szimmetriaívekkel és 0.618-as aranymetszési jelölővel.',
+    caption:
+      'A középső C tengelypont körül a keretszakaszok (A <-> A\' és B <-> B\') tükörszimmetrikusan rendeződnek, míg a drámai súlypont gyakran a 0.618-as aranymetszési arányhoz illeszkedik.',
+  },
+  'passacaglia-ostinato': {
+    id: 'passacaglia-ostinato',
+    kicker: 'Variációs építészet',
+    title: 'Passacaglia: ismétlődő 8 ütemes basszus-ostinato és növekvő variációk',
+    ariaLabel:
+      'Kétszintű passacaglia ábra: alul ismétlődő 8 ütemes ostinato basszustömbök (I - V - I), felettük emelkedő variációs ívek az alaptól a sűrítésen és módváltáson át a finálé csúcspontjáig.',
+    caption:
+      'Miközben a mélyben változatlanul ismétlődik a 8 ütemes basszusváz (I -> ... -> V -> I), a felső szólamok fokozatosan sűrűsödő, karakterváltó variációs ívekben emelkednek a fináléig.',
+  },
+  'meter-grouping': {
+    id: 'meter-grouping',
+    kicker: 'Metrum és ritmus',
+    title: 'Egyszerű és összetett ütemek rendszere, valamint a hemiola',
+    ariaLabel:
+      'Kétszer háromoszlopos ütemmutató táblázat (egyszerű ütemek: 2/4, 3/4, 4/4 kettes osztással; összetett ütemek: 6/8, 9/8, 12/8 hármas osztással) és alatta a 3x2 kontra 2x3 hemiola hangsúlykapcsai.',
+    caption:
+      'Az egyszerű ütemek páros (2-es), az összetett ütemek pontozott hármas (3-as) lüktetésre épülnek; a hemiola hat nyolcadot egyszerre 2x3 és 3x2 hangsúlycsoportként feszít egymásnak.',
+  },
+  'modal-mixture-chords': {
+    id: 'modal-mixture-chords',
+    kicker: 'Harmóniai szólamvezetés',
+    title: 'Névrokon kölcsönzés, alterált szubdominánsok és félhangos irányhangok',
+    ariaLabel:
+      'Harmóniai térkép: névrokon dúr/moll kölcsönzés (bVI, bIII, iv) és alterált szubdominánsok (N6 nápolyi szext és bővített szext akkordok) le és fi ellentétes félhangos iránynyilaival a domináns V, majd az I és a picardiai terc felé.',
+    caption:
+      'A névrokon (azonos tonikájú) kölcsönzések és az alterált szubdominánsok (N6, bővített szext) ellentétes félhanglépésekkel (le -> sol, fi -> sol) feszítik ki a dominánst, amely az I. fokra vagy picardiai tercre oldódik.',
+  },
+  'goldberg-canon-matrix': {
+    id: 'goldberg-canon-matrix',
+    kicker: 'Ciklus-architektúra',
+    title: 'Goldberg-variációk (BWV 988): 10 x 3 variációs és kánon-mátrix',
+    ariaLabel:
+      'A Goldberg-variációk 10 oszlopos mátrixa: nyitó Ária, tíz hármas variációcsoport (minden 3. variáció kánon prímről nónáig, a 16. Francia nyitány felezőpont, a 30. Quodlibet) és záró Ária da Capo.',
+    caption:
+      'A nyitó és záró Ária keretében tíz hármas egység áll: minden harmadik tétel kánon (3-tól 27-ig prímtől nónáig), a 16. Francia nyitány nyitja a második félidőt, a 30. Quodlibet pedig népdalokkal zár.',
+  },
+  'antiphonal-stage': {
+    id: 'antiphonal-stage',
+    kicker: 'Térakusztikai alaprajz',
+    title: 'Antifonális színpadi elrendezés: két vonóskar és központi tengely',
+    ariaLabel:
+      'Koncertszínpad felülnézeti alaprajza: bal oldalon az I. vonóskar, jobb oldalon a II. vonóskar szemben áll egymással, középen az üstdob, ütőhangszerek, zongora, hárfa és cseleszta tengelye felett kétirányú akusztikai párbeszédívekkel.',
+    caption:
+      'A két egymással szembe fordított vonóskar (Bal és Jobb) közvetlen térbeli párbeszédet folytat a középtengelyben elhelyezett ütőhangszerek, zongora, hárfa és cseleszta hangszínei felett.',
+  },
+};
+
+export function hasConceptDiagram(conceptId: string): boolean {
+  return conceptId in CONCEPT_DIAGRAM_MAP;
+}
+
+export function getConceptDiagramId(
+  conceptId: string,
+): ConceptDiagramId | null {
+  return CONCEPT_DIAGRAM_MAP[conceptId] ?? null;
+}
+
+function renderSonataDiagram(): ReactElement {
+  return (
+    <>
+      <defs>
+        <marker
+          id="v29-arrow-brass-sonata"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Dashed tonal resolution arc: S (V/III) -> S (I) */}
+      <path
+        d="M 154 70 Q 318 14 483 70"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.6"
+        strokeDasharray="5 4"
+        markerEnd="url(#v29-arrow-brass-sonata)"
+      />
+      <circle cx="154" cy="70" r="3" fill="var(--accent-brass)" />
+      <rect
+        x="218"
+        y="16"
+        width="202"
+        height="20"
+        rx="10"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="319"
+        y="29.5"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Tonalitási feloldás: S (V / III) -&gt; S (I)
+      </text>
+
+      {/* EXPOZICIO group (x=20..252) */}
+      <rect
+        x="20"
+        y="68"
+        width="232"
+        height="88"
+        rx="8"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {/* P */}
+      <rect
+        x="26"
+        y="76"
+        width="44"
+        height="72"
+        rx="6"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="48"
+        y="100"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-burgundy)"
+      >
+        P
+      </text>
+      <text
+        x="48"
+        y="116"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Főtéma
+      </text>
+      <text
+        x="48"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--text-muted)"
+      >
+        [I]
+      </text>
+
+      {/* TR */}
+      <rect
+        x="75"
+        y="80"
+        width="30"
+        height="64"
+        rx="5"
+        fill="var(--bg-surface-muted)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+      />
+      <text
+        x="90"
+        y="108"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-secondary)"
+      >
+        TR
+      </text>
+      <text
+        x="90"
+        y="124"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        Átv.
+      </text>
+
+      {/* MC divider */}
+      <line
+        x1="112"
+        y1="72"
+        x2="112"
+        y2="152"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.5"
+        strokeDasharray="3 3"
+      />
+      <rect
+        x="101"
+        y="150"
+        width="22"
+        height="14"
+        rx="4"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1"
+      />
+      <text
+        x="112"
+        y="160"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--accent-brass)"
+      >
+        MC
+      </text>
+
+      {/* S (V/III) */}
+      <rect
+        x="120"
+        y="76"
+        width="68"
+        height="72"
+        rx="6"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="154"
+        y="100"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-brass)"
+      >
+        S
+      </text>
+      <text
+        x="154"
+        y="116"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Melléktéma
+      </text>
+      <text
+        x="154"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        [V / III]
+      </text>
+
+      {/* EEC marker */}
+      <line
+        x1="194"
+        y1="74"
+        x2="194"
+        y2="150"
+        stroke="var(--border-strong)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="181"
+        y="150"
+        width="26"
+        height="14"
+        rx="4"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+      />
+      <text
+        x="194"
+        y="160"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        EEC
+      </text>
+
+      {/* C */}
+      <rect
+        x="201"
+        y="80"
+        width="45"
+        height="64"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+      />
+      <text
+        x="223.5"
+        y="104"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-primary)"
+      >
+        C
+      </text>
+      <text
+        x="223.5"
+        y="120"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Zárótéma
+      </text>
+      <text
+        x="223.5"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        kodetta
+      </text>
+
+      {/* KIDOLGOZAS group (x=260..366) */}
+      <rect
+        x="260"
+        y="68"
+        width="106"
+        height="88"
+        rx="8"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.3"
+        strokeDasharray="4 3"
+      />
+      <text
+        x="313"
+        y="94"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--lab-teal)"
+      >
+        Modulációk
+      </text>
+      <text
+        x="313"
+        y="114"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Motivikus munka
+      </text>
+      <text
+        x="313"
+        y="136"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--text-secondary)"
+      >
+        V előkészítés
+      </text>
+
+      {/* REPRIZ group (x=374..562) */}
+      <rect
+        x="374"
+        y="68"
+        width="188"
+        height="88"
+        rx="8"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {/* P */}
+      <rect
+        x="380"
+        y="76"
+        width="34"
+        height="72"
+        rx="6"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="397"
+        y="108"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-burgundy)"
+      >
+        P
+      </text>
+      <text
+        x="397"
+        y="128"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--text-muted)"
+      >
+        [I]
+      </text>
+
+      {/* TR */}
+      <rect
+        x="418"
+        y="80"
+        width="24"
+        height="64"
+        rx="5"
+        fill="var(--bg-surface-muted)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+      />
+      <text
+        x="430"
+        y="116"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        TR
+      </text>
+
+      {/* MC */}
+      <line
+        x1="449"
+        y1="72"
+        x2="449"
+        y2="152"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+        strokeDasharray="3 3"
+      />
+      <rect
+        x="438"
+        y="150"
+        width="22"
+        height="14"
+        rx="4"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1"
+      />
+      <text
+        x="449"
+        y="160"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--accent-brass)"
+      >
+        MC
+      </text>
+
+      {/* S [I] */}
+      <rect
+        x="456"
+        y="76"
+        width="54"
+        height="72"
+        rx="6"
+        fill="var(--lab-emerald-soft)"
+        stroke="var(--lab-emerald)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="483"
+        y="102"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--lab-emerald)"
+      >
+        S
+      </text>
+      <text
+        x="483"
+        y="118"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Melléktéma
+      </text>
+      <text
+        x="483"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--lab-emerald)"
+      >
+        [I]
+      </text>
+
+      {/* ESC marker */}
+      <line
+        x1="516"
+        y1="74"
+        x2="516"
+        y2="150"
+        stroke="var(--border-strong)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="503"
+        y="150"
+        width="26"
+        height="14"
+        rx="4"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+      />
+      <text
+        x="516"
+        y="160"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        ESC
+      </text>
+
+      {/* C [I] */}
+      <rect
+        x="522"
+        y="80"
+        width="34"
+        height="64"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+      />
+      <text
+        x="539"
+        y="108"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-primary)"
+      >
+        C
+      </text>
+      <text
+        x="539"
+        y="126"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--text-muted)"
+      >
+        [I]
+      </text>
+
+      {/* KODA group (x=570..620) */}
+      <rect
+        x="570"
+        y="68"
+        width="50"
+        height="88"
+        rx="8"
+        fill="var(--bg-surface-muted)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="595"
+        y="106"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Kóda
+      </text>
+      <text
+        x="595"
+        y="126"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        [I]
+      </text>
+
+      {/* Bottom macro section brackets */}
+      <path
+        d="M 22 172 L 22 178 L 250 178 L 250 172"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="136"
+        y="193"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--text-primary)"
+      >
+        EXPOZÍCIÓ
+      </text>
+
+      <path
+        d="M 262 172 L 262 178 L 364 178 L 364 172"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="313"
+        y="193"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--lab-teal)"
+      >
+        KIDOLGOZÁS
+      </text>
+
+      <path
+        d="M 376 172 L 376 178 L 560 178 L 560 172"
+        fill="none"
+        stroke="var(--lab-emerald)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="468"
+        y="193"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--text-primary)"
+      >
+        REPRÍZ
+      </text>
+
+      <path
+        d="M 572 172 L 572 178 L 618 178 L 618 172"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="595"
+        y="193"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--accent-brass)"
+      >
+        KÓDA
+      </text>
+
+      <text
+        x="320"
+        y="212"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        MC: Mediális cezúra · EEC: Expozíciós zárlat · ESC: Szerkezeti zárlat
+      </text>
+    </>
+  );
+}
+
+function renderFugueDiagram(): ReactElement {
+  const lanes = [
+    { label: 'Szoprán', y: 44 },
+    { label: 'Alt', y: 82 },
+    { label: 'Tenor', y: 120 },
+    { label: 'Basszus', y: 158 },
+  ];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Phase headers */}
+      <text
+        x="206"
+        y="28"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--text-primary)"
+      >
+        EXPOZÍCIÓ
+      </text>
+      <text
+        x="392"
+        y="28"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--text-secondary)"
+      >
+        KÖZJÁTÉK (EPIZÓD)
+      </text>
+      <text
+        x="538"
+        y="28"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--accent-burgundy)"
+      >
+        STRETTO FINÁLÉ
+      </text>
+
+      {/* Vertical phase dividers */}
+      <line
+        x1="330"
+        y1="36"
+        x2="330"
+        y2="188"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+        strokeDasharray="3 4"
+      />
+      <line
+        x1="454"
+        y1="36"
+        x2="454"
+        y2="188"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+        strokeDasharray="3 4"
+      />
+
+      {/* 4 horizontal voice lanes */}
+      {lanes.map((lane) => (
+        <g key={lane.label}>
+          <text
+            x="76"
+            y={lane.y + 15}
+            textAnchor="end"
+            className="concept-svg-sub"
+            fill="var(--text-secondary)"
+          >
+            {lane.label}
+          </text>
+          <line
+            x1="86"
+            y1={lane.y + 12}
+            x2="616"
+            y2={lane.y + 12}
+            stroke="var(--border-subtle)"
+            strokeWidth="1"
+          />
+        </g>
+      ))}
+
+      {/* Voice 1: Soprano */}
+      <rect
+        x="88"
+        y="44"
+        width="64"
+        height="24"
+        rx="5"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="120"
+        y="59.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        Dux (I)
+      </text>
+      <rect
+        x="156"
+        y="46"
+        width="60"
+        height="20"
+        rx="4"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.2"
+        strokeDasharray="4 2"
+      />
+      <text
+        x="186"
+        y="59"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--lab-teal)"
+      >
+        CS
+      </text>
+      <path
+        d="M 222 56 Q 248 48 274 56 T 322 56"
+        fill="none"
+        stroke="var(--text-muted)"
+        strokeWidth="1.2"
+      />
+
+      {/* Voice 2: Alto */}
+      <rect
+        x="150"
+        y="82"
+        width="64"
+        height="24"
+        rx="5"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="182"
+        y="97.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        Comes (V)
+      </text>
+      <rect
+        x="218"
+        y="84"
+        width="56"
+        height="20"
+        rx="4"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.2"
+        strokeDasharray="4 2"
+      />
+      <text
+        x="246"
+        y="97"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--lab-teal)"
+      >
+        CS
+      </text>
+      <path
+        d="M 280 94 Q 300 86 322 94"
+        fill="none"
+        stroke="var(--text-muted)"
+        strokeWidth="1.2"
+      />
+
+      {/* Voice 3: Tenor */}
+      <rect
+        x="210"
+        y="120"
+        width="60"
+        height="24"
+        rx="5"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="240"
+        y="135.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        Dux (I)
+      </text>
+      <rect
+        x="274"
+        y="122"
+        width="48"
+        height="20"
+        rx="4"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.2"
+        strokeDasharray="4 2"
+      />
+      <text
+        x="298"
+        y="135"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--lab-teal)"
+      >
+        CS
+      </text>
+
+      {/* Voice 4: Bass */}
+      <rect
+        x="262"
+        y="158"
+        width="62"
+        height="24"
+        rx="5"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="293"
+        y="173.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        Comes (V)
+      </text>
+
+      {/* Episode: modulating sequences */}
+      <rect
+        x="340"
+        y="46"
+        width="104"
+        height="134"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      <path
+        d="M 350 62 L 372 54 L 394 64 L 416 56 L 436 66"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M 350 98 L 372 90 L 394 100 L 416 92 L 436 102"
+        fill="none"
+        stroke="var(--text-secondary)"
+        strokeWidth="1.3"
+      />
+      <path
+        d="M 350 134 L 372 142 L 394 132 L 416 140 L 436 130"
+        fill="none"
+        stroke="var(--text-muted)"
+        strokeWidth="1.3"
+      />
+      <text
+        x="392"
+        y="170"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        Szekvenciák · moduláció
+      </text>
+
+      {/* Stretto: compressed overlapping entries */}
+      <rect
+        x="464"
+        y="44"
+        width="64"
+        height="24"
+        rx="5"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="496"
+        y="59.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        Dux
+      </text>
+
+      <rect
+        x="490"
+        y="82"
+        width="64"
+        height="24"
+        rx="5"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="522"
+        y="97.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        Comes
+      </text>
+
+      <rect
+        x="518"
+        y="120"
+        width="64"
+        height="24"
+        rx="5"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="550"
+        y="135.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        Dux
+      </text>
+
+      <rect
+        x="546"
+        y="158"
+        width="66"
+        height="24"
+        rx="5"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="579"
+        y="173.5"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        Comes (I)
+      </text>
+
+      {/* Legend */}
+      <g transform="translate(88, 200)">
+        <rect
+          x="0"
+          y="-8"
+          width="12"
+          height="10"
+          rx="2"
+          fill="var(--accent-burgundy-soft)"
+          stroke="var(--accent-burgundy)"
+          strokeWidth="1.2"
+        />
+        <text
+          x="18"
+          y="0.5"
+          className="concept-svg-legend"
+          fill="var(--text-secondary)"
+        >
+          Dux (I)
+        </text>
+
+        <rect
+          x="80"
+          y="-8"
+          width="12"
+          height="10"
+          rx="2"
+          fill="var(--accent-brass-soft)"
+          stroke="var(--accent-brass)"
+          strokeWidth="1.2"
+        />
+        <text
+          x="98"
+          y="0.5"
+          className="concept-svg-legend"
+          fill="var(--text-secondary)"
+        >
+          Comes (V)
+        </text>
+
+        <rect
+          x="176"
+          y="-8"
+          width="12"
+          height="10"
+          rx="2"
+          fill="var(--lab-teal-soft)"
+          stroke="var(--lab-teal)"
+          strokeWidth="1.2"
+          strokeDasharray="3 2"
+        />
+        <text
+          x="194"
+          y="0.5"
+          className="concept-svg-legend"
+          fill="var(--text-secondary)"
+        >
+          Kontraszubjektum (CS)
+        </text>
+
+        <text
+          x="352"
+          y="0.5"
+          className="concept-svg-legend"
+          fill="var(--text-muted)"
+        >
+          Stretto: egymásba csúszó belépések
+        </text>
+      </g>
+    </>
+  );
+}
+
+function renderBartokArchDiagram(): ReactElement {
+  return (
+    <>
+      <defs>
+        <marker
+          id="v29-arrow-brass-arch"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+        <marker
+          id="v29-arrow-teal-arch"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--lab-teal)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Central vertical symmetry axis */}
+      <line
+        x1="320"
+        y1="38"
+        x2="320"
+        y2="184"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.2"
+        strokeDasharray="3 4"
+      />
+
+      {/* Outer brass symmetry arch A <-> A' */}
+      <path
+        d="M 78 130 C 78 18, 562 18, 562 130"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.6"
+        markerStart="url(#v29-arrow-brass-arch)"
+        markerEnd="url(#v29-arrow-brass-arch)"
+      />
+      <rect
+        x="244"
+        y="16"
+        width="152"
+        height="20"
+        rx="10"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="320"
+        y="29.5"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Szimmetria: A &lt;-&gt; A&apos;
+      </text>
+
+      {/* Inner teal symmetry arch B <-> B' */}
+      <path
+        d="M 192 110 C 192 50, 448 50, 448 110"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.4"
+        strokeDasharray="5 3"
+        markerStart="url(#v29-arrow-teal-arch)"
+        markerEnd="url(#v29-arrow-teal-arch)"
+      />
+      <rect
+        x="278"
+        y="46"
+        width="84"
+        height="18"
+        rx="9"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1"
+      />
+      <text
+        x="320"
+        y="58.5"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--lab-teal)"
+      >
+        B &lt;-&gt; B&apos;
+      </text>
+
+      {/* Arch pillars: A, B, C, B', A' */}
+      <rect
+        x="36"
+        y="134"
+        width="84"
+        height="44"
+        rx="7"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="78"
+        y="154"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-burgundy)"
+      >
+        A
+      </text>
+      <text
+        x="78"
+        y="169"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Keret (I.)
+      </text>
+
+      <rect
+        x="150"
+        y="112"
+        width="84"
+        height="66"
+        rx="7"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="192"
+        y="140"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--lab-teal)"
+      >
+        B
+      </text>
+      <text
+        x="192"
+        y="158"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Belső ív (II.)
+      </text>
+
+      <rect
+        x="264"
+        y="80"
+        width="112"
+        height="98"
+        rx="8"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.8"
+      />
+      <text
+        x="320"
+        y="114"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-brass)"
+      >
+        C
+      </text>
+      <text
+        x="320"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Tengelypont
+      </text>
+      <text
+        x="320"
+        y="152"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Középső csúcspont
+      </text>
+
+      <rect
+        x="406"
+        y="112"
+        width="84"
+        height="66"
+        rx="7"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="448"
+        y="140"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--lab-teal)"
+      >
+        B&apos;
+      </text>
+      <text
+        x="448"
+        y="158"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Visszatérés (IV.)
+      </text>
+
+      <rect
+        x="520"
+        y="134"
+        width="84"
+        height="44"
+        rx="7"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="562"
+        y="154"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-burgundy)"
+      >
+        A&apos;
+      </text>
+      <text
+        x="562"
+        y="169"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Záró keret (V.)
+      </text>
+
+      {/* Flow arrows between piers */}
+      <text x="135" y="159" textAnchor="middle" className="concept-svg-sub" fill="var(--text-muted)">
+        -&gt;
+      </text>
+      <text x="249" y="148" textAnchor="middle" className="concept-svg-sub" fill="var(--text-muted)">
+        -&gt;
+      </text>
+      <text x="391" y="148" textAnchor="middle" className="concept-svg-sub" fill="var(--text-muted)">
+        -&gt;
+      </text>
+      <text x="505" y="159" textAnchor="middle" className="concept-svg-sub" fill="var(--text-muted)">
+        -&gt;
+      </text>
+
+      {/* Golden-section (0.618) proportion base ruler */}
+      <line
+        x1="36"
+        y1="194"
+        x2="387"
+        y2="194"
+        stroke="var(--accent-brass)"
+        strokeWidth="2.4"
+      />
+      <line
+        x1="387"
+        y1="194"
+        x2="604"
+        y2="194"
+        stroke="var(--border-strong)"
+        strokeWidth="2"
+      />
+      <polygon
+        points="387,188 393,194 387,200 381,194"
+        fill="var(--accent-brass)"
+      />
+      <text
+        x="212"
+        y="212"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--accent-brass)"
+      >
+        Aranymetszés (0.618) aránypont
+      </text>
+      <text
+        x="496"
+        y="212"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        0.382 lecsengés
+      </text>
+    </>
+  );
+}
+
+function renderPassacagliaDiagram(): ReactElement {
+  const tiers = [
+    {
+      x: 24,
+      w: 136,
+      peakY: 96,
+      title: 'Var. 1-4',
+      sub: '(alap)',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--border-strong)',
+      textColor: 'var(--text-primary)',
+    },
+    {
+      x: 172,
+      w: 138,
+      peakY: 74,
+      title: 'Var. 5-12',
+      sub: '(sűrítés)',
+      fill: 'var(--lab-teal-soft)',
+      stroke: 'var(--lab-teal)',
+      textColor: 'var(--lab-teal)',
+    },
+    {
+      x: 322,
+      w: 138,
+      peakY: 56,
+      title: 'Var. 13-15',
+      sub: '(módváltás)',
+      fill: 'var(--accent-brass-soft)',
+      stroke: 'var(--accent-brass)',
+      textColor: 'var(--accent-brass)',
+    },
+    {
+      x: 472,
+      w: 144,
+      peakY: 36,
+      title: 'Var. 16-20 / Finálé',
+      sub: '(csúcspont)',
+      fill: 'var(--accent-burgundy-soft)',
+      stroke: 'var(--accent-burgundy)',
+      textColor: 'var(--accent-burgundy)',
+    },
+  ];
+
+  return (
+    <>
+      <defs>
+        <marker
+          id="v29-arrow-brass-pass"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Ascending intensity guideline */}
+      <line
+        x1="44"
+        y1="82"
+        x2="514"
+        y2="24"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.3"
+        strokeDasharray="4 4"
+        markerEnd="url(#v29-arrow-brass-pass)"
+      />
+      <text
+        x="240"
+        y="34"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Fokozódó ritmikai és polifonikus sűrítés
+      </text>
+
+      {/* Upper tier: ascending variation arches */}
+      {tiers.map((tier) => {
+        const cx = tier.x + tier.w / 2;
+        const baseY = 140;
+        const archPath = `M ${tier.x} ${baseY} Q ${cx} ${tier.peakY - 22} ${tier.x + tier.w} ${baseY} Z`;
+        return (
+          <g key={tier.title}>
+            <path
+              d={archPath}
+              fill={tier.fill}
+              stroke={tier.stroke}
+              strokeWidth="1.4"
+            />
+            <text
+              x={cx}
+              y={Math.min(116, tier.peakY + 42)}
+              textAnchor="middle"
+              className="concept-svg-sub"
+              fill={tier.textColor}
+            >
+              {tier.title}
+            </text>
+            <text
+              x={cx}
+              y={Math.min(131, tier.peakY + 57)}
+              textAnchor="middle"
+              className="concept-svg-micro"
+              fill="var(--text-secondary)"
+            >
+              {tier.sub}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Lower tier: solid repeating 8-bar bass ostinato foundation */}
+      {tiers.map((tier, idx) => {
+        const cx = tier.x + tier.w / 2;
+        return (
+          <g key={`ostinato-${idx}`}>
+            <rect
+              x={tier.x}
+              y="150"
+              width={tier.w}
+              height="46"
+              rx="6"
+              fill="var(--bg-surface-muted)"
+              stroke="var(--accent-brass)"
+              strokeWidth="1.4"
+            />
+            <path
+              d={`M ${tier.x + 14} 168 L ${tier.x + 34} 164 L ${tier.x + 54} 171 L ${tier.x + 76} 165 L ${tier.x + 98} 174 L ${tier.x + tier.w - 14} 168`}
+              fill="none"
+              stroke="var(--accent-brass)"
+              strokeWidth="1.5"
+            />
+            <text
+              x={cx}
+              y="188"
+              textAnchor="middle"
+              className="concept-svg-mono"
+              fill="var(--text-primary)"
+            >
+              I -&gt; ... -&gt; V -&gt; I
+            </text>
+          </g>
+        );
+      })}
+
+      <text
+        x="320"
+        y="212"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Alsó réteg: változatlanul ismétlődő 8 ütemes ostinato basszus minden variációs kör alatt
+      </text>
+    </>
+  );
+}
+
+function renderMeterGroupingDiagram(): ReactElement {
+  const cols = [
+    { label: 'Páros (2)', x: 174, simple: '2/4', compound: '6/8', beats: 2 },
+    { label: 'Hármas (3)', x: 324, simple: '3/4', compound: '9/8', beats: 3 },
+    { label: 'Négyes (4)', x: 474, simple: '4/4', compound: '12/8', beats: 4 },
+  ];
+
+  const hemiolaPulses = [196, 252, 308, 364, 420, 476];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Column headers */}
+      {cols.map((col) => (
+        <text
+          key={col.label}
+          x={col.x + 69}
+          y="27"
+          textAnchor="middle"
+          className="concept-svg-heading"
+          fill="var(--text-secondary)"
+        >
+          {col.label}
+        </text>
+      ))}
+
+      {/* Row 1 label: Egyszeru utemek */}
+      <rect
+        x="20"
+        y="36"
+        width="144"
+        height="46"
+        rx="6"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      <text
+        x="92"
+        y="56"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Egyszerű ütemek
+      </text>
+      <text
+        x="92"
+        y="72"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        2-es ütemrész-osztás
+      </text>
+
+      {/* Row 2 label: Osszetett utemek */}
+      <rect
+        x="20"
+        y="90"
+        width="144"
+        height="46"
+        rx="6"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      <text
+        x="92"
+        y="110"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Összetett ütemek
+      </text>
+      <text
+        x="92"
+        y="126"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        3-as pontozott osztás
+      </text>
+
+      {/* 2x3 matrix cells */}
+      {cols.map((col) => {
+        const simpleGroupWidth = col.beats === 4 ? 26 : 34;
+        const simpleStartX =
+          col.x + 70 - (col.beats * simpleGroupWidth) / 2 + 12;
+        const compoundGroupWidth = col.beats === 4 ? 28 : 38;
+        const compoundStartX =
+          col.x + 70 - (col.beats * compoundGroupWidth) / 2 + 12;
+
+        return (
+          <g key={col.simple}>
+            {/* Simple cell */}
+            <rect
+              x={col.x}
+              y="36"
+              width="138"
+              height="46"
+              rx="6"
+              fill="var(--lab-teal-soft)"
+              stroke="var(--lab-teal)"
+              strokeWidth="1.2"
+            />
+            <text
+              x={col.x + 18}
+              y="63"
+              textAnchor="middle"
+              className="concept-svg-code"
+              fill="var(--lab-teal)"
+            >
+              {col.simple}
+            </text>
+            {Array.from({ length: col.beats }).map((_, beatIdx) => {
+              const bx = simpleStartX + beatIdx * simpleGroupWidth;
+              return (
+                <g key={`s-${col.simple}-${beatIdx}`}>
+                  <line
+                    x1={bx + 2}
+                    y1="52"
+                    x2={bx + 14}
+                    y2="52"
+                    stroke="var(--lab-teal)"
+                    strokeWidth="2"
+                  />
+                  <circle cx={bx + 4} cy="64" r="3" fill="var(--text-primary)" />
+                  <circle cx={bx + 13} cy="64" r="2.3" fill="var(--text-muted)" />
+                </g>
+              );
+            })}
+
+            {/* Compound cell */}
+            <rect
+              x={col.x}
+              y="90"
+              width="138"
+              height="46"
+              rx="6"
+              fill="var(--accent-brass-soft)"
+              stroke="var(--accent-brass)"
+              strokeWidth="1.2"
+            />
+            <text
+              x={col.x + 20}
+              y="117"
+              textAnchor="middle"
+              className="concept-svg-code"
+              fill="var(--accent-brass)"
+            >
+              {col.compound}
+            </text>
+            {Array.from({ length: col.beats }).map((_, beatIdx) => {
+              const bx = compoundStartX + beatIdx * compoundGroupWidth;
+              return (
+                <g key={`c-${col.compound}-${beatIdx}`}>
+                  <line
+                    x1={bx}
+                    y1="106"
+                    x2={bx + 18}
+                    y2="106"
+                    stroke="var(--accent-brass)"
+                    strokeWidth="2"
+                  />
+                  <circle cx={bx + 2} cy="118" r="2.8" fill="var(--text-primary)" />
+                  <circle cx={bx + 9} cy="118" r="2.1" fill="var(--text-muted)" />
+                  <circle cx={bx + 16} cy="118" r="2.1" fill="var(--text-muted)" />
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+
+      {/* Hemiola accent bracket panel */}
+      <rect
+        x="20"
+        y="146"
+        width="592"
+        height="66"
+        rx="8"
+        fill="var(--bg-surface)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.1"
+      />
+      <text
+        x="34"
+        y="174"
+        className="concept-svg-heading"
+        fill="var(--text-primary)"
+      >
+        Hemiola
+      </text>
+      <text
+        x="34"
+        y="191"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        3x2 vs. 2x3
+      </text>
+
+      {/* Upper 2x3 brackets (6/8) */}
+      <path
+        d="M 188 164 L 188 156 L 316 156 L 316 164"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M 356 164 L 356 156 L 484 156 L 484 164"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.5"
+      />
+
+      {/* 6 pulse circles */}
+      {hemiolaPulses.map((px, idx) => {
+        const isTwoByThreeAccent = idx === 0 || idx === 3;
+        const isThreeByTwoAccent = idx === 0 || idx === 2 || idx === 4;
+        return (
+          <g key={px}>
+            <circle
+              cx={px}
+              cy="179"
+              r={isTwoByThreeAccent || isThreeByTwoAccent ? 9.5 : 8}
+              fill={
+                idx === 0
+                  ? 'var(--accent-brass-soft)'
+                  : isThreeByTwoAccent
+                    ? 'var(--accent-burgundy-soft)'
+                    : 'var(--bg-surface-elevated)'
+              }
+              stroke={
+                isTwoByThreeAccent
+                  ? 'var(--accent-brass)'
+                  : isThreeByTwoAccent
+                    ? 'var(--accent-burgundy)'
+                    : 'var(--border-strong)'
+              }
+              strokeWidth="1.3"
+            />
+            <text
+              x={px}
+              y="182.5"
+              textAnchor="middle"
+              className="concept-svg-mono"
+              fill="var(--text-primary)"
+            >
+              {idx + 1}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Lower 3x2 brackets (3/4 hemiola) */}
+      <path
+        d="M 188 194 L 188 202 L 260 202 L 260 194"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M 300 194 L 300 202 L 372 202 L 372 194"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M 412 194 L 412 202 L 484 202 L 484 194"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.5"
+      />
+
+      {/* Right Hemiola legend */}
+      <text
+        x="512"
+        y="170"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        2 x 3 (6/8)
+      </text>
+      <text
+        x="512"
+        y="196"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        3 x 2 (3/4)
+      </text>
+    </>
+  );
+}
+
+function renderModalMixtureDiagram(): ReactElement {
+  return (
+    <>
+      <defs>
+        <marker
+          id="v29-arrow-teal-modal"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--lab-teal)" />
+        </marker>
+        <marker
+          id="v29-arrow-burgundy-modal"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-burgundy)" />
+        </marker>
+        <marker
+          id="v29-arrow-brass-modal"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+        <marker
+          id="v29-arrow-emerald-modal"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--lab-emerald)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Left top box: Nevrokon dur/moll kolcsonzes */}
+      <rect
+        x="22"
+        y="22"
+        width="184"
+        height="80"
+        rx="8"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.3"
+      />
+      <text
+        x="114"
+        y="40"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--lab-teal)"
+      >
+        Névrokon dúr/moll kölcsönzés
+      </text>
+      <text
+        x="114"
+        y="54"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        Azonos tonikájú mollból
+      </text>
+
+      <rect
+        x="34"
+        y="64"
+        width="48"
+        height="26"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1"
+      />
+      <text
+        x="58"
+        y="81"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-primary)"
+      >
+        bVI
+      </text>
+
+      <rect
+        x="90"
+        y="64"
+        width="48"
+        height="26"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1"
+      />
+      <text
+        x="114"
+        y="81"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-primary)"
+      >
+        bIII
+      </text>
+
+      <rect
+        x="146"
+        y="64"
+        width="48"
+        height="26"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1"
+      />
+      <text
+        x="170"
+        y="81"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-primary)"
+      >
+        iv
+      </text>
+
+      {/* Left bottom box: Alteralt szubdominansok */}
+      <rect
+        x="22"
+        y="114"
+        width="184"
+        height="82"
+        rx="8"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.3"
+      />
+      <text
+        x="114"
+        y="133"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--accent-burgundy)"
+      >
+        Alterált szubdominánsok
+      </text>
+
+      <rect
+        x="32"
+        y="144"
+        width="76"
+        height="40"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1"
+      />
+      <text
+        x="70"
+        y="162"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--text-primary)"
+      >
+        N6 (bII6)
+      </text>
+      <text
+        x="70"
+        y="176"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        Nápolyi szext
+      </text>
+
+      <rect
+        x="116"
+        y="144"
+        width="80"
+        height="40"
+        rx="5"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1"
+      />
+      <text
+        x="156"
+        y="162"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Bőv. szext
+      </text>
+      <text
+        x="156"
+        y="176"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        It+6 / Ger+6
+      </text>
+
+      {/* Voice-leading arrows from left boxes to Dominant V */}
+      <path
+        d="M 208 62 Q 286 58 370 86"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+        markerEnd="url(#v29-arrow-teal-modal)"
+      />
+      <text
+        x="290"
+        y="56"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--lab-teal)"
+      >
+        Színváltó előkészítés
+      </text>
+
+      {/* Opposing semitone arrows: le -> sol (down), fi -> sol (up) */}
+      <path
+        d="M 210 126 Q 290 126 370 132"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.9"
+        markerEnd="url(#v29-arrow-burgundy-modal)"
+      />
+      <rect
+        x="236"
+        y="108"
+        width="106"
+        height="18"
+        rx="9"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1"
+      />
+      <text
+        x="289"
+        y="120"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-burgundy)"
+      >
+        le (b6) -&gt; sol (5)
+      </text>
+
+      <path
+        d="M 210 176 Q 290 176 370 156"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.9"
+        markerEnd="url(#v29-arrow-brass-modal)"
+      />
+      <rect
+        x="236"
+        y="174"
+        width="106"
+        height="18"
+        rx="9"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1"
+      />
+      <text
+        x="289"
+        y="186"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--accent-brass)"
+      >
+        fi (#4) -&gt; sol (5)
+      </text>
+
+      <text
+        x="289"
+        y="153"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Ellentétes félhangok
+      </text>
+
+      {/* Dominant V */}
+      <rect
+        x="376"
+        y="62"
+        width="90"
+        height="120"
+        rx="8"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.6"
+      />
+      <text
+        x="421"
+        y="106"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--accent-brass)"
+      >
+        V
+      </text>
+      <text
+        x="421"
+        y="126"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Domináns
+      </text>
+      <text
+        x="421"
+        y="146"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--text-secondary)"
+      >
+        sol - ti - re
+      </text>
+
+      {/* Resolution arrow V -> I */}
+      <line
+        x1="468"
+        y1="122"
+        x2="500"
+        y2="122"
+        stroke="var(--lab-emerald)"
+        strokeWidth="2"
+        markerEnd="url(#v29-arrow-emerald-modal)"
+      />
+
+      {/* Tonic I / Picardiai terc */}
+      <rect
+        x="506"
+        y="62"
+        width="112"
+        height="120"
+        rx="8"
+        fill="var(--lab-emerald-soft)"
+        stroke="var(--lab-emerald)"
+        strokeWidth="1.6"
+      />
+      <text
+        x="562"
+        y="102"
+        textAnchor="middle"
+        className="concept-svg-code"
+        fill="var(--lab-emerald)"
+      >
+        I
+      </text>
+      <text
+        x="562"
+        y="122"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Picardiai terc
+      </text>
+      <text
+        x="562"
+        y="142"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Mollból dúr zárlat
+      </text>
+      <text
+        x="562"
+        y="158"
+        textAnchor="middle"
+        className="concept-svg-mono"
+        fill="var(--lab-emerald)"
+      >
+        (do - mi - sol)
+      </text>
+
+      <text
+        x="320"
+        y="212"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        A kromatikus irányhangok (le és fi) félhangos ollóként fogják közre a domináns alaphangját (sol)
+      </text>
+    </>
+  );
+}
+
+function renderGoldbergMatrixDiagram(): ReactElement {
+  const columns = Array.from({ length: 10 }, (_, idx) => {
+    const base = idx * 3;
+    const isSecondHalf = idx >= 5;
+    const x = isSecondHalf ? 314 + (idx - 5) * 46 : 68 + idx * 46;
+    const canonNames = [
+      '1.',
+      '2.',
+      '3.',
+      '4.',
+      '5.[g]',
+      '6.',
+      '7.[g]',
+      '8.',
+      '9.',
+      'Quodl.',
+    ];
+    return {
+      groupIndex: idx + 1,
+      x,
+      v1: base + 1,
+      v2: base + 2,
+      v3: base + 3,
+      canonTag: canonNames[idx] ?? '',
+    };
+  });
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Top header */}
+      <text
+        x="182"
+        y="27"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--text-primary)"
+      >
+        I. rész (Var. 1-15)
+      </text>
+      <rect
+        x="248"
+        y="14"
+        width="124"
+        height="18"
+        rx="9"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1"
+      />
+      <text
+        x="310"
+        y="26"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--lab-teal)"
+      >
+        16: Francia nyitány
+      </text>
+      <text
+        x="456"
+        y="27"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--text-primary)"
+      >
+        II. rész (Var. 16-30)
+      </text>
+
+      {/* Left Aria frame */}
+      <rect
+        x="18"
+        y="40"
+        width="42"
+        height="140"
+        rx="7"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="39"
+        y="104"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--accent-brass)"
+      >
+        Ária
+      </text>
+      <text
+        x="39"
+        y="120"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        G-dúr
+      </text>
+
+      {/* Midpoint vertical divider before Var. 16 */}
+      <line
+        x1="304"
+        y1="36"
+        x2="304"
+        y2="184"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.6"
+        strokeDasharray="4 3"
+      />
+
+      {/* 10 x 3 variation matrix */}
+      {columns.map((col) => {
+        const isV1Overture = col.v1 === 16;
+        const isV1GMinor = col.v1 === 25;
+        const isV3Quodlibet = col.v3 === 30;
+        const isV3GMinor = col.v3 === 15 || col.v3 === 21;
+
+        return (
+          <g key={col.groupIndex}>
+            {/* Row 1 */}
+            <rect
+              x={col.x}
+              y="40"
+              width="42"
+              height="40"
+              rx="5"
+              fill={
+                isV1Overture
+                  ? 'var(--lab-teal-soft)'
+                  : isV1GMinor
+                    ? 'var(--accent-burgundy-soft)'
+                    : 'var(--bg-surface-elevated)'
+              }
+              stroke={
+                isV1Overture
+                  ? 'var(--lab-teal)'
+                  : isV1GMinor
+                    ? 'var(--accent-burgundy)'
+                    : 'var(--border-subtle)'
+              }
+              strokeWidth={isV1Overture || isV1GMinor ? 1.4 : 1}
+            />
+            <text
+              x={col.x + 21}
+              y={isV1Overture || isV1GMinor ? 57 : 64}
+              textAnchor="middle"
+              className="concept-svg-mono"
+              fill={
+                isV1Overture
+                  ? 'var(--lab-teal)'
+                  : isV1GMinor
+                    ? 'var(--accent-burgundy)'
+                    : 'var(--text-primary)'
+              }
+            >
+              {col.v1}
+            </text>
+            {isV1Overture && (
+              <text
+                x={col.x + 21}
+                y="72"
+                textAnchor="middle"
+                className="concept-svg-micro"
+                fill="var(--lab-teal)"
+              >
+                Nyit.
+              </text>
+            )}
+            {isV1GMinor && (
+              <text
+                x={col.x + 21}
+                y="72"
+                textAnchor="middle"
+                className="concept-svg-micro"
+                fill="var(--accent-burgundy)"
+              >
+                g-moll
+              </text>
+            )}
+
+            {/* Row 2 */}
+            <rect
+              x={col.x}
+              y="86"
+              width="42"
+              height="40"
+              rx="5"
+              fill="var(--bg-surface)"
+              stroke="var(--border-subtle)"
+              strokeWidth="1"
+            />
+            <text
+              x={col.x + 21}
+              y="110"
+              textAnchor="middle"
+              className="concept-svg-mono"
+              fill="var(--text-secondary)"
+            >
+              {col.v2}
+            </text>
+
+            {/* Row 3: Every 3rd variation (Canons 3..27 + 30 Quodlibet) */}
+            <rect
+              x={col.x}
+              y="132"
+              width="42"
+              height="48"
+              rx="5"
+              fill={
+                isV3Quodlibet
+                  ? 'var(--lab-emerald-soft)'
+                  : isV3GMinor
+                    ? 'var(--accent-burgundy-soft)'
+                    : 'var(--accent-brass-soft)'
+              }
+              stroke={
+                isV3Quodlibet
+                  ? 'var(--lab-emerald)'
+                  : isV3GMinor
+                    ? 'var(--accent-burgundy)'
+                    : 'var(--accent-brass)'
+              }
+              strokeWidth="1.4"
+            />
+            <text
+              x={col.x + 21}
+              y="153"
+              textAnchor="middle"
+              className="concept-svg-code"
+              fill={
+                isV3Quodlibet
+                  ? 'var(--lab-emerald)'
+                  : isV3GMinor
+                    ? 'var(--accent-burgundy)'
+                    : 'var(--accent-brass)'
+              }
+            >
+              {col.v3}
+            </text>
+            <text
+              x={col.x + 21}
+              y="169"
+              textAnchor="middle"
+              className="concept-svg-micro"
+              fill="var(--text-secondary)"
+            >
+              {col.canonTag}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Right Aria da Capo frame */}
+      <rect
+        x="552"
+        y="40"
+        width="70"
+        height="140"
+        rx="7"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="587"
+        y="98"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--accent-brass)"
+      >
+        Ária
+      </text>
+      <text
+        x="587"
+        y="114"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        da Capo
+      </text>
+      <text
+        x="587"
+        y="130"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        G-dúr
+      </text>
+
+      {/* Bottom legend */}
+      <g transform="translate(36, 204)">
+        <rect
+          x="0"
+          y="-8"
+          width="11"
+          height="10"
+          rx="2"
+          fill="var(--accent-brass-soft)"
+          stroke="var(--accent-brass)"
+          strokeWidth="1.2"
+        />
+        <text x="16" y="0.5" className="concept-svg-legend" fill="var(--text-secondary)">
+          Kánonok (3-27: prímtől nónáig)
+        </text>
+
+        <rect
+          x="196"
+          y="-8"
+          width="11"
+          height="10"
+          rx="2"
+          fill="var(--accent-burgundy-soft)"
+          stroke="var(--accent-burgundy)"
+          strokeWidth="1.2"
+        />
+        <text x="212" y="0.5" className="concept-svg-legend" fill="var(--text-secondary)">
+          g-moll (15, 21, 25)
+        </text>
+
+        <rect
+          x="336"
+          y="-8"
+          width="11"
+          height="10"
+          rx="2"
+          fill="var(--lab-teal-soft)"
+          stroke="var(--lab-teal)"
+          strokeWidth="1.2"
+        />
+        <text x="352" y="0.5" className="concept-svg-legend" fill="var(--text-secondary)">
+          16: Nyitány
+        </text>
+
+        <rect
+          x="438"
+          y="-8"
+          width="11"
+          height="10"
+          rx="2"
+          fill="var(--lab-emerald-soft)"
+          stroke="var(--lab-emerald)"
+          strokeWidth="1.2"
+        />
+        <text x="454" y="0.5" className="concept-svg-legend" fill="var(--text-secondary)">
+          30: Quodlibet
+        </text>
+      </g>
+    </>
+  );
+}
+
+function renderAntiphonalStageDiagram(): ReactElement {
+  return (
+    <>
+      <defs>
+        <marker
+          id="v29-arrow-brass-stage"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Stage acoustic perimeter */}
+      <rect
+        x="24"
+        y="22"
+        width="592"
+        height="172"
+        rx="18"
+        fill="var(--bg-surface)"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+        strokeDasharray="4 4"
+      />
+      <text
+        x="320"
+        y="39"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        SZÍNPADI FELÜLNÉZET · AKUSZTIKAI KÖZÉPTENGELY
+      </text>
+
+      {/* Center vertical axis */}
+      <line
+        x1="320"
+        y1="46"
+        x2="320"
+        y2="188"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.2"
+        strokeDasharray="3 3"
+      />
+
+      {/* Bidirectional acoustic dialogue arcs */}
+      <path
+        d="M 202 74 Q 320 34 438 74"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.5"
+        strokeDasharray="5 3"
+        markerStart="url(#v29-arrow-brass-stage)"
+        markerEnd="url(#v29-arrow-brass-stage)"
+      />
+      <path
+        d="M 202 154 Q 320 194 438 154"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.5"
+        strokeDasharray="5 3"
+        markerStart="url(#v29-arrow-brass-stage)"
+        markerEnd="url(#v29-arrow-brass-stage)"
+      />
+
+      {/* Left Wing: Vonoskar I (Bal) */}
+      <rect
+        x="42"
+        y="56"
+        width="156"
+        height="114"
+        rx="12"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.5"
+      />
+      <text
+        x="120"
+        y="94"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--accent-burgundy)"
+      >
+        Vonóskar I (Bal)
+      </text>
+      <text
+        x="120"
+        y="116"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Hegedű I · Brácsa I
+      </text>
+      <text
+        x="120"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Cselló I · Nagybőgő I
+      </text>
+
+      {/* Right Wing: Vonoskar II (Jobb) */}
+      <rect
+        x="442"
+        y="56"
+        width="156"
+        height="114"
+        rx="12"
+        fill="var(--lab-teal-soft)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.5"
+      />
+      <text
+        x="520"
+        y="94"
+        textAnchor="middle"
+        className="concept-svg-heading"
+        fill="var(--lab-teal)"
+      >
+        Vonóskar II (Jobb)
+      </text>
+      <text
+        x="520"
+        y="116"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Hegedű II · Brácsa II
+      </text>
+      <text
+        x="520"
+        y="134"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Cselló II · Nagybőgő II
+      </text>
+
+      {/* Central axis instruments */}
+      <rect
+        x="240"
+        y="62"
+        width="74"
+        height="30"
+        rx="6"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1.1"
+      />
+      <text
+        x="277"
+        y="80.5"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Üstdob
+      </text>
+
+      <rect
+        x="326"
+        y="62"
+        width="74"
+        height="30"
+        rx="6"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1.1"
+      />
+      <text
+        x="363"
+        y="80.5"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Ütőhangszerek
+      </text>
+
+      <rect
+        x="240"
+        y="100"
+        width="74"
+        height="30"
+        rx="6"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="277"
+        y="118.5"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Zongora
+      </text>
+
+      <rect
+        x="326"
+        y="100"
+        width="74"
+        height="30"
+        rx="6"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="363"
+        y="118.5"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Hárfa
+      </text>
+
+      <rect
+        x="272"
+        y="138"
+        width="96"
+        height="28"
+        rx="6"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="320"
+        y="155.5"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--accent-brass)"
+      >
+        Cseleszta
+      </text>
+
+      {/* Audience bar */}
+      <text
+        x="320"
+        y="212"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Hallgatótér (közönség) · Kétirányú térbeli felelgetés a bal és jobb vonóskar között
+      </text>
+    </>
+  );
+}
+
+const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> =
+  {
+    'sonata-architecture': renderSonataDiagram,
+    'fugue-polyphony': renderFugueDiagram,
+    'bartok-arch-form': renderBartokArchDiagram,
+    'passacaglia-ostinato': renderPassacagliaDiagram,
+    'meter-grouping': renderMeterGroupingDiagram,
+    'modal-mixture-chords': renderModalMixtureDiagram,
+    'goldberg-canon-matrix': renderGoldbergMatrixDiagram,
+    'antiphonal-stage': renderAntiphonalStageDiagram,
+  };
+
+export interface ConceptDiagramProps {
+  readonly conceptId: string;
+}
+
+export function ConceptDiagram({ conceptId }: ConceptDiagramProps) {
+  const diagramId = getConceptDiagramId(conceptId);
+  if (!diagramId) {
+    return null;
+  }
+
+  const meta = DIAGRAM_META[diagramId];
+  const renderSvgContent = DIAGRAM_RENDERERS[diagramId];
+
+  return (
+    <figure
+      className="concept-diagram-card"
+      data-testid="concept-diagram"
+      data-diagram-id={diagramId}
+    >
+      <div className="concept-diagram-card__header">
+        <span className="concept-diagram-card__kicker">{meta.kicker}</span>
+        <h4 className="concept-diagram-card__title">{meta.title}</h4>
+      </div>
+      <div className="concept-diagram-card__canvas">
+        <svg
+          viewBox="0 0 640 230"
+          className="concept-diagram-svg"
+          role="img"
+          aria-label={meta.ariaLabel}
+        >
+          {renderSvgContent()}
+        </svg>
+      </div>
+      <figcaption className="concept-diagram-card__caption">
+        {meta.caption}
+      </figcaption>
+    </figure>
+  );
+}

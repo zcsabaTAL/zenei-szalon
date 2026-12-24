@@ -1,0 +1,269 @@
+/* Zenei Szalon v29 (WP29-B): Visual Music-Theory Diagrams & Lineage Artwork Triptych
+ * Strictly uses CSS custom properties from tokens.css (zero hardcoded hex colors).
+ */
+
+/* Subtle concept chip / index-row micro-badge for concepts that have a diagram */
+.concept-diagram-micro-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--brass-hairline);
+  background-color: var(--accent-brass-soft);
+  color: var(--accent-brass);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.knowledge-concept-chip__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* Museum-grade inline SVG diagram card inside ConceptsPillar */
+.concept-diagram-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--brass-hairline);
+  background-color: var(--bg-surface-elevated);
+  box-shadow: var(--shadow-card);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.concept-diagram-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.concept-diagram-card__kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.concept-diagram-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.concept-diagram-card__canvas {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.concept-diagram-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Crisp SVG typography classes using tokens.css font stacks */
+.concept-svg-heading {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.concept-svg-code {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.concept-svg-sub {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.concept-svg-mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.concept-svg-micro {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.concept-svg-badge-text {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.concept-svg-legend {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.concept-diagram-card__caption {
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* Visual Artwork Triptych Header inside LineagePillar */
+.lineage-artwork-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.lineage-artwork-triptych[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lineage-artwork-triptych[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lineage-triptych-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--brass-hairline);
+  background-color: var(--bg-surface-elevated);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  min-width: 0;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.lineage-triptych-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-brass);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.lineage-triptych-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.lineage-triptych-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--cover-surface-bg);
+  overflow: hidden;
+}
+
+.lineage-triptych-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.lineage-triptych-card:hover .lineage-triptych-card__img {
+  transform: scale(1.03);
+}
+
+.lineage-triptych-card__vignette {
+  position: absolute;
+  inset: 0;
+  background: var(--cover-vignette);
+  pointer-events: none;
+}
+
+.lineage-triptych-card__period {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cover-pill-border);
+  background-color: var(--cover-pill-bg);
+  color: var(--cover-pill-text);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lineage-triptych-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--tap-target-min);
+  background-color: var(--bg-surface-elevated);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lineage-triptych-card__caption {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineage-triptych-card__cue {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-brass);
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .concept-diagram-card {
+    padding: var(--space-3);
+  }
+
+  .lineage-artwork-triptych,
+  .lineage-artwork-triptych[data-count='2'] {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
