@@ -176,6 +176,7 @@ export function LiteraturePillar({
               data-testid="literature-filter-collapse-btn"
               className={`knowledge-filter-toggle-btn${activeFilterCount > 0 ? ' knowledge-filter-toggle-btn--active' : ''}`}
               aria-expanded={isFilterBarOpen}
+              aria-controls="literature-filter-panel"
               onClick={() => setIsFilterBarOpen((open) => !open)}
             >
               <SlidersHorizontal size={15} aria-hidden="true" />
@@ -228,7 +229,10 @@ export function LiteraturePillar({
         </div>
 
         {isFilterBarOpen && (
-          <div className="knowledge-pillar-toolbar__body">
+          <div
+            id="literature-filter-panel"
+            className="knowledge-pillar-toolbar__body"
+          >
             <div className="knowledge-lit-toolbar__controls">
               <button
                 type="button"

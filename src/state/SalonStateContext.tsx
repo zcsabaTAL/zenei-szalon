@@ -490,6 +490,14 @@ export function SalonStateProvider({
       const parsed = parseSalonHash(window.location.hash) ?? {
         view: 'catalog',
       };
+      const targetHash = formatSalonHash(parsed);
+      isPoppingHistoryRef.current = true;
+      setNavHistory((prevStack) => {
+        const matchIndex = prevStack.findIndex(
+          (entry) => formatSalonHash(entry) === targetHash,
+        );
+        return matchIndex >= 0 ? prevStack.slice(0, matchIndex) : prevStack;
+      });
       applyParsedRoute(parsed);
     };
     window.addEventListener('hashchange', handleLocationChange);
@@ -1235,6 +1243,7 @@ export function SalonStateProvider({
       return;
     }
     if (activeView !== 'catalog') {
+      isPoppingHistoryRef.current = true;
       setActiveView('catalog');
     }
   }, [activeView, applyParsedRoute, navHistory]);

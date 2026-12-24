@@ -4674,7 +4674,7 @@ export const PORTAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       'Kereshető zenei folyóirat- és szaklap-jegyzék · matthewfrankemusicology.com',
     yearLabel: '513 tétel',
     summary:
-      'Matthew Franke zenetudós kereshető adatbázisa több mint 500 szabadon elérhető zenei kiadvánnyal (2026 júliusában 513 tétel): külön főlistában a lektorált tudományos folyóiratok, kiegészítő listában a kritikák, interjúk, szakmai magazinok és zenetudományi blogok.',
+      'Matthew Franke zenetudós kereshető adatbázisa több mint 500 szabadon elérhető zenei kiadvánnyal (513 tétel): külön főlistában a lektorált tudományos folyóiratok, kiegészítő listában a kritikák, interjúk, szakmai magazinok és zenetudományi blogok.',
     laymanSummary:
       'Több mint ötszáz ingyenesen olvasható zenei újság, tudományos szaklap és zenetudományi blog rendszerezett, kereshető listája.',
     externalLinks: [
@@ -4880,7 +4880,7 @@ export const PORTAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     subtitle:
       'FSZEK digitális zenei tartalmak és távoli adatbázis-elérés · fszek.hu',
     summary:
-      'A FSZEK Zenei Gyűjteményének digitális tartalmai és távoli elérésű szakirodalmi adatbázisai (a szabad tartalmak mellett érvényes könyvtári olvasójeggyel többek között az Oxford Music Online is elérhető).',
+      'Az FSZEK Zenei Gyűjteményének digitális tartalmai és távoli elérésű szakirodalmi adatbázisai (a szabad tartalmak mellett érvényes könyvtári olvasójeggyel többek között az Oxford Music Online is elérhető).',
     laymanSummary:
       'A budapesti Szabó Ervin Könyvtár zenei portálja: a szabad gyűjtemények mellett érvényes könyvtári olvasójeggyel otthonról is megnyithatók prémium zenei lexikonok (pl. Oxford Music Online).',
     externalLinks: [

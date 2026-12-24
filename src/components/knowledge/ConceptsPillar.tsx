@@ -239,6 +239,7 @@ export function ConceptsPillar({
               data-testid="concepts-filter-collapse-btn"
               className={`knowledge-filter-toggle-btn${activeFilterCount > 0 ? ' knowledge-filter-toggle-btn--active' : ''}`}
               aria-expanded={isFilterBarOpen}
+              aria-controls="concepts-filter-panel"
               onClick={() => setIsFilterBarOpen((open) => !open)}
             >
               <SlidersHorizontal size={15} aria-hidden="true" />
@@ -291,7 +292,10 @@ export function ConceptsPillar({
         </div>
 
         {isFilterBarOpen && (
-          <div className="knowledge-pillar-toolbar__body">
+          <div
+            id="concepts-filter-panel"
+            className="knowledge-pillar-toolbar__body"
+          >
             <div
               className="knowledge-subfilter-bar"
               role="group"

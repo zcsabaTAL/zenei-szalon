@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import {
   AudioWaveform,
   BookMarked,
@@ -41,6 +41,7 @@ export function TopSalonBar({
     readonly open: boolean;
   } | null>(null);
   const [justOpenedSearch, setJustOpenedSearch] = useState(false);
+  const searchToggleRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setJustOpenedSearch(false);
@@ -60,21 +61,26 @@ export function TopSalonBar({
   const handleCollapseSearch = () => {
     setSearchOverride({ view: activeView, open: false });
     setJustOpenedSearch(false);
+    requestAnimationFrame(() => {
+      searchToggleRef.current?.focus();
+    });
   };
 
   return (
     <header className="top-salon-bar">
       <div className="top-salon-bar__main-row">
-        <button
-          type="button"
-          data-testid="brand-home-btn"
-          className="top-salon-bar__brand-btn"
-          aria-label="Zenei Szalon főoldal megnyitása"
-          onClick={openCatalog}
-        >
-          <SalonLogo className="top-salon-bar__logo" />
-          <h1 className="top-salon-bar__title">Zenei Szalon</h1>
-        </button>
+        <h1 className="top-salon-bar__heading">
+          <button
+            type="button"
+            data-testid="brand-home-btn"
+            className="top-salon-bar__brand-btn"
+            aria-label="Zenei Szalon főoldal megnyitása"
+            onClick={openCatalog}
+          >
+            <SalonLogo className="top-salon-bar__logo" />
+            <span className="top-salon-bar__title">Zenei Szalon</span>
+          </button>
+        </h1>
 
         <nav className="top-salon-bar__nav" aria-label="Fő navigáció">
           <button
@@ -144,6 +150,7 @@ export function TopSalonBar({
           aria-label="Keresés, profil és beállítások"
         >
           <button
+            ref={searchToggleRef}
             type="button"
             data-testid="global-search-toggle-btn"
             className="salon-utility-btn top-salon-bar__search-toggle"

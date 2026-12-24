@@ -277,7 +277,7 @@ export function LibraryView() {
             elemzésével együtt; a Wikipédia-szócikkek és az IMSLP közkincs
             partitúrák, a MEK OSZK (Országos Széchényi Könyvtár) forrásai,
             valamint az Adatbázisok és szakportálok polc nemzetközi és magyar
-            gyűjteményei közvetlenül megnyithatók (a FSZEK bizonyos távoli
+            gyűjteményei közvetlenül megnyithatók (az FSZEK bizonyos távoli
             adatbázisai érvényes könyvtári olvasójeggyel érhetők el).
           </span>
         </p>
