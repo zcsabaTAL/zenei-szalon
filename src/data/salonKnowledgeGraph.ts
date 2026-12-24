@@ -1558,13 +1558,14 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Kris Shaffer, Bryn Hughes és Brian Moseley (2014): Open Music Theory: Introduction to Sonata Theory. Open Music Theory (nyílt egyetemi zeneelméleti tankönyv).',
     relevanceSummary:
-      'Világos, egyetemi szintű bevezetés a modern szonátaelméletbe (Hepokoski és Darcy rotációs és zóna-modellje, mediális cezúra, alapvető expozíciós zárlat): közvetlen elemzési eszköztárat kínál Haydn 94., Beethoven VII. szimfóniája és Liszt h-moll zongoraszonátája nagyformájának megértéséhez.',
+      'Öt feldolgozott egyetemi fejezetben (bevezetés, expozíciótípusok, szerkezeti érkezési pontok, tematikus modulok és keretmodulok) mutatja be a modern szonátaelméletet: elkülöníti a formai modult a formai funkciótól, felvázolja a kétrészes expozíció P-TR-MC-S-EEC-C rotációját és a folyamatos expozíció Fortspinnung-láncolatát, pontosan definiálja a mediális cezúra (MC), az alapvető expozíciós zárlat (EEC) és az alapvető szonátazárlat (ESC) érkezési pontjait, az alapértelmezések (defaults) és tudatos deformációk párbeszédét, valamint a keretmodulok (bevezetés és az ESC utáni valódi kóda vs. puszta kodetta) szerepét Haydn 94., Beethoven VII. szimfóniája és Liszt h-moll szonátája megértéséhez.',
     laymanSummary:
-      'Ez az ingyenesen böngészhető, nyílt egyetemi zeneelméleti tankönyvfejezet közérthető térképet ad a kezedbe a szonátaformához, amellyel Haydn, Beethoven és Liszt nagy műveinek minden fontos fordulópontját magabiztosan követheted.',
+      'Ez az online ingyen olvasható egyetemi tananyag öt összefüggő fejezeten át ad világos térképet a kezedbe a szonátaformához: megmutatja a fő- és melléktéma közötti „lélegzetvételt” (MC), az igazi hangnemi érkezési pontokat (EEC és ESC), a lassú bevezetés és a valódi kóda szerepét, és azt is, hogyan játszik el Haydn, Beethoven és Liszt a hallgatói elvárásokkal.',
     relatedWorkIds: ['beethoven-sym7', 'haydn-sym94', 'liszt-sonata-bminor'],
     relatedConceptIds: [
       'node-sonata-form-architecture',
       'node-double-function-sonata',
+      'node-sonata-slow-intro',
     ],
   },
   {
@@ -1577,9 +1578,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Kris Shaffer, Bryn Hughes és Brian Moseley (2014): Open Music Theory: Modal Mixture. Open Music Theory (nyílt egyetemi zeneelméleti tankönyv).',
     relevanceSummary:
-      'A dúr-moll és modális keveredés (modal mixture, kölcsönakkordok a párhuzamos és névrokon móduszokból) rendszerezett egyetemi összefoglalása, amely érthető harmóniai keretet nyújt Vaughan Williams pasztorális modalitásához, Brahms fríg-romantikus színezéséhez, Puccini drámai elborulásaihoz és Adolphe Adam O Holy Night moll-dúr fordulatához.',
+      'Két feldolgozott egyetemi fejezetben (Modal Mixture és Chromatically Altered Subdominant Chords) rendszerezi a moduláció nélküli párhuzamos névrokon hangnemi kölcsönzést (dúrban a ♭VI le-do-me, a moll szubdomináns iv fa-le-do és a ♭III akkord, elhatárolva a moll saját vezetőhangjától és dallamos moll fordulatától, illetve a moll darabok dúr zárlatát adó Picardiai terc I akkordját), valamint a kromatikusan alterált szubdominánsokat: a nápolyi szextakkordot (N6, ra-fa-le, [S4] funkció) és a le-fi bővített szext hangközre épülő olasz (It+6), francia (Fr+6), német (Ger+6) és svájci (Sw+6) bővített szextakkordokat.',
     laymanSummary:
-      'A teljesen ingyenes, online olvasható zeneelméleti tankönyvfejezetből könnyen megértheted, mi történik, amikor egy zeneszerző hirtelen kölcsönvesz egy akkordot a sötétebb vagy ősibb móduszból: pontosan ettől borzongsz meg Brahms, Puccini, Vaughan Williams és az O Holy Night legszebb pillanatainál.',
+      'Ebből a két online ingyen olvasható egyetemi fejezetből pontosan megértheted, miért olyan borzongató, amikor egy dúr darab hirtelen „kölcsönkér” egy sötétebb moll akkordot (például a ♭VI-ot vagy a moll iv-et), hogyan ragyog fel egy moll mű végén a dúr Picardiai terc, és hogyan feszíti meg a nápolyi szext vagy a bővített szextakkord a zenei várakozást Bach, Brahms, Puccini, Vaughan Williams és az O Holy Night csúcspontjain.',
     relatedWorkIds: [
       'vaughan-williams-lark',
       'brahms-sym4',
@@ -1589,6 +1590,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedConceptIds: [
       'node-english-pastoral-modality',
       'node-modal-scales-phrygian-acoustic',
+      'node-neapolitan-picardy',
+      'node-third-relations-pedal',
     ],
   },
   {
@@ -1601,9 +1604,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Kris Shaffer, Bryn Hughes és Brian Moseley (2014): Open Music Theory: Meter and Rhythmic Values. Open Music Theory (nyílt egyetemi zeneelméleti tankönyv).',
     relevanceSummary:
-      'Alapvető nyílt egyetemi tananyag az egyszerű, összetett és aszimmetrikus metrumokról, a szinkópáról és a ritmikai csoportosításról: segít szisztematikusan értelmezni Vivaldi barokk lüktetését, Händel Messiás I. részének pasztorális 12/8-os és hemiolás tételeit, Sztravinszkij Tavaszi áldozatának váltakozó ütemmutatóit, valamint Max Richter Recomposed 7/8-os hurkait.',
+      'Két feldolgozott egyetemi fejezetben (Meter and Time Signatures és Rhythmic Values) bontja ki a metrikus hierarchia két egymásra épülő pulzusrétegét: a számolt ütéseknél lassabb csoportosítást (duple kettes, triple hármas, quadruple négyes) és a gyorsabb osztást (simple kettes osztás pontozatlan ütésegységgel vs. compound hármas osztás pontozott ütésegységgel), a 6 standard nyugati ütemfajtát (2/3/4 és 6/9/12 felső számokkal), valamint a nyújtási pont (amely felével növeli a hang vagy szünet értékét) és az azonos magasságú hangokat ütemhatáron át vagy csoporthatáron összekapcsoló átkötés (tie) szerepét Vivaldi, Händel, Sztravinszkij és Max Richter ritmikájában.',
     laymanSummary:
-      'Ebből az online ingyen elolvasható egyetemi tananyagból tisztán átláthatod az egyszerű, az összetett és a páratlan ütemmutatók logikáját, így Vivaldi, Händel, Sztravinszkij és Max Richter izgalmas ritmusjátékait is sokkal tudatosabban hallgathatod.',
+      'Ebből a két online ingyen olvasható egyetemi fejezetből végre kristálytisztán átláthatod az ütemmutatók titkát: hogyan találkozik a nagy lüktetés (kettőre, háromra vagy négyre számolás) a kis belső osztással (kettes vagy hármas ringatózás), miért pontozott a 6/8 és 12/8 ütése, és hogyan feszíti szét a pontozás meg az átkötés (tie) a ritmust Vivaldi, Händel, Sztravinszkij és Max Richter zenéjében.',
     relatedWorkIds: [
       'stravinsky-sacre',
       'vivaldi-four-seasons',
@@ -1613,6 +1616,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedConceptIds: [
       'node-hemiola-polyrhythm',
       'node-polyrhythm-ostinato-sacre',
+      'node-baroque-ritornello-program-music',
+      'node-postminimalism-recomposition',
     ],
   },
 ];
@@ -1681,9 +1686,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'A klasszikus szonáta drámai kapuzata, amely már a főtéma megszületése előtt kijelöli az egész mű hangnemi és ritmikai terét.',
     deepExplanation:
-      'Beethoven a VII. szimfónia élén 62 ütemesre tágítja a Poco sostenuto bevezetést: ez a szakasz nem puszta felütés, hanem önálló építészeti előcsarnok, amelyben az A-dúr alaphangnemből nyíló C-dúr és F-dúr kitérők előrevetítik a későbbi tételek hangnemeit, az átvezető e hang ismétlései pedig magát a 6/8-os Vivace mozgásenergiáját szülik meg.',
+      'A modern szonátaelmélet (Open Music Theory, Shaffer - Hughes - Moseley, 2014) a lassú bevezetést és a kódát keretmodulként (framing modules) írja le, amelyek a szonáta tulajdonképpeni expozíció-kidolgozás-repríz szerkezetén kívül helyezkednek el. A bevezetés megelőzi a főtémát (P), az expozíció ismétlési jelén (||:) kívül áll, ezért sem az expozíció ismétlésekor, sem a reprízben nem tér vissza szabványos modulként; hosszabb változataiban élénk kontrasztot képez a gyors P témával, gyakran érinti a névrokon mollt, majd félzárlattal vagy elhúzódó domináns-megállással (standing on the dominant) fokozza a várakozást. A másik keretmodul, a valódi kóda a repríz tematikus ciklusának és alapvető szonátazárlatának (I:PAC, ESC) lezárulta után lép be: szemben a puszta kodettával (amely csak a zárókadenciát hosszabbítja meg utóhangként), a valódi kóda jelentős új harmóniai kitérőt (például ♭VI hangnemi kirándulást), új dallamot vagy a P téma és a kidolgozás újraértelmezését hozza. Beethoven a VII. szimfónia élén 62 ütemesre tágítja a Poco sostenuto bevezetést, amelyben a C-dúr és F-dúr kitérők előrevetítik a későbbi tételek hangnemeit, a kitartott domináns e hang ismétlései pedig magát a 6/8-os Vivace mozgásenergiáját szülik meg.',
     laymanExplanation:
-      'Mielőtt a gyors főrész elindulna, Beethoven egy hatalmas, ünnepélyes előcsarnokon vezet végig bennünket, ahol már elrejti azoknak a hangszíneknek és hangnemeknek a magvait, amelyek később teljes pompájukban térnek vissza.',
+      'Képzeld el a lassú bevezetést és a kódát úgy, mint egy impozáns könyv előszavát és utószavát: kívül állnak a fő történet ismétlődő cselekményén, mégis keretbe foglalják az egész művet. A lassú bevezetés az expozíció ismétlési jelén kívül várakozást feszít a domináns hangon, míg a darab végén a valódi kóda nem csak lecsengeti a zárlatot (az csupán kodetta), hanem még egy utolsó nagy hangnemi vagy dallami fordulattal teszi felejthetetlenné az utazásodat Beethoven VII. vagy Haydn 94. szimfóniájában.',
     relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
     relatedSectionIds: ['sym7-mvt1', 'haydn94-mvt1'],
     citationIds: [
@@ -1692,6 +1697,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'landon-1976',
       'proksch-2009',
       'caplin-2010',
+      'omt-sonata-theory',
     ],
   },
   {
@@ -1721,9 +1727,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'A négytételes ciklus és az egytételes szonátaforma egyesítése, néhány apró motivikus mag karakterváltó átváltoztatásával.',
     deepExplanation:
-      'Liszt Ferenc h-moll zongoraszonátája (S. 178) a kettős funkciójú forma (William S. Newman és Hamburger Klára, 1986 nyomán) legnagyobb alkotása: a megszakítás nélküli félórás mű egyszerre egyetlen szonátaforma (expozíció, kidolgozás, repríz, kóda) és egy teljes négytételes ciklus (nyitó Allegro, Fisz-dúr Andante sostenuto lassú tétel, b-moll fugato-scherzo és Presto finálé). Ennek motorja a tematikus transzformáció: a mély basszus fenyegető kalapácsütés-témája lírai szerelmi vallomássá, majd fúga-ellentémává alakul át, miközben Paul Merrick (2011) a poétikai-szimbolikus rétegben a Liszt életművén átívelő „kereszt”-motívum dramaturgiai jelenlétét is feltárja. Ugyanez a ciklikus metamorfózis-elv él tovább Bartók Sz. 106-os művének fináléjában, ahol a szűk kromatikus nyitófúga diatonikus himnusszá tágul.',
+      'Liszt Ferenc h-moll zongoraszonátája (S. 178) a kettős funkciójú forma (William S. Newman és Hamburger Klára, 1986 nyomán) legnagyobb alkotása, és a modern szonátaelmélet (Open Music Theory, Shaffer - Hughes - Moseley, 2014) szempontjából a szonátanormákkal folytatott tudatos deformációs dialógus csúcspontja. A klasszikus alapértelmezést (négy elkülönülő tétel, amelyek közül jellemzően az első áll szonátaformában) Liszt merész deformációval egyetlen megszakítás nélküli, félórás P-TR-MC-S-EEC -> kidolgozás -> repríz (ESC) -> kóda rotációba olvasztja, amely egyszerre hordozza a teljes négytételes ciklus funkcióit (nyitó Allegro, Fisz-dúr Andante sostenuto lassú tétel a kidolgozási térségben, b-moll fugato-scherzo és Presto finálé, majd az ESC-t követő, elcsendesedő valódi kóda). Ennek motorja a tematikus transzformáció: a mély basszus fenyegető kalapácsütés-témája lírai szerelmi vallomássá, majd fúga-ellentémává alakul át, miközben Paul Merrick (2011) a poétikai-szimbolikus rétegben a Liszt életművén átívelő „kereszt”-motívum dramaturgiai jelenlétét is feltárja. Ugyanez a ciklikus metamorfózis-elv él tovább Bartók Sz. 106-os művének fináléjában, ahol a szűk kromatikus nyitófúga diatonikus himnusszá tágul.',
     laymanExplanation:
-      'Liszt egyetlen összefüggő darabba sűrített négy külön tételt, és olyan zenei szereplőket teremtett, amelyek menet közben teljesen megváltoztatják a karakterüket: a sötét, viharos motívumból később gyengéd, szerelmes ének, majd szikrázó fúga lesz.',
+      'Liszt tudatosan felülírta a régi szabályt, hogy egy nagy szonátának négy különálló, szünettel elválasztott tételből kell állnia: egyetlen hatalmas, megszakítás nélküli szonátaívbe (expozíció, kidolgozás, visszatérés és csendes kóda) sűrítette bele a teljes négytételes utazást. Közben olyan zenei szereplőket teremtett, amelyek menet közben teljesen megváltoztatják a karakterüket: a sötét, viharos nyitómotívumból később gyengéd, szerelmes éneket, majd szikrázó fúgát hallhatsz kibontakozni.',
     relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106', 'dubrovay-fellini'],
     relatedSectionIds: [
       'liszt-s178-expo',
@@ -1750,12 +1756,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'Barokk harmonikus retorika: váratlan félhangos elsötétülés és generálpauza, amelyet tiszta dúr feloldás követ.',
     deepExplanation:
-      'A c-moll fúga végkifejletében Bach a folyamatos tizenhatod-mozgást egyetlen hatalmas nápolyi szext akkordba (a leszállított második fokra épülő Desz-dúr szextakkordba) ütközteti. A barokk zenei retorikában ez a harmónia és az utána álló hirtelen csend a megrendülés csúcspontja, amely után a kadencia c-moll helyett fényes, nagyterces C-dúr akkordban (picardiai terc) nyugszik meg.',
+      'Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) kromatikusan alterált szubdominánsokról és modális keverésről szóló fejezetei pontos harmóniaelméleti keretbe helyezik ezt a két klasszikus eszközt. A nápolyi szextakkord (N6) a leszállított 2., a 4. és a leszállított 6. fokból (ra-fa-le) álló dúr hármashangzat, amely jellemzően első fordításban, a basszusban megkettőzött fa hanggal jelenik meg, és minden esetben alterált szubdomináns funkciót ([S4]) tölt be a domináns előtt (T-S-D-T). Vele rokonok a le és fi közötti bővített szext hangközre épülő, ugyancsak szubdomináns funkciójú ([S6]) bővített szextakkordok: a háromtagú olasz (It+6: le-do-fi), valamint a négytagú francia (Fr+6: le-do-re-fi), német (Ger+6: le-do-me-fi, többnyire mollban a kadenciális 6/4-be vezetve) és svájci (Sw+6: le-do-ri-fi, hangzásban német, írásmódban francia, jellemzően dúrban) változatok. A c-moll fúga végkifejletében Bach a folyamatos tizenhatod-mozgást egyetlen hatalmas nápolyi szext akkordba (Desz-dúr szextakkordba) és drámai csendbe ütközteti, majd a zárókadencia a párhuzamos dúrból kölcsönzött nagyterces tonikában, Picardiai tercben (i helyett I, C-dúr) nyugszik meg.',
     laymanExplanation:
-      'Közvetlenül a befejezés előtt a zene egy idegen, megrendítően feszült akkordban hirtelen megtorpan, majd a sötét moll hangulat helyett meleg, napsütéses dúr akkordban oldódik fel.',
+      'Közvetlenül a befejezés előtt a zene egy idegen, megrendítően feszült, „elhangolt” előkészítő akkordba (nápolyi szextbe, vagy más művekben bővített szextakkordba) ütközik, amely mágnesként húzza maga után a zárlat feszültségét. Aztán a várt sötét moll lezárás helyett a zeneszerző kölcsönveszi a párhuzamos dúr ragyogó nagytercét (Picardiai terc), így a sötét felhők hirtelen meleg, napsütéses fényben oldódnak fel a füledben.',
     relatedWorkIds: ['bach-bwv582'],
     relatedSectionIds: ['bwv582-fuga'],
-    citationIds: ['williams-2003', 'harnoncourt-1989'],
+    citationIds: ['williams-2003', 'harnoncourt-1989', 'omt-modal-mixture'],
   },
   {
     id: 'node-third-relations-pedal',
@@ -1764,9 +1770,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'A hagyományos domináns-tonika feszültség kitágítása távoli dúr-moll szigetekkel és hosszan morajló basszus-orgonapontokkal.',
     deepExplanation:
-      'Charles Rosen elemzései mutattak rá, hogy Beethoven a klasszikus kvintviszonyok mellé egyenrangú formateremtő erőként emelte a terc-rokonságokat: az A-dúr szimfóniában a C-dúr és F-dúr távlatok merész színváltást hoznak. Ezt egészítik ki a hatalmas orgonapontok, különösen a III. tétel triójának magasan kitartott a hangja és a IV. tétel kódájának mélyben őrlődő e-disz basszus-hullámzása.',
+      'Charles Rosen (1977) elemzései mutattak rá, hogy Beethoven a klasszikus kvintviszonyok mellé egyenrangú formateremtő erőként emelte a terc-rokonságokat: az A-dúr szimfóniában a C-dúr és F-dúr távlatok merész színváltást hoznak. Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) modális keverésről és keretmodulokról szóló fejezetei rámutatnak, hogy a dúr alaphangnemben a párhuzamos mollból kölcsönzött leszállított 6. fokra (le) épülő ♭VI dúr akkord (le-do-me, funkcionális basszusjelöléssel [Tx-6]) és a ♭III térség a terc-rokonságú hangnemi kitérők és a nagyszabású szonátakódák kedvelt színesítő eszköze (mint Beethoven C-dúr szonátája, op. 2 Nr. 3 kódájának Asz-dúr, ♭VI kirándulása vagy a VII. szimfónia F-dúr és C-dúr kitérői). Ezt a harmóniai távlatot erősítik fel a hatalmas orgonapontok, különösen Beethoven III. tételének magasan kitartott a hangja és a IV. tétel kódájának mélyben őrlődő e-disz basszus-hullámzása, valamint Brahms IV. szimfóniájának tercláncolatai.',
     laymanExplanation:
-      'Az orgonapont azt jelenti, hogy egyetlen mély vagy magas hang hosszan, mozdulatlanul szól a háttérben, miközben felette a harmóniák egyre nagyobb feszültséggel torlódnak egymásra a végső kitörésig.',
+      'A megszokott, biztonságos lépések helyett a zeneszerző néha egy merész oldalugrással (terc-rokonsággal), például a párhuzamos mollból kölcsönzött mély, meleg ♭VI dúr akkorddal vagy hangnemmel nyit teljesen új fényt a zenében, különösen a nagy szonátakódákban. Amikor emellé még egyetlen mély vagy magas hang (orgonapont) is mozdulatlanul zúg a háttérben, miközben felette torlódnak az akkordok, szinte tapinthatóan érzed a közeledő kitörés feszültségét.',
     relatedWorkIds: ['beethoven-sym7', 'brahms-sym4'],
     relatedSectionIds: [
       'sym7-mvt1',
@@ -1775,7 +1781,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms4-mvt1',
       'brahms4-mvt2',
     ],
-    citationIds: ['rosen-1977', 'frisch-2003', 'petersen-2013'],
+    citationIds: [
+      'rosen-1977',
+      'frisch-2003',
+      'petersen-2013',
+      'omt-modal-mixture',
+    ],
   },
   {
     id: 'node-symphonic-passacaglia-variation',
@@ -1981,9 +1992,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'A klasszikus és romantikus hangszeres zene legfőbb drámai nagyformája, amely hangnemi feszültségből és tematikus párbeszédből épít teljes dramaturgiai ívet.',
     deepExplanation:
-      'A szonátaforma (Charles Rosen, 1977) lényege nem merev tankönyvi séma, hanem dinamikus tonális polaritás. Az expozíció az alaphangnemű főtémával szembeállít egy kontrasztáló melléktémát új hangnemi térségben (dúrban leggyakrabban dominánson, mollban párhuzamos dúrban vagy domináns mollban). A kidolgozás (Durchführung) szétbontja, modulációkon és kontrapunktikus sűrítéseken hajszolja át a motivikus magokat, míg a visszatérés (repríz) az alaphangnemben oldja fel a feszültséget. Beethoven VII. szimfóniájában a kóda második kidolgozássá és súlyponttá nő, Liszt h-moll szonátájában a teljes négytételes ciklus egyetlen szonátaformába sűrűsödik (Hamburger Klára, 1986), Brahms IV. szimfóniájának I. tétele pedig lassított, álomszerű repríz-belépéssel és tragikus kódával újítja meg a modellt (Walter Frisch, 2003).',
+      'A szonátaforma (Charles Rosen, 1977; Open Music Theory, Shaffer - Hughes - Moseley, 2014) lényege nem merev tankönyvi recept, hanem a normákkal (alapértelmezésekkel és tudatos deformációkkal) folytatott dinamikus párbeszéd, amely élesen megkülönbözteti a formai modult (a konkrét zenei szakaszt) a formai funkciótól (mit végez az adott szakasz az egészben). A kétrészes expozíció klasszikus P-TR-MC-S-EEC-C tematikus rotációt követ: az alaphangnemű főtémát (P) a feszültséget építő átvezetés (TR) követi, amely a mediális cezúránál (MC, gyakran szünettel és domináns-megállással, első szintű alapértelmezésként V:HC vagy második szintűként I:HC kadenciával) nyit teret a lazább szerkesztésű melléktémának (S, amely Haydnnál gyakran monotematikus). A cél az első meggyőző, új zenei anyagba (zárótéma, C) átlépő tökéletes autentikus zárlat a mellékhangnemben (EEC, dúrban V:PAC, mollban III:PAC). A folyamatos expozícióban ezzel szemben elmarad az MC és az önálló S: az átvezetés motívumtöredékekből szőtt, energiát fenntartó Fortspinnung (TR=>FS) folyamatban fut közvetlenül az EEC-ig. A kidolgozás (Durchführung) szekvenciákkal és sűrű modulációkkal nyitva tartja a kérdést az alaphangnem dominánsáig (I:HC), a repríz pedig az alaphangnemű tökéletes zárlatban (I:PAC, alapvető szonátazárlat, ESC) adja meg a választ. Beethoven VII. szimfóniájában a kóda második kidolgozássá nő, Liszt h-moll szonátájában a teljes négytételes ciklus egyetlen szonátaformába sűrűsödik (Hamburger Klára, 1986), Brahms IV. szimfóniájának I. tétele pedig álomszerű repríz-belépéssel és tragikus kódával újítja meg a modellt (Walter Frisch, 2003).',
     laymanExplanation:
-      'A szonátaforma úgy működik, mint egy jól felépített dráma vagy regény: az expozícióban megismered a főszereplőket és a köztük lévő feszültséget, a kidolgozásban kalandokon és viharokon mennek keresztül, a visszatérésben hazaérkeznek, a kóda pedig felteszi a pontot a történet végére.',
+      'A szonátaforma nem merev sablon, hanem egy okos kérdés-felelet dráma, amelynek minden állomását füllel is követheted. Az expozíció felteszi a kérdést: bemutatja a főtémát (P), az átvezetésben (TR) lendületet vesz, gyakran tart egy rövid, drámai lélegzetvételt (mediális cezúra, MC), majd új hangnemben hozza a melléktémát (S) egészen a biztos lezárásig (EEC), bár néha szünet nélkül, egyetlen folyamatos sodrásban (Fortspinnung) rohan végig. A kidolgozás viharokon viszi át a dallamokat, a visszatérés végre „hazahozza” őket az alaphangnem zárlatába (ESC), és a zeneszerzők pontosan azzal lepnek meg téged, amikor tudatosan eltérnek ezektől a megszokott lépésektől.',
     relatedWorkIds: [
       'beethoven-sym7',
       'liszt-sonata-bminor',
@@ -2105,9 +2116,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'A dúr-moll rendszeren túli ősi egyházi és népzenei hangsorok, amelyek Brahms archaikus e-fríg kürtnyitányában és Bartók líd-mixolíd fináléjában egyaránt sajátos fényt adnak.',
     deepExplanation:
-      'A modális hangsorok (egyházi és népi móduszok) az egész- és félhanglépések eltérő elrendezésével teremtenek egyedi hangulatot a szokásos dúr és moll mellett. A fríg hangsor meghatározó vonása a tonika fölötti leszállított kis szekund (e-f): pontosan erre az archaikus e-fríg színre épül Brahms IV. szimfóniájának II. tétele, amelyben Natasha Loges (2012) és Walter Frisch (2003) Brahms 1700 előtti régi zene és egyházi énekek iránti mély vonzódását mutatta ki. A 20. században Bartók a kelet-európai parasztzene dór, líd (bővített kvartos) és mixolíd (kis szeptimes) móduszait egyesítette az úgynevezett akusztikus skálában (a felhangsor 8-14. hangjait tükröző líd-mixolíd hangsorban, Lendvai Ernő, 1955; Kroó György, 1980), amely az Sz. 106 IV. tételének felszabadult rondótémáját is áthatja.',
+      'A modális hangsorok (egyházi és népi móduszok) az egész- és félhanglépések eltérő elrendezésével teremtenek egyedi hangulatot a szokásos dúr és moll mellett, és szoros rokonságban állnak a tonális zenében alkalmazott modális keveréssel (modal borrowing, Open Music Theory, Shaffer - Hughes - Moseley, 2014). Modális keverésről akkor beszélünk, amikor egy mű új hangnemet megerősítő zárlat (moduláció) nélkül kölcsönöz akkordokat a párhuzamos névrokon hangnemből, például dúrban a ♭VI (le-do-me), a moll szubdomináns iv (fa-le-do, funkcionális basszusban [S4]) vagy a ♭III harmóniát; fontos elhatárolás, hogy mollban a saját vezetőhang vagy a dallamos moll sol-la-ti-do emelése természetes moll elem, nem modális keverés. A fríg hangsor meghatározó vonása a tonika fölötti leszállított kis szekund (e-f): pontosan erre az archaikus e-fríg színre épül Brahms IV. szimfóniájának II. tétele, amelyben Natasha Loges (2012) és Walter Frisch (2003) Brahms 1700 előtti régi zene és egyházi énekek iránti mély vonzódását mutatta ki. A 20. században Bartók a kelet-európai parasztzene dór, líd (bővített kvartos) és mixolíd (kis szeptimes) móduszait egyesítette az úgynevezett akusztikus skálában (a felhangsor 8-14. hangjait tükröző líd-mixolíd hangsorban, Lendvai Ernő, 1955; Kroó György, 1980), amely az Sz. 106 IV. tételének felszabadult rondótémáját is áthatja.',
     laymanExplanation:
-      'A megszokott vidám dúr és szomorú moll mellett léteznek ősibb, különleges hangzású skálák is. A fríg skála az első lépésének sötét félhangjával ódon, legendás hangulatot kelt Brahms második tételének kürtnyitányában, míg Bartók zárótételében a népdalokból ismert líd és akusztikus skálák adnak friss, szikrázó szabadságérzetet.',
+      'A megszokott vidám dúr és szomorú moll mellett ősibb hangsorok is élnek, sőt a zeneszerzők úgy is színezhetik a zenét, hogy hangnemváltás nélkül egyszerűen „kölcsönkérnek” egy-egy árnyaltabb akkordot (például a sötétebb ♭VI-ot, a moll iv-et vagy a ♭III-at) a névrokon hangnemből. Így kelt Brahms fríg skálája ódon, legendás hangulatot a IV. szimfónia kürtnyitányában, miközben Bartók zárótételében a népdalokból ismert líd és akusztikus skálák friss, szikrázó szabadságot adnak a fülednek.',
     relatedWorkIds: [
       'brahms-sym4',
       'bartok-sz106',
@@ -2182,9 +2193,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'Amikor a hármas és kettes lüktetés egymásnak feszül vagy a hangsúlyok eltolódnak az ütemvonalhoz képest, ellenállhatatlan kinetikus energiát gerjesztve.',
     deepExplanation:
-      'A hemiola (3:2 arányú metrikus átcsoportosítás, amikor két 3/4-es ütem ideiglenesen három 2/4-es egységgé áll össze) és a keresztritmus (eltérő lüktetések egyidejű megszólalása) a hangszeres zene legfontosabb ritmikai feszültségforrásai. Beethoven VII. szimfóniájának fináléjában a gyenge ütemrészekre helyezett akcentusok állandó metrikus súrlódást tartanak fenn (Charles Rosen, 1977). Brahms IV. szimfóniájában a hemiolák, szinkópák és 3:2 keresztritmusok szerves részét képezik a fejlesztő variálásnak, különösen az I. tétel csúcspontjain és a passacaglia-finálé fokozásaiban (Walter Frisch, 2003). Bartók Sz. 106-os művének II. tételében a váltakozó ütemmutatók és a kelet-európai (bolgár jellegű) aszimmetrikus ritmusképletek emelik még magasabbra a két vonóskar közötti ritmikai párbeszédet (Somfai László, 1996).',
+      'Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) metrum- és ritmuselmélete a zenei idő szerveződését két együttműködő pulzusrétegre bontja: a számolt ütések lassabb csoportosítására (duple kettes, triple hármas, quadruple négyes) és a gyorsabb belső osztásra (simple kettes osztás pontozatlan ütésegységgel szemben a compound hármas osztással, amelynek ütése mindig pontozott, a felosztás háromszorosa). Ebben a keretben a nyújtási pont (amely felével hosszabbítja a hangot) és az azonos magasságú hangokat összekapcsoló átkötés (tie, amely ütemhatáron is áthúzza a hangot vagy egyértelművé teszi a csoportosítást) teremti meg a szinkópát, a hemiolát (3:2 arányú metrikus átcsoportosítást, amikor két 3/4-es ütem ideiglenesen három 2/4-es egységgé áll össze) és a keresztritmust. Beethoven VII. szimfóniájának fináléjában a gyenge ütemrészekre helyezett akcentusok állandó metrikus súrlódást tartanak fenn (Charles Rosen, 1977). Brahms IV. szimfóniájában a hemiolák, átkötött szinkópák és 3:2 keresztritmusok szerves részét képezik a fejlesztő variálásnak, különösen az I. tétel csúcspontjain és a passacaglia-finálé fokozásaiban (Walter Frisch, 2003). Bartók Sz. 106-os művének II. tételében a váltakozó ütemmutatók és a kelet-európai (bolgár jellegű) aszimmetrikus ritmusképletek emelik még magasabbra a két vonóskar közötti ritmikai párbeszédet (Somfai László, 1996).',
     laymanExplanation:
-      'Képzeld el, hogy háromra számolsz, de a zene hirtelen kettesével kezdi adni a hangsúlyokat, vagy az egyik hangszercsoport máshova teszi a súlyt, mint a másik. Ettől a láthatatlan billegéstől a zene izgalmasan előrelendül, mintha hirtelen megbillenne alattad a táncparkett.',
+      'Minden zenei lüktetésben két óramű ketyeg egyszerre: a nagyobb óra azt számolja, hány ütés fér egy ütembe (kettő, három vagy négy), a kisebb pedig azt, hogy egy-egy ütés ketté (egyszerű) vagy háromfelé (összetett, pontozott) oszlik-e. Amikor egy átkötés (tie) átnyújt egy hangot az ütemhatáron, vagy a zene három helyett hirtelen kettesével kezdi adni a súlyokat (hemiola), úgy érzed, mintha izgalmasan megbillenne alattad a táncparkett!',
     relatedWorkIds: [
       'beethoven-sym7',
       'brahms-sym4',
@@ -2368,9 +2379,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'A visszatérő zenekari tutti-téma (ritornell) és a virtuóz szólóepizódok hangnemi váltakozása, amely Vivaldi szonettes évszakfestését és Bach oratórium-tételeit egyaránt hordozza.',
     deepExplanation:
-      'Antonio Vivaldi tökéletesítette a késő barokk versenymű központi szerkezeti elvét, a ritornell-formát (Michael Talbot, 2000): egy karakteres, modulálható zenekari téma (ritornell) újra és újra visszatér különböző hangnemekben, keretbe foglalva a szólóhangszer vagy énekes egyre virtuózabb, moduláló epizódjait. A négy évszakban Vivaldi ezt a szilárd formai gerincet költői programmal (négy szonett pontos zenei képeivel) tölti meg, J. S. Bach pedig ugyanezt a vivaldiánus ritornell-elvet ültette át a Karácsonyi oratórium nyitókórusába és szólóáriáiba (Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989).',
+      'Antonio Vivaldi tökéletesítette a késő barokk versenymű központi szerkezeti elvét, a ritornell-formát (Michael Talbot, 2000): egy karakteres, modulálható zenekari téma (ritornell) újra és újra visszatér különböző hangnemekben, keretbe foglalva a szólóhangszer vagy énekes egyre virtuózabb, moduláló epizódjait. A négy évszakban Vivaldi ezt a szilárd formai gerincet költői programmal és a 6 standard nyugati ütemfajta kontrasztos váltogatásával (Open Music Theory, Shaffer - Hughes - Moseley, 2014) tölti meg: az egyszerű négyes (4/4) és hármas (3/4, 3/8) tételek feszes, kettes osztású motorikáját élesen szembeállítja az összetett (12/8-os, pontozott ütésegységű, hármas osztású) Tavasz-finálé ringatózó pásztortáncával. J. S. Bach ugyanezt a vivaldiánus ritornell-elvet és metrikus világosságot ültette át a Karácsonyi oratórium nyitókórusába és szólóáriáiba (Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989).',
     laymanExplanation:
-      'A ritornell olyan, mint egy zenekari refrén: újra és újra felcsendül, de közben mindig más hangnemben tér vissza, a kettő között pedig a szólóhegedű (Vivaldinál) vagy az énekes (Bachnál) szabadon meséli el a saját kalandját, legyen az nyári zivatar vagy karácsonyi örömének.',
+      'A ritornell olyan, mint egy zenekari refrén: újra és újra felcsendül más-más hangnemben, a kettő között pedig a szólóhegedű (Vivaldinál) vagy az énekes (Bachnál) szabadon meséli el a saját kalandját. Figyeld meg közben a ritmusváltásokat is: Vivaldi az egyszerű, pattogó ütemektől (ahol egy ütés ketté oszlik, mint a nyári viharban) egyetlen mozdulattal vált át az összetett, hármasan ringatózó 12/8-os pásztortáncra!',
     relatedWorkIds: [
       'vivaldi-four-seasons',
       'bach-bwv248',
@@ -2407,6 +2418,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'zohn-2008',
       'braunschweig-2023',
       'izergina-2020',
+      'omt-meter-rhythm',
     ],
   },
   {
@@ -2531,9 +2543,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'Hogyan szakít Sztravinszkij a hagyományos szimfonikus fejlesztéssel egymásra rétegzett ostinatók, politonális akkordtömbök és folyton változó ütemmutatók segítségével.',
     deepExplanation:
-      'A Tavaszi áldozatban (Richard Taruskin, 1996; Peter Hill, 2000) a ritmus nem a dallam kísérője, hanem önálló, elsődleges szerkezetalkotó erő. Sztravinszkij két alapvető újítást egyesít: a politonalitást (mint a híres „Tavaszi jóslatok” Fesz-dúr és Esz7 egyidejű ütközését, vagy a II. rész bevezetésének d-moll és cisz-moll lebegését), valamint a blokkszerű montázstechnikát, amelyben különböző hosszúságú ostinato-rétegek és kiszámíthatatlan akcentus-eltolások (3/16, 2/16, 5/16) ütköznek éles vágásokkal, egészen a záró Áldozati tánc extatikus csúcspontjáig.',
+      'A Tavaszi áldozatban (Richard Taruskin, 1996; Peter Hill, 2000) a ritmus nem a dallam kísérője, hanem önálló, elsődleges szerkezetalkotó erő. Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) által leírt 6 standard nyugati ütemfajta (az egyszerű 2, 3, 4 és az összetett 6, 9, 12 felső számú, szimmetrikus csoportosítású metrumok) rendszerét Sztravinszkij gyökeresen megbontja: miközben a gyors osztási réteg (a nyolcadok vagy tizenhatodok állandó rácsa) egyenletesen zakatol, a felette lévő csoportosítás és hangsúlyrend ütemről ütemre átrendeződik (például 3/16, 2/16, 5/16 váltásokkal). Ezt az állandó osztás feletti aszimmetrikus csoportosítást Sztravinszkij politonalitással (mint a „Tavaszi jóslatok” Fesz-dúr és Esz7 ütközése, vagy a II. rész bevezetésének d-moll és cisz-moll lebegése) és blokkszerű montázstechnikával egyesíti, egészen a záró Áldozati tánc extatikus csúcspontjáig.',
     laymanExplanation:
-      'Sztravinszkij 1913-ban úgy bánt a zenekarral, mint egy hatalmas ritmusgéppel és színpalettával: egyszerre két különböző akkordot ütköztetett egymásnak, a dobok és kürtök hangsúlyait pedig teljesen kiszámíthatatlan helyekre tette. Ettől olyan friss, vad és elemi erejű a Tavaszi áldozat még ma is!',
+      'Sztravinszkij 1913-ban szétfeszítette a nyugati zene 6 megszokott, szabályos ütemfajtáját (a kiszámítható 2-es, 3-as, 4-es és 6-os, 9-es, 12-es lüktetést): meghagyta a háttérben zakatoló, egyenletes kis dob- és vonósütéseket, de a nagy hangsúlyokat ütemről ütemre kiszámíthatatlan helyekre dobálta át. Ha ehhez hozzáteszed, hogy egyszerre két különböző akkordot is egymásnak ütköztetett, rögtön érted, miért olyan vad, friss és elemi erejű a Tavaszi áldozat még ma is!',
     relatedWorkIds: ['stravinsky-sacre'],
     relatedSectionIds: [
       'sacre-p1-augurs',
@@ -2691,9 +2703,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'Hogyan teremt Vaughan Williams ütemvonal nélküli pentaton hegedűkadenciából és dór-modális harmóniákból súlytalan, természetközeli pasztorális időt.',
     deepExplanation:
-      'Ralph Vaughan Williams az angol népdalgyűjtésből és a Tudor-kori egyházi polifóniából olyan modális harmóniavilágot alkotott, amely tudatosan elkerüli a késő romantikus domináns-tonika kényszert (Michael Kennedy, 1964). A felröppenő pacsirta (The Lark Ascending) nyitó és záró szólóhegedű-kadenciája ütemvonal nélkül (senza misura), tiszta pentaton és e-dór fordulatokkal emelkedik a magasba: a félhang-vezetőhangok hiánya adja azt a lebegő, nyitott tágasságot, amely a zenekari kíséret párhuzamos triádjaival és fafúvós-színeivel együtt a 20. századi angol pasztorális stílus archetípusává vált.',
+      'Ralph Vaughan Williams az angol népdalgyűjtésből és a Tudor-kori egyházi polifóniából olyan modális harmóniavilágot alkotott, amely tudatosan elkerüli a késő romantikus domináns-tonika kényszert (Michael Kennedy, 1964). Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) modális keverésről (modal borrowing) szóló elve remekül megvilágítja a zenekari kíséret finom színváltásait is: mivel új hangnemet csak zárlat (kadencia) erősíthet meg, a kadenciát tudatosan kerülő, párhuzamos móduszokból átszűrődő kölcsönakkordok moduláció nélkül, lebegő színekként egészítik ki az e-dór és pentaton világot. A felröppenő pacsirta (The Lark Ascending) nyitó és záró szólóhegedű-kadenciája ütemvonal nélkül (senza misura), tiszta pentaton és dór fordulatokkal emelkedik a magasba: a félhang-vezetőhangok hiánya és a zárlat nélküli modális keverés együtt teremti meg a 20. századi angol pasztorális stílus súlytalan tágasságát.',
     laymanExplanation:
-      'Azért érzed úgy, mintha tényleg egy madár lebegne a felhők között, mert Vaughan Williams elhagyta a szokásos, sürgető dúr-moll akkordlépéseket és az ütemvonalakat is! Az ősi öthangos (pentaton) és modális népdalskáláknak nincs merev „gravitációjuk”, ezért a hegedű szabadon, súlytalanul kanyaroghat egészen a csendig.',
+      'Azért érzed úgy, mintha tényleg egy madár lebegne a felhők között, mert Vaughan Williams elhagyta a sürgető zárlatokat és az ütemvonalakat is! Az ősi öthangos (pentaton) és dór népdalskálákhoz a zenekar finom, zárlat nélkül kölcsönzött modális akkordszíneket kever, így nem billen át másik hangnembe a zene, a hegedű pedig szabadon, súlytalanul kanyaroghat előtted egészen a csendig.',
     relatedWorkIds: ['vaughan-williams-lark'],
     relatedSectionIds: ['vaughan-williams-lark-full'],
     citationIds: ['kennedy-1964', 'omt-modal-mixture'],
@@ -2719,9 +2731,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'Hogyan bontja elemeire és építi újjá Max Richter Vivaldi 1725-ös partitúráját repetitív hurkokkal, aszimmetrikus metrumokkal és kortárs hangszínekkel.',
     deepExplanation:
-      'A 20. század második felének amerikai és európai minimalizmusa (Steve Reich, Philip Glass) a pulzáló ismétlést és a fáziseltolódást emelte fő formateremtő elvvé (Robert Fink, 2005). A 21. századi posztminimalizmus ezt a repetitív szerkesztést romantikus-barokk dallamossággal és elektronikus hangszíntervezéssel ötvözi: Max Richter 2012-es Recomposed ciklusában Vivaldi A négy évszak (Michael Talbot, 2000) hanganyagának mintegy háromnegyedét elhagyta, és a megmaradt emblematikus motívumokat 7/8-os fáziseltolódó hurkokba, filmszerű akkordmezőkbe és motorikus ostinatókba szervezte újra, önálló kortárs nagyformát teremtve.',
+      'A 20. század második felének amerikai és európai minimalizmusa (Steve Reich, Philip Glass) a pulzáló ismétlést és a fáziseltolódást emelte fő formateremtő elvvé (Robert Fink, 2005). A 21. századi posztminimalizmus ezt a repetitív szerkesztést romantikus-barokk dallamossággal és elektronikus hangszíntervezéssel ötvözi: Max Richter 2012-es Recomposed ciklusában Vivaldi A négy évszak (Michael Talbot, 2000) hanganyagának mintegy háromnegyedét elhagyta, és a barokk standard metrumok (Open Music Theory, Shaffer - Hughes - Moseley, 2014: szimmetrikus kettes, hármas vagy négyes csoportosítású 2/3/4 és 6/9/12 ütemek) helyett a megmaradt emblematikus motívumokat aszimmetrikus csoportosítású 7/8-os fáziseltolódó hurkokba, ütemhatáron átkötött filmszerű akkordmezőkbe és motorikus ostinatókba szervezte újra, önálló kortárs nagyformát teremtve.',
     laymanExplanation:
-      'A posztminimalista újrakomponálás nem egyszerű feldolgozás vagy remix: Max Richter úgy bánt Vivaldi 300 éves kottájával, mint egy építész, aki kiveszi a régi épület legszebb kőfaragásait, és hipnotikusan ismétlődő, modern ritmushurkokkal egy vadonatúj 21. századi csarnokot épít köréjük!',
+      'A posztminimalista újrakomponálás nem egyszerű feldolgozás vagy remix: Max Richter úgy bánt Vivaldi 300 éves kottájával, mint egy építész, aki kiemeli a régi csarnok legszebb kőfaragásait, majd Vivaldi szabályos barokk négyes ütemei helyett 7/8-os, aszimmetrikusan lüktető, hipnotikus ritmushurkokba csúsztatja őket. Így azonnal ismerősnek hallod a dallamot, mégis egészen új, 21. századi időélményt kapsz!',
     relatedWorkIds: ['richter-recomposed'],
     relatedSectionIds: [
       'richter-spring-1',
@@ -2729,7 +2741,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'richter-autumn-1',
       'richter-winter-1',
     ],
-    citationIds: ['fink-2005', 'talbot-2000', 'izergina-2020'],
+    citationIds: [
+      'fink-2005',
+      'talbot-2000',
+      'izergina-2020',
+      'omt-meter-rhythm',
+    ],
   },
   {
     id: 'node-verbunkos-cimbalom-kodaly',

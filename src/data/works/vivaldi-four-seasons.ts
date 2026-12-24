@@ -16,9 +16,9 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
     'Szólóhegedű, vonószenekar és basso continuo (csembaló, teorb / lant, cselló, nagybőgő)',
   estimatedDurationMin: 42,
   synopsisMusicological:
-    'Antonio Vivaldi A négy évszak (Le quattro stagioni) című, négy háromtételes hegedűversenyből álló ciklusa (RV 269, 315, 293, 297) az 1725-ben Amszterdamban kiadott op. 8-as gyűjtemény nyitó négyese, egyúttal az európai barokk versenymű és a hangszeres programzene legismertebb remeke. Vivaldi a négy mű elé négy olasz szonettet (valószínűleg saját verseit) nyomtatott, amelyek sorait betűjelekkel közvetlenül a partitúra egyes ütemeihez rendelte: madárdal, csörgedező patak, nyári zivatar, ugató pásztorkutya, szüreti vigalom, alvó részegek, vadászkürtök, vacogó téli fagy és jeges szélvihar jelennek meg pontosan szerkesztett zenei képekben. Mindezt azonban nem laza hangfestészetként, hanem a vivaldiánus ritornell-forma (a zenekari tutti-téma és a virtuóz hegedű-epizódok szigorú hangnemi váltakozása) kristálytiszta építészetében valósítja meg.',
+    'Antonio Vivaldi A négy évszak (Le quattro stagioni) című, négy háromtételes hegedűversenyből álló ciklusa (RV 269, 315, 293, 297) az 1725-ben Amszterdamban kiadott op. 8-as gyűjtemény nyitó négyese, egyúttal az európai barokk versenymű és a hangszeres programzene legismertebb remeke. Vivaldi a négy mű elé négy olasz szonettet (valószínűleg saját verseit) nyomtatott, amelyek sorait betűjelekkel közvetlenül a partitúra egyes ütemeihez rendelte: madárdal, csörgedező patak, nyári zivatar, ugató pásztorkutya, szüreti vigalom, alvó részegek, vadászkürtök, vacogó téli fagy és jeges szélvihar jelennek meg pontosan szerkesztett zenei képekben. Mindezt azonban nem laza hangfestészetként, hanem a vivaldiánus ritornell-forma (a zenekari tutti-téma és a virtuóz hegedű-epizódok szigorú hangnemi váltakozása) és az Open Music Theory (Shaffer, Hughes, Moseley, 2014) által rendszerezett plasztikus metrum-kontraszt kristálytiszta építészetében valósítja meg: a kettes lüktetés-osztású egyszerű (simple) 4/4-es és 3/4-es ritornellek és vihartételek éles karakterellentétben állnak a Tavasz fináléjának pontozott negyedekre épülő, összetett (compound) 12/8-os pásztortáncával, valamint az Ősz és Tél sebes 3/8-os vadász- és téli zárótételeivel.',
   synopsisLayman:
-    'A négy évszak a barokk zene legelső nagy „hangosfilmje”: Vivaldi négy rövid verset írt a négy hegedűverseny elé, és szó szerint a kottába rajzolta bele, melyik másodpercben mi történik a természetben. A Tavaszban csicsergő madarak, patakcsobogás, rövid zápor és füvön alvó pásztor mellett ugató kutya hallható; a Nyár perzselő hősége tomboló jégesőbe torkollik; az Ősz vidám szüreti mulatságot és vadászatot mesél el; a Tél pedig fogvacogtató faggyal, kandalló melletti meleg esőcseppekkel és csúszós jégen való korcsolyázással zárja az év körforgását.',
+    'A négy évszak a barokk zene legelső nagy „hangosfilmje”: Vivaldi négy rövid verset írt a négy hegedűverseny elé, és szó szerint a kottába rajzolta bele, melyik másodpercben mi történik a természetben. Figyeld meg, hogyan segítenek ebben maguk a metrumok is: a lendületes nyitányokhoz és a tomboló nyári viharhoz pattogó, kettes osztású egyszerű (4/4-es és 3/4-es) lüktetést választ, a Tavasz pásztortáncához viszont ringatózó, négy nagy pontozott lépésből álló 12/8-os (összetett) táncritmusra vált! A Tavaszban csicsergő madarak, patakcsobogás, zápor és ugató kutya hallható; a Nyár perzselő hősége jégesőbe torkollik; az Ősz vidám szüreti mulatságot és 3/8-os vadászatot mesél el; a Tél pedig fogvacogtató faggyal, kandalló melletti esőcseppekkel és csúszós jégen való sétával zárja az év körforgását.',
   comparativeListeningGuide:
     'Janine Jansen 2010-es utrechti élő koncertfelvétele modern hangszeren, mégis kamaraszerű, rendkívül szuggesztív és szinte operai drámaisággal közelíti meg a ciklust: széles dinamikai skálája, izzó vibratói és lélegzetelállító tempókontrasztjai különösen a Nyár Presto viharában és a Tél f-moll nyitótételében hatnak elementárisan. A Voices of Music 2020-as korabeli barokk hangszeres (bélhúros, barokk vonós, gazdag basso continuós) 4K felvétele ezzel szemben három szólista váltakozásával, villámgyors barokk vonóartikulációval, szikárabb, beszédszerű hangzással és áttetsző csembaló-teorb kísérettel kelti életre a 18. századi velencei hangképet.',
   comparativeListeningGuideLayman:
@@ -32,9 +32,9 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
       keySignature: 'E-dúr',
       measureRange: 'RV 269, I. tétel',
       musicologicalAnalysis:
-        'A híres E-dúr tutti-ritornell vidám, táncos pontozott ritmusokkal köszönti a tavaszt, majd a szólóhegedű és két szólótárs csillogó trillákkal és ismételt hangokkal rajzolja meg a madárdalt. A visszatérő ritornell után hullámzó tizenhatod-alakzatok festik a források és szellők susogását, mielőtt a cisz-mollba sötétedő zenekari tremolók és felszökő szólófutamok rövid tavaszi vihart idéznének, amelyből a madarak éneke és a derűs E-dúr záróritornell bontakozik ki.',
+        'A híres E-dúr tutti-ritornell kristálytiszta 4/4-es egyszerű négyes metrumban (simple quadruple: négy pontozatlan negyedütés, amelyek mindegyike két egyenlő nyolcadra oszlik; Open Music Theory, Shaffer, Hughes, Moseley, 2014), vidám táncos pontozott ritmusokkal köszönti a tavaszt, majd a szólóhegedű és két szólótárs csillogó trillákkal és ismételt hangokkal rajzolja meg a madárdalt. A visszatérő ritornell után hullámzó tizenhatod-alakzatok festik a források és szellők susogását, mielőtt a cisz-mollba sötétedő zenekari tremolók és felszökő szólófutamok rövid tavaszi vihart idéznének, amelyből a madarak éneke és a derűs E-dúr záróritornell bontakozik ki.',
       laymanGuide:
-        'Az egyik legismertebb dallam a világon! Hallgasd meg, hogyan váltják egymást a vidám zenekari refrén és a „természeti képek”: először három hegedű csicsereg madárként, aztán lágyan hullámzik a patak, majd hirtelen elsötétül az ég egy rövid tavaszi záporra, végül újra kisüt a nap.',
+        'Az egyik legismertebb dallam a világon! Egyenes, pattogó 4/4-es (egyszerű négyes) menetben indul, ahol minden lépés tisztán ketté oszlik. Hallgasd meg, hogyan váltják egymást a vidám zenekari refrén és a „természeti képek”: először három hegedű csicsereg madárként, aztán lágyan hullámzik a patak, majd hirtelen elsötétül az ég egy rövid tavaszi záporra, végül újra kisüt a nap.',
       listeningFocus: [
         'A sugárzó E-dúr nyitó ritornell-dallam és azonnali halk (echo) megismétlése',
         'A három szólóhegedű csicsergő trillái a madárdal epizódban',
@@ -74,12 +74,12 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
       keySignature: 'E-dúr',
       measureRange: 'RV 269, III. tétel',
       musicologicalAnalysis:
-        'A tétel 12/8-os ringatózó pastorale-lüktetésben, kitartott dudabasszus (kvint-orgonapont) felett idézi meg a nimfák és pásztorok tavaszi körtáncát. A ritornell-témák között a szólóhegedű szikrázó bariolage-figurákkal, csúszó hármashangzat-felbontásokkal és rövid cisz-moll árnyékepizóddal élénkíti a derűs E-dúr alapkaraktert.',
+        'A tétel az I. tétel egyenes 4/4-es lüktetésével éles ellentétben 12/8-os összetett négyes metrumban (compound quadruple; Open Music Theory: Shaffer, Hughes, Moseley, 2014) szólal meg: a felső 12-es szám négy, pontozott negyed értékű nagy ütést jelöl, az alsó 8-as pedig az ütések háromfelé osztását adó nyolcadot, létrehozva a nimfák és pásztorok ringatózó tavaszi körtáncát kitartott dudabasszus (kvint-orgonapont) felett. A ritornell-témák között a szólóhegedű szikrázó bariolage-figurákkal, csúszó hármashangzat-felbontásokkal és rövid cisz-moll árnyékepizóddal élénkíti a derűs E-dúr alapkaraktert.',
       laymanGuide:
-        'Ringatózó, vidám pásztortánc, amelynek mélyén végig hosszan búg a duda hangját utánzó mély basszus. A szólóhegedű játékos ugrásokkal és csillogó futamokkal táncol körbe a zenekar felett.',
+        'Érzed a különbséget a Tavasz nyitótételéhez képest? Itt a 12/8-os összetett négyes ritmus négy nagy, ringatózó hullámot rajzol ütemenként, és minden egyes hullám három vidám nyolcadra oszlik, miközben a mélyben végig hosszan búg a duda hangját utánzó basszus. A szólóhegedű játékos ugrásokkal és csillogó futamokkal táncol körbe a zenekar felett.',
       listeningFocus: [
         'A mély vonósok kitartott, dudát utánzó kvint-orgonapontja',
-        'A ringatózó 12/8-os pásztortánc-ritmus és a szólóhegedű csillogó közjátékai',
+        'A 12/8-os összetett négyes metrum (négy pontozott negyedű, hármas osztású ütés) ringatózó pásztortánc-ritmusa és a szólóhegedű csillogó közjátékai',
       ],
       relatedConceptIds: [
         'node-baroque-ritornello-program-music',
@@ -135,9 +135,9 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
       keySignature: 'g-moll',
       measureRange: 'RV 315, III. tétel',
       musicologicalAnalysis:
-        'A barokk zenetörténet egyik leghíresebb vihartétele, amely a szonett szerint a gabonakalászokat letaroló jégesőt és tomboló nyári zivatart ábrázolja. Szédítő sebességű, lefelé zuhanó skálazuhogások, könyörtelen zenekari tremolók és a szólóhegedű nyaktörő húrváltásos arpeggiói (bariolage) feszítik a g-moll ritornell-szerkezetet szinte a szélsőségek határáig.',
+        'A barokk zenetörténet egyik leghíresebb vihartétele, amely a szonett szerint a gabonakalászokat letaroló jégesőt és tomboló nyári zivatart ábrázolja. A száguldó 3/4-es egyszerű hármas metrum (simple triple: ütemenként három, ketté osztott, majd tizenhatodokra bontott negyedütés; Open Music Theory, Shaffer, Hughes, Moseley, 2014) hajtóereje alatt szédítő sebességű, lefelé zuhanó skálazuhogások, könyörtelen zenekari tremolók és a szólóhegedű nyaktörő húrváltásos arpeggiói (bariolage) feszítik a g-moll ritornell-szerkezetet szinte a szélsőségek határáig.',
       laymanGuide:
-        'Igazi barokk rock-vihar! Az első pillanattól az utolsóig megállás nélkül tombol a jégeső és a szél: figyeld a hegedűs jobb kezét, ahogy villámsebességgel ugrál át mind a négy húron.',
+        'Igazi barokk rock-vihar! A szélsebes 3/4-es (egyszerű hármas) lüktetés egy pillanatra sem áll meg, a tizenhatodok úgy zuhognak, mint a nyári jégeső és a szél: figyeld a hegedűs jobb kezét, ahogy villámsebességgel ugrál át mind a négy húron!',
       listeningFocus: [
         'A tétel elején lefelé zúduló unisono skálavillámok',
         'A szólóhegedű nyaktörő húrugrásai (bariolage) a tomboló zenekar felett',
@@ -197,9 +197,9 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
       keySignature: 'F-dúr',
       measureRange: 'RV 293, III. tétel',
       musicologicalAnalysis:
-        'A 3/8-os „La Caccia” (A vadászat) jellegzetes kürtfanfár-ritmusokkal és kettősfogásos vadászkürt-utánzással nyit F-dúrban. A szólóepizódok a megriadt vad menekülését, a kutyák csaholását, a puskalövések éles ritmikus csattanásait és végül a zsákmány kimerülését rajzolják ki, mielőtt a diadalmas vadászkürt-ritornell lezárja az Őszt.',
+        'A 3/8-os „La Caccia” (A vadászat) a gyors hármas nyolcadcsoportosítás lendületét aknázza ki (a partitúrában egyszerű hármas 3/8, amely élénk tempóban ütemenként egyetlen pontozott negyedű vadászlépéssé olvad össze, rokonságot mutatva a Tavasz 12/8-os összetett pásztori pulzusával; Open Music Theory, Shaffer, Hughes, Moseley, 2014). Jellegzetes kürtfanfár-ritmusokkal és kettősfogásos vadászkürt-utánzással nyit F-dúrban, majd a szólóepizódok a megriadt vad menekülését, a kutyák csaholását, a puskalövések éles ritmikus csattanásait és végül a zsákmány kimerülését rajzolják ki, mielőtt a diadalmas vadászkürt-ritornell lezárja az Őszt.',
       laymanGuide:
-        'Hajnalban indul a vadászat: a pattogó, hármas lüktetésű dallam pontosan úgy szól, mintha vadászkürtök harsannának az erdőben. A szólóhegedű futamai a menekülő vadat és a nyomában loholó kutyákat idézik meg.',
+        'Hajnalban indul a vadászat: a pattogó 3/8-os ritmus gyors hármas nyolcadcsoportokban galoppozva pontosan úgy szól, mintha vadászkürtök harsannának az erdőben (rokon a Tavasz ringatózó hármas osztásával, csak sokkal feszesebb, ugrálóbb!). A szólóhegedű futamai a menekülő vadat és a nyomában loholó kutyákat idézik meg.',
       listeningFocus: [
         'A nyitó F-dúr vadászkürt-motívum pattogó 3/8-os ritmusa',
         'A szólóhegedű kettősfogásai és száguldó üldözési futamai',

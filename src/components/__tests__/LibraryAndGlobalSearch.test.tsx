@@ -238,11 +238,17 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(omtSonataCard).toHaveTextContent(
       'Nyílt tankönyv · Open Music Theory',
     );
-    expect(
-      within(omtSonataCard).getByTestId('library-external-link'),
-    ).toHaveAttribute(
+    const omtSonataLinks = within(omtSonataCard).getAllByTestId(
+      'library-external-link',
+    );
+    expect(omtSonataLinks).toHaveLength(4);
+    expect(omtSonataLinks[0]).toHaveAttribute(
       'href',
       'https://openmusictheory.github.io/SonataTheory-intro.html',
+    );
+    expect(omtSonataLinks[3]).toHaveAttribute(
+      'href',
+      'https://openmusictheory.github.io/sonataFramingModules.html',
     );
 
     // Shelf: Wikipédia EN/HU (122)

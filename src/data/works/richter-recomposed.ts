@@ -17,9 +17,9 @@ export const RICHTER_RECOMPOSED: MusicalWork = {
     'Szólóhegedű, kamaravonós zenekar, csembaló, hárfa és finom analóg szintetizátor-árnyalatok (Moog)',
   estimatedDurationMin: 44,
   synopsisMusicological:
-    'Max Richter 2012-es Recomposed by Max Richter: Vivaldi - The Four Seasons című ciklusa a 21. századi posztminimalizmus egyik legnagyobb nemzetközi hatású alkotása. Richter nem hangszerelte újra és nem egyszerűen „remixelte” Antonio Vivaldi 1725-ös op. 8-as hegedűversenyeit (Michael Talbot, 2000), hanem radikális szerkezeti sebészetet hajtott végre: a barokk partitúra hangjainak mintegy 75 százalékát elhagyta, és a megmaradt jellegzetes dallam- és ritmusmagokat a repetitív minimalizmus (Robert Fink, 2005) eszköztárával, aszimmetrikus ütemváltásokkal (például 7/8-os fáziseltolódásokkal), hipnotikus ostinato-hurkokkal és mozgó akkordmezőkkel komponálta újra. A négy évszak tizenkét tétele (a 2012-es albumon a rövid, lebegő Spring 0 előjátékkal indulva) így egyszerre marad mélyen felismerhetően vivaldiánus és megdöbbentően mai, filmszerűen sodró élmény.',
+    'Max Richter 2012-es Recomposed by Max Richter: Vivaldi - The Four Seasons című ciklusa a 21. századi posztminimalizmus egyik legnagyobb nemzetközi hatású alkotása. Richter nem hangszerelte újra és nem egyszerűen „remixelte” Antonio Vivaldi 1725-ös op. 8-as hegedűversenyeit (Michael Talbot, 2000), hanem radikális szerkezeti sebészetet hajtott végre: a barokk partitúra hangjainak mintegy 75 százalékát elhagyta, és a megmaradt jellegzetes dallam- és ritmusmagokat a repetitív minimalizmus (Robert Fink, 2005) eszköztárával formálta újjá. Az Open Music Theory (Shaffer, Hughes, Moseley, 2014) metrumelmélete felől különösen plasztikus a módszere: Vivaldi szabályos barokk egyszerű (4/4, 3/4) és összetett (12/8) pulzuscsoportosításának szimmetriáját Richter szándékosan megtöri, egyenlőtlen, aszimmetrikus ütemváltásokkal (például 7/8-os hurkokkal), fáziseltolódó ostinatókkal és mozgó akkordmezőkkel komponálva újra az alapanyagot. A négy évszak tizenkét tétele (a 2012-es albumon a rövid, lebegő Spring 0 előjátékkal indulva) így egyszerre marad mélyen felismerhetően vivaldiánus és megdöbbentően mai, filmszerűen sodró élmény.',
   synopsisLayman:
-    'Mi történik, ha egy mai zeneszerző úgy érzi, Vivaldi A négy évszaka annyira ismerős lett a liftzenékben és reklámokban, hogy már szinte nem is halljuk igazán, ezért megpróbálja újra „felfedezni”? Max Richter 2012-ben merész dolgot tett: kidobta Vivaldi hangjainak nagyjából háromnegyedét, a legikonikusabb dallamfoszlányokat pedig megtartotta, majd hipnotikus ismétlésekkel, filmszerű vonóshullámokkal és meglepő modern ritmusokkal teljesen új, 44 perces mesterművet épített belőlük! Ha már hallgattad a Szalonban Vivaldi 1725-ös eredetijét, lenyűgöző élmény összehasonlítani a két világot.',
+    'Mi történik, ha egy mai zeneszerző úgy érzi, Vivaldi A négy évszaka annyira ismerős lett a liftzenékben és reklámokban, hogy már szinte nem is halljuk igazán, ezért megpróbálja újra „felfedezni”? Max Richter 2012-ben merész dolgot tett: kidobta Vivaldi hangjainak nagyjából háromnegyedét, a legikonikusabb dallamfoszlányokat pedig megtartotta, majd tudatosan megtörte a szabályos barokk ütemek szimmetriáját! A megszokott 4/4-es vagy 12/8-os lüktetés helyett páratlanul ugráló, fázisban eltolódó posztminimalista ritmushurkokkal és filmszerű vonóshullámokkal teljesen új, 44 perces mesterművet épített belőlük. Ha már hallgattad a Szalonban Vivaldi 1725-ös eredetijét, lenyűgöző élmény összehasonlítani a két világot.',
   comparativeListeningGuide:
     'A Szalon három, hivatalos fejezet-időbélyegekkel ellátott teljes előadást állít egymás mellé. Daniel Hope és André de Ridder 2012-es berlini Deutsche Grammophon albumfelvétele (44:00, amelynek 18 tételből álló hivatalos DG album-lejátszási listája a Kézirat és források fülön is megnyitható) az etalon ősbemutató-olvasat, a 0:00 - 0:42 között lebegő Spring 0 előjátékkal. A New York-i The Unsung Collective 2022-es harlemi élő koncertfelvétele (Michael Jorgensen szólójával és Dr. Tyrone Clinton vezényletével, 46:16) meleg, pulzáló élő kamarazenekari energiával közvetíti a ciklus feszültségét. A harmadik felvétel ugyanennek a harlemi előadásnak a szinkronizált partitúravideója (45:23), amelyen ütemről ütemre látható, hogyan bontja fel és fűzi új hurkokba Richter Vivaldi eredeti motívumait.',
   comparativeListeningGuideLayman:
@@ -34,12 +34,12 @@ export const RICHTER_RECOMPOSED: MusicalWork = {
       keySignature: 'E-dúr / modális lebegés',
       measureRange: 'Spring 0 (0:00 - 0:42 a 2012-es albumon) + Spring 1',
       musicologicalAnalysis:
-        'Daniel Hope 2012-es Deutsche Grammophon albumán az első 42 másodperc a lebegő, finom elektronikus-vonós Spring 0 előjáték, amelyből közvetlenül, 0:42-nél robban be a Spring 1 szikrázó hegedűhurka. Richter zseniális fordulata, hogy Vivaldi E-dúr madárdal-motívumát páratlan, aszimmetrikus metrumba és folyamatosan eltolódó polimetrikus ostinatóba zárja (Robert Fink, 2005), miközben a mély vonósok lassan hömpölygő akkordokkal ellenpontozzák a csillogó felső szólamot.',
+        'Daniel Hope 2012-es Deutsche Grammophon albumán az első 42 másodperc a lebegő, finom elektronikus-vonós Spring 0 előjáték, amelyből közvetlenül, 0:42-nél robban be a Spring 1 szikrázó hegedűhurka. Richter zseniális metrikus átcsoportosítása az Open Music Theory (Shaffer, Hughes, Moseley, 2014) pulzushierarchia-fogalmaival világosan megragadható: Vivaldi eredeti, szimmetrikus 4/4-es (egyszerű négyes) E-dúr madárdal-motívumának állandó nyolcad-osztását megtartja, de annak szabályos csoportosítását páratlan, aszimmetrikus 7/8-os hurokká és folyamatosan fáziseltolódó polimetrikus ostinatóvá töri meg (Robert Fink, 2005), miközben a mély vonósok lassan hömpölygő akkordokkal ellenpontozzák a csillogó felső szólamot.',
       laymanGuide:
-        'A 2012-es albumon először 42 másodpercnyi álomszerű, lebegő nyitányt (Spring 0) hallasz, mintha ködből bontakozna ki a tavasz, majd hirtelen belép a világhírű madárdal, de egészen új, ugráló, hipnotikus ritmusban, amelyet szinte lehetetlen nem tovább dúdolni!',
+        'A 2012-es albumon először 42 másodpercnyi álomszerű, lebegő nyitányt (Spring 0) hallasz, mintha ködből bontakozna ki a tavasz, majd hirtelen belép Vivaldi világhírű madárdala, de egészen új, elbillenő ritmusban! Richter trükkje az, hogy Vivaldi szabályos 4/4-es lüktetéséből „lecsíp” egy nyolcadot (7/8-os hurokká rendezi át), ezért a dallam minden körben meglepően, hipnotikusan ugrik tovább.',
       listeningFocus: [
         'A Spring 0 lebegő, párás nyitóhangulata (a 2012-es DG albumon 0:00 - 0:42 között)',
-        'Vivaldi híres Tavasz-madárdalának átalakítása gyors, aszimmetrikus posztminimalista hurokká',
+        'Vivaldi 4/4-es Tavasz-madárdalának metrikus átcsoportosítása páratlan, 7/8-os fáziseltolódó posztminimalista hurokká',
         'A mély vonósok tágas, filmszerű akkordívei a csillogó szólóhegedű alatt',
       ],
       relatedConceptIds: [
@@ -77,9 +77,9 @@ export const RICHTER_RECOMPOSED: MusicalWork = {
       keySignature: 'E-dúr',
       measureRange: 'Spring 3',
       musicologicalAnalysis:
-        'Vivaldi E-dúr Danza pastorale tételének dudabasszusát Richter ritmikailag áttört, modern poliritmikus lüktetéssel frissíti fel, amelyben a barokk 12/8-os ringatás és a kortárs ütős-szerű vonósakcentusok sziporkázó örömmel találkoznak.',
+        'Vivaldi E-dúr Danza pastorale tételének klasszikus 12/8-os összetett négyes (compound quadruple: négy pontozott negyedre osztott; Open Music Theory, Shaffer, Hughes, Moseley, 2014) dudabasszusát Richter ritmikailag áttört, eltolódó hangsúlyú modern poliritmikus lüktetéssel frissíti fel, amelyben a barokk hármas ütésosztás emléke és a kortárs ütős-szerű vonósakcentusok sziporkázó örömmel feszülnek egymásnak.',
       laymanGuide:
-        'Visszatér a napsütéses tavaszi pásztortánc, de mintha a 18. századi falusi mulatság modern, szinkópált táncritmust kapott volna: pattogó, életörömtől sugárzó befejezése a Tavasznak.',
+        'Visszatér a napsütéses tavaszi pásztortánc, de Richter itt is megcsavarja Vivaldi szabályos 12/8-os ringatását: mintha a 18. századi falusi mulatság modern, szinkópált táncritmust és eltolt hangsúlyokat kapott volna, így pattogó, életörömtől sugárzó befejezése lesz a Tavasznak.',
       listeningFocus: [
         'A kitartott dudabasszus-emlékezet és a modern szinkópált vonósakcentusok játéka',
         'A szólóhegedű szárnyaló, örömteli E-dúr motívumai',
@@ -162,9 +162,9 @@ export const RICHTER_RECOMPOSED: MusicalWork = {
       keySignature: 'F-dúr',
       measureRange: 'Autumn 1',
       musicologicalAnalysis:
-        'Richter az Ősz nyitó szüreti táncát szellemesen „elbillenti”: Vivaldi robusztus F-dúr motívumát rövidített, meg-megakadó páratlan ütemekbe vágja, majd a szólóhegedű csillogó arpeggióival és meleg csembaló-színekkel szövi tovább.',
+        'Richter az Ősz nyitó szüreti táncát tankönyvi metrikus átcsoportosítással „billenti el” (Open Music Theory: Shaffer, Hughes, Moseley, 2014): Vivaldi szabályos 4/4-es (egyszerű négyes) F-dúr motívumának gyors osztásrétegét megőrizve a csoportosítást rövidített, meg-megakadó páratlan ütemekbe és eltolódó hurkokba vágja, majd a szólóhegedű csillogó arpeggióival és meleg csembaló-színekkel szövi tovább.',
       laymanGuide:
-        'A nyári vihar után játékos, meglepően elbillenő ritmusú őszi tánc következik: olyan, mintha a szüreti mulatság zenéje közben valaki pajkosan átugrana egy-egy ütést!',
+        'A nyári vihar után játékos, meglepően elbillenő ritmusú őszi tánc következik: Vivaldi szabályos négyes szüreti menetét Richter rövidebb, páratlan hurkokba vágja, így olyan érzésed van, mintha a zenekar közben pajkosan átugrana egy-egy ütést!',
       listeningFocus: [
         'A meg-megbillenő, aszimmetrikus ritmikai „vágások” a vidám F-dúr témában',
         'A csembaló és a vonósok friss, ropogós párbeszéde',

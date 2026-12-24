@@ -95,9 +95,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1827,
     era: 'klasszika',
     portraitSummary:
-      'A klasszikus szonáta- és szimfóniaforma megújítója, aki a motivikus sűrítést, a ritmikai energiát és a távoli hangnemi távlatokat drámai, egész ciklust átfogó építészetté emelte.',
+      'A klasszikus szonáta- és szimfóniaforma megújítója, aki a motivikus sűrítést, a ritmikai energiát és a távoli hangnemi távlatokat drámai, egész ciklust átfogó építészetté emelte. A modern szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) szemléletében monumentális lassú bevezetései az expozíción kívüli keretmodulként (framing module) készítik elő a P-TR-MC-S-EEC rotációt, súlyponti kódái pedig az ESC (I:PAC) zárlat után jóval túlmutatnak a puszta codettán: új hangnemi és tematikus távlatot nyitnak.',
     laymanSummary:
-      'A bécsi klasszika forradalmi alakja, akinél a szimfónia többé nem udvari szórakoztatás, hanem elsöprő erejű személyes és közösségi utazás, tele váratlan kontrasztokkal és ellenállhatatlan ritmikai lendülettel.',
+      'A bécsi klasszika forradalmi alakja, akinél a szimfónia többé nem udvari szórakoztatás, hanem elsöprő erejű személyes és közösségi utazás. Hallgasd, hogyan feszíti meg a klasszikus szonáta szabályait: a lassú bevezetésével hatalmas várakozást épít a főrész elé, a végén pedig a kódája nem egyszerű lecsengés, hanem új energiával berobbanó finálé, tele ellenállhatatlan, táncos ritmikai lendülettel.',
     stylisticHallmarks: [
       'Monumentális lassú bevezetések és súlyponti kódák',
       'Metrikus-ritmikus ostinatók mint formateremtő erők',
@@ -113,9 +113,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1886,
     era: 'romantika',
     portraitSummary:
-      'A romantikus zongoraművészet forradalmasítója, a szimfonikus költemény és a kettős funkciójú szonátaforma megteremtője, valamint a budapesti Zeneakadémia alapítója, aki a tematikus transzformációval utat nyitott a huszadik század felé.',
+      'A romantikus zongoraművészet forradalmasítója, a szimfonikus költemény és a kettős funkciójú szonátaforma megteremtője, valamint a budapesti Zeneakadémia alapítója, aki a tematikus transzformációval utat nyitott a huszadik század felé. A szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) fogalmaival élve egytételes nagyformája célszerű deformáció (deformation): a teljes négytételes szimfonikus ciklust egyetlen óriási P-TR-MC-S-EEC, kidolgozás, repríz (ESC) és kóda rotációba sűríti, életben tartva a klasszikus zárlati logikát.',
     laymanSummary:
-      'A zongora mágusa és a magyar zenekultúra egyik legnagyobb alapítója: nemcsak elképesztő virtuozitással újította meg hangszerét, hanem olyan formákat teremtett, amelyekben ugyanaz a néhány hang képes viharos drámává és gyengéd szerelmi énekké is átváltozni.',
+      'A zongora mágusa és a magyar zenekultúra egyik legnagyobb alapítója: nemcsak elképesztő virtuozitással újította meg hangszerét, hanem olyan merész formákat teremtett, amelyekben ugyanaz a néhány hang képes viharos drámává és gyengéd szerelmi énekké is átváltozni. A h-moll szonátában egyetlen félórás utazásba sűríti a klasszikus négytételes formát, bátran átalakítva a megszokott szabályokat úgy, hogy közben végig érthetően vezet a drámán át a megbékélésig.',
     stylisticHallmarks: [
       'Tematikus transzformáció és kettős funkciójú egytételes nagyforma',
       'Szimfonikus léptékű romantikus zongoratechnika és hangszínfestészet',
@@ -131,9 +131,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1897,
     era: 'romantika',
     portraitSummary:
-      'A romantikus szimfónia és kamarazene klasszikus arányőrzője és belső megújítója, aki Bach kontrapunktját, Beethoven szonátadramaturgiáját és a fejlesztő variálás sűrű motivikus hálóját forrasztotta egybe.',
+      'A romantikus szimfónia és kamarazene klasszikus arányőrzője és belső megújítója, aki Bach kontrapunktját, Beethoven szonátadramaturgiáját és a fejlesztő variálás sűrű motivikus hálóját forrasztotta egybe. Harmóniavilágának mélységét a párhuzamos dúr-moll kölcsönzés (modal mixture: ♭VI, iv, Picardiai terc kadenciális moduláció nélküli árnyalatai) és a dominánst feszülten előkészítő kromatikusan alterált szubdominánsok (nápolyi N6 és bővített szextakkordok le-fi feszültsége; Open Music Theory, Shaffer, Hughes, Moseley, 2014) teszik összetéveszthetetlenné.',
     laymanSummary:
-      'A nagy romantikus mester, aki a régi korok (Bach és Beethoven) szilárd építészetét mély, őszi romantikus szenvedéllyel töltötte meg: zenéjében minden apró dallammagból gazdag, összefüggő világ nő ki.',
+      'A nagy romantikus mester, aki a régi korok (Bach és Beethoven) szilárd építészetét mély, őszi romantikus szenvedéllyel töltötte meg: zenéjében minden apró dallammagból gazdag, összefüggő világ nő ki. Ha figyeled a harmóniáit, érezni fogod a jellegzetes „brahmsi” borzongást: bátran kölcsönöz sötétebb moll vagy fényesebb dúr színeket anélkül, hogy elhagyná az alaphangnemet, és feszült, sűrű előkészítő akkordokkal mélyíti el a fordulópontokat.',
     stylisticHallmarks: [
       'Fejlesztő variálás és sűrű motivikus szövés (terc-láncok)',
       'Barokk ostinato és passacaglia-formák szimfonikus újjáteremtése',
@@ -203,9 +203,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1741,
     era: 'barokk',
     portraitSummary:
-      'A velencei késő barokk zseniális újítója, aki a háromtételes szólóversenyművet, a dinamikus ritornell-formát és a hangszeres programzenét világhírű, energiától szikrázó művészi nyelvre emelte.',
+      'A velencei késő barokk zseniális újítója, aki a háromtételes szólóversenyművet, a dinamikus ritornell-formát és a hangszeres programzenét világhírű, energiától szikrázó művészi nyelvre emelte. Programatikus karakterfestésében az Open Music Theory (Shaffer, Hughes, Moseley, 2014) metrum-kontrasztja is kulcsszerepet kap: a kettes lüktetés-osztású egyszerű (simple) 4/4-es és 3/4-es ritornelleket és viharokat élesen szembeállítja a pontozott negyedre épülő, hármas osztású összetett (compound) 12/8-os pásztortánccal.',
     laymanSummary:
-      'A „Vörös Pap” néven ismert velencei hegedűvirtuóz, aki képes volt madárdalt, nyári vihart, ugató kutyát és téli fagyot is kristálytiszta, sodró lendületű barokk zenévé varázsolni.',
+      'A „Vörös Pap” néven ismert velencei hegedűvirtuóz, aki képes volt madárdalt, nyári vihart, ugató kutyát és téli fagyot is kristálytiszta, sodró lendületű barokk zenévé varázsolni. Figyeld meg nála a ritmusok játékát: az energikus viharokhoz és ünnepi témákhoz pattogó, kettes osztású lüktetést választ, a Tavasz pásztortáncához viszont ringatózó, hármas osztású 12/8-os táncmetrumra vált!',
     stylisticHallmarks: [
       'Háromtételes szólóversenymű és szikrázó ritornell-architektúra',
       'Szonettekre épülő, plasztikus hangszeres programzene',
@@ -221,9 +221,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1809,
     era: 'klasszika',
     portraitSummary:
-      'A bécsi klasszikus szimfónia és vonósnégyes megteremtője, aki a tömör motivikus kidolgozást, a ragyogó szonátaforma-egyensúlyt és a szellemes zenei humort egységes nagyformai építészetté emelte.',
+      'A bécsi klasszikus szimfónia és vonósnégyes megteremtője, aki a tömör motivikus kidolgozást, a ragyogó szonátaforma-egyensúlyt és a szellemes zenei humort egységes nagyformai építészetté emelte. A modern szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) tükrében művei állandó, szellemes párbeszédben állnak a klasszikus normákkal (defaults) és eltérésekkel (deformations): az expozíción kívüli lassú bevezetések, a retorikus medial caesura (MC), az EEC és ESC kadenciális pillérek és a monotematikus melléktémák (S kibontása P-ből) mestere.',
     laymanSummary:
-      'A szimfónia atyja, aki csaknem harminc évig az Esterházy hercegek magyarországi kastélyában kísérletezett saját zenekarával, majd Londonban világsikerű, tréfás és életörömtől sugárzó mesterműveket alkotott.',
+      'A szimfónia atyja, aki csaknem harminc évig az Esterházy hercegek magyarországi kastélyában kísérletezett saját zenekarával, majd Londonban világsikerű, tréfás és életörömtől sugárzó mesterműveket alkotott. Ha figyeled, hogyan építi fel a szonátáit, észre fogod venni a pajkos zenei humorát: egy lassú, kíváncsi bevezetéssel felhúzza a függönyt, feszült kis szünettel készíti elő az új dallamot, sőt gyakran ugyanabból az egyetlen dallamötletből növeszt ki egész tételrészeket!',
     stylisticHallmarks: [
       'Lassú bevezetések és tömör, szellemes szonátaforma-kidolgozás',
       'Váratlan dinamikai, ritmikai és harmóniai meglepetések (szimfonikus humor)',
@@ -239,9 +239,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1924,
     era: 'romantika',
     portraitSummary:
-      'A késő romantikus és verista olasz opera legnagyobb színházi géniusza, akinél a félreismerhetetlen dallamérzék, a wagneri motívumszövés és a lélektani pontosságú zenekari hangfestészet elsöprő erejű zenedrámává olvad.',
+      'A késő romantikus és verista olasz opera legnagyobb színházi géniusza, akinél a félreismerhetetlen dallamérzék, a wagneri motívumszövés és a lélektani pontosságú zenekari hangfestészet elsöprő erejű zenedrámává olvad. Harmóniai eszköztárában a párhuzamos dúr-moll kölcsönzések (modal mixture) és a kromatikusan alterált szubdominánsok (nápolyi és bővített szextakkordok; Open Music Theory, Shaffer, Hughes, Moseley, 2014) a tonális központ megtartása mellett válnak azonnali színpadi lélektanná.',
     laymanSummary:
-      'Az olasz opera varázslója, aki olyan szívbemarkoló áriákat és filmszerűen feszült színpadi pillanatokat írt, hogy pár perc alatt mélyen átéljük szereplői szerelmét, félelmét és életvágyát.',
+      'Az olasz opera varázslója, aki olyan szívbemarkoló áriákat és filmszerűen feszült színpadi pillanatokat írt, hogy pár perc alatt mélyen átélheted szereplői szerelmét, félelmét és életvágyát. Titka a harmóniáiban is rejlik: egyetlen váratlanul kölcsönzött, elsötétülő vagy hirtelen felragyogó akkorddal képes azonnal elszorítani a torkodat anélkül, hogy elveszítenéd a dallam biztos talaját.',
     stylisticHallmarks: [
       'Verista lélektani realizmus és filmszerű színpadi időzítés',
       'Zenekari motívum-emlékezet és parlando-recitativo átcsapása lírai csúcspontba',
@@ -275,9 +275,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1971,
     era: 'huszadik-szazad',
     portraitSummary:
-      'A 20. századi ritmus, metrum és zenekari hangszín legnagyobb forradalmára, akinek három stíluskorszaka (orosz balettek, neoklasszicizmus, kései szerializmus) alapjaiban rajzolta újra a modern zenét.',
+      'A 20. századi ritmus, metrum és zenekari hangszín legnagyobb forradalmára, akinek három stíluskorszaka (orosz balettek, neoklasszicizmus, kései szerializmus) alapjaiban rajzolta újra a modern zenét. Az Open Music Theory (Shaffer, Hughes, Moseley, 2014) pulzusréteg-modellje pontosan megvilágítja forradalmát: miközben a gyors osztásréteg (division layer, a nyolcadok és tizenhatodok) borotvaélesen állandó marad, Sztravinszkij szétrobbantja a szabványos páros, hármas és négyes csoportosítási réteget (grouping layer) folyamatosan változó, aszimmetrikus ütemekkel és ütemvonalon átkötött (tie) hangsúlyokkal.',
     laymanSummary:
-      'A modern zene nagy megújítója, aki 1913-ban a Tavaszi áldozat vad, kiszámíthatatlan dobütéseivel és elemi erejű zenekari színeivel a zenetörténet leghíresebb bemutatóbotrányát robbantotta ki.',
+      'A modern zene nagy megújítója, aki 1913-ban a Tavaszi áldozat vad, kiszámíthatatlan dobütéseivel és elemi erejű zenekari színeivel a zenetörténet leghíresebb bemutatóbotrányát robbantotta ki. Ha belefülelsz, azonnal érteni fogod a ritmusa titkát: az apró, gyors lüktetés végig tűpontosan fut a háttérben, de Sztravinszkij szándékosan szétveri a megszokott kettes-hármas-négyes számolást, és ütemvonalakon átnyúló hangsúlyokkal mindig meglepő helyen csap le!',
     stylisticHallmarks: [
       'Poliritmia, folyamatos aszimmetrikus ütemváltások és makacs ostinatók',
       'Oktatonikus hangsorok és éles politonális akkordütközések',
@@ -329,9 +329,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1958,
     era: 'huszadik-szazad',
     portraitSummary:
-      'A 20. századi angol zenei reneszánsz központi alakja, aki az angol népdalgyűjtés pentaton-modális dallamvilágát a Tudor-kori polifóniával és Ravel áttetsző hangszerelésével egyesítette.',
+      'A 20. századi angol zenei reneszánsz központi alakja, aki az angol népdalgyűjtés pentaton-modális dallamvilágát a Tudor-kori polifóniával és Ravel áttetsző hangszerelésével egyesítette. Harmóniai nyelvezetében a modális kölcsönzés (modal mixture) és a dór-pentaton fokok megerősítő modulációs zárlat nélkül színezik át a hangteret (Open Music Theory: Shaffer, Hughes, Moseley, 2014), megteremtve az angol pasztorális zene lebegő időtlenségét.',
     laymanSummary:
-      'Az angol táj és a békés természet festője: régi falusi népdalokból és szárnyaló vonóshangokból megalkotta a brit zene egyik legkedveltebb, nyugodt remekművét, A felröppenő pacsirtát.',
+      'Az angol táj és a békés természet festője: régi falusi népdalokból és szárnyaló vonóshangokból megalkotta a brit zene egyik legkedveltebb, nyugodt remekművét, A felröppenő pacsirtát. Zenéjében azért érzed azt a különleges, súlytalan lebegést, mert finoman kölcsönöz más ősi hangsorokból akkordokat anélkül, hogy éles hangnemváltással megtörné a békés táj hangulatát.',
     stylisticHallmarks: [
       'Angol népdal-modalitás (dór, mixolíd) és nyitott pentaton dallamívek',
       'Ütemvonal nélküli, lebegő kadencia-szabadság és pasztorális kamarazene',
@@ -365,9 +365,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: undefined,
     era: 'huszadik-szazad',
     portraitSummary:
-      'A 21. századi posztminimalizmus meghatározó német-brit zeneszerzője, aki Luciano Berio műhelyéből indulva a barokk kánont (Vivaldi) repetitív hurkokkal, fáziseltolódással és elektronikus hangszínekkel kapcsolja össze.',
+      'A 21. századi posztminimalizmus meghatározó német-brit zeneszerzője, aki Luciano Berio műhelyéből indulva a barokk kánont (Vivaldi) repetitív hurkokkal, fáziseltolódással és elektronikus hangszínekkel kapcsolja össze. Az Open Music Theory (Shaffer, Hughes, Moseley, 2014) metrumelmélete felől nézve Richter Vivaldi szabályos barokk egyszerű és összetett pulzuscsoportosítását bontja fel tudatosan aszimmetrikus, eltolódó posztminimalista hurkokká.',
     laymanSummary:
-      'Napjaink egyik legismertebb élő klasszikus zeneszerzője, aki a régi mesterek szépségét a modern filmzene és a hipnotikus, ismétlődő ritmusok világával ötvözi, ahogyan Vivaldi Négy évszakának 2012-es újrakomponálásában is hallhatod.',
+      'Napjaink egyik legismertebb élő klasszikus zeneszerzője, aki a régi mesterek szépségét a modern filmzene és a hipnotikus, ismétlődő ritmusok világával ötvözi, ahogyan Vivaldi Négy évszakának 2012-es újrakomponálásában is hallhatod. A legizgalmasabb fogása, hogy fogja Vivaldi ismerős, szabályos barokk dallamait, majd szándékosan megbillenti a lüktetésüket, és páratlanul ugráló, sodró modern hurkokba rendezi át őket!',
     stylisticHallmarks: [
       'Posztminimalista hurkok, aszimmetrikus ütemváltások és fáziseltolódás',
       'Barokk alapanyag radikális szerkezeti újrakomponálása (Recomposed)',
@@ -437,9 +437,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1759,
     era: 'barokk',
     portraitSummary:
-      'A kozmopolita késő barokk opera és az angol nyelvű bibliai oratórium megteremtője, akinek 1741-es Messiása és Halleluja kórusa a homofon akklamációt és a barokk fúgát páratlan közösségi drámává forrasztja.',
+      'A kozmopolita késő barokk opera és az angol nyelvű bibliai oratórium megteremtője, akinek 1741-es Messiása és Halleluja kórusa a homofon akklamációt és a barokk fúgát páratlan közösségi drámává forrasztja. A nyugati zene hat alaptípusú metrumának (Open Music Theory: Shaffer, Hughes, Moseley, 2014) tankönyvi tisztaságú mestere: a Messiás I. részében az egyszerű hármas 3/4-et (ütemvonalon átkötött hemiolákkal), az összetett páros 6/8-ot és a pásztori összetett négyes 12/8-ot egyaránt kristálytiszta kifejezőerővel váltogatja.',
     laymanSummary:
-      'Bach kortársa és a londoni barokk zene királya, aki 1741-ben mindössze 24 nap alatt megírta a Messiás oratóriumot, benne a világhírű Halleluja kórussal, amelyet ma is ünnepi állva hallgatás övez világszerte.',
+      'Bach kortársa és a londoni barokk zene királya, aki 1741-ben mindössze 24 nap alatt megírta a Messiás oratóriumot, benne a világhírű Halleluja kórussal, amelyet ma is ünnepi állva hallgatás övez világszerte. Ha figyeled a Messiás karácsonyi részét, azonnal meghallod, milyen mesterien játszik a ritmusokkal: a táncos 3/4-es örömkórustól a hintázó 6/8-os jó híren át a négy nagy hullámban ringatózó 12/8-os pásztorzenéig minden hangulathoz megtalálja a tökéletes lüktetést!',
     stylisticHallmarks: [
       'Monumentális angol oratórium-kórusszövés (homofónia, unisono és fúga)',
       'Olasz bel canto dallamosság és német ellenpontos fegyelem szintézise',
@@ -491,9 +491,9 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1856,
     era: 'romantika',
     portraitSummary:
-      'A párizsi romantikus balettzene (Giselle) és a francia opéra-comique mestere, akinek 1847-es Cantique de Noël (O Holy Night) című karácsonyi himnusza operai ívvel és 12/8-os pasztorális lüktetéssel hódította meg a világot.',
+      'A párizsi romantikus balettzene (Giselle) és a francia opéra-comique mestere, akinek 1847-es Cantique de Noël (O Holy Night) című karácsonyi himnusza operai ívvel, 12/8-os összetett négyes metrumú (négy pontozott negyedre osztott) pasztorális lüktetéssel és a középrész kifejező moll kölcsönzésével (modal mixture; Open Music Theory, Shaffer, Hughes, Moseley, 2014) hódította meg a világot.',
     laymanSummary:
-      'A világhírű Giselle balett francia zeneszerzője, aki 1847-ben egy dél-franciaországi kisváros felkérésére megkomponálta a világ egyik legünnepélyesebb, libabőrös karácsonyi énekét, az O Holy Night (Ó, szent éj) dallamát.',
+      'A világhírű Giselle balett francia zeneszerzője, aki 1847-ben egy dél-franciaországi kisváros felkérésére megkomponálta a világ egyik legünnepélyesebb, libabőrös karácsonyi énekét, az O Holy Night (Ó, szent éj) dallamát. Két zseniális eszközzel ragad magával: a 12/8-os, négy nagy éjszakai hullámban ringatózó lüktetéssel és a „Fall on your knees!” sor hirtelen elsötétülő moll fordulatával, amelyből az égig szárnyal a csúcspont!',
     stylisticHallmarks: [
       'Romantikus francia dallamív és operai csúcspont-építés',
       '12/8-os himnikus-pasztorális lüktetés és színgazdag kíséret',

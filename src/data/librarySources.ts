@@ -604,6 +604,21 @@ export const CITATION_SOURCE_LINKS: Readonly<
       url: 'https://openmusictheory.github.io/SonataTheory-intro.html',
       kind: 'portal',
     },
+    {
+      label: 'Expozíciótípusok (P-TR-MC-S-EEC-C)',
+      url: 'https://openmusictheory.github.io/SonataTheory-exposition.html',
+      kind: 'portal',
+    },
+    {
+      label: 'Érkezési pontok (MC és EEC)',
+      url: 'https://openmusictheory.github.io/sonataStructuralPointsOfArrival.html',
+      kind: 'portal',
+    },
+    {
+      label: 'Keretmodulok (Bevezetés és Kóda)',
+      url: 'https://openmusictheory.github.io/sonataFramingModules.html',
+      kind: 'portal',
+    },
   ],
   'omt-modal-mixture': [
     {
@@ -611,11 +626,21 @@ export const CITATION_SOURCE_LINKS: Readonly<
       url: 'https://openmusictheory.github.io/modalMixture.html',
       kind: 'portal',
     },
+    {
+      label: 'Alterált szubdominánsok (N6, bővített szextek)',
+      url: 'https://openmusictheory.github.io/alteredSubdominants.html',
+      kind: 'portal',
+    },
   ],
   'omt-meter-rhythm': [
     {
       label: 'Online fejezet (Open Music Theory)',
       url: 'https://openmusictheory.github.io/meter.html',
+      kind: 'portal',
+    },
+    {
+      label: 'Ritmusértékek, pontozás és átkötés',
+      url: 'https://openmusictheory.github.io/rhythmicValues.html',
       kind: 'portal',
     },
   ],
