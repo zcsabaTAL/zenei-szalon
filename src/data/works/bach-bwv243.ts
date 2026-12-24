@@ -309,9 +309,9 @@ export const BACH_BWV243: MusicalWork = {
         'hr-sinfonieorchester-baroque',
       ],
       performerSummary:
-        'Emmanuelle Haïm · Baráth Emőke · hr-Sinfonieorchester',
+        'Emmanuelle Haïm · Baráth Emőke · hr-Sinfonieorchester & Chœur du Concert d\'Astrée',
       ensembleOrInstrument:
-        'hr-Sinfonieorchester, Baráth Emőke (szoprán) és nemzetközi szólistagárda · Emmanuelle Haïm',
+        'hr-Sinfonieorchester, Chœur du Concert d\'Astrée, Baráth Emőke (szoprán) és nemzetközi szólistagárda · Emmanuelle Haïm',
       recordingYear: 2022,
       labelOrVenue: 'Alte Oper Frankfurt / hr-Sinfonieorchester (élő koncert)',
       youtubeVideoId: '3EPk6zOaLH0',

@@ -383,8 +383,8 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
   'adam-o-holy-night': {
     coverPath: './covers/adam-o-holy-night.jpg',
     coverAlt:
-      'Vincent van Gogh: Csillagos éj (1888), éjszakai fény- és hangulatkép Adolphe Adam O Holy Night énekéhez',
-    coverCaption: 'Vincent van Gogh: Csillagos éj (1888)',
+      'Vincent van Gogh: Csillagos éj (1889), éjszakai fény- és hangulatkép Adolphe Adam O Holy Night énekéhez',
+    coverCaption: 'Vincent van Gogh: Csillagos éj (1889)',
     coverCredit: 'Közkincs (Public domain) · Vincent van Gogh · Wikimedia Commons',
     coverSourceUrl:
       'https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',

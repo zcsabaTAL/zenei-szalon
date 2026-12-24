@@ -2272,7 +2272,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'handel',
-    relatedWorkIds: ['handel-messiah'],
+    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
     relatedConceptIds: [
       'node-baroque-oratorio-chorus-handel',
       'node-oratorio-parody-chorale',

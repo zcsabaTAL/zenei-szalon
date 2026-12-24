@@ -892,7 +892,7 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
     headline:
       'Baráth Emőke és a budapesti Liszt Ferenc Zeneművészeti Egyetem világhírű barokk énekiskolája',
     triviaBullets: [
-      'A Szalon B felvételén Emmanuelle Haïm és a Le Concert d\'Astrée oldalán a Liszt Ferenc-díjas magyar szoprán, Baráth Emőke énekli a D-dúr Magnificat csillogó szopránszólamát!',
+      'A Szalon B felvételén Emmanuelle Haïm, a hr-Sinfonieorchester és a Chœur du Concert d\'Astrée oldalán a Liszt Ferenc-díjas magyar szoprán, Baráth Emőke énekli a D-dúr Magnificat csillogó szopránszólamát!',
       'Baráth Emőke a budapesti Liszt Ferenc Zeneművészeti Egyetemen (Pászthy Júlia növendékeként) sajátította el azt a kristálytiszta vokális kultúrát, amellyel a 2011-es innsbrucki Cesti-verseny győzteseként meghódította Európa vezető régizenei színpadait.',
       'Liszt Ferenc Zeneakadémia-alapításától Kodály kórusmozgalmán és Ferencsik János budapesti Bach-előadásain át egészen a mai magyar régizenei szólistákig (Baráth Emőke, Vashegyi György, az Orfeo Zenekar és a Purcell Kórus) töretlen ív köti Budapestet Bach vokális remekműveihez.',
     ],

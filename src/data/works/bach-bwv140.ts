@@ -33,7 +33,7 @@ export const BACH_BWV140: MusicalWork = {
       keySignature: 'Esz-dúr',
       measureRange: 'BWV 140, Nr. 1 (3/4)',
       musicologicalAnalysis:
-        'A barokk korálfantázia egyik csúcspontja (Alfred Dürr, 2005). A 3/4-es zenekari ritornell három karakteres elemből áll: a vonósok és oboák ünnepélyesen pontozott, felelgető menyegzői menetritmusából, emelkedő tizenhatod-szinkópákból és lendületes hegedűfutamokból. Erre a gazdag zenekari szőnyegre helyezi Bach a szoprán (és az őt erősítő kürt) hosszú hangértékű, diadalmas cantus firmusát (Nicolai 1. versszakát), miközben az alt, tenor és basszus élénk, beszédszerű imitációkkal festi alá a „Wach auf!” (Ébredj!) és „Wo, wo?” (Hol?) kiáltásokat, a középrész „Alleluja” szakaszában pedig csillogó négy szólamú kórusfúga bontakozik ki.',
+        'A barokk korálfantázia egyik csúcspontja (Alfred Dürr, 2005). A 3/4-es zenekari ritornell három karakteres elemből áll: a vonósok és oboák ünnepélyesen pontozott, felelgető menyegzői menetritmusából, emelkedő tizenhatod-szinkópákból és lendületes hegedűfutamokból. Erre a gazdag zenekari szőnyegre helyezi Bach a szoprán (és az őt erősítő kürt) hosszú hangértékű, diadalmas cantus firmusát (Nicolai 1. versszakát), miközben az alt, tenor és basszus élénk, beszédszerű imitációkkal festi alá a „Wach auf!” (Ébredj!) és „Wo, wo?” (Hol?) kiáltásokat, a középrész „Alleluja” szakaszában pedig csillogó négyszólamú kórusfúga bontakozik ki.',
       laymanGuide:
         'Az első pillanattól érzed az ünnepélyes éjszakai menetelést: a vonósok és oboák pattogó, pontozott ritmusa közeledő fáklyás menetet idéz. A szoprán szólam felette lassan, fenségesen énekli a régi korál sorait, míg a többi énekszólam izgatottan kiáltja alatta: „Ébredjetek! Hol van a vőlegény?”, majd a közepén egy vidám, ujjongó „Alleluja” fúga ragyog fel!',
       listeningFocus: [
@@ -156,7 +156,7 @@ export const BACH_BWV140: MusicalWork = {
       keySignature: 'Esz-dúr',
       measureRange: 'BWV 140, Nr. 7 (4/4)',
       musicologicalAnalysis:
-        'A tökéletes hét tételes ívet Philipp Nicolai koráljának 3. versszaka („Gloria sei dir gesungen” - Dicsőség zengjen neked) pecsételi le egyszerű, mégis fenséges négyszólamú Esz-dúr harmóniákkal (Christoph Wolff, 2000). Bach egyetlen zseniális hangszerelési ecsetvonással emeli égbe a zárókórust: a kürt, oboák és vonósok mellett a violino piccolo egy egész oktávval a szoprán fölött ragyogja be a koráldallamot, megidézve a „mennyei gyöngykapuk” fényét.',
+        'A tökéletes héttételes ívet Philipp Nicolai koráljának 3. versszaka („Gloria sei dir gesungen” - Dicsőség zengjen neked) pecsételi le egyszerű, mégis fenséges négyszólamú Esz-dúr harmóniákkal (Christoph Wolff, 2000). Bach egyetlen zseniális hangszerelési ecsetvonással emeli égbe a zárókórust: a kürt, oboák és vonósok mellett a violino piccolo egy egész oktávval a szoprán fölött ragyogja be a koráldallamot, megidézve a „mennyei gyöngykapuk” fényét.',
       laymanGuide:
         'Harmadszor és utoljára is visszatér a nagy koráldallam, ezúttal a teljes kórus és zenekar tiszta, ünnepélyes közös énekeként! Hallgasd meg a legmagasabb regiszterben csillogó kishegedűt, amely egy oktávval a szopránok fölött aranyozza be a befejezést!',
       listeningFocus: [

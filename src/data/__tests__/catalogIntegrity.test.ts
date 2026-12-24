@@ -947,7 +947,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(nodeIds.has(key)).toBe(true);
     }
 
-    // Verify every work has Wikipedia links, and all 18 public-domain works have IMSLP links
+    // Verify every work has Wikipedia links, and all 24 public-domain works have IMSLP links
     // Permanent EU-copyright IMSLP guard: ZERO IMSLP for Dubrovay, Stravinsky, Vaughan Williams, Max Richter, and Kodály (d. 1967, EU copyright until 2038!)
     const copyrightProtectedWorkIds = new Set([
       'dubrovay-fellini',
@@ -971,7 +971,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    // Verify all 22 composers have verified HU Wikipedia URLs
+    // Verify all 24 composers have verified HU Wikipedia URLs
     for (const composer of COMPOSERS) {
       expect(composer.wikipediaHuUrl).toMatch(
         /^https:\/\/hu\.wikipedia\.org\/wiki\//,

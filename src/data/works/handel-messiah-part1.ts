@@ -119,7 +119,7 @@ export const HANDEL_MESSIAH_PART1: MusicalWork = {
       keySignature: 'g-moll',
       measureRange: 'HWV 56, Nr. 7 (Allegro)',
       musicologicalAnalysis:
-        'A „But who may abide” tűzpróbájára közvetlenül válaszol az „And He shall purify” g-moll kórusa, amelyet Händel egyik saját 1741-es olasz kamarakettőséből („L\'occaso ha nell\'aurora”) alakított át a barokk paródiaeljárás mestereként (Donald Burrows, 1991). A rendkívül fürge, csillogó tizenhatod-melizmák („purify”) a nemesfém megtisztulásának csillogását idézik meg, miközben a négy szólam szellős imitációkból hatalmas homofon akkordtömbökbe („that they may offer unto the Lord”) tömörül.',
+        'A „But who may abide” tűzpróbájára közvetlenül válaszol az „And He shall purify” g-moll kórusa, amelyet Händel saját 1741-es „Quel fior che all\'alba ride” (HWV 192, „L\'occaso ha nell\'aurora” szakasz) olasz kamarakettőséből alakított át a barokk paródiaeljárás mestereként (Donald Burrows, 1991). A rendkívül fürge, csillogó tizenhatod-melizmák („purify”) a nemesfém megtisztulásának csillogását idézik meg, miközben a négy szólam szellős imitációkból hatalmas homofon akkordtömbökbe („that they may offer unto the Lord”) tömörül.',
       laymanGuide:
         'Mintha az előző tétel tüze után kristálytiszta, csillogó aranyat mosnának át a szólamok! A kórus gyors, gyöngyöző díszítésekkel kergeti egymást a „purify” (megtisztít) szónál, majd időről időre együtt, teljes erővel zengik ki az igazságosság üzenetét.',
       listeningFocus: [
@@ -181,7 +181,7 @@ export const HANDEL_MESSIAH_PART1: MusicalWork = {
       order: 8,
       title: 'VIII. For unto us a Child is born (Karácsonyi nagykórus)',
       structuralFunction:
-        'A I. rész monumentális G-dúr kórushídja: kamarakettős-paródiából felépített négyszeres akklamációs csúcspont',
+        'Az I. rész monumentális G-dúr kórushídja: kamarakettős-paródiából felépített négyszeres akklamációs csúcspont',
       keySignature: 'G-dúr',
       measureRange: 'HWV 56, Nr. 12 (Andante allegro)',
       musicologicalAnalysis:

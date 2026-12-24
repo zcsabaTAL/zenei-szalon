@@ -928,7 +928,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
     interpretiveCrux:
       'A mű fő előadástörténeti kihívása a kései barokk ellenpont és az 1750-es évek új, érzékeny (Empfindsamkeit) retorikájának egyensúlya: az accompagnato recitativók finom szövegfestését és a béke-duett intimitását úgy kell kibontani, hogy a XII. tétel elsőként megszólaló trombitái valódi katartikus kitörésként hassanak.',
     laymanTakeaway:
-      'Ezt a gyönyörű, 1759-ben háború idején írt karácsonyi kantátát két évszázadra szinte teljesen elfelejtették a könyvtárak polcain! Csak a 20. század végén, Ludger Rémy zenetudósi és karmesteri munkájával (1998) fedezte fel újra a világ Telemann békét kérő pásztorzenekét.',
+      'Ezt a gyönyörű, 1759-ben háború idején írt karácsonyi kantátát két évszázadra szinte teljesen elfelejtették a könyvtárak polcain! Csak a 20. század végén, Ludger Rémy zenetudósi és karmesteri munkájával (1998) fedezte fel újra a világ Telemann békét kérő pásztorzenéjét.',
     citationIds: ['zohn-2008', 'harnoncourt-1989'],
   },
 
@@ -976,7 +976,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
         yearOrEra: '1731. nov. 25.',
         label: 'Lipcsei ősbemutató (Szentháromság utáni 27. vasárnap)',
         detail:
-          'A naptár ritkasága miatt csak nagy ritkán fordult elő 27. vasárnap Szentháromság után: Bach kifejezetten erre a különleges napra írta meg a hét tételes korálkantátát, amelyből az eredeti előadói szólamok maradtak fenn.',
+          'A naptár ritkasága miatt csak nagy ritkán fordult elő 27. vasárnap Szentháromság után: Bach kifejezetten erre a különleges napra írta meg a héttételes korálkantátát, amelyből az eredeti előadói szólamok maradtak fenn.',
       },
       {
         yearOrEra: '1748 körül',

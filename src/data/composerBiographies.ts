@@ -1932,7 +1932,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         place: 'Lipcse, Sorau és Eisenach',
         title: 'A Collegium Musicum alapítása és barátság Bachhal',
         detail:
-          'Lipcsében megalapította a diákkoncertek Collegium Musicumát, majd Eisenachban udvari koncertmesterként szoros barátságot kötött J. S. Bachhal és megismerte a lengyel-morva népzenét.',
+          'Lipcsében megalapította a diákkoncertek Collegium Musicumát, Sorau (Żary) és Pless (Felső-Szilézia) udvarában (1705 - 1708) megismerte a lengyel-morva népzenét, majd Eisenachban udvari koncertmesterként szoros barátságot kötött J. S. Bachhal.',
       },
       {
         period: '1712 - 1721',
@@ -3232,9 +3232,9 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     portrait: {
       fileName: 'jos-van-veldhoven.jpg',
       altText: 'Jos van Veldhoven holland karmester portréfotója',
-      caption: 'Jos van Veldhoven portréfotója (Wikimedia Commons)',
-      creator: 'Wikimedia Commons',
-      license: 'CC BY-SA 4.0',
+      caption: 'Jos van Veldhoven portréfotója (2008, Petra de Boevere)',
+      creator: 'Petra de Boevere (Flickr / Wikimedia Commons)',
+      license: 'CC BY 2.0',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Jos_van_Veldhoven_ontvangt_Gouden_Speld.jpg',
       objectPosition: 'center 22%',
@@ -3254,9 +3254,9 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     portrait: {
       fileName: 'emmanuelle-haim.jpg',
       altText: 'Emmanuelle Haïm francia csembalista és karmester portréfotója',
-      caption: 'Emmanuelle Haïm portréfotója (Wikimedia Commons)',
-      creator: 'Wikimedia Commons',
-      license: 'CC BY-SA 3.0',
+      caption: 'Emmanuelle Haïm portréfotója (Misteria Paschalia, Mrug)',
+      creator: 'Mrug (Wikimedia Commons)',
+      license: 'CC BY-SA 4.0',
       commonsUrl: 'https://commons.wikimedia.org/wiki/File:Emmanuelle_Haim.jpg',
       objectPosition: 'center 22%',
     },
@@ -3279,7 +3279,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     careerHighlights: [
       '1985-ben született Liszt Ferenc- és Junior Prima-díjas magyar szoprán, aki a budapesti Liszt Ferenc Zeneművészeti Egyetemen Pászthy Júlia növendékeként, majd a firenzei konzervatóriumban szerzett diplomát.',
       'A 2011-es innsbrucki Cesti Barokk Énekverseny győzteseként a nemzetközi régizenei színpadok egyik legünnepeltebb csillaga (Philippe Jaroussky, William Christie, Emmanuelle Haïm és Fischer Ádám állandó partnere).',
-      'Bach D-dúr Magnificatjának (BWV 243) Emmanuelle Haïm és a Le Concert d\'Astrée élő előadásában kristálytiszta, ezüstös barokk szopránjával képviseli a magyar zeneakadémiai énekiskolát.',
+      'Bach D-dúr Magnificatjának (BWV 243) Emmanuelle Haïm, a hr-Sinfonieorchester és a Chœur du Concert d\'Astrée élő előadásában kristálytiszta, ezüstös barokk szopránjával képviseli a magyar zeneakadémiai énekiskolát.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Em%C5%91ke_Bar%C3%A1th',
     wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Bar%C3%A1th_Em%C5%91ke',

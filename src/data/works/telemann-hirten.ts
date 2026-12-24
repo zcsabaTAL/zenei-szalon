@@ -97,7 +97,7 @@ export const TELEMANN_HIRTEN: MusicalWork = {
       laymanGuide:
         'Újabb rövid, sugárzó karácsonyi korál zárja le az első nagy képet: a kórus a „pengetett húrok és cimbalmok” dicséretére hívja a hallgatót egy régi, ragyogó evangélikus dallamon.',
       listeningFocus: [
-        'A kórus tiszta, fényes négy szólamú akkordvezetése',
+        'A kórus tiszta, fényes négyszólamú akkordvezetése',
         'A sorvégi nyugodt megállások ünnepi arányai',
       ],
       relatedConceptIds: ['node-oratorio-parody-chorale'],
