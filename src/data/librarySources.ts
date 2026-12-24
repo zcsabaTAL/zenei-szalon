@@ -456,6 +456,11 @@ export const CITATION_SOURCE_LINKS: Readonly<
       url: 'https://www.mtosmt.org/issues/mto.21.27.1/mto.21.27.1.beavers.php',
       kind: 'archive',
     },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.27.1.2',
+      kind: 'doi',
+    },
   ],
   'rector-2021': [
     {

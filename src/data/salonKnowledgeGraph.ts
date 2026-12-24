@@ -1043,14 +1043,14 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
   },
   {
     id: 'peach-2015',
-    author: 'Katarina Larissa Peach',
-    year: 2015,
+    author: 'Katharina Larissa Paech',
+    year: 2010,
     title:
       'Pachelbels d-Moll-Ciacona als strukturelles Vorbild für eine Aemulatio: zur Form der Passacaglia in c-Moll von J. S. Bach',
     publisher: 'De Musica Disserenda (DOAJ, nyílt hozzáférés)',
     city: 'Ljubljana',
     formattedCitation:
-      'Katarina Larissa Peach (2015): Pachelbels d-Moll-Ciacona als strukturelles Vorbild für eine Aemulatio: zur Form der Passacaglia in c-Moll von J. S. Bach. De Musica Disserenda (DOAJ, nyílt hozzáférés).',
+      'Katharina Larissa Paech (2010): Pachelbels d-Moll-Ciacona als strukturelles Vorbild für eine Aemulatio: zur Form der Passacaglia in c-Moll von J. S. Bach. De Musica Disserenda (DOAJ, nyílt hozzáférés).',
     relevanceSummary:
       'Komparatív formatani elemzés Johann Pachelbel d-moll ciaconája és J. S. Bach c-moll passacagliája (BWV 582) szerkezeti viszonyáról: a barokk aemulatio (alkotó versengés) fogalmán keresztül vizsgálja az ostinato-variációk csoportosítását, a regiszteríveket, valamint a passacaglia és a chaconne hagyományainak találkozását.',
     laymanSummary:
@@ -1091,7 +1091,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'William E. Caplin (2010): Beethoven\'s "Tempest" Exposition: A Response to Janet Schmalfeldt. Music Theory Online (MTO, nyílt hozzáférés).',
     relevanceSummary:
-      'A modern klasszikus formatan (formai funkciók elmélete) egyik meghatározó vitacikke Beethoven szonáta-expozícióinak és lassú bevezetéseinek folyamatjellegű átalakulásáról („becoming”), amely árnyalt elemzési szempontokat ad a VII. szimfónia monumentális Poco sostenuto bevezetése és a Vivace főtéma összekapcsolásához is.',
+      'A modern klasszikus formatan (formai funkciók elmélete) egyik meghatározó vitacikke, amely Beethoven „Vihar” zongoraszonátája (op. 31 Nr. 2) expozícióján keresztül vizsgálja a formai funkciók folyamatjellegű átalakulását („becoming”), árnyalt elemzési szempontokat adva a VII. szimfónia monumentális Poco sostenuto bevezetése és a Vivace főtéma összekapcsolásához is.',
     laymanSummary:
       'Ebben a neten teljesen ingyen elolvasható cikkben bepillanthatsz a klasszikus szonátaformáról szóló egyik leghíresebb zenetudományi vitába, és könnyebben megértheted, hogyan alakul át Beethoven zenéjében a lassú bevezetés lendületes főtémává.',
     relatedWorkIds: ['beethoven-sym7'],
@@ -1148,9 +1148,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Matthew L. BaileyShea (2012): Musical Forces and Interpretation: Some Thoughts on a Measure in Mahler. Music Theory Online (MTO, nyílt hozzáférés).',
     relevanceSummary:
-      'A zenei erőtér-metaforák (gravitáció, tehetetlenség, mágnesesség) és az előadói interpretáció kapcsolatát elemzi Gustav Mahler szimfonikus nyelvében, rámutatva, hogyan dönthet egyetlen ütem agogikája, szólamvezetési feszültsége és karmesteri tempóválasztása egy teljes tétel drámai karakteréről.',
+      'Steve Larson zenei erőtér-elméletét (gravitáció, tehetetlenség, mágnesesség) és a zenei cselekvőképesség (agency) kérdését vizsgálja Gustav Mahler Kindertotenlieder dalciklusának nyitódalában (Nun will die Sonn\' so hell aufgeh\'n), olyan finom interpretációs és szólamvezetési szemüveget kínálva, amely az V. szimfónia (köztük az Adagietto) feszültségíveinek hallgatását is elmélyíti.',
     laymanSummary:
-      'Ez az online szabadon olvasható tanulmány megmutatja neked, miért tud egyetlen Mahler-ütemben is világokat megmozgató feszültség sűrűsödni, és hogyan befolyásolja a karmester tempó- és hangszínkezelése az V. szimfónia érzelmi ívét.',
+      'Ez az online szabadon olvasható tanulmány Mahler egyik leghíresebb dalciklusának (Kindertotenlieder) kulcsütemein keresztül mutatja meg, hogyan hat a zenében a „gravitáció” és a belső vonzás: ezt a hallgatási szemüveget az V. szimfónia nagy érzelmi íveinél is rögtön alkalmazhatod.',
     relatedWorkIds: ['mahler-sym5'],
     relatedConceptIds: [
       'node-late-romantic-polyphony-adagietto',
@@ -1167,7 +1167,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Gretchen G. Horlacher (2001): Bartók\'s "Change of Time": Coming Unfixed. Music Theory Online (MTO, nyílt hozzáférés).',
     relevanceSummary:
-      'Metrikus-ritmikai elemzés Bartók Béla váltakozó ütemmutatójú szerkesztésmódjáról: azt vizsgálja, hogyan lazul fel a kötött periodikus lüktetés („coming unfixed”) motivikus ismétlések és eltolt hangsúlyok révén, közvetlen analitikai párhuzamot kínálva az Sz. 106 II. és IV. tételének poliritmikus építkezéséhez és a mű hídformai arányaihoz.',
+      'Metrikus-ritmikai elemzés Bartók Béla Mikrokozmosz 126. darabján (Időmérték-váltás / Change of Time) keresztül a váltakozó ütemmutatójú szerkesztésmódról: azt vizsgálja, hogyan lazul fel a kötött periodikus lüktetés („coming unfixed”) motivikus ismétlések és eltolt hangsúlyok révén, közvetlen analitikai párhuzamot kínálva az Sz. 106 II. és IV. tételének poliritmikus építkezéséhez is.',
     laymanSummary:
       'A neten teljes terjedelmében ingyenesen elolvasható cikkben megnézheted, hogyan szabadítja ki Bartók a ritmust a megszokott ütemhatárok ketrecéből, ami a Zene húros hangszerekre, ütőkre és celestára táncos tételeiben is azonnal magával ragad.',
     relatedWorkIds: ['bartok-sz106'],
@@ -1183,7 +1183,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Nicholas Baragwanath (2008): Analytical Approaches to Melody in Selected Arias by Puccini. Music Theory Online (MTO, nyílt hozzáférés).',
     relevanceSummary:
-      'A 19. századi itáliai konzervatóriumi hagyomány (solfeggio, lírai dallamprototípusok) és a modern lineáris-harmóniai elemzés szemszögéből vizsgálja Giacomo Puccini operáriáinak dallamépítését, feltárva a kromatikus feszültségpontok és a verista lélektani deklamáció összjátékát, amely a Tosca „E lucevan le stelle” áriájában is megrendítő erővel érvényesül.',
+      'A 19. századi itáliai konzervatóriumi hagyomány (solfeggio, lírai dallamprototípusok) és a modern lineáris-harmóniai elemzés szemszögéből vizsgálja Giacomo Puccini operaáriáinak dallamépítését, feltárva a kromatikus feszültségpontok és a verista lélektani deklamáció összjátékát, amely a Tosca „E lucevan le stelle” áriájában is megrendítő erővel érvényesül.',
     laymanSummary:
       'Ebből a teljesen ingyenesen olvasható online tanulmányból kiderül számodra, mi a titka Puccini szívszorító dallamainak: hogyan ötvözi a régi olasz énekiskola fortélyait a Tosca nyers, drámai érzelmeivel.',
     relatedWorkIds: ['puccini-tosca'],
@@ -1197,11 +1197,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     author: 'Grabócz Márta',
     year: 2006,
     title:
-      'Entre avant-garde et trans-avant-garde: Sur quelques oeuvres de László Dubrovay des années 1980',
+      'Entre avant-garde et trans-avant-garde: Sur quelques œuvres de László Dubrovay des années 1980',
     publisher: 'Muzikologija (DOAJ / doiSerbia, nyílt hozzáférés)',
     city: 'Belgrád',
     formattedCitation:
-      'Grabócz Márta (2006): Entre avant-garde et trans-avant-garde: Sur quelques oeuvres de László Dubrovay des années 1980. Muzikologija (DOAJ / doiSerbia, nyílt hozzáférés).',
+      'Grabócz Márta (2006): Entre avant-garde et trans-avant-garde: Sur quelques œuvres de László Dubrovay des années 1980. Muzikologija (DOAJ / doiSerbia, nyílt hozzáférés).',
     relevanceSummary:
       'Grabócz Márta francia nyelvű tanulmánya Dubrovay László 1980-as évekbeli alkotói fordulatát elemzi az avantgárd és a transz-avantgárd határmezsgyéjén, bemutatva, hogyan kapcsolódik össze a felhangalapú hangszínkutatás és a zenekari-hangszeres rétegzés a magyar zeneakadémiai hagyomány kifejező erejével.',
     laymanSummary:
