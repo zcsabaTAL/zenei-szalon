@@ -2,16 +2,22 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookMarked,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Compass,
   ExternalLink,
   FileMusic,
   Globe,
   Headphones,
   Info,
+  KeyRound,
   Landmark,
   Library,
   Network,
   Play,
   Search,
+  SlidersHorizontal,
+  Unlock,
   User,
   Video,
   X,
@@ -19,9 +25,11 @@ import {
 import {
   IMSLP_SCORE_ITEMS,
   JOURNAL_LIBRARY_ITEMS,
+  LIBRARY_SHELF_LABELS,
   LIBRARY_SOURCES,
   MEK_LIBRARY_ITEMS,
   MONOGRAPH_LIBRARY_ITEMS,
+  PORTAL_LIBRARY_ITEMS,
   VIDEO_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   type LibraryShelfId,
@@ -38,6 +46,7 @@ import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { useSalonState } from '../../state/SalonStateContext';
 import { buildYoutubeEmbedUrl } from '../../utils/youtubeLinks';
 import { ShareLinkButton } from '../common/ShareLinkButton';
+import '../../styles/v26-portals.css';
 
 interface ShelfFilterDef {
   readonly id: LibraryShelfId;
@@ -81,6 +90,11 @@ const SHELF_FILTERS: readonly ShelfFilterDef[] = [
     label: 'Videótár és archívum',
     count: VIDEO_LIBRARY_ITEMS.length,
   },
+  {
+    id: 'portals',
+    label: 'Adatbázisok és szakportálok',
+    count: PORTAL_LIBRARY_ITEMS.length,
+  },
 ];
 
 const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
@@ -101,6 +115,8 @@ function renderShelfIcon(shelfId: LibraryShelfId) {
       return <Landmark size={16} aria-hidden="true" />;
     case 'videos':
       return <Video size={16} aria-hidden="true" />;
+    case 'portals':
+      return <Compass size={16} aria-hidden="true" />;
   }
 }
 
@@ -122,6 +138,7 @@ export function LibraryView() {
   const [activeVideoEmbedId, setActiveVideoEmbedId] = useState<string | null>(
     null,
   );
+  const [isSearchExpanded, setIsSearchExpanded] = useState(true);
   const previousFocusIdRef = useRef<string | null>(libraryFocusId);
   const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
 
@@ -216,8 +233,9 @@ export function LibraryView() {
             Szakfolyóirat-cikkek DOI-hivatkozásai, kanonikus monográfiák, angol
             és magyar Wikipédia-szócikkek, szabadon hozzáférhető IMSLP
             partitúrák, a Magyar Elektronikus Könyvtár (MEK OSZK) forrásai,
-            valamint archív interjúk és dokumentumfilmek egyetlen rendezett
-            polcon.
+            archív interjúk és dokumentumfilmek, valamint 12 nemzetközi és
+            magyar nyílt hozzáférésű zenetudományi adatbázis és szakportál egy
+            helyen.
           </p>
         </div>
 
@@ -243,78 +261,66 @@ export function LibraryView() {
         )}
       </header>
 
-      <p
-        data-testid="library-source-notice"
-        className="knowledge-usage-cue"
-      >
-        <Info
-          size={18}
-          aria-hidden="true"
-          className="knowledge-usage-cue__icon"
-        />
-        <span>
-          Az előfizetéses szakfolyóirat-cikkekhez a hivatalos kiadói/DOI vagy
-          archívumi linket adjuk meg a Szalon saját, részletes magyar elemzésével
-          együtt; a Wikipédia-szócikkek és az IMSLP közkincs partitúrák,
-          valamint a MEK OSZK (Országos Széchényi Könyvtár) magyar lexikon- és
-          kézikönyv-forrásai közvetlenül, szabadon olvashatók.
-        </span>
-      </p>
+      {state.showGuidanceTips && (
+        <p
+          data-testid="library-source-notice"
+          className="knowledge-usage-cue"
+        >
+          <Info
+            size={18}
+            aria-hidden="true"
+            className="knowledge-usage-cue__icon"
+          />
+          <span>
+            Az előfizetéses szakfolyóirat-cikkekhez a hivatalos kiadói/DOI vagy
+            archívumi linket adjuk meg a Szalon saját, részletes magyar
+            elemzésével együtt; a Wikipédia-szócikkek és az IMSLP közkincs
+            partitúrák, a MEK OSZK (Országos Széchényi Könyvtár) forrásai,
+            valamint az Adatbázisok és szakportálok polc nemzetközi és magyar
+            gyűjteményei közvetlenül megnyithatók (a FSZEK bizonyos távoli
+            adatbázisai érvényes könyvtári olvasójeggyel érhetők el).
+          </span>
+        </p>
+      )}
 
       <div className="library-controls-card">
-        <div
-          className="knowledge-subfilter-bar"
-          role="group"
-          aria-label="Könyvtári polcok szűrése"
-        >
-          {SHELF_FILTERS.map((shelf) => {
-            const isActive = libraryShelf === shelf.id;
-            return (
-              <button
-                key={shelf.id}
-                type="button"
-                data-testid={`library-shelf-filter-${shelf.id}`}
-                className={`knowledge-subfilter-btn library-shelf-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
-                aria-pressed={isActive}
-                onClick={() => setLibraryShelf(shelf.id)}
-              >
-                {renderShelfIcon(shelf.id)}
-                <span>
-                  {shelf.label} ({shelf.count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <div className="library-controls-bar">
+          <div className="library-controls-bar__left">
+            <button
+              type="button"
+              data-testid="library-search-collapse-btn"
+              className="library-search-collapse-btn"
+              aria-expanded={isSearchExpanded}
+              aria-controls="library-controls-panel"
+              onClick={() => setIsSearchExpanded((prev) => !prev)}
+            >
+              <SlidersHorizontal size={16} aria-hidden="true" />
+              <span>
+                {isSearchExpanded
+                  ? 'Kereső és polcok elrejtése'
+                  : 'Kereső és polcok megnyitása'}
+              </span>
+              {isSearchExpanded ? (
+                <ChevronUp size={16} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={16} aria-hidden="true" />
+              )}
+            </button>
 
-        <div className="library-search-row">
-          <div className="library-search-input-wrap">
-            <Search
-              size={18}
-              aria-hidden="true"
-              className="library-search-input-wrap__icon"
-            />
-            <input
-              type="text"
-              data-testid="library-search-input"
-              className="salon-input library-search-input-wrap__input"
-              aria-label="Keresés a Könyvtár forrásai között"
-              placeholder="Szűrés szerzőre, címre, DOI-ra, témára (pl. Merrick, celesta, passacaglia, IMSLP)..."
-              value={libraryQuery}
-              onChange={(event) => setLibraryQuery(event.target.value)}
-            />
-            {libraryQuery.length > 0 && (
-              <button
-                type="button"
-                data-testid="library-search-clear-btn"
-                className="library-search-clear-btn"
-                aria-label="Könyvtári szűrő törlése"
-                onClick={() => setLibraryQuery('')}
-              >
-                <X size={16} aria-hidden="true" />
-              </button>
+            {!isSearchExpanded && (
+              <div className="library-controls-collapsed-summary">
+                <span className="library-controls-collapsed-pill">
+                  {LIBRARY_SHELF_LABELS[libraryShelf]}
+                </span>
+                {trimmedQuery.length > 0 && (
+                  <span className="library-controls-collapsed-pill">
+                    Szűrő: „{trimmedQuery}”
+                  </span>
+                )}
+              </div>
             )}
           </div>
+
           <div className="library-search-row__meta">
             <p
               data-testid="library-results-count"
@@ -330,6 +336,65 @@ export function LibraryView() {
             />
           </div>
         </div>
+
+        {isSearchExpanded && (
+          <div id="library-controls-panel" className="library-controls-body">
+            <div
+              className="knowledge-subfilter-bar"
+              role="group"
+              aria-label="Könyvtári polcok szűrése"
+            >
+              {SHELF_FILTERS.map((shelf) => {
+                const isActive = libraryShelf === shelf.id;
+                return (
+                  <button
+                    key={shelf.id}
+                    type="button"
+                    data-testid={`library-shelf-filter-${shelf.id}`}
+                    className={`knowledge-subfilter-btn library-shelf-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
+                    aria-pressed={isActive}
+                    onClick={() => setLibraryShelf(shelf.id)}
+                  >
+                    {renderShelfIcon(shelf.id)}
+                    <span>
+                      {shelf.label} ({shelf.count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="library-search-row">
+              <div className="library-search-input-wrap">
+                <Search
+                  size={18}
+                  aria-hidden="true"
+                  className="library-search-input-wrap__icon"
+                />
+                <input
+                  type="text"
+                  data-testid="library-search-input"
+                  className="salon-input library-search-input-wrap__input"
+                  aria-label="Keresés a Könyvtár forrásai között"
+                  placeholder="Szűrés szerzőre, címre, DOI-ra, portálra (pl. Merrick, DOAJ, OSZK, IMSLP)..."
+                  value={libraryQuery}
+                  onChange={(event) => setLibraryQuery(event.target.value)}
+                />
+                {libraryQuery.length > 0 && (
+                  <button
+                    type="button"
+                    data-testid="library-search-clear-btn"
+                    className="library-search-clear-btn"
+                    aria-label="Könyvtári szűrő törlése"
+                    onClick={() => setLibraryQuery('')}
+                  >
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {filteredItems.length === 0 ? (
@@ -382,6 +447,12 @@ export function LibraryView() {
             const relatedPerformer = item.relatedPerformerId
               ? getPerformerById(item.relatedPerformerId)
               : undefined;
+            const isPortalCard = item.shelf === 'portals';
+            const hasInternalJumps =
+              relatedComposers.length > 0 ||
+              Boolean(relatedPerformer) ||
+              item.relatedWorkIds.length > 0 ||
+              item.relatedConceptIds.length > 0;
 
             return (
               <article
@@ -390,7 +461,7 @@ export function LibraryView() {
                 data-library-id={item.id}
                 data-shelf={item.shelf}
                 data-active={String(isFocused)}
-                className={`knowledge-lit-card library-card${isFocused ? ' knowledge-lit-card--active' : ''}`}
+                className={`knowledge-lit-card library-card${isPortalCard ? ' library-card--portal' : ''}${isFocused ? ' knowledge-lit-card--active' : ''}`}
               >
                 <header className="knowledge-lit-card__header">
                   <div className="knowledge-lit-card__top-row">
@@ -398,6 +469,29 @@ export function LibraryView() {
                       <span className="salon-badge salon-badge--era">
                         {item.categoryBadge}
                       </span>
+                      {isPortalCard && (
+                        <span
+                          data-testid="portal-access-badge"
+                          data-access={item.portalAccess ?? 'open-access'}
+                          className={`library-portal-access-badge ${
+                            item.portalAccess === 'library-card'
+                              ? 'library-portal-access-badge--card'
+                              : 'library-portal-access-badge--open'
+                          }`}
+                        >
+                          {item.portalAccess === 'library-card' ? (
+                            <>
+                              <KeyRound size={13} aria-hidden="true" />
+                              <span>Részben olvasójeggyel</span>
+                            </>
+                          ) : (
+                            <>
+                              <Unlock size={13} aria-hidden="true" />
+                              <span>Nyílt hozzáférés</span>
+                            </>
+                          )}
+                        </span>
+                      )}
                       {item.yearLabel && (
                         <span className="salon-badge salon-badge--genre tabular-nums">
                           {item.yearLabel}
@@ -521,94 +615,96 @@ export function LibraryView() {
                   ))}
                 </div>
 
-                <div className="knowledge-lit-card__links">
-                  <span className="knowledge-layer-label">
-                    Ugrás a Szalonban
-                  </span>
-                  <div className="knowledge-chip-group">
-                    {relatedComposers.map((relatedComposer) => (
-                      <button
-                        key={relatedComposer.id}
-                        type="button"
-                        data-testid="library-composer-jump-btn"
-                        data-composer-id={relatedComposer.id}
-                        className="knowledge-chip-btn"
-                        onClick={() =>
-                          openKnowledgeGraph({
-                            pillarTab: 'composers',
-                            entityId: relatedComposer.id,
-                          })
-                        }
-                      >
-                        <User size={14} aria-hidden="true" />
-                        <span>{relatedComposer.shortName}</span>
-                      </button>
-                    ))}
-
-                    {relatedPerformer && (
-                      <button
-                        type="button"
-                        data-testid="library-performer-jump-btn"
-                        data-performer-id={relatedPerformer.id}
-                        className="knowledge-chip-btn"
-                        onClick={() =>
-                          openKnowledgeGraph({
-                            pillarTab: 'performers',
-                            entityId: relatedPerformer.id,
-                          })
-                        }
-                      >
-                        <User size={14} aria-hidden="true" />
-                        <span>{relatedPerformer.name}</span>
-                      </button>
-                    )}
-
-                    {item.relatedWorkIds.map((workId) => {
-                      const work = getWorkById(workId);
-                      if (!work) {
-                        return null;
-                      }
-                      return (
+                {hasInternalJumps && (
+                  <div className="knowledge-lit-card__links">
+                    <span className="knowledge-layer-label">
+                      Ugrás a Szalonban
+                    </span>
+                    <div className="knowledge-chip-group">
+                      {relatedComposers.map((relatedComposer) => (
                         <button
-                          key={work.id}
+                          key={relatedComposer.id}
                           type="button"
-                          data-testid="library-work-jump-btn"
-                          data-work-id={work.id}
-                          className="knowledge-chip-btn knowledge-chip-btn--work"
-                          onClick={() => openWorkInPlayer(work.id)}
-                        >
-                          <Headphones size={14} aria-hidden="true" />
-                          <span>{work.shortTitle}</span>
-                        </button>
-                      );
-                    })}
-
-                    {item.relatedConceptIds.slice(0, 3).map((conceptId) => {
-                      const concept = NODE_BY_ID.get(conceptId);
-                      if (!concept) {
-                        return null;
-                      }
-                      return (
-                        <button
-                          key={concept.id}
-                          type="button"
-                          data-testid="library-concept-jump-btn"
-                          data-concept-id={concept.id}
+                          data-testid="library-composer-jump-btn"
+                          data-composer-id={relatedComposer.id}
                           className="knowledge-chip-btn"
                           onClick={() =>
                             openKnowledgeGraph({
-                              pillarTab: 'concepts',
-                              entityId: concept.id,
+                              pillarTab: 'composers',
+                              entityId: relatedComposer.id,
                             })
                           }
                         >
-                          <Network size={14} aria-hidden="true" />
-                          <span>{concept.title}</span>
+                          <User size={14} aria-hidden="true" />
+                          <span>{relatedComposer.shortName}</span>
                         </button>
-                      );
-                    })}
+                      ))}
+
+                      {relatedPerformer && (
+                        <button
+                          type="button"
+                          data-testid="library-performer-jump-btn"
+                          data-performer-id={relatedPerformer.id}
+                          className="knowledge-chip-btn"
+                          onClick={() =>
+                            openKnowledgeGraph({
+                              pillarTab: 'performers',
+                              entityId: relatedPerformer.id,
+                            })
+                          }
+                        >
+                          <User size={14} aria-hidden="true" />
+                          <span>{relatedPerformer.name}</span>
+                        </button>
+                      )}
+
+                      {item.relatedWorkIds.map((workId) => {
+                        const work = getWorkById(workId);
+                        if (!work) {
+                          return null;
+                        }
+                        return (
+                          <button
+                            key={work.id}
+                            type="button"
+                            data-testid="library-work-jump-btn"
+                            data-work-id={work.id}
+                            className="knowledge-chip-btn knowledge-chip-btn--work"
+                            onClick={() => openWorkInPlayer(work.id)}
+                          >
+                            <Headphones size={14} aria-hidden="true" />
+                            <span>{work.shortTitle}</span>
+                          </button>
+                        );
+                      })}
+
+                      {item.relatedConceptIds.slice(0, 3).map((conceptId) => {
+                        const concept = NODE_BY_ID.get(conceptId);
+                        if (!concept) {
+                          return null;
+                        }
+                        return (
+                          <button
+                            key={concept.id}
+                            type="button"
+                            data-testid="library-concept-jump-btn"
+                            data-concept-id={concept.id}
+                            className="knowledge-chip-btn"
+                            onClick={() =>
+                              openKnowledgeGraph({
+                                pillarTab: 'concepts',
+                                entityId: concept.id,
+                              })
+                            }
+                          >
+                            <Network size={14} aria-hidden="true" />
+                            <span>{concept.title}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
               </article>
             );
           })}

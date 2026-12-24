@@ -9,9 +9,12 @@ export type LibraryShelfId =
   | 'wikipedia'
   | 'scores'
   | 'mek'
-  | 'videos';
+  | 'videos'
+  | 'portals';
 
 export type LibraryItemShelf = Exclude<LibraryShelfId, 'all'>;
+
+export type LibraryPortalAccessLevel = 'open-access' | 'library-card';
 
 export type LibraryExternalLinkKind =
   | 'doi'
@@ -22,7 +25,8 @@ export type LibraryExternalLinkKind =
   | 'wikipedia-nl'
   | 'imslp'
   | 'mek-oszk'
-  | 'youtube';
+  | 'youtube'
+  | 'portal';
 
 export interface LibraryExternalLink {
   readonly label: string;
@@ -34,6 +38,7 @@ export interface LibrarySourceItem {
   readonly id: string;
   readonly shelf: LibraryItemShelf;
   readonly categoryBadge: string;
+  readonly portalAccess?: LibraryPortalAccessLevel;
   readonly title: string;
   readonly subtitle: string;
   readonly yearLabel?: string;
@@ -58,6 +63,7 @@ export const LIBRARY_SHELF_LABELS: Readonly<Record<LibraryShelfId, string>> = {
   scores: 'IMSLP Partitúrák',
   mek: 'MEK OSZK',
   videos: 'Videótár és archívum',
+  portals: 'Adatbázisok és szakportálok',
 };
 
 const JOURNAL_CITATION_IDS = new Set<string>([
@@ -4633,6 +4639,314 @@ export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
     relatedConceptIds: video.relatedConceptIds,
   }));
 
+export const PORTAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
+  {
+    id: 'portal-doaj',
+    shelf: 'portals',
+    categoryBadge: 'Nemzetközi folyóirat-adatbázis · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'DOAJ (Directory of Open Access Journals)',
+    subtitle: 'Nyílt hozzáférésű tudományos folyóirat-adatbázis · doaj.org',
+    summary:
+      'Lektorált, teljes szöveggel és ingyenesen olvasható tudományos folyóiratok nemzetközi jegyzéke, köztük zenetudományi és előadó-művészeti (pl. Trio), valamint zenepszichológiai, etnomuzikológiai és zeneszociológiai (Music & Science) lapokkal.',
+    laymanSummary:
+      'Ingyenes, nemzetközi tudományos cikk-kereső, ahol előfizetés nélkül olvashatsz komolyzenei, zenepszichológiai és előadó-művészeti tanulmányokat.',
+    externalLinks: [
+      {
+        label: 'DOAJ adatbázis megnyitása',
+        url: 'https://doaj.org/',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-ethnomusicology-folk-research',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'portal-loamj',
+    shelf: 'portals',
+    categoryBadge: 'Zenei folyóirat-jegyzék · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'List of Open-Access Music Journals (LOAMJ - Matthew Franke)',
+    subtitle:
+      'Kereshető zenei folyóirat- és szaklap-jegyzék · matthewfrankemusicology.com',
+    yearLabel: '513 tétel',
+    summary:
+      'Matthew Franke zenetudós kereshető adatbázisa több mint 500 szabadon elérhető zenei kiadvánnyal (2026 júliusában 513 tétel): külön főlistában a lektorált tudományos folyóiratok, kiegészítő listában a kritikák, interjúk, szakmai magazinok és zenetudományi blogok.',
+    laymanSummary:
+      'Több mint ötszáz ingyenesen olvasható zenei újság, tudományos szaklap és zenetudományi blog rendszerezett, kereshető listája.',
+    externalLinks: [
+      {
+        label: 'LOAMJ folyóirat-jegyzék megnyitása',
+        url: 'https://matthewfrankemusicology.com/list-of-open-access-journals/',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-war-of-romantics',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'portal-open-music-theory',
+    shelf: 'portals',
+    categoryBadge: 'Egyetemi tankönyv · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'Open Music Theory (nyílt egyetemi zeneelmélet-tankönyv)',
+    subtitle: 'Interaktív egyetemi zeneelmélet és formatan · 1. és 2. kiadás',
+    summary:
+      'Nyílt forráskódú, egyetemi szintű online zeneelméleti és formatani tankönyv interaktív kottapéldákkal, hanganyagokkal és beágyazott videókkal a harmóniától az ellenponton át a formai elemzésig.',
+    laymanSummary:
+      'Ingyenes online zeneelmélet-tankönyv rengeteg meghallgatható kottapéldával, amely a kottaolvasástól a harmóniáig és a zenei formákig vezet.',
+    externalLinks: [
+      {
+        label: '1. kiadás (GitHub)',
+        url: 'https://openmusictheory.github.io/',
+        kind: 'portal',
+      },
+      {
+        label: '2. kiadás (Pressbooks)',
+        url: 'https://viva.pressbooks.pub/openmusictheory/',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-fugue-architecture',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'portal-openlearn-music-theory',
+    shelf: 'portals',
+    categoryBadge: 'Alapozó kurzus · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'Open University OpenLearn: An introduction to music theory',
+    subtitle: 'Önellenőrző alapozó online tananyag (kb. 8 óra) · open.edu',
+    yearLabel: 'kb. 8 óra',
+    summary:
+      'A brit Open University mintegy 8 órás, ingyenes, önellenőrző kérdésekkel ellátott alapozó zeneelméleti tananyaga kottaolvasáshoz, skálákhoz és ritmikához.',
+    laymanSummary:
+      'Rövid, saját tempóban elvégezhető brit egyetemi alapozó kurzus kvízkérdésekkel, ha szeretnéd biztos alapokra helyezni a kotta- és ritmusolvasást.',
+    externalLinks: [
+      {
+        label: 'OpenLearn kurzus megnyitása',
+        url: 'https://www.open.edu/openlearn/history-the-arts/music/an-introduction-music-theory/content-section-0',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-modal-scales-phrygian-acoustic',
+      'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'portal-open-library-music-theory',
+    shelf: 'portals',
+    categoryBadge: 'Digitális szakkönyvtár · Ingyenes / Kölcsönözhető',
+    portalAccess: 'open-access',
+    title: 'Open Library: Music Theory gyűjtemény',
+    subtitle: 'Internet Archive digitális zenei szakkönyvtár · openlibrary.org',
+    summary:
+      'Több ezer zenetörténeti, esztétikai, ellenpont-, hangszerelés- és elemzéstechnikai szakkönyv gyűjteménye, részben azonnal böngészőben olvasható, részben ingyenes digitális kölcsönzéssel elérhető formában.',
+    laymanSummary:
+      'Óriási ingyenes online könyvespolc több ezer zenetörténeti és zeneelméleti könyvvel, amelyek egy része azonnal, másik része ingyenes kölcsönzéssel olvasható.',
+    externalLinks: [
+      {
+        label: 'Open Library gyűjtemény megnyitása',
+        url: 'https://openlibrary.org/subjects/music_theory',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-fugue-architecture',
+      'node-timbral-blend-stratification',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'portal-uva-music-theory-guide',
+    shelf: 'portals',
+    categoryBadge: 'Egyetemi forrásajánló · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'University of Virginia Library: Free Online Resources (Music Theory)',
+    subtitle:
+      'Tematikus egyetemi zenetudományi kutatási útmutató · guides.lib.virginia.edu',
+    summary:
+      'A University of Virginia könyvtárának tematikus fülekre bontott kutatási útmutatója, amely külön gyűjti a szabad zenetörténeti, szerzői jogi, világzenei, e-folyóiratos és zenetudományi blogos forrásokat.',
+    laymanSummary:
+      'Könyvtárosok által összeválogatott ingyenes linkgyűjtemény zenetörténethez, kottákhoz, világzenéhez és megbízható zenei blogokhoz.',
+    externalLinks: [
+      {
+        label: 'UVA forrásajánló megnyitása',
+        url: 'https://guides.lib.virginia.edu/c.php?g=515223&p=3520589',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-ethnomusicology-folk-research',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'portal-imslp',
+    shelf: 'portals',
+    categoryBadge: 'Nemzetközi kottatár · Közkincs',
+    portalAccess: 'open-access',
+    title: 'IMSLP / Petrucci Music Library (Kottatár és mobilalkalmazás)',
+    subtitle: 'Nemzetközi közkincs partitúra- és hangfelvétel-tár · imslp.org',
+    summary:
+      'A világ legnagyobb ingyenes közkincs partitúra- és hangfelvétel-gyűjteménye (teljes zenekari partitúrákkal, első kiadásokkal és kézirat-fakszimilékkel; az EU-ban a szerző halála után 70 évvel válnak szabadon hozzáférhetővé).',
+    laymanSummary:
+      'A klasszikus zene ingyenes kottatára böngészőben és mobilon is: teljes partitúrák, első kiadások és történelmi kéziratok nyithatók meg rajta.',
+    externalLinks: [
+      {
+        label: 'IMSLP webes kottatár',
+        url: 'https://imslp.org/',
+        kind: 'portal',
+      },
+      {
+        label: 'IMSLP alkalmazás (Google Play)',
+        url: 'https://play.google.com/store/apps/details?id=com.imslp.app&hl=hu',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: ['bach-bwv582', 'beethoven-sym7', 'bach-bwv988'],
+    relatedConceptIds: [
+      'node-goldberg-canon-architecture',
+      'node-passacaglia-ostinato',
+    ],
+  },
+  {
+    id: 'portal-oszk-zenemutar',
+    shelf: 'portals',
+    categoryBadge: 'Magyar nemzeti gyűjtemény · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'OSZK Zeneműtár (Országos Széchényi Könyvtár)',
+    subtitle: 'A magyar nemzeti könyvtár zeneműtári gyűjteménye · oszk.hu',
+    summary:
+      'A magyar nemzeti könyvtár zeneműtári portálja nyomtatott kottákkal, zeneszerzői autográf kéziratokkal, hagyatékokkal és magyar zenetörténeti forrásokkal.',
+    laymanSummary:
+      'Az Országos Széchényi Könyvtár zenei kincstára, ahol hazai kéziratokról, régi kottákról és magyar zeneszerzők hagyatékairól tájékozódhatsz.',
+    externalLinks: [
+      {
+        label: 'OSZK Zeneműtár megnyitása',
+        url: 'https://oszk.hu/zenemuvek',
+        kind: 'portal',
+      },
+    ],
+    relatedComposerIds: ['liszt', 'bartok', 'kodaly'],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-liszt-academy-tradition',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'portal-oszk-hangtar',
+    shelf: 'portals',
+    categoryBadge: 'Magyar hangarchívum · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'OSZK Hangtár (Digitalizált történeti gramofonfelvételek)',
+    subtitle: 'Online magyar történeti hangarchívum · hangtar.oszk.hu',
+    summary:
+      'Az Országos Széchényi Könyvtár ingyenesen hallgatható online hangarchívuma több mint kétezer digitalizált gramofonlemez négyezer történeti hangfelvételével, köztük Liszt Ferenc, Bartók Béla és Lehár Ferenc műveivel.',
+    laymanSummary:
+      'Ingyenes magyar időutazás a korai lemezfelvételek világába: több ezer régi gramofonfelvétel hallgatható meg közvetlenül a böngészőben.',
+    externalLinks: [
+      {
+        label: 'OSZK Hangtár megnyitása',
+        url: 'https://hangtar.oszk.hu/',
+        kind: 'portal',
+      },
+    ],
+    relatedComposerIds: ['liszt', 'bartok'],
+    relatedWorkIds: ['liszt-sonata-bminor', 'bartok-sz106'],
+    relatedConceptIds: ['node-liszt-academy-tradition'],
+  },
+  {
+    id: 'portal-fszek-zgy',
+    shelf: 'portals',
+    categoryBadge: 'Magyar zenei könyvtár · Részben olvasójeggyel',
+    portalAccess: 'library-card',
+    title: 'Fővárosi Szabó Ervin Könyvtár: Zenei Gyűjtemény',
+    subtitle:
+      'FSZEK digitális zenei tartalmak és távoli adatbázis-elérés · fszek.hu',
+    summary:
+      'A FSZEK Zenei Gyűjteményének digitális tartalmai és távoli elérésű szakirodalmi adatbázisai (a szabad tartalmak mellett érvényes könyvtári olvasójeggyel többek között az Oxford Music Online is elérhető).',
+    laymanSummary:
+      'A budapesti Szabó Ervin Könyvtár zenei portálja: a szabad gyűjtemények mellett érvényes könyvtári olvasójeggyel otthonról is megnyithatók prémium zenei lexikonok (pl. Oxford Music Online).',
+    externalLinks: [
+      {
+        label: 'FSZEK Zenei Gyűjtemény megnyitása',
+        url: 'https://fszek.hu/music/zgy-digitalis-tartalmak',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-liszt-academy-tradition',
+      'node-verbunkos-cimbalom-kodaly',
+    ],
+  },
+  {
+    id: 'portal-lfze-adatbazisok-2025',
+    shelf: 'portals',
+    categoryBadge: 'Zeneakadémiai adatbázis-lista · PDF · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'LFZE Könyvtár: Ingyenesen elérhető zenei adatbázisok (2025)',
+    subtitle: 'Liszt Ferenc Zeneművészeti Egyetem Könyvtára · PDF útmutató',
+    yearLabel: '2025',
+    summary:
+      'A Liszt Ferenc Zeneművészeti Egyetem Könyvtárának hivatalos, 2025-ös PDF-összefoglalója a hazai és nemzetközi szabadon hozzáférhető zenei digitális tárakról, lexikonokról és folyóiratokról.',
+    laymanSummary:
+      'A Zeneakadémia könyvtárosainak 2025-ös hivatalos PDF-listája a legjobb ingyenes magyar és külföldi zenei adatbázisokról.',
+    externalLinks: [
+      {
+        label: 'LFZE 2025 PDF-lista megnyitása',
+        url: 'https://lfze.hu/data/LFZE.HU/konyvtar/adatbazisok/ingyenesen_elerheto_zenei_adatbazisok_2025.pdf',
+        kind: 'portal',
+      },
+    ],
+    relatedComposerIds: ['liszt', 'kodaly'],
+    relatedWorkIds: [],
+    relatedConceptIds: ['node-liszt-academy-tradition'],
+  },
+  {
+    id: 'portal-zeneigyujtemeny-szakkonyvek',
+    shelf: 'portals',
+    categoryBadge: 'Magyar szakkönyv-kalauz · Ingyenes',
+    portalAccess: 'open-access',
+    title: 'Online olvasható zenei szakkönyvek (Zenei Gyűjtemény áttekintés)',
+    subtitle:
+      'Magyar könyvtárosi válogatás digitális szakkönyvekről · zeneigyujtemeny.wordpress.com',
+    yearLabel: '2020',
+    summary:
+      'Praktikus hazai könyvtárosi összefoglaló az online olvasható magyar és nemzetközi zenei szakkönyvekről, lexikonokról és digitalizált kézikönyvekről.',
+    laymanSummary:
+      'Közérthető magyar könyvtárosi kalauz ahhoz, hol találhatsz teljesen ingyen, online lapozható zenei kézikönyveket és lexikonokat.',
+    externalLinks: [
+      {
+        label: 'Szakkönyv-kalauz megnyitása',
+        url: 'https://zeneigyujtemeny.wordpress.com/2020/03/23/online-olvashato-zenei-szakkonyvek/',
+        kind: 'portal',
+      },
+    ],
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-liszt-academy-tradition',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+];
+
 export const LIBRARY_SOURCES: readonly LibrarySourceItem[] = [
   ...JOURNAL_LIBRARY_ITEMS,
   ...MONOGRAPH_LIBRARY_ITEMS,
@@ -4640,6 +4954,7 @@ export const LIBRARY_SOURCES: readonly LibrarySourceItem[] = [
   ...IMSLP_SCORE_ITEMS,
   ...MEK_LIBRARY_ITEMS,
   ...VIDEO_LIBRARY_ITEMS,
+  ...PORTAL_LIBRARY_ITEMS,
 ];
 
 export function getLibraryItemsByShelf(

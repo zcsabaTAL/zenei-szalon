@@ -28,6 +28,7 @@ import { ConceptsPillar } from './ConceptsPillar';
 import { LineagePillar } from './LineagePillar';
 import { LiteraturePillar } from './LiteraturePillar';
 import { PerformersPillar } from './PerformersPillar';
+import '../../styles/v26-knowledge-editorial.css';
 
 interface PillarTabDefinition {
   readonly id: KnowledgePillarTab;
@@ -282,18 +283,20 @@ export function KnowledgeGraphView() {
         })}
       </div>
 
-      <p
-        data-testid="knowledge-usage-cue"
-        className="knowledge-usage-cue"
-        aria-live="polite"
-      >
-        <Compass
-          size={18}
-          aria-hidden="true"
-          className="knowledge-usage-cue__icon"
-        />
-        <span>{KNOWLEDGE_USAGE_CUES[activeTab]}</span>
-      </p>
+      {state.showGuidanceTips && (
+        <p
+          data-testid="knowledge-usage-cue"
+          className="knowledge-usage-cue"
+          aria-live="polite"
+        >
+          <Compass
+            size={18}
+            aria-hidden="true"
+            className="knowledge-usage-cue__icon"
+          />
+          <span>{KNOWLEDGE_USAGE_CUES[activeTab]}</span>
+        </p>
+      )}
 
       <div
         id={`knowledge-panel-${activeTab}`}
@@ -383,6 +386,12 @@ export function KnowledgeGraphView() {
               })
             }
             onOpenLibrary={() => openLibrary()}
+            onOpenPortals={() =>
+              openLibrary({
+                shelf: 'portals',
+                query: '',
+              })
+            }
           />
         )}
 

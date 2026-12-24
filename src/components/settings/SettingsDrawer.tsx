@@ -9,6 +9,7 @@ import {
 import {
   Download,
   Headphones,
+  Lightbulb,
   Sliders,
   Upload,
   UserPlus,
@@ -60,6 +61,7 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
     state,
     activeProfile,
     cloudUser,
+    toggleShowGuidanceTips,
     toggleCuratorMode,
     selectProfile,
     createCustomProfile,
@@ -282,6 +284,48 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
         </div>
 
         <div className="settings-drawer__body">
+          <section
+            className="settings-section"
+            aria-labelledby="guidance-section-heading"
+          >
+            <div className="settings-section__header">
+              <Lightbulb
+                size={18}
+                aria-hidden="true"
+                className="settings-section__icon"
+              />
+              <h3
+                id="guidance-section-heading"
+                className="settings-section__title"
+              >
+                Segítség és útmutatók megjelenítése
+              </h3>
+            </div>
+
+            <p className="settings-section__desc">
+              Kikapcsolva elrejti a kezdőlap 3 lépéses dobozát és a nézetek
+              tetején lévő használati tippsávokat.
+            </p>
+
+            <button
+              type="button"
+              data-testid="settings-guidance-toggle"
+              className="salon-toggle-row-btn"
+              aria-pressed={state.showGuidanceTips}
+              data-active={String(state.showGuidanceTips)}
+              onClick={toggleShowGuidanceTips}
+            >
+              <span>
+                {state.showGuidanceTips
+                  ? 'Tippek és útmutatók bekapcsolva'
+                  : 'Tippek és útmutatók kikapcsolva'}
+              </span>
+              <span className="salon-toggle-pill" aria-hidden="true">
+                {state.showGuidanceTips ? 'BE' : 'KI'}
+              </span>
+            </button>
+          </section>
+
           <section
             className="settings-section"
             aria-labelledby="curator-section-heading"

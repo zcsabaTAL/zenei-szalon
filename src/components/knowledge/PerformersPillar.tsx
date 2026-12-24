@@ -2,17 +2,25 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Disc3,
   ExternalLink,
   Headphones,
+  LayoutGrid,
+  List,
+  Search,
+  SlidersHorizontal,
   UserCheck,
+  X,
 } from 'lucide-react';
 import {
   PERFORMERS,
   SALON_WORKS,
   getComposerById,
 } from '../../data/salonCatalog';
+import { normalizeGlobalSearchText } from '../../services/globalSearch';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import type {
   MusicalWork,
@@ -102,6 +110,30 @@ function getRecordingsForPerformer(
   return items;
 }
 
+const RECORDING_COUNT_BY_PERFORMER = new Map<string, number>(
+  PERFORMERS.map((performer) => [
+    performer.id,
+    getRecordingsForPerformer(performer.id).length,
+  ]),
+);
+
+function matchesPerformerQuery(
+  performer: PerformerProfile,
+  normalizedQuery: string,
+): boolean {
+  if (!normalizedQuery) {
+    return true;
+  }
+  const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) {
+    return true;
+  }
+  const haystack = normalizeGlobalSearchText(
+    `${performer.name} ${performer.role} ${performer.activeTradition} ${performer.nationalityOrOrigin}`,
+  );
+  return tokens.every((token) => haystack.includes(token));
+}
+
 function formatPerformerYears(
   performer: Pick<PerformerProfile, 'birthYear' | 'deathYear' | 'foundingYear'>,
 ): string {
@@ -123,7 +155,11 @@ export function PerformersPillar({
   onOpenRecording,
 }: PerformersPillarProps) {
   const [roleFilter, setRoleFilter] = useState<PerformerRoleFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'ribbon' | 'list'>('ribbon');
+  const [isFilterBarOpen, setIsFilterBarOpen] = useState(true);
   const previousSelectedIdRef = useRef(selectedPerformerId);
+  const detailPanelRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (previousSelectedIdRef.current === selectedPerformerId) {
@@ -142,14 +178,30 @@ export function PerformersPillar({
         ? 'all'
         : currentFilter,
     );
+    setSearchQuery((currentQuery) => {
+      const normalized = normalizeGlobalSearchText(currentQuery);
+      if (!normalized) {
+        return currentQuery;
+      }
+      return matchesPerformerQuery(targetPerformer, normalized)
+        ? currentQuery
+        : '';
+    });
   }, [selectedPerformerId]);
 
   const filteredPerformers = useMemo(() => {
-    if (roleFilter === 'all') {
-      return PERFORMERS;
+    const byRole =
+      roleFilter === 'all'
+        ? PERFORMERS
+        : PERFORMERS.filter((performer) => performer.role === roleFilter);
+    const normalizedQuery = normalizeGlobalSearchText(searchQuery);
+    if (!normalizedQuery) {
+      return byRole;
     }
-    return PERFORMERS.filter((performer) => performer.role === roleFilter);
-  }, [roleFilter]);
+    return byRole.filter((performer) =>
+      matchesPerformerQuery(performer, normalizedQuery),
+    );
+  }, [roleFilter, searchQuery]);
 
   const activePerformer =
     filteredPerformers.find(
@@ -160,10 +212,37 @@ export function PerformersPillar({
 
   const handleSelectRoleFilter = (nextRole: PerformerRoleFilter) => {
     setRoleFilter(nextRole);
-    const nextList =
+    const byRole =
       nextRole === 'all'
         ? PERFORMERS
         : PERFORMERS.filter((performer) => performer.role === nextRole);
+    const normalizedQuery = normalizeGlobalSearchText(searchQuery);
+    const nextList = normalizedQuery
+      ? byRole.filter((performer) =>
+          matchesPerformerQuery(performer, normalizedQuery),
+        )
+      : byRole;
+    const stillVisible = nextList.some(
+      (performer) => performer.id === selectedPerformerId,
+    );
+    if (!stillVisible && nextList[0]) {
+      previousSelectedIdRef.current = nextList[0].id;
+      onSelectPerformer(nextList[0].id);
+    }
+  };
+
+  const handleSearchChange = (nextValue: string) => {
+    setSearchQuery(nextValue);
+    const byRole =
+      roleFilter === 'all'
+        ? PERFORMERS
+        : PERFORMERS.filter((performer) => performer.role === roleFilter);
+    const normalizedQuery = normalizeGlobalSearchText(nextValue);
+    const nextList = normalizedQuery
+      ? byRole.filter((performer) =>
+          matchesPerformerQuery(performer, normalizedQuery),
+        )
+      : byRole;
     const stillVisible = nextList.some(
       (performer) => performer.id === selectedPerformerId,
     );
@@ -178,76 +257,258 @@ export function PerformersPillar({
   }
 
   const activeRecordings = getRecordingsForPerformer(activePerformer.id);
+  const activeFilterCount =
+    (roleFilter !== 'all' ? 1 : 0) + (searchQuery.trim().length > 0 ? 1 : 0);
+
+  const handleSelectPerformerFromList = (performerId: string) => {
+    previousSelectedIdRef.current = performerId;
+    onSelectPerformer(performerId);
+    detailPanelRef.current?.scrollIntoView?.({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
 
   return (
     <div className="knowledge-editorial-layout">
-      <div
-        className="knowledge-subfilter-bar"
-        role="group"
-        aria-label="Előadók szűrése szerepkör szerint"
-      >
-        {PERFORMER_ROLE_FILTERS.map((option) => {
-          const isActive = roleFilter === option.id;
-          const count =
-            option.id === 'all'
-              ? PERFORMERS.length
-              : PERFORMERS.filter((p) => p.role === option.id).length;
-
-          return (
+      <div className="knowledge-pillar-toolbar">
+        <div className="knowledge-pillar-toolbar__header">
+          <div className="knowledge-pillar-toolbar__left">
             <button
-              key={option.id}
               type="button"
-              data-testid={option.testId}
-              className={`knowledge-subfilter-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
-              aria-pressed={isActive}
-              onClick={() => handleSelectRoleFilter(option.id)}
+              data-testid="performers-filter-collapse-btn"
+              className={`knowledge-filter-toggle-btn${activeFilterCount > 0 ? ' knowledge-filter-toggle-btn--active' : ''}`}
+              aria-expanded={isFilterBarOpen}
+              onClick={() => setIsFilterBarOpen((open) => !open)}
             >
-              {option.label} ({count})
+              <SlidersHorizontal size={15} aria-hidden="true" />
+              <span>
+                {isFilterBarOpen ? 'Elrejtés' : 'Kereső és szerepkörök'}
+              </span>
+              {activeFilterCount > 0 && (
+                <span
+                  className="knowledge-filter-badge tabular-nums"
+                  aria-label={`${activeFilterCount} aktív szűrő`}
+                >
+                  {activeFilterCount}
+                </span>
+              )}
+              {isFilterBarOpen ? (
+                <ChevronUp size={15} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={15} aria-hidden="true" />
+              )}
             </button>
-          );
-        })}
+            <span className="knowledge-pillar-toolbar__summary tabular-nums">
+              {filteredPerformers.length} / {PERFORMERS.length} előadó
+            </span>
+          </div>
+
+          <div
+            className="knowledge-view-toggle"
+            role="group"
+            aria-label="Előadók megjelenítési módja"
+          >
+            <button
+              type="button"
+              data-testid="performers-view-ribbon-btn"
+              className={`knowledge-view-toggle__btn${viewMode === 'ribbon' ? ' knowledge-view-toggle__btn--active' : ''}`}
+              aria-pressed={viewMode === 'ribbon'}
+              onClick={() => setViewMode('ribbon')}
+            >
+              <LayoutGrid size={15} aria-hidden="true" />
+              <span>Szalag</span>
+            </button>
+            <button
+              type="button"
+              data-testid="performers-view-list-btn"
+              className={`knowledge-view-toggle__btn${viewMode === 'list' ? ' knowledge-view-toggle__btn--active' : ''}`}
+              aria-pressed={viewMode === 'list'}
+              onClick={() => setViewMode('list')}
+            >
+              <List size={15} aria-hidden="true" />
+              <span>Lista</span>
+            </button>
+          </div>
+        </div>
+
+        {isFilterBarOpen && (
+          <div className="knowledge-pillar-toolbar__body">
+            <div
+              className="knowledge-subfilter-bar"
+              role="group"
+              aria-label="Előadók szűrése szerepkör szerint"
+            >
+              {PERFORMER_ROLE_FILTERS.map((option) => {
+                const isActive = roleFilter === option.id;
+                const count =
+                  option.id === 'all'
+                    ? PERFORMERS.length
+                    : PERFORMERS.filter((p) => p.role === option.id).length;
+
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    data-testid={option.testId}
+                    className={`knowledge-subfilter-btn${isActive ? ' knowledge-subfilter-btn--active' : ''}`}
+                    aria-pressed={isActive}
+                    onClick={() => handleSelectRoleFilter(option.id)}
+                  >
+                    {option.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="knowledge-inline-filter">
+              <Search
+                size={16}
+                aria-hidden="true"
+                className="knowledge-inline-filter__icon"
+              />
+              <input
+                type="text"
+                data-testid="performers-filter-input"
+                className="salon-input knowledge-inline-filter__input"
+                aria-label="Előadók szűrése név vagy iskola szerint"
+                placeholder="Előadó gyorskeresése (pl. Abbado, Richter, Harnoncourt)..."
+                value={searchQuery}
+                onChange={(event) => handleSearchChange(event.target.value)}
+              />
+              {searchQuery.length > 0 && (
+                <button
+                  type="button"
+                  data-testid="performers-filter-clear-btn"
+                  className="knowledge-inline-filter__clear-btn"
+                  aria-label="Előadókeresés törlése"
+                  onClick={() => handleSearchChange('')}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
-      <ScrollableRibbon
-        id="performers"
-        ariaLabel="Karmesterek és előadók listája"
-        itemCount={filteredPerformers.length}
-        trackClassName="knowledge-selector-ribbon knowledge-selector-ribbon--performers"
-        role="region"
-      >
-        {filteredPerformers.map((performer) => {
-          const isSelected = performer.id === activePerformer.id;
+      {filteredPerformers.length === 0 ? (
+        <div
+          data-testid="performers-empty-state"
+          className="knowledge-concepts-empty"
+        >
+          <p className="knowledge-concepts-empty__text">
+            Nincs a keresésnek megfelelő karmester vagy előadó.
+          </p>
+          <button
+            type="button"
+            className="salon-btn"
+            onClick={() => {
+              setRoleFilter('all');
+              setSearchQuery('');
+            }}
+          >
+            Szűrés törlése
+          </button>
+        </div>
+      ) : viewMode === 'ribbon' ? (
+        <ScrollableRibbon
+          id="performers"
+          ariaLabel="Karmesterek és előadók listája"
+          itemCount={filteredPerformers.length}
+          trackClassName="knowledge-selector-ribbon knowledge-selector-ribbon--performers"
+          role="region"
+        >
+          {filteredPerformers.map((performer) => {
+            const isSelected = performer.id === activePerformer.id;
 
-          return (
-            <button
-              key={performer.id}
-              type="button"
-              data-testid="performer-card"
-              data-performer-id={performer.id}
-              data-active={String(isSelected)}
-              aria-pressed={isSelected}
-              className={`knowledge-ribbon-btn${isSelected ? ' knowledge-ribbon-btn--active' : ''}`}
-              onClick={() => onSelectPerformer(performer.id)}
-            >
-              <PortraitAvatar
-                name={performer.name}
-                portrait={performer.portrait}
-                size="sm"
-              />
-              <span className="knowledge-ribbon-btn__text">
-                <span className="knowledge-ribbon-btn__name">
-                  {performer.name}
+            return (
+              <button
+                key={performer.id}
+                type="button"
+                data-testid="performer-card"
+                data-performer-id={performer.id}
+                data-active={String(isSelected)}
+                aria-pressed={isSelected}
+                className={`knowledge-ribbon-btn${isSelected ? ' knowledge-ribbon-btn--active' : ''}`}
+                onClick={() => {
+                  previousSelectedIdRef.current = performer.id;
+                  onSelectPerformer(performer.id);
+                }}
+              >
+                <PortraitAvatar
+                  name={performer.name}
+                  portrait={performer.portrait}
+                  size="sm"
+                />
+                <span className="knowledge-ribbon-btn__text">
+                  <span className="knowledge-ribbon-btn__name">
+                    {performer.name}
+                  </span>
+                  <span className="knowledge-ribbon-btn__meta">
+                    {performer.role}
+                  </span>
                 </span>
-                <span className="knowledge-ribbon-btn__meta">
-                  {performer.role}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </ScrollableRibbon>
+              </button>
+            );
+          })}
+        </ScrollableRibbon>
+      ) : (
+        <div className="knowledge-index-panel">
+          <div
+            data-testid="performers-index-list"
+            className="knowledge-index-list"
+            role="region"
+            aria-label="Karmesterek és előadók indexlistája"
+          >
+            {filteredPerformers.map((performer) => {
+              const isSelected = performer.id === activePerformer.id;
+              const recCount =
+                RECORDING_COUNT_BY_PERFORMER.get(performer.id) ?? 0;
+
+              return (
+                <button
+                  key={performer.id}
+                  type="button"
+                  data-testid="performer-card"
+                  data-performer-id={performer.id}
+                  data-active={String(isSelected)}
+                  aria-pressed={isSelected}
+                  className={`knowledge-index-row${isSelected ? ' knowledge-index-row--active' : ''}`}
+                  onClick={() => handleSelectPerformerFromList(performer.id)}
+                >
+                  <span className="knowledge-index-row__lead">
+                    <PortraitAvatar
+                      name={performer.name}
+                      portrait={performer.portrait}
+                      size="sm"
+                    />
+                    <span className="knowledge-index-row__text">
+                      <span className="knowledge-index-row__title">
+                        {performer.name}
+                      </span>
+                      <span className="knowledge-index-row__meta">
+                        <span>{performer.nationalityOrOrigin}</span>
+                      </span>
+                    </span>
+                  </span>
+                  <span className="knowledge-index-row__badges">
+                    <span className="knowledge-index-row__pillar">
+                      {performer.role}
+                    </span>
+                    <span className="knowledge-index-row__count tabular-nums">
+                      {recCount} felvétel
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <article
+        ref={detailPanelRef}
         data-testid="performer-detail-panel"
         className="knowledge-detail-panel knowledge-detail-panel--full"
         aria-labelledby="performer-detail-heading"
@@ -310,99 +571,111 @@ export function PerformersPillar({
           </div>
         </header>
 
-        <section className="knowledge-detail-section">
-          <span className="knowledge-layer-label">Művészi portré</span>
-          <p className="essay-prose knowledge-detail-prose">
-            {activePerformer.artisticProfile}
-          </p>
-        </section>
+        <div className="knowledge-editorial-columns knowledge-editorial-columns--portrait">
+          <div className="knowledge-editorial-columns__primary">
+            <section className="knowledge-detail-section">
+              <span className="knowledge-layer-label">Művészi portré</span>
+              <p className="essay-prose knowledge-detail-prose knowledge-editorial-prose--wide">
+                {activePerformer.artisticProfile}
+              </p>
+            </section>
 
-        {showLaymanLayer && (
-          <div
-            data-testid="layman-callout"
-            className="knowledge-layman-callout"
-          >
-            <div className="knowledge-layman-callout__header">
-              <BookOpen size={17} aria-hidden="true" />
-              <span>Közérthető megközelítés</span>
-            </div>
-            <p className="knowledge-layman-callout__text">
-              {activePerformer.laymanProfile}
-            </p>
-          </div>
-        )}
-
-        <section
-          data-testid="performer-career-highlights"
-          className="knowledge-detail-section"
-        >
-          <h4 className="knowledge-subheading">
-            <Award size={16} aria-hidden="true" />
-            <span>Pályafutás és művészi állomások</span>
-          </h4>
-          <ul className="knowledge-bullet-list">
-            {activePerformer.careerHighlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="knowledge-detail-section">
-          <h4 className="knowledge-subheading">
-            <Disc3 size={16} aria-hidden="true" />
-            <span>Felvételei az Interpretációs laborban</span>
-          </h4>
-          <div className="knowledge-work-link-list">
-            {activeRecordings.map(({ work, recording }) => {
-              const composer = getComposerById(work.composerId);
-
-              return (
-                <div
-                  key={recording.id}
-                  className="knowledge-work-link-card"
-                >
-                  <div className="knowledge-work-link-card__info">
-                    <div className="knowledge-work-link-card__meta">
-                      <span className="salon-badge salon-badge--era tabular-nums">
-                        {recording.recordingYear}
-                      </span>
-                      <span className="salon-badge salon-badge--genre">
-                        {composer?.shortName ?? work.composerId}
-                      </span>
-                      <span className="knowledge-duration-meta tabular-nums">
-                        <Clock size={14} aria-hidden="true" />
-                        <span>
-                          {formatTime(recording.totalDurationSec, {
-                            padMinutes: true,
-                          })}
-                        </span>
-                      </span>
-                    </div>
-                    <h5 className="knowledge-work-link-card__title">
-                      {work.title}
-                    </h5>
-                    <p className="knowledge-work-link-card__venue">
-                      {recording.ensembleOrInstrument} · {recording.labelOrVenue}
-                    </p>
-                    <p className="knowledge-work-link-card__context">
-                      {recording.interpretationCharacter}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    data-testid="performer-open-recording-btn"
-                    data-recording-id={recording.id}
-                    className="salon-btn salon-btn--primary"
-                    onClick={() => onOpenRecording(work.id, recording.id)}
-                  >
-                    <Headphones size={16} aria-hidden="true" />
-                    <span>Felvétel megnyitása az Interpretációs laborban</span>
-                  </button>
+            {showLaymanLayer && (
+              <div
+                data-testid="layman-callout"
+                className="knowledge-layman-callout"
+              >
+                <div className="knowledge-layman-callout__header">
+                  <BookOpen size={17} aria-hidden="true" />
+                  <span>Közérthető megközelítés</span>
                 </div>
-              );
-            })}
+                <p className="knowledge-layman-callout__text">
+                  {activePerformer.laymanProfile}
+                </p>
+              </div>
+            )}
+
+            <section
+              data-testid="performer-career-highlights"
+              className="knowledge-detail-section"
+            >
+              <h4 className="knowledge-subheading">
+                <Award size={16} aria-hidden="true" />
+                <span>Pályafutás és művészi állomások</span>
+              </h4>
+              <ul className="knowledge-bullet-list">
+                {activePerformer.careerHighlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </section>
           </div>
-        </section>
+
+          <aside
+            className="knowledge-editorial-columns__companion"
+            aria-label="Felvételek az Interpretációs laborban"
+          >
+            <section className="knowledge-detail-section">
+              <h4 className="knowledge-subheading">
+                <Disc3 size={16} aria-hidden="true" />
+                <span>Felvételei az Interpretációs laborban</span>
+              </h4>
+              <div className="knowledge-work-link-list">
+                {activeRecordings.map(({ work, recording }) => {
+                  const composer = getComposerById(work.composerId);
+
+                  return (
+                    <div
+                      key={recording.id}
+                      className="knowledge-work-link-card"
+                    >
+                      <div className="knowledge-work-link-card__info">
+                        <div className="knowledge-work-link-card__meta">
+                          <span className="salon-badge salon-badge--era tabular-nums">
+                            {recording.recordingYear}
+                          </span>
+                          <span className="salon-badge salon-badge--genre">
+                            {composer?.shortName ?? work.composerId}
+                          </span>
+                          <span className="knowledge-duration-meta tabular-nums">
+                            <Clock size={14} aria-hidden="true" />
+                            <span>
+                              {formatTime(recording.totalDurationSec, {
+                                padMinutes: true,
+                              })}
+                            </span>
+                          </span>
+                        </div>
+                        <h5 className="knowledge-work-link-card__title">
+                          {work.title}
+                        </h5>
+                        <p className="knowledge-work-link-card__venue">
+                          {recording.ensembleOrInstrument} ·{' '}
+                          {recording.labelOrVenue}
+                        </p>
+                        <p className="knowledge-work-link-card__context">
+                          {recording.interpretationCharacter}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        data-testid="performer-open-recording-btn"
+                        data-recording-id={recording.id}
+                        className="salon-btn salon-btn--primary"
+                        onClick={() => onOpenRecording(work.id, recording.id)}
+                      >
+                        <Headphones size={16} aria-hidden="true" />
+                        <span>
+                          Felvétel megnyitása az Interpretációs laborban
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </aside>
+        </div>
 
         <footer
           data-testid="performer-wikipedia-attribution"

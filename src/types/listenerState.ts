@@ -57,6 +57,7 @@ export interface ListenerState {
   readonly schemaVersion: 1;
   readonly theme: SalonTheme;
   readonly showLaymanLayer: boolean;
+  readonly showGuidanceTips: boolean;
   readonly curatorMode: boolean;
   readonly activeProfileId: string;
   readonly profiles: readonly ListenerProfile[];

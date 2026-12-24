@@ -1,13 +1,17 @@
-import type { RefObject } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import {
   AudioWaveform,
   BookMarked,
   Headphones,
-  HelpCircle,
   Library,
   Network,
+  Search,
 } from 'lucide-react';
-import { useSalonState } from '../../state/SalonStateContext';
+import {
+  useSalonState,
+  type SalonViewId,
+} from '../../state/SalonStateContext';
+import { SalonLogo } from '../common/SalonLogo';
 import { GlobalSearchBar } from './GlobalSearchBar';
 import { ProfileMenu } from './ProfileMenu';
 
@@ -32,53 +36,47 @@ export function TopSalonBar({
     openSoundLab,
   } = useSalonState();
 
-  const helpGuideUrl = `${import.meta.env.BASE_URL}hasznalati-utmutato.html`;
+  const [searchOverride, setSearchOverride] = useState<{
+    readonly view: SalonViewId;
+    readonly open: boolean;
+  } | null>(null);
+  const [justOpenedSearch, setJustOpenedSearch] = useState(false);
+
+  useEffect(() => {
+    setJustOpenedSearch(false);
+  }, [activeView]);
+
+  const isSearchOpen =
+    searchOverride !== null && searchOverride.view === activeView
+      ? searchOverride.open
+      : activeView === 'catalog';
+
+  const handleToggleSearch = () => {
+    const nextOpen = !isSearchOpen;
+    setSearchOverride({ view: activeView, open: nextOpen });
+    setJustOpenedSearch(nextOpen);
+  };
+
+  const handleCollapseSearch = () => {
+    setSearchOverride({ view: activeView, open: false });
+    setJustOpenedSearch(false);
+  };
 
   return (
     <header className="top-salon-bar">
-      <div className="top-salon-bar__top-row">
-        <div className="top-salon-bar__brand">
-          <span className="salon-kicker">
-            Zenetudományi műhely és interpretációtár
-          </span>
-          <div className="top-salon-bar__title-row">
-            <h1 className="top-salon-bar__title">Zenei Szalon</h1>
-            <p className="top-salon-bar__subtitle">
-              Kanonikus mesterművek kétrétegű elemzéssel és hitelesített felvételekkel
-            </p>
-          </div>
-        </div>
-
-        <div
-          className="top-salon-bar__utilities"
-          role="group"
-          aria-label="Súgó, profil és beállítások"
+      <div className="top-salon-bar__main-row">
+        <button
+          type="button"
+          data-testid="brand-home-btn"
+          className="top-salon-bar__brand-btn"
+          aria-label="Zenei Szalon főoldal megnyitása"
+          onClick={openCatalog}
         >
-          <a
-            href={helpGuideUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="top-help-guide-link"
-            className="salon-utility-btn top-salon-bar__help-link"
-            aria-label="Képes használati útmutató és súgó megnyitása új lapon"
-          >
-            <HelpCircle size={18} aria-hidden="true" />
-            <span>Súgó</span>
-          </a>
+          <SalonLogo className="top-salon-bar__logo" />
+          <h1 className="top-salon-bar__title">Zenei Szalon</h1>
+        </button>
 
-          <ProfileMenu
-            isSettingsOpen={isSettingsOpen}
-            onToggleSettings={onToggleSettings}
-            triggerRef={profileTriggerRef}
-          />
-        </div>
-      </div>
-
-      <div className="top-salon-bar__nav-row">
-        <nav
-          className="top-salon-bar__nav"
-          aria-label="Fő navigáció"
-        >
+        <nav className="top-salon-bar__nav" aria-label="Fő navigáció">
           <button
             type="button"
             data-testid="nav-catalog"
@@ -87,7 +85,7 @@ export function TopSalonBar({
             aria-current={activeView === 'catalog' ? 'page' : undefined}
             onClick={openCatalog}
           >
-            <Library size={18} aria-hidden="true" />
+            <Library size={17} aria-hidden="true" />
             <span>1. Művek</span>
           </button>
 
@@ -99,7 +97,7 @@ export function TopSalonBar({
             aria-current={activeView === 'player' ? 'page' : undefined}
             onClick={() => openWorkInPlayer(selectedWorkId)}
           >
-            <Headphones size={18} aria-hidden="true" />
+            <Headphones size={17} aria-hidden="true" />
             <span>2. Hallgatóterem</span>
           </button>
 
@@ -111,7 +109,7 @@ export function TopSalonBar({
             aria-current={activeView === 'knowledge-graph' ? 'page' : undefined}
             onClick={() => openKnowledgeGraph()}
           >
-            <Network size={18} aria-hidden="true" />
+            <Network size={17} aria-hidden="true" />
             <span>3. Portrék és Fogalmak</span>
           </button>
 
@@ -123,7 +121,7 @@ export function TopSalonBar({
             aria-current={activeView === 'library' ? 'page' : undefined}
             onClick={() => openLibrary()}
           >
-            <BookMarked size={18} aria-hidden="true" />
+            <BookMarked size={17} aria-hidden="true" />
             <span>4. Könyvtár</span>
           </button>
 
@@ -135,15 +133,45 @@ export function TopSalonBar({
             aria-current={activeView === 'lab' ? 'page' : undefined}
             onClick={openSoundLab}
           >
-            <AudioWaveform size={18} aria-hidden="true" />
+            <AudioWaveform size={17} aria-hidden="true" />
             <span>5. Hanglabor</span>
           </button>
         </nav>
+
+        <div
+          className="top-salon-bar__utilities"
+          role="group"
+          aria-label="Keresés, profil és beállítások"
+        >
+          <button
+            type="button"
+            data-testid="global-search-toggle-btn"
+            className="salon-utility-btn top-salon-bar__search-toggle"
+            aria-expanded={isSearchOpen}
+            aria-controls="global-search-panel"
+            data-active={String(isSearchOpen)}
+            onClick={handleToggleSearch}
+          >
+            <Search size={18} aria-hidden="true" />
+            <span className="top-salon-bar__search-toggle-label">Keresés</span>
+          </button>
+
+          <ProfileMenu
+            isSettingsOpen={isSettingsOpen}
+            onToggleSettings={onToggleSettings}
+            triggerRef={profileTriggerRef}
+          />
+        </div>
       </div>
 
-      <div className="top-salon-bar__search-row">
-        <GlobalSearchBar />
-      </div>
+      {isSearchOpen && (
+        <div id="global-search-panel" className="top-salon-bar__search-row">
+          <GlobalSearchBar
+            autoFocus={justOpenedSearch}
+            onCollapse={handleCollapseSearch}
+          />
+        </div>
+      )}
     </header>
   );
 }

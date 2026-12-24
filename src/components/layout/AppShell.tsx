@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSalonState } from '../../state/SalonStateContext';
+import { ContextualBackBar } from '../common/ContextualBackBar';
 import { SettingsDrawer } from '../settings/SettingsDrawer';
 import { TopSalonBar } from './TopSalonBar';
 
@@ -12,7 +13,7 @@ export function AppShell({
   children,
   hasMiniPlayer = false,
 }: AppShellProps) {
-  const { state } = useSalonState();
+  const { state, activeView } = useSalonState();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const profileTriggerRef = useRef<HTMLButtonElement | null>(null);
   const salonShellRef = useRef<HTMLDivElement | null>(null);
@@ -69,6 +70,9 @@ export function AppShell({
           id="salon-main-content"
           className={`salon-main${hasMiniPlayer ? ' salon-main--with-mini-player' : ''}`}
         >
+          {activeView !== 'catalog' && activeView !== 'player' && (
+            <ContextualBackBar />
+          )}
           {children}
         </main>
 

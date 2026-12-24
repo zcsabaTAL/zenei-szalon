@@ -124,12 +124,24 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(panel).getByTestId('settings-toggle-btn'),
       ).toBeInTheDocument();
       expect(within(panel).getByTestId('app-version-badge')).toHaveTextContent(
-        'Zenei Szalon · v25',
+        'Zenei Szalon · v26',
       );
 
-      // Wave 24: printable A4 help guide links present in top bar, Profile menu, and footer
+      // Wave 26: Tippek és útmutatók toggle inside ProfileMenu & Súgó moved cleanly into Profile menu and footer (not cluttering TopSalonBar)
+      const guidanceBtn = within(panel).getByTestId('profile-guidance-toggle');
+      expect(guidanceBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(guidanceBtn).toHaveTextContent('BE');
+      await user.click(guidanceBtn);
+      expect(guidanceBtn).toHaveAttribute('aria-pressed', 'false');
+      expect(guidanceBtn).toHaveTextContent('KI');
+      await user.click(guidanceBtn);
+      expect(guidanceBtn).toHaveAttribute('aria-pressed', 'true');
+
+      expect(
+        screen.queryByTestId('top-help-guide-link'),
+      ).not.toBeInTheDocument();
+      expect(screen.getByTestId('brand-home-btn')).toBeInTheDocument();
       for (const linkTestId of [
-        'top-help-guide-link',
         'profile-help-guide-link',
         'footer-help-guide-link',
       ]) {

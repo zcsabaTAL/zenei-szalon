@@ -44,6 +44,7 @@ import {
   setCuratorMode as setCuratorModePure,
   setCustomTimingOverride,
   setCustomVideoOverride,
+  setShowGuidanceTips as setShowGuidanceTipsPure,
   setShowLaymanLayer as setShowLaymanLayerPure,
   setTheme as setThemePure,
   toggleListenedRecording,
@@ -180,6 +181,8 @@ export interface SalonStateContextValue {
   readonly toggleTheme: () => void;
   readonly setShowLaymanLayer: (show: boolean) => void;
   readonly toggleShowLaymanLayer: () => void;
+  readonly setShowGuidanceTips: (show: boolean) => void;
+  readonly toggleShowGuidanceTips: () => void;
   readonly setCuratorMode: (enabled: boolean) => void;
   readonly toggleCuratorMode: () => void;
   readonly selectProfile: (profileId: string) => void;
@@ -231,6 +234,9 @@ export interface SalonStateContextValue {
   readonly openKnowledgeGraph: (options?: OpenKnowledgeGraphOptions) => void;
   readonly openLibrary: (options?: OpenLibraryOptions) => void;
   readonly openSoundLab: () => void;
+  readonly canGoBack: boolean;
+  readonly previousViewLabel: string;
+  readonly goBack: () => void;
   readonly externalPauseSignal: number;
   readonly pauseBackgroundPlayerSignal: number;
   readonly requestPauseBackgroundPlayer: () => void;
@@ -420,6 +426,10 @@ export function SalonStateProvider({
     libraryQuery,
   ]);
 
+  const [navHistory, setNavHistory] = useState<readonly SalonRoute[]>([]);
+  const previousTrackedRouteRef = useRef<SalonRoute | null>(null);
+  const isPoppingHistoryRef = useRef<boolean>(false);
+
   const applyParsedRoute = useCallback(
     (route: SalonRoute) => {
       const canonicalSyncedRoute: SalonRoute =
@@ -561,6 +571,48 @@ export function SalonStateProvider({
     libraryFocusId,
     libraryQuery,
   ]);
+
+  useEffect(() => {
+    const prevRoute = previousTrackedRouteRef.current;
+    previousTrackedRouteRef.current = currentRoute;
+
+    if (!prevRoute) {
+      return;
+    }
+
+    if (isPoppingHistoryRef.current) {
+      isPoppingHistoryRef.current = false;
+      return;
+    }
+
+    if (formatSalonHash(prevRoute) === formatSalonHash(currentRoute)) {
+      return;
+    }
+
+    const isLibraryQueryOnly =
+      prevRoute.view === 'library' &&
+      currentRoute.view === 'library' &&
+      prevRoute.shelf === currentRoute.shelf &&
+      (prevRoute.itemId ?? null) === (currentRoute.itemId ?? null);
+
+    const isSameWorkRecordingSwitch =
+      prevRoute.view === 'player' &&
+      currentRoute.view === 'player' &&
+      prevRoute.workId === currentRoute.workId;
+
+    if (isLibraryQueryOnly || isSameWorkRecordingSwitch) {
+      return;
+    }
+
+    setNavHistory((prevStack) => {
+      const top = prevStack[prevStack.length - 1];
+      if (top && formatSalonHash(top) === formatSalonHash(prevRoute)) {
+        return prevStack;
+      }
+      const next = [...prevStack, prevRoute];
+      return next.length > 30 ? next.slice(next.length - 30) : next;
+    });
+  }, [currentRoute]);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -905,6 +957,19 @@ export function SalonStateProvider({
     commitState((prev) => setShowLaymanLayerPure(prev, !prev.showLaymanLayer));
   }, [commitState]);
 
+  const setShowGuidanceTips = useCallback(
+    (show: boolean) => {
+      commitState((prev) => setShowGuidanceTipsPure(prev, show));
+    },
+    [commitState],
+  );
+
+  const toggleShowGuidanceTips = useCallback(() => {
+    commitState((prev) =>
+      setShowGuidanceTipsPure(prev, !prev.showGuidanceTips),
+    );
+  }, [commitState]);
+
   const setCuratorMode = useCallback(
     (enabled: boolean) => {
       commitState((prev) => setCuratorModePure(prev, enabled));
@@ -1140,6 +1205,40 @@ export function SalonStateProvider({
     setActiveView('lab');
   }, []);
 
+  const canGoBack = navHistory.length > 0 || activeView !== 'catalog';
+
+  const previousViewLabel = useMemo(() => {
+    const previous = navHistory[navHistory.length - 1];
+    if (!previous) {
+      return 'Vissza a művekhez';
+    }
+    switch (previous.view) {
+      case 'catalog':
+        return 'Vissza a művekhez';
+      case 'player':
+        return 'Vissza a Hallgatóterembe';
+      case 'knowledge-graph':
+        return 'Vissza: Portrék és Fogalmak';
+      case 'library':
+        return 'Vissza a Könyvtárba';
+      case 'lab':
+        return 'Vissza a Hanglaborba';
+    }
+  }, [navHistory]);
+
+  const goBack = useCallback(() => {
+    const previous = navHistory[navHistory.length - 1];
+    if (previous) {
+      isPoppingHistoryRef.current = true;
+      setNavHistory((prevStack) => prevStack.slice(0, -1));
+      applyParsedRoute(previous);
+      return;
+    }
+    if (activeView !== 'catalog') {
+      setActiveView('catalog');
+    }
+  }, [activeView, applyParsedRoute, navHistory]);
+
   const requestPauseBackgroundPlayer = useCallback(() => {
     setExternalPauseSignal((prev) => prev + 1);
   }, []);
@@ -1152,6 +1251,8 @@ export function SalonStateProvider({
       toggleTheme,
       setShowLaymanLayer,
       toggleShowLaymanLayer,
+      setShowGuidanceTips,
+      toggleShowGuidanceTips,
       setCuratorMode,
       toggleCuratorMode,
       selectProfile,
@@ -1197,6 +1298,9 @@ export function SalonStateProvider({
       openKnowledgeGraph,
       openLibrary,
       openSoundLab,
+      canGoBack,
+      previousViewLabel,
+      goBack,
       externalPauseSignal,
       pauseBackgroundPlayerSignal: externalPauseSignal,
       requestPauseBackgroundPlayer,
@@ -1208,6 +1312,8 @@ export function SalonStateProvider({
       toggleTheme,
       setShowLaymanLayer,
       toggleShowLaymanLayer,
+      setShowGuidanceTips,
+      toggleShowGuidanceTips,
       setCuratorMode,
       toggleCuratorMode,
       selectProfile,
@@ -1251,6 +1357,9 @@ export function SalonStateProvider({
       openKnowledgeGraph,
       openLibrary,
       openSoundLab,
+      canGoBack,
+      previousViewLabel,
+      goBack,
       externalPauseSignal,
       requestPauseBackgroundPlayer,
     ],

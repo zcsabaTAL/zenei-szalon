@@ -50,11 +50,13 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Modális hangsorok: fríg, dór, líd és akusztikus skála',
     );
 
-    // 2. Clear via X button, search "Weimar", and jump to composer Liszt
-    await user.click(screen.getByTestId('global-search-clear-btn'));
-    expect(searchInput).toHaveValue('');
+    // 2. On KnowledgeGraph view the collapsible GlobalSearchBar auto-minimizes; reopen via Keresés button, search "Weimar", and jump to Liszt
+    expect(screen.queryByTestId('global-search-input')).not.toBeInTheDocument();
+    await user.click(screen.getByTestId('global-search-toggle-btn'));
+    const kgSearchInput = screen.getByTestId('global-search-input');
+    expect(kgSearchInput).toHaveValue('');
 
-    await user.type(searchInput, 'Weimar');
+    await user.type(kgSearchInput, 'Weimar');
     const weimarPanel = screen.getByTestId('global-search-results');
     const lisztMatch = within(weimarPanel)
       .getAllByTestId('global-search-result-item')
@@ -76,7 +78,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // 3. Search "Merrick" and jump directly to Library item merrick-2011
     await user.click(screen.getByTestId('global-search-clear-btn'));
-    await user.type(searchInput, 'Merrick');
+    await user.type(screen.getByTestId('global-search-input'), 'Merrick');
     const merrickPanel = screen.getByTestId('global-search-results');
     const merrickMatch = within(merrickPanel)
       .getAllByTestId('global-search-result-item')
@@ -99,9 +101,9 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(merrickCard).toBeDefined();
     expect(merrickCard).toHaveAttribute('data-active', 'true');
 
-    // 4. Typing a non-matching query shows empty message and Escape closes the panel
-    await user.click(screen.getByTestId('global-search-clear-btn'));
-    await user.type(searchInput, 'nincsilyen999');
+    // 4. Reopen collapsible search on Library view, type non-matching query, and Escape closes the results panel
+    await user.click(screen.getByTestId('global-search-toggle-btn'));
+    await user.type(screen.getByTestId('global-search-input'), 'nincsilyen999');
     expect(screen.getByTestId('global-search-empty')).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(
@@ -119,10 +121,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 231 items initially (15 journals + 29 monographs + 122 Wikipedia + 24 IMSLP + 30 MEK OSZK + 11 videos)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(231);
+    // All 243 items initially (15 journals + 29 monographs + 122 Wikipedia + 24 IMSLP + 30 MEK OSZK + 11 videos + 12 open-access portals)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(243);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '231 / 231 forrás',
+      '243 / 243 forrás',
     );
 
     // Shelf: Szakfolyóirat-cikkek (15) with verified DOI / MTO / MTA REAL-J / EBSCO / WorldCat links
@@ -287,6 +289,32 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(
       within(remenyhezCard).queryByTestId('library-video-iframe'),
     ).not.toBeInTheDocument();
+
+    // Wave 26: Shelf 7: Adatbázisok és szakportálok (12 verified open-access & Hungarian portals) + collapsible search
+    await user.click(screen.getByTestId('library-shelf-filter-portals'));
+    const portalCards = screen.getAllByTestId('library-card');
+    expect(portalCards).toHaveLength(12);
+    const fszekCard = portalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'portal-fszek-zgy',
+    )!;
+    expect(fszekCard).toBeDefined();
+    expect(within(fszekCard).getByTestId('portal-access-badge')).toHaveAttribute(
+      'data-access',
+      'library-card',
+    );
+    const doajCard = portalCards.find(
+      (c) => c.getAttribute('data-library-id') === 'portal-doaj',
+    )!;
+    expect(within(doajCard).getByTestId('portal-access-badge')).toHaveAttribute(
+      'data-access',
+      'open-access',
+    );
+
+    const collapseBtn = screen.getByTestId('library-search-collapse-btn');
+    await user.click(collapseBtn);
+    expect(collapseBtn).toHaveAttribute('aria-expanded', 'false');
+    await user.click(collapseBtn);
+    expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
 
     // Shelf: IMSLP Partitúrák (24)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));

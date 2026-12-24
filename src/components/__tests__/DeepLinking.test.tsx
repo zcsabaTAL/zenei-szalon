@@ -103,7 +103,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       'true',
     );
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '30 / 231 forrás',
+      '30 / 243 forrás',
     );
     const shareBtn = screen.getByTestId('library-share-link-btn');
     expect(shareBtn).toBeInTheDocument();
@@ -115,6 +115,32 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       '#/konyvtar?polc=mek&tetel=mek-kodaly-galanta',
     );
     expect(document.title).toBe('Könyvtár | Zenei Szalon');
+  });
+
+  it('Wave 26: a #/konyvtar?polc=portals&tetel=portal-oszk-hangtar link közvetlenül a 7. polcot (Adatbázisok és szakportálok) nyitja meg', () => {
+    window.history.replaceState(
+      null,
+      '',
+      '#/konyvtar?polc=portals&tetel=portal-oszk-hangtar',
+    );
+
+    render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
+
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(screen.getByTestId('library-shelf-filter-portals')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByTestId('library-results-count')).toHaveTextContent(
+      '12 / 243 forrás',
+    );
+    expect(document.title).toBe('Adatbázisok és szakportálok | Zenei Szalon');
+    const activeCard = screen
+      .getAllByTestId('library-card')
+      .find(
+        (card) => card.getAttribute('data-library-id') === 'portal-oszk-hangtar',
+      );
+    expect(activeCard).toHaveAttribute('data-active', 'true');
   });
 
   it('a #/hanglabor link megnyitja az 5. Hanglabort, és ZERO megosztás / link másolás gomb található benne', () => {

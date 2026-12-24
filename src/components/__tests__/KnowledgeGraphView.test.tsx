@@ -482,11 +482,9 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(kovacsFocusBtn!);
     expect(kovacsFocusBtn).toHaveAttribute('aria-pressed', 'true');
 
-    const bachFilterBtn = screen.getByTestId(
-      'literature-work-filter-bach-bwv582',
-    );
-    await user.click(bachFilterBtn);
-    expect(bachFilterBtn).toHaveAttribute('aria-pressed', 'true');
+    const workSelect = screen.getByTestId('literature-work-select');
+    await user.selectOptions(workSelect, 'bach-bwv582');
+    expect(workSelect).toHaveValue('bach-bwv582');
     const filteredLitCards = screen.getAllByTestId('literature-card');
     expect(filteredLitCards.length).toBeGreaterThan(0);
     expect(filteredLitCards.length).toBeLessThan(16);
@@ -495,6 +493,19 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
         (card) => card.getAttribute('data-citation-id') === 'kovacs-2013',
       ),
     ).toBe(false);
+
+    // Wave 26: Lista nézet toggle in LiteraturePillar + 1-click jump to 7th Library shelf (portals)
+    await user.click(screen.getByTestId('literature-view-list-btn'));
+    expect(screen.getByTestId('literature-bibliography-list')).toBeInTheDocument();
+    await user.click(screen.getByTestId('literature-open-portals-btn'));
+    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(screen.getByTestId('library-shelf-filter-portals')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    // Universal Contextual Back button returns seamlessly to KnowledgeGraph
+    await user.click(screen.getByTestId('contextual-back-btn'));
+    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
   });
 
   it('W-01 regresszió: a ConceptsPillar szakasz-ugrás az aktív (nem első) felvétel időbélyegét és a kurátori kalibrációt használja', async () => {

@@ -77,6 +77,7 @@ export function createDefaultListenerState(): ListenerState {
     schemaVersion: 1,
     theme: 'dark-salon',
     showLaymanLayer: false,
+    showGuidanceTips: true,
     curatorMode: false,
     activeProfileId: 'default',
     profiles: createBuiltInProfiles(),
@@ -472,6 +473,8 @@ export function validateAndSanitizeListenerState(raw: unknown): ListenerState {
       : 'dark-salon';
   const showLaymanLayer =
     typeof raw.showLaymanLayer === 'boolean' ? raw.showLaymanLayer : false;
+  const showGuidanceTips =
+    typeof raw.showGuidanceTips === 'boolean' ? raw.showGuidanceTips : true;
   const curatorMode =
     typeof raw.curatorMode === 'boolean' ? raw.curatorMode : false;
   const profiles = sanitizeProfiles(raw.profiles);
@@ -485,6 +488,7 @@ export function validateAndSanitizeListenerState(raw: unknown): ListenerState {
     schemaVersion: 1,
     theme,
     showLaymanLayer,
+    showGuidanceTips,
     curatorMode,
     activeProfileId,
     profiles,
@@ -673,6 +677,13 @@ export function setShowLaymanLayer(
   showLaymanLayer: boolean,
 ): ListenerState {
   return { ...state, showLaymanLayer };
+}
+
+export function setShowGuidanceTips(
+  state: ListenerState,
+  showGuidanceTips: boolean,
+): ListenerState {
+  return { ...state, showGuidanceTips };
 }
 
 export function setCuratorMode(

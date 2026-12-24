@@ -11,6 +11,7 @@ import {
   Cloud,
   CloudAlert,
   HelpCircle,
+  Lightbulb,
   LogIn,
   LogOut,
   Moon,
@@ -65,6 +66,7 @@ export function ProfileMenu({
     state,
     toggleTheme,
     toggleShowLaymanLayer,
+    toggleShowGuidanceTips,
     cloudUser,
     cloudStatus,
     cloudError,
@@ -364,6 +366,23 @@ export function ProfileMenu({
               </span>
               <span className="salon-toggle-pill">
                 {state.showLaymanLayer ? 'BE' : 'KI'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="profile-guidance-toggle"
+              className="salon-utility-btn profile-menu__layman-btn"
+              aria-pressed={state.showGuidanceTips}
+              data-active={String(state.showGuidanceTips)}
+              onClick={toggleShowGuidanceTips}
+            >
+              <span className="profile-menu__theme-btn-main">
+                <Lightbulb size={18} aria-hidden="true" />
+                <span>Tippek és útmutatók</span>
+              </span>
+              <span className="salon-toggle-pill">
+                {state.showGuidanceTips ? 'BE' : 'KI'}
               </span>
             </button>
           </section>

@@ -45,7 +45,7 @@ function writeGuideDismissed(dismissed: boolean): void {
 }
 
 export function CatalogView() {
-  const { activeProfile } = useSalonState();
+  const { state, activeProfile } = useSalonState();
   const [filters, setFilters] = useState<CatalogFilterValues>(
     DEFAULT_CATALOG_FILTERS,
   );
@@ -140,7 +140,7 @@ export function CatalogView() {
       aria-labelledby="catalog-view-heading"
       className="catalog-view"
     >
-      {!isGuideDismissed && (
+      {state.showGuidanceTips && !isGuideDismissed && (
         <section
           data-testid="catalog-guide"
           className="salon-how-to-guide"
@@ -243,7 +243,7 @@ export function CatalogView() {
               Találatok: {filteredWorks.length} / {SALON_WORKS.length} mű
             </p>
 
-            {isGuideDismissed && (
+            {state.showGuidanceTips && isGuideDismissed && (
               <button
                 type="button"
                 data-testid="guide-restore-btn"

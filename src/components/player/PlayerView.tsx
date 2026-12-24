@@ -235,7 +235,8 @@ export function PlayerView({
     toggleWorkListened,
     isRecordingListened,
     toggleRecordingListened,
-    openCatalog,
+    previousViewLabel,
+    goBack,
     openWorkInPlayer,
     openKnowledgeGraph,
     pauseBackgroundPlayerSignal,
@@ -388,6 +389,7 @@ export function PlayerView({
         ref={playerSectionRef}
         data-testid="player-view"
         data-visible={String(isVisible)}
+        data-show-guidance-tips={String(state.showGuidanceTips)}
         aria-hidden={!isVisible}
         className={`player-view${!isVisible ? ' player-view--background' : ''}`}
         aria-labelledby="player-work-title"
@@ -398,10 +400,10 @@ export function PlayerView({
             type="button"
             data-testid="player-back-to-catalog-btn"
             className="salon-btn"
-            onClick={openCatalog}
+            onClick={goBack}
           >
             <ArrowLeft size={18} aria-hidden="true" />
-            <span>Vissza a művekhez</span>
+            <span>{previousViewLabel}</span>
           </button>
 
           <div className="player-view__top-actions">

@@ -51,6 +51,7 @@ const VALID_LIBRARY_SHELVES: ReadonlySet<string> = new Set<LibraryShelfId>([
   'scores',
   'mek',
   'videos',
+  'portals',
 ]);
 
 const PILLAR_SEGMENT_BY_TAB: Readonly<Record<KnowledgePillarTab, string>> = {
@@ -403,8 +404,12 @@ export function formatSalonDocumentTitle(route: SalonRoute): string {
       return `${PILLAR_DEFAULT_TITLE[route.pillarTab]} | Zenei Szalon`;
     }
 
-    case 'library':
+    case 'library': {
+      if (route.shelf === 'portals') {
+        return 'Adatbázisok és szakportálok | Zenei Szalon';
+      }
       return 'Könyvtár | Zenei Szalon';
+    }
 
     case 'lab':
       return 'Hanglabor | Zenei Szalon';

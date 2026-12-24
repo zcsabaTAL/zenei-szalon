@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   BookMarked,
+  ChevronUp,
   Headphones,
   Network,
   Search,
@@ -30,7 +31,15 @@ function renderCategoryIcon(category: GlobalSearchCategory) {
   }
 }
 
-export function GlobalSearchBar() {
+export interface GlobalSearchBarProps {
+  readonly autoFocus?: boolean;
+  readonly onCollapse?: () => void;
+}
+
+export function GlobalSearchBar({
+  autoFocus = false,
+  onCollapse,
+}: GlobalSearchBarProps = {}) {
   const { openWorkInPlayer, openKnowledgeGraph, openLibrary } = useSalonState();
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -39,6 +48,12 @@ export function GlobalSearchBar() {
 
   const response = useMemo(() => searchSalonGlobal(query), [query]);
   const showPanel = isOpen && response.normalizedQuery.length >= 2;
+
+  useEffect(() => {
+    if (autoFocus) {
+      inputRef.current?.focus();
+    }
+  }, [autoFocus]);
 
   useEffect(() => {
     if (!showPanel) {
@@ -115,45 +130,65 @@ export function GlobalSearchBar() {
     inputRef.current?.focus();
   };
 
+  const handleCollapse = () => {
+    setIsOpen(false);
+    onCollapse?.();
+  };
+
   return (
     <div ref={containerRef} className="global-search" role="search">
-      <div className="global-search__input-wrap">
-        <Search
-          size={18}
-          aria-hidden="true"
-          className="global-search__icon"
-        />
-        <input
-          ref={inputRef}
-          type="text"
-          data-testid="global-search-input"
-          className="salon-input global-search__input"
-          aria-label="Globális keresés a Zenei Szalonban"
-          aria-expanded={showPanel}
-          aria-controls="global-search-results-panel"
-          placeholder="Keresés műre, zeneszerzőre, fogalomra, előadóra vagy forrásra (pl. fúga, fríg, celesta, Merrick)..."
-          value={query}
-          onFocus={() => {
-            if (query.trim().length >= 2) {
-              setIsOpen(true);
-            }
-          }}
-          onChange={(event) => {
-            const nextValue = event.target.value;
-            setQuery(nextValue);
-            setIsOpen(nextValue.trim().length >= 2);
-          }}
-          onKeyDown={handleInputKeyDown}
-        />
-        {query.length > 0 && (
+      <div className="global-search__bar-row">
+        <div className="global-search__input-wrap">
+          <Search
+            size={18}
+            aria-hidden="true"
+            className="global-search__icon"
+          />
+          <input
+            ref={inputRef}
+            type="text"
+            data-testid="global-search-input"
+            className="salon-input global-search__input"
+            aria-label="Globális keresés a Zenei Szalonban"
+            aria-expanded={showPanel}
+            aria-controls="global-search-results-panel"
+            placeholder="Keresés műre, zeneszerzőre, fogalomra, előadóra vagy forrásra (pl. fúga, fríg, celesta, Merrick)..."
+            value={query}
+            onFocus={() => {
+              if (query.trim().length >= 2) {
+                setIsOpen(true);
+              }
+            }}
+            onChange={(event) => {
+              const nextValue = event.target.value;
+              setQuery(nextValue);
+              setIsOpen(nextValue.trim().length >= 2);
+            }}
+            onKeyDown={handleInputKeyDown}
+          />
+          {query.length > 0 && (
+            <button
+              type="button"
+              data-testid="global-search-clear-btn"
+              className="global-search__clear-btn"
+              aria-label="Keresés törlése"
+              onClick={handleClear}
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        {onCollapse && (
           <button
             type="button"
-            data-testid="global-search-clear-btn"
-            className="global-search__clear-btn"
-            aria-label="Keresés törlése"
-            onClick={handleClear}
+            data-testid="global-search-collapse-btn"
+            className="global-search__collapse-btn"
+            aria-label="Keresősáv kicsinyítése"
+            onClick={handleCollapse}
           >
-            <X size={16} aria-hidden="true" />
+            <ChevronUp size={16} aria-hidden="true" />
+            <span className="global-search__collapse-label">Kicsinyítés</span>
           </button>
         )}
       </div>

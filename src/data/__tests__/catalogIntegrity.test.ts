@@ -13,6 +13,7 @@ import {
   LIBRARY_SOURCES,
   MEK_LIBRARY_ITEMS,
   MONOGRAPH_LIBRARY_ITEMS,
+  PORTAL_LIBRARY_ITEMS,
   VIDEO_LIBRARY_ITEMS,
   WIKIPEDIA_LIBRARY_ITEMS,
   getWorkExternalSources,
@@ -890,14 +891,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 25 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 29 monographs, 122 Wikipedia, 24 IMSLP scores, 30 MEK OSZK, 11 videos = 231, 50 concepts)', () => {
+  it('validates Wave 26 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (15 journals, 29 monographs, 122 Wikipedia, 24 IMSLP scores, 30 MEK OSZK, 11 videos, 12 portals = 243, 50 concepts)', () => {
     expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(15);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(29);
     expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(122);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(24);
     expect(MEK_LIBRARY_ITEMS).toHaveLength(30);
     expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
-    expect(LIBRARY_SOURCES).toHaveLength(231);
+    expect(PORTAL_LIBRARY_ITEMS).toHaveLength(12);
+    expect(LIBRARY_SOURCES).toHaveLength(243);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -906,7 +908,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/wiki\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11})/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|magyarzene\.eu\/|www\.mtosmt\.org\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}|doaj\.org\/|matthewfrankemusicology\.com\/|openmusictheory\.github\.io\/|viva\.pressbooks\.pub\/openmusictheory\/|www\.open\.edu\/openlearn\/|openlibrary\.org\/subjects\/music_theory|guides\.lib\.virginia\.edu\/|play\.google\.com\/store\/apps\/details\?id=com\.imslp\.app|oszk\.hu\/zenemuvek|hangtar\.oszk\.hu\/|fszek\.hu\/music\/|lfze\.hu\/data\/LFZE\.HU\/|zeneigyujtemeny\.wordpress\.com\/)/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);
