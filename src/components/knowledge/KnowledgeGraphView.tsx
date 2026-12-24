@@ -78,8 +78,7 @@ const KNOWLEDGE_USAGE_CUES: Readonly<Record<KnowledgePillarTab, string>> = {
     'Szűrd szerepkör szerint vagy válassz egy karmestert, előadót a fenti portrésávból a pályakép és a felvételek elindításához.',
   literature:
     'Szűkítsd a listát művek szerint, kattints a szakirodalmi kártyák alatti gombokra, vagy nyisd meg a teljes Könyvtárat a Wikipédia-szócikkekkel és IMSLP partitúrákkal.',
-  lineage:
-    'Böngészd időrendben a 22 zeneszerzőt, majd válassz egy kurátori hatásláncot: az érintett mesterek felragyognak az idővonalon, minden állomásról pedig egyetlen kattintással továbbléphetsz a műhöz, portréhoz vagy forráshoz.',
+  lineage: `Böngészd időrendben a ${COMPOSERS.length} zeneszerzőt, majd válassz egy kurátori hatásláncot: az érintett mesterek felragyognak az idővonalon, minden állomásról pedig egyetlen kattintással továbbléphetsz a műhöz, portréhoz vagy forráshoz.`,
 };
 
 function renderTabIcon(tabId: KnowledgePillarTab) {

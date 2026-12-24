@@ -99,7 +99,7 @@ export function LineagePillar({
               id="lineage-timeline-heading"
               className="lineage-timeline-card__title"
             >
-              A Szalon 22 zeneszerzője időrendben
+              A Szalon {CHRONOLOGICAL_COMPOSERS.length} zeneszerzője időrendben
             </h3>
             <p className="lineage-timeline-card__lead">
               A réz kerettel kiemelt zeneszerzők az alább kiválasztott
@@ -118,7 +118,7 @@ export function LineagePillar({
 
         <ScrollableRibbon
           id="chronology-timeline"
-          ariaLabel="Zenetörténeti idővonal: 22 zeneszerző időrendben"
+          ariaLabel={`Zenetörténeti idővonal: ${CHRONOLOGICAL_COMPOSERS.length} zeneszerző időrendben`}
           itemCount={CHRONOLOGICAL_COMPOSERS.length}
           trackClassName="lineage-timeline-ribbon"
           role="region"

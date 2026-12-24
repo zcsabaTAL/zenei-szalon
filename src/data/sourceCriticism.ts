@@ -826,6 +826,210 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'A Csendes éj legelső, 1818-as kottája elveszett, és sokáig még azt is hitték, hogy Joseph Haydn öccse írta! Csak 1995-ben igazolták véglegesen Joseph Mohr 1820 körüli kéziratát Salzburgban, amely bizonyítja az eredeti gitárkíséretet és azt is, hogyan szelídült tovább a dallam az évtizedek alatt.',
     citationIds: ['studwell-1995'],
   },
+
+  'handel-messiah-part1': {
+    workId: 'handel-messiah-part1',
+    headline:
+      'Az 1741-es autográf, a dublini ősbemutató és az 1750-es Foundling Hospital-változatok (Guadagni és a 4/4-es Rejoice greatly)',
+    autographAndPrimarySource:
+      'Händel 1741 augusztusában és szeptemberében megírt autográf partitúráját a londoni British Library őrzi. Az I. rész forrástörténetét ezenkívül az 1742-es dublini karmesteri másolat (Tenbury-kézirat) és a londoni Foundling Hospital 1750-es évekbeli jótékonysági előadásainak szólamanyagai teszik különösen gazdaggá.',
+    editionMilestones: [
+      {
+        yearOrEra: '1741. aug. - szept.',
+        label: 'Az 1741-es londoni autográf (British Library)',
+        detail:
+          'Az eredeti kéziratban a „Rejoice greatly” ária még ugráló 12/8-os metrumú volt, a „But who may abide” pedig basszus szólamra készült a drámai Prestissimo tűzpróba-szakaszok nélkül.',
+      },
+      {
+        yearOrEra: '1742. ápr. 13.',
+        label: 'Dublini jótékonysági ősbemutató és korai átdolgozások',
+        detail:
+          'A dublini bemutatóhoz Händel máris az ottani énekesekhez igazított több recitativót és áriát, jelezve, hogy a Messiást élő, rugalmas előadói partitúraként kezelte.',
+      },
+      {
+        yearOrEra: '1750-es évek',
+        label: 'Foundling Hospital-változatok: Gaetano Guadagni és a 4/4-es Rejoice greatly',
+        detail:
+          '1750-ben Händel a kiváló kasztrált alt, Gaetano Guadagni számára írta át a „But who may abide” áriát a híres Prestissimo „refiner\'s fire” kitörésekkel, a „Rejoice greatly” pedig ekkorra nyerte el a ma legismertebb, ragyogó 4/4-es formáját.',
+      },
+      {
+        yearOrEra: '20. század második fele',
+        label: 'Modern kritikai kiadások (Watkins Shaw, Hallische Händel-Ausgabe)',
+        detail:
+          'A kritikai kiadások átláthatóan közlik az 1741-es, 1742-es és 1750-es évekbeli variánsokat, így a karmesterek tudatosan állíthatják össze saját előadási verziójukat.',
+      },
+    ],
+    interpretiveCrux:
+      'A Messiás I. részében nincs egyetlen kizárólagos „végleges” szerzői változat: az előadóknak dönteniük kell többek között a „But who may abide” 1750-es alt/kontratenor Guadagni-verziója és a korai basszus-változat, a „Rejoice greatly” 4/4-es és 12/8-os metruma, valamint a „He shall feed His flock” csak alt, illetve alt-szoprán megosztott előadása között.',
+    laymanTakeaway:
+      'Händel az I. rész legszebb áriáit évekkel a bemutató után is átírta az új énekesei hangjára: a viharos „But who may abide” tüzes száguldását csak 1750-ben találta ki, a „Rejoice greatly” pedig eredetileg más ritmusban szólt! Ezért fedezhetsz fel izgalmas eltéréseket az egyes felvételek között.',
+    citationIds: ['burrows-1991', 'harnoncourt-1989'],
+  },
+
+  'telemann-trumpet-d': {
+    workId: 'telemann-trumpet-d',
+    headline:
+      'A drezdai udvari zenekar (SLUB, Schrank II) 18. századi szólamkéziratai és a barokk clarino-hagyomány helyreállítása',
+    autographAndPrimarySource:
+      'Telemann D-dúr trombitaversenyének (TWV 51:D7) szerzői autográfja nem maradt fenn; a mű elsődleges, döntő fontosságú 18. századi kéziratos szólamanyagát a drezdai Sächsische Landesbibliothek (SLUB, a szász udvari zenekar híres Schrank II gyűjteménye) őrzi.',
+    editionMilestones: [
+      {
+        yearOrEra: '1714 körül',
+        label: 'Frankfurti keletkezés és a drezdai udvari szólamok (SLUB, Schrank II)',
+        detail:
+          'A mű Telemann frankfurti éveihez kötődik, és a drezdai udvari zenekar (Hofkapelle) 18. századi kéziratos szólamai őrizték meg az utókor számára Johann Georg Pisendel műhelykörében.',
+      },
+      {
+        yearOrEra: '20. század közepe',
+        label: 'Első modern nyomtatott kiadások és pikolótrombitás reneszánsz',
+        detail:
+          'A 20. század közepén megjelent első modern kiadások a művet a modern szelepes pikolótrombita világszerte ünnepelt alapkövévé tették, gyakran romantizált kötőívekkel és dinamikai betoldásokkal.',
+      },
+      {
+        yearOrEra: '20. század vége - 21. század',
+        label: 'Kritikai urtext kiadások és a barokk clarino-játék visszatérése',
+        detail:
+          'A drezdai kéziratos forrásokra visszanyúló újabb kritikai kiadások megtisztították az artikulációt, visszaadva a barokk natúrtrombita retorikai tagolását és a III. tétel tiszta vonóskontrapunktját.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel a drezdai szólamok kevés dinamikai és kötőív-jelzést tartalmaznak, az előadók alapvető döntése a hangszerválasztás és az artikuláció: modern szelepes pikolótrombitán ragyogó, egyenletes virtuozitással, vagy korabeli barokk natúrtrombitán (clarino-technikával) beszédszerű, finoman árnyalt felhangszínekkel szólaltassák-e meg a négy tételt.',
+    laymanTakeaway:
+      'Telemann saját kézirata elveszett, a darabot a drezdai királyi zenekar híres 18. századi kottaszekrényének (Schrank II) másolatai mentették meg nekünk! Ma eldöntheti az előadó, hogy modern kis pikolótrombitán vagy régi, szelepek nélküli barokk trombitán varázsolja elő a ragyogó magas hangokat.',
+    citationIds: ['zohn-2008', 'harnoncourt-1989'],
+  },
+
+  'telemann-hirten': {
+    workId: 'telemann-hirten',
+    headline:
+      'Az 1759-es hamburgi bemutató, Karl Wilhelm Ramler szövege és Ludger Rémy 1998-as újjáélesztése',
+    autographAndPrimarySource:
+      'A hetvennyolc éves Telemann 1759 karácsonyára Karl Wilhelm Ramler német költeményére írt kantátája (TWV 1:797) 18. századi hamburgi és berlini forrásokban (kéziratos partitúrákban és korabeli szövegkönyv-nyomtatványokban) maradt fenn.',
+    editionMilestones: [
+      {
+        yearOrEra: '1759. dec.',
+        label: 'Hamburgi ősbemutató a hétéves háború idején',
+        detail:
+          'Telemann a hamburgi egyházi és nyilvános koncertélet számára állította össze a tizenkét tételes karácsonyi művet Ramler érzékeny (Empfindsamkeit) költeményére és négy evangélikus korálra építve.',
+      },
+      {
+        yearOrEra: '18. század második fele',
+        label: 'Hamburgi és berlini forráshagyomány',
+        detail:
+          'A mű 18. századi kéziratos forrásai a német könyvtári gyűjteményekben (többek között Berlinben és Hamburgban) őrizték meg Telemann gazdag fafúvós-, kürt- és zárókórusbeli trombitahangszerelését.',
+      },
+      {
+        yearOrEra: '20. század vége (1998)',
+        label: 'Forráskritikai újjáélesztés és Ludger Rémy referenciafelvétele',
+        detail:
+          'Hosszú mellőzöttség után a modern Telemann-kutatás és Ludger Rémy 1998-as (cpo) korabeli hangszeres felvétele helyezte vissza a művet a barokk karácsonyi repertoár élvonalába.',
+      },
+    ],
+    interpretiveCrux:
+      'A mű fő előadástörténeti kihívása a kései barokk ellenpont és az 1750-es évek új, érzékeny (Empfindsamkeit) retorikájának egyensúlya: az accompagnato recitativók finom szövegfestését és a béke-duett intimitását úgy kell kibontani, hogy a XII. tétel elsőként megszólaló trombitái valódi katartikus kitörésként hassanak.',
+    laymanTakeaway:
+      'Ezt a gyönyörű, 1759-ben háború idején írt karácsonyi kantátát két évszázadra szinte teljesen elfelejtették a könyvtárak polcain! Csak a 20. század végén, Ludger Rémy zenetudósi és karmesteri munkájával (1998) fedezte fel újra a világ Telemann békét kérő pásztorzenekét.',
+    citationIds: ['zohn-2008', 'harnoncourt-1989'],
+  },
+
+  'bach-bwv243': {
+    workId: 'bach-bwv243',
+    headline:
+      'Az 1723-as karácsonyi Esz-dúr ősváltozat (BWV 243a) négy betéttétellel vs. az 1733-as ragyogó D-dúr átdolgozás (BWV 243)',
+    autographAndPrimarySource:
+      'Mind az 1723-as karácsonyi Esz-dúr ősváltozat (BWV 243a), mind a végleges, 1733 körül készült D-dúr revízió (BWV 243) saját kezű Bach-autográf partitúrája fennmaradt; a kincset érő autográfokat a berlini Staatsbibliothek zu Berlin őrzi.',
+    editionMilestones: [
+      {
+        yearOrEra: '1723. dec. 25.',
+        label: 'Lipcsei karácsonyi ősbemutató Esz-dúrban (BWV 243a)',
+        detail:
+          'Első lipcsei karácsonyára Bach Esz-dúrban komponálta meg a művet, és négy német-latin karácsonyi betéttételt (Einlagesätze, köztük a Vom Himmel hoch fúgát) fűzött a latin szövegű tételek közé.',
+      },
+      {
+        yearOrEra: '1733 körül',
+        label: 'D-dúr átdolgozás (BWV 243, autográf: Staatsbibliothek zu Berlin)',
+        detail:
+          'Bach valószínűleg az 1733-as Mária látogatása (Visitatio Mariae) ünnepére áttette a művet az ünnepélyesebb, trombitabarát D-dúrba, elhagyta a négy karácsonyi betéttételt, és finomította a hangszerelést (többek között két harántfuvolával).',
+      },
+      {
+        yearOrEra: '1862 és 1955',
+        label: 'Bach-Gesellschaft (BGA) és Neue Bach-Ausgabe (NBA II/3)',
+        detail:
+          'A 19. századi összkiadás, majd a Neue Bach-Ausgabe kritikai kiadása (Alfred Dürr közreműködésével) pontosan egymás mellé állította a BWV 243a és a BWV 243 forrásait.',
+      },
+    ],
+    interpretiveCrux:
+      'A két fennmaradt Bach-autográf összevetése lenyűgöző bepillantást enged Bach műhelyébe: az Esz-dúr változat (BWV 243a) bensőségesebb, kifejezetten karácsonyi hangulatú a négy betéttétellel, míg az 1733-as D-dúr változat (BWV 243) a D-trombiták szikrázó fényével és sűrűbb hangszerelésével a teljes egyházi év legnagyobb ünnepi remekművévé tömöríti az ötszólamú kórusszövetet.',
+    laymanTakeaway:
+      'Bach kétszer is megírta a Magnificatot! Első lipcsei karácsonyán, 1723-ban még Esz-dúrban szólt, négy külön karácsonyi énekkel megtűzdelve; tíz évvel később viszont kivette a betéteket, és ragyogó, trombitáknak tökéletes D-dúrba tette át, ebből lett a ma világszerte ünnepelt változat.',
+    citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989'],
+  },
+
+  'bach-bwv140': {
+    workId: 'bach-bwv140',
+    headline:
+      'Elveszett autográf partitúra, fennmaradt 1731-es lipcsei szólamok és Bach 1748-as Schübler-korál orgonaátirata (BWV 645)',
+    autographAndPrimarySource:
+      'A Wachet auf, ruft uns die Stimme (BWV 140) eredeti autográf partitúrája elveszett. A mű hiteles szövegét az 1731. november 25-i lipcsei ősbemutatóhoz készült eredeti előadói szólamanyag őrizte meg (amelyet ma a lipcsei Tamás-iskola hagyatékából a Bach-Archiv Leipzig őriz, részben Bach saját kezű bejegyzéseivel).',
+    editionMilestones: [
+      {
+        yearOrEra: '1731. nov. 25.',
+        label: 'Lipcsei ősbemutató (Szentháromság utáni 27. vasárnap)',
+        detail:
+          'A naptár ritkasága miatt csak nagy ritkán fordult elő 27. vasárnap Szentháromság után: Bach kifejezetten erre a különleges napra írta meg a hét tételes korálkantátát, amelyből az eredeti előadói szólamok maradtak fenn.',
+      },
+      {
+        yearOrEra: '1748 körül',
+        label: 'Schübler-korálok (BWV 645): Bach saját orgonaátirata',
+        detail:
+          'Johann Georg Schübler zellai kiadásában maga Bach jelentette meg a IV. tétel („Zion hört die Wächter singen”) híres orgonatrió-átiratát, amely a kantáta dallamát a billentyűs irodalom örök slágerévé tette.',
+      },
+      {
+        yearOrEra: '1881 és 1968',
+        label: 'Bach-Gesellschaft és Neue Bach-Ausgabe (NBA I/27)',
+        detail:
+          'A kritikai összkiadások (Alfred Dürr filológiai munkássága nyomán) a fennmaradt 1731-es eredeti szólamokból rekonstruálták a legpontosabb partitúrát, beleértve a ritka violino piccolo szólót.',
+      },
+    ],
+    interpretiveCrux:
+      'Az egyik legizgalmasabb forráskritikai részlet a III. tétel (szoprán-basszus duett) szólóhangszere: az eredeti szólamanyag kis terccel magasabbra hangolt violino piccolót ír elő, amelynek ezüstös, ragyogó színe másként hat, mint a modern hegedű. Emellett a IV. tétel („Zion hört die Wächter singen”) tenor koráljában az előadóknak el kell dönteniük, hogy egyetlen szólista vagy a kórus valamennyi tenorja énekelje-e a cantus firmust.',
+    laymanTakeaway:
+      'Ennek a híres kantátának is elveszett a fő kézirata, de szerencsére megmaradtak az 1731-es lipcsei templomi kottalapok, amelyekből a zenészek és énekesek játszottak! Ráadásul a gyönyörű 4. tételre maga Bach is annyira büszke volt, hogy 1748-ban külön orgonadarabot (BWV 645) írt belőle.',
+    citationIds: ['durr-2005', 'wolff-2000'],
+  },
+
+  'adam-o-holy-night': {
+    workId: 'adam-o-holy-night',
+    headline:
+      'Az 1847-es roquemaure-i karácsonyi bemutató, John Sullivan Dwight 1855-ös angol fordítása és az 1906-os történelmi rádióadás',
+    autographAndPrimarySource:
+      'Placide Cappeau dél-franciaországi költő „Minuit, chrétiens” című versére Adolphe Adam 1847-ben komponálta meg a „Cantique de Noël” éneket, amely nem sokkal a december 24-i roquemaure-i ősbemutató után nyomtatásban is megjelent Párizsban szólóhangra és zongora- vagy orgonakíséretre.',
+    editionMilestones: [
+      {
+        yearOrEra: '1847. dec. 24.',
+        label: 'Roquemaure-i ősbemutató (Franciaország)',
+        detail:
+          'A dél-franciaországi Roquemaure plébánosa felkérésére született művet Emily Laurey operaénekesnő mutatta be az éjféli misén; a dal gyorsan elterjedt Franciaország templomaiban.',
+      },
+      {
+        yearOrEra: '1855',
+        label: 'John Sullivan Dwight angol fordítása: „O Holy Night”',
+        detail:
+          'A bostoni zenekritikus és rabszolgaság-ellenes gondolkodó, John Sullivan Dwight angol szövegváltozata (különösen a harmadik versszak „Chains shall He break” sora) tette az éneket az angolszász világ egyik legkedveltebb karácsonyi himnuszává.',
+      },
+      {
+        yearOrEra: '1906. dec. 24.',
+        label: 'Reginald Fessenden történelmi AM rádióközvetítése (Brant Rock)',
+        detail:
+          'A massachusettsi Brant Rock állomásról Reginald Fessenden kanadai feltaláló a korai emberi hang- és zeneközvetítő rádióadások egyik mérföldköveként maga játszotta el hegedűn az O Holy Night dallamát az Atlanti-óceán hajóinak rádiósai számára.',
+      },
+    ],
+    interpretiveCrux:
+      'Adam eredeti 1847-es kiadása bensőséges, mégis operai ívű szólóének orgona- vagy zongorakísérettel. A 19-20. századi kiadások és átdolgozások két jól elkülönülő előadói hagyományt teremtettek: a nagy romantikus operaénekesek (mint Luciano Pavarotti) drámai, szimfonikus zenekaros csúcspont-építését, illetve a brit katedráliskórusok (mint a cambridge-i King\'s College) tiszta fiúszoprán-szólóját és nagyszabású orgonás-kórusos áhítatát.',
+    laymanTakeaway:
+      'Az O Holy Night egy dél-franciaországi kisváros 1847-es éjféli miséjéről indult világhódító útjára, majd 1855-ben kapott angol szöveget. Sőt, 1906 karácsony estéjén zenetörténeti és technikatörténeti csoda is fűződik hozzá: ez volt az egyik legelső zenemű, amely valaha megszólalt a rádió hullámain!',
+    citationIds: ['studwell-1995'],
+  },
 };
 
 export function getSourceCriticismForWork(

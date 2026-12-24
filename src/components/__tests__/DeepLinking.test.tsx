@@ -103,7 +103,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       'true',
     );
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '24 / 199 forrás',
+      '30 / 231 forrás',
     );
     const shareBtn = screen.getByTestId('library-share-link-btn');
     expect(shareBtn).toBeInTheDocument();

@@ -7,6 +7,9 @@ import type {
   Recording,
   TimingSource,
 } from '../types/musicology';
+import { ADAM_O_HOLY_NIGHT } from './works/adam-o-holy-night';
+import { BACH_BWV140 } from './works/bach-bwv140';
+import { BACH_BWV243 } from './works/bach-bwv243';
 import { BACH_BWV248 } from './works/bach-bwv248';
 import { BACH_BWV582 } from './works/bach-bwv582';
 import { BACH_BWV988 } from './works/bach-bwv988';
@@ -17,6 +20,7 @@ import { CORELLI_OP6_8 } from './works/corelli-op6-8';
 import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
 import { GRUBER_SILENT_NIGHT } from './works/gruber-silent-night';
 import { HANDEL_MESSIAH } from './works/handel-messiah';
+import { HANDEL_MESSIAH_PART1 } from './works/handel-messiah-part1';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
 import { KODALY_GALANTA } from './works/kodaly-galanta';
 import { KODALY_HARY_JANOS } from './works/kodaly-hary-janos';
@@ -29,6 +33,8 @@ import { PUCCINI_TOSCA } from './works/puccini-tosca';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
 import { TCHAIKOVSKY_NUTCRACKER } from './works/tchaikovsky-nutcracker';
+import { TELEMANN_HIRTEN } from './works/telemann-hirten';
+import { TELEMANN_TRUMPET_D } from './works/telemann-trumpet-d';
 import { VAUGHAN_WILLIAMS_LARK } from './works/vaughan-williams-lark';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import {
@@ -458,6 +464,42 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Osztrák biedermeier és alpesi népéneki meghittség',
     ],
     ...COMPOSER_BIOGRAPHIES.gruber!,
+  },
+  {
+    id: 'telemann',
+    fullName: 'Georg Philipp Telemann',
+    shortName: 'Telemann',
+    birthYear: 1681,
+    deathYear: 1767,
+    era: 'barokk',
+    portraitSummary:
+      'A barokk és a kora gáláns stílus (Empfindsamkeit) legtermékenyebb német mestere, Bach és Händel személyes barátja, C. P. E. Bach keresztapja, aki a német, francia és olasz „vegyes stílust” páratlan hangszerismerettel egyesítette.',
+    laymanSummary:
+      'Bach és Händel jóbarátja, akit a saját korában Németország leghíresebb zeneszerzőjeként ünnepeltek: több mint háromezer ragyogó, friss dallamú darabot írt, köztük a barokk trombitairodalom legnépszerűbb versenyművét és egy meghitt betlehemi karácsonyi kantátát.',
+    stylisticHallmarks: [
+      'Vegyes stílus (vermischter Geschmack): francia, olasz és német elemek egysége',
+      'Királyi barokk clarino-trombita és színes fafúvós-hangszerelés',
+      'Kései érzékeny stílus (Empfindsamkeit) és költői accompagnato hangfestés',
+    ],
+    ...COMPOSER_BIOGRAPHIES.telemann!,
+  },
+  {
+    id: 'adam',
+    fullName: 'Adolphe Adam',
+    shortName: 'Adolphe Adam',
+    birthYear: 1803,
+    deathYear: 1856,
+    era: 'romantika',
+    portraitSummary:
+      'A párizsi romantikus balettzene (Giselle) és a francia opéra-comique mestere, akinek 1847-es Cantique de Noël (O Holy Night) című karácsonyi himnusza operai ívvel és 12/8-os pasztorális lüktetéssel hódította meg a világot.',
+    laymanSummary:
+      'A világhírű Giselle balett francia zeneszerzője, aki 1847-ben egy dél-franciaországi kisváros felkérésére megkomponálta a világ egyik legünnepélyesebb, libabőrös karácsonyi énekét, az O Holy Night (Ó, szent éj) dallamát.',
+    stylisticHallmarks: [
+      'Romantikus francia dallamív és operai csúcspont-építés',
+      '12/8-os himnikus-pasztorális lüktetés és színgazdag kíséret',
+      'A klasszikus balett korai vezérmotívum-dramaturgiája (Giselle)',
+    ],
+    ...COMPOSER_BIOGRAPHIES.adam!,
   },
 ];
 
@@ -1056,6 +1098,116 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Szuper kottás videó, amellyel szemmel is megkeresheted Kodály tréfás zenekari tüsszentését, a bécsi órajáték cselesztáját és a magyar cimbalom szédítő futamait!',
     ...PERFORMER_BIOGRAPHIES['ms-scores-orchestra']!,
   },
+  {
+    id: 'american-bach-soloists',
+    name: 'American Bach Soloists',
+    role: 'együttes',
+    activeTradition: 'Amerikai historikus régizenei és oratórium-tradíció (San Francisco)',
+    artisticProfile:
+      'Jeffrey Thomas által alapított San Franciscó-i korabeli hangszeres barokk zenekar és énekkar, amely a Grace Cathedral tágas akusztikájában szuggesztív drámai kontrasztokkal szólaltatja meg Händel Messiásának karácsonyi I. részét.',
+    laymanProfile:
+      'Nagyszerű San Franciscó-i régizenei zenekar és kórus, amelynek a monumentális Grace Cathedralban készült HD koncertjén teljes pompájában ragyog Händel karácsonyi Messiása.',
+    ...PERFORMER_BIOGRAPHIES['american-bach-soloists']!,
+  },
+  {
+    id: 'academy-of-ancient-music',
+    name: 'Academy of Ancient Music',
+    role: 'együttes',
+    activeTradition: 'Brit historikus régizenei tradíció (Cambridge / Oxford / London)',
+    artisticProfile:
+      'Világhírű brit korabeli hangszeres barokk zenekar, amely az oxfordi The Queen\'s College kórussal és Owen Reesszel kamarazeneien átlátható, kifinomult artikulációval világítja meg Händel Messiásának I. részét.',
+    laymanProfile:
+      'Anglia egyik legismertebb barokk zenekara, amely régi típusú hangszereken, oxfordi egyetemi kórussal közösen kristálytiszta, bensőséges karácsonyi hangzást varázsol.',
+    ...PERFORMER_BIOGRAPHIES['academy-of-ancient-music']!,
+  },
+  {
+    id: 'brabants-kamerorkest',
+    name: 'Brabants Kamerorkest (Huug Steketee)',
+    role: 'együttes',
+    activeTradition: 'Holland kamarazenekari és klasszikus trombita-tradíció (partitúravideó)',
+    artisticProfile:
+      'Holland kamarazenekari együttes Huug Steketee szólótrombitással: szinkronizált kottás Telemann-előadásuk feszes, fényes artikulációval teszi követhetővé a D-dúr trombitaverseny clarino-futamait.',
+    laymanProfile:
+      'Holland kamarazenekar és remek szólótrombitás közös, élőben futó kottás felvétele, amelyen szemmel is követheted Telemann nyolcperces barokk tűzijátékát.',
+    ...PERFORMER_BIOGRAPHIES['brabants-kamerorkest']!,
+  },
+  {
+    id: 'telemann-score-ensemble',
+    name: 'Barokk kamaraegyüttes (Clarino-felvétel)',
+    role: 'együttes',
+    activeTradition: 'Historikus barokk clarino-trombita és kamaravonós előadói gyakorlat',
+    artisticProfile:
+      'Bensőséges, beszédszerűen artikulált barokk kamarazenei formáció, amely rugalmas tempókkal és meleg continuo-hangzással emeli ki Telemann D-dúr trombitaversenyének gáláns eleganciáját.',
+    laymanProfile:
+      'Meleg, könnyed barokk kamaraegyüttes, amelynek felvételén puhább, beszédszerűbb hangszínnel hallgathatod össze Telemann híres trombitaversenyét.',
+    ...PERFORMER_BIOGRAPHIES['telemann-score-ensemble']!,
+  },
+  {
+    id: 'ludger-remy',
+    name: 'Ludger Rémy',
+    role: 'karmester',
+    activeTradition: 'Német historikus régizenei és Telemann-kutatási iskola (Michaelstein)',
+    artisticProfile:
+      'Német csembalista, karmester és zenetudós, aki a Telemann-Kammerorchester és Kammerchor Michaelstein élén a kései barokk és az Empfindsamkeit elfeledett kincseit hiteles, költői áttetszőséggel keltette új életre.',
+    laymanProfile:
+      'Kiváló német régizene-karmester, akinek hála ma csodálatos hangzásban fedezhetjük fel Telemann szívhez szóló 1759-es betlehemi pásztorkantátáját.',
+    ...PERFORMER_BIOGRAPHIES['ludger-remy']!,
+  },
+  {
+    id: 'jos-van-veldhoven',
+    name: 'Jos van Veldhoven',
+    role: 'karmester',
+    activeTradition: 'Holland historikus Bach-iskola (Netherlands Bach Society / All of Bach)',
+    artisticProfile:
+      'Harmincöt éven át a Netherlands Bach Society művészeti vezetője és az All of Bach sorozat megálmodója, akinek Bach-kantátáit és Magnificatját retorikai tisztaság, táncos ruganyosság és szuggesztív polifonikus egyensúly jellemzi.',
+    laymanProfile:
+      'A holland Bach-társaság legendás karmestere, akinek irányításával születtek a csodás All of Bach koncertfilmek: nála Bach minden szólama tisztán, örömmel és élettel telve szólal meg.',
+    ...PERFORMER_BIOGRAPHIES['jos-van-veldhoven']!,
+  },
+  {
+    id: 'emmanuelle-haim',
+    name: 'Emmanuelle Haïm',
+    role: 'karmester',
+    activeTradition: "Francia historikus barokk iskola (Le Concert d'Astrée)",
+    artisticProfile:
+      "A Le Concert d'Astrée alapító karmestere és csembalistája, aki szikrázó francia színházi energiával, rugalmas tempódramaturgiával és vibráló kamarazenei közvetlenséggel vezényli Bach D-dúr Magnificatját.",
+    laymanProfile:
+      'Hihetetlen energiájú francia karmesternő és csembalista, akinek keze alatt Bach Magnificatja szinte sziporkázik a frissességtől, örömtől és drámai színektől.',
+    ...PERFORMER_BIOGRAPHIES['emmanuelle-haim']!,
+  },
+  {
+    id: 'emoke-barath',
+    name: 'Baráth Emőke',
+    role: 'szoprán',
+    activeTradition: 'Budapesti Liszt Ferenc Zeneművészeti Egyetem és nemzetközi barokk énekiskola',
+    artisticProfile:
+      'Liszt Ferenc-díjas magyar barokk szoprán, a budapesti Zeneakadémia neveltje, aki ezüstös tónusával, borotvaéles koloratúratechnikájával és kifejező szövegformálásával Bach D-dúr Magnificatjának egyik legünnepeltebb mai szólistája.',
+    laymanProfile:
+      'Világhírű, Budapesten tanult magyar szopránénekesnő, akinek kristálytiszta, szárnyaló hangja Emmanuelle Haïm koncertjén a magyar régizenei iskola csúcsát mutatja meg Bach Magnificatjában.',
+    ...PERFORMER_BIOGRAPHIES['emoke-barath']!,
+  },
+  {
+    id: 'makris-orfelin',
+    name: 'Makris Szimfonikus Zenekar és Orfelin Kórus',
+    role: 'együttes',
+    activeTradition: 'Közép- és délkelet-európai szimfonikus-oratóriumi koncerttradíció (Belgrád / Újvidék)',
+    artisticProfile:
+      'A belgrádi Makris Szimfonikus Zenekar és az újvidéki Orfelin Kórus közös nagyzenekari-oratóriumi formációja, amely telt hangzással és ünnepélyes ívvel szólaltatja meg Bach Wachet auf (BWV 140) kantátáját.',
+    laymanProfile:
+      'Lelkes közép-európai zenekar és kórus közös élő koncertje, amellyel szépen összevetheted a telt modern hangzást a holland All of Bach korabeli hangszeres előadásával.',
+    ...PERFORMER_BIOGRAPHIES['makris-orfelin']!,
+  },
+  {
+    id: 'kings-college-choir',
+    name: "Choir of King's College, Cambridge",
+    role: 'együttes',
+    activeTradition: 'Ötszáznyolcvan éves brit katedrális- és kápolnakórus-hagyomány (Cambridge)',
+    artisticProfile:
+      "Az 1441-ben alapított cambridge-i King's College kórusa, amelynek tiszta fiúszoprán hangszíne és a gótikus kápolna legendás utózengése ikonikus keretet ad Adolphe Adam O Holy Night című karácsonyi himnuszának.",
+    laymanProfile:
+      "A világ talán leghíresebb karácsonyi kórusa Cambridge-ből: a régi gótikus kápolna mennyezete alatt angyali tisztasággal zengik fel az O Holy Night ünnepi dallamát.",
+    ...PERFORMER_BIOGRAPHIES['kings-college-choir']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -1083,6 +1235,12 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   TCHAIKOVSKY_NUTCRACKER,
   HANDEL_MESSIAH,
   GRUBER_SILENT_NIGHT,
+  HANDEL_MESSIAH_PART1,
+  TELEMANN_TRUMPET_D,
+  TELEMANN_HIRTEN,
+  BACH_BWV243,
+  BACH_BWV140,
+  ADAM_O_HOLY_NIGHT,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

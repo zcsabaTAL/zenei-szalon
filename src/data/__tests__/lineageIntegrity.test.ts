@@ -20,8 +20,8 @@ import {
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
 describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc integritása', () => {
-  it('CHRONOLOGICAL_COMPOSERS mind a 22 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Corelli 1653 -> Max Richter 1966)', () => {
-    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(22);
+  it('CHRONOLOGICAL_COMPOSERS mind a 24 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Corelli 1653 -> Max Richter 1966)', () => {
+    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(24);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.id).toBe('corelli');
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.birthYear).toBe(1653);

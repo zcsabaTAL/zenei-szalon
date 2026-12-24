@@ -41,7 +41,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(22);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(24);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -76,7 +76,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(54);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(64);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -84,8 +84,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(42);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(42);
+    expect(litCards).toHaveLength(44);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(44);
 
     // Turn off layman layer via ProfileMenu -> all layman callouts disappear
     await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -189,7 +189,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(42);
+    expect(litCards).toHaveLength(44);
 
     expect(
       litCards.find(
@@ -473,7 +473,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(42);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(44);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -849,10 +849,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 46 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 50 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('46');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(46);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('50');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(50);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -873,7 +873,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(46);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(50);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -896,13 +896,18 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'Jean Rondeau',
     );
 
-    // Role filters: tenor (2), hegedűművész (6), együttes (12)
+    // Role filters: tenor (2), szoprán (1: Baráth Emőke), hegedűművész (6), együttes (18)
     await user.click(screen.getByTestId('performer-role-filter-tenor'));
     expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    await user.click(screen.getByTestId('performer-role-filter-szopran'));
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(1);
+    expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
+      'Baráth Emőke',
+    );
     await user.click(screen.getByTestId('performer-role-filter-hegedumuvesz'));
     expect(screen.getAllByTestId('performer-card')).toHaveLength(6);
     await user.click(screen.getByTestId('performer-role-filter-egyuttes'));
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(12);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(18);
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'alapítva: 2007',
     );
@@ -1141,14 +1146,14 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(lineageTab);
     expect(lineageTab).toHaveAttribute('aria-selected', 'true');
 
-    // Chronological timeline renders all 22 composers from Corelli (1653) to Max Richter (1966)
+    // Chronological timeline renders all 24 composers from Corelli (1653) to Max Richter (1966)
     const timeline = screen.getByTestId('composer-chronology-timeline');
     const chips = within(timeline).getAllByTestId('chronology-composer-chip');
-    expect(chips).toHaveLength(22);
+    expect(chips).toHaveLength(24);
     expect(chips[0]).toHaveAttribute('data-composer-id', 'corelli');
     expect(chips[0]).toHaveTextContent('1653 - 1713');
-    expect(chips[21]).toHaveAttribute('data-composer-id', 'max-richter');
-    expect(chips[21]).toHaveTextContent('szül. 1966');
+    expect(chips[23]).toHaveAttribute('data-composer-id', 'max-richter');
+    expect(chips[23]).toHaveTextContent('szül. 1966');
 
     // Default thread is lineage-master-pupil -> 6 thread pills, Liszt is highlighted, Corelli is not, no comparison table
     expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(6);

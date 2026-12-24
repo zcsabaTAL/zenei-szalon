@@ -1895,6 +1895,183 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  telemann: {
+    portrait: {
+      fileName: 'telemann.jpg',
+      altText:
+        'Georg Philipp Telemann portréja (Valentin Daniel Preisler rézmetszete, 1750)',
+      caption: 'Valentin Daniel Preisler metszete (1750)',
+      creator: 'Valentin Daniel Preisler',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Telemann.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1681. március 14., Magdeburg',
+    deathDateAndPlace: '1767. június 25., Hamburg',
+    nationalityOrOrigin: 'Német (Magdeburg / Lipcse / Frankfurt / Hamburg)',
+    majorCenters: [
+      'Magdeburg',
+      'Lipcse',
+      'Eisenach',
+      'Frankfurt am Main',
+      'Hamburg',
+    ],
+    biographyNarrative:
+      'Georg Philipp Telemann a késő barokk és a kora gáláns stílus (Empfindsamkeit) egyik legnagyobb formátumú és legtermékenyebb német mestere volt, akit saját korában még Johann Sebastian Bachnál és Georg Friedrich Händelnél is szélesebb körben ünnepeltek. Zenei tehetségét szinte teljesen autodidakta módon bontakoztatta ki: gyermekként több hangszeren megtanult játszani, majd lipcsei jogi tanulmányai közben 1702-ben megalapította a híres Collegium Musicumot, amelyet később Bach vezetett tovább.\n\nEisenachi udvari éveiben szoros, élethosszig tartó barátságot kötött Bachhal (ő lett Carl Philipp Emanuel Bach keresztapja), Händellel pedig már fiatalon Halléban találkozott és egész életében levelezett. 1712 és 1721 között Frankfurt am Main zeneigazgatójaként alkotta meg legismertebb hangszeres versenyműveit (köztük a D-dúr trombitaversenyt, TWV 51:D7), majd 1721-től 1767-ben bekövetkezett haláláig Hamburg öt főtemplomának zeneigazgatójaként és a hamburgi opera vezetőjeként több mint háromezer művet írt, köztük a hetvennyolc évesen komponált A pásztorok a betlehemi jászolnál (TWV 1:797) című költői karácsonyi kantátát.',
+    biographyTimeline: [
+      {
+        period: '1681 - 1701',
+        place: 'Magdeburg és Hildesheim',
+        title: 'Autodidakta gyermekévek és első operakísérlet',
+        detail:
+          'Lelkészcsaládban született; szülei jogi pályára szánták, ám önszorgalomból megtanult hegedülni, fuvolázni, oboázni és csembalózni, és már 12 évesen operát komponált.',
+      },
+      {
+        period: '1701 - 1712',
+        place: 'Lipcse, Sorau és Eisenach',
+        title: 'A Collegium Musicum alapítása és barátság Bachhal',
+        detail:
+          'Lipcsében megalapította a diákkoncertek Collegium Musicumát, majd Eisenachban udvari koncertmesterként szoros barátságot kötött J. S. Bachhal és megismerte a lengyel-morva népzenét.',
+      },
+      {
+        period: '1712 - 1721',
+        place: 'Frankfurt am Main',
+        title: 'Városi zeneigazgató és a D-dúr trombitaverseny',
+        detail:
+          'Frankfurtban kantátaciklusokat, zenekari szviteket és ragyogó hangszeres versenyműveket komponált, köztük a barokk clarino-irodalom alapkövét, a D-dúr trombitaversenyt (TWV 51:D7).',
+        highlightsSalonWorkId: 'telemann-trumpet-d',
+      },
+      {
+        period: '1721 - 1754',
+        place: 'Hamburg és Párizs',
+        title: 'Hamburg zenei vezetője, Tafelmusik és párizsi diadal',
+        detail:
+          'Hamburg öt főtemplomának zeneigazgatójaként megalkotta a Tafelmusik gyűjteményt, saját kiadóvállalkozást működtetett, és 1737-es párizsi útján a francia közönség is ünnepelte.',
+      },
+      {
+        period: '1755 - 1767',
+        place: 'Hamburg',
+        title: 'Kései Empfindsamkeit és a 1759-es betlehemi pásztorkantáta',
+        detail:
+          'Hetvennyolc éves korában, a hétéves háború közepén komponálta Karl Wilhelm Ramler versére A pásztorok a betlehemi jászolnál (TWV 1:797) című lírai karácsonyi művét.',
+        highlightsSalonWorkId: 'telemann-hirten',
+      },
+    ],
+    historicalInfluences: [
+      'Vegyes stílus (vermischter Geschmack): francia nyitány, olasz concerto és német ellenpont szintézise',
+      'Közép-európai (lengyel és morva) népi táncritmika és hangszínvilág',
+      'Késő 18. századi gáláns stílus és Empfindsamkeit (érzékeny stílus)',
+    ],
+    historicalLegacy:
+      'Steven Zohn (2008) monográfiája rámutat, hogy Telemann a barokk és a bécsi klasszika közötti híd kulcsalakja volt: több mint háromezer művében páratlan hangszerismerettel, friss dallamossággal és közönségbarát formai leleménnyel készítette elő a modern koncertéletet.',
+    keyWorks: [
+      {
+        title: 'Tafelmusik (Musique de table)',
+        catalogOrYear: '1733 (3 sorozat)',
+        significance:
+          'A barokk kamara- és zenekari vegyes stílus enciklopédikus csúcsgyűjteménye.',
+      },
+      {
+        title: 'D-dúr trombitaverseny',
+        catalogOrYear: 'TWV 51:D7 (1714 körül)',
+        significance:
+          'A barokk clarino-natúrtrombita repertoárjának legnépszerűbb négytételes szólóversenyműve.',
+      },
+      {
+        title: 'Die Hirten an der Krippe zu Bethlehem',
+        catalogOrYear: 'TWV 1:797 (1759)',
+        significance:
+          'A késői Telemann költői, békét kérő karácsonyi oratórium-kantátája Karl Wilhelm Ramler szövegére.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Georg_Philipp_Telemann',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Georg_Philipp_Telemann',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  adam: {
+    portrait: {
+      fileName: 'adam.jpg',
+      altText:
+        'Adolphe Adam francia zeneszerző litográfia-portréja (Nicolas-Eustache Maurin, 1850 körül)',
+      caption: 'Nicolas-Eustache Maurin litográfiája (1850 körül)',
+      creator: 'Nicolas-Eustache Maurin',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Adolphe_Adam_by_Maurin.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1803. július 24., Párizs',
+    deathDateAndPlace: '1856. május 3., Párizs',
+    nationalityOrOrigin: 'Francia (Párizs)',
+    majorCenters: ['Párizs', 'London', 'Szentpétervár', 'Roquemaure'],
+    biographyNarrative:
+      'Adolphe-Charles Adam a francia romantikus balettzene és a vígopera (opéra-comique) egyik legnépszerűbb 19. századi mestere, a Párizsi Konzervatórium későbbi zeneszerzés-professzora volt. Édesapja, Jean-Louis Adam zongoraprofesszor kezdetben ellenezte fia zenei pályáját, ám a fiatal Adolphe François-Adrien Boieldieu tanítványaként hamar kitűnt ragyogó dallamérzékével és színpadi ösztönével.\n\n1836-ban A lonjumeau-i postakocsis (Le postillon de Lonjumeau) című vígoperájával aratott európai sikert, 1841-ben pedig a Giselle című romantikus balettjével a klasszikus táncművészet egyik örök alapkövét alkotta meg (a vezérmotívumok korai balettbeli alkalmazásával). 1847-ben Placide Cappeau dél-franciaországi költő Minuit, chrétiens című versére komponálta meg a Cantique de Noël (O Holy Night) himnikus karácsonyi éneket, amely John Sullivan Dwight angol fordításával és 1906-os történelmi rádióközvetítésével a világ egyik legünnepeltebb karácsonyi dallamává vált.',
+    biographyTimeline: [
+      {
+        period: '1803 - 1829',
+        place: 'Párizs',
+        title: 'Párizsi Konzervatórium és Boieldieu műhelye',
+        detail:
+          'Zongorista apja ellenkezése dacára a Párizsi Konzervatóriumon Boieldieu tanítványa lett, és korai vígoperáival gyorsan meghódította a párizsi színházakat.',
+      },
+      {
+        period: '1830 - 1841',
+        place: 'Párizs, London és Szentpétervár',
+        title: 'A postakocsis sikere és a Giselle (1841) világhíre',
+        detail:
+          '1836-ban bemutatta A lonjumeau-i postakocsist, majd 1841-ben a párizsi Operában diadalmaskodott a Giselle romantikus balettel.',
+      },
+      {
+        period: '1847',
+        place: 'Roquemaure és Párizs',
+        title: 'A Cantique de Noël (O Holy Night) megszületése',
+        detail:
+          'Placide Cappeau Minuit, chrétiens című versére néhány nap alatt megkomponálta a Cantique de Noël ünnepi szólóénekét, amelyet 1847 karácsony estéjén mutattak be Roquemaure-ban.',
+        highlightsSalonWorkId: 'adam-o-holy-night',
+      },
+      {
+        period: '1849 - 1856',
+        place: 'Párizs',
+        title: 'Konzervatóriumi professzorság és kései színpadi művek',
+        detail:
+          '1849-től a Párizsi Konzervatórium zeneszerzéstanáraként tanította többek között Léo Delibes-et, és megírta A kalóz (Le corsaire) balett zenéjét; 1856-ban Párizsban hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Francia opéra-comique hagyomány (François-Adrien Boieldieu és Daniel Auber)',
+      '19. századi párizsi romantikus balettdramaturgia és bel canto énekstílus',
+      'Francia egyházi himnusz- és 12/8-os pasztorális énekhagyomány',
+    ],
+    historicalLegacy:
+      'A Giselle balett a klasszikus táncszínpadok elmaradhatatlan alappillére maradt, a Cantique de Noël (O Holy Night) pedig másfél évszázada köti össze az operai szólóéneklést, a nagykórus-hagyományt és a karácsonyi ünnepkört világszerte.',
+    keyWorks: [
+      {
+        title: 'Giselle (romantikus balett)',
+        catalogOrYear: '1841',
+        significance:
+          'A romantikus klasszikus balettzene egyik legmaradandóbb remekműve, korai vezérmotívum-technikával.',
+      },
+      {
+        title: 'Cantique de Noël (O Holy Night / Minuit, chrétiens)',
+        catalogOrYear: '1847',
+        significance:
+          'A 19. századi karácsonyi repertoár egyik legdrámaibb, himnikus ívű szóló- és kóruséneke.',
+      },
+      {
+        title: 'A lonjumeau-i postakocsis és A kalóz (Le corsaire)',
+        catalogOrYear: '1836 / 1856',
+        significance:
+          'A francia vígopera és romantikus balett színgazdag, szellemes színpadi sikerdarabjai.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Adolphe_Adam',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Adolphe_Adam',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -2984,5 +3161,155 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'Ideális vizuális párja a frankfurti élő koncertfelvételnek a Hallgatóterem A/B összehasonlítójában.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/H%C3%A1ry_J%C3%A1nos',
+  },
+
+  'american-bach-soloists': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1989,
+    nationalityOrOrigin: 'Egyesült Államok (San Francisco)',
+    careerHighlights: [
+      '1989-ben Jeffrey Thomas által San Franciscóban alapított, korabeli hangszereken játszó amerikai régizenei együttes és kórus.',
+      'A San Franciscó-i Grace Cathedralban minden év decemberében nagy sikerű, élő historikus Messiás-előadásokat tartanak.',
+      '2014-es HD koncertfelvételük tágas katedrális-akusztikával és energikus barokk artikulációval mutatja be Händel Messiásának teljes I. (Karácsonyi) részét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/American_Bach_Soloists',
+  },
+
+  'academy-of-ancient-music': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1973,
+    nationalityOrOrigin: 'Egyesült Királyság (Cambridge / London)',
+    careerHighlights: [
+      '1973-ban Christopher Hogwood által alapított (az 1726-os londoni társaság nevét továbbvivő) világhírű brit historikus kamarazenekar.',
+      'Több mint ötszáz díjnyertes lemezfelvétellel a nemzetközi régizenei mozgalom egyik meghatározó műhelye Bach, Händel, Vivaldi és Mozart repertoárjában.',
+      'Az oxfordi The Queen\'s College kórussal és Owen Reesszel rögzített 2021-es Messiás-előadásuk áttetsző, bensőséges brit barokk hangzással ragyog.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Academy_of_Ancient_Music',
+  },
+
+  'brabants-kamerorkest': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1979,
+    nationalityOrOrigin: 'Hollandia (Észak-Brabant)',
+    careerHighlights: [
+      'A hollandiai Észak-Brabant térségének nagy múltú kamarazenekari hagyományát képviselő együttes.',
+      'Huug Steketee neves holland szólótrombitással (a hágai Residentie Orkest egykori szólótrombitásával és a Királyi Konzervatórium professzorával) készült szinkronizált kottás Telemann-felvételük kristálytiszta elemzési etalon.',
+      'Világos, feszes barokk artikulációjuk élő partitúrával együtt mutatja be a D-dúr trombitaverseny clarino-futamait.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Georg_Philipp_Telemann',
+  },
+
+  'telemann-score-ensemble': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2020,
+    nationalityOrOrigin: 'Nemzetközi barokk kamaraegyüttes',
+    careerHighlights: [
+      'Korabeli clarino-hangzásideált követő kamarazenekari és basso continuo formáció Georg Philipp Telemann D-dúr trombitaversenyének tolmácsolására.',
+      'Meleg, áttetsző vonós- és csembalókísérettel, valamint rugalmas barokk tempókkal ellenpontozza a feszesebb modern szólótrombita-felfogást.',
+      'Kiváló A/B összehasonlítási pár a Hallgatóteremben a szinkronizált kottás felvétel mellett.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Baroque_trumpet',
+  },
+
+  'ludger-remy': {
+    portrait: undefined,
+    birthYear: 1949,
+    deathYear: 2017,
+    nationalityOrOrigin: 'Németország (Kalkar / Bréma / Weimar)',
+    careerHighlights: [
+      '1949 és 2017 között élt német csembalista, karmester és zenetudós, a 17-18. századi német barokk repertoár egyik legelkötelezettebb újrafelfedezője.',
+      'A weimari Franz Liszt Zeneművészeti Főiskola régizenei professzoraként és a Telemann-Kammerorchester Michaelstein vezetőjeként több tucat elfeledett Telemann-, C. P. E. Bach- és Stölzel-művet támasztott fel.',
+      '1998-as cpo-felvétele Telemann Die Hirten an der Krippe zu Bethlehem (TWV 1:797) kantátájáról a mű nemzetközi hivatkozási alapja.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Ludger_R%C3%A9my',
+  },
+
+  'jos-van-veldhoven': {
+    portrait: {
+      fileName: 'jos-van-veldhoven.jpg',
+      altText: 'Jos van Veldhoven holland karmester portréfotója',
+      caption: 'Jos van Veldhoven portréfotója (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Jos_van_Veldhoven_ontvangt_Gouden_Speld.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthYear: 1952,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Hollandia (Utrecht)',
+    careerHighlights: [
+      '1952-ben született holland karmester és zenetudós, 1983 és 2018 között harmincöt éven át a Netherlands Bach Society (Nederlandse Bachvereniging) művészeti vezetője.',
+      'Az ő kezdeményezésére indult el a világhírű, ingyenesen hozzáférhető All of Bach digitális koncertsorozat, amely Bach teljes életművét korabeli hangszereken rögzíti.',
+      'Bach D-dúr Magnificatjának (BWV 243) és Wachet auf (BWV 140) kantátájának utrechti és naardeni felvételei az All of Bach projekt ékkövei.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Jos_van_Veldhoven',
+  },
+
+  'emmanuelle-haim': {
+    portrait: {
+      fileName: 'emmanuelle-haim.jpg',
+      altText: 'Emmanuelle Haïm francia csembalista és karmester portréfotója',
+      caption: 'Emmanuelle Haïm portréfotója (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA 3.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Emmanuelle_Haim.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthYear: 1962,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Párizs / Lille)',
+    careerHighlights: [
+      '1962-ben Párizsban született francia csembalóművész és karmester, a Párizsi Konzervatórium egykori többszörös díjazottja és William Christie munkatársa.',
+      '2000-ben megalapította a Le Concert d\'Astrée barokk együttest, amely a francia és német barokk vokális zene egyik legenergikusabb nemzetközi műhelyévé vált.',
+      'A Berlini és Bécsi Filharmonikusok vendégkarmestere; Bach D-dúr Magnificatjában (BWV 243) Baráth Emőkével együtt sziporkázó francia színpadi lendülettel kelti életre az ötszólamú polifóniát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Emmanuelle_Ha%C3%AFm',
+  },
+
+  'emoke-barath': {
+    portrait: undefined,
+    birthYear: 1985,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Kerepestarcsa / Budapest)',
+    careerHighlights: [
+      '1985-ben született Liszt Ferenc- és Junior Prima-díjas magyar szoprán, aki a budapesti Liszt Ferenc Zeneművészeti Egyetemen Pászthy Júlia növendékeként, majd a firenzei konzervatóriumban szerzett diplomát.',
+      'A 2011-es innsbrucki Cesti Barokk Énekverseny győzteseként a nemzetközi régizenei színpadok egyik legünnepeltebb csillaga (Philippe Jaroussky, William Christie, Emmanuelle Haïm és Fischer Ádám állandó partnere).',
+      'Bach D-dúr Magnificatjának (BWV 243) Emmanuelle Haïm és a Le Concert d\'Astrée élő előadásában kristálytiszta, ezüstös barokk szopránjával képviseli a magyar zeneakadémiai énekiskolát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Em%C5%91ke_Bar%C3%A1th',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Bar%C3%A1th_Em%C5%91ke',
+  },
+
+  'makris-orfelin': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2015,
+    nationalityOrOrigin: 'Szerbia (Belgrád / Újvidék)',
+    careerHighlights: [
+      'A 2015-ben Belgrádban alapított Makris Szimfonikus Zenekar és az újvidéki Orfelin Kórus (Tamara Adamov Petijević és Predrag Gosta együttműködésében) közös közép-európai koncertformációja.',
+      'Széles oratórium- és kantátarepertoárjuk Bach, Händel és Mozart főműveit élő koncerttermi lendülettel szólaltatja meg.',
+      'Bach Wachet auf, ruft uns die Stimme (BWV 140) kantátájában a holland All of Bach kamaraelőadás mellé kínálnak meleg, nagy ívű koncerttermi A/B párhuzamot.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140',
+  },
+
+  'kings-college-choir': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1441,
+    nationalityOrOrigin: 'Egyesült Királyság (Cambridge)',
+    careerHighlights: [
+      '1441-ben VI. Henrik angol király által alapított világhírű cambridge-i kápolnakórus (fiúszopránok és egyetemi kórusösztöndíjasok).',
+      '1918 óta minden karácsony este világszerte milliók hallgatják a BBC-n élőben közvetített A Festival of Nine Lessons and Carols szertartásukat.',
+      'A gótikus King\'s College Chapel legendás akusztikájában megszólaló O Holy Night (Cantique de Noël) a brit karácsonyi kórusművészet egyik legünnepélyesebb pillanata.',
+    ],
+    wikipediaUrl:
+      "https://en.wikipedia.org/wiki/Choir_of_King's_College,_Cambridge",
   },
 };

@@ -72,17 +72,20 @@ export interface ComposerProfile {
   readonly wikipediaAttribution: string;
 }
 
+export type PerformerRole =
+  | 'orgonaművész'
+  | 'karmester'
+  | 'zongoraművész'
+  | 'csembalóművész'
+  | 'tenor'
+  | 'szoprán'
+  | 'hegedűművész'
+  | 'együttes';
+
 export interface PerformerProfile {
   readonly id: string;
   readonly name: string;
-  readonly role:
-    | 'orgonaművész'
-    | 'karmester'
-    | 'zongoraművész'
-    | 'csembalóművész'
-    | 'tenor'
-    | 'hegedűművész'
-    | 'együttes';
+  readonly role: PerformerRole;
   readonly activeTradition: string;
   readonly artisticProfile: string;
   readonly laymanProfile: string;

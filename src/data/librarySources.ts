@@ -248,6 +248,8 @@ export const CITATION_SOURCE_LINKS: Readonly<
   'burrows-1991': [getCitationWorldCatLink('burrows-1991')],
   'wiley-1985': [getCitationWorldCatLink('wiley-1985')],
   'studwell-1995': [getCitationWorldCatLink('studwell-1995')],
+  'zohn-2008': [getCitationWorldCatLink('zohn-2008')],
+  'durr-2005': [getCitationWorldCatLink('durr-2005')],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -2799,6 +2801,409 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['kodaly-hary-janos'],
     relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
   },
+  // Wave 25: +2 Composers, +6 Works, +10 Performers
+  {
+    id: 'wiki-composer-telemann',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Georg Philipp Telemann (1681 - 1767)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1681 - 1767',
+    summary:
+      'A késő barokk és a gáláns stílus legtermékenyebb német mesterének magdeburgi, lipcsei, frankfurti és hamburgi életútja, műjegyzéke és kortársi kapcsolatai Bachhal és Händellel.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Georg_Philipp_Telemann',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Georg_Philipp_Telemann',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-trumpet-d', 'telemann-hirten'],
+    relatedConceptIds: [
+      'node-clarino-baroque-trumpet-telemann',
+      'node-oratorio-parody-chorale',
+    ],
+  },
+  {
+    id: 'wiki-composer-adam',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Adolphe Adam (1803 - 1856)',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1803 - 1856',
+    summary:
+      'A párizsi romantikus balett (Giselle), az opéra-comique és az 1847-es Cantique de Noël (O Holy Night) francia zeneszerzőjének életrajza és munkássága.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Adolphe_Adam',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Adolphe_Adam',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'adam',
+    relatedWorkIds: ['adam-o-holy-night'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk', 'node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-work-handel-messiah-part1',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'G. F. Händel: Messiás, HWV 56 - I. (Karácsonyi) rész',
+    subtitle: 'Angol és magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1741',
+    summary:
+      'A Messiás teljes karácsonyi I. részének tételfelépítése az e-moll Francia nyitánytól és a Comfort ye áriától a For unto us a Child is born, Pifa és Glory to God tételekig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Messi%C3%A1s_(H%C3%A4ndel)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Messiah_(Handel)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah-part1'],
+    relatedConceptIds: [
+      'node-messiah-part1-prophecy-pastorale',
+      'node-baroque-oratorio-chorus-handel',
+    ],
+  },
+  {
+    id: 'wiki-work-telemann-trumpet-d',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'G. Ph. Telemann: D-dúr trombitaverseny, TWV 51:D7 (műjegyzék és clarino)',
+    subtitle: 'Angol nyelvű műjegyzéki és hangszertörténeti szócikkek (CC BY-SA 4.0)',
+    yearLabel: '1714',
+    summary:
+      'Enciklopédikus háttér Telemann hangszeres versenyműveihez (TWV 51) és a szelepek nélküli barokk clarino-natúrtrombita akusztikájához.',
+    externalLinks: [
+      {
+        label: 'Telemann műjegyzék (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/List_of_compositions_by_Georg_Philipp_Telemann',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Baroque trumpet (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Baroque_trumpet',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-trumpet-d'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'wiki-work-telemann-hirten',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'G. Ph. Telemann: A pásztorok a betlehemi jászolnál (TWV 1:797)',
+    subtitle: 'Angol nyelvű zeneszerzői és szövegírói szócikkek (CC BY-SA 4.0)',
+    yearLabel: '1759',
+    summary:
+      'Történeti háttér Telemann 1759-es hamburgi karácsonyi pásztorkantátájához és szövegírójához, Karl Wilhelm Ramlerhez.',
+    externalLinks: [
+      {
+        label: 'Georg Philipp Telemann (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Georg_Philipp_Telemann',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Karl Wilhelm Ramler (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Karl_Wilhelm_Ramler',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-hirten'],
+    relatedConceptIds: [
+      'node-oratorio-parody-chorale',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
+  {
+    id: 'wiki-work-bach-bwv243',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'J. S. Bach: Magnificat D-dúr, BWV 243',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1723 / 1733',
+    summary:
+      'Bach 1723-as Esz-dúr karácsonyi ősváltozatának (BWV 243a) és 1733-as D-dúr átdolgozásának (BWV 243) keletkezéstörténete, tételszerkezete és ötszólamú polifóniája.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Magnificat_(Bach)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedConceptIds: ['node-magnificat-five-voice-polyphony'],
+  },
+  {
+    id: 'wiki-work-bach-bwv140',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'J. S. Bach: Wachet auf, ruft uns die Stimme, BWV 140',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1731',
+    summary:
+      'Bach 1731. november 25-én bemutatott szimmetrikus korálkantátájának története, Philipp Nicolai 1599-es éneke, a violino piccolo és a BWV 645 Schübler-orgonaátirat.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv140'],
+    relatedConceptIds: ['node-chorale-cantata-wachet-auf'],
+  },
+  {
+    id: 'wiki-work-adam-o-holy-night',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Adolphe Adam: O Holy Night (Cantique de Noël)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1847',
+    summary:
+      'Placide Cappeau 1847-es francia verse, Adolphe Adam dallama, John Sullivan Dwight 1855-ös angol fordítása és Reginald Fessenden 1906-os történelmi karácsonyi rádióadása.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/O_Holy_Night',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'adam',
+    relatedWorkIds: ['adam-o-holy-night'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  {
+    id: 'wiki-performer-american-bach-soloists',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'American Bach Soloists (San Francisco)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1989',
+    summary:
+      'Jeffrey Thomas San Franciscó-i korabeli hangszeres barokk zenekarának és énekkarának története és Grace Cathedral Messiás-hagyománya.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/American_Bach_Soloists',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'american-bach-soloists',
+    relatedWorkIds: ['handel-messiah-part1'],
+    relatedConceptIds: ['node-messiah-part1-prophecy-pastorale'],
+  },
+  {
+    id: 'wiki-performer-academy-of-ancient-music',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'Academy of Ancient Music (Cambridge / London)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1973',
+    summary:
+      'A Christopher Hogwood által 1973-ban újjáalapított világhírű brit korabeli hangszeres régizenei zenekar története és diszkográfiája.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Academy_of_Ancient_Music',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'academy-of-ancient-music',
+    relatedWorkIds: ['handel-messiah-part1'],
+    relatedConceptIds: ['node-messiah-part1-prophecy-pastorale'],
+  },
+  {
+    id: 'wiki-performer-brabants-kamerorkest',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'Brabants Kamerorkest és Huug Steketee (Telemann partitúravideó)',
+    subtitle: 'Angol nyelvű zeneszerzői háttér-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1714 / 2010',
+    summary:
+      'Enciklopédikus háttér Georg Philipp Telemann D-dúr trombitaversenyének szinkronizált kottás előadásához.',
+    externalLinks: [
+      {
+        label: 'Georg Philipp Telemann (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Georg_Philipp_Telemann',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'brabants-kamerorkest',
+    relatedWorkIds: ['telemann-trumpet-d'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'wiki-performer-telemann-score-ensemble',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'Barokk kamaraegyüttes (Clarino-trombita előadási hagyomány)',
+    subtitle: 'Angol nyelvű hangszertörténeti szócikk (CC BY-SA 4.0)',
+    yearLabel: '2020',
+    summary:
+      'Háttérforrás a barokk natúrtrombita (clarino) és a kamarazenei basso continuo játék hagyományához Telemann D-dúr versenyművében.',
+    externalLinks: [
+      {
+        label: 'Baroque trumpet (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Baroque_trumpet',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'telemann-score-ensemble',
+    relatedWorkIds: ['telemann-trumpet-d'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'wiki-performer-ludger-remy',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Ludger Rémy (1949 - 2017)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1949 - 2017',
+    summary:
+      'A német csembalista, karmester és Telemann-kutató életútja, valamint a Telemann-Kammerorchester Michaelstein úttörő lemezfelvételei.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Ludger_R%C3%A9my',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ludger-remy',
+    relatedWorkIds: ['telemann-hirten'],
+    relatedConceptIds: ['node-oratorio-parody-chorale'],
+  },
+  {
+    id: 'wiki-performer-jos-van-veldhoven',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Jos van Veldhoven (szül. 1952)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1952',
+    summary:
+      'A Netherlands Bach Society egykori művészeti vezetője és az All of Bach digitális projekt megálmodója, Bach BWV 243 és BWV 140 felvételeinek karmestere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Jos_van_Veldhoven',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'jos-van-veldhoven',
+    relatedWorkIds: ['bach-bwv243', 'bach-bwv140'],
+    relatedConceptIds: [
+      'node-magnificat-five-voice-polyphony',
+      'node-chorale-cantata-wachet-auf',
+    ],
+  },
+  {
+    id: 'wiki-performer-emmanuelle-haim',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Emmanuelle Haïm (szül. 1962)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1962',
+    summary:
+      "A Le Concert d'Astrée alapító francia csembalistájának és karmesterének pályája, valamint Bach D-dúr Magnificatjának frankfurti koncertelőadása.",
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Emmanuelle_Ha%C3%AFm',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'emmanuelle-haim',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedConceptIds: ['node-magnificat-five-voice-polyphony'],
+  },
+  {
+    id: 'wiki-performer-emoke-barath',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán',
+    title: 'Baráth Emőke (szül. 1985)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1985',
+    summary:
+      'A budapesti Liszt Ferenc Zeneművészeti Egyetemen nevelkedett Liszt Ferenc-díjas magyar barokk szoprán nemzetközi pályafutása és Bach-felvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bar%C3%A1th_Em%C5%91ke',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Em%C5%91ke_Bar%C3%A1th',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'emoke-barath',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedConceptIds: ['node-magnificat-five-voice-polyphony'],
+  },
+  {
+    id: 'wiki-performer-makris-orfelin',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Előadói háttér',
+    title: 'Makris Szimfonikus Zenekar és Orfelin Kórus (BWV 140 előadás)',
+    subtitle: 'Angol nyelvű kantáta háttér-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2015',
+    summary:
+      'Háttérforrás a belgrádi Makris Szimfonikus Zenekar és az újvidéki Orfelin Kórus Bach Wachet auf (BWV 140) koncertelőadásához.',
+    externalLinks: [
+      {
+        label: 'Wachet auf, BWV 140 (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'makris-orfelin',
+    relatedWorkIds: ['bach-bwv140'],
+    relatedConceptIds: ['node-chorale-cantata-wachet-auf'],
+  },
+  {
+    id: 'wiki-performer-kings-college-choir',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: "Choir of King's College, Cambridge",
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1441',
+    summary:
+      "Az 1441-ben alapított cambridge-i King's College fiúkórusának története és a világhírű karácsonyi Nine Lessons and Carols szertartás hagyománya.",
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: "https://en.wikipedia.org/wiki/Choir_of_King's_College,_Cambridge",
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'kings-college-choir',
+    relatedWorkIds: ['adam-o-holy-night'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -3206,6 +3611,141 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-carol-ostinato-shchedryk',
       'node-passacaglia-ostinato',
+    ],
+  },
+  {
+    id: 'imslp-handel-messiah-part1',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'G. F. Händel: Messiás, HWV 56 - I. (Karácsonyi) rész (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Chrysander összkiadás és kóruskották)',
+    yearLabel: '1741',
+    summary:
+      'A Messiás teljes karácsonyi I. részének (Nr. 1 - 21) zenekari és vokális partitúrája az e-moll Francia nyitánytól a Pifa pasztorálon és a Glory to God trombitás kórusán át a His Yoke is easy fináléig.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Messiah,_HWV_56_(Handel,_George_Frideric)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah-part1'],
+    relatedConceptIds: [
+      'node-messiah-part1-prophecy-pastorale',
+      'node-baroque-oratorio-chorus-handel',
+    ],
+  },
+  {
+    id: 'imslp-telemann-trumpet-d',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'G. Ph. Telemann: D-dúr trombitaverseny, TWV 51:D7 (partitúra és szólamok)',
+    subtitle: 'Petrucci Music Library (IMSLP / drezdai források alapján)',
+    yearLabel: '1714',
+    summary:
+      'Telemann négytételes D-dúr trombitaversenyének közkincs partitúrája a clarino-regiszter skálafutamainak és a trombita nélküli III. Grave tételnek a kottakövetéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Trumpet_Concerto_in_D_major,_TWV_51:D7_(Telemann,_Georg_Philipp)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-trumpet-d'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'imslp-telemann-hirten',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kottatár',
+    title: 'G. Ph. Telemann: A pásztorok a betlehemi jászolnál, TWV 1:797 (Telemann IMSLP katalógus)',
+    subtitle: 'Petrucci Music Library (IMSLP / Georg Philipp Telemann közkincs gyűjtemény)',
+    yearLabel: '1759',
+    summary:
+      'Georg Philipp Telemann egyházi kantátáinak és karácsonyi műveinek (TWV 1 sorozat) közkincs IMSLP gyűjtőoldala a 18. századi források és korálok böngészéséhez.',
+    externalLinks: [
+      {
+        label: 'Telemann kottatár megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Category:Telemann,_Georg_Philipp',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-hirten'],
+    relatedConceptIds: [
+      'node-oratorio-parody-chorale',
+      'node-clarino-baroque-trumpet-telemann',
+    ],
+  },
+  {
+    id: 'imslp-bach-bwv243',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'J. S. Bach: Magnificat D-dúr, BWV 243 (teljes partitúra és BGA kiadás)',
+    subtitle: 'Petrucci Music Library (IMSLP / Bach-Gesellschaft Ausgabe)',
+    yearLabel: '1733',
+    summary:
+      'Az ötszólamú (SSATB) D-dúr Magnificat teljes zenekari és kóruspartitúrája az Omnes generationes fúga, a Suscepit Israel tonus peregrinus és a ciklikus Gloria Patri követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Magnificat_in_D_major,_BWV_243_(Bach,_Johann_Sebastian)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedConceptIds: [
+      'node-magnificat-five-voice-polyphony',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'imslp-bach-bwv140',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'J. S. Bach: Wachet auf, ruft uns die Stimme, BWV 140 (kantátapartitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Bach-Gesellschaft Ausgabe)',
+    yearLabel: '1731',
+    summary:
+      'A héttételes Esz-dúr korálkantáta teljes közkincs partitúrája a nyitó korálfantázia, a violino piccolo duett és a világhírű IV. tétel („Zion hört die Wächter singen”) tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140_(Bach,_Johann_Sebastian)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv140'],
+    relatedConceptIds: [
+      'node-chorale-cantata-wachet-auf',
+      'node-oratorio-parody-chorale',
+    ],
+  },
+  {
+    id: 'imslp-adam-o-holy-night',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Adolphe Adam: Cantique de Noël (O Holy Night, eredeti és kóruskották)',
+    subtitle: 'Petrucci Music Library (IMSLP / 19. századi közkincs kiadások)',
+    yearLabel: '1847',
+    summary:
+      'Adolphe Adam 1847-es Cantique de Noël (Minuit, chrétiens / O Holy Night) énekének eredeti francia és későbbi kórus-zongora közkincs kottakiadásai.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Cantique_de_No%C3%ABl_(Adam,_Adolphe)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'adam',
+    relatedWorkIds: ['adam-o-holy-night'],
+    relatedConceptIds: [
+      'node-carol-ostinato-shchedryk',
+      'node-rubato-agogics',
     ],
   },
 ];
@@ -3880,6 +4420,193 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       'node-ethnomusicology-folk-research',
     ],
   },
+  {
+    id: 'mek-handel-messiah-part1',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Adventi oratórium',
+    title: 'Adventi Messiás-hagyomány Budapesten: Ferencsik János és a magyar kórusiskola',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Hitelesített magyar források Ferencsik János oratórium-estjeiről, Szabolcsi Bence Händel-értékeléséről és Kodály Zoltán magyar kóruskultúrájáról a Messiás I. részéhez.',
+    laymanSummary:
+      'Megismerheted, hogyan vált a Messiás teljes karácsonyi első része a budapesti adventi hangversenyek ünnepi csúcspontjává.',
+    externalLinks: [
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-messiah-part1'],
+    relatedConceptIds: ['node-messiah-part1-prophecy-pastorale'],
+  },
+  {
+    id: 'mek-telemann-trumpet-d',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Barokk udvari zene',
+    title: 'Telemann, a 18. századi magyar főúri udvarok és a hazai fúvósiskola',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források az Esterházy-udvar barokk hangszeres kultúrájáról és a II. világháború utáni hazai régizenei-kamarazenekari mozgalomról.',
+    laymanSummary:
+      'Háttérforrások arról, hogyan jutott el Telemann barokk világa a magyar kastélyokba és a mai Zeneakadémia trombitaművészeihez.',
+    externalLinks: [
+      {
+        label: 'Esterházy Miklós József herceg (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-trumpet-d'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'mek-telemann-hirten',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Barokk pásztorkantáta',
+    title: 'Magyarországi barokk karácsonyi pásztorénekek és Telemann kései kantátája',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Hitelesített magyar zenetörténeti források a 18. századi Kárpát-medencei protestáns korálhagyományról és a 20. századi magyar kamarakórus-reneszánszról.',
+    laymanSummary:
+      'Megmutatja a szoros rokonságot a régi magyarországi templomi pásztorénekek és Telemann meghitt 1759-es betlehemi kantátája között.',
+    externalLinks: [
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'telemann',
+    relatedWorkIds: ['telemann-hirten'],
+    relatedConceptIds: ['node-oratorio-parody-chorale'],
+  },
+  {
+    id: 'mek-bach-bwv243-barath-emoke',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Zeneakadémiai énekiskola',
+    title: 'Baráth Emőke, a budapesti Zeneakadémia és Bach D-dúr Magnificatjának hazai hagyománya',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Hitelesített magyar források Liszt Ferenc Zeneakadémia-alapításáról, Kodály kórusmozgalmáról és Ferencsik János Bach-előadásairól, amelyek talaján Baráth Emőke nemzetközi régizenei sikerei is megszülettek.',
+    laymanSummary:
+      'Háttérforrások a budapesti Zeneakadémia világhírű ének- és régizenei iskolájához, amelyet Baráth Emőke ragyogóan képvisel Bach Magnificatjában.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedPerformerId: 'emoke-barath',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedConceptIds: ['node-magnificat-five-voice-polyphony'],
+  },
+  {
+    id: 'mek-bach-bwv140-koral',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Korál- és orgonahagyomány',
+    title: 'A „Wachet auf” (BWV 140 / 645) a magyar protestáns korál- és orgonakultúrában',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti lexikonforrások a Zeneakadémia orgona- és kórusiskolájáról, valamint Bach adventi korálkantátáinak hazai recepciójáról.',
+    laymanSummary:
+      'Megmutatja, hogyan lett a Wachet auf dallama orgonán és kórusban egyaránt a magyar adventi templomok egyik legkedveltebb Bach-műve.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'bach',
+    relatedWorkIds: ['bach-bwv140'],
+    relatedConceptIds: ['node-chorale-cantata-wachet-auf'],
+  },
+  {
+    id: 'mek-adam-o-holy-night',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Romantikus balett és himnusz',
+    title: 'Adolphe Adam budapesti Giselle-hagyománya és az „Ó, szent éj” (O Holy Night)',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar színház- és zenetörténeti források a Magyar Állami Operaház romantikus balett- és énekhagyományáról Adolphe Adam korától napjainkig.',
+    laymanSummary:
+      'Háttérforrások Adolphe Adam magyarországi jelenlétéhez a budapesti Operaház Giselle-előadásaitól a karácsonyi Ó, szent éj koncertekig.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Táncművészet (Magyarország a XX. században, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Erkel Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'adam',
+    relatedWorkIds: ['adam-o-holy-night'],
+    relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
 ];
 
 export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -4406,6 +5133,54 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Silent Night',
       url: 'https://en.wikipedia.org/wiki/Silent_Night',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-messiah-part1-prophecy-pastorale': [
+    {
+      label: 'Magyar Wikipédia · Messiás (Händel)',
+      url: 'https://hu.wikipedia.org/wiki/Messi%C3%A1s_(H%C3%A4ndel)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Messiah (Handel)',
+      url: 'https://en.wikipedia.org/wiki/Messiah_(Handel)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-clarino-baroque-trumpet-telemann': [
+    {
+      label: 'Magyar Wikipédia · Trombita',
+      url: 'https://hu.wikipedia.org/wiki/Trombita',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Baroque trumpet',
+      url: 'https://en.wikipedia.org/wiki/Baroque_trumpet',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-magnificat-five-voice-polyphony': [
+    {
+      label: 'Angol Wikipédia · Magnificat (Bach)',
+      url: 'https://en.wikipedia.org/wiki/Magnificat_(Bach)',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Tonus peregrinus',
+      url: 'https://en.wikipedia.org/wiki/Tonus_peregrinus',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-chorale-cantata-wachet-auf': [
+    {
+      label: 'Angol Wikipédia · Wachet auf, ruft uns die Stimme, BWV 140',
+      url: 'https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Chorale cantata',
+      url: 'https://en.wikipedia.org/wiki/Chorale_cantata',
       kind: 'wikipedia-en',
     },
   ],

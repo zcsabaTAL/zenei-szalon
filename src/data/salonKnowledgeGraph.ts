@@ -37,7 +37,7 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     title: 'Zenetörténeti műhely és esztétika',
     subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A huszonnégy mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
+      'A harminc mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -167,6 +167,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'corelli-op6-8',
       'bach-bwv988',
       'handel-messiah',
+      'handel-messiah-part1',
+      'telemann-trumpet-d',
+      'telemann-hirten',
+      'bach-bwv243',
+      'bach-bwv140',
     ],
     relatedConceptIds: [
       'node-neapolitan-picardy',
@@ -178,6 +183,10 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-goldberg-canon-architecture',
       'node-canon-quodlibet-french-overture',
       'node-baroque-oratorio-chorus-handel',
+      'node-messiah-part1-prophecy-pastorale',
+      'node-clarino-baroque-trumpet-telemann',
+      'node-magnificat-five-voice-polyphony',
+      'node-chorale-cantata-wachet-auf',
     ],
   },
   {
@@ -529,13 +538,15 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A modern Bach-biográfia alapköve, amely a lipcsei Tamás-kántorság liturgiatörténeti hátterét, a Karácsonyi oratórium paródiaeljárását és a kórusszerkesztés teológiai-formai egységét tárja fel.',
     laymanSummary:
       'Lebilincselő életrajz, amelyből kiderül, hogyan dolgozott Bach Lipcsében a Karácsonyi oratóriumon, és hogyan alakította át saját korábbi dallamait ünnepi egyházi remekművekké.',
-    relatedWorkIds: ['bach-bwv248', 'bach-bwv988'],
+    relatedWorkIds: ['bach-bwv248', 'bach-bwv988', 'bach-bwv243', 'bach-bwv140'],
     relatedConceptIds: [
       'node-oratorio-parody-chorale',
       'node-baroque-ritornello-program-music',
       'node-fugue-architecture',
       'node-goldberg-canon-architecture',
       'node-canon-quodlibet-french-overture',
+      'node-magnificat-five-voice-polyphony',
+      'node-chorale-cantata-wachet-auf',
     ],
   },
   {
@@ -935,9 +946,10 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Mérvadó zenetudományi kézikönyv Händel 1741-es Messiás oratóriumának 24 napos megkomponálásáról, az 1742-es dublini jótékonysági ősbemutatóról, a korabeli előadói változatokról és a Halleluja kórus homofon-unisono-fúga szerkezeti felépítéséről.',
     laymanSummary:
       'Világos, élvezetes kézikönyv Händel Messiásáról: elmeséli az 1742-es dublini ősbemutató izgalmas történetét, és lépésről lépésre megmutatja, mitől olyan elsöprő erejű a Halleluja kórus.',
-    relatedWorkIds: ['handel-messiah'],
+    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
     relatedConceptIds: [
       'node-baroque-oratorio-chorus-handel',
+      'node-messiah-part1-prophecy-pastorale',
       'node-oratorio-parody-chorale',
       'node-fugue-architecture',
     ],
@@ -975,10 +987,58 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Kultúrtörténeti és zenetörténeti forráskönyv az európai és amerikai karácsonyi énekkincs történetéről: részletesen dokumentálja Franz Xaver Gruber és Joseph Mohr 1818-as oberndorfi Stille Nachtjának eredetét, valamint Mikola Leontovics ukrán Scsedrikjének Carol of the Bells néven befutott világkarrierjét.',
     laymanSummary:
       'Olvasmányos történeti gyűjtemény a világ legismertebb karácsonyi énekeiről: megismerheted belőle a Csendes éj 1818-as karácsonyestéjét és az ukrán Scsedrikből lett Carol of the Bells kalandos útját.',
-    relatedWorkIds: ['leontovych-carol', 'gruber-silent-night'],
+    relatedWorkIds: [
+      'leontovych-carol',
+      'gruber-silent-night',
+      'adam-o-holy-night',
+    ],
     relatedConceptIds: [
       'node-carol-ostinato-shchedryk',
       'node-concerto-grosso-pastorale',
+    ],
+  },
+  {
+    id: 'zohn-2008',
+    author: 'Steven Zohn',
+    year: 2008,
+    title:
+      "Music for a Mixed Taste: Style, Genre, and Meaning in Telemann's Instrumental Works.",
+    publisher: 'Oxford University Press',
+    city: 'New York',
+    formattedCitation:
+      "Steven Zohn (2008): Music for a Mixed Taste: Style, Genre, and Meaning in Telemann's Instrumental Works. Oxford University Press, New York, 2008.",
+    relevanceSummary:
+      'A modern Telemann-kutatás alapmonográfiája, amely feltárja a német, francia, olasz és közép-európai népi elemeket egyesítő „vegyes stílust” (vermischter Geschmack), a drezdai udvari versenymű-forrásokat és a késői Empfindsamkeit műhelyét.',
+    laymanSummary:
+      'Kiváló angol monográfia, amely megmutatja, miért rajongott a 18. század Telemann friss, sokszínű zenéjéért, és hogyan születtek trombitaversenyei és költői hamburgi művei.',
+    relatedWorkIds: ['telemann-trumpet-d', 'telemann-hirten'],
+    relatedConceptIds: [
+      'node-clarino-baroque-trumpet-telemann',
+      'node-baroque-ritornello-program-music',
+      'node-concerto-grosso-pastorale',
+    ],
+  },
+  {
+    id: 'durr-2005',
+    author: 'Alfred Dürr',
+    year: 2005,
+    title:
+      'The Cantatas of J. S. Bach: With Their Librettos in German-English Parallel Text.',
+    translatorOrEditionNote:
+      'Angolra fordította és átdolgozta Richard D. P. Jones',
+    publisher: 'Oxford University Press',
+    city: 'Oxford',
+    formattedCitation:
+      'Alfred Dürr (2005): The Cantatas of J. S. Bach: With Their Librettos in German-English Parallel Text. Átdolgozta Richard D. P. Jones. Oxford University Press, Oxford, 2005.',
+    relevanceSummary:
+      'A Bach-kantáták és a lipcsei liturgikus vokális életmű legtekintélyesebb forráskritikai és formaelemző kézikönyve, részletesen tárgyalva a Wachet auf (BWV 140) szimmetrikus korálkantáta-szerkezetét és a Magnificat (BWV 243a / 243) keletkezéstörténetét.',
+    laymanSummary:
+      'A világ leghíresebb kalauza Bach kantátáihoz: tételről tételre, közérthetően mutatja be a Wachet auf híres dallamainak és a D-dúr Magnificat csillogó tételeinek születését.',
+    relatedWorkIds: ['bach-bwv243', 'bach-bwv140'],
+    relatedConceptIds: [
+      'node-magnificat-five-voice-polyphony',
+      'node-chorale-cantata-wachet-auf',
+      'node-oratorio-parody-chorale',
     ],
   },
 ];
@@ -1369,6 +1429,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bach-bwv248',
       'bach-bwv988',
       'handel-messiah',
+      'handel-messiah-part1',
+      'bach-bwv243',
+      'bach-bwv140',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -1378,6 +1441,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv988-var10',
       'bwv988-var16',
       'handel-messiah-hallelujah',
+      'messiah1-1',
+      'messiah1-5',
+      'messiah1-10',
+      'bwv243-4',
+      'bwv243-7',
+      'bwv243-11',
+      'bwv140-1',
     ],
     citationIds: [
       'williams-2003',
@@ -1549,6 +1619,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mahler-sym5',
       'puccini-tosca',
       'dubrovay-fellini',
+      'adam-o-holy-night',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -1556,6 +1627,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mahler5-mvt4',
       'tosca-elucevan-full',
       'dubrovay-fellini-full',
+      'adam-ohn-full',
     ],
     citationIds: ['repp-1990', 'walker-1989', 'zychowicz-2011', 'budden-2002'],
   },
@@ -1682,6 +1754,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'vivaldi-four-seasons',
       'bach-bwv248',
       'richter-recomposed',
+      'telemann-trumpet-d',
+      'bach-bwv243',
+      'bach-bwv140',
     ],
     relatedSectionIds: [
       'vivaldi-spring-1',
@@ -1694,8 +1769,22 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'richter-spring-1',
       'richter-summer-3',
       'richter-winter-1',
+      'telemann-td-2',
+      'telemann-td-4',
+      'bwv243-1',
+      'bwv243-2',
+      'bwv243-8',
+      'bwv243-12',
+      'bwv140-3',
+      'bwv140-6',
     ],
-    citationIds: ['talbot-2000', 'wolff-2000', 'harnoncourt-1989', 'fink-2005'],
+    citationIds: [
+      'talbot-2000',
+      'wolff-2000',
+      'harnoncourt-1989',
+      'fink-2005',
+      'zohn-2008',
+    ],
   },
   {
     id: 'node-concerto-grosso-pastorale',
@@ -1711,6 +1800,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli-op6-8',
       'vivaldi-four-seasons',
       'gruber-silent-night',
+      'handel-messiah-part1',
+      'telemann-trumpet-d',
+      'telemann-hirten',
+      'adam-o-holy-night',
     ],
     relatedSectionIds: [
       'corelli-1',
@@ -1719,6 +1812,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli-6',
       'vivaldi-spring-3',
       'gruber-silent-night-full',
+      'messiah1-9',
+      'messiah1-10',
+      'telemann-td-1',
+      'telemann-td-3',
+      'telemann-hirten-1',
+      'telemann-hirten-2',
+      'telemann-hirten-3',
+      'adam-ohn-full',
     ],
     citationIds: [
       'allsop-1999',
@@ -1727,6 +1828,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'smith-2016',
       'van-boer-2017',
       'studwell-1995',
+      'zohn-2008',
     ],
   },
   {
@@ -1739,7 +1841,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A lutheránus barokk oratórium három eltérő nézőpontot sző egyetlen dramaturgiává (Christoph Wolff, 2000): a bibliai történetet elbeszélő Evangélista recitativóit, a személyes lelki reflexiót hordozó szólóáriákat és a gyülekezet közös imáját megtestesítő négyszólamú korálokat. A Karácsonyi oratórium (BWV 248) híres példája a barokk paródiaeljárásnak (amely a 18. században nem gúnyolódást, hanem igényes, új szövegre történő átkomponálást jelentett): Bach korábbi világi köszöntő-kantátáinak (BWV 213, BWV 214) legszebb tételeit emelte át gondos hangfestő és retorikai finomhangolással a karácsonyi ünnepkörbe (Nikolaus Harnoncourt, 1989).',
     laymanExplanation:
       'A zenetörténetben a „paródia” nem viccelődést jelent: Bach úgy gondolta, hogy a szász udvarnak írt ragyogó ünnepi zenéi túl értékesek ahhoz, hogy csak egyszer szólaljanak meg, ezért új, karácsonyi szöveggel és finom módosításokkal örök életű egyházi mesterművé emelte őket a Karácsonyi oratóriumban.',
-    relatedWorkIds: ['bach-bwv248', 'handel-messiah'],
+    relatedWorkIds: [
+      'bach-bwv248',
+      'handel-messiah',
+      'telemann-hirten',
+      'bach-bwv243',
+      'bach-bwv140',
+    ],
     relatedSectionIds: [
       'bwv248-1',
       'bwv248-2',
@@ -1749,8 +1857,17 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv248-8',
       'bwv248-9',
       'handel-messiah-hallelujah',
+      'telemann-hirten-1',
+      'telemann-hirten-4',
+      'telemann-hirten-7',
+      'telemann-hirten-10',
+      'telemann-hirten-12',
+      'bwv243-10',
+      'bwv140-1',
+      'bwv140-4',
+      'bwv140-7',
     ],
-    citationIds: ['wolff-2000', 'harnoncourt-1989', 'burrows-1991'],
+    citationIds: ['wolff-2000', 'harnoncourt-1989', 'burrows-1991', 'durr-2005'],
   },
   {
     id: 'node-classical-surprise-variation',
@@ -1995,8 +2112,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Georg Friedrich Händel az angol oratórium műfajában a kórust emelte a zenedráma főszereplőjévé (Donald Burrows, 1991; Nikolaus Harnoncourt, 1989). A Messiás (HWV 56, 1741) II. részét lezáró Halleluja kórusban mindössze 94 ütem alatt négy nagy barokk textúratípus fonódik egymásba: pattogó homofon akklamáció („Hallelujah”), monumentális egyszólamú kórus-unisono („For the Lord God omnipotent reigneth”), áhítatos korálszerű nyugvópont („The kingdom of this world”), végül a basszusból induló, trombitákkal megtámogatott barokk fúga („And He shall reign for ever and ever”), amelyet a felfelé lépcsőző „King of Kings” kiáltások és egy drámai generálpauza koronáz meg.',
     laymanExplanation:
       'Azért annyira hatásos Händel Halleluja kórusa, mert egy percig sem marad egyhangú: hol mindenki együtt kiált ujjongó akkordokat, hol egyetlen óriási közös hangon énekel az egész kórus, hol halkan megnyugszik, hol pedig fúgában kergetik egymást a szólamok a trombiták felett!',
-    relatedWorkIds: ['handel-messiah'],
-    relatedSectionIds: ['handel-messiah-hallelujah'],
+    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
+    relatedSectionIds: [
+      'handel-messiah-hallelujah',
+      'messiah1-3',
+      'messiah1-5',
+      'messiah1-8',
+      'messiah1-9',
+    ],
     citationIds: ['burrows-1991', 'harnoncourt-1989'],
   },
   {
@@ -2032,9 +2155,103 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A karácsonyi vokális repertoár két legmaradandóbb alkotása a lehető legnagyobb gazdaságossággal ér el egyetemes hatást (William E. Studwell, 1995). Mykola Leontovych 1916-os Scsedrikje (később Carol of the Bells) egyetlen ősi, négyhangos (b-a-b-g) 3/4-es ukrán újévi ostinato-sejtre rétegez négy egyenrangú a cappella szólamot és ereszkedő ellenpontot. Ezzel szemben Franz Xaver Gruber 1818-as Csendes éje (Stille Nacht) a barokk 6/8-os siciliano-pasztorál (Corelli, Bach) békés bölcsődal-ringatását sűríti egyetlen 12 ütemes, mindössze három alapfokú harmóniára (I-V-IV-I) épülő, tökéletes arányú dallamívbe.',
     laymanExplanation:
       'Érdekes látni, hogy a két legismertebb téli-karácsonyi kórusmű egyaránt pici, egyszerű zenei építőkockákból született! A Carol of the Bells mindössze négy pörgő hangból épít egész harangzúgást, a Csendes éj pedig tizenkét ringatózó ütemből és három alapakkordból varázsol időtlen szentesti békét.',
-    relatedWorkIds: ['leontovych-carol', 'gruber-silent-night'],
-    relatedSectionIds: ['leontovych-carol-full', 'gruber-silent-night-full'],
+    relatedWorkIds: [
+      'leontovych-carol',
+      'gruber-silent-night',
+      'adam-o-holy-night',
+    ],
+    relatedSectionIds: [
+      'leontovych-carol-full',
+      'gruber-silent-night-full',
+      'adam-ohn-full',
+    ],
     citationIds: ['studwell-1995'],
+  },
+  {
+    id: 'node-messiah-part1-prophecy-pastorale',
+    pillarId: 'form-architecture',
+    title: 'Próféciától a betlehemi pasztorálig: a Messiás I. részének íve',
+    summary:
+      'Hogyan épít Händel a komor e-moll Francia nyitánytól az ószövetségi próféciákon és a For unto us a Child is born nagykóruson át a Pifa pasztorálig és a trombitás Glory to Godig egységes karácsonyi zenedrámát.',
+    deepExplanation:
+      'A Messiás (HWV 56) I. része nem elbeszélő opera, hanem tökéletes hangnemi és dramaturgiai ív (Donald Burrows, 1991; Nikolaus Harnoncourt, 1989). Händel a sötét e-moll Francia nyitány után a névrokon E-dúr „Comfort ye” recitativóval bontja ki a fény motívumát, majd sötét prófécia-jelenetekkel (d-moll tűzpróba, h-moll kromatikus „darkness” unisono) fokozza a feszültséget a G-dúr „For unto us a Child is born” négyszeres akklamációjáig. Ezután következik az oratórium egyetlen elbeszélő blokkja: a 12/8-os C-dúr Pifa (dudabasszusos itáliai pasztorál), a szoprán pásztor-recitativók és az egész műben elsőként megszólaló barokk trombiták a D-dúr „Glory to God” kórusban.',
+    laymanExplanation:
+      'A Messiás teljes első része olyan, mint egy gyönyörűen felépített ünnepi film: komor, téli várakozással indul, sötét drámai viharokon át jut el a szikrázó „For unto us a Child is born” kórusig, aztán megáll az idő a békés Pifa pásztorzenénél, végül felcsendülnek az angyalok trombitái!',
+    relatedWorkIds: ['handel-messiah-part1'],
+    relatedSectionIds: [
+      'messiah1-1',
+      'messiah1-2',
+      'messiah1-3',
+      'messiah1-4',
+      'messiah1-6',
+      'messiah1-7',
+      'messiah1-8',
+      'messiah1-9',
+      'messiah1-10',
+    ],
+    citationIds: ['burrows-1991', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-clarino-baroque-trumpet-telemann',
+    pillarId: 'performance-practice',
+    title: 'Barokk clarino-trombita, természetes felhangsor és sonata da chiesa (Telemann)',
+    summary:
+      'Hogyan csalogatnak elő szelepek nélküli barokk natúrtrombitán kristálytiszta dallamokat a magas clarino-regiszterben, és miért hallgat a hangszer a moll lassú tételben.',
+    deepExplanation:
+      'A 18. századi barokk natúrtrombitán nem voltak szelepek: a zenész kizárólag az ajakfeszesség és a levegősebesség szabályozásával tudta megszólaltatni a cső természetes felhangsorát (Nikolaus Harnoncourt, 1989; Steven Zohn, 2008). Mivel a hangok csak a nyolcadik felhang fölött, az úgynevezett clarino-regiszterben rendeződnek összefüggő diatonikus skálává, Telemann D-dúr trombitaversenye (TWV 51:D7) és a Die Hirten (TWV 1:797) zárókórusa is ebben a ragyogó, királyi magasságban szárnyal, míg a versenymű III. (h-moll Grave) tételében a trombita tudatosan hallgat (tacet), teret adva a vonósok szuszpenziós ellenpontjának és a szólista pihenőjének.',
+    laymanExplanation:
+      'A régi barokk trombitán egyetlen billentyű vagy szelep sem volt! A trombitásnak olyan ügyesen kellett formálnia a levegőt és az ajkát, hogy a cső legmagasabb, csillogó „clarino” hangjain éneklő dallamokat és gyors futamokat játsszon, a sötétebb moll lassú tételben pedig megpihenjen.',
+    relatedWorkIds: ['telemann-trumpet-d', 'telemann-hirten'],
+    relatedSectionIds: [
+      'telemann-td-1',
+      'telemann-td-2',
+      'telemann-td-3',
+      'telemann-td-4',
+      'telemann-hirten-12',
+    ],
+    citationIds: ['zohn-2008', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-magnificat-five-voice-polyphony',
+    pillarId: 'form-architecture',
+    title: 'Ötszólamú polifónia (SSATB), tonus peregrinus és ciklikus keret (BWV 243)',
+    summary:
+      'Bach D-dúr Magnificatjának ritka ötszólamú kórusszövete, tömör stretto-fúgái, gregorián cantus firmusa és a záró doxológia ciklikus visszatérése.',
+    deepExplanation:
+      'Johann Sebastian Bach a lipcsei ünnepi Magnificatban (BWV 243) a szokásos négy helyett öt kórusszólamot (két szoprán, alt, tenor, basszus: SSATB) alkalmaz, amellyel rendkívüli, szimfonikus teltségű polifonikus sűrűséget ér el (Christoph Wolff, 2000; Alfred Dürr, 2005; Nikolaus Harnoncourt, 1989). Az „Omnes generationes” alig másfél perces tételében öt szólam torlódik egymásra (stretto), a „Suscepit Israel” basszus nélküli női tercettje fölött az oboa az ősi gregorián „tonus peregrinus” dallamot énekli cantus firmusként, a záró „Gloria Patri” tétel pedig a „Sicut erat in principio” (miképpen kezdetben vala) sorra szó szerint visszahozza az I. tétel nyitó Magnificat-zenéjét.',
+    laymanExplanation:
+      'Bach ebben a félórás remekműben négy helyett öt énekszólamot (két szopránt!) használ, így a kórus sokkal dúsabban és fényesebben ragyog. A mű végén pedig egy zseniális csavarral a „miképpen kezdetben vala” szavaknál pontosan a legelső tétel ujjongó zenéje tér vissza!',
+    relatedWorkIds: ['bach-bwv243'],
+    relatedSectionIds: [
+      'bwv243-1',
+      'bwv243-4',
+      'bwv243-6',
+      'bwv243-7',
+      'bwv243-10',
+      'bwv243-11',
+      'bwv243-12',
+    ],
+    citationIds: ['wolff-2000', 'durr-2005', 'harnoncourt-1989'],
+  },
+  {
+    id: 'node-chorale-cantata-wachet-auf',
+    pillarId: 'form-architecture',
+    title: 'Szimmetrikus korálkantáta, violino piccolo és Schübler-átirat (BWV 140)',
+    summary:
+      'Hogyan épít Bach Philipp Nicolai 1599-es énekének három versszakára héttételes hídformát, két szerelmi duettet és a világhírű IV. tétel kettős rétegét.',
+    deepExplanation:
+      'A Wachet auf, ruft uns die Stimme (BWV 140) a lutheránus korálkantáta legtisztább szimmetrikus mesterműve (Alfred Dürr, 2005; Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989). A hét tételt Philipp Nicolai 1599-es énekének három versszaka keretezi és felezi meg (I. monumentális Esz-dúr korálfantázia szoprán cantus firmusszal és Alleluja-fúgával, IV. „Zion hört die Wächter singen” unisono tenorkorál független, táncos vonósellendallammal, amelyet Bach 1748-ban orgonára is átírt BWV 645 néven, és VII. négyszólamú zárókorál a magas violino piccolo csillogásával). A két fél között szimmetrikusan két recitativo-duett pár bontja ki a Lélek és a Vőlegény szerelmi dialógusát.',
+    laymanExplanation:
+      'A Wachet auf úgy épül fel, mint egy tökéletes szimmetrikus híd: az 1., a 4. és a 7. tételben három teljesen más köntösben tér vissza ugyanaz a régi himnusz (közte a világhírű, ringatózó „Zion hört die Wächter singen” dallammal), a közéjük ékelt részekben pedig két gyönyörű szerelmi duett hangzik fel.',
+    relatedWorkIds: ['bach-bwv140'],
+    relatedSectionIds: [
+      'bwv140-1',
+      'bwv140-3',
+      'bwv140-4',
+      'bwv140-6',
+      'bwv140-7',
+    ],
+    citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989'],
   },
 ];
 
@@ -2338,6 +2555,66 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Két karácsonyi kórusarchetípus: ukrán ostinato és alpesi 6/8-os pasztorál',
     explanation:
       'Mind a Carol of the Bells (Scsedrik) négyhangos ukrán ostinatója, mind a Csendes éj tizenkét ütemes 6/8-os bölcsődala megmutatja, hogyan válik a legnagyobb zenei egyszerűség egyetemes emberi örökséggé.',
+  },
+  {
+    id: 'edge-handel-messiah-part1-hallelujah',
+    sourceWorkId: 'handel-messiah-part1',
+    targetWorkId: 'handel-messiah',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-messiah-part1-prophecy-pastorale',
+    label: 'A Messiás nagy íve: a karácsonyi I. résztől a Halleluja kórusig',
+    explanation:
+      'A Messiás I. részében a „Glory to God” kórusban megszólaló barokk trombiták és a „For unto us a Child is born” homofon-polifonikus váltakozása egyenesen előkészíti a II. rész záró csúcspontját, a D-dúr Halleluja kórust.',
+  },
+  {
+    id: 'edge-telemann-trumpet-corelli',
+    sourceWorkId: 'telemann-trumpet-d',
+    targetWorkId: 'corelli-op6-8',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-clarino-baroque-trumpet-telemann',
+    label: 'Corelli sonata da chiesa arányai Telemann trombitaversenyében',
+    explanation:
+      'Telemann D-dúr trombitaversenye a Corelli által klasszikussá tett négytételes templomi szonáta (lassú-gyors-lassú-gyors) arányait egyesíti a német clarino-trombita felhangsor-virtuozitásával.',
+  },
+  {
+    id: 'edge-telemann-hirten-bach-oratorio',
+    sourceWorkId: 'telemann-hirten',
+    targetWorkId: 'bach-bwv248',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-oratorio-parody-chorale',
+    label: 'Két jóbarát karácsonyi műhelye: Bach 1734-es és Telemann 1759-es oratóriuma',
+    explanation:
+      'Az egymással élethosszig tartó barátságot ápoló Bach lipcsei Karácsonyi oratóriumától (1734) huszonöt évvel később Telemann hamburgi Die Hirten (1759) kantátája ugyanazokra az evangélikus korálokra építve nyit ajtót az érzékeny Empfindsamkeit kora felé.',
+  },
+  {
+    id: 'edge-bach-bwv243-bwv248',
+    sourceWorkId: 'bach-bwv243',
+    targetWorkId: 'bach-bwv248',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-magnificat-five-voice-polyphony',
+    label: 'Lipcsei D-dúr trombitás ünnep: Magnificat (1733) és Karácsonyi oratórium (1734)',
+    explanation:
+      'Mindössze egy év választja el Bach D-dúr Magnificatjának (BWV 243) 1733-as revízióját és a Karácsonyi oratórium (BWV 248) 1734-es bemutatóját: mindkettőt a három D-trombita és az üstdob ünnepélyes ragyogása, valamint a sűrű bachi kórusfúga köti össze.',
+  },
+  {
+    id: 'edge-bach-bwv140-bwv582',
+    sourceWorkId: 'bach-bwv140',
+    targetWorkId: 'bach-bwv582',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-chorale-cantata-wachet-auf',
+    label: 'A lipcsei korálkantátától az orgonairodalom csúcsáig (BWV 645 és BWV 582)',
+    explanation:
+      'Bach a Wachet auf kantáta (BWV 140) világhírű IV. tételét 1748-ban maga írta át orgonára (Schübler-korál, BWV 645), szoros szellemi rokonságban a weimari BWV 582-től a kései lipcsei orgonaművészetig ívelő kontrapunktikus pályával.',
+  },
+  {
+    id: 'edge-adam-gruber-carols',
+    sourceWorkId: 'adam-o-holy-night',
+    targetWorkId: 'gruber-silent-night',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-carol-ostinato-shchedryk',
+    label: 'Két 19. századi karácsonyi világhimnusz: Csendes éj (1818) és O Holy Night (1847)',
+    explanation:
+      'Gruber 1818-as alpesi 6/8-os bölcsődala (Stille Nacht) és Adolphe Adam 1847-es párizsi operai ívű 12/8-os karácsonyi himnusza (Cantique de Noël) a 19. század két legmaradandóbb, egymást kiegészítő szentesti éneke.',
   },
 ];
 

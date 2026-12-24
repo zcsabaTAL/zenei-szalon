@@ -790,6 +790,203 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'handel-messiah-part1': {
+    workId: 'handel-messiah-part1',
+    headline:
+      'Adventi Messiás-estek Budapesten: Ferencsik János, a Zeneakadémia kórusai és a hazai régizenei megújulás',
+    triviaBullets: [
+      'A budapesti Zeneakadémia Nagytermében és a fővárosi templomokban a Messiás teljes karácsonyi I. része (a Pifa pasztoráltól a For unto us a Child is born és Glory to God kórusokig) az adventi koncertévad egyik legkedveltebb pillére.',
+      'Ferencsik János és a 20. századi magyar oratórium-karmesterek generációi a Kodály Zoltán által felépített hazai énekkari kultúrára támaszkodva honosították meg a teljes Händel-oratóriumok igényes magyar koncertgyakorlatát.',
+      'A hazai historikus együttesek és a Zeneakadémia régizenei műhelye a II. világháború utáni évtizedektől napjainkig visszahozták a karcsú, táncos artikulációjú 18. századi Händel-hangzást a magyar koncerttermekbe.',
+    ],
+    historicalAnalysis:
+      'Szabolcsi Bence magyar zenetörténeti munkássága különös hangsúllyal méltatta Händel oratóriumainak bibliai-drámai ívét, amely a magyar oratóriuméletben Kodály Zoltán kórusnevelése és Ferencsik János monumentális pesti előadásai nyomán vált élő közösségi kincsünkké. A teljes karácsonyi I. rész előadása ma már mind nagyzenekari, mind korabeli hangszeres formában a hazai ünnepi kánon része.',
+    laymanSummary:
+      'Budapesten is egyre többen fedezik fel, hogy a Messiás nem csak a Halleluja kórusból áll: az adventi Zeneakadémia-esteken Ferencsik János hagyományától a mai magyar régizenei együttesekig a teljes karácsonyi első rész hozza el az igazi ünnepi varázslatot.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'telemann-trumpet-d': {
+    workId: 'telemann-trumpet-d',
+    headline:
+      'Telemann közép-európai népi ihletése, a fertődi barokk trombitakultúra és a magyar fúvósiskola',
+    triviaBullets: [
+      'Georg Philipp Telemann soraubeli és felső-sziléziai évei során személyesen is megismerkedett a közép-kelet-európai (lengyel, morva és Kárpát-medencei szomszédságú) népi hangszeres muzsikával, amelyet egész életében „barbár szépségű” ihletforrásként dicsért.',
+      'A 18. századi magyarországi főúri udvarokban (köztük az Esterházyak fertődi és kismartoni rezidenciáján) a barokk trombitaversenyek és kamaradarabok a főúri ünnepségek és udvari koncertek elengedhetetlen darabjai voltak.',
+      'A budapesti Zeneakadémia világhírű rézfúvós-iskolájában Telemann D-dúr trombitaversenye máig a barokk stílusismeret, a tiszta intonáció és a clarino-játék alapvető vizsga- és koncertrepertoárja.',
+    ],
+    historicalAnalysis:
+      'A 18. századi közép-európai zenei térség élő hálózatában Telemann művei gyorsan eljutottak a Habsburg Birodalom és Magyarország főúri kottatáraiba is, közvetlen előzményként készítve elő Joseph Haydn későbbi eszterházai hangszeres műhelyét. A 20. század második felében a magyar kamara- és régizenei mozgalom (többek között a Liszt Ferenc Kamarazenekar és a hazai rézfúvós szólisták) tette Telemann trombitaversenyét a hazai koncertélet állandó kedvencévé.',
+    laymanSummary:
+      'Telemann lenyűgözve hallgatta a közép-európai falusi muzsikusok tüzes játékát, művei pedig már a 18. században eljutottak a magyar kastélyokba is. Ma a budapesti Zeneakadémián és hazai ünnepi koncerteken szinte minden trombitaművész első nagy barokk csúcsdarabjaként játssza ezt a ragyogó D-dúr versenyművet.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'telemann-hirten': {
+    workId: 'telemann-hirten',
+    headline:
+      'A magyarországi barokk pásztorkantáták párhuzama és a hazai régizenei Telemann-felfedezés',
+    triviaBullets: [
+      'A 18. századi Magyarországon (a pozsonyi, soproni, győri és felvidéki protestáns és katolikus templomokban) élénk barokk karácsonyi kantáta- és pásztormise-kultúra virágzott, párhuzamosan Telemann hamburgi műhelyével.',
+      'A „Die Hirten an der Krippe zu Bethlehem” négy evangélikus karácsonyi korálja (köztük az In dulci jubilo és a Gelobet seist du, Jesu Christ) a magyarországi protestáns énekeskönyvek évszázados hagyományával is szoros rokonságban áll.',
+      'A II. világháború után kibontakozó magyar régizenei mozgalom és kamarakórus-kultúra (Szabolcsi Bence zenetörténeti munkáinak és Kodály énekkari örökségének talaján) nyitotta meg a hazai közönség előtt Telemann kései vokális remekműveit.',
+    ],
+    historicalAnalysis:
+      'Magyarország 18. századi evangélikus városi kántorai (Sopron, Pozsony, Lőcse, Késmárk) szoros szellemi kapcsolatban álltak a német egyházzenei központokkal, így Lipcsével és Hamburggal is. Telemann kései, békevágyó pásztorkantátája ugyanazt az európai karácsonyi pásztorzenei nyelvet beszéli, amely a Kárpát-medencei barokk pastorellákban és a 20. századi magyar kórusreneszánszban is otthonra talált.',
+    laymanSummary:
+      'Telemann meghitt betlehemi pásztorkantátája azért is áll közel a magyar fülhöz, mert a régi soproni, győri és felvidéki templomokban ugyanebben a korban virágoztak a karácsonyi pásztorénekek és korálok, amelyekből a mai magyar régizenei együttesek is merítenek.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bach-bwv243': {
+    workId: 'bach-bwv243',
+    headline:
+      'Baráth Emőke és a budapesti Liszt Ferenc Zeneművészeti Egyetem világhírű barokk énekiskolája',
+    triviaBullets: [
+      'A Szalon B felvételén Emmanuelle Haïm és a Le Concert d\'Astrée oldalán a Liszt Ferenc-díjas magyar szoprán, Baráth Emőke énekli a D-dúr Magnificat csillogó szopránszólamát!',
+      'Baráth Emőke a budapesti Liszt Ferenc Zeneművészeti Egyetemen (Pászthy Júlia növendékeként) sajátította el azt a kristálytiszta vokális kultúrát, amellyel a 2011-es innsbrucki Cesti-verseny győzteseként meghódította Európa vezető régizenei színpadait.',
+      'Liszt Ferenc Zeneakadémia-alapításától Kodály kórusmozgalmán és Ferencsik János budapesti Bach-előadásain át egészen a mai magyar régizenei szólistákig (Baráth Emőke, Vashegyi György, az Orfeo Zenekar és a Purcell Kórus) töretlen ív köti Budapestet Bach vokális remekműveihez.',
+    ],
+    historicalAnalysis:
+      'Johann Sebastian Bach ötszólamú D-dúr Magnificatja (BWV 243) a magyar koncertéletben a 20. század közepétől kezdve a nagy oratórium-estek ünnepi ékköve, miközben a 21. századra a budapesti Liszt Ferenc Zeneművészeti Egyetem régizenei és énekművész-képzése nemzetközi élvonalbeli barokk szólistákat adott a világnak. Baráth Emőke Emmanuelle Haïm oldalán rögzített élő Magnificat-előadása ennek a hazai ének- és kórushagyománynak az egyik legfényesebb kortárs bizonyítéka.',
+    laymanSummary:
+      'Különleges magyar büszkeség vár itt rád! A Hallgatóterem B felvételén a világhírű francia karmesternő, Emmanuelle Haïm koncertjén a budapesti Zeneakadémián nevelkedett Baráth Emőke szárnyaló szopránját hallhatod Bach D-dúr Magnificatjában, bizonyítva, milyen magasra jutott a magyar ének- és régizenei iskola.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bach-bwv140': {
+    workId: 'bach-bwv140',
+    headline:
+      'A magyar protestáns korálhagyomány, az orgonista Bach-iskola és a „Wachet auf” hazai recepciója',
+    triviaBullets: [
+      'Philipp Nicolai 1599-es „Wachet auf, ruft uns die Stimme” dallama („Ébredj, jertek, szól a szózat” / „Ébredj, ó, szív”) évszázadok óta része a magyarországi evangélikus gyülekezeti énekkincsnek is.',
+      'Bach saját 1748-as Schübler-korál orgonaátirata (BWV 645, a IV. tétel, „Zion hört die Wächter singen” feldolgozása) Liszt Ferenc budapesti Zeneakadémiája óta a magyar orgonaművészek (köztük Zalánfy Aladár, Gergely Ferenc és utódaik) egyik legkedveltebb adventi darabja.',
+      'A 20. századi magyar kantáta- és kóruséletben Bartók, Kodály és Ferencsik János Bach-tisztelete alapozta meg, hogy a BWV 140 korálkantáta rendszeresen felcsendüljön Budapest templomaiban és hangversenytermeiben.',
+    ],
+    historicalAnalysis:
+      'A korálkantáta műfaja a lutheránus közösségi éneklés és a művészi polifónia szintézise, amely szellemiségében mélyen rokon Kodály Zoltán 20. századi magyar kórusnevelésével és Szabolcsi Bence Bach-értelmezésével. A BWV 140 IV. tételének orgonaátirata (BWV 645) révén a mű dallama a magyar templomi orgonakultúrában is önálló, rendkívül népszerű életet él.',
+    laymanSummary:
+      'A „Wachet auf” híres, ringatózó dallamát Magyarországon sokan templomi orgonán hallják először, hiszen Bach maga is átírta orgonára! A magyar evangélikus énekeskönyvek, a Zeneakadémia orgonaiskolája és a hazai kórusok adventi hangversenyei egyaránt életben tartják ezt a ragyogó Bach-kantátát.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'adam-o-holy-night': {
+    workId: 'adam-o-holy-night',
+    headline:
+      'Adolphe Adam budapesti Giselle-öröksége és az „Ó, szent éj” (Cantique de Noël) magyar karácsonyi élete',
+    triviaBullets: [
+      'Adolphe Adam neve Magyarországon már a 19. század óta elválaszthatatlan a Magyar Állami Operaház balett-társulatának legendás Giselle-előadásaitól, amelyek a magyar klasszikus balettművészet egyik próbakövét jelentik.',
+      'A „Cantique de Noël” (O Holy Night) magyarul „Ó, szent éj” címmel vált a hazai templomi éjféli misék, adventi gálaestek és énekművész-koncertek egyik legkedveltebb romantikus karácsonyi szóló- és kórusénekévé.',
+      'Luciano Pavarotti, aki a Szalon egyik felvételén az O Holy Night operai csúcspontját kelti életre, a magyar operarajongók körében és a budapesti operaházi hagyományban is ikonikus szerepet tölt be.',
+    ],
+    historicalAnalysis:
+      'A párizsi romantikus zene már Liszt Ferenc és Erkel Ferenc korszakában intenzíven hatott a 19. századi pesti színházi és operai életre: Adolphe Adam színpadi művei (A lonjumeau-i postakocsis és a Giselle) korán meghonosodtak a magyar fővárosban. Az 1847-es Cantique de Noël ünnepi himnikus íve a 20. században az angol nyelvű lemez- és rádiókultúrán át vált a magyar karácsonyi koncertestek állandó, katartikus fénypontjává.',
+    laymanSummary:
+      'Adolphe Adamot itthon a budapesti Operaház gyönyörű Giselle balettjéről és az „Ó, szent éj” (O Holy Night) felemelő karácsonyi himnuszáról is ismerjük: templomi éjféli miséken, adventi koncerteken és Luciano Pavarotti legendás felvételén is milliók szívét melengeti meg minden decemberben.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

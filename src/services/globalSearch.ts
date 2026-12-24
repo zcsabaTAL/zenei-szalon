@@ -217,7 +217,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 3. Concepts (all 46 KNOWLEDGE_NODES)
+  // 3. Concepts (all 50 KNOWLEDGE_NODES)
   const conceptMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;
@@ -244,7 +244,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 4. Performers (all 54 PERFORMERS)
+  // 4. Performers (all 64 PERFORMERS)
   const performerMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;
@@ -270,7 +270,7 @@ export function searchSalonGlobal(
     }
   }
 
-  // 5. Library (42 citations + 104 Wikipedia + 18 IMSLP scores + 24 MEK OSZK + 11 related videos = 199 sources)
+  // 5. Library (44 citations + 122 Wikipedia + 24 IMSLP scores + 30 MEK OSZK + 11 related videos = 231 sources)
   const libraryMatches: Array<{
     score: number;
     item: GlobalSearchResultItem;

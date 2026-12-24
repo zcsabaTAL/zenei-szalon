@@ -43,11 +43,16 @@ describe('catalogFilter service', () => {
       ),
     ).toEqual([
       'bach-bwv582',
+      'telemann-trumpet-d',
       'corelli-op6-8',
       'vivaldi-four-seasons',
+      'bach-bwv140',
+      'bach-bwv243',
       'bach-bwv248',
       'bach-bwv988',
       'handel-messiah',
+      'handel-messiah-part1',
+      'telemann-hirten',
     ]);
 
     expect(
@@ -56,6 +61,7 @@ describe('catalogFilter service', () => {
       ),
     ).toEqual([
       'gruber-silent-night',
+      'adam-o-holy-night',
       'liszt-sonata-bminor',
       'mussorgsky-pictures',
       'brahms-sym4',
@@ -110,7 +116,14 @@ describe('catalogFilter service', () => {
       filterCatalogWorks(SALON_WORKS, { genre: 'oratorium' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['bach-bwv248', 'handel-messiah']);
+    ).toEqual([
+      'bach-bwv140',
+      'bach-bwv243',
+      'bach-bwv248',
+      'handel-messiah',
+      'handel-messiah-part1',
+      'telemann-hirten',
+    ]);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'zongoramu' }, COMPOSERS).map(
@@ -125,6 +138,7 @@ describe('catalogFilter service', () => {
     ).toEqual([
       'mozart-ave-verum',
       'gruber-silent-night',
+      'adam-o-holy-night',
       'leontovych-carol',
     ]);
 
@@ -134,10 +148,12 @@ describe('catalogFilter service', () => {
       ),
     ).toEqual([
       'bach-bwv582',
+      'telemann-trumpet-d',
       'corelli-op6-8',
       'handel-messiah',
       'mozart-ave-verum',
       'gruber-silent-night',
+      'adam-o-holy-night',
       'puccini-tosca',
       'vaughan-williams-lark',
       'leontovych-carol',
@@ -247,14 +263,18 @@ describe('catalogFilter service', () => {
     ).toEqual([
       'bach-bwv988',
       'mahler-sym5',
+      'handel-messiah-part1',
       'richter-recomposed',
       'brahms-sym4',
       'vivaldi-four-seasons',
       'beethoven-sym7',
       'mussorgsky-pictures',
       'stravinsky-sacre',
+      'telemann-hirten',
+      'bach-bwv243',
       'liszt-sonata-bminor',
       'bartok-sz106',
+      'bach-bwv140',
       'bach-bwv248',
       'kodaly-hary-janos',
       'haydn-sym94',
@@ -264,6 +284,8 @@ describe('catalogFilter service', () => {
       'kodaly-galanta',
       'dubrovay-fellini',
       'bach-bwv582',
+      'telemann-trumpet-d',
+      'adam-o-holy-night',
       'handel-messiah',
       'mozart-ave-verum',
       'gruber-silent-night',
@@ -283,6 +305,8 @@ describe('catalogFilter service', () => {
       'puccini-tosca',
       'leontovych-carol',
       'handel-messiah',
+      'adam-o-holy-night',
+      'telemann-trumpet-d',
       'bach-bwv582',
       'corelli-op6-8',
       'vaughan-williams-lark',
@@ -292,14 +316,18 @@ describe('catalogFilter service', () => {
       'tchaikovsky-nutcracker',
       'kodaly-hary-janos',
       'bach-bwv248',
+      'bach-bwv140',
+      'bach-bwv243',
       'liszt-sonata-bminor',
       'bartok-sz106',
+      'telemann-hirten',
       'stravinsky-sacre',
       'mussorgsky-pictures',
       'beethoven-sym7',
       'vivaldi-four-seasons',
       'brahms-sym4',
       'richter-recomposed',
+      'handel-messiah-part1',
       'mahler-sym5',
       'bach-bwv988',
     ]);
@@ -308,9 +336,9 @@ describe('catalogFilter service', () => {
   it('computes accurate era, genre, and composer facets', () => {
     const facets = getAvailableFilterFacets(SALON_WORKS, COMPOSERS);
     expect(facets.eras).toEqual([
-      { id: 'barokk', count: 6 },
+      { id: 'barokk', count: 11 },
       { id: 'klasszika', count: 3 },
-      { id: 'romantika', count: 7 },
+      { id: 'romantika', count: 8 },
       { id: 'huszadik-szazad', count: 8 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
@@ -336,9 +364,13 @@ describe('catalogFilter service', () => {
       'tchaikovsky',
       'handel',
       'gruber',
+      'telemann',
+      'adam',
     ]);
     expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(1);
     expect(facets.composers.find((c) => c.id === 'vivaldi')?.count).toBe(2);
-    expect(facets.composers.find((c) => c.id === 'bach')?.count).toBe(3);
+    expect(facets.composers.find((c) => c.id === 'bach')?.count).toBe(5);
+    expect(facets.composers.find((c) => c.id === 'telemann')?.count).toBe(2);
+    expect(facets.composers.find((c) => c.id === 'adam')?.count).toBe(1);
   });
 });

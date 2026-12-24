@@ -330,6 +330,66 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
     coverSourceUrl: 'https://commons.wikimedia.org/wiki/File:Chapel2.jpg',
     coverObjectPosition: 'center 42%',
   },
+  'handel-messiah-part1': {
+    coverPath: './covers/handel-messiah-part1.jpg',
+    coverAlt:
+      'Correggio: Szent éjszaka (A pásztorok imádása), festmény Händel Messiás I. részének karácsonyi ívéhez',
+    coverCaption: 'Correggio: Szent éjszaka (A pásztorok imádása)',
+    coverCredit: 'Közkincs (Public domain) · Correggio · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg',
+    coverObjectPosition: 'center 35%',
+  },
+  'telemann-trumpet-d': {
+    coverPath: './covers/telemann-trumpet-d.jpg',
+    coverAlt:
+      'Történeti barokk natúrtrombita és kürt a berlini Musikinstrumenten-Museum gyűjteményében',
+    coverCaption: 'Barokk trombita és kürt (Berlin, Musikinstrumenten-Museum)',
+    coverCredit: 'CC BY 3.0 · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Baroque_trumpet_and_horn_Berlin.jpg',
+    coverObjectPosition: 'center 48%',
+  },
+  'telemann-hirten': {
+    coverPath: './covers/telemann-hirten.jpg',
+    coverAlt:
+      'Caravaggio: A pásztorok imádása, barokk karácsonyi festmény Telemann 1759-es pásztorkantátájához',
+    coverCaption: 'Caravaggio: A pásztorok imádása',
+    coverCredit: 'Közkincs (Public domain) · Caravaggio · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Caravaggio_-_Adorazione_dei_pastori.jpg',
+    coverObjectPosition: 'center 25%',
+  },
+  'bach-bwv243': {
+    coverPath: './covers/bach-bwv243.jpg',
+    coverAlt:
+      'A lipcsei Tamás-templom (Thomaskirche), Johann Sebastian Bach D-dúr Magnificatjának történelmi helyszíne',
+    coverCaption: 'A lipcsei Tamás-templom (Thomaskirche)',
+    coverCredit: 'Közkincs (Public domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche.jpg',
+    coverObjectPosition: 'center 34%',
+  },
+  'bach-bwv140': {
+    coverPath: './covers/bach-bwv140.jpg',
+    coverAlt:
+      'William Blake: Az okos és a balga szüzek (1826), festmény Bach Wachet auf, ruft uns die Stimme kantátájához',
+    coverCaption: 'William Blake: Az okos és a balga szüzek (1826)',
+    coverCredit: 'Közkincs (Public domain) · William Blake · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Blake_Wise_And_Foolish_Virgins_1826.jpg',
+    coverObjectPosition: 'center 38%',
+  },
+  'adam-o-holy-night': {
+    coverPath: './covers/adam-o-holy-night.jpg',
+    coverAlt:
+      'Vincent van Gogh: Csillagos éj (1888), éjszakai fény- és hangulatkép Adolphe Adam O Holy Night énekéhez',
+    coverCaption: 'Vincent van Gogh: Csillagos éj (1888)',
+    coverCredit: 'Közkincs (Public domain) · Vincent van Gogh · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',
+    coverObjectPosition: 'center 38%',
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

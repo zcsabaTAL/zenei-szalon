@@ -8,10 +8,10 @@ import {
 
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
-describe('WP23-B: Forrás-, kézirat- és kiadástörténeti műhely integritása (mind a 24 mű)', () => {
-  it('mind a 24 kanonikus műhöz pontosan egy forráskritikai bejegyzés tartozik árva kulcsok nélkül', () => {
+describe('WP23-B / WP25-B: Forrás-, kézirat- és kiadástörténeti műhely integritása (mind a 30 mű)', () => {
+  it('mind a 30 kanonikus műhöz pontosan egy forráskritikai bejegyzés tartozik árva kulcsok nélkül', () => {
     const entries = Object.entries(WORK_SOURCE_CRITICISM);
-    expect(entries).toHaveLength(24);
+    expect(entries).toHaveLength(30);
     expect(entries).toHaveLength(SALON_WORKS.length);
 
     const canonicalIds = new Set(SALON_WORKS.map((work) => work.id));
@@ -96,6 +96,31 @@ describe('WP23-B: Forrás-, kézirat- és kiadástörténeti műhely integritás
     const pictures = getSourceCriticismForWork('mussorgsky-pictures')!;
     expect(
       pictures.editionMilestones.some((m) => m.label.includes('Pavel Lamm')),
+    ).toBe(true);
+
+    // Wave 25 verified archival milestones
+    const messiahP1 = getSourceCriticismForWork('handel-messiah-part1')!;
+    expect(messiahP1.autographAndPrimarySource).toContain('British Library');
+    expect(messiahP1.interpretiveCrux).toContain('Guadagni');
+
+    const telemannTd = getSourceCriticismForWork('telemann-trumpet-d')!;
+    expect(telemannTd.autographAndPrimarySource).toContain('Schrank II');
+
+    const telemannHirten = getSourceCriticismForWork('telemann-hirten')!;
+    expect(telemannHirten.autographAndPrimarySource).toContain('Ramler');
+
+    const bwv243 = getSourceCriticismForWork('bach-bwv243')!;
+    expect(bwv243.autographAndPrimarySource).toContain('BWV 243a');
+    expect(bwv243.autographAndPrimarySource).toContain('Staatsbibliothek zu Berlin');
+
+    const bwv140 = getSourceCriticismForWork('bach-bwv140')!;
+    expect(bwv140.editionMilestones.some((m) => m.label.includes('BWV 645'))).toBe(
+      true,
+    );
+
+    const adamOhn = getSourceCriticismForWork('adam-o-holy-night')!;
+    expect(
+      adamOhn.editionMilestones.some((m) => m.label.includes('Fessenden')),
     ).toBe(true);
   });
 

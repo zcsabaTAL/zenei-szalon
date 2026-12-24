@@ -60,6 +60,11 @@ const PERFORMER_ROLE_FILTERS: readonly RoleFilterOption[] = [
     label: 'Tenor',
   },
   {
+    id: 'szoprán',
+    testId: 'performer-role-filter-szopran',
+    label: 'Szoprán',
+  },
+  {
     id: 'hegedűművész',
     testId: 'performer-role-filter-hegedumuvesz',
     label: 'Hegedűművész',
