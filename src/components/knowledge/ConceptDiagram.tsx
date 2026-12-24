@@ -92,9 +92,9 @@ const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
     kicker: 'Variációs építészet',
     title: 'Passacaglia: ismétlődő 8 ütemes basszus-ostinato és növekvő variációk',
     ariaLabel:
-      'Kétszintű passacaglia ábra: alul ismétlődő 8 ütemes ostinato basszustömbök (I - V - I), felettük emelkedő variációs ívek az alaptól a sűrítésen és módváltáson át a finálé csúcspontjáig.',
+      'Kétszintű passacaglia ábra: alul ismétlődő 8 ütemes ostinato basszustömbök (I - V - I), felettük emelkedő variációs ívek az alaptól a sűrítésen és módusváltáson át a finálé csúcspontjáig.',
     caption:
-      'Miközben a mélyben változatlanul ismétlődik a 8 ütemes basszusváz (I -> ... -> V -> I), a felső szólamok fokozatosan sűrűsödő, karakterváltó variációs ívekben emelkednek a fináléig.',
+      'A 8 ütemes basszusváz (I -> ... -> V -> I) adja a mű alappillérét, miközben egyes variációkban felső szólamokba is vándorolhat vagy módust válthat, a variációs ívek pedig a fináléig emelkednek.',
   },
   'meter-grouping': {
     id: 'meter-grouping',
@@ -174,7 +174,7 @@ function renderSonataDiagram(): ReactElement {
 
       {/* Dashed tonal resolution arc: S (V/III) -> S (I) */}
       <path
-        d="M 154 70 Q 318 14 483 70"
+        d="M 154 70 Q 317 14 480 70"
         fill="none"
         stroke="var(--accent-brass)"
         strokeWidth="1.6"
@@ -183,9 +183,9 @@ function renderSonataDiagram(): ReactElement {
       />
       <circle cx="154" cy="70" r="3" fill="var(--accent-brass)" />
       <rect
-        x="218"
+        x="202"
         y="16"
-        width="202"
+        width="234"
         height="20"
         rx="10"
         fill="var(--bg-surface-elevated)"
@@ -474,7 +474,7 @@ function renderSonataDiagram(): ReactElement {
       <rect
         x="380"
         y="76"
-        width="34"
+        width="31"
         height="72"
         rx="6"
         fill="var(--accent-burgundy-soft)"
@@ -482,7 +482,7 @@ function renderSonataDiagram(): ReactElement {
         strokeWidth="1.2"
       />
       <text
-        x="397"
+        x="395.5"
         y="108"
         textAnchor="middle"
         className="concept-svg-code"
@@ -491,7 +491,7 @@ function renderSonataDiagram(): ReactElement {
         P
       </text>
       <text
-        x="397"
+        x="395.5"
         y="128"
         textAnchor="middle"
         className="concept-svg-mono"
@@ -502,9 +502,9 @@ function renderSonataDiagram(): ReactElement {
 
       {/* TR */}
       <rect
-        x="418"
+        x="415"
         y="80"
-        width="24"
+        width="21"
         height="64"
         rx="5"
         fill="var(--bg-surface-muted)"
@@ -512,7 +512,7 @@ function renderSonataDiagram(): ReactElement {
         strokeWidth="1"
       />
       <text
-        x="430"
+        x="425.5"
         y="116"
         textAnchor="middle"
         className="concept-svg-micro"
@@ -523,16 +523,16 @@ function renderSonataDiagram(): ReactElement {
 
       {/* MC */}
       <line
-        x1="449"
+        x1="443"
         y1="72"
-        x2="449"
+        x2="443"
         y2="152"
         stroke="var(--accent-brass)"
         strokeWidth="1.4"
         strokeDasharray="3 3"
       />
       <rect
-        x="438"
+        x="432"
         y="150"
         width="22"
         height="14"
@@ -542,7 +542,7 @@ function renderSonataDiagram(): ReactElement {
         strokeWidth="1"
       />
       <text
-        x="449"
+        x="443"
         y="160"
         textAnchor="middle"
         className="concept-svg-micro"
@@ -553,9 +553,9 @@ function renderSonataDiagram(): ReactElement {
 
       {/* S [I] */}
       <rect
-        x="456"
+        x="450"
         y="76"
-        width="54"
+        width="60"
         height="72"
         rx="6"
         fill="var(--lab-emerald-soft)"
@@ -563,7 +563,7 @@ function renderSonataDiagram(): ReactElement {
         strokeWidth="1.4"
       />
       <text
-        x="483"
+        x="480"
         y="102"
         textAnchor="middle"
         className="concept-svg-code"
@@ -572,7 +572,7 @@ function renderSonataDiagram(): ReactElement {
         S
       </text>
       <text
-        x="483"
+        x="480"
         y="118"
         textAnchor="middle"
         className="concept-svg-micro"
@@ -581,7 +581,7 @@ function renderSonataDiagram(): ReactElement {
         Melléktéma
       </text>
       <text
-        x="483"
+        x="480"
         y="134"
         textAnchor="middle"
         className="concept-svg-mono"
@@ -1547,7 +1547,7 @@ function renderPassacagliaDiagram(): ReactElement {
       w: 138,
       peakY: 56,
       title: 'Var. 13-15',
-      sub: '(módváltás)',
+      sub: '(módusváltás)',
       fill: 'var(--accent-brass-soft)',
       stroke: 'var(--accent-brass)',
       textColor: 'var(--accent-brass)',

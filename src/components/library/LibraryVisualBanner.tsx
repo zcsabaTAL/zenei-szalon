@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   LIBRARY_SHELF_LABELS,
   type LibraryShelfId,
@@ -479,12 +480,12 @@ const SHELF_VISUAL_CONFIGS: Readonly<Record<LibraryShelfId, ShelfVisualConfig>> 
       {
         kind: 'work',
         workId: 'dubrovay-fellini',
-        label: 'LFZE Könyvtár',
+        label: 'Zeneakadémia · Dubrovay',
       },
       {
         kind: 'work',
         workId: 'handel-messiah',
-        label: 'IMSLP Kottatár',
+        label: 'Messiás · Kottatár',
       },
       {
         kind: 'work',
@@ -519,6 +520,9 @@ export function LibraryVisualBanner({
   onOpenWork,
   onOpenKnowledgeEntity,
 }: LibraryVisualBannerProps) {
+  const [failedMiniatureKeys, setFailedMiniatureKeys] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
   const config = SHELF_VISUAL_CONFIGS[activeShelf];
   const shelfLabel = LIBRARY_SHELF_LABELS[activeShelf];
 
@@ -612,15 +616,26 @@ export function LibraryVisualBanner({
             onClick={miniature.onActivate}
           >
             <span className="library-visual-banner__thumb-frame">
-              <img
-                src={miniature.src}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="library-visual-banner__thumb-img"
-                style={{ objectPosition: miniature.objectPosition }}
-              />
+              {failedMiniatureKeys[miniature.key] ? (
+                <LibraryScholarlyMedallion kind={config.medallion} />
+              ) : (
+                <img
+                  src={miniature.src}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="library-visual-banner__thumb-img"
+                  style={{ objectPosition: miniature.objectPosition }}
+                  onError={() =>
+                    setFailedMiniatureKeys((prev) =>
+                      prev[miniature.key]
+                        ? prev
+                        : { ...prev, [miniature.key]: true },
+                    )
+                  }
+                />
+              )}
             </span>
             <span className="library-visual-banner__thumb-label">
               {miniature.label}

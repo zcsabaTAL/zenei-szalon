@@ -260,6 +260,9 @@ export function LibraryView() {
   const [activeVideoEmbedId, setActiveVideoEmbedId] = useState<string | null>(
     null,
   );
+  const [failedCardVisualIds, setFailedCardVisualIds] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
   const [isSearchExpanded, setIsSearchExpanded] = useState(true);
   const previousFocusIdRef = useRef<string | null>(libraryFocusId);
   const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
@@ -649,28 +652,51 @@ export function LibraryView() {
                   </div>
 
                   <div className="library-card__header-grid">
-                    <div
-                      data-testid="library-card-visual"
-                      data-visual-kind={cardVisual.kind}
-                      className={`library-card__visual-slot library-card__visual-slot--${cardVisual.kind}`}
-                      aria-hidden="true"
-                    >
-                      {cardVisual.kind === 'medallion' ? (
-                        <LibraryScholarlyMedallion
-                          kind={cardVisual.medallionKind}
-                        />
-                      ) : (
-                        <img
-                          className="library-card__thumb-img"
-                          src={cardVisual.src}
-                          alt=""
+                    {(() => {
+                      const useFallbackMedallion =
+                        cardVisual.kind === 'medallion' ||
+                        Boolean(failedCardVisualIds[item.id]);
+                      const effectiveKind = useFallbackMedallion
+                        ? 'medallion'
+                        : cardVisual.kind;
+                      return (
+                        <div
+                          data-testid="library-card-visual"
+                          data-visual-kind={effectiveKind}
+                          className={`library-card__visual-slot library-card__visual-slot--${effectiveKind}`}
                           aria-hidden="true"
-                          loading="lazy"
-                          decoding="async"
-                          style={{ objectPosition: cardVisual.objectPosition }}
-                        />
-                      )}
-                    </div>
+                        >
+                          {useFallbackMedallion ? (
+                            <LibraryScholarlyMedallion
+                              kind={
+                                cardVisual.kind === 'medallion'
+                                  ? cardVisual.medallionKind
+                                  : resolveMedallionKind(item)
+                              }
+                            />
+                          ) : (
+                            <img
+                              className="library-card__thumb-img"
+                              src={cardVisual.src}
+                              alt=""
+                              aria-hidden="true"
+                              loading="lazy"
+                              decoding="async"
+                              style={{
+                                objectPosition: cardVisual.objectPosition,
+                              }}
+                              onError={() =>
+                                setFailedCardVisualIds((prev) =>
+                                  prev[item.id]
+                                    ? prev
+                                    : { ...prev, [item.id]: true },
+                                )
+                              }
+                            />
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     <div className="library-card__header-text">
                       <h3 className="library-card__title">{item.title}</h3>

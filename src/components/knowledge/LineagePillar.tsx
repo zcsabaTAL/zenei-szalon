@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -54,6 +55,10 @@ export function LineagePillar({
   onOpenConcept,
   onOpenCitation,
 }: LineagePillarProps) {
+  const [failedTriptychWorkIds, setFailedTriptychWorkIds] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
+
   const activeThread =
     getLineageThreadById(activeThreadId) ?? LINEAGE_THREADS[0];
 
@@ -299,16 +304,25 @@ export function LineagePillar({
                   onClick={() => onOpenWork(item.work.id)}
                 >
                   <span className="lineage-triptych-card__media">
-                    <img
-                      src={item.media.coverPath}
-                      alt={item.media.coverAlt}
-                      loading="lazy"
-                      className="lineage-triptych-card__img"
-                      style={{
-                        objectPosition:
-                          item.media.coverObjectPosition ?? 'center',
-                      }}
-                    />
+                    {!failedTriptychWorkIds[item.work.id] && (
+                      <img
+                        src={item.media.coverPath}
+                        alt={item.media.coverAlt}
+                        loading="lazy"
+                        className="lineage-triptych-card__img"
+                        style={{
+                          objectPosition:
+                            item.media.coverObjectPosition ?? 'center',
+                        }}
+                        onError={() =>
+                          setFailedTriptychWorkIds((prev) =>
+                            prev[item.work.id]
+                              ? prev
+                              : { ...prev, [item.work.id]: true },
+                          )
+                        }
+                      />
+                    )}
                     <span
                       className="lineage-triptych-card__vignette"
                       aria-hidden="true"
