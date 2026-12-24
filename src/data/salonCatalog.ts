@@ -95,7 +95,7 @@ export const COMPOSERS: readonly ComposerProfile[] = [
     deathYear: 1827,
     era: 'klasszika',
     portraitSummary:
-      'A klasszikus szonáta- és szimfóniaforma megújítója, aki a motivikus sűrítést, a ritmikai energiát és a távoli hangnemi távlatokat drámai, egész ciklust átfogó építészetté emelte. A modern szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) szemléletében monumentális lassú bevezetései az expozíción kívüli keretmodulként (framing module) készítik elő a P-TR-MC-S-EEC rotációt, súlyponti kódái pedig az ESC (I:PAC) zárlat után jóval túlmutatnak a puszta codettán: új hangnemi és tematikus távlatot nyitnak.',
+      'A klasszikus szonáta- és szimfóniaforma megújítója, aki a motivikus sűrítést, a ritmikai energiát és a távoli hangnemi távlatokat drámai, egész ciklust átfogó építészetté emelte. A modern szonátaelmélet (Open Music Theory: Shaffer, Hughes, Moseley, 2014) szemléletében monumentális lassú bevezetései az expozíción kívüli keretmodulként (framing module) készítik elő a P-TR-MC-S-EEC rotációt, súlyponti kódái pedig az ESC (I:PAC) zárlat után jóval túlmutatnak a puszta kodettán: új hangnemi és tematikus távlatot nyitnak.',
     laymanSummary:
       'A bécsi klasszika forradalmi alakja, akinél a szimfónia többé nem udvari szórakoztatás, hanem elsöprő erejű személyes és közösségi utazás. Hallgasd, hogyan feszíti meg a klasszikus szonáta szabályait: a lassú bevezetésével hatalmas várakozást épít a főrész elé, a végén pedig a kódája nem egyszerű lecsengés, hanem új energiával berobbanó finálé, tele ellenállhatatlan, táncos ritmikai lendülettel.',
     stylisticHallmarks: [
