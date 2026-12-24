@@ -249,9 +249,10 @@ const BARTOK_SCALE_TABLES: Readonly<
   },
 };
 
-// Stravinsky: The Rite of Spring (Augurs of Spring) iconic polychord layers
-const SACRE_E_MAJOR_HZ: readonly number[] = [329.63, 415.3, 493.88, 659.25];
-const SACRE_EB_DOM7_HZ: readonly number[] = [77.78, 116.54, 138.59, 196.0];
+// Stravinsky: The Rite of Spring (Augurs of Spring, Rehearsal 13) iconic polychord layers:
+// Lower strings hold Fb/E major (E2-B2-E3-G#3) beneath upper violins/violas/horns Eb7 (Eb4-G4-Bb4-Db5)
+const SACRE_E_MAJOR_HZ: readonly number[] = [82.41, 123.47, 164.81, 207.65];
+const SACRE_EB_DOM7_HZ: readonly number[] = [311.13, 392.0, 466.16, 554.37];
 
 // Mussorgsky / Ravel: Pictures at an Exhibition 8-step station motifs
 const RAVEL_STATION_DATA: Readonly<
@@ -3313,26 +3314,7 @@ class SoundLabAudioEngine {
 
       if (options.eMajorLayer) {
         SACRE_E_MAJOR_HZ.forEach((freq, voiceIdx) => {
-          const pan = -0.34 + (voiceIdx / (SACRE_E_MAJOR_HZ.length - 1)) * 0.68;
-          this.scheduleBowedStringNote(ctx, {
-            freqHz: freq,
-            startAt,
-            durationSec: chordDur,
-            peakGain: isAccent ? 0.072 : 0.038,
-            attackSec: 0.008,
-            releaseSec: isAccent ? 0.075 : 0.04,
-            lowpassHz: isAccent ? 4100 : 2400,
-            vibrato: false,
-            pan,
-            space: 'salon',
-            reverbMix: isAccent ? 0.28 : 0.17,
-          });
-        });
-      }
-
-      if (options.ebDom7Layer) {
-        SACRE_EB_DOM7_HZ.forEach((freq, voiceIdx) => {
-          const pan = -0.4 + (voiceIdx / (SACRE_EB_DOM7_HZ.length - 1)) * 0.56;
+          const pan = -0.4 + (voiceIdx / (SACRE_E_MAJOR_HZ.length - 1)) * 0.56;
           this.scheduleBowedStringNote(ctx, {
             freqHz: freq,
             startAt,
@@ -3349,12 +3331,31 @@ class SoundLabAudioEngine {
         });
       }
 
+      if (options.ebDom7Layer) {
+        SACRE_EB_DOM7_HZ.forEach((freq, voiceIdx) => {
+          const pan = -0.34 + (voiceIdx / (SACRE_EB_DOM7_HZ.length - 1)) * 0.68;
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt,
+            durationSec: chordDur,
+            peakGain: isAccent ? 0.072 : 0.038,
+            attackSec: 0.008,
+            releaseSec: isAccent ? 0.075 : 0.04,
+            lowpassHz: isAccent ? 4100 : 2400,
+            vibrato: false,
+            pan,
+            space: 'salon',
+            reverbMix: isAccent ? 0.28 : 0.17,
+          });
+        });
+      }
+
       if (isAccent) {
         // Explosive sfz accent: timpani + brass stab + sharp bow-bite transient
-        this.scheduleTimpaniBoom(ctx, startAt, 0.21, 116.54, 77.78, 0.38);
+        this.scheduleTimpaniBoom(ctx, startAt, 0.21, 116.54, 82.41, 0.38);
         const brassFreqs = options.ebDom7Layer
-          ? [155.56, 196.0]
-          : [329.63, 415.3];
+          ? [311.13, 392.0]
+          : [164.81, 207.65];
         brassFreqs.forEach((freq, bIdx) => {
           this.scheduleBaroqueTrumpetNote(ctx, {
             freqHz: freq,
@@ -3555,7 +3556,6 @@ class SoundLabAudioEngine {
 
         if (options.woodwinds) {
           // Star alto-sax / clarinet reed voice on Castle, chirping high winds on Chicks
-          const woodwindFreq = isCastle ? freq : isChicks ? freq : freq;
           const wwGain = isCastle
             ? 0.145
             : isChicks
@@ -3563,7 +3563,7 @@ class SoundLabAudioEngine {
               : 0.095;
           this.scheduleClarinetNote(
             ctx,
-            woodwindFreq,
+            freq,
             startAt,
             Math.max(0.14, isChicks ? stepSec * 0.65 : noteDur),
             wwGain * mixScale,
@@ -3598,7 +3598,7 @@ class SoundLabAudioEngine {
               freqHz: bassFreq,
               startAt,
               durationSec: noteDur * 1.12,
-              peakGain: (allOff ? 0.095 : 0.095) * mixScale,
+              peakGain: 0.095 * mixScale,
               attackSec: 0.055,
               releaseSec: 0.14,
               lowpassHz: 1850,
@@ -3939,16 +3939,24 @@ class SoundLabAudioEngine {
 
       endOffsetSec = TCHAIKOVSKY_CELESTA_HZ.length * stepSec + 0.35;
     } else {
-      // 'leontovych-bells': 12-step (3 bars of 4-note Bb4-A4-Bb4-G4 ostinato) with 1..4 bell voices
-      const bpm = clamp(options.tempoBpm ?? 132, 72, 168);
-      const stepSec = (60 / bpm) * 0.54;
+      // 'leontovych-bells': 16 steps = 4 bars of 3/4 (authentic quarter-eighth-eighth-quarter cell)
+      // Tenor (D4-C4-Bb3-A3) and Bass (G2-F2-Eb2-D2) change cleanly on every bar downbeat (idx % 4 === 0)
+      const bpm = clamp(options.tempoBpm ?? 138, 72, 168);
+      const beatSec = 60 / bpm;
+      const barSec = beatSec * 3;
+      const cellBeatDurs: readonly number[] = [1.0, 0.5, 0.5, 1.0];
       const voices = clamp(Math.round(options.bellVoices ?? 4), 1, 4);
       const voiceNorm = 1 / Math.sqrt(Math.max(1, voices * 0.72));
 
-      for (let idx = 0; idx < 12; idx += 1) {
-        const offsetSec = idx * stepSec;
+      let cursorSec = 0;
+      for (let idx = 0; idx < 16; idx += 1) {
+        const beatInCell = cellBeatDurs[idx % 4] ?? 1.0;
+        const noteStepSec = beatSec * beatInCell;
+        const offsetSec = cursorSec;
+        cursorSec += noteStepSec;
+
         const startAt = base + offsetSec;
-        const isFinal = idx === 11;
+        const isFinal = idx === 15;
         stepOffsetsSec.push(offsetSec);
 
         // Voice 1: crisp celesta + bell soprano ostinato (Bb4 - A4 - Bb4 - G4)
@@ -3957,7 +3965,7 @@ class SoundLabAudioEngine {
           ctx,
           sopFreq,
           startAt,
-          isFinal ? 0.8 : stepSec * 1.4,
+          isFinal ? 0.85 : noteStepSec * 1.35,
           0.135 * voiceNorm,
           0.26,
         );
@@ -3966,7 +3974,7 @@ class SoundLabAudioEngine {
             ctx,
             sopFreq,
             startAt,
-            isFinal ? 1.3 : stepSec * 2.4,
+            isFinal ? 1.35 : barSec * 0.72,
             0.078 * voiceNorm,
             0.3,
           );
@@ -3979,42 +3987,42 @@ class SoundLabAudioEngine {
             ctx,
             altoFreq,
             startAt + 0.006,
-            isFinal ? 0.78 : stepSec * 1.35,
+            isFinal ? 0.82 : noteStepSec * 1.3,
             0.105 * voiceNorm,
             -0.22,
           );
         }
 
-        // Voice 3: tenor counter-chime descending tetrachord (D4 -> C4 -> Bb3 -> A3)
-        if (voices >= 3 && idx % 3 === 0) {
-          const tenorIdx = Math.floor(idx / 3) % LEONTOVYCH_TENOR_LINE_HZ.length;
-          const tenorFreq = LEONTOVYCH_TENOR_LINE_HZ[tenorIdx] ?? 293.66;
+        // Voice 3: tenor counter-chime descending tetrachord on each bar downbeat (D4 -> C4 -> Bb3 -> A3)
+        if (voices >= 3 && idx % 4 === 0) {
+          const barIdx = Math.floor(idx / 4) % LEONTOVYCH_TENOR_LINE_HZ.length;
+          const tenorFreq = LEONTOVYCH_TENOR_LINE_HZ[barIdx] ?? 293.66;
           this.scheduleTubularBellNote(
             ctx,
             tenorFreq,
             startAt,
-            stepSec * 3.2,
+            barSec * 1.05,
             0.105 * voiceNorm,
             -0.12,
           );
         }
 
-        // Voice 4: resonant cathedral tubular bass bells (G2 - F2 - Eb2 - D2)
-        if (voices >= 4 && idx % 3 === 0) {
-          const bassIdx = Math.floor(idx / 3) % LEONTOVYCH_BASS_BELLS_HZ.length;
-          const bassBellFreq = LEONTOVYCH_BASS_BELLS_HZ[bassIdx] ?? 98.0;
+        // Voice 4: resonant cathedral tubular bass bells on each bar downbeat (G2 - F2 - Eb2 - D2)
+        if (voices >= 4 && idx % 4 === 0) {
+          const barIdx = Math.floor(idx / 4) % LEONTOVYCH_BASS_BELLS_HZ.length;
+          const bassBellFreq = LEONTOVYCH_BASS_BELLS_HZ[barIdx] ?? 98.0;
           this.scheduleTubularBellNote(
             ctx,
             bassBellFreq,
             startAt,
-            stepSec * 3.8,
+            barSec * 1.18,
             0.13 * voiceNorm,
             0,
           );
         }
       }
 
-      endOffsetSec = 12 * stepSec + 0.65;
+      endOffsetSec = cursorSec + 0.65;
     }
 
     if (options.onStepChange) {

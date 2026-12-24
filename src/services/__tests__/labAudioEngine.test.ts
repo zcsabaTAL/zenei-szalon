@@ -652,7 +652,7 @@ describe('Wave 13: Acoustic Web Audio Engine 2.0 (labAudioEngine)', () => {
           sparkleBalance: 100,
         });
 
-        // 3. Leontovych bells (1 voice vs 4 voices, 12 steps)
+        // 3. Leontovych bells (1 voice vs 4 voices, 16 steps = 4 authentic 3/4 bars)
         const oscBefore1 = stats.oscillators;
         labAudioEngine.playSpecialInstrumentWorld({
           world: 'leontovych-bells',
@@ -670,9 +670,9 @@ describe('Wave 13: Acoustic Web Audio Engine 2.0 (labAudioEngine)', () => {
         const delta4 = stats.oscillators - oscBefore4;
         expect(delta4).toBeGreaterThan(delta1);
 
-        vi.advanceTimersByTime(6000);
+        vi.advanceTimersByTime(8000);
         expect(bellSteps).toEqual([
-          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, null,
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, null,
         ]);
         expect(stats.convolvers).toBe(3);
         expect(stats.bufferSources).toBeGreaterThan(0);

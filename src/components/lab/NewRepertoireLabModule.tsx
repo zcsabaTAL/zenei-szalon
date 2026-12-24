@@ -513,31 +513,31 @@ export function NewRepertoireLabModule({
             >
               <button
                 type="button"
-                data-testid="sacre-layer-emajor"
-                aria-pressed={eMajorLayer}
-                className={`sacre-layer-chip sacre-layer-chip--emajor${eMajorLayer ? ' sacre-layer-chip--active' : ''}`}
-                onClick={handleToggleEMajor}
-              >
-                <span className="sacre-layer-chip__title">
-                  E-dúr felső vonósok {eMajorLayer ? 'BE' : 'KI'}
-                </span>
-                <span className="sacre-layer-chip__sub">
-                  Éles felső hármashangzat (Fesz-dúr)
-                </span>
-              </button>
-
-              <button
-                type="button"
                 data-testid="sacre-layer-ebdom7"
                 aria-pressed={ebDom7Layer}
                 className={`sacre-layer-chip sacre-layer-chip--ebdom7${ebDom7Layer ? ' sacre-layer-chip--active' : ''}`}
                 onClick={handleToggleEbDom7}
               >
                 <span className="sacre-layer-chip__title">
-                  Esz7 mély réz és vonós {ebDom7Layer ? 'BE' : 'KI'}
+                  Esz7 felső kürtök és vonósok {ebDom7Layer ? 'BE' : 'KI'}
                 </span>
                 <span className="sacre-layer-chip__sub">
-                  Félhanggal eltolt súrlódó ütközés
+                  Felső domináns szeptim súrlódása
+                </span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sacre-layer-emajor"
+                aria-pressed={eMajorLayer}
+                className={`sacre-layer-chip sacre-layer-chip--emajor${eMajorLayer ? ' sacre-layer-chip--active' : ''}`}
+                onClick={handleToggleEMajor}
+              >
+                <span className="sacre-layer-chip__title">
+                  Fesz-dúr (E-dúr) mély vonósok {eMajorLayer ? 'BE' : 'KI'}
+                </span>
+                <span className="sacre-layer-chip__sub">
+                  Mély cselló-bőgő hármashangzat-alap
                 </span>
               </button>
             </div>
@@ -563,39 +563,12 @@ export function NewRepertoireLabModule({
                   fill="var(--lab-svg-bg)"
                 />
 
-                {/* Overlapping Polytonal Chord-Stack Bands */}
-                <rect
-                  data-testid="sacre-band-emajor"
-                  data-layer-active={String(eMajorLayer)}
-                  x="14"
-                  y="14"
-                  width="332"
-                  height="22"
-                  rx="5"
-                  fill={
-                    eMajorLayer
-                      ? 'var(--lab-teal-soft)'
-                      : 'var(--lab-surface-alt)'
-                  }
-                  stroke={eMajorLayer ? 'var(--lab-teal)' : 'var(--lab-svg-grid)'}
-                  strokeWidth={eMajorLayer ? 1.8 : 1}
-                  opacity={eMajorLayer ? 0.98 : 0.35}
-                />
-                <text
-                  x="22"
-                  y="29"
-                  fill={eMajorLayer ? 'var(--lab-teal)' : 'var(--text-muted)'}
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  E-DÚR FELSŐ RÉTEG {eMajorLayer ? '(AKTÍV)' : '(NÉMÍTVA)'}
-                </text>
-
+                {/* Overlapping Polytonal Chord-Stack Bands (score order: Eb7 upper over Fb/E major lower) */}
                 <rect
                   data-testid="sacre-band-ebdom7"
                   data-layer-active={String(ebDom7Layer)}
                   x="14"
-                  y="39"
+                  y="14"
                   width="332"
                   height="22"
                   rx="5"
@@ -614,14 +587,42 @@ export function NewRepertoireLabModule({
                 />
                 <text
                   x="22"
-                  y="54"
+                  y="29"
                   fill={
                     ebDom7Layer ? 'var(--lab-terracotta)' : 'var(--text-muted)'
                   }
                   fontSize="10"
                   fontWeight="700"
                 >
-                  ESZ7 MÉLY ÜTKÖZÉS {ebDom7Layer ? '(AKTÍV)' : '(NÉMÍTVA)'}
+                  ESZ7 FELSŐ RÉTEG {ebDom7Layer ? '(AKTÍV)' : '(NÉMÍTVA)'}
+                </text>
+
+                <rect
+                  data-testid="sacre-band-emajor"
+                  data-layer-active={String(eMajorLayer)}
+                  x="14"
+                  y="39"
+                  width="332"
+                  height="22"
+                  rx="5"
+                  fill={
+                    eMajorLayer
+                      ? 'var(--lab-teal-soft)'
+                      : 'var(--lab-surface-alt)'
+                  }
+                  stroke={eMajorLayer ? 'var(--lab-teal)' : 'var(--lab-svg-grid)'}
+                  strokeWidth={eMajorLayer ? 1.8 : 1}
+                  opacity={eMajorLayer ? 0.98 : 0.35}
+                />
+                <text
+                  x="22"
+                  y="54"
+                  fill={eMajorLayer ? 'var(--lab-teal)' : 'var(--text-muted)'}
+                  fontSize="10"
+                  fontWeight="700"
+                >
+                  FESZ-DÚR (E-DÚR) MÉLY RÉTEG{' '}
+                  {eMajorLayer ? '(AKTÍV)' : '(NÉMÍTVA)'}
                 </text>
 
                 {/* Seismic baseline & grid */}
@@ -1535,7 +1536,7 @@ export function NewRepertoireLabModule({
 
                 {/* Stylized Baroque Natural Trumpet Bore + Bell */}
                 <path
-                  d="M 18 70 L 38 70 L 44 62 L 292 54 C 314 52 332 42 344 28 L 344 128 C 332 114 314 104 292 102 L 44 94 L 38 86 L 18 86 Z"
+                  d="M 18 70 L 38 70 L 44 62 L 292 54 C 314 52 332 46 344 38 L 344 118 C 332 110 314 104 292 102 L 44 94 L 38 86 L 18 86 Z"
                   fill={waveSoftColor}
                   stroke={waveColor}
                   strokeWidth="2.2"
