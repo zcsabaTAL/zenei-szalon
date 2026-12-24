@@ -1,0 +1,604 @@
+/* Wave 30: 6. Mesterlabor - Ritmus, Szin es Kanon (Stravinsky, Ravel, Telemann, Kodaly, Csajkovszkij, Leontovych) */
+/* Strictly token-driven via src/styles/tokens.css: warm jewel palette only */
+
+.lab-module-card--repertoire {
+  border-color: var(--lab-amber);
+}
+
+.lab-repertoire-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 1020px) {
+  .lab-repertoire-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lab-repertoire-box {
+  min-width: 0;
+}
+
+.lab-repertoire-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lab-repertoire-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--lab-surface);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.lab-repertoire-readout strong {
+  color: var(--text-primary);
+}
+
+.lab-repertoire-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.lab-repertoire-badge--amber {
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber-soft);
+  color: var(--lab-amber);
+}
+
+.lab-repertoire-badge--teal {
+  border-color: var(--lab-teal);
+  background-color: var(--lab-teal-soft);
+  color: var(--lab-teal);
+}
+
+.lab-repertoire-badge--terracotta {
+  border-color: var(--lab-terracotta);
+  background-color: var(--lab-terracotta-soft);
+  color: var(--lab-terracotta);
+}
+
+.lab-repertoire-badge--emerald {
+  border-color: var(--lab-emerald);
+  background-color: var(--lab-emerald-soft);
+  color: var(--lab-emerald);
+}
+
+.lab-repertoire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lab-repertoire-stop-btn {
+  background-color: var(--bg-surface-elevated);
+  border-color: var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.lab-repertoire-stop-btn:hover {
+  border-color: var(--lab-terracotta);
+  background-color: var(--lab-terracotta-soft);
+  color: var(--lab-terracotta);
+}
+
+.lab-repertoire-bridge-wrap {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--space-1);
+}
+
+.lab-repertoire-bridge-wrap .lab-btn--bridge {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Experiment 15: Stravinsky Sacre Rhythm Matrix */
+.sacre-layer-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .sacre-layer-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sacre-layer-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sacre-layer-chip__title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sacre-layer-chip__sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.sacre-layer-chip--emajor.sacre-layer-chip--active {
+  border-color: var(--lab-teal);
+  background-color: var(--lab-teal-soft);
+}
+
+.sacre-layer-chip--emajor.sacre-layer-chip--active .sacre-layer-chip__title {
+  color: var(--lab-teal);
+}
+
+.sacre-layer-chip--ebdom7.sacre-layer-chip--active {
+  border-color: var(--lab-terracotta);
+  background-color: var(--lab-terracotta-soft);
+}
+
+.sacre-layer-chip--ebdom7.sacre-layer-chip--active .sacre-layer-chip__title {
+  color: var(--lab-terracotta);
+}
+
+.sacre-step-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+@media (max-width: 520px) {
+  .sacre-step-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sacre-step-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: var(--tap-target-min);
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sacre-step-pad:hover {
+  border-color: var(--lab-amber);
+}
+
+.sacre-step-pad--accent {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta);
+  color: var(--lab-on-accent);
+}
+
+.sacre-step-pad--playing {
+  outline: 2px solid var(--lab-amber);
+  outline-offset: 1px;
+  transform: translateY(-1px);
+}
+
+.sacre-step-pad__mark {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.sacre-svg-bar {
+  transition:
+    y var(--transition-fast),
+    height var(--transition-fast),
+    fill var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+/* Experiment 16: Ravel Orchestration Palette */
+.ravel-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.ravel-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ravel-mode-btn:hover {
+  border-color: var(--lab-amber);
+}
+
+.ravel-mode-btn--active-piano {
+  border-color: var(--text-secondary);
+  background-color: var(--bg-surface-active);
+  color: var(--text-primary);
+}
+
+.ravel-mode-btn--active-orchestra {
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+.ravel-stations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 440px) {
+  .ravel-stations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ravel-station-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ravel-station-card:hover {
+  border-color: var(--lab-amber);
+}
+
+.ravel-station-card--active {
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber-soft);
+}
+
+.ravel-station-card__title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ravel-station-card__solo {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ravel-blend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .ravel-blend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ravel-blend-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.ravel-blend-chip--active-brass {
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber-soft);
+  color: var(--lab-amber);
+}
+
+.ravel-blend-chip--active-woodwinds {
+  border-color: var(--lab-emerald);
+  background-color: var(--lab-emerald-soft);
+  color: var(--lab-emerald);
+}
+
+.ravel-blend-chip--active-strings {
+  border-color: var(--lab-teal);
+  background-color: var(--lab-teal-soft);
+  color: var(--lab-teal);
+}
+
+.ravel-blend-chip--active-bells {
+  border-color: var(--lab-terracotta);
+  background-color: var(--lab-terracotta-soft);
+  color: var(--lab-terracotta);
+}
+
+.ravel-blend-chip--dimmed {
+  opacity: 0.55;
+}
+
+/* Experiment 17: Telemann Clarino Harmonic Ladder */
+.telemann-harmonic-ladder {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+@media (max-width: 540px) {
+  .telemann-harmonic-ladder {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.telemann-harmonic-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: var(--tap-target-min);
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.telemann-harmonic-btn__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.telemann-harmonic-btn--fanfare:hover {
+  border-color: var(--lab-terracotta);
+}
+
+.telemann-harmonic-btn--clarino:hover {
+  border-color: var(--lab-amber);
+}
+
+.telemann-harmonic-btn--fanfare.telemann-harmonic-btn--active {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta);
+  color: var(--lab-on-accent);
+}
+
+.telemann-harmonic-btn--clarino.telemann-harmonic-btn--active {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+.telemann-harmonic-btn--active .telemann-harmonic-btn__num {
+  color: var(--lab-on-accent);
+}
+
+.telemann-continuo-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.telemann-continuo-toggle--active {
+  border-color: var(--lab-emerald);
+  background-color: var(--lab-emerald-soft);
+  color: var(--lab-emerald);
+}
+
+/* Experiment 18: Special Instrument Studio (Kodaly, Tchaikovsky, Leontovych) */
+.special-world-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .special-world-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.special-world-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.special-world-tab:hover {
+  border-color: var(--lab-teal);
+}
+
+.special-world-tab--active {
+  border-color: var(--lab-teal);
+  background-color: var(--lab-teal);
+  color: var(--lab-on-accent);
+}
+
+.special-world-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--lab-surface);
+}
+
+.leontovych-voices-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.leontovych-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.leontovych-voice-btn:hover {
+  border-color: var(--lab-amber);
+}
+
+.leontovych-voice-btn--active {
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sacre-step-pad,
+  .sacre-svg-bar,
+  .ravel-mode-btn,
+  .ravel-station-card,
+  .ravel-blend-chip,
+  .telemann-harmonic-btn,
+  .special-world-tab,
+  .leontovych-voice-btn {
+    transform: none;
+    transition: none;
+  }
+}

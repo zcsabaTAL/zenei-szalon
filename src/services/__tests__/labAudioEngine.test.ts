@@ -417,4 +417,365 @@ describe('Wave 13: Acoustic Web Audio Engine 2.0 (labAudioEngine)', () => {
     labAudioEngine.playPianoNote(440);
     expect(stats.oscillators).toBe(oscAfterPlay);
   });
+
+  describe('WP30-A: v30 Sound Lab Audio Engine Methods', () => {
+    it('playSacreRhythmMatrix megszólaltatja a polikordot, szinkronizálja a 16 lépést, és működik üres réteg-fallbackkel is', () => {
+      vi.useFakeTimers();
+      const consoleErrorSpy = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      const { Ctor, stats } = createFullMockAudioContextCtor();
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        writable: true,
+        value: Ctor,
+      });
+
+      try {
+        const steps: Array<number | null> = [];
+        labAudioEngine.playSacreRhythmMatrix({
+          accentSteps: [0, 3, 7, 9, 13],
+          tempoBpm: 120,
+          eMajorLayer: true,
+          ebDom7Layer: true,
+          onStepChange: (step) => steps.push(step),
+        });
+
+        expect(stats.oscillators).toBeGreaterThan(80);
+        expect(stats.filters).toBeGreaterThan(20);
+        expect(stats.convolvers).toBe(3);
+        expect(stats.bufferSources).toBeGreaterThan(0);
+
+        vi.advanceTimersByTime(5000);
+        expect(steps[0]).toBe(0);
+        expect(steps).toContain(15);
+        expect(steps[steps.length - 1]).toBeNull();
+        expect(steps.length).toBe(17);
+
+        // Both layers disabled -> fallback pulse still schedules oscillators cleanly
+        const oscBeforeFallback = stats.oscillators;
+        labAudioEngine.playSacreRhythmMatrix({
+          accentSteps: [0, 8],
+          tempoBpm: 140,
+          eMajorLayer: false,
+          ebDom7Layer: false,
+        });
+        expect(stats.oscillators).toBeGreaterThan(oscBeforeFallback);
+
+        // Mid-playback stopAll cancels future steps and emits null immediately
+        const cancelSteps: Array<number | null> = [];
+        labAudioEngine.playSacreRhythmMatrix({
+          accentSteps: [0, 4, 8, 12],
+          tempoBpm: 100,
+          eMajorLayer: true,
+          ebDom7Layer: false,
+          onStepChange: (step) => cancelSteps.push(step),
+        });
+        vi.advanceTimersByTime(100);
+        labAudioEngine.stopAll();
+        vi.advanceTimersByTime(6000);
+        expect(cancelSteps[cancelSteps.length - 1]).toBeNull();
+        expect(cancelSteps).not.toContain(15);
+        expect(consoleErrorSpy).not.toHaveBeenCalled();
+      } finally {
+        consoleErrorSpy.mockRestore();
+      }
+    });
+
+    it('playRavelPalette mind a 4 állomáson lejátssza a zongora és a zenekari palettát (fallbackkel és haranggal)', () => {
+      vi.useFakeTimers();
+      const consoleErrorSpy = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      const { Ctor, stats } = createFullMockAudioContextCtor();
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        writable: true,
+        value: Ctor,
+      });
+
+      try {
+        const stations = ['promenade', 'castle', 'chicks', 'kiev'] as const;
+        for (const station of stations) {
+          const oscBeforePiano = stats.oscillators;
+          labAudioEngine.playRavelPalette({
+            station,
+            mode: 'piano-1874',
+            brass: false,
+            woodwinds: false,
+            strings: false,
+            bells: false,
+          });
+          expect(stats.oscillators).toBeGreaterThan(oscBeforePiano);
+
+          const steps: Array<number | null> = [];
+          const oscBeforeOrch = stats.oscillators;
+          labAudioEngine.playRavelPalette({
+            station,
+            mode: 'orchestra-1922',
+            brass: true,
+            woodwinds: true,
+            strings: true,
+            bells: true,
+            onStepChange: (step) => steps.push(step),
+          });
+          expect(stats.oscillators).toBeGreaterThan(oscBeforeOrch);
+          vi.advanceTimersByTime(6000);
+          expect(steps[0]).toBe(0);
+          expect(steps).toContain(7);
+          expect(steps[steps.length - 1]).toBeNull();
+        }
+
+        // All 4 orchestration families off -> soft strings fallback still plays audio
+        const oscBeforeFallback = stats.oscillators;
+        labAudioEngine.playRavelPalette({
+          station: 'kiev',
+          mode: 'orchestra-1922',
+          brass: false,
+          woodwinds: false,
+          strings: false,
+          bells: false,
+        });
+        expect(stats.oscillators).toBeGreaterThan(oscBeforeFallback);
+        expect(stats.convolvers).toBe(3);
+        expect(stats.filters).toBeGreaterThan(20);
+        expect(consoleErrorSpy).not.toHaveBeenCalled();
+      } finally {
+        consoleErrorSpy.mockRestore();
+      }
+    });
+
+    it('playClarinoHarmonic és playTelemannClarinoPhrase pontos felhangokat és continuót ütemez', () => {
+      vi.useFakeTimers();
+      const consoleErrorSpy = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      const { Ctor, stats } = createFullMockAudioContextCtor();
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        writable: true,
+        value: Ctor,
+      });
+
+      try {
+        labAudioEngine.playClarinoHarmonic(8);
+        expect(stats.oscillators).toBeGreaterThan(0);
+        expect(stats.convolvers).toBe(3);
+
+        // Clamping extreme partial numbers works safely without error
+        labAudioEngine.playClarinoHarmonic(1);
+        labAudioEngine.playClarinoHarmonic(22);
+
+        const oscBeforeSolo = stats.oscillators;
+        const fanfareSteps: Array<number | null> = [];
+        labAudioEngine.playTelemannClarinoPhrase({
+          mode: 'fanfare',
+          continuo: false,
+          onStepChange: (step) => fanfareSteps.push(step),
+        });
+        const soloDelta = stats.oscillators - oscBeforeSolo;
+        vi.advanceTimersByTime(4000);
+        expect(fanfareSteps).toEqual([0, 1, 2, 3, 4, 5, null]);
+
+        const oscBeforeContinuo = stats.oscillators;
+        const scaleSteps: Array<number | null> = [];
+        labAudioEngine.playTelemannClarinoPhrase({
+          mode: 'clarino-scale',
+          continuo: true,
+          onStepChange: (step) => scaleSteps.push(step),
+        });
+        const continuoDelta = stats.oscillators - oscBeforeContinuo;
+        expect(continuoDelta).toBeGreaterThan(soloDelta);
+        vi.advanceTimersByTime(4000);
+        expect(scaleSteps).toEqual([0, 1, 2, 3, 4, 5, 6, 7, null]);
+
+        const allegroSteps: Array<number | null> = [];
+        labAudioEngine.playTelemannClarinoPhrase({
+          mode: 'allegro',
+          continuo: true,
+          onStepChange: (step) => allegroSteps.push(step),
+        });
+        vi.advanceTimersByTime(4000);
+        expect(allegroSteps).toEqual([0, 1, 2, 3, 4, 5, 6, 7, null]);
+        expect(consoleErrorSpy).not.toHaveBeenCalled();
+      } finally {
+        consoleErrorSpy.mockRestore();
+      }
+    });
+
+    it('playSpecialInstrumentWorld mindhárom hangszervilágot lejátssza és szinkronizálja a lépéseket', () => {
+      vi.useFakeTimers();
+      const consoleErrorSpy = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      const { Ctor, stats } = createFullMockAudioContextCtor();
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        writable: true,
+        value: Ctor,
+      });
+
+      try {
+        // 1. Kodaly cimbalom (straight + bokazo snap)
+        const cimbalomSteps: Array<number | null> = [];
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'kodaly-cimbalom',
+          tempoBpm: 112,
+          bokazoSnap: true,
+          onStepChange: (step) => cimbalomSteps.push(step),
+        });
+        vi.advanceTimersByTime(6000);
+        expect(cimbalomSteps).toEqual([0, 1, 2, 3, 4, 5, 6, 7, null]);
+
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'kodaly-cimbalom',
+          tempoBpm: 96,
+          bokazoSnap: false,
+        });
+
+        // 2. Tchaikovsky celesta / bass clarinet crossfade
+        const celestaSteps: Array<number | null> = [];
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'tchaikovsky-celesta',
+          sparkleBalance: 75,
+          onStepChange: (step) => celestaSteps.push(step),
+        });
+        vi.advanceTimersByTime(5000);
+        expect(celestaSteps).toEqual([0, 1, 2, 3, 4, 5, 6, 7, null]);
+
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'tchaikovsky-celesta',
+          sparkleBalance: 0,
+        });
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'tchaikovsky-celesta',
+          sparkleBalance: 100,
+        });
+
+        // 3. Leontovych bells (1 voice vs 4 voices, 12 steps)
+        const oscBefore1 = stats.oscillators;
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'leontovych-bells',
+          bellVoices: 1,
+        });
+        const delta1 = stats.oscillators - oscBefore1;
+
+        const oscBefore4 = stats.oscillators;
+        const bellSteps: Array<number | null> = [];
+        labAudioEngine.playSpecialInstrumentWorld({
+          world: 'leontovych-bells',
+          bellVoices: 4,
+          onStepChange: (step) => bellSteps.push(step),
+        });
+        const delta4 = stats.oscillators - oscBefore4;
+        expect(delta4).toBeGreaterThan(delta1);
+
+        vi.advanceTimersByTime(6000);
+        expect(bellSteps).toEqual([
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, null,
+        ]);
+        expect(stats.convolvers).toBe(3);
+        expect(stats.bufferSources).toBeGreaterThan(0);
+        expect(consoleErrorSpy).not.toHaveBeenCalled();
+      } finally {
+        consoleErrorSpy.mockRestore();
+      }
+    });
+
+    it('az 5 új publikus metódus tiszteletben tartja a setMuted(true) némítást és biztonságos minimális Web Audio mockkal is', () => {
+      vi.useFakeTimers();
+      const { Ctor, stats } = createFullMockAudioContextCtor();
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        writable: true,
+        value: Ctor,
+      });
+
+      labAudioEngine.setMuted(true);
+      const mutedCb = vi.fn();
+
+      labAudioEngine.playSacreRhythmMatrix({
+        accentSteps: [0, 4],
+        tempoBpm: 120,
+        eMajorLayer: true,
+        ebDom7Layer: true,
+        onStepChange: mutedCb,
+      });
+      labAudioEngine.playRavelPalette({
+        station: 'promenade',
+        mode: 'orchestra-1922',
+        brass: true,
+        woodwinds: true,
+        strings: true,
+        bells: true,
+        onStepChange: mutedCb,
+      });
+      labAudioEngine.playClarinoHarmonic(10);
+      labAudioEngine.playTelemannClarinoPhrase({
+        mode: 'allegro',
+        continuo: true,
+        onStepChange: mutedCb,
+      });
+      labAudioEngine.playSpecialInstrumentWorld({
+        world: 'leontovych-bells',
+        bellVoices: 4,
+        onStepChange: mutedCb,
+      });
+
+      vi.advanceTimersByTime(6000);
+      expect(stats.oscillators).toBe(0);
+      expect(mutedCb).not.toHaveBeenCalled();
+
+      // Verify minimal mock fallback safety
+      resetEngineInternalContext();
+      const consoleErrorSpy = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      const minimal = createMinimalMockAudioContextCtor();
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        writable: true,
+        value: minimal.Ctor,
+      });
+
+      try {
+        expect(() => {
+          labAudioEngine.playSacreRhythmMatrix({
+            accentSteps: [0, 3, 9],
+            tempoBpm: 132,
+            eMajorLayer: true,
+            ebDom7Layer: true,
+          });
+          labAudioEngine.playRavelPalette({
+            station: 'kiev',
+            mode: 'orchestra-1922',
+            brass: true,
+            woodwinds: true,
+            strings: true,
+            bells: true,
+          });
+          labAudioEngine.playClarinoHarmonic(12);
+          labAudioEngine.playTelemannClarinoPhrase({
+            mode: 'clarino-scale',
+            continuo: true,
+          });
+          labAudioEngine.playSpecialInstrumentWorld({
+            world: 'kodaly-cimbalom',
+            bokazoSnap: true,
+          });
+          labAudioEngine.playSpecialInstrumentWorld({
+            world: 'leontovych-bells',
+            bellVoices: 4,
+          });
+          labAudioEngine.stopAll();
+        }).not.toThrow();
+
+        expect(minimal.stats.oscillators).toBeGreaterThan(20);
+        expect(minimal.stats.stops).toBeGreaterThan(0);
+        expect(consoleErrorSpy).not.toHaveBeenCalled();
+      } finally {
+        consoleErrorSpy.mockRestore();
+      }
+    });
+  });
 });

@@ -76,7 +76,7 @@ function createMockYoutubeFactory() {
   return { factory, players };
 }
 
-describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 jelvény, 9 mítosz kártya, 9 kérdéses mester-kvíz)', () => {
+describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 jelvény, 12 mítosz kártya, 12 kérdéses mester-kvíz)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
@@ -84,7 +84,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     labAudioEngine.stopAll();
   });
 
-  it('megnyitja az 5. Hanglabor nézetet, 0 / 14 HUD-ról feloldja mind a 6 jelvényt (14 / 14) 0 console.error mellett', async () => {
+  it('megnyitja az 5. Hanglabor nézetet, 0 / 18 HUD-ról feloldja mind a 7 jelvényt (18 / 18) 0 console.error mellett', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -101,7 +101,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
 
       const hud = screen.getByTestId('lab-hud');
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 0 / 14 kísérlet',
+        'Felfedezve: 0 / 18 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-jump-lab-module-foundations'),
@@ -109,6 +109,9 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       expect(
         within(hud).getByTestId('lab-jump-lab-module-stage'),
       ).toHaveTextContent('5. Ünnep & Színpad');
+      expect(
+        within(hud).getByTestId('lab-jump-lab-module-repertoire'),
+      ).toHaveTextContent('6. Mesterlabor');
       expect(
         within(hud).getByTestId('lab-badge-badge-foundations'),
       ).toHaveAttribute('data-unlocked', 'false');
@@ -122,6 +125,12 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       expect(
         within(hud).getByTestId('lab-badge-badge-stage-festive'),
       ).toHaveTextContent('Színpad és Ünnep Mestere');
+      expect(
+        within(hud).getByTestId('lab-badge-badge-modern-repertoire'),
+      ).toHaveAttribute('data-unlocked', 'false');
+      expect(
+        within(hud).getByTestId('lab-badge-badge-modern-repertoire'),
+      ).toHaveTextContent('Zenekar- és Kánonmester');
 
       // Mute toggle switches between Hang BE and Hang KI
       const muteBtn = within(hud).getByTestId('lab-mute-toggle');
@@ -148,7 +157,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         'Teljesítve',
       );
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 1 / 14 kísérlet',
+        'Felfedezve: 1 / 18 kísérlet',
       );
 
       await user.click(screen.getByTestId('staff-note-btn-0'));
@@ -168,7 +177,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         screen.getByTestId('lab-done-foundations-chords'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 2 / 14 kísérlet',
+        'Felfedezve: 2 / 18 kísérlet',
       );
 
       await user.click(screen.getByTestId('foundations-scale-pentatonic'));
@@ -178,7 +187,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         screen.getByTestId('lab-done-foundations-scales'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 3 / 14 kísérlet',
+        'Felfedezve: 3 / 18 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-badge-badge-foundations'),
@@ -190,7 +199,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         'Teljesítve',
       );
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 4 / 14 kísérlet',
+        'Felfedezve: 4 / 18 kísérlet',
       );
 
       fireEvent.change(screen.getByTestId('bach-stretto-slider'), {
@@ -198,7 +207,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       });
       expect(screen.getByTestId('lab-done-bach-stretto')).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 5 / 14 kísérlet',
+        'Felfedezve: 5 / 18 kísérlet',
       );
       expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
         'data-unlocked',
@@ -236,7 +245,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       );
       await user.click(screen.getByTestId('bartok-lens-right'));
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 11 / 14 kísérlet',
+        'Felfedezve: 11 / 18 kísérlet',
       );
       expect(within(hud).getByTestId('lab-badge-tukor-kutato')).toHaveAttribute(
         'data-unlocked',
@@ -269,7 +278,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         screen.getByTestId('lab-done-stage-haydn-surprise'),
       ).toHaveTextContent('Teljesítve');
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 12 / 14 kísérlet',
+        'Felfedezve: 12 / 18 kísérlet',
       );
 
       // Experiment 13: Vivaldi Weather Mixer (4 distinct SVG weather scenes)
@@ -285,7 +294,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         screen.getByTestId('lab-done-stage-vivaldi-weather'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 13 / 14 kísérlet',
+        'Felfedezve: 13 / 18 kísérlet',
       );
 
       // Experiment 14: Festive & Stage Timbre Palette (4 voices reshape SVG emblem + harmonic bars)
@@ -313,35 +322,73 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       ).toBeInTheDocument();
 
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 14 / 14 kísérlet',
+        'Felfedezve: 14 / 18 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-badge-badge-stage-festive'),
       ).toHaveAttribute('data-unlocked', 'true');
 
-      // Progress persisted to localStorage (all 14 experiments)
+      // Module 6: Mesterlabor: Ritmus, Szín és Kánon (18/18 -> unlocks Zenekar- és Kánonmester)
+      expect(screen.getByTestId('lab-module-repertoire')).toBeInTheDocument();
+
+      await user.click(screen.getByTestId('sacre-step-2'));
+      expect(
+        screen.getByTestId('lab-done-repertoire-sacre-rhythm'),
+      ).toHaveTextContent('Teljesítve');
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 15 / 18 kísérlet',
+      );
+
+      await user.click(screen.getByTestId('ravel-station-castle'));
+      expect(
+        screen.getByTestId('lab-done-repertoire-ravel-palette'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 16 / 18 kísérlet',
+      );
+
+      await user.click(screen.getByTestId('telemann-harmonic-12'));
+      expect(
+        screen.getByTestId('lab-done-repertoire-telemann-clarino'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 17 / 18 kísérlet',
+      );
+
+      await user.click(screen.getByTestId('special-world-leontovych-bells'));
+      expect(
+        screen.getByTestId('lab-done-repertoire-kodaly-ostinato'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 18 / 18 kísérlet',
+      );
+      expect(
+        within(hud).getByTestId('lab-badge-badge-modern-repertoire'),
+      ).toHaveAttribute('data-unlocked', 'true');
+
+      // Progress persisted to localStorage (all 18 experiments)
       const stored = JSON.parse(
         window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY) ?? '[]',
       );
-      expect(stored).toHaveLength(14);
+      expect(stored).toHaveLength(18);
       expect(consoleErrorSpy).not.toHaveBeenCalled();
     } finally {
       consoleErrorSpy.mockRestore();
     }
   });
 
-  it('megfordítja a 9 Mítosz vs. Valóság kártyát, végigviszi a 9 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
+  it('megfordítja a 12 Mítosz vs. Valóság kártyát, végigviszi a 12 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-lab'));
 
-    // Verify all 9 myth cards render and flip cleanly (including Wave 18 Vaughan Williams, Mozart & Max Richter)
+    // Verify all 12 myth cards render and flip cleanly (including Wave 30 Stravinsky, Ravel & Telemann)
     const mythSection = screen.getByTestId('lab-myth-cards');
     const allMythButtons = mythSection.querySelectorAll(
       '[data-testid^="myth-card-"]',
     );
-    expect(allMythButtons).toHaveLength(9);
+    expect(allMythButtons).toHaveLength(12);
 
     const reppMythCard = screen.getByTestId('myth-card-myth-repp-beethoven');
     expect(reppMythCard).toHaveAttribute('data-flipped', 'false');
@@ -366,9 +413,28 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(richterMythCard).toHaveAttribute('data-flipped', 'true');
     expect(richterMythCard).toHaveTextContent('25%');
 
-    // 9-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q9 correctly
+    const stravinskyMythCard = screen.getByTestId(
+      'myth-card-myth-stravinsky-riot',
+    );
+    await user.click(stravinskyMythCard);
+    expect(stravinskyMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(stravinskyMythCard).toHaveTextContent('Nizsinszkij');
+
+    const ravelMythCard = screen.getByTestId('myth-card-myth-ravel-pictures');
+    await user.click(ravelMythCard);
+    expect(ravelMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(ravelMythCard).toHaveTextContent('48 évvel később');
+
+    const telemannMythCard = screen.getByTestId(
+      'myth-card-myth-telemann-valves',
+    );
+    await user.click(telemannMythCard);
+    expect(telemannMythCard).toHaveAttribute('data-flipped', 'true');
+    expect(telemannMythCard).toHaveTextContent('Clarino');
+
+    // 12-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q12 correctly
     const quizSection = screen.getByTestId('lab-quiz');
-    expect(quizSection).toHaveTextContent('9 kérdéses kihívás');
+    expect(quizSection).toHaveTextContent('12 kérdéses kihívás');
 
     // Q1: wrong option (index 1) -> gentle warm feedback
     await user.click(within(quizSection).getByTestId('lab-quiz-option-1'));
@@ -376,8 +442,8 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(q1Feedback).toHaveTextContent('Jó gondolat');
     await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
 
-    // Q2..Q9: click whichever option has data-correct="true"
-    for (let step = 0; step < 8; step += 1) {
+    // Q2..Q12: click whichever option has data-correct="true"
+    for (let step = 0; step < 11; step += 1) {
       const correctOption = [0, 1, 2]
         .map((idx) =>
           within(quizSection).getByTestId(`lab-quiz-option-${idx}`),
@@ -391,9 +457,9 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
       await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
     }
 
-    // Summary shows 8 / 9 and retry-missed button
+    // Summary shows 11 / 12 and retry-missed button
     const summary = within(quizSection).getByTestId('lab-quiz-summary');
-    expect(summary).toHaveTextContent('8 / 9');
+    expect(summary).toHaveTextContent('11 / 12');
     const retryMissedBtn = within(summary).getByTestId(
       'lab-quiz-retry-missed-btn',
     );
@@ -835,13 +901,19 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(bachCollapseBtn).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByTestId('lab-exp-bach-layers')).toBeInTheDocument();
 
-    // 4. "Összes becsukása" folds all 8 modules; "Összes kinyitása" restores all 8
+    // 4. "Összes becsukása" folds all 9 modules; "Összes kinyitása" restores all 9
     const toggleAllBtn = screen.getByTestId('lab-toggle-all-modules');
     expect(toggleAllBtn).toHaveTextContent('Összes becsukása');
     await user.click(toggleAllBtn);
     expect(toggleAllBtn).toHaveTextContent('Összes kinyitása');
     expect(screen.queryByTestId('lab-exp-staff')).not.toBeInTheDocument();
     expect(screen.queryByTestId('lab-exp-bartok-arch')).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId('lab-exp-sacre-rhythm'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByTestId('lab-collapse-lab-module-repertoire'),
+    ).toHaveAttribute('aria-expanded', 'false');
     expect(
       screen.getByTestId('lab-collapse-lab-module-myths'),
     ).toHaveAttribute('aria-expanded', 'false');
@@ -854,6 +926,7 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
     expect(toggleAllBtn).toHaveTextContent('Összes becsukása');
     expect(screen.getByTestId('lab-exp-staff')).toBeInTheDocument();
     expect(screen.getByTestId('lab-exp-bartok-arch')).toBeInTheDocument();
+    expect(screen.getByTestId('lab-exp-sacre-rhythm')).toBeInTheDocument();
   });
 
   it('Wave 17: mobil nézetben (<= 720px) alapértelmezetten becsukva indul a LabHud, és egy koppintással kinyitható', async () => {
@@ -897,6 +970,237 @@ describe('Wave 7-18: 5. Hanglabor (Alapozó + 5 mestermodul, 14 kísérlet, 6 je
         writable: true,
         value: originalMatchMedia,
       });
+    }
+  });
+
+  it('Wave 30: 6. Mesterlabor (Stravinsky, Ravel, Telemann, Kodály/Csajkovszkij/Leontovych) SVG reakciók, audio engine hívások és pontos fejezet-hidak 0 console.error mellett', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    const sacreSpy = vi.spyOn(labAudioEngine, 'playSacreRhythmMatrix');
+    const ravelSpy = vi.spyOn(labAudioEngine, 'playRavelPalette');
+    const clarinoHarmonicSpy = vi.spyOn(labAudioEngine, 'playClarinoHarmonic');
+    const telemannPhraseSpy = vi.spyOn(
+      labAudioEngine,
+      'playTelemannClarinoPhrase',
+    );
+    const specialWorldSpy = vi.spyOn(
+      labAudioEngine,
+      'playSpecialInstrumentWorld',
+    );
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      await user.click(screen.getByTestId('nav-lab'));
+
+      // --- Experiment 15: Stravinsky Sacre Rhythm Matrix ---
+      const sacreSvg = screen.getByTestId('sacre-seismograph-svg');
+      expect(sacreSvg).toHaveAttribute('data-accent-count', '4');
+      await user.click(screen.getByTestId('sacre-step-2'));
+      expect(sacreSvg).toHaveAttribute('data-accent-count', '5');
+      await user.click(screen.getByTestId('sacre-layer-ebdom7'));
+      expect(sacreSvg).toHaveAttribute('data-ebdom7', 'false');
+      await user.click(screen.getByTestId('sacre-preset-sacrificial-dance'));
+      expect(sacreSvg).toHaveAttribute('data-accent-count', '5');
+      expect(sacreSvg).toHaveAttribute('data-ebdom7', 'true');
+      fireEvent.change(screen.getByTestId('sacre-tempo-slider'), {
+        target: { value: '132' },
+      });
+      await user.click(screen.getByTestId('sacre-play-btn'));
+      expect(sacreSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          tempoBpm: 132,
+          eMajorLayer: true,
+          ebDom7Layer: true,
+        }),
+      );
+      await user.click(screen.getByTestId('sacre-stop-btn'));
+
+      // --- Experiment 16: Ravel Orchestration Palette ---
+      const ravelSvg = screen.getByTestId('ravel-canvas-svg');
+      expect(ravelSvg).toHaveAttribute('data-mode', 'orchestra-1922');
+      expect(ravelSvg).toHaveAttribute('data-station', 'promenade');
+      await user.click(screen.getByTestId('ravel-mode-piano'));
+      expect(ravelSvg).toHaveAttribute('data-mode', 'piano-1874');
+      expect(screen.getByTestId('ravel-piano-keys')).toBeInTheDocument();
+      await user.click(screen.getByTestId('ravel-mode-orchestra'));
+      expect(ravelSvg).toHaveAttribute('data-mode', 'orchestra-1922');
+      await user.click(screen.getByTestId('ravel-station-castle'));
+      expect(ravelSvg).toHaveAttribute('data-station', 'castle');
+      expect(screen.getByTestId('ravel-motif-castle')).toBeInTheDocument();
+      await user.click(screen.getByTestId('ravel-blend-bells'));
+      await user.click(screen.getByTestId('ravel-play-btn'));
+      expect(ravelSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          station: 'castle',
+          mode: 'orchestra-1922',
+          bells: true,
+        }),
+      );
+      await user.click(screen.getByTestId('ravel-stop-btn'));
+
+      // --- Experiment 17: Telemann Clarino Harmonics ---
+      const telemannSvg = screen.getByTestId('telemann-wave-svg');
+      expect(telemannSvg).toHaveAttribute('data-partial', '4');
+      expect(telemannSvg).toHaveAttribute('data-zone', 'fanfare');
+      await user.click(screen.getByTestId('telemann-harmonic-12'));
+      expect(telemannSvg).toHaveAttribute('data-partial', '12');
+      expect(telemannSvg).toHaveAttribute('data-zone', 'clarino');
+      expect(clarinoHarmonicSpy).toHaveBeenCalledWith(12);
+      fireEvent.change(screen.getByTestId('telemann-partial-slider'), {
+        target: { value: '11' },
+      });
+      expect(telemannSvg).toHaveAttribute('data-partial', '16');
+      await user.click(screen.getByTestId('telemann-continuo-toggle'));
+      await user.click(screen.getByTestId('telemann-mode-clarino-scale'));
+      expect(telemannPhraseSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          mode: 'clarino-scale',
+          continuo: false,
+        }),
+      );
+      await user.click(screen.getByTestId('telemann-play-btn'));
+      await user.click(screen.getByTestId('telemann-stop-btn'));
+
+      // --- Experiment 18: Special Instrument Studio ---
+      const specialSvg = screen.getByTestId('special-world-svg');
+      expect(specialSvg).toHaveAttribute('data-world', 'kodaly-cimbalom');
+      fireEvent.change(screen.getByTestId('kodaly-tempo-slider'), {
+        target: { value: '140' },
+      });
+      await user.click(screen.getByTestId('kodaly-bokazo-toggle'));
+      await user.click(screen.getByTestId('special-world-play-btn'));
+      expect(specialWorldSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          world: 'kodaly-cimbalom',
+          tempoBpm: 140,
+          bokazoSnap: false,
+        }),
+      );
+
+      await user.click(screen.getByTestId('special-world-tchaikovsky-celesta'));
+      expect(specialSvg).toHaveAttribute('data-world', 'tchaikovsky-celesta');
+      fireEvent.change(screen.getByTestId('tchaikovsky-sparkle-slider'), {
+        target: { value: '85' },
+      });
+      await user.click(screen.getByTestId('special-world-play-btn'));
+      expect(specialWorldSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          world: 'tchaikovsky-celesta',
+          sparkleBalance: 85,
+        }),
+      );
+
+      await user.click(screen.getByTestId('special-world-leontovych-bells'));
+      expect(specialSvg).toHaveAttribute('data-world', 'leontovych-bells');
+      await user.click(screen.getByTestId('leontovych-voices-4'));
+      expect(specialSvg).toHaveAttribute('data-bell-voices', '4');
+      expect(specialWorldSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          world: 'leontovych-bells',
+          bellVoices: 4,
+        }),
+      );
+      await user.click(screen.getByTestId('special-world-stop-btn'));
+
+      // --- Exact Chapter-Level Bridge Jumps ---
+      // 1. Stravinsky Tavaszi áldozat -> Tavaszi jóslatok (03:28)
+      await user.click(screen.getByTestId('lab-bridge-sacre'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Tavaszi áldozat',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '03:28',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'Tavaszi jóslatok',
+      );
+
+      // 2. Mussorgsky / Ravel -> Az ódon várkastély (05:10) & A kijevi nagykapu (27:08)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('ravel-station-castle'));
+      await user.click(screen.getByTestId('lab-bridge-ravel'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Egy kiállítás képei',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '05:10',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'Az ódon várkastély',
+      );
+
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('ravel-station-kiev'));
+      await user.click(screen.getByTestId('lab-bridge-ravel'));
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '27:08',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'A kijevi nagykapu',
+      );
+
+      // 3. Telemann D-dúr trombitaverseny -> II. Allegro (01:44)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('lab-bridge-telemann'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'D-dúr trombitaverseny',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '01:44',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'II. Allegro',
+      );
+
+      // 4. Kodály Háry János-szvit -> V. Intermezzo (16:45)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('special-world-kodaly-cimbalom'));
+      await user.click(screen.getByTestId('lab-bridge-special-world'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Háry János-szvit',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '16:45',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'Intermezzo',
+      );
+
+      // 5. Tchaikovsky A diótörő-szvit -> III. A cukortündér tánca (05:49)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('special-world-tchaikovsky-celesta'));
+      await user.click(screen.getByTestId('lab-bridge-special-world'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'A diótörő-szvit',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '05:49',
+      );
+      expect(screen.getByTestId('active-section-title')).toHaveTextContent(
+        'A cukortündér tánca',
+      );
+
+      // 6. Leontovych Carol of the Bells (00:00)
+      await user.click(screen.getByTestId('nav-lab'));
+      await user.click(screen.getByTestId('special-world-leontovych-bells'));
+      await user.click(screen.getByTestId('lab-bridge-special-world'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Carol of the Bells',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '00:00',
+      );
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      sacreSpy.mockRestore();
+      ravelSpy.mockRestore();
+      clarinoHarmonicSpy.mockRestore();
+      telemannPhraseSpy.mockRestore();
+      specialWorldSpy.mockRestore();
+      consoleErrorSpy.mockRestore();
     }
   });
 });

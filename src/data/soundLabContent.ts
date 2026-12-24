@@ -12,7 +12,11 @@ export type LabExperimentId =
   | 'bartok-xray'
   | 'stage-haydn-surprise'
   | 'stage-vivaldi-weather'
-  | 'stage-festive-palette';
+  | 'stage-festive-palette'
+  | 'repertoire-sacre-rhythm'
+  | 'repertoire-ravel-palette'
+  | 'repertoire-telemann-clarino'
+  | 'repertoire-kodaly-ostinato';
 
 export type LabBadgeId =
   | 'badge-foundations'
@@ -20,7 +24,8 @@ export type LabBadgeId =
   | 'ido-karmester'
   | 'tema-magus'
   | 'tukor-kutato'
-  | 'badge-stage-festive';
+  | 'badge-stage-festive'
+  | 'badge-modern-repertoire';
 
 export interface LabBadgeDef {
   readonly id: LabBadgeId;
@@ -77,6 +82,74 @@ export interface FestiveStageVoiceDef {
   readonly workId: string;
   readonly recordingId?: string;
   readonly seekSec?: number;
+  readonly ctaLabel: string;
+}
+
+export type SacreRhythmPresetId =
+  | 'augurs-1913'
+  | 'sacrificial-dance'
+  | 'regular-4-4';
+
+export interface SacreRhythmPresetDef {
+  readonly id: SacreRhythmPresetId;
+  readonly label: string;
+  readonly accentSteps: readonly number[];
+  readonly tempoBpm: number;
+  readonly eMajorLayer: boolean;
+  readonly ebDom7Layer: boolean;
+  readonly description: string;
+}
+
+export type RavelGalleryStationId = 'promenade' | 'castle' | 'chicks' | 'kiev';
+
+export interface RavelOrchestrationBlend {
+  readonly brass: boolean;
+  readonly woodwinds: boolean;
+  readonly strings: boolean;
+  readonly bells: boolean;
+}
+
+export interface RavelGalleryStationDef {
+  readonly id: RavelGalleryStationId;
+  readonly title: string;
+  readonly shortLabel: string;
+  readonly soloInstrument: string;
+  readonly moodTag: string;
+  readonly colorVar: string;
+  readonly description: string;
+  readonly defaultBlend: RavelOrchestrationBlend;
+  readonly workId: string;
+  readonly recordingId: string;
+  readonly seekSec: number;
+  readonly ctaLabel: string;
+}
+
+export type TelemannClarinoZone = 'fanfare' | 'clarino';
+
+export interface TelemannClarinoHarmonicDef {
+  readonly n: number;
+  readonly noteName: string;
+  readonly freqHz: number;
+  readonly zone: TelemannClarinoZone;
+  readonly hint: string;
+}
+
+export type SpecialInstrumentWorldId =
+  | 'kodaly-cimbalom'
+  | 'tchaikovsky-celesta'
+  | 'leontovych-bells';
+
+export interface SpecialInstrumentWorldDef {
+  readonly id: SpecialInstrumentWorldId;
+  readonly tabLabel: string;
+  readonly title: string;
+  readonly composerLabel: string;
+  readonly instrumentLabel: string;
+  readonly colorVar: string;
+  readonly description: string;
+  readonly workId: string;
+  readonly recordingId: string;
+  readonly seekSec: number;
   readonly ctaLabel: string;
 }
 
@@ -176,6 +249,10 @@ export const ALL_LAB_EXPERIMENTS: readonly LabExperimentId[] = [
   'stage-haydn-surprise',
   'stage-vivaldi-weather',
   'stage-festive-palette',
+  'repertoire-sacre-rhythm',
+  'repertoire-ravel-palette',
+  'repertoire-telemann-clarino',
+  'repertoire-kodaly-ostinato',
 ];
 
 export const LAB_BADGES: readonly LabBadgeDef[] = [
@@ -241,6 +318,20 @@ export const LAB_BADGES: readonly LabBadgeDef[] = [
       'stage-festive-palette',
     ],
   },
+  {
+    id: 'badge-modern-repertoire',
+    label: 'Zenekar- és Kánonmester',
+    shortLabel: 'Mesterlabor',
+    description:
+      'Megszelídítetted Stravinsky ritmusgépét, Ravel hangszerelő palettáját, Telemann barokk trombitáját és a cimbalom-harang stúdiót!',
+    moduleAnchor: 'lab-module-repertoire',
+    requiredExperiments: [
+      'repertoire-sacre-rhythm',
+      'repertoire-ravel-palette',
+      'repertoire-telemann-clarino',
+      'repertoire-kodaly-ostinato',
+    ],
+  },
 ];
 
 export const LAB_QUICK_JUMPS = [
@@ -250,6 +341,7 @@ export const LAB_QUICK_JUMPS = [
   { id: 'lab-module-melody', label: '3. Liszt' },
   { id: 'lab-module-bartok', label: '4. Bartók' },
   { id: 'lab-module-stage', label: '5. Ünnep & Színpad' },
+  { id: 'lab-module-repertoire', label: '6. Mesterlabor' },
   { id: 'lab-myths', label: 'Tévhitek' },
   { id: 'lab-quiz', label: 'Kvíz' },
 ] as const;
@@ -658,6 +750,248 @@ export const FESTIVE_STAGE_VOICES: readonly FestiveStageVoiceDef[] = [
   },
 ];
 
+export const SACRE_RHYTHM_PRESETS: readonly SacreRhythmPresetDef[] = [
+  {
+    id: 'augurs-1913',
+    label: '1913: Tavaszi jóslatok',
+    accentSteps: [0, 9, 11, 15],
+    tempoBpm: 126,
+    eMajorLayer: true,
+    ebDom7Layer: true,
+    description:
+      'Stravinsky híres kiszámíthatatlan akcentusai és egymásra rakott két akkordja 1913-ban felrobbantotta a párizsi bemutatót!',
+  },
+  {
+    id: 'sacrificial-dance',
+    label: 'Áldozati tánc (3+2+5)',
+    accentSteps: [0, 3, 5, 10, 13],
+    tempoBpm: 140,
+    eMajorLayer: true,
+    ebDom7Layer: true,
+    description:
+      'Aszimmetrikus, ugráló hangsúlycsoportok: mintha a talaj minden másodpercben megindulna a táncos lába alatt!',
+  },
+  {
+    id: 'regular-4-4',
+    label: 'Szabályos 4/4 (Kontraszt)',
+    accentSteps: [0, 4, 8, 12],
+    tempoBpm: 116,
+    eMajorLayer: true,
+    ebDom7Layer: false,
+    description:
+      'Hallgasd meg szabályos négynegyedben egyetlen tiszta E-dúr akkorddal: rögtön érzed, mennyivel vadabb Stravinsky eredetije!',
+  },
+];
+
+export const SACRE_BRIDGE_TARGET = {
+  workId: 'stravinsky-sacre',
+  recordingId: 'stravinsky-sacre-bernstein',
+  seekSec: 208,
+} as const;
+
+export const RAVEL_GALLERY_STATIONS: readonly RavelGalleryStationDef[] = [
+  {
+    id: 'promenade',
+    title: '1. Promenád (Séta a képek között)',
+    shortLabel: 'Promenád',
+    soloInstrument: 'Szólótrombita és méltóságteljes rézfúvósok',
+    moodTag: '11/4-es büszke séta',
+    colorVar: 'var(--lab-amber)',
+    description:
+      'Muszorgszkij páratlan 11/4-es sétáját Ravel ragyogó szólótrombitára bízta, mintha egy kiállítás főkapuján lépnél be.',
+    defaultBlend: { brass: true, woodwinds: false, strings: true, bells: false },
+    workId: 'mussorgsky-pictures',
+    recordingId: 'mussorgsky-pictures-solti',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg a Promenádot Solti Györggyel!',
+  },
+  {
+    id: 'castle',
+    title: '2. Az ódon várkastély',
+    shortLabel: 'Várkastély',
+    soloInstrument: 'Melankolikus altszaxofon és fagott',
+    moodTag: 'Ábrándos trubadúrdal',
+    colorVar: 'var(--lab-teal)',
+    description:
+      'Ravel merész ötlete volt, hogy az akkor még ritka altszaxofonra bízta a középkori várkastély előtt éneklő trubadúr hangját!',
+    defaultBlend: { brass: false, woodwinds: true, strings: true, bells: false },
+    workId: 'mussorgsky-pictures',
+    recordingId: 'mussorgsky-pictures-solti',
+    seekSec: 310,
+    ctaLabel: 'Ugrás Az ódon várkastély altszaxofon-szólójához!',
+  },
+  {
+    id: 'chicks',
+    title: '3. Kiscsibék tánca a tojáshéjban',
+    shortLabel: 'Kiscsibék',
+    soloInstrument: 'Csipogó fafúvósok és pizzicato vonósok',
+    moodTag: 'Játékos csipogás',
+    colorVar: 'var(--lab-emerald)',
+    description:
+      'Magas fafúvósok és ujjheggyel pengetett vonósok festik meg Viktor Hartmann apró jelmeztervét!',
+    defaultBlend: { brass: false, woodwinds: true, strings: true, bells: false },
+    workId: 'mussorgsky-pictures',
+    recordingId: 'mussorgsky-pictures-solti',
+    seekSec: 863,
+    ctaLabel: 'Ugrás a Kiscsibék táncához!',
+  },
+  {
+    id: 'kiev',
+    title: '4. A kijevi nagykapu',
+    shortLabel: 'Nagykapu',
+    soloInstrument: 'Teljes nagyzenekar és zengő csőharangok',
+    moodTag: 'Monumentális harangfinálé',
+    colorVar: 'var(--lab-terracotta)',
+    description:
+      'Ravel minden hangszercsoportot és valódi koncert-csőharangokat is bevet, hogy kőből és aranyból épült kapuvá nőjön a zongoradarab!',
+    defaultBlend: { brass: true, woodwinds: true, strings: true, bells: true },
+    workId: 'mussorgsky-pictures',
+    recordingId: 'mussorgsky-pictures-solti',
+    seekSec: 1628,
+    ctaLabel: 'Ugrás A kijevi nagykapu fináléjához!',
+  },
+];
+
+// Natural harmonic series over fundamental D2 = 73.42 Hz (Baroque D natural trumpet)
+export const TELEMANN_CLARINO_HARMONICS: readonly TelemannClarinoHarmonicDef[] =
+  [
+    {
+      n: 2,
+      noteName: 'D3',
+      freqHz: 146.84,
+      zone: 'fanfare',
+      hint: 'Alaphang oktávja: mély, öblös indulóhang.',
+    },
+    {
+      n: 3,
+      noteName: 'A3',
+      freqHz: 220.26,
+      zone: 'fanfare',
+      hint: 'Tiszta kvint ugrás: már indul a barokk fanfár!',
+    },
+    {
+      n: 4,
+      noteName: 'D4',
+      freqHz: 293.68,
+      zone: 'fanfare',
+      hint: 'Két oktávval feljebb: itt még nagyok a hézagok a hangok között.',
+    },
+    {
+      n: 5,
+      noteName: 'F#4',
+      freqHz: 367.1,
+      zone: 'fanfare',
+      hint: 'Tiszta nagyterc: összeáll a ragyogó D-dúr hármashangzat!',
+    },
+    {
+      n: 6,
+      noteName: 'A4',
+      freqHz: 440.52,
+      zone: 'fanfare',
+      hint: 'A mély fanfár-zóna teteje: szelepek nélkül eddig csak akkordhangok szólnak.',
+    },
+    {
+      n: 8,
+      noteName: 'D5',
+      freqHz: 587.36,
+      zone: 'clarino',
+      hint: 'Beléptél a Clarino-zónába! Itt már egymás mellett sorakoznak a dallamhangok.',
+    },
+    {
+      n: 9,
+      noteName: 'E5',
+      freqHz: 660.78,
+      zone: 'clarino',
+      hint: 'Az első valódi lépésfok (D5 -> E5), ami szelepek nélkül is megszólal!',
+    },
+    {
+      n: 10,
+      noteName: 'F#5',
+      freqHz: 734.2,
+      zone: 'clarino',
+      hint: 'Ragyogó F#5: Telemann D-dúr dallamainak egyik legfényesebb hangja.',
+    },
+    {
+      n: 11,
+      noteName: 'G5*',
+      freqHz: 807.62,
+      zone: 'clarino',
+      hint: 'Különleges természetes 11. felhang: a barokk trombitás ajakkal finomítja tisztára!',
+    },
+    {
+      n: 12,
+      noteName: 'A5',
+      freqHz: 881.04,
+      zone: 'clarino',
+      hint: 'Tiszta kvint a magasban: innen szárnyal ki a versenymű Allegro témája.',
+    },
+    {
+      n: 15,
+      noteName: 'C#6',
+      freqHz: 1101.3,
+      zone: 'clarino',
+      hint: 'Vezetőhang a magasban: feszülten húz felfelé a csúcs-D felé!',
+    },
+    {
+      n: 16,
+      noteName: 'D6',
+      freqHz: 1174.72,
+      zone: 'clarino',
+      hint: 'A barokk clarino koronaékszere: négy oktávval a cső alaphangja felett!',
+    },
+  ];
+
+export const TELEMANN_BRIDGE_TARGET = {
+  workId: 'telemann-trumpet-d',
+  recordingId: 'telemann-td-score',
+  seekSec: 104,
+} as const;
+
+export const SPECIAL_INSTRUMENT_WORLDS: readonly SpecialInstrumentWorldDef[] = [
+  {
+    id: 'kodaly-cimbalom',
+    tabLabel: 'Kodály · Cimbalom',
+    title: 'Kodály: Háry János verbunkos és koncertcimbalom',
+    composerLabel: 'Kodály Zoltán · Háry János-szvit (V. Intermezzo)',
+    instrumentLabel: 'Magyar koncertcimbalom verőkkel',
+    colorVar: 'var(--lab-terracotta)',
+    description:
+      'A magyar verbunkos büszke Lassú lépésből tüzes Friss táncba gyorsul, a csillogó koncertcimbalom pedig éles bokázó ritmussal fűszerezi meg!',
+    workId: 'kodaly-hary-janos',
+    recordingId: 'kodaly-hary-valcuha',
+    seekSec: 1005,
+    ctaLabel: 'Ugrás a Háry János tüzes Intermezzójához!',
+  },
+  {
+    id: 'tchaikovsky-celesta',
+    tabLabel: 'Csajkovszkij · Cseleszta',
+    title: 'Csajkovszkij: A cukortündér tánca (Cseleszta vs. Basszusklarinét)',
+    composerLabel: 'P. I. Csajkovszkij · A diótörő-szvit (III. tétel)',
+    instrumentLabel: 'Párizsi Mustel-cseleszta és mély basszusklarinét',
+    colorVar: 'var(--lab-teal)',
+    description:
+      'Húzd a csillogás-mérleget: a kalapácsos acéllemezek fagyos, mesebeli hangja egyetlen pillanat alatt csap össze a sötét basszusklarinéttal!',
+    workId: 'tchaikovsky-nutcracker',
+    recordingId: 'tchaikovsky-nutcracker-nesterowicz',
+    seekSec: 349,
+    ctaLabel: 'Ugrás A cukortündér táncához!',
+  },
+  {
+    id: 'leontovych-bells',
+    tabLabel: 'Leontovych · Harang-ostinato',
+    title: 'Leontovych: Carol of the Bells (4-hangos harang-ostinato)',
+    composerLabel: 'Mykola Leontovych · Scsedrik / Carol of the Bells',
+    instrumentLabel: '4 szólamú a cappella kórus- és harangrétegek',
+    colorVar: 'var(--lab-amber)',
+    description:
+      'Kapcsold be egymás után mind a 4 szólamot: egyetlen pörgő 4-hangos ukrán dallammagra egész ünnepi harangkatedrális épül rá!',
+    workId: 'leontovych-carol',
+    recordingId: 'leontovych-carol-shchedryk',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg a Scsedrik / Carol of the Bells kórusát!',
+  },
+];
+
 export const MYTH_CARDS: readonly MythCardDef[] = [
   {
     id: 'myth-repp-beethoven',
@@ -754,6 +1088,42 @@ export const MYTH_CARDS: readonly MythCardDef[] = [
     realityTitle: 'Valóság: Radikális újrakomponálás Vivaldi hangjainak kb. 25%-ából!',
     realityExplanation:
       'Richter elhagyta Vivaldi partitúrájának nagyjából 75%-át, a megmaradt emblematikus motívumokból pedig posztminimalista hurkokkal, 7/8-os fáziseltolódásokkal és kamaravonós rétegekkel teljesen új művet komponált!',
+  },
+  {
+    id: 'myth-stravinsky-riot',
+    sourceTag: 'Taruskin (1996) · Stravinsky',
+    mythTitle:
+      'Mítosz: „Az 1913-as Tavaszi áldozat botránya csak azért tört ki, mert a közönség gyűlölte a hangos disszonanciát.”',
+    mythStatement:
+      'Gyakori legenda, hogy a párizsi nézők pusztán a szokatlan, nyers akkordok miatt fütyülték ki Stravinsky balettjét.',
+    realityTitle:
+      'Valóság: Nizsinszkij koreográfiája és a ritmusbomba kettészakította a nézőteret!',
+    realityExplanation:
+      'Vaszlav Nizsinszkij befelé fordított lábfejű, súlyosan topogó tánca és a Tavaszi jóslatok kiszámíthatatlan akcentusú kettős akkordja egyszerre váltott ki rajongó ujjongást az avantgárd híveiből és hangos tiltakozást a hagyományos balettet váró nézőkből!',
+  },
+  {
+    id: 'myth-ravel-pictures',
+    sourceTag: 'Russ (1992) · Muszorgszkij - Ravel',
+    mythTitle:
+      'Mítosz: „Az Egy kiállítás képei eredetileg is hatalmas szimfonikus zenekarra készült.”',
+    mythStatement:
+      'A ragyogó szólótrombita, az altszaxofon és a kijevi csőharangok miatt sokan hiszik, hogy Muszorgszkij nagyzenekari partitúrának írta a ciklust.',
+    realityTitle:
+      'Valóság: Muszorgszkij szólózongorára írta, Ravel hangszerelte 48 évvel később!',
+    realityExplanation:
+      'Muszorgszkij 1874-ben, elhunyt barátja, Viktor Hartmann emlékére szólózongorára komponálta a tíz festményt és a Promenádokat. Maurice Ravel 48 évvel később, 1922-ben öltöztette szimfonikus zenekari ruhába, amely világhírűvé tette a művet!',
+  },
+  {
+    id: 'myth-telemann-valves',
+    sourceTag: 'Zohn (2008) · Telemann',
+    mythTitle:
+      'Mítosz: „A barokk trombitaversenyeket már modern, nyomógombos szelepekkel játszották.”',
+    mythStatement:
+      'Mivel Telemann D-dúr trombitaversenyében szélsebes skálák és teljes dallamok szólnak, sokan úgy sejtik, hogy a korabeli trombitán is voltak billentyűs szelepek.',
+    realityTitle:
+      'Valóság: Egyetlen szelep sem volt rajta, a varázslat a Clarino-felhangsorban rejlett!',
+    realityExplanation:
+      'Telemann idejében a natúrtrombitán egyáltalán nem voltak szelepek! A szólista kizárólag az ajka és a levegő finom feszítésével kapaszkodott fel a természetes felhangsor 8-16. hangja közé (Clarino-regiszter), ahol a hangok már sűrűn egymás mellett sorakoznak.',
   },
 ];
 
@@ -1021,6 +1391,96 @@ export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
         isCorrect: true,
         feedback:
           'Zseniális! Richter radikálisan újragondolta a barokk kottát: a megmaradt ikonikus Vivaldi-magokból aszimmetrikus ritmushurkokkal és modern vonóshullámokkal önálló 21. századi művet épített.',
+      },
+    ],
+  },
+  {
+    id: 'q-stravinsky-polychord',
+    prompt:
+      '10. Mi teszi olyan feszültté és robbanékonnyá Stravinsky Tavaszi jóslatok akkordját?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'Csak egyetlen halk, lágyan kitartott C-dúr hármashangzat szól végig szabályos négynegyedben.',
+        isCorrect: false,
+        feedback:
+          'Pont a szabályos, tiszta egyakkordos hangzás az, amit Stravinsky szétzúzott! A feszültséget két ütköző akkord és a váratlan hangsúlyok adják.',
+      },
+      {
+        id: 'b',
+        label:
+          'Két különböző akkordot (E/Fesz-dúr és Esz7) rak egymásra, miközben kiszámíthatatlan akcentusok bontják meg a lüktetést.',
+        isCorrect: true,
+        feedback:
+          'Bámulatos ritmusérzék! A politonális kettős akkord súrlódása és a szabálytalanul becsapó kürt-akcentusok együtt teremtették meg 1913 leghíresebb zenei robbanását!',
+      },
+      {
+        id: 'c',
+        label:
+          'A vonósok végig szünetet tartanak, és csak egyetlen magányos fuvola játszik benne.',
+        isCorrect: false,
+        feedback:
+          'A szólófagott az előző Bevezetésben hallható, itt viszont az egész vonóskar kalapálja az egyenletes nyolcadokat a két egymásra rakott akkorddal!',
+      },
+    ],
+  },
+  {
+    id: 'q-telemann-clarino',
+    prompt:
+      '11. Hogyan tudott teljes dallamot játszani a barokk trombita szelepek nélkül Telemann versenyművében?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'A természetes felhangsor magas Clarino-regiszterében (8-16. felhang), ahol a hangok már közvetlenül egymás mellett sorakoznak.',
+        isCorrect: true,
+        feedback:
+          'Tökéletes fizikai és zenei találat! Míg alul nagyok az ugrások a fanfár-felhangok között, fenn a Clarino-zónában szelepek nélkül is ragyogó dallamokat és skálákat tudott formálni a trombitás!',
+      },
+      {
+        id: 'b',
+        label:
+          'A zenész minden hang előtt gyorsan kicserélte a trombita csövét egy másik hangszerre.',
+        isCorrect: false,
+        feedback:
+          'Gyors tizenhatod-futam közben erre egyáltalán nem lett volna idő! A megoldást a cső fizikája, a magas Clarino-felhangsor adta.',
+      },
+      {
+        id: 'c',
+        label:
+          'Telemann egyáltalán nem írt dallamot a trombitának, csak egyetlen mély búgó hangot.',
+        isCorrect: false,
+        feedback:
+          'Hallgasd csak meg a II. Allegro szárnyalását: Telemann káprázatos, skálázó szólódallamokat írt a barokk natúrtrombita magas regiszterébe!',
+      },
+    ],
+  },
+  {
+    id: 'q-kodaly-cimbalom',
+    prompt:
+      '12. Melyik jellegzetes, verőkkel megszólaltatott magyar hangszert emelte be Kodály Zoltán a nagyzenekarba a Háry János-szvitben?',
+    options: [
+      {
+        id: 'a',
+        label: 'A nagy templomi sípos orgonát.',
+        isCorrect: false,
+        feedback:
+          'Az orgona Bach katedrálisának a királya! Kodály a Háry Jánosban egy csillogó, verőkkel megszólaltatott magyar húros hangszert tett világhírűvé.',
+      },
+      {
+        id: 'b',
+        label: 'A klasszikus gitárt.',
+        isCorrect: false,
+        feedback:
+          'Közel jársz annyiban, hogy húros hangszer, de nem pengetik ujjal: két kézben tartott verőkkel ütik meg a húrjait a nagyzenekar élén!',
+      },
+      {
+        id: 'c',
+        label: 'A magyar koncertcimbalmot.',
+        isCorrect: true,
+        feedback:
+          'Igazi Mesterlabor-válasz! Kodály Zoltán a III. tétel Tisza-parti népdalában és az V. tétel tüzes verbunkos Intermezzójában is főszerephez juttatta a csillogó magyar koncertcimbalmot!',
       },
     ],
   },

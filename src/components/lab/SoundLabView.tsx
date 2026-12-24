@@ -20,6 +20,8 @@ import { MelodyModalModule } from './MelodyModalModule';
 import { MythBusterCards } from './MythBusterCards';
 import { RhythmTempoModule } from './RhythmTempoModule';
 import { StageAndFestiveModule } from './StageAndFestiveModule';
+import { NewRepertoireLabModule } from './NewRepertoireLabModule';
+import '../../styles/v30-repertoire-lab.css';
 
 const ALL_LAB_SECTION_IDS: readonly string[] = LAB_QUICK_JUMPS.map(
   (jump) => jump.id,
@@ -190,9 +192,10 @@ export function SoundLabView() {
           Hanglabor: próbáld ki, hogyan épül fel a zene!
         </h2>
         <p className="lab-micro-text lab-hero__lead">
-          Itt nincs száraz tankönyv: indulj a kotta és az akkordok alapjaitól,
-          húzd a csúszkákat, és <strong>hallgasd meg élőben</strong>, mitől
-          működik Bach, Vivaldi, Haydn, Puccini, Bartók és Dubrovay varázslata!
+          Itt nincs száraz tankönyv: indulj a kotta alapjaitól, húzd a
+          csúszkákat, és <strong>hallgasd meg élőben</strong>, mitől működik
+          Bach, Telemann, Vivaldi, Haydn, Ravel, Stravinsky, Bartók és Kodály
+          varázslata!
         </p>
       </header>
 
@@ -294,6 +297,17 @@ export function SoundLabView() {
           onOpenWorkAt={handleOpenWorkAt}
           isCollapsed={collapsedSections.has('lab-module-stage')}
           onToggleCollapse={() => toggleSectionCollapse('lab-module-stage')}
+        />
+
+        <NewRepertoireLabModule
+          completedExperiments={completedExperiments}
+          onCompleteExperiment={handleCompleteExperiment}
+          onBeforePlaySound={handleBeforePlaySound}
+          onOpenWorkAt={handleOpenWorkAt}
+          isCollapsed={collapsedSections.has('lab-module-repertoire')}
+          onToggleCollapse={() =>
+            toggleSectionCollapse('lab-module-repertoire')
+          }
         />
 
         <MythBusterCards

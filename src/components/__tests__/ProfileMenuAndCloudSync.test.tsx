@@ -86,7 +86,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
     labAudioEngine.stopAll();
   });
 
-  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v29 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
+  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v30 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -124,7 +124,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(panel).getByTestId('settings-toggle-btn'),
       ).toBeInTheDocument();
       expect(within(panel).getByTestId('app-version-badge')).toHaveTextContent(
-        'Zenei Szalon · v29',
+        'Zenei Szalon · v30',
       );
 
       // Wave 26: Tippek és útmutatók toggle inside ProfileMenu & Súgó moved cleanly into Profile menu and footer (not cluttering TopSalonBar)
@@ -270,11 +270,11 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       expect(trigger.querySelector('img')).toBeNull();
       expect(trigger).toHaveTextContent('KM');
 
-      // Switch to 5. Hanglabor: merged 2 / 14 progress is immediately visible
+      // Switch to 5. Hanglabor: merged 2 / 18 progress is immediately visible
       await user.keyboard('{Escape}');
       await user.click(screen.getByTestId('nav-lab'));
       expect(screen.getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 2 / 14 kísérlet',
+        'Felfedezve: 2 / 18 kísérlet',
       );
 
       // Complete another experiment in Sound Lab -> triggers debounced cloud save after 700ms
@@ -282,7 +282,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         target: { value: '2' },
       });
       expect(screen.getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 3 / 14 kísérlet',
+        'Felfedezve: 3 / 18 kísérlet',
       );
 
       await act(async () => {

@@ -26,9 +26,16 @@ import {
   FOUNDATIONS_STAFF_NOTES,
   HAYDN_DYNAMIC_LEVELS,
   LAB_BADGES,
+  LAB_QUICK_JUMPS,
   LAB_QUIZ_QUESTIONS,
   MODAL_SCALES,
   MYTH_CARDS,
+  RAVEL_GALLERY_STATIONS,
+  SACRE_BRIDGE_TARGET,
+  SACRE_RHYTHM_PRESETS,
+  SPECIAL_INSTRUMENT_WORLDS,
+  TELEMANN_BRIDGE_TARGET,
+  TELEMANN_CLARINO_HARMONICS,
   VIVALDI_SEASONS_LAB,
 } from '../soundLabContent';
 import {
@@ -1306,22 +1313,41 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       VIVALDI_SEASONS_LAB,
       FESTIVE_STAGE_VOICES,
       LAB_BADGES,
+      LAB_QUICK_JUMPS,
       MODAL_SCALES,
       MYTH_CARDS,
       LAB_QUIZ_QUESTIONS,
+      SACRE_RHYTHM_PRESETS,
+      SACRE_BRIDGE_TARGET,
+      RAVEL_GALLERY_STATIONS,
+      TELEMANN_CLARINO_HARMONICS,
+      TELEMANN_BRIDGE_TARGET,
+      SPECIAL_INSTRUMENT_WORLDS,
       WORK_VISUAL_MEDIA,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
   });
 
-  it('validates Wave 18 Sound Lab integrity (14 experiments, 6 badges, 9 myth cards, 9 quiz questions, verified jump targets)', () => {
-    expect(ALL_LAB_EXPERIMENTS).toHaveLength(14);
-    expect(LAB_BADGES).toHaveLength(6);
-    expect(MYTH_CARDS).toHaveLength(9);
-    expect(LAB_QUIZ_QUESTIONS).toHaveLength(9);
+  it('validates Wave 30 Sound Lab integrity (18 experiments, 7 badges, 12 myth cards, 12 quiz questions, verified jump targets)', () => {
+    expect(ALL_LAB_EXPERIMENTS).toHaveLength(18);
+    expect(LAB_BADGES).toHaveLength(7);
+    expect(MYTH_CARDS).toHaveLength(12);
+    expect(LAB_QUIZ_QUESTIONS).toHaveLength(12);
     expect(HAYDN_DYNAMIC_LEVELS).toHaveLength(3);
     expect(VIVALDI_SEASONS_LAB).toHaveLength(4);
     expect(FESTIVE_STAGE_VOICES).toHaveLength(4);
+    expect(SACRE_RHYTHM_PRESETS).toHaveLength(3);
+    expect(RAVEL_GALLERY_STATIONS).toHaveLength(4);
+    expect(TELEMANN_CLARINO_HARMONICS).toHaveLength(12);
+    expect(SPECIAL_INSTRUMENT_WORLDS).toHaveLength(3);
+
+    const quickJumpIds = LAB_QUICK_JUMPS.map((jump) => jump.id);
+    const stageIdx = quickJumpIds.indexOf('lab-module-stage');
+    const repertoireIdx = quickJumpIds.indexOf('lab-module-repertoire');
+    const mythsIdx = quickJumpIds.indexOf('lab-myths');
+    expect(stageIdx).toBeGreaterThan(-1);
+    expect(repertoireIdx).toBe(stageIdx + 1);
+    expect(mythsIdx).toBe(repertoireIdx + 1);
 
     const experimentSet = new Set(ALL_LAB_EXPERIMENTS);
     for (const badge of LAB_BADGES) {
@@ -1354,6 +1380,30 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
           ).toBe(true);
         }
       }
+    }
+
+    const repertoireBridgeTargets: readonly {
+      readonly workId: string;
+      readonly recordingId: string;
+      readonly seekSec: number;
+    }[] = [
+      SACRE_BRIDGE_TARGET,
+      TELEMANN_BRIDGE_TARGET,
+      ...RAVEL_GALLERY_STATIONS,
+      ...SPECIAL_INSTRUMENT_WORLDS,
+    ];
+
+    for (const target of repertoireBridgeTargets) {
+      const work = getWorkById(target.workId);
+      expect(work).toBeDefined();
+      const recEntry = getRecordingById(target.recordingId);
+      expect(recEntry).toBeDefined();
+      expect(recEntry!.work.id).toBe(target.workId);
+      expect(
+        recEntry!.recording.sectionTimings.some(
+          (timing) => timing.startSec === target.seekSec,
+        ),
+      ).toBe(true);
     }
   });
 
