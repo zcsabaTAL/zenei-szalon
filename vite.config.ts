@@ -25,14 +25,14 @@ export default defineConfig({
           }
           if (
             id.includes('/src/data/works/') ||
-            id.includes('/src/data/salonCatalog.ts')
+            id.includes('/src/data/salonCatalog.ts') ||
+            id.includes('/src/data/composerBiographies.ts')
           ) {
             return 'data-works';
           }
           if (
             id.includes('/src/data/salonKnowledgeGraph.ts') ||
             id.includes('/src/data/lineageThreads.ts') ||
-            id.includes('/src/data/composerBiographies.ts') ||
             id.includes('/src/data/sourceCriticism.ts') ||
             id.includes('/src/data/hungarianConnections.ts')
           ) {
