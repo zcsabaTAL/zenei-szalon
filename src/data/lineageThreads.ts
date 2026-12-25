@@ -30,7 +30,7 @@ export interface LineageComparisonRow {
   readonly artist: string;
   readonly workOrAlbum: string;
   readonly year: string;
-  readonly bachConnection: string;
+  readonly connection: string;
   readonly genre: string;
 }
 
@@ -42,8 +42,11 @@ export interface LineageThread {
   readonly thesis: string;
   readonly laymanGuide: string;
   readonly steps: readonly LineageStep[];
+  readonly comparisonTableTitle?: string;
+  readonly comparisonConnectionColumnLabel?: string;
   readonly comparisonTable?: readonly LineageComparisonRow[];
   readonly scholarlyFootnotes?: readonly string[];
+  readonly relatedVideoIds?: readonly string[];
 }
 
 export interface ChronologicalComposerEntry {
@@ -794,12 +797,15 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         citationId: 'williams-2001',
       },
     ],
+    comparisonTableTitle:
+      'Bach-kapcsolatok a jazzben, a rockban és az elektronikában',
+    comparisonConnectionColumnLabel: 'Bach-kapcsolat',
     comparisonTable: [
       {
         artist: 'Jacques Loussier Trio',
         workOrAlbum: 'Play Bach',
         year: '1959',
-        bachConnection:
+        connection:
           'Improvizatív jazz-trió átiratok (pl. BWV 147 korál, prelúdiumok és fúgák)',
         genre: 'Jazz',
       },
@@ -807,7 +813,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'The Swingle Singers',
         workOrAlbum: 'Jazz Sébastien Bach (Bach\'s Greatest Hits)',
         year: '1963',
-        bachConnection:
+        connection:
           'A cappella jazz-vokális fúgák és invenciók, szvingelt basszussal',
         genre: 'Vokális jazz',
       },
@@ -815,7 +821,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'The Toys',
         workOrAlbum: 'A Lover\'s Concerto',
         year: '1965',
-        bachConnection:
+        connection:
           'G-dúr menüett (BWV Anh. 114): sokáig Bachnak hitték, valójában Christian Petzold műve!',
         genre: 'Pop / soul',
       },
@@ -823,7 +829,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'Procol Harum',
         workOrAlbum: 'A Whiter Shade of Pale',
         year: '1967',
-        bachConnection:
+        connection:
           'Eredeti harmóniamenet, amely a BWV 1068 Air ereszkedő lamentó-basszusát és a BWV 645 (BWV 140) orgonahangzását idézi meg',
         genre: 'Pop-rock',
       },
@@ -831,7 +837,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'The Beatles',
         workOrAlbum: 'Blackbird / Penny Lane / All You Need Is Love',
         year: '1967 - 1968',
-        bachConnection:
+        connection:
           'BWV 996 e-moll Bourrée ellenmozgása; BWV 1047 pikolótrombita-hangszín; BWV 779 F-dúr invenció idézete',
         genre: 'Pop-rock',
       },
@@ -839,7 +845,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'Wendy Carlos',
         workOrAlbum: 'Switched-On Bach',
         year: '1968',
-        bachConnection:
+        connection:
           'Moog-szintetizátoros Bach-átiratok (3 Grammy, Billboard Top 10), a polifónia elektronikus bizonyítéka',
         genre: 'Elektronikus',
       },
@@ -847,7 +853,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'Jethro Tull',
         workOrAlbum: 'Bourée (Stand Up)',
         year: '1969',
-        bachConnection:
+        connection:
           'Az e-moll lant-szvit (BWV 996) Bourrée tételének fuvolás-jazz-rock feldolgozása',
         genre: 'Progresszív / jazz-rock',
       },
@@ -855,7 +861,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'Apollo 100',
         workOrAlbum: 'Joy',
         year: '1971',
-        bachConnection:
+        connection:
           'A BWV 147 kantáta híres koráljának (Jesu, Joy of Man\'s Desiring) lendületes gitáros-ütős átirata',
         genre: 'Instrumentális rock',
       },
@@ -863,7 +869,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         artist: 'Modern Jazz Quartet',
         workOrAlbum: 'Blues on Bach',
         year: '1974',
-        bachConnection:
+        connection:
           'John Lewis barokk fúga-szerkesztése és blues-improvizációjának kamarajazz szintézise',
         genre: 'Kamarajazz',
       },
@@ -872,7 +878,7 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         workOrAlbum:
           'Bach onto This / Everything\'s Gonna Be Alright / Plug In Baby',
         year: '1982 - 2001',
-        bachConnection:
+        connection:
           'A BWV 565 d-moll toccata (vitás szerzőség!) rock-gesztusai és a BWV 1068 Air közvetlen hangmintázása',
         genre: 'Rock / pop-hiphop / alt-rock',
       },
@@ -1530,6 +1536,219 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
         conceptId: 'node-orff-elemental-ostinato',
         citationId: 'kertz-welzel-2023',
       },
+    ],
+  },
+  {
+    id: 'lineage-rhythm-percussive-strings',
+    kicker: '12. Modern -> Rock és Metál',
+    title:
+      'Húros hangszer mint ütőgép: Sztravinszkijtól és Bartóktól a progresszív rockig és a metálig',
+    eraSpan: '1913 - 2026',
+    thesis:
+      'Amikor Igor Sztravinszkij 1913-ban a Tavaszi áldozat Tavaszi jóslatok tételében ütőhangszerré tette a vonóskart (állandó, lefelé vonózott nyolcad-osztásréteggel és kiszámíthatatlanul eltolt hangsúlyokkal), majd Bartók Béla és Szergej Prokofjev tovább vitte ezt az ütőhangszeres húros- és ostinato-nyelvet, olyan szerkezeti elvet szabadítottak fel, amely részben közvetlen zenetörténeti hidakon (Gustav Holst, King Crimson, Yes, ELP, Cliff Burton), részben önálló akusztikai-szerkezeti konvergencián át a Black Sabbath, a Metallica, a Dream Theater, a Tool és a Meshuggah ritmusvilágának alapmotorjává vált.',
+    laymanGuide:
+      'Ha a Tavaszi áldozat nyolcad-lüktetése közben az jutott eszedbe, hogy „ez tiszta metál!”, nagyon éles a füled! Ebben a hatásláncban végigkövetheted, hogyan válik a hegedű és az elektromos gitár ugyanúgy ütőhangszerré Sztravinszkijtől és Bartóktól a King Crimsonon és a Black Sabbathon át a Metallica jobbkezéig és a mai polimetrikus metálig, miközben őszintén szétválasztjuk a közvetlen hatást és a közös zenei logikát.',
+    steps: [
+      {
+        id: 'rp-stravinsky-sacre',
+        order: 1,
+        yearOrPeriod: '1913',
+        title:
+          'Igor Sztravinszkij: Tavaszi áldozat (Tavaszi jóslatok és Áldozati tánc)',
+        roleBadge: 'Vonóskar mint ütőgép',
+        scholarlyNote:
+          'A Tavaszi jóslatok (Les Augures printaniers) 2/4-es keretében Sztravinszkij kizárólag lefelé irányuló vonóhúzásokkal (down-bow) kalapáltatja a vonóskarral a politonális Sacre-akkord egyenletes nyolcad-osztásrétegét, miközben a nyolc kürt és a vonós-akcentusok aszimmetrikus csoportosításokkal (ütemvonalon átkötve) zúzzák szét a klasszikus súlyrendet. A záró Áldozati tánc 3/16, 2/16 és 5/16-os váltásai pedig már a modern additív metrum teljes szótárát megteremtik (Richard Taruskin, 1996; Open Music Theory, 2014).',
+        laymanNote:
+          'Itt születik meg a „húros hangszer mint ütőgép” alapelve: a vonósok egyetlen szünet nélküli nyolcad-motort zakatolnak alul, a hangsúlyok viszont kiszámíthatatlan helyekre ugranak át, pontosan úgy, ahogyan évtizedekkel később a legjobb rock- és metálriffekben.',
+        composerId: 'stravinsky',
+        performerId: 'bernstein',
+        workId: 'stravinsky-sacre',
+        conceptId: 'node-polyrhythm-ostinato-sacre',
+        citationId: 'taruskin-1996',
+        connectionToNext: {
+          relationBadge: 'Ütőhangszeres vonósok -> bolgár ritmus és súlyos ostinato',
+          bridgeFact:
+            'Két évtizeddel a párizsi botrány után Bartók Béla és Szergej Prokofjev két irányból is továbbélezte ezt az elvet: Bartók csattanó pizzicatókkal és aszimmetrikus népzenei metrumokkal, Prokofjev pedig félelmetes, nehézkes zenekari riff-tömbökkel.',
+        },
+      },
+      {
+        id: 'rp-bartok-sz106',
+        order: 2,
+        yearOrPeriod: '1936',
+        title:
+          'Bartók Béla: Zene húros hangszerekre, ütőkre és cselesztára (Sz. 106)',
+        roleBadge: 'Bartók-pizzicato és aszimmetrikus metrum',
+        scholarlyNote:
+          'Bartók Béla nemcsak zongoraműveiben (Allegro barbaro, 1911), hanem az 1936-os Sz. 106 II. és IV. tételében is radikálisan ütőhangszeresíti a vonóskart: a fogólapra csattanó Bartók-pizzicato, a két szembenálló vonóskar szinkópált feszülése, a 3+3+2-es bolgár jellegű ritmusosztás és a tritonusz-tengelyes kromatika közvetlen iskolát adott a későbbi progresszív rock és modern metál zeneszerzőinek (Somfai László, 1996; Gregory R. McCandless, 2013).',
+        laymanNote:
+          'Bartóknál a vonósok szó szerint csattognak és ütnek: hallgasd meg a II. tétel féktelen ritmikai párbeszédét, amelyben a hegedűk és csellók úgy felelgetnek egymásnak, mint két borotvaéles ritmusgitár!',
+        composerId: 'bartok',
+        performerId: 'fritz-reiner',
+        workId: 'bartok-sz106',
+        conceptId: 'node-hemiola-polyrhythm',
+        citationId: 'somfai-1996',
+        connectionToNext: {
+          relationBadge: 'Súlyos színpadi ostinato -> a heavy metal tritonusza',
+          bridgeFact:
+            'Prokofjev 1935-ös Lovagok táncának gépies, sötét ostinatója és Gustav Holst 1914-es Mars (A háború hozója) című 5/4-es tétele egyenes utat nyitott az 1970-es birminghami heavy metal születéséhez.',
+        },
+      },
+      {
+        id: 'rp-prokofiev-sabbath',
+        order: 3,
+        yearOrPeriod: '1935 -> 1970',
+        title:
+          'Prokofjev (Lovagok tánca), Gustav Holst (Mars) és a Black Sabbath születése',
+        roleBadge: 'Sötét ostinato és tritonusz-híd',
+        scholarlyNote:
+          'Szergej Prokofjev 1935-ös Rómeó és Júlia balettjének Lovagok tánca (Montague-k és Capuletek) a mély vonósok és rézfúvósok súlyos, könyörtelenül ismétlődő kromatikus ostinatójával és blokkszerű váltásaival a „sötét szimfonikus riff” archetípusa (Inessa Bazayev, 2018). A közvetlen rocktörténeti hidat Gustav Holst 1914-es Mars című 5/4-es tétele adta: a Black Sabbath basszusgitárosa, Geezer Butler próbán játszotta a tétel motívumát, amiből Tony Iommi 1970-ben megalkotta a Black Sabbath és a War Pigs ikonikus, tritonuszra és súlyos blokk-kontrasztokra épülő hangzását.',
+        laymanNote:
+          'A Black Sabbath nem a semmiből találta ki a sötét, baljós metált: Geezer Butler imádta Gustav Holst 1914-es Mars tételét, Tony Iommi pedig a középkor óta félelmetesnek tartott tritonuszból és Prokofjev lovagjaihoz hasonló, kőtömbszerű riffekből építette fel a műfaj alapkövét.',
+        composerId: 'prokofiev',
+        performerId: 'valery-gergiev',
+        workId: 'prokofiev-romeo-juliet',
+        conceptId: 'node-chromaticism-enharmony-tritone',
+        citationId: 'bazayev-2018',
+        connectionToNext: {
+          relationBadge: 'Közvetlen klasszikus tanulmány -> progresszív rock áttörés',
+          bridgeFact:
+            'Ugyanekkor, 1969 és 1974 között a brit progresszív rock élvonala már nyíltan és tudatosan fordult Sztravinszkij és Bartók partitúráihoz, összekapcsolva a 20. századi modernizmust a nehéz rockhangzással.',
+        },
+      },
+      {
+        id: 'rp-king-crimson-prog',
+        order: 4,
+        yearOrPeriod: '1969 - 1974',
+        title:
+          'A közvetlen történeti híd: King Crimson, Yes és az Emerson, Lake & Palmer',
+        roleBadge: 'Modernista progresszív rock',
+        scholarlyNote:
+          'Ha a Sztravinszkij-Bartók örökség és a metál közötti közvetlen dokumentált láncszemet keressük, az 1970-es évek brit progresszív rockja adja meg a választ. Robert Fripp (King Crimson) többször hivatkozott Bartók vonósnégyeseire és Sztravinszkijra: az 1969-es 21st Century Schizoid Man szaggatott unisono-futamai, majd az 1973-as Larks\' Tongues in Aspic (David Cross elektromos hegedűjével és Bill Bruford páratlan metrumú dobolásával) szinte kamaraszimfonikus keménységgel egyesíti a modernista disszonanciát és a metálriffet. Párhuzamosan a Yes Sztravinszkij Tűzmadarával nyitotta koncertjeit, az Emerson, Lake & Palmer pedig Bartók Allegro barbaróját dolgozta fel (Gregory R. McCandless, 2013).',
+        laymanNote:
+          'A King Crimson 1973-as élő videóján (lentebb meg is nézheted!) egyszerre hallasz elektromos hegedűt, bartóki feszültséget és pengeéles rockgitárt: itt fonódott össze először teljesen tudatosan a 20. századi komolyzene és a kemény rock.',
+        composerId: 'stravinsky',
+        conceptId: 'node-octatonic-polytonality',
+        citationId: 'mccandless-2013',
+        connectionToNext: {
+          relationBadge: 'Prog-rock és punk energia -> thrash metál ütőgép',
+          bridgeFact:
+            'Az 1980-as években a thrash metál (élén a Metallicával) ezt a ritmikai szigort extrém sebességgel és tenyértompított, kizárólag lefelé irányuló gitárpengetéssel forrasztotta össze.',
+        },
+      },
+      {
+        id: 'rp-metallica-thrash',
+        order: 5,
+        yearOrPeriod: '1984 - 1988',
+        title:
+          'Metallica és a thrash metál: tenyértompított lefelé pengetés és additív metrum',
+        roleBadge: 'Gitár mint precíziós ütőhangszer',
+        scholarlyNote:
+          'James Hetfield ritmusgitár-játéka a Master of Puppets (1986, kb. 212 BPM) és a Blackened (1988) riffjeiben akusztikai és fizikai értelemben párhuzamba állítható Sztravinszkij Tavaszi jóslatok tételének lefelé vonózott (down-bow) vonósaival: a jobb kéz tenyértompítása (palm muting) elvágja a hang lecsengését, a kizárólag lefelé irányuló pengetés (all-downstroke) pedig minden egyes nyolcadnak azonos, ütőhangszeres tranziens-súlyt ad. Ehhez társulnak az ütemhatáron átlógó hangsúlyok és csonkolt 5/8-os, 7/8-os additív ütemváltások, amelyeket a klasszikus összhangzattanban és ellenpontban képzett basszusgitáros, Cliff Burton zenei műveltsége is mélyített (Gregory R. McCandless, 2013).',
+        laymanNote:
+          'Pontosan ezt hallottad ki Sztravinszkijból! James Hetfield a Metallicában ugyanúgy precíziós ütőhangszerként kezeli a gitárt, ahogyan Sztravinszkij a vonósokat: a tenyerével tompítja a húrokat, és kizárólag lefelé csap minden nyolcadra, miközben a súlyokat váratlanul elcsúsztatja.',
+        composerId: 'stravinsky',
+        conceptId: 'node-hemiola-polyrhythm',
+        citationId: 'mccandless-2013',
+        connectionToNext: {
+          relationBadge: 'Thrash additív metrum -> 21. századi polimetria',
+          bridgeFact:
+            'Az 1990-es és 2000-es évektől a progresszív és extrém metál (Dream Theater, Tool, Meshuggah, Gojira) matematikai pontosságú fáziseltolódássá és rétegzett polimetriává fejlesztette tovább ezt a hagyományt.',
+        },
+      },
+      {
+        id: 'rp-meshuggah-tool-modern',
+        order: 6,
+        yearOrPeriod: '1992 - 2026',
+        title:
+          'Kortárs polimetria és fáziseltolódás: Dream Theater, Tool, Meshuggah és Gojira',
+        roleBadge: '21. századi ritmus-architektúra',
+        scholarlyNote:
+          'A kortárs zenetudomány önálló elméleti irodalommal vizsgálja e hagyomány 21. századi folytatását. Gregory R. McCandless (2013, Music Theory Online) a Dream Theater műveiben szisztematikus, fokozatosan bővülő-szűkülő additív ritmikai folyamatokat mutatott ki, a Tool (Schism, Lateralus) 5/8 + 7/8-os és 9/8 - 8/8 - 7/8-os aszimmetrikus csoportosításokra épít, Olivia R. Lucas (2018, Music Theory Online) pedig a Meshuggah obZen albumán elemezte, hogyan futnak egymással fáziseltolódó, rotált gitárriff-ciklusok egy rendíthetetlen 4/4-es dobalap fölött. Több mint egy évszázaddal 1913 után Sztravinszkij és Bartók ritmikai gondolkodása a koncerttermek mellett a legigényesebb kortárs metálban is elevenen él.',
+        laymanNote:
+          'A 21. században ez a ritmuslabor tovább nőtt: a Tool és a Dream Theater folyamatosan váltakozó, szokatlan ütemekkel játszik, a svéd Meshuggah pedig nyugodt 4/4-es cintányér alá olyan eltolódó gitárhurkokat rétegez, amelyek Sztravinszkij legmerészebb ötleteivel rokonok.',
+        composerId: 'bartok',
+        conceptId: 'node-polyrhythm-ostinato-sacre',
+        citationId: 'lucas-2018',
+      },
+    ],
+    comparisonTableTitle:
+      'Modernista ritmuselv a progresszív rockban és a metálban',
+    comparisonConnectionColumnLabel: 'Ritmikai és szerkezeti kapcsolat',
+    comparisonTable: [
+      {
+        artist: 'King Crimson',
+        workOrAlbum: "21st Century Schizoid Man / Larks' Tongues in Aspic",
+        year: '1969 - 1973',
+        connection:
+          'Közvetlen történeti híd: Robert Fripp nyílt Bartók- és Sztravinszkij-hatása, elektromos hegedű, disszonáns unisono-futamok és páratlan metrumok',
+        genre: 'Progresszív rock / proto-metál',
+      },
+      {
+        artist: 'Black Sabbath',
+        workOrAlbum: 'Black Sabbath / War Pigs',
+        year: '1970',
+        connection:
+          'Gustav Holst Mars tételének inspirációja: tritonusz (diabolus in musica), súlyos ostinato és hirtelen blokk-kontrasztok',
+        genre: 'Heavy metal',
+      },
+      {
+        artist: 'Yes / Emerson, Lake & Palmer',
+        workOrAlbum: 'Close to the Edge / Tarkus / The Barbarian',
+        year: '1970 - 1972',
+        connection:
+          'Közvetlen klasszikus idézetek és átiratok (Sztravinszkij Tűzmadár-nyitány, Bartók Allegro barbaro), 5/4-es és additív osztások',
+        genre: 'Progresszív rock',
+      },
+      {
+        artist: 'Metallica',
+        workOrAlbum: 'Master of Puppets / Blackened',
+        year: '1986 - 1988',
+        connection:
+          'Szerkezeti konvergencia + Cliff Burton klasszikus képzettsége: 212 BPM-es tenyértompított, lefelé pengetett nyolcad-motor és eltolt 5/8, 7/8 akcentusok',
+        genre: 'Thrash metal',
+      },
+      {
+        artist: 'Dream Theater',
+        workOrAlbum: 'Metropolis Pt. 1 / The Dance of Eternity',
+        year: '1992 - 1999',
+        connection:
+          'McCandless (2013, MTO): szisztematikus additív ritmikai folyamatok a 70-es évek prog-rockja és a 80-as évek thrash metálja metszéspontján',
+        genre: 'Progresszív metál',
+      },
+      {
+        artist: 'Tool',
+        workOrAlbum: 'Schism / Lateralus',
+        year: '2001',
+        connection:
+          'Egyenletes nyolcad-osztás felett váltakozó aszimmetrikus csoportosítások (5/8 + 7/8, illetve 9/8 - 8/8 - 7/8)',
+        genre: 'Progresszív / art metál',
+      },
+      {
+        artist: 'Meshuggah',
+        workOrAlbum: 'obZen (Bleed / Pineal Gland Optics)',
+        year: '2008',
+        connection:
+          'Lucas (2018, MTO): merev 4/4-es hipermetrikus dobalap fölé rétegzett, fáziseltolódó és rotált gitárriff-ciklusok',
+        genre: 'Extrém / polimetrikus metál',
+      },
+      {
+        artist: 'Gojira',
+        workOrAlbum: 'From Mars to Sirius / The Way of All Flesh',
+        year: '2005 - 2008',
+        connection:
+          'Ütőhangszeres tenyértompított riff-sejtek, húrkarcoló felhang-effektusok (extended techniques) és hipnotikus ostinato-építkezés',
+        genre: 'Progresszív / groove metál',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Közvetlen történeti hatás vs. szerkezeti konvergencia: A zenetudományi pontosság érdekében fontos megkülönböztetni a két útvonalat. A King Crimson, a Yes és az Emerson, Lake & Palmer tagjai bizonyítottan tanulmányozták Sztravinszkij és Bartók műveit, a Black Sabbath pedig Gustav Holst Mars tételéből merített. Ezzel szemben a korai Metallica ritmusgitár-stílusa (James Hetfield) elsősorban a punk és a brit heavy metal (NWOBHM) fizikai attakjából nőtt ki (bár Cliff Burton basszusgitáros komoly klasszikus zeneelméleti és ellenpont-képzéssel rendelkezett). A Tavaszi jóslatok és a Master of Puppets rokonsága így mindenekelőtt mély szerkezeti és akusztikai konvergencia.',
+      '2. A lefelé vonózás (down-bow) és a lefelé pengetés (downpicking) akusztikai törvénye: Sem Sztravinszkij vonósainál, sem Hetfield ritmusgitárjánál nem pusztán látványelem a kizárólag lefelé irányuló mozdulat. A váltott irányú (fel-le) vonózás vagy pengetés akusztikailag eltérő lecsapási tranzienseket és rejtett páros hangsúlyokat hoz létre, míg a szigorú lefelé ütés minden egyes nyolcadhangnak azonos, gépszerűen feszes, ütőhangszeres súlyt kölcsönöz.',
+      '3. Állandó osztásréteg feletti aszimmetrikus csoportosítás: Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) két pulzusréteg-modellje közös nevezőre hozza 1913-at és a 21. századi metált: mind Sztravinszkijnál, mind a McCandless (2013) és Lucas (2018) által elemzett metálművekben a legkisebb nyolcad- vagy tizenhatod-rács (division layer) rendíthetetlenül egyenletes marad, miközben a felette lévő csoportosítás és hangsúlyrend (grouping layer) szabadon eltolódik.',
+    ],
+    relatedVideoIds: [
+      'vid-black-sabbath-war-pigs',
+      'vid-king-crimson-larks-tongues',
+      'vid-metallica-master-of-puppets-analysis',
     ],
   },
 ];

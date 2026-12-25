@@ -86,7 +86,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
     labAudioEngine.stopAll();
   });
 
-  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v35 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
+  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v36 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -124,7 +124,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(panel).getByTestId('settings-toggle-btn'),
       ).toBeInTheDocument();
       expect(within(panel).getByTestId('app-version-badge')).toHaveTextContent(
-        'Zenei Szalon · v35',
+        'Zenei Szalon · v36',
       );
 
       // Wave 26: Tippek és útmutatók toggle inside ProfileMenu & Súgó moved cleanly into Profile menu and footer (not cluttering TopSalonBar)

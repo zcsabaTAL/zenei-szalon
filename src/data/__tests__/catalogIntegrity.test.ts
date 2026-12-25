@@ -986,7 +986,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(restrictedCount).toBe(15);
   });
 
-  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 96 bibliography citations', () => {
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 98 bibliography citations', () => {
     expect(KNOWLEDGE_PILLARS).toHaveLength(4);
     expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
       'form-architecture',
@@ -1063,13 +1063,18 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'brooks-2003',
       'kertz-welzel-2023',
     ];
+    const wave36OpenAccessCitationIds = [
+      'mccandless-2013',
+      'lucas-2018',
+    ];
     const wave27OpenAccessSet = new Set([
       ...wave27OpenAccessCitationIds,
       ...wave31OpenAccessCitationIds,
       ...wave33OpenAccessCitationIds,
+      ...wave36OpenAccessCitationIds,
     ]);
 
-    expect(LITERATURE_CITATIONS).toHaveLength(96);
+    expect(LITERATURE_CITATIONS).toHaveLength(98);
     expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
       'lendvai-1955',
       'kroo-1980',
@@ -1118,6 +1123,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       ...wave27OpenAccessCitationIds,
       ...wave31OpenAccessCitationIds,
       ...wave33OpenAccessCitationIds,
+      ...wave36OpenAccessCitationIds,
     ]);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
@@ -1295,15 +1301,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 33 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (64 journals, 32 monographs, 198 Wikipedia, 39 IMSLP scores, 50 MEK OSZK, 11 videos, 12 portals = 406, 70 concepts)', () => {
-    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(64);
+  it('validates Wave 36 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (66 journals, 32 monographs, 198 Wikipedia, 39 IMSLP scores, 50 MEK OSZK, 14 videos, 12 portals = 411, 70 concepts)', () => {
+    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(66);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(32);
     expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(198);
     expect(IMSLP_SCORE_ITEMS).toHaveLength(39);
     expect(MEK_LIBRARY_ITEMS).toHaveLength(50);
-    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(14);
     expect(PORTAL_LIBRARY_ITEMS).toHaveLength(12);
-    expect(LIBRARY_SOURCES).toHaveLength(406);
+    expect(LIBRARY_SOURCES).toHaveLength(411);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));

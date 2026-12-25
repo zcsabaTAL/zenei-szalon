@@ -118,6 +118,9 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'duerhammer-2011',
   'brooks-2003',
   'kertz-welzel-2023',
+  // Wave 36: 2 live-verified Music Theory Online Open Access articles (Stravinsky/Bartok -> Prog Rock & Metal)
+  'mccandless-2013',
+  'lucas-2018',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -882,6 +885,20 @@ export const CITATION_SOURCE_LINKS: Readonly<
       label: 'Hivatalos DOI',
       url: 'https://doi.org/10.23865/nrme.v4.5431',
       kind: 'doi',
+    },
+  ],
+  'mccandless-2013': [
+    {
+      label: 'Teljes cikk (Music Theory Online 19.2 OA)',
+      url: 'https://mtosmt.org/issues/mto.13.19.2/mto.13.19.2.mccandless.html',
+      kind: 'archive',
+    },
+  ],
+  'lucas-2018': [
+    {
+      label: 'Teljes cikk (Music Theory Online 24.3 OA)',
+      url: 'https://mtosmt.org/issues/mto.18.24.3/mto.18.24.3.lucas.html',
+      kind: 'archive',
     },
   ],
 };

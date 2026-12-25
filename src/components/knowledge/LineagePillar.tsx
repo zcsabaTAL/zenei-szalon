@@ -17,6 +17,10 @@ import {
   getLineageThreadById,
 } from '../../data/lineageThreads';
 import {
+  getRelatedVideoById,
+  type RelatedVideoItem,
+} from '../../data/relatedVideos';
+import {
   ERA_LABELS,
   getComposerById,
   getPerformerById,
@@ -30,6 +34,7 @@ import {
 import { getWorkVisualMedia, type WorkVisualMedia } from '../../data/visualMedia';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { PortraitAvatar } from '../common/PortraitAvatar';
+import { RelatedVideosSection } from '../common/RelatedVideosSection';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import { ShareLinkButton } from '../common/ShareLinkButton';
 import '../../styles/v29-visual-illustrations.css';
@@ -115,6 +120,12 @@ export function LineagePillar({
       });
     }
   }
+
+  const threadRelatedVideos: readonly RelatedVideoItem[] = (
+    activeThread.relatedVideoIds ?? []
+  )
+    .map((videoId) => getRelatedVideoById(videoId))
+    .filter((video): video is RelatedVideoItem => Boolean(video));
 
   return (
     <div className="lineage-pillar">
@@ -556,7 +567,8 @@ export function LineagePillar({
                     id="lineage-comparison-heading"
                     className="lineage-comparison-block__title"
                   >
-                    Bach-kapcsolatok a jazzben, a rockban és az elektronikában
+                    {activeThread.comparisonTableTitle ??
+                      'Bach-kapcsolatok a jazzben, a rockban és az elektronikában'}
                   </h5>
                 </div>
                 <div className="lineage-comparison-scroll">
@@ -566,7 +578,10 @@ export function LineagePillar({
                         <th scope="col">Előadó</th>
                         <th scope="col">Mű / album</th>
                         <th scope="col">Év</th>
-                        <th scope="col">Bach-kapcsolat</th>
+                        <th scope="col">
+                          {activeThread.comparisonConnectionColumnLabel ??
+                            'Bach-kapcsolat'}
+                        </th>
                         <th scope="col">Műfaj</th>
                       </tr>
                     </thead>
@@ -576,7 +591,7 @@ export function LineagePillar({
                           <th scope="row">{row.artist}</th>
                           <td>{row.workOrAlbum}</td>
                           <td className="tabular-nums">{row.year}</td>
-                          <td>{row.bachConnection}</td>
+                          <td>{row.connection}</td>
                           <td>{row.genre}</td>
                         </tr>
                       ))}
@@ -585,6 +600,17 @@ export function LineagePillar({
                 </div>
               </section>
             )}
+
+          {threadRelatedVideos.length > 0 && (
+            <RelatedVideosSection
+              videos={threadRelatedVideos}
+              kicker="KAPCSOLÓDÓ ÉLŐ KONCERTEK ÉS ELEMZÉSEK"
+              heading="Hallgasd és nézd meg a hatáslánc videópéldáit"
+              lead="A videó elindításakor a háttérben szóló Hallgatóterem automatikusan szünetre vált."
+              showLaymanLayer={showLaymanLayer}
+              testId="lineage-related-videos"
+            />
+          )}
 
           {activeThread.scholarlyFootnotes &&
             activeThread.scholarlyFootnotes.length > 0 && (

@@ -385,6 +385,26 @@ export function ComposersPillar({
                   <span>Bach öröksége a modern zenében (Hatáslánc)</span>
                 </button>
               )}
+              {(activeComposer.id === 'stravinsky' ||
+                activeComposer.id === 'bartok') && (
+                <button
+                  type="button"
+                  data-testid="composer-stravinsky-lineage-btn"
+                  className="salon-btn salon-btn--primary knowledge-legacy-lineage-btn"
+                  onClick={() =>
+                    openKnowledgeGraph({
+                      pillarTab: 'lineage',
+                      entityId: 'lineage-rhythm-percussive-strings',
+                    })
+                  }
+                >
+                  <GitBranch size={16} aria-hidden="true" />
+                  <span>
+                    Sztravinszkij és Bartók ritmikája a rockban és metálban
+                    (Hatáslánc)
+                  </span>
+                </button>
+              )}
             </section>
           </div>
 

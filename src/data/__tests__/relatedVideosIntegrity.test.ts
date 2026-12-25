@@ -20,8 +20,8 @@ import {
 
 const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 
-describe('Wave 22: RELATED_VIDEOS integrity (11 live-verified YouTube videos)', () => {
-  it('contains the exact 11 verified YouTube video IDs, channels, and durations', () => {
+describe('Wave 22 / Wave 36: RELATED_VIDEOS integrity (14 live-verified YouTube videos)', () => {
+  it('contains the exact 14 verified YouTube video IDs, channels, and durations', () => {
     const expected: Record<
       string,
       {
@@ -97,9 +97,27 @@ describe('Wave 22: RELATED_VIDEOS integrity (11 live-verified YouTube videos)', 
         durationLabel: '05:10',
         categoryBadge: 'Koncertmagazin',
       },
+      'vid-black-sabbath-war-pigs': {
+        youtubeVideoId: 'K3b6SGoN6dA',
+        channel: 'Black Sabbath',
+        durationLabel: '07:31',
+        categoryBadge: 'Élő koncert (1970)',
+      },
+      'vid-king-crimson-larks-tongues': {
+        youtubeVideoId: 'pIDrvoI_hJ0',
+        channel: 'The Midnight Special',
+        durationLabel: '04:27',
+        categoryBadge: 'Élő TV-felvétel (1973)',
+      },
+      'vid-metallica-master-of-puppets-analysis': {
+        youtubeVideoId: 'E9OIvOFlKJ8',
+        channel: 'Ben Eller',
+        durationLabel: '18:16',
+        categoryBadge: 'Ritmuselemzés (EN)',
+      },
     };
 
-    expect(RELATED_VIDEOS).toHaveLength(11);
+    expect(RELATED_VIDEOS).toHaveLength(14);
 
     const seenIds = new Set<string>();
     const seenYoutubeIds = new Set<string>();
@@ -147,7 +165,7 @@ describe('Wave 22: RELATED_VIDEOS integrity (11 live-verified YouTube videos)', 
       }
     }
 
-    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(14);
     for (const video of RELATED_VIDEOS) {
       const libItem = VIDEO_LIBRARY_ITEMS.find((item) => item.id === video.id);
       expect(libItem).toBeDefined();
@@ -175,6 +193,14 @@ describe('Wave 22: RELATED_VIDEOS integrity (11 live-verified YouTube videos)', 
       'vid-kodaly-about-bartok',
       'vid-bartok-opera-cafe',
       'vid-bartok-elete',
+      'vid-king-crimson-larks-tongues',
+    ]);
+    expect(
+      getRelatedVideosForWork('stravinsky-sacre').map((v) => v.id),
+    ).toEqual([
+      'vid-black-sabbath-war-pigs',
+      'vid-king-crimson-larks-tongues',
+      'vid-metallica-master-of-puppets-analysis',
     ]);
     expect(
       getRelatedVideosForComposer('tchaikovsky').map((v) => v.id),

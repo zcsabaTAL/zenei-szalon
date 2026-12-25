@@ -2051,6 +2051,46 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedWorkIds: ['orff-carmina-burana'],
     relatedConceptIds: ['node-orff-elemental-ostinato'],
   },
+  {
+    id: 'mccandless-2013',
+    author: 'Gregory R. McCandless',
+    year: 2013,
+    title:
+      'Metal as a Gradual Process: Additive Rhythmic Structures in the Music of Dream Theater',
+    publisher: 'Music Theory Online, 19(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Gregory R. McCandless (2013): Metal as a Gradual Process: Additive Rhythmic Structures in the Music of Dream Theater. Music Theory Online, 19(2).',
+    relevanceSummary:
+      'Lektorált, teljes szöveggel olvasható nyílt hozzáférésű zeneelméleti tanulmány a progresszív és thrash metál (köztük a Metallica és a Dream Theater) additív ritmikai folyamatairól, metrikus eltolásairól, valamint a 70-es évek progresszív rockjával (King Crimson, Yes, ELP) és a 20. századi modernista ritmikával (Sztravinszkij, Bartók) fennálló szerkezeti párhuzamairól.',
+    laymanSummary:
+      'Ingyenesen olvasható egyetemi zeneelméleti cikk arról, hogyan építkeznek a progresszív rock és a metál (köztük a Metallica és a Dream Theater) kiszámíthatatlan, bővülő-szűkülő ritmusai ugyanazzal a logikával, mint Sztravinszkij és Bartók művei.',
+    relatedWorkIds: ['stravinsky-sacre', 'bartok-sz106'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+    ],
+  },
+  {
+    id: 'lucas-2018',
+    author: 'Olivia R. Lucas',
+    year: 2018,
+    title:
+      '„So Complete in Beautiful Deformity”: Unexpected Beginnings and Rotated Riffs in Meshuggah\'s obZen',
+    publisher: 'Music Theory Online, 24(3) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Olivia R. Lucas (2018): „So Complete in Beautiful Deformity”: Unexpected Beginnings and Rotated Riffs in Meshuggah\'s obZen. Music Theory Online, 24(3).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti elemzés arról, hogyan rétegezi az extrém és polimetrikus metál (különösen a Meshuggah) a szigorú, állandó 4/4-es hipermetrikus dobalapra a különböző ciklusméretű, fáziseltolódó és rotált gitárriffeket, önálló szerkezeti rokonságban Sztravinszkij Tavaszi áldozatának egymásra csúsztatott ostinatóival.',
+    laymanSummary:
+      'Izgalmas, szabadon olvasható szakcikk arról, hogyan képes egy modern metálzenekar egyetlen nyugodt, egyenletes 4/4-es dobalap fölé olyan eltolódó gitármintákat tenni, amelyek szédítő poliritmikus feszültséget teremtenek.',
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -2674,6 +2714,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'horlacher-2001',
       'woodruff-2006',
       'omt-meter-rhythm',
+      'mccandless-2013',
+      'lucas-2018',
     ],
   },
   {
@@ -3011,6 +3053,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'jarvinen-2013',
       'woodruff-2006',
       'omt-meter-rhythm',
+      'mccandless-2013',
+      'lucas-2018',
     ],
   },
   {

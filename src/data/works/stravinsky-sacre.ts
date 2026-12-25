@@ -386,5 +386,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
     'jarvinen-2013',
     'woodruff-2006',
     'omt-meter-rhythm',
+    'mccandless-2013',
+    'lucas-2018',
   ],
 };

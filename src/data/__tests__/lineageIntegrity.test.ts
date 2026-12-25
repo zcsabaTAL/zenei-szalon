@@ -19,7 +19,7 @@ import {
 
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
-describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hatáslánc integritása', () => {
+describe('WP21-B / WP22-B / WP33 / Wave 36: Zenetörténeti idővonal és 12 kurátori hatáslánc integritása', () => {
   it('CHRONOLOGICAL_COMPOSERS mind a 42 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Kr. e. 1400 -> Max Richter 1966)', () => {
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(42);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
@@ -62,8 +62,8 @@ describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hat
     }
   });
 
-  it('mind a 11 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
-    expect(LINEAGE_THREADS).toHaveLength(11);
+  it('mind a 12 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
+    expect(LINEAGE_THREADS).toHaveLength(12);
     expect(LINEAGE_THREADS.map((thread) => thread.id)).toEqual([
       'lineage-master-pupil',
       'lineage-variation-passacaglia',
@@ -76,6 +76,7 @@ describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hat
       'lineage-chromatic-frontiers',
       'lineage-court-dance-ostinato',
       'lineage-macabre-goliard-revival',
+      'lineage-rhythm-percussive-strings',
     ]);
 
     const seenStepIds = new Set<string>();
@@ -165,7 +166,7 @@ describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hat
       expect(row.artist.trim().length).toBeGreaterThan(0);
       expect(row.workOrAlbum.trim().length).toBeGreaterThan(0);
       expect(row.year.trim().length).toBeGreaterThan(0);
-      expect(row.bachConnection.trim().length).toBeGreaterThan(10);
+      expect(row.connection.trim().length).toBeGreaterThan(10);
       expect(row.genre.trim().length).toBeGreaterThan(0);
     }
 
@@ -206,6 +207,40 @@ describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hat
     }
   });
 
+  it('Wave 36: a 12. Húros hangszer mint ütőgép hatáslánc 6 lépést, 8 soros táblázatot, 3 forráskritikai jegyzetet és 3 ellenőrzött videóhivatkozást tartalmaz', () => {
+    const rhythmMetal = getLineageThreadById(
+      'lineage-rhythm-percussive-strings',
+    );
+    expect(rhythmMetal).toBeDefined();
+    expect(rhythmMetal!.kicker).toBe('12. Modern -> Rock és Metál');
+    expect(rhythmMetal!.eraSpan).toBe('1913 - 2026');
+    expect(rhythmMetal!.steps).toHaveLength(6);
+    expect(rhythmMetal!.comparisonTableTitle).toContain('progresszív rockban');
+    expect(rhythmMetal!.comparisonConnectionColumnLabel).toBe(
+      'Ritmikai és szerkezeti kapcsolat',
+    );
+    expect(rhythmMetal!.comparisonTable).toHaveLength(8);
+    expect(rhythmMetal!.comparisonTable!.map((row) => row.artist)).toEqual(
+      expect.arrayContaining([
+        'King Crimson',
+        'Black Sabbath',
+        'Metallica',
+        'Dream Theater',
+        'Tool',
+        'Meshuggah',
+        'Gojira',
+      ]),
+    );
+    expect(rhythmMetal!.scholarlyFootnotes).toHaveLength(3);
+    expect(rhythmMetal!.relatedVideoIds).toEqual([
+      'vid-black-sabbath-war-pigs',
+      'vid-king-crimson-larks-tongues',
+      'vid-metallica-master-of-puppets-analysis',
+    ]);
+    expect(rhythmMetal!.thesis).not.toContain('"');
+    expect(rhythmMetal!.laymanGuide).not.toContain('"');
+  });
+
   it('ZERO em-dash és ZERO en-dash szerepel a hatásláncok bármely szövegmezőjében', () => {
     for (const thread of LINEAGE_THREADS) {
       expect(thread.kicker).not.toMatch(FORBIDDEN_DASH_REGEX);
@@ -235,7 +270,7 @@ describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hat
           expect(row.artist).not.toMatch(FORBIDDEN_DASH_REGEX);
           expect(row.workOrAlbum).not.toMatch(FORBIDDEN_DASH_REGEX);
           expect(row.year).not.toMatch(FORBIDDEN_DASH_REGEX);
-          expect(row.bachConnection).not.toMatch(FORBIDDEN_DASH_REGEX);
+          expect(row.connection).not.toMatch(FORBIDDEN_DASH_REGEX);
           expect(row.genre).not.toMatch(FORBIDDEN_DASH_REGEX);
         }
       }

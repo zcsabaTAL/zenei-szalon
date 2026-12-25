@@ -185,5 +185,6 @@ export const BARTOK_SZ106: MusicalWork = {
     'somfai-1996',
     'kovacs-2013',
     'horlacher-2001',
+    'mccandless-2013',
   ],
 };

@@ -13,6 +13,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
+import { LINEAGE_THREADS } from '../../data/lineageThreads';
 import {
   COMPOSERS,
   SALON_WORKS,
@@ -387,7 +388,7 @@ export function CatalogView() {
             className="salon-btn catalog-lineage-strip__all-btn"
             onClick={() => openKnowledgeGraph({ pillarTab: 'lineage' })}
           >
-            <span>Mind a 11 hatáslánc</span>
+            <span>Mind a {LINEAGE_THREADS.length} hatáslánc</span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>

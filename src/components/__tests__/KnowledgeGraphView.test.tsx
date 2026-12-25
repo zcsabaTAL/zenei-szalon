@@ -86,8 +86,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(96);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(96);
+    expect(litCards).toHaveLength(98);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(98);
 
     // Turn off layman layer via ProfileMenu -> all layman callouts disappear
     await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -191,7 +191,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(await screen.findByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(96);
+    expect(litCards).toHaveLength(98);
 
     expect(
       litCards.find(
@@ -475,7 +475,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(96);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(98);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -1146,14 +1146,14 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     ).toHaveTextContent('VF');
   });
 
-  it('Wave 21-22 / Wave 33: az 5. pillér (Idővonal és hatásláncok) 42 időrendi zeneszerzőt, 11 hatásláncot, Bach összehasonlító táblázatot, forráskritikai jegyzeteket és 1 kattintásos kereszt-navigációt nyújt', async () => {
+  it('Wave 21-22 / Wave 33 / Wave 36: az 5. pillér (Idővonal és hatásláncok) 42 időrendi zeneszerzőt, 12 hatásláncot, Bach és modernista-metál összehasonlító táblázatot, beágyazott videókat, forráskritikai jegyzeteket és 1 kattintásos kereszt-navigációt nyújt', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
     const lineageTab = screen.getByTestId('pillar-tab-lineage');
     expect(lineageTab).toHaveTextContent('Idővonal és hatásláncok');
-    expect(lineageTab).toHaveTextContent('11');
+    expect(lineageTab).toHaveTextContent('12');
 
     await user.click(lineageTab);
     expect(lineageTab).toHaveAttribute('aria-selected', 'true');
@@ -1167,8 +1167,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(chips[41]).toHaveAttribute('data-composer-id', 'max-richter');
     expect(chips[41]).toHaveTextContent('szül. 1966');
 
-    // Default thread is lineage-master-pupil -> 11 thread pills, Liszt is highlighted, Corelli is not, no comparison table
-    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(11);
+    // Default thread is lineage-master-pupil -> 12 thread pills, Liszt is highlighted, Corelli is not, no comparison table
+    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(12);
     expect(
       screen.queryByTestId('lineage-comparison-table'),
     ).not.toBeInTheDocument();
@@ -1218,6 +1218,33 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     expect(footnotesBox).toHaveTextContent('BWV Anh. 114');
     expect(footnotesBox).toHaveTextContent('BWV 565');
     expect(footnotesBox).toHaveTextContent('I - vi - IV - V');
+
+    // Wave 36: Switch to 12th thread (lineage-rhythm-percussive-strings) -> custom comparison header, 8 rows, 3 footnotes, 3 embedded videos
+    const rhythmMetalPill = screen
+      .getAllByTestId('lineage-thread-pill')
+      .find(
+        (pill) =>
+          pill.getAttribute('data-thread-id') ===
+          'lineage-rhythm-percussive-strings',
+      )!;
+    expect(rhythmMetalPill).toBeDefined();
+    await user.click(rhythmMetalPill);
+    expect(rhythmMetalPill).toHaveAttribute('data-active', 'true');
+    const metalTable = screen.getByTestId('lineage-comparison-table');
+    expect(metalTable).toHaveTextContent(
+      'Modernista ritmuselv a progresszív rockban és a metálban',
+    );
+    expect(metalTable).toHaveTextContent('Ritmikai és szerkezeti kapcsolat');
+    expect(
+      metalTable.querySelectorAll('table.lineage-comparison-table tbody tr'),
+    ).toHaveLength(8);
+    expect(metalTable).toHaveTextContent('Metallica');
+    expect(metalTable).toHaveTextContent('Black Sabbath');
+    expect(metalTable).toHaveTextContent('King Crimson');
+    const lineageVideos = screen.getByTestId('lineage-related-videos');
+    expect(
+      within(lineageVideos).getAllByTestId('related-video-card'),
+    ).toHaveLength(3);
 
     // Switch to thread 4 (lineage-pastorale-festive) -> Corelli lights up and optional table/footnotes disappear
     const pastoralePill = screen

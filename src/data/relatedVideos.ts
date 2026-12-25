@@ -203,6 +203,63 @@ export const RELATED_VIDEOS: readonly RelatedVideoItem[] = [
       'node-classical-surprise-variation',
     ],
   },
+  {
+    id: 'vid-black-sabbath-war-pigs',
+    youtubeVideoId: 'K3b6SGoN6dA',
+    title: 'Black Sabbath: War Pigs (élő koncert, Párizs, 1970)',
+    channel: 'Black Sabbath',
+    durationLabel: '07:31',
+    categoryBadge: 'Élő koncert (1970)',
+    description:
+      'A heavy metal megszületésének történelmi dokumentuma 1970-ből, a párizsi Olympia Színházból: hallható rajta, hogyan váltja fel a hagyományos dallamvezetést a súlyos, szaggatott ostinato-blokkszerkesztés és a feszült tritonuszos hangzásvilág (amelyet Gustav Holst Mars című tétele is inspirált).',
+    laymanHint:
+      'Figyeld meg ebben az 1970-es élő felvételben, hogyan áll meg és indul újra tömbszerűen a gitár és a dob, mintha hatalmas kőtömböket görgetnének: pontosan ez a súlyos ostinato-gondolkodás köti össze a 20. századi modernista zenekarral.',
+    relatedComposerIds: ['stravinsky', 'prokofiev'],
+    relatedWorkIds: ['stravinsky-sacre', 'prokofiev-romeo-juliet'],
+    relatedConceptIds: [
+      'node-chromaticism-enharmony-tritone',
+      'node-polyrhythm-ostinato-sacre',
+    ],
+  },
+  {
+    id: 'vid-king-crimson-larks-tongues',
+    youtubeVideoId: 'pIDrvoI_hJ0',
+    title:
+      "King Crimson: Larks' Tongues in Aspic, Part II (1973, The Midnight Special)",
+    channel: 'The Midnight Special',
+    durationLabel: '04:27',
+    categoryBadge: 'Élő TV-felvétel (1973)',
+    description:
+      'Kivételes 1973-as élő televíziós felvétel a 20. századi klasszikus modernizmus (Sztravinszkij Tavaszi áldozata és Bartók vonósnégyesei) és a nehéz rockzene közvetlen találkozásáról: Robert Fripp éles, disszonáns gitárriffjei, David Cross elektromos hegedűje és Bill Bruford aszimmetrikus dobolása egyetlen ütőgépként működik.',
+    laymanHint:
+      'Ha valaha kíváncsi voltál rá, hogyan találkozik élőben a klasszikus hegedű, Bartók és Sztravinszkij vad ritmikája a rockgitárral, ez a négy és fél perces 1973-as TV-felvétel a lehető leglátványosabb híd.',
+    relatedComposerIds: ['stravinsky', 'bartok'],
+    relatedWorkIds: ['stravinsky-sacre', 'bartok-sz106'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+      'node-octatonic-polytonality',
+    ],
+  },
+  {
+    id: 'vid-metallica-master-of-puppets-analysis',
+    youtubeVideoId: 'E9OIvOFlKJ8',
+    title:
+      'Metallica: Master of Puppets ritmika és lefelé pengetés elemzése (Ben Eller)',
+    channel: 'Ben Eller',
+    durationLabel: '18:16',
+    categoryBadge: 'Ritmuselemzés (EN)',
+    description:
+      'Részletes hangszertechnikai és ritmikai elemzés James Hetfield 212 BPM-es, tenyértompított, kizárólag lefelé irányuló (all-downstroke) nyolcad-pengetéséről a Master of Puppets főriffjében: világosan megmutatja, hogyan válik a húros gitár akusztikai és fizikai értelemben ütőhangszerré, Sztravinszkij Tavaszi jóslatok tételének lefelé vonózott vonósaihoz hasonló szerkezeti elvvel.',
+    laymanHint:
+      'Ben Eller lassítva és közelről mutatja meg, miért nem mindegy, hogy fel-le vagy kizárólag lefelé pengeti-e a gitáros a nyolcadokat a Metallica világhírű riffjében: ugyanazt a feszes, ütőhangszeres súlyt kapod, mint Sztravinszkij vonósainál!',
+    relatedComposerIds: ['stravinsky'],
+    relatedWorkIds: ['stravinsky-sacre'],
+    relatedConceptIds: [
+      'node-polyrhythm-ostinato-sacre',
+      'node-hemiola-polyrhythm',
+    ],
+  },
 ];
 
 export function getRelatedVideosForWork(

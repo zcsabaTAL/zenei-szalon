@@ -127,20 +127,20 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // Wave 35: 24-card incremental initial render out of 406 total sources
+    // Wave 35-36: 24-card incremental initial render out of 411 total sources
     expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '406 / 406 forrás',
+      '411 / 411 forrás',
     );
     await user.click(screen.getByTestId('library-show-all-btn'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(406);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(411);
 
-    // Shelf: Szakfolyóirat-cikkek (64) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / Pressto / DOI / EBSCO / WorldCat links
+    // Shelf: Szakfolyóirat-cikkek (66) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / Pressto / DOI / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
     expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     await user.click(screen.getByTestId('library-show-all-btn'));
     const journalCards = screen.getAllByTestId('library-card');
-    expect(journalCards).toHaveLength(64);
+    expect(journalCards).toHaveLength(66);
 
     const peachCard = journalCards.find(
       (c) => c.getAttribute('data-library-id') === 'peach-2015',
@@ -321,10 +321,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
     );
 
-    // Shelf: Videótár és archívum (11 live-verified YouTube videos with inline 1-click embed)
+    // Shelf: Videótár és archívum (14 live-verified YouTube videos with inline 1-click embed)
     await user.click(screen.getByTestId('library-shelf-filter-videos'));
     const videoCards = screen.getAllByTestId('library-card');
-    expect(videoCards).toHaveLength(11);
+    expect(videoCards).toHaveLength(14);
     const remenyhezCard = videoCards.find(
       (c) => c.getAttribute('data-library-id') === 'vid-remenyhez-verbunkos',
     )!;
@@ -585,7 +585,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       within(composerVideos).getByTestId('related-videos-open-library-btn'),
     );
     expect(screen.getByTestId('library-view')).toBeInTheDocument();
-    expect(screen.getAllByTestId('library-card')).toHaveLength(11);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(14);
     const firstLibVideoPlayBtn = screen.getAllByTestId(
       'library-video-play-btn',
     )[0]!;
@@ -608,6 +608,27 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(screen.getByTestId('pillar-tab-lineage')).toHaveAttribute(
       'aria-selected',
       'true',
+    );
+
+    // 6. Wave 36: Select Stravinsky in ComposersPillar and verify 1-click jump button to 12th lineage thread
+    await user.click(screen.getByTestId('pillar-tab-composers'));
+    const stravinskyRibbonBtn = screen
+      .getAllByTestId('composer-card')
+      .find((btn) => btn.getAttribute('data-composer-id') === 'stravinsky');
+    expect(stravinskyRibbonBtn).toBeDefined();
+    await user.click(stravinskyRibbonBtn!);
+    const stravinskyLineageBtn = screen.getByTestId(
+      'composer-stravinsky-lineage-btn',
+    );
+    expect(stravinskyLineageBtn).toBeInTheDocument();
+    await user.click(stravinskyLineageBtn);
+    expect(screen.getByTestId('pillar-tab-lineage')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('lineage-thread-detail')).toHaveAttribute(
+      'data-thread-id',
+      'lineage-rhythm-percussive-strings',
     );
   });
 
