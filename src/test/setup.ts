@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
+
+// Give cold React.lazy dynamic imports enough headroom on 2-vCPU CI runners
+configure({ asyncUtilTimeout: 8000 });
 
 function createMemoryStorage(): Storage {
   const store = new Map<string, string>();
