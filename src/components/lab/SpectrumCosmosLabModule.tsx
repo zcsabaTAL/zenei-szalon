@@ -250,7 +250,7 @@ export function SpectrumCosmosLabModule({
       },
       {
         id: 'pipe-3',
-        label: '3. 2. Pikoló (G)',
+        label: '3. Pikoló 2 (G)',
         sub: 'Kvint (3x)',
         active: boleroChannels.piccolo2,
         height: 48,
@@ -258,7 +258,7 @@ export function SpectrumCosmosLabModule({
       },
       {
         id: 'pipe-4',
-        label: '4. Cseleszta 8va',
+        label: '4. Cseleszta 4x',
         sub: 'Dupla oktáv (4x)',
         active: boleroChannels.celesta,
         height: 40,
@@ -266,7 +266,7 @@ export function SpectrumCosmosLabModule({
       },
       {
         id: 'pipe-5',
-        label: '5. 1. Pikoló (E)',
+        label: '5. Pikoló 1 (E)',
         sub: 'Terc (5x)',
         active: boleroChannels.piccolo1,
         height: 34,
@@ -648,7 +648,9 @@ export function SpectrumCosmosLabModule({
                       </span>
                     </span>
                     <span className="bolero-partial-btn__sub">
-                      {item.intervalHint} ({item.multiplier}x)
+                      {item.intervalHint} (
+                      {item.id === 'celesta' ? '2x + 4x' : `${item.multiplier}x`}
+                      )
                     </span>
                   </button>
                 );
@@ -1790,7 +1792,7 @@ export function SpectrumCosmosLabModule({
                           y2={Math.min(142, beam.topY)}
                           stroke="var(--lab-amber)"
                           strokeWidth={
-                            cosmosActiveStep === bIdx ? 4.2 : 2.4
+                            cosmosActiveStep === bIdx + 1 ? 4.2 : 2.4
                           }
                           strokeLinecap="round"
                         />

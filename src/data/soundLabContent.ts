@@ -1098,7 +1098,7 @@ export const BOLERO_SPECTRAL_PARTIALS: readonly BoleroSpectralPartialDef[] = [
     multiplier: 1,
     colorVar: 'var(--lab-amber)',
     description:
-      'A kürt viszi a Boléro 8. körének meleg fődallamát C4-en. Erre az alaphangra épül rá a többi hangszer felhang-szintézise!',
+      'A kürt viszi a Boléro 8. próbajelének (149. ütem) meleg fődallamát C4-en. Erre az alaphangra épül rá a többi hangszer felhang-szintézise!',
   },
   {
     id: 'celesta',
@@ -1470,11 +1470,11 @@ export const MYTH_CARDS: readonly MythCardDef[] = [
     mythTitle:
       'Mítosz: „A Boléro közepén egy valódi templomi orgona szólal meg, vagy Ravel csak egyre hangosabban játszatja ugyanazt.”',
     mythStatement:
-      'Sokan úgy hallják a 8. dallamállítást, mintha orgonasíp lépne be, mások pedig puszta hangerő-fokozásnak hiszik a művet.',
+      'Sokan úgy hallják a 8. próbajel (149. ütem) szakaszát, mintha orgonasíp lépne be, mások pedig puszta hangerő-fokozásnak hiszik a művet.',
     realityTitle:
       'Valóság: Akusztikai orgona-fúzió négy hangszerből és precíz „zenekari szövet”!',
     realityExplanation:
-      'Ravel egyáltalán nem írt orgonát a Boléróba! A 8. körben a kürt (1. felhang) mellé a cseleszta (2. és 4. felhang) és két pikoló (3. és 5. felhang) lép be párhuzamosan, így a füled mesterséges orgonasíppá olvasztja össze őket.',
+      'Ravel egyáltalán nem írt orgonát a Boléróba! A 8. próbajelnél (149. ütem, a 9. dallamállítás) a kürt (1. felhang) mellé a cseleszta (2. és 4. felhang) és két pikoló (3. és 5. felhang) lép be párhuzamosan, így a füled mesterséges orgonasíppá olvasztja össze őket.',
   },
   {
     id: 'myth-wagner-strauss-ending',
@@ -1862,7 +1862,7 @@ export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
   {
     id: 'q-ravel-bolero-harmonics',
     prompt:
-      '13. Mely hangszerekből „épít” Ravel mesterséges orgonasípot a Boléro 8. dallamállításában?',
+      '13. Mely hangszerekből „épít” Ravel mesterséges orgonasípot a Boléro 8. próbajelénél (149. ütem)?',
     options: [
       {
         id: 'a',
@@ -1885,7 +1885,7 @@ export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
           'Csak pergődobból és pizzicato nagybőgőkből, dallamhangszer nélkül.',
         isCorrect: false,
         feedback:
-          'A pergődob adja a hipnotikus ritmust, de a 8. kör orgona-trükkjét a kürt, a cseleszta és a két pikoló közös felhangjai teremtik meg!',
+          'A pergődob adja a hipnotikus ritmust, de a 8. próbajel (149. ütem) orgona-trükkjét a kürt, a cseleszta és a két pikoló közös felhangjai teremtik meg!',
       },
     ],
   },
