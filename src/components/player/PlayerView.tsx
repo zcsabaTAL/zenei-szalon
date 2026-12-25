@@ -317,6 +317,50 @@ export function PlayerView({
     pause();
   }, [pauseBackgroundPlayerSignal, pause]);
 
+  // Wave 34: Keyboard quick-seek shortcuts (J / Shift+ArrowLeft = -15s, L / Shift+ArrowRight = +15s)
+  const currentTimeSecRef = useRef<number>(snapshot.currentTimeSec);
+  currentTimeSecRef.current = snapshot.currentTimeSec;
+  const effectiveDurationRef = useRef<number>(effectiveDurationSec);
+  effectiveDurationRef.current = effectiveDurationSec;
+
+  useEffect(() => {
+    if (!isVisible || typeof window === 'undefined') {
+      return;
+    }
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (key === 'j' || (event.shiftKey && event.key === 'ArrowLeft')) {
+        event.preventDefault();
+        seekTo(Math.max(0, Math.floor(currentTimeSecRef.current) - 15));
+      } else if (key === 'l' || (event.shiftKey && event.key === 'ArrowRight')) {
+        event.preventDefault();
+        seekTo(
+          Math.min(
+            effectiveDurationRef.current,
+            Math.floor(currentTimeSecRef.current) + 15,
+          ),
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isVisible, seekTo]);
+
   const composer = getComposerById(work.composerId);
   const coComposers = (work.coComposerIds ?? [])
     .map((coId) => getComposerById(coId))
@@ -581,12 +625,16 @@ export function PlayerView({
             <YoutubeEmbedStage
               stageContainerRef={stageContainerRef}
               recording={activeRecording}
+              recordings={resolvedRecordings}
+              structureSyncMessage={structureSyncMessage}
+              momentShareUrl={playerShareUrl}
               workTitle={work.title}
               composerName={composer?.fullName ?? ''}
               snapshot={snapshot}
               effectiveDurationSec={effectiveDurationSec}
               onTogglePlay={togglePlay}
               onSeek={seekTo}
+              onSwitchRecording={switchRecording}
               onSwitchToManualSync={switchToManualSyncMode}
               onReturnToEmbedded={returnToEmbeddedMode}
               onSaveCustomVideo={saveCustomVideoUrl}

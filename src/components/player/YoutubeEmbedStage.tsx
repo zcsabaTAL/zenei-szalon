@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import {
+  ArrowLeftRight,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -7,23 +8,31 @@ import {
   Pause,
   Play,
   RotateCcw,
+  RotateCw,
   Timer,
 } from 'lucide-react';
+import { formatShortPerformerLabel } from '../../services/catalogDiscovery';
 import type { ResolvedRecording } from '../../services/structureSync';
 import type { PlayerSnapshot } from '../../services/youtubePlayerAdapter';
 import { formatTime } from '../../utils/formatTime';
 import { buildYoutubeWatchUrl } from '../../utils/youtubeLinks';
+import { ShareLinkButton } from '../common/ShareLinkButton';
 import { EmbedFallbackPanel } from './EmbedFallbackPanel';
+import '../../styles/v34-curated-discovery.css';
 
 export interface YoutubeEmbedStageProps {
   readonly stageContainerRef: RefObject<HTMLDivElement | null>;
   readonly recording: ResolvedRecording;
+  readonly recordings?: readonly ResolvedRecording[];
+  readonly structureSyncMessage?: string;
+  readonly momentShareUrl?: string;
   readonly workTitle: string;
   readonly composerName: string;
   readonly snapshot: PlayerSnapshot;
   readonly effectiveDurationSec: number;
   readonly onTogglePlay: () => void;
   readonly onSeek: (targetSec: number) => void;
+  readonly onSwitchRecording?: (recordingId: string) => void;
   readonly onSwitchToManualSync: () => void;
   readonly onReturnToEmbedded: () => void;
   readonly onSaveCustomVideo: (urlOrId: string) => boolean;
@@ -33,12 +42,16 @@ export interface YoutubeEmbedStageProps {
 export function YoutubeEmbedStage({
   stageContainerRef,
   recording,
+  recordings,
+  structureSyncMessage,
+  momentShareUrl,
   workTitle,
   composerName,
   snapshot,
   effectiveDurationSec,
   onTogglePlay,
   onSeek,
+  onSwitchRecording,
   onSwitchToManualSync,
   onReturnToEmbedded,
   onSaveCustomVideo,
@@ -115,6 +128,20 @@ export function YoutubeEmbedStage({
     });
   };
 
+  const roundedCurrentSec = Math.floor(snapshot.currentTimeSec);
+  const momentShareLabel =
+    roundedCurrentSec > 0
+      ? `Pillanat megosztása (${formatTime(roundedCurrentSec, { padMinutes: true })})`
+      : 'Pillanat megosztása';
+
+  const handleSeekRelative = (deltaSec: number) => {
+    const nextSec = Math.min(
+      effectiveDurationSec,
+      Math.max(0, Math.floor(snapshot.currentTimeSec) + deltaSec),
+    );
+    onSeek(nextSec);
+  };
+
   return (
     <section
       className="youtube-stage"
@@ -180,6 +207,30 @@ export function YoutubeEmbedStage({
             )}
           </button>
 
+          <button
+            type="button"
+            data-testid="player-seek-back-15-btn"
+            className="salon-btn youtube-stage__seek-btn"
+            aria-label="Visszaugrás 15 másodperccel"
+            title="Vissza 15 mp (J vagy Shift+Balra)"
+            onClick={() => handleSeekRelative(-15)}
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+            <span className="tabular-nums">-15 mp</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="player-seek-forward-15-btn"
+            className="salon-btn youtube-stage__seek-btn"
+            aria-label="Előreugrás 15 másodperccel"
+            title="Előre 15 mp (L vagy Shift+Jobbra)"
+            onClick={() => handleSeekRelative(15)}
+          >
+            <RotateCw size={15} aria-hidden="true" />
+            <span className="tabular-nums">+15 mp</span>
+          </button>
+
           <div className="youtube-stage__clock" aria-label="Lejátszási idő">
             <span
               data-testid="player-current-time"
@@ -200,6 +251,19 @@ export function YoutubeEmbedStage({
         </div>
 
         <div className="youtube-stage__links">
+          {momentShareUrl && (
+            <ShareLinkButton
+              url={momentShareUrl}
+              label={momentShareLabel}
+              copiedLabel={
+                roundedCurrentSec > 0 ? 'Időbélyeg másolva!' : 'Link másolva!'
+              }
+              testId="player-moment-share-btn"
+              ariaLabel={`Aktuális pillanat linkjének másolása: ${workTitle}`}
+              className="youtube-stage__moment-share-btn"
+            />
+          )}
+
           <a
             data-testid="youtube-open-direct-link"
             href={directYoutubeUrl}
@@ -212,6 +276,85 @@ export function YoutubeEmbedStage({
           </a>
         </div>
       </div>
+
+      {recordings && recordings.length >= 2 && onSwitchRecording && (
+        <div
+          data-testid="player-quick-ab-bar"
+          className="player-quick-ab"
+          role="region"
+          aria-label="Gyors előadóváltás (A/B)"
+        >
+          <div className="player-quick-ab__header">
+            <span className="player-quick-ab__label">
+              <ArrowLeftRight size={14} aria-hidden="true" />
+              <span>Gyors előadóváltás (A/B)</span>
+            </span>
+            <span className="player-quick-ab__hint">
+              1 kattintás: ugyanerre a szakaszra ugrik
+            </span>
+          </div>
+
+          <div
+            className="player-quick-ab__pills"
+            role="group"
+            aria-label="Előadások közötti gyors váltás"
+          >
+            {recordings.map((candidate, index) => {
+              const isActive = candidate.id === recording.id;
+              const letter = String.fromCharCode(65 + index);
+              return (
+                <button
+                  key={candidate.id}
+                  type="button"
+                  data-testid="player-quick-ab-btn"
+                  data-recording-id={candidate.id}
+                  data-active={String(isActive)}
+                  aria-pressed={isActive}
+                  title={
+                    candidate.embedRestricted
+                      ? `${candidate.performerSummary} (${candidate.recordingYear}) · külső YouTube + szinkron időmérő`
+                      : `${candidate.performerSummary} (${candidate.recordingYear})`
+                  }
+                  className="player-quick-ab__btn"
+                  onClick={() => {
+                    if (!isActive) {
+                      onSwitchRecording(candidate.id);
+                    }
+                  }}
+                >
+                  <span className="player-quick-ab__letter" aria-hidden="true">
+                    {letter}
+                  </span>
+                  <span className="player-quick-ab__name">
+                    {formatShortPerformerLabel(candidate.performerSummary)}
+                  </span>
+                  <span className="player-quick-ab__year tabular-nums">
+                    ({candidate.recordingYear})
+                  </span>
+                  {candidate.embedRestricted && (
+                    <ExternalLink
+                      size={13}
+                      aria-hidden="true"
+                      className="player-quick-ab__ext-icon"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {structureSyncMessage && (
+            <p
+              data-testid="player-quick-ab-sync-note"
+              className="player-quick-ab__sync-note"
+              role="status"
+              aria-live="polite"
+            >
+              {structureSyncMessage}
+            </p>
+          )}
+        </div>
+      )}
 
       <div className="youtube-stage__advanced">
         <button

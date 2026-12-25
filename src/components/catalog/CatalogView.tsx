@@ -1,17 +1,37 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useMemo, useRef, useState } from 'react';
 import {
+  ArrowRight,
   ChevronDown,
   ChevronUp,
+  Compass,
   HelpCircle,
+  History,
   Library,
+  Play,
   RotateCcw,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { COMPOSERS, SALON_WORKS } from '../../data/salonCatalog';
-import { filterCatalogWorks } from '../../services/catalogFilter';
+import {
+  COMPOSERS,
+  SALON_WORKS,
+  getComposerById,
+} from '../../data/salonCatalog';
+import { getWorkVisualMedia } from '../../data/visualMedia';
+import {
+  ERA_CHRONOLOGICAL_ORDER,
+  ERA_SHORT_LABELS,
+  countWorksByEra,
+  findLatestResumeSession,
+  getFeaturedCatalogLineages,
+} from '../../services/catalogDiscovery';
+import {
+  filterCatalogWorks,
+  type CatalogSortOrder,
+} from '../../services/catalogFilter';
 import { useSalonState } from '../../state/SalonStateContext';
-import type { MusicalWork } from '../../types/musicology';
+import type { EraId, MusicalWork } from '../../types/musicology';
+import { formatTime } from '../../utils/formatTime';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import {
@@ -21,6 +41,7 @@ import {
 } from './CatalogFilterBar';
 import { WorkCard } from './WorkCard';
 import { WorkDetailModal } from './WorkDetailModal';
+import '../../styles/v34-curated-discovery.css';
 
 export const CATALOG_GUIDE_DISMISSED_KEY = 'zenei-szalon:v1:guide-dismissed';
 
@@ -45,15 +66,31 @@ function writeGuideDismissed(dismissed: boolean): void {
 }
 
 export function CatalogView() {
-  const { state, activeProfile } = useSalonState();
+  const { state, activeProfile, openWorkInPlayer, openKnowledgeGraph } =
+    useSalonState();
+  const sortSelectId = useId();
   const [filters, setFilters] = useState<CatalogFilterValues>(
     DEFAULT_CATALOG_FILTERS,
   );
+  const [sortBy, setSortBy] = useState<CatalogSortOrder>('chronological');
   const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false);
   const [isGuideDismissed, setIsGuideDismissed] =
     useState<boolean>(readGuideDismissed);
   const [detailWorkId, setDetailWorkId] = useState<string | null>(null);
   const detailTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const eraWorkCounts = useMemo(() => countWorksByEra(SALON_WORKS), []);
+  const featuredLineages = useMemo(() => getFeaturedCatalogLineages(), []);
+  const latestResume = useMemo(
+    () => findLatestResumeSession(activeProfile, SALON_WORKS),
+    [activeProfile],
+  );
+  const resumeMedia = latestResume
+    ? getWorkVisualMedia(latestResume.work.id)
+    : undefined;
+  const resumeComposer = latestResume
+    ? getComposerById(latestResume.work.composerId)
+    : undefined;
 
   const detailWork = useMemo(
     () =>
@@ -117,14 +154,23 @@ export function CatalogView() {
           performerId: filters.performerId,
           listenedStatus: filters.listenedStatus,
           listenedWorkIds: activeProfile.listenedWorkIds,
+          sortBy,
         },
         COMPOSERS,
       ),
-    [filters, activeProfile.listenedWorkIds],
+    [filters, activeProfile.listenedWorkIds, sortBy],
   );
 
   const handleResetFilters = useCallback(() => {
     setFilters(DEFAULT_CATALOG_FILTERS);
+    setSortBy('chronological');
+  }, []);
+
+  const handleQuickFilterEra = useCallback((era: EraId) => {
+    setFilters((current) => ({
+      ...current,
+      era: current.era === era ? 'all' : era,
+    }));
   }, []);
 
   const handleQuickFilterComposer = useCallback((composerId: string) => {
@@ -220,6 +266,138 @@ export function CatalogView() {
         </section>
       )}
 
+      {latestResume && (
+        <section
+          data-testid="catalog-resume-card"
+          className="catalog-resume-card"
+          aria-labelledby="catalog-resume-heading"
+        >
+          <div className="catalog-resume-card__media">
+            {resumeMedia && (
+              <img
+                src={resumeMedia.coverPath}
+                alt={resumeMedia.coverAlt}
+                loading="lazy"
+                decoding="async"
+                className="catalog-resume-card__thumb"
+                style={{
+                  objectPosition: resumeMedia.coverObjectPosition ?? 'center',
+                }}
+              />
+            )}
+            <div className="catalog-resume-card__body">
+              <span className="catalog-resume-card__kicker">
+                <History size={14} aria-hidden="true" />
+                <span>Folytasd a hallgatást</span>
+              </span>
+              <h2
+                id="catalog-resume-heading"
+                className="catalog-resume-card__title"
+              >
+                {resumeComposer ? `${resumeComposer.shortName}: ` : ''}
+                {latestResume.work.shortTitle || latestResume.work.title}
+              </h2>
+              <p className="catalog-resume-card__meta tabular-nums">
+                {latestResume.recording.performerSummary} ·{' '}
+                {formatTime(latestResume.positionSec, { padMinutes: true })} /{' '}
+                {formatTime(latestResume.durationSec, { padMinutes: true })} (
+                {latestResume.progressPct}%)
+              </p>
+              <div
+                className="catalog-resume-card__progress"
+                aria-hidden="true"
+              >
+                <div
+                  className="catalog-resume-card__progress-fill"
+                  style={{ width: `${latestResume.progressPct}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="catalog-resume-card__actions">
+            <button
+              type="button"
+              data-testid="catalog-resume-btn"
+              className="salon-btn salon-btn--primary"
+              onClick={() =>
+                openWorkInPlayer(latestResume.work.id, {
+                  recordingId: latestResume.recording.id,
+                  seekSec: latestResume.positionSec,
+                })
+              }
+            >
+              <Play size={16} aria-hidden="true" />
+              <span className="tabular-nums">
+                Folytatás innen (
+                {formatTime(latestResume.positionSec, { padMinutes: true })})
+              </span>
+            </button>
+          </div>
+        </section>
+      )}
+
+      <section
+        data-testid="catalog-lineage-strip"
+        className="catalog-lineage-strip"
+        aria-labelledby="catalog-lineage-heading"
+      >
+        <div className="catalog-lineage-strip__header">
+          <div className="catalog-lineage-strip__heading-group">
+            <span className="catalog-lineage-strip__kicker">
+              <Compass size={14} aria-hidden="true" />
+              <span>Kurátori esti ösvények · 3400 év összefüggései</span>
+            </span>
+            <h2
+              id="catalog-lineage-heading"
+              className="catalog-lineage-strip__title"
+            >
+              Tematikus hatásláncok egyetlen kattintással
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            data-testid="catalog-all-lineages-btn"
+            className="salon-btn catalog-lineage-strip__all-btn"
+            onClick={() => openKnowledgeGraph({ pillarTab: 'lineage' })}
+          >
+            <span>Mind a 11 hatáslánc</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="catalog-lineage-strip__grid">
+          {featuredLineages.map((thread) => (
+            <button
+              key={thread.id}
+              type="button"
+              data-testid="catalog-lineage-card"
+              data-lineage-id={thread.id}
+              className="catalog-lineage-card"
+              onClick={() =>
+                openKnowledgeGraph({
+                  pillarTab: 'lineage',
+                  entityId: thread.id,
+                })
+              }
+            >
+              <div className="catalog-lineage-card__meta-row tabular-nums">
+                <span>{thread.eraSpan}</span>
+                <span>{thread.steps.length} állomás</span>
+              </div>
+              <span className="catalog-lineage-card__title">
+                {thread.title}
+              </span>
+              <span className="catalog-lineage-card__cta">
+                <span>Ösvény megnyitása</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <div className="catalog-controls-card">
         <div className="catalog-view__intro">
           <div className="catalog-view__heading-row">
@@ -229,7 +407,7 @@ export function CatalogView() {
               className="catalog-view__heading-icon"
             />
             <h2 id="catalog-view-heading" className="catalog-view__title">
-              Művek választása zeneszerző szerint
+              Művek választása korszak és zeneszerző szerint
             </h2>
           </div>
 
@@ -242,6 +420,32 @@ export function CatalogView() {
             >
               Találatok: {filteredWorks.length} / {SALON_WORKS.length} mű
             </p>
+
+            <div className="catalog-sort-control">
+              <label
+                htmlFor={sortSelectId}
+                className="catalog-sort-control__label"
+              >
+                Rendezés
+              </label>
+              <select
+                id={sortSelectId}
+                data-testid="catalog-sort-select"
+                className="salon-select catalog-sort-control__select"
+                aria-label="Művek rendezése"
+                value={sortBy}
+                onChange={(event) =>
+                  setSortBy(event.target.value as CatalogSortOrder)
+                }
+              >
+                <option value="chronological">
+                  Időrendben (Kr. e. 1400 - 2026)
+                </option>
+                <option value="title">Cím szerint (A-Z)</option>
+                <option value="duration-asc">Legrövidebb elöl</option>
+                <option value="duration-desc">Leghosszabb elöl</option>
+              </select>
+            </div>
 
             {state.showGuidanceTips && isGuideDismissed && (
               <button
@@ -293,6 +497,55 @@ export function CatalogView() {
                 <span>Összes szűrő törlése</span>
               </button>
             )}
+          </div>
+        </div>
+
+        <div className="catalog-era-section">
+          <span className="catalog-era-section__label">
+            7 korszak · Kr. e. 1400 - 2026
+          </span>
+          <div
+            data-testid="era-quick-filter"
+            className="era-quick-filter"
+            role="group"
+            aria-label="Gyors szűrés korszak szerint"
+          >
+            <button
+              type="button"
+              data-testid="era-quick-filter-all"
+              className="era-quick-filter__btn"
+              aria-pressed={filters.era === 'all'}
+              data-active={String(filters.era === 'all')}
+              onClick={() =>
+                setFilters((current) => ({ ...current, era: 'all' }))
+              }
+            >
+              <span>Összes korszak</span>
+              <span className="era-quick-filter__count tabular-nums">
+                ({SALON_WORKS.length})
+              </span>
+            </button>
+
+            {ERA_CHRONOLOGICAL_ORDER.map((eraId) => {
+              const isSelected = filters.era === eraId;
+              return (
+                <button
+                  key={eraId}
+                  type="button"
+                  data-testid="era-quick-filter-btn"
+                  data-era-id={eraId}
+                  className="era-quick-filter__btn"
+                  aria-pressed={isSelected}
+                  data-active={String(isSelected)}
+                  onClick={() => handleQuickFilterEra(eraId)}
+                >
+                  <span>{ERA_SHORT_LABELS[eraId]}</span>
+                  <span className="era-quick-filter__count tabular-nums">
+                    ({eraWorkCounts[eraId]})
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
