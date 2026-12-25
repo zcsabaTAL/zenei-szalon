@@ -35,7 +35,7 @@ A Zenei Szalon egy magyar nyelvű, statikus webalkalmazás, amely klasszikus zen
 
 ## 2. Repertoár (36 mestermű, 81 élőben ellenőrzött felvétel)
 
-Az alkalmazás 36 teljes mesterművel és 81 hitelesített YouTube-felvétellel rendelkezik (a `src/data/salonCatalog.ts` és a `src/data/works/*.ts` fájlokban):
+Az alkalmazás 36 teljes mesterművel és 82 hitelesített YouTube-felvétellel rendelkezik (a `src/data/salonCatalog.ts` és a `src/data/works/*.ts` fájlokban):
 
 1. **Johann Sebastian Bach: c-moll passacaglia és fúga, BWV 582** (`src/data/works/bach-bwv582.ts`)
    - Reitze Smits (Netherlands Bach Society, Bätz-orgona, Domkerk, Utrecht, 2016)

@@ -651,7 +651,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'prokofiev-rj-maazel': {
         videoId: 'XX6GHiFKovw',
         durationSec: 308,
-        embedRestricted: false,
+        embedRestricted: true,
         timingSource: 'curator-calibrated',
       },
       'wagner-tristan-barenboim': {
@@ -678,28 +678,34 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
-      'zimmer-interstellar-dnso': {
-        videoId: 'vlZB2bvTbNQ',
-        durationSec: 451,
+      'zimmer-interstellar-imperial': {
+        videoId: 'Yo98PdmGzvo',
+        durationSec: 403,
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'zimmer-interstellar-mcveigh': {
         videoId: '1hhHhLP3_To',
         durationSec: 1085,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'rachmaninoff-op3-2-gilels': {
+        videoId: 'YHmuu2SQ824',
+        durationSec: 248,
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'rachmaninoff-op3-2-composer': {
         videoId: 'yKbTbkgaF00',
         durationSec: 226,
-        embedRestricted: false,
+        embedRestricted: true,
         timingSource: 'curator-calibrated',
       },
       'rachmaninoff-op3-2-ashkenazy': {
         videoId: 'CPcVmxn6bWk',
         durationSec: 230,
-        embedRestricted: false,
+        embedRestricted: true,
         timingSource: 'curator-calibrated',
       },
     };
@@ -742,9 +748,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    expect(seenRecordingIds.size).toBe(81);
-    expect(embeddableCount).toBe(78);
-    expect(restrictedCount).toBe(3);
+    expect(seenRecordingIds.size).toBe(82);
+    expect(embeddableCount).toBe(75);
+    expect(restrictedCount).toBe(7);
   });
 
   it('maintains 100% referential integrity across the 4-pillar knowledge graph and 80 bibliography citations', () => {
@@ -1279,7 +1285,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'emoke-barath',
       'makris-orfelin',
       'jean-christophe-spinosi',
-      'danish-national-symphony',
+      'imperial-orchestra',
       'richard-mcveigh',
     ]);
     const customPerformerPortraitIds = new Set([

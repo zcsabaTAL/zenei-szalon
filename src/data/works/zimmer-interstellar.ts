@@ -20,9 +20,9 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
   synopsisLayman:
     'Ha valaha elgondolkodtál azon, mi köze lehet egy 21. századi sci-fi filmzenének Johann Sebastian Bach templomi orgonájához, az Interstellar-szvit megadja a leglibabőrösebb választ! Amikor Christopher Nolan felkérte Hans Zimmert, először el sem árulta neki, hogy űrfilmről van szó: csak egyetlen rövid levelet írt egy apáról és a lányáról. Zimmer ezért nem harsány űrcsatás fanfárokat, hanem egy egészen emberi, törékeny zongora- és orgonadallamot írt, majd a londoni Temple Church hatalmas, évszázados sípos orgonájára ültette rá! Hallgasd, hogyan születik meg két-három egyszerű, ismétlődő hangból és finom óraketyegésszerű lüktetésből egy egész univerzum: a kis arpeggiók (Philip Glass minimalizmusához hasonlóan) rétegről rétegre sűrűsödnek, míg végül a mély orgonapedálok és a teljes zenekar szó szerint megrengetik a teret!',
   comparativeListeningGuide:
-    'Két lenyűgözően különböző perspektívából hallhatod Zimmer kozmikus orgona- és zenekari világát (Frank Lehman, 2013). A Danish National Symphony Orchestra 2017-es koppenhágai élő koncertje Per Salo orgonaművésszel (7:31) tömör, izzó, szimfonikus koncertszvitként egyesíti a dús vonóskart, a rézfúvósokat és a koncertterem hatalmas orgonáját. Ezzel szemben Richard McVeigh 2021-es szólófelvétele (18:05) az angliai Salisbury Cathedral legendás, 1877-es Father Willis katedrálisorgonáján zenekar nélkül, csupán a sípok és a gótikus boltívek akusztikájával mutatja meg a teljes öt tételes ívet (Stay, Cornfield Chase, Dust / Day One, No Time For Caution, End Credits).',
+    'Két lenyűgözően különböző perspektívából hallhatod Zimmer kozmikus orgona- és zenekari világát (Frank Lehman, 2013). Az Imperial Orchestra szimfonikus koncertfelvétele (6:43, beágyazva is azonnal lejátszható) nagyzenekari és orgonás energiával bontja ki a fő motívumokat. Ezzel szemben Richard McVeigh 2021-es szólófelvétele (18:05, kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal) az angliai Salisbury Cathedral legendás, 1877-es Father Willis katedrálisorgonáján zenekar nélkül mutatja meg a teljes öt tételes ívet (Stay, Cornfield Chase, Dust / Day One, No Time For Caution, End Credits).',
   comparativeListeningGuideLayman:
-    'Igazi különlegesség ez a két felvétel együtt! A Dán Nemzeti Szimfonikus Zenekar koppenhágai élő koncertje (7:31) elképesztő filmes varázst teremt nagyzenekarral, csillogó vonósokkal és koncertorgonával. Richard McVeigh 18 perces felvétele pedig egyenesen az angliai Salisbury katedrálisába repít: itt zenekar nélkül, kizárólag egy óriási történelmi templomi orgonán szólal meg az egész Interstellar-történet (a Stay-től a Cornfield Chase-en át a lélegzetelállító No Time For Caution dokkolás-zenéjéig)!',
+    'Igazi különlegesség ez a két felvétel együtt! Az Imperial Orchestra élő koncertje (6:43) azonnal elindul a Szalonban teljes nagyzenekarral és orgonával, míg Richard McVeigh 18 perces salisburyi szólóorgona-szvitje egyetlen óriási középkori katedrálisorgonán varázsolja eléd az egész Interstellar-történetet!',
   formalSections: [
     {
       id: 'interstellar-suite-full',
@@ -51,24 +51,22 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
   ],
   recordings: [
     {
-      id: 'zimmer-interstellar-dnso',
-      performerIds: ['danish-national-symphony'],
-      performerSummary:
-        'Danish National Symphony Orchestra · Per Salo (orgona, 2017)',
-      ensembleOrInstrument:
-        'Danish National Symphony Orchestra · Per Salo (orgona)',
-      recordingYear: 2017,
-      labelOrVenue: 'DR Koncerthuset, Koppenhága (élő gálakoncert)',
-      youtubeVideoId: 'vlZB2bvTbNQ',
-      totalDurationSec: 451,
+      id: 'zimmer-interstellar-imperial',
+      performerIds: ['imperial-orchestra'],
+      performerSummary: 'Imperial Orchestra · Cinema Medley Live (szimfonikus szvit)',
+      ensembleOrInstrument: 'Imperial Orchestra (szimfonikus zenekar és orgona)',
+      recordingYear: 2022,
+      labelOrVenue: 'Cinema Medley Live (élő szimfonikus koncert)',
+      youtubeVideoId: 'Yo98PdmGzvo',
+      totalDurationSec: 403,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'interstellar-suite-full', startSec: 0, endSec: 451 },
+        { sectionId: 'interstellar-suite-full', startSec: 0, endSec: 403 },
       ],
       interpretationCharacter:
-        'Szuggesztív, ragyogó hangzású 7 és fél perces szimfonikus koncertszvit (7:31): a koppenhágai DR Koncerthuset hatalmas orgonája (Per Salo) és a Dán Nemzeti Szimfonikus Zenekar filmszerű drámaisággal és telt vonós-rézfúvós hangzással egyesíti az Interstellar fő témáit.',
+        'Szuggesztív, ragyogó hangzású szimfonikus koncertszvit (6:43, beágyazott lejátszásra hitelesítve): az Imperial Orchestra nagyszabású vonós-, rézfúvós- és orgonahangzással bontja ki az Interstellar ikonikus témáit és dinamikai ívét.',
       recommendedFor:
-        'Ideális első meghallgatáshoz, ha a teljes nagyzenekar és a koncertorgona közös, lélegzetelállító filmszerű erejét szeretnéd átélni!',
+        'Ideális első meghallgatáshoz közvetlenül a Szalonban, ha a teljes szimfonikus zenekar és az orgona közös filmszerű erejét szeretnéd átélni!',
       embedVerified: true,
       embedRestricted: false,
     },
@@ -90,9 +88,9 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
       interpretationCharacter:
         'Monumentális, 18 perces szóló katedrálisorgona-szvit (18:05) az 1877-es Father Willis nagyorgonán, a gótikus boltívek lenyűgöző utózengésével. Pontos tételek a videóban: Stay (00:00), Cornfield Chase (06:19), Dust / Day One (08:44), No Time For Caution (11:52) és End Credits (15:48).',
       recommendedFor:
-        'Kihagyhatatlan az orgona szerelmeseinek: hallgasd meg a 11:52-nél kezdődő „No Time For Caution” tételt, ahol egyetlen történelmi katedrálisorgona egész szimfonikus zenekart pótol!',
-      embedVerified: true,
-      embedRestricted: false,
+        'Kihagyhatatlan az orgona szerelmeseinek: hallgasd meg a 11:52-nél kezdődő „No Time For Caution” tételt (kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal hallgatható)!',
+      embedVerified: false,
+      embedRestricted: true,
     },
   ],
   knowledgeNodeIds: [

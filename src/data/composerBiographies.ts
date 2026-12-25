@@ -3852,18 +3852,16 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Daniel_Barenboim',
   },
 
-  'danish-national-symphony': {
+  'imperial-orchestra': {
     portrait: undefined,
     birthYear: undefined,
-    foundingYear: 1925,
-    nationalityOrOrigin: 'Dánia (Koppenhága)',
+    foundingYear: 2018,
+    nationalityOrOrigin: 'Nemzetközi szimfonikus filmzenei együttes (Szentpétervár)',
     careerHighlights: [
-      '1925-ben Koppenhágában, a Dán Rádió (DR) égisze alatt alapított vezető skandináv szimfonikus zenekar, amely 2009 óta Jean Nouvel futurisztikus DR Koncerthuset termében játszik.',
-      'Olyan legendás karmesterek dolgoztak vele, mint Fritz Busch, Nikolai Malko, Herbert Blomstedt, Rafael Frühbeck de Burgos és Fabio Luisi.',
-      'A klasszikus szimfonikus repertoár mellett élő filmzenei gálakoncertjeivel (köztük Hans Zimmer Interstellar szvitjével és a koppenhágai filmzene-sorozattal) világszerte milliós digitális közönséget szólított meg.',
+      '2018-ban alapított nagyszabású szimfonikus filmzenei együttes, amely a Cinema Medley koncertsorozattal világszerte arénákban és hangversenytermekben szólaltatja meg Hans Zimmer műveit.',
+      'Nagyzenekari apparátusát elektronikus textúrákkal és erőteljes koncertorgona-hangzással ötvözi, kifejezetten modern filmzenei partitúrákra (köztük az Interstellar-szvitre) hangolva.',
     ],
-    wikipediaUrl:
-      'https://en.wikipedia.org/wiki/Danish_National_Symphony_Orchestra',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Interstellar_(soundtrack)',
   },
 
   'richard-mcveigh': {

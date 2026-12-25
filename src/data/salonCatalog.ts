@@ -1349,15 +1349,15 @@ export const PERFORMERS: readonly PerformerProfile[] = [
     ...PERFORMER_BIOGRAPHIES['daniel-barenboim']!,
   },
   {
-    id: 'danish-national-symphony',
-    name: 'Danish National Symphony Orchestra',
+    id: 'imperial-orchestra',
+    name: 'Imperial Orchestra',
     role: 'együttes',
-    activeTradition: 'Koppenhágai DR Koncerthuset szimfonikus és filmzenei koncertműhely',
+    activeTradition: 'Szimfonikus filmzenei koncertműhely (Cinema Medley)',
     artisticProfile:
-      'Az 1925-ben alapított Dán Nemzeti Szimfonikus Zenekar, amely a DR Koncerthuset legendás akusztikájában és koncertorgonájával (Per Salo) világszínvonalú szimfonikus filmzenei előadásokkal hódította meg a közönséget.',
+      'A 2018-ban alapított szimfonikus filmzenei együttes, amely nagyzenekari és orgonás hangzással szólaltatja meg élőben Hans Zimmer Interstellar-szvitjét.',
     laymanProfile:
-      'A koppenhágai Dán Nemzeti Szimfonikus Zenekar, amely élő nagyzenekarral és dörgő koncertorgonával teszi felejthetetlen koncertélménnyé Hans Zimmer Interstellar-szvitjét.',
-    ...PERFORMER_BIOGRAPHIES['danish-national-symphony']!,
+      'Látványos, nagyzenekari filmzenei együttes, amelynek élő Interstellar-koncertje közvetlenül a Szalonban is elindítható teljes szimfonikus erővel.',
+    ...PERFORMER_BIOGRAPHIES['imperial-orchestra']!,
   },
   {
     id: 'richard-mcveigh',

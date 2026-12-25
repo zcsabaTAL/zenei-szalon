@@ -86,9 +86,9 @@ export const PROKOFIEV_ROMEO_JULIET: MusicalWork = {
       interpretationCharacter:
         'Legendás, sebészi pontosságú 1973-as Decca referencia-felvétel (5:08): Lorin Maazel feszesebb tempóval, kristálytiszta clevelandi vonós-artikulációval és tűéles kromatikus-oktatónikus körvonalakkal teszi hallhatóvá a partitúra minden részletét.',
       recommendedFor:
-        'Kihagyhatatlan A/B összevetés Gergiev mellé: figyeld meg, milyen feszesen és átláthatóan ragyog a Cleveland Orchestra fúvóskara és a tenorszaxofon!',
-      embedVerified: true,
-      embedRestricted: false,
+        'Kihagyhatatlan A/B összevetés Gergiev mellé: figyeld meg, milyen feszesen és átláthatóan ragyog a Cleveland Orchestra fúvóskara és a tenorszaxofon! (Kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal hallgatható.)',
+      embedVerified: false,
+      embedRestricted: true,
     },
   ],
   knowledgeNodeIds: [

@@ -50,6 +50,26 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
   ],
   recordings: [
     {
+      id: 'rachmaninoff-op3-2-gilels',
+      performerIds: ['emil-gilels'],
+      performerSummary: 'Emil Gilels (szólózongora, beágyazva hallgatható)',
+      ensembleOrInstrument: 'Szólózongora',
+      recordingYear: 1969,
+      labelOrVenue: 'Archív koncertfelvétel (Emil Gilels)',
+      youtubeVideoId: 'YHmuu2SQ824',
+      totalDurationSec: 248,
+      timingSource: 'curator-calibrated',
+      sectionTimings: [
+        { sectionId: 'rach-op3-2-full', startSec: 0, endSec: 248 },
+      ],
+      interpretationCharacter:
+        'Bronzos, hatalmas hangerejű orosz zongorista-etalon (4:08, beágyazva azonnal lejátszható): Emil Gilels acélos harangbillentéssel, feszült Agitato drámával és rendíthetetlen négysoros csúcsponttal szólaltatja meg a művet.',
+      recommendedFor:
+        'Azonnal indítható a Szalonban, és elképesztő A/B kontrasztot ad Rahmanyinov saját 1919-es játékával és Ashkenazy Decca-lemezével!',
+      embedVerified: true,
+      embedRestricted: false,
+    },
+    {
       id: 'rachmaninoff-op3-2-composer',
       performerIds: ['rachmaninoff-pianist'],
       performerSummary:
@@ -67,9 +87,9 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
       interpretationCharacter:
         'Kivételes dokumentumértékű szerzői előadás (3:46): az 1919-es Ampico tekercs Wayne Stahnke-féle Bösendorfer Imperial (Telarc) rekonstrukciója kristálytiszta modern hangminőségben mutatja meg Rahmanyinov meglepően feszes, drámaian fegyelmezett, csillogóan pontos rubatóját és acélos csúcspont-építését.',
       recommendedFor:
-        'Kihagyhatatlan, mert első kézből, modern zongorahangzáson hallhatod, hogyan képzelte el maga Rahmanyinov a saját leghíresebb művének tempóját és harangjait!',
-      embedVerified: true,
-      embedRestricted: false,
+        'Kihagyhatatlan történelmi kincs: hallgasd meg magát Rahmanyinovot (kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal érhető el)!',
+      embedVerified: false,
+      embedRestricted: true,
     },
     {
       id: 'rachmaninoff-op3-2-ashkenazy',
@@ -87,9 +107,9 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
       interpretationCharacter:
         'Sötét, monumentális orosz romantikus referencia-felvétel (3:50): Vladimir Ashkenazy dús, mélyen zengő pedáltechnikával, sejtelmes Lento visszhangokkal és padlót rengető, katedrálisi erejű sfff reprízzel szólaltatja meg a művet.',
       recommendedFor:
-        'Tökéletes A/B pár a szerzői felvétel mellé: figyeld meg, hogyan teszi Ashkenazy még mélyebbé, visszhangosabbá és romantikusabbá a moszkvai harangok akusztikáját!',
-      embedVerified: true,
-      embedRestricted: false,
+        'Klasszikus Decca referencia-felvétel (kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal érhető el).',
+      embedVerified: false,
+      embedRestricted: true,
     },
   ],
   knowledgeNodeIds: [
