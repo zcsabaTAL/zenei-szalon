@@ -29,7 +29,7 @@ export const LISZT_TOTENTANZ: MusicalWork = {
       order: 1,
       title: 'Totentanz: Introdukció, Dies irae téma, karaktervariációk, fúga-kánon és démoni finálé',
       structuralFunction:
-        'Egytételes, szimfonikus variációs zongoraverseny: ütőhangszeres klaster-nyitány, 13. századi Dies irae parafrázis, fúga- és glissando-variációk, katartikus záróvágtával',
+        'Egytételes, szimfonikus variációs zongoraverseny: ütőhangszeres klaszter-nyitány, 13. századi Dies irae parafrázis, fúga- és glissando-variációk, katartikus záróvágtával',
       keySignature: 'd-moll / dór (kromatikus és tritonusz-feszültségekkel)',
       measureRange: 'S. 126 teljes mű (Andante - Allegro - Presto)',
       musicologicalAnalysis:

@@ -1345,7 +1345,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
         yearOrEra: '1970 / 1995 - 2009',
         label: 'Ethel Thurston és Edward H. Roesner kritikai kiadásai',
         detail:
-          'A modern kritikai összkiadások (Les Éditions de l Oiseau-Lyre: Le Magnus Liber Organi de Notre-Dame de Paris) összevetették az összes fennmaradt kézirat variánsait és szövegalátételét.',
+          'A modern kritikai összkiadások (Les Éditions de l\'Oiseau-Lyre: Le Magnus Liber Organi de Notre-Dame de Paris) összevetették az összes fennmaradt kézirat variánsait és szövegalátételét.',
       },
     ],
     interpretiveCrux:
@@ -1382,7 +1382,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       },
     ],
     interpretiveCrux:
-      'Bár a Cantigas-kódexekben gyönyörű hangszeres miniatúrák tucatjai láthatók (lútok, rebekek, duda, hárfa, ütősök, anafil trombiták), a kottasorok kizárólag az egyszólamú énekdallamot rögzítik. Így a mai előadók (például Jordi Savall, az Apollo s Fire vagy Arany Zoltán) maguk komponálják meg a középkori ibériai-andalúziai stílusú hangszeres kíséretet és az előjátékokat.',
+      'Bár a Cantigas-kódexekben gyönyörű hangszeres miniatúrák tucatjai láthatók (lantok, rebekek, duda, hárfa, ütősök, anafil trombiták), a kottasorok kizárólag az egyszólamú énekdallamot rögzítik. Így a mai előadók (például Jordi Savall, az Apollo\'s Fire vagy Arany Zoltán) maguk komponálják meg a középkori ibériai-andalúziai stílusú hangszeres kíséretet és az előjátékokat.',
     laymanTakeaway:
       'A spanyol király négy gyönyörű képeskönyvben őrizte meg ezeket a dalokat, és még azt is lerajzoltatta hozzájuk, milyen hangszereken játszottak a zenészei! Viszont csak az énekdallamot írták le, ezért a színes hangszeres kíséretet ma minden együttes saját fantáziájával kelti életre.',
     citationIds: ['nunes-le-page-2022', 'brea-lopez-2004'],
@@ -1411,7 +1411,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
         yearOrEra: '1990 - 2000',
         label: 'Daniel Leech-Wilkinson és a liturgikus rekonstrukciók korszaka',
         detail:
-          'Az újabb kutatások tisztázták, hogy a mű nem IV. Károly 1364-es koronázására, hanem Machaut és fivére reimsi Szűz Mária-emlékmiséjére készült, és új megvilágításba helyezték a korabeli francia latin kiejtést és a szólista éneklést.',
+          'Az újabb kutatások tisztázták, hogy a mű nem V. Károly 1364-es koronázására, hanem Machaut és fivére reimsi Szűz Mária-emlékmiséjére készült, és új megvilágításba helyezték a korabeli francia latin kiejtést és a szólista éneklést.',
       },
     ],
     interpretiveCrux:
@@ -1640,7 +1640,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       },
     ],
     interpretiveCrux:
-      'A Totentanz előadástörténetének különlegessége, hogy mind az 1849-es (De profundis-os), mind az 1859-es végleges változat, sőt Liszt saját szólózongora-átirata (S. 525) is fennmaradt. A végleges 1865-ös kiadáson belül is nagy különbség van a kíméletlenül perkusszív, démoni-modernista olvasatok (mint Kocsis Zoltán és Bertrand Chamayou) és a szélesebb, romantikus-szimfonikus hangvétel (mint Denis Matsuev) között.',
+      'A Totentanz előadástörténetének különlegessége, hogy mind az 1849-es (De profundis-os), mind az 1859-es végleges változat, sőt Liszt saját szólózongora-átirata (S. 525) is fennmaradt. A végleges 1865-ös kiadáson belül is nagy különbség van a gótikusan árnyalt, pszichológiailag borzongató olvasatok (mint Bertrand Chamayou 18:00-s frankfurti előadása) és a kirobbanóan feszes, orkánerejű koncertinterpretációk (mint Denis Matsuev és Kocsis Zoltán közös, 14:35-ös előadása) között.',
     laymanTakeaway:
       'Liszt több mint húsz évig érlelte a Haláltáncot az 1838-as pisai freskóélményétől az 1865-ös bemutatóig! Két korábbi, egészen más hangulatú verziót is megírt, mire megszületett a mai, villámcsapásszerűen feszes és démoni végleges változat.',
     citationIds: ['brooks-2003', 'walker-1989'],
@@ -1651,7 +1651,7 @@ export const WORK_SOURCE_CRITICISM: Readonly<
     headline:
       'Schmeller 1847-es szövegkiadása és Orff 1936-os eredeti partitúrája: 20. századi zene, nem a középkori neumák átirata',
     autographAndPrimarySource:
-      'Carl Orff 1935 - 1936 között Münchenben komponálta a Carmina Burana szcenikus kantátát, kizárólag Johann Andreas Schmeller 1847-es nyomtatott szövegkiadására (és Michel Hofmann jogász-klasszikafilológus válogatására) támaszkodva. A végleges partitúrát a mainzi B. Schott s Söhne (Schott Music) kiadó adta ki 1937-ben, közvetlenül a frankfurti ősbemutató évében.',
+      'Carl Orff 1935 - 1936 között Münchenben komponálta a Carmina Burana szcenikus kantátát, kizárólag Johann Andreas Schmeller 1847-es nyomtatott szövegkiadására (és Michel Hofmann jogász-klasszikafilológus válogatására) támaszkodva. A végleges partitúrát a mainzi B. Schott\'s Söhne (Schott Music) kiadó adta ki 1937-ben, közvetlenül a frankfurti ősbemutató évében.',
     editionMilestones: [
       {
         yearOrEra: '1934 - 1936',
