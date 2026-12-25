@@ -8,27 +8,41 @@ import type {
   TimingSource,
 } from '../types/musicology';
 import { ADAM_O_HOLY_NIGHT } from './works/adam-o-holy-night';
+import { ALFONSO_CANTIGAS } from './works/alfonso-cantigas';
 import { BACH_BWV140 } from './works/bach-bwv140';
 import { BACH_BWV243 } from './works/bach-bwv243';
 import { BACH_BWV248 } from './works/bach-bwv248';
 import { BACH_BWV582 } from './works/bach-bwv582';
 import { BACH_BWV988 } from './works/bach-bwv988';
+import { BAKFARK_FANTASIA } from './works/bakfark-fantasia';
 import { BARTOK_SZ106 } from './works/bartok-sz106';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
+import { CARMINA_BURANA_MEDIEVAL } from './works/carmina-burana-medieval';
 import { CORELLI_OP6_8 } from './works/corelli-op6-8';
+import { DANSE_MACABRE_MEDIEVAL } from './works/danse-macabre-medieval';
 import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
+import { GRECO_ROMAN_SEIKILOS_MESOMEDES } from './works/greco-roman-seikilos-mesomedes';
 import { GRUBER_SILENT_NIGHT } from './works/gruber-silent-night';
 import { HANDEL_MESSIAH } from './works/handel-messiah';
 import { HANDEL_MESSIAH_PART1 } from './works/handel-messiah-part1';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
+import { HILDEGARD_O_IGNIS } from './works/hildegard-o-ignis';
+import { HURRIAN_HYMN_H6 } from './works/hurrian-hymn-h6';
+import { JOSQUIN_AVE_MARIA } from './works/josquin-ave-maria';
 import { KODALY_GALANTA } from './works/kodaly-galanta';
 import { KODALY_HARY_JANOS } from './works/kodaly-hary-janos';
 import { LEONTOVYCH_CAROL } from './works/leontovych-carol';
 import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
+import { LISZT_TOTENTANZ } from './works/liszt-totentanz';
+import { MACHAUT_MESSE_NOSTRE_DAME } from './works/machaut-messe-nostre-dame';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
+import { MONTEVERDI_ORFEO } from './works/monteverdi-orfeo';
 import { MOZART_AVE_VERUM } from './works/mozart-ave-verum';
 import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
+import { ORFF_CARMINA_BURANA } from './works/orff-carmina-burana';
+import { PALESTRINA_MISSA_PAPAE_MARCELLI } from './works/palestrina-missa-papae-marcelli';
+import { PEROTIN_VIDERUNT_OMNES } from './works/perotin-viderunt-omnes';
 import { PROKOFIEV_ROMEO_JULIET } from './works/prokofiev-romeo-juliet';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
 import { RACHMANINOFF_OP3_2 } from './works/rachmaninoff-op3-2';
@@ -49,6 +63,9 @@ import {
 } from './composerBiographies';
 
 export const ERA_LABELS: Readonly<Record<EraId, string>> = {
+  okor: 'Ókor (Kr. e. 1400 - Kr. u. 500)',
+  kozepkor: 'Középkor (500 - 1400)',
+  reneszansz: 'Reneszánsz (1400 - 1600)',
   barokk: 'Barokk',
   klasszika: 'Bécsi klasszika',
   romantika: 'Romantika',
@@ -56,6 +73,8 @@ export const ERA_LABELS: Readonly<Record<EraId, string>> = {
 };
 
 export const GENRE_LABELS: Readonly<Record<GenreId, string>> = {
+  'okori-himnusz': 'Ókori himnusz / rekonstrukció',
+  'regizene-hangszeres': 'Régi hangszeres / udvari zene',
   'billentyus-variacio': 'Billentyűs variáció és fúga',
   szimfonia: 'Szimfónia',
   zongoraszonata: 'Zongoraszonáta',
@@ -596,6 +615,240 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Többszólamú, nagyzenekari telt hangzású zongoraletét',
     ],
     ...COMPOSER_BIOGRAPHIES.rachmaninoff!,
+  },
+  {
+    id: 'hurrian-scribe',
+    fullName: 'Ammurapi és az ugariti hurrita kottajegyzők',
+    shortName: 'Ugariti hurrita írnok',
+    birthYear: -1400,
+    deathYear: -1400,
+    era: 'okor',
+    portraitSummary:
+      'A Kr. e. 1400 körüli ugariti (ma Rász Samra, Szíria) királyi palota írnok- és zenészműhelye, amely az emberiség legkorábbi fennmaradt, babilóniai ékírásos hangköznevekkel és diatonikus hangolási utasításokkal ellátott himnuszát (h.6) ránk hagyta (Jay Rahn, 2022).',
+    laymanSummary:
+      'Háromezer-négyszáz éve egy ókori közel-keleti agyagtáblába vésték az emberiség legelső lejegyzett dalát, a Nikkal istennőhöz szóló hurrita himnuszt: ez az első kézzelfogható hangzó üzenet az ősi mezopotámiai hangolásról!',
+    stylisticHallmarks: [
+      'Babilóniai ékírásos hangköz- és húrnevek (sammû / líra hangolás)',
+      'Hétfokú diatonikus hangkészlet kvint-kvart ciklusra építve',
+      'Kultikus közel-keleti himnuszszöveg és korai hangszeres kíséret',
+    ],
+    ...COMPOSER_BIOGRAPHIES['hurrian-scribe']!,
+  },
+  {
+    id: 'mesomedes',
+    fullName: 'Krétai Meszomédész és Szeikilosz (római császárkor)',
+    shortName: 'Meszomédész / Szeikilosz',
+    birthYear: 130,
+    deathYear: 130,
+    era: 'okor',
+    portraitSummary:
+      'Hadrianus császár udvari kitharódosza és a kis-ázsiai Tralleiszből ismert Szeikilosz síroszlopa együtt őrzik az antik görög-római világ legépebben fennmaradt, vokális betűkottával és ritmusjelekkel ellátott dallamait (Aleksey Nikolsky, 2016; Jorge Bergua Cavero, 2013).',
+    laymanSummary:
+      'Az ókori Római Birodalom görög zenei kultúrájának két legbecsesebb hangzó emléke: Szeikilosz kőbe vésett, „ragadd meg a napot” életigenlő dala és Hadrianus császár kedvenc udvari zenészének, Meszomédésznek a Múzsához írt himnusza.',
+    stylisticHallmarks: [
+      'Antik görög vokális betűkotta (magasság- és ritmusjelekkel)',
+      'Modális dallamvezetés (jón és hipolíd színezetek) és kitharakíséret',
+      'Római császárkori lírai költészet és aquincumi hydraulis-kontextus',
+    ],
+    ...COMPOSER_BIOGRAPHIES.mesomedes!,
+  },
+  {
+    id: 'hildegard',
+    fullName: 'Bingeni Szent Hildegárd',
+    shortName: 'Szent Hildegárd',
+    birthYear: 1098,
+    deathYear: 1179,
+    era: 'kozepkor',
+    portraitSummary:
+      'A 12. századi Rajna-vidék látnok apátnője, polihisztora és a nyugati zenetörténet első név szerint széles körben ismert női zeneszerzője, akinek Symphonia-gyűjteménye szárnyaló, több mint két oktávot bejáró egyszólamú dallamíveivel újította meg a liturgikus éneket (Nathaniel M. Campbell, 2013).',
+    laymanSummary:
+      'Rendkívüli középkori apátnő, természettudós és zeneszerző, aki közel kilencszáz éve olyan lebegő, égbe szárnyaló női énekeket írt, amelyek ma is meditatív, hipnotikus erővel ragadnak magukkal.',
+    stylisticHallmarks: [
+      'Tág hangterjedelmű, kvint- és oktávugrásokkal szárnyaló monofónia',
+      'Saját költői látomásokra épülő liturgikus szekvenciák és antifónák',
+      'Kifejező melizmák és természetes, lélegző szöveg-dallam egység',
+    ],
+    ...COMPOSER_BIOGRAPHIES.hildegard!,
+  },
+  {
+    id: 'perotin',
+    fullName: 'Pérotin (Perotinus Magnus)',
+    shortName: 'Pérotin',
+    birthYear: 1160,
+    deathYear: 1230,
+    era: 'kozepkor',
+    portraitSummary:
+      'A párizsi Notre-Dame iskola legnagyobb mestere, aki Léonin kétszólamú organum-hagyományát monumentális három- és négyszólamú (organum quadruplum) katedrális-polifóniává és ritmikus móduszokba szervezett többszólamúsággá tágította (David Poirier-Quinot, 2025; Valérie Nunes-Le Page és Frédéric Billiet, 2022).',
+    laymanSummary:
+      'A párizsi Notre-Dame építésének idején élt zenei látnok, aki a nyolcszáz évvel ezelőtti templomi visszhangot kihasználva először szólaltatott meg egyszerre négy önálló énekszólamot a nyugati zenetörténetben!',
+    stylisticHallmarks: [
+      'Organum triplum és quadruplum: katedrális-léptékű négyszólamú polifónia',
+      'Óriási, kitartott gregorián tenor-pillérek felett pergő ritmikus móduszok',
+      'Tudatos építészeti-akusztikai térkezelés a gótikus Notre-Dame szentélyében',
+    ],
+    ...COMPOSER_BIOGRAPHIES.perotin!,
+  },
+  {
+    id: 'alfonso-x',
+    fullName: 'X. (Bölcs) Alfonz kasztíliai király és udvari műhelye',
+    shortName: 'X. Alfonz',
+    birthYear: 1221,
+    deathYear: 1284,
+    era: 'kozepkor',
+    portraitSummary:
+      'Kasztília és León uralkodója, aki toledói és sevillai udvarában keresztény, mór és zsidó tudósok és zenészek együttműködésével (convivencia) létrehozta a 420 galíciai-portugál éneket tartalmazó Cantigas de Santa Maria kódexet (Mercedes Brea López, 2004).',
+    laymanSummary:
+      'A „Bölcs” melléknévvel tisztelt spanyol király, akinek udvarában több mint négyszáz lendületes, táncos Mária-ének született: a kéziratok színes rajzai ma is megmutatják, milyen sokféle középkori hangszeren zenéltek együtt.',
+    stylisticHallmarks: [
+      'Virelai és andalúz zajal refrénes (estribillo - mudanza - vuelta) forma',
+      'Menzurális ritmuskottázás és élénk táncos hármas lüktetés',
+      'Multikulturális (keresztény, arab-andalúz, szefárd) udvari hangszervilág',
+    ],
+    ...COMPOSER_BIOGRAPHIES['alfonso-x']!,
+  },
+  {
+    id: 'machaut',
+    fullName: 'Guillaume de Machaut',
+    shortName: 'Machaut',
+    birthYear: 1300,
+    deathYear: 1377,
+    era: 'kozepkor',
+    portraitSummary:
+      'A 14. századi francia Ars nova legnagyobb költője és zeneszerzője, a reimsi katedrális kanonokja, aki a Messe de Nostre Dame megalkotásával a zenetörténet első ismert, egységes kéz által végigkomponált polifonikus miseciklusát hozta létre (Christina Linklater, 2000).',
+    laymanSummary:
+      'A késő középkor legnagyobb francia mestere, aki először írt meg egy teljes négyszólamú misét egységes műalkotásként: sűrű, csillogó harmóniái és okos ritmikai szerkezetei egy igazi gótikus üvegablakra emlékeztetnek.',
+    stylisticHallmarks: [
+      'Ars nova izoritmika: külön ismétlődő ritmus- (talea) és dallamminták (color)',
+      'Hocket (szaggatott szólamváltás) és jellegzetes dupla vezetőhangos Machaut-zárlat',
+      'A teljes miseordinárium egységes, négyszólamú polifonikus megkomponálása',
+    ],
+    ...COMPOSER_BIOGRAPHIES.machaut!,
+  },
+  {
+    id: 'codex-buranus',
+    fullName: 'A Codex Buranus vágánsköltői (Goliardok)',
+    shortName: 'Codex Buranus',
+    birthYear: 1230,
+    deathYear: 1230,
+    era: 'kozepkor',
+    portraitSummary:
+      'A bajorországi Benediktbeuern kolostorából fennmaradt 13. századi kézirat (Codex Buranus) névtelen vándordiákjai és klerikus költői, akik szatirikus, szerelmi, tavaszi és kocsmadalokban örökítették meg a középkori egyetemi és udvari élet nyers vitalitását (Tuomas M. S. Lehtonen, 1996).',
+    laymanSummary:
+      'A 13. század lázadó, szellemes vándordiákjai, akik latinul és ófelnémetül írtak dalokat a szeszélyes szerencséről, a szerelemről és a kocsmai mulatságokról: verseikből nőtt ki hétszáz évvel később Carl Orff híres Carmina Buranája is!',
+    stylisticHallmarks: [
+      'Vonalrendszer nélküli neumák (adiasztematikus kottázás) és konkordanciás dallam-rekonstrukció',
+      'Goliard szatíra, tavaszi táncdalok és kocsmai refrének',
+      'Kétnyelvű (latin és középfelnémet) ritmikus-rímes középkori költészet',
+    ],
+    ...COMPOSER_BIOGRAPHIES['codex-buranus']!,
+  },
+  {
+    id: 'llibre-vermell',
+    fullName: 'A montserrati Llibre Vermell szerzetesei',
+    shortName: 'Llibre Vermell',
+    birthYear: 1399,
+    deathYear: 1399,
+    era: 'kozepkor',
+    portraitSummary:
+      'A katalóniai Montserrat bencés kolostorának 1399 körüli „Vörös Könyve” (Llibre Vermell de Montserrat), amely a zarándokok éjszakai virrasztásához és körtáncaihoz jegyzett le tíz éneket, köztük a legkorábbi fennmaradt kottázott haláltáncot, az Ad mortem festinamus virelai-t (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021).',
+    laymanSummary:
+      'A katalán hegyek közötti montserrati kolostor szerzetesei 1399 körül gyűjtötték össze a zarándokok közös énekeit és körtáncait, benne a legelső fennmaradt kottázott középkori haláltánccal (Danse Macabre)!',
+    stylisticHallmarks: [
+      'Zarándok-körtánc (ball rodó) és közösségi refrénes virelai-szerkezet',
+      'A legkorábbi kottázott középkori haláltánc (Ad mortem festinamus)',
+      'Katalán-ibériai késő középkori menzurális dallamvezetés és ütős kíséret',
+    ],
+    ...COMPOSER_BIOGRAPHIES['llibre-vermell']!,
+  },
+  {
+    id: 'josquin',
+    fullName: 'Josquin des Prez',
+    shortName: 'Josquin des Prez',
+    birthYear: 1450,
+    deathYear: 1521,
+    era: 'reneszansz',
+    portraitSummary:
+      'A franko-flamand reneszánsz polifónia legnagyobb újítója, akit Luther Márton a „hangok urának” nevezett: az Ave Maria ... virgo serena motettában a szisztematikus átható imitációt, a szólam-párok párbeszédét és az érthető szövegdeklarációt tökélyre vitte (Roger Wibberley, 1996).',
+    laymanSummary:
+      'A reneszánsz kóruszene egyik legelső valódi világsztárja: nála a négy énekszólam úgy adogatja egymásnak a dallamot, mint egy kristálytiszta, kiegyensúlyozott beszélgetés, amelyből később maga a barokk fúga is megszületett.',
+    stylisticHallmarks: [
+      'Átható imitáció (pervasive imitation) minden szólamban egyenrangúan',
+      'Kétszólamú párbeszédek (duettek) és tiszta homofon csúcspontok kontrasztja',
+      'Szövegkifejező retorika és kifinomult musica ficta zárlatok',
+    ],
+    ...COMPOSER_BIOGRAPHIES.josquin!,
+  },
+  {
+    id: 'palestrina',
+    fullName: 'Giovanni Pierluigi da Palestrina',
+    shortName: 'Palestrina',
+    birthYear: 1525,
+    deathYear: 1594,
+    era: 'reneszansz',
+    portraitSummary:
+      'A római késő reneszánsz vokális polifónia klasszikus arányteremtője, akinek hatszólamú Missa Papae Marcelli miséje a trienti zsinat szövegérthetőségi eszményét az éteri, lebegő ellenpont tökéletes egyensúlyával egyesítette, évszázadokra kijelölve az ellenpont-oktatás (Fux: Gradus ad Parnassum) etalonját (Abigail Pahl, 2025).',
+    laymanSummary:
+      'Az olasz reneszánsz kóruszene aranykorának mestere: Marcellus pápa miséjében hat énekszólam fonódik össze olyan selymes, súlytalan nyugalommal, hogy minden latin szó tisztán érthető marad a hatalmas templomtérben is.',
+    stylisticHallmarks: [
+      'Tökéletesen kiegyensúlyozott, fokozatosan lépkedő dallamívek és előkészített disszonanciák',
+      'Hatszólamú kórusarchitektúra kristálytiszta szövegérthetőséggel (trienti eszmény)',
+      'A klasszikus ellenpont-elmélet (stilus antiquus) örök mintaképe',
+    ],
+    ...COMPOSER_BIOGRAPHIES.palestrina!,
+  },
+  {
+    id: 'bakfark',
+    fullName: 'Bakfark Bálint',
+    shortName: 'Bakfark Bálint',
+    birthYear: 1507,
+    deathYear: 1576,
+    era: 'reneszansz',
+    portraitSummary:
+      'A brassói születésű erdélyi magyar lantvirtuóz és zeneszerző, aki a budai, a krakkói, a bécsi és a padovai udvarok ünnepelt mestereként a magyar zenetörténet első összeurópai hatású életművét alkotta meg, a vokális reneszánsz motetta szigorú négyszólamú polifóniáját egyetlen lantra ültetve át (Ryszard J. Wieczorek, 2023).',
+    laymanSummary:
+      'A magyar zenetörténet első valódi európai szupersztárja: a 16. században úgy játszott a lanton, hogy egyetlen hangszeren négy egymást kergető dallamot is képes volt egyszerre megszólaltatni, egész Európa királyi udvarait lenyűgözve!',
+    stylisticHallmarks: [
+      'Szigorú, teljes értékű négyszólamú hangszeres polifónia egyetlen reneszánsz lanton',
+      'Imitatív ricercare-fantáziák (Lyoni és Krakkói lantkönyv, 1553 és 1565)',
+      'Virtuóz díszítő futamok (diminúciók) és vokális motetta-intabulációk',
+    ],
+    ...COMPOSER_BIOGRAPHIES.bakfark!,
+  },
+  {
+    id: 'monteverdi',
+    fullName: 'Claudio Monteverdi',
+    shortName: 'Monteverdi',
+    birthYear: 1567,
+    deathYear: 1643,
+    era: 'reneszansz',
+    portraitSummary:
+      'A reneszánsz és a korai barokk sorsfordító átmenetének géniusza, a seconda pratica teoretikusa és megvalósítója, akinek 1607-es mantovai L\'Orfeo című „favola in musica” alkotása a zenetörténet első ma is élő, nagyformájú operaremekműve (Kristen Duerhammer, 2011).',
+    laymanSummary:
+      'Az ember, aki feltalálta a modern operaszínházat! 1607-es Orfeuszában merészen félretette a régi, szigorú szabályokat, hogy a zene minden egyes hangja a szereplők örömét, fájdalmát és drámáját szolgálja.',
+    stylisticHallmarks: [
+      'Seconda pratica: a szöveg és az emberi érzelem elsőbbsége a régi ellenponttal szemben',
+      'Színes, drámai szereplőkhöz rendelt hangszerelés és nyitó rézfúvós Toccata',
+      'Beszédszerű recitativo (stile rappresentativo) és merész kromatikus sóhajok',
+    ],
+    ...COMPOSER_BIOGRAPHIES.monteverdi!,
+  },
+  {
+    id: 'carl-orff',
+    fullName: 'Carl Orff',
+    shortName: 'Carl Orff',
+    birthYear: 1895,
+    deathYear: 1982,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi német zenés színház és zenepedagógia (Orff-Schulwerk) meghatározó, történetileg összetett alakja, akinek 1936-os Carmina Burana című szcenikus kantátája a 13. századi Codex Buranus vágánsverseit elemi ritmikai ostinatókkal, hatalmas ütőhangszer-apparátussal és kirobbanó kórusblokkokkal keltette új életre (Alexandra Kertz-Welzel, 2023).',
+    laymanSummary:
+      'A világhírű, földrengető „O Fortuna” nyitókórus szerzője: egy hétszáz éves bajor kolostori verseskötetet fogott, és elsöprő erejű dobokkal, zongorákkal és óriási kórussal a 20. század egyik legismertebb koncertművévé varázsolta.',
+    stylisticHallmarks: [
+      'Elemi, mániákusan ismétlődő ritmikai ostinatók és statikus harmóniatömbök',
+      'Monumentális kórusdeklaráció két zongorával és gazdag ütőhangszer-parkkal',
+      'Középkori goliard szövegek 20. századi szcenikus-rituális újjáteremtése',
+    ],
+    ...COMPOSER_BIOGRAPHIES['carl-orff']!,
   },
 ];
 
@@ -1392,6 +1645,336 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Világhírű zongoraművész és karmester, akinek tiszta, mélyen zengő Rahmanyinov-felvétele tökéletes modern párja a zeneszerző saját 1919-es játékának.',
     ...PERFORMER_BIOGRAPHIES['vladimir-ashkenazy']!,
   },
+  {
+    id: 'michael-levy',
+    name: 'Michael Levy',
+    role: 'régizenei előadó',
+    activeTradition: 'Ókori közel-keleti és görög-római líra-rekonstrukció',
+    artisticProfile:
+      'Angol régizenei előadó és zeneszerző, aki hitelesen rekonstruált ókori mezopotámiai, héber és görög lírákon kelti életre a hurrita himnuszt (h.6) és a császárkori antik dallamokat.',
+    laymanProfile:
+      'Az ókori lírák elhivatott mestere, akinek keze alatt több ezer éves kő- és agyagtáblák kottái szólalnak meg élő, meghitt húrhangon.',
+    ...PERFORMER_BIOGRAPHIES['michael-levy']!,
+  },
+  {
+    id: 'richard-dumbrill',
+    name: 'Richard Dumbrill',
+    role: 'régizenei előadó',
+    activeTradition: 'Archeomuzikológia és ókori mezopotámiai zeneelmélet (ICONÉA)',
+    artisticProfile:
+      'Brit archeomuzikológus és az ICONÉA kutatócsoport vezetője, aki a babilóniai és ugariti ékírásos zeneelméleti táblák (köztük a hurrita h.6 himnusz) tudományos olvasatát és hangszeres megszólaltatását kutatja.',
+    laymanProfile:
+      'Zenei régész, aki évtizedek óta fejti meg az ókori babilóniai és hurrita agyagtáblák kottajeleit, hogy tudományos alapokon hallhassuk az emberiség legrégebbi dalát.',
+    ...PERFORMER_BIOGRAPHIES['richard-dumbrill']!,
+  },
+  {
+    id: 'peter-pringle',
+    name: 'Peter Pringle',
+    role: 'régizenei előadó',
+    activeTradition: 'Ókori közel-keleti és mediterrán húros hangszerek historikus rekonstrukciója',
+    artisticProfile:
+      'Kanadai régizenei előadó és hangszerkutató, aki sumér-mezopotámiai és ókori közel-keleti húros hangszereken szólaltatja meg rendkívüli költői érzékenységgel a legkorábbi írott himnuszokat.',
+    laymanProfile:
+      'Ritka ősi hangszerek megszállott kutatója és előadója, aki időutazásszerű, álomszerű hangzással varázsolja eléd a háromezer-négyszáz éves hurrita dallamot.',
+    ...PERFORMER_BIOGRAPHIES['peter-pringle']!,
+  },
+  {
+    id: 'seikilo-ensemble',
+    name: 'Seikilo Ancient World Music',
+    role: 'együttes',
+    activeTradition: 'Görög archeomuzikológiai hangszerműhely (Luthieros / Theszaloniki)',
+    artisticProfile:
+      'Görög régizenei műhely és hangszerkészítő közösség, amely hitelesen rekonstruált ókori kitharákon, barbitonon, auloszon és lírákon szólaltatja meg Szeikilosz és Meszomédész fennmaradt darabjait.',
+    laymanProfile:
+      'Görög zenészek és hangszerkészítők csapata, akik pontosan olyan ókori lírákon és kitharákon játsszák Szeikilosz dalát, amilyeneket az ókori Rómában és Görögországban használtak.',
+    ...PERFORMER_BIOGRAPHIES['seikilo-ensemble']!,
+  },
+  {
+    id: 'farya-faraji',
+    name: 'Farya Faraji',
+    role: 'régizenei előadó',
+    activeTradition: 'Antik mediterrán, római és közel-keleti modális rekonstrukció',
+    artisticProfile:
+      'Iráni-kanadai zeneszerző és historikus vokális-hangszeres előadó, aki a római császárkori görög prozódiát, a korabeli kiejtést és a kitharakíséretet egyesíti élő, drámai megszólalásban.',
+    laymanProfile:
+      'Szenvedélyes előadó és kutató, aki korhű ógörög kiejtéssel és erőteljes hangulatfestéssel kelti életre az ókori Római Birodalom himnuszait.',
+    ...PERFORMER_BIOGRAPHIES['farya-faraji']!,
+  },
+  {
+    id: 'harpa-dei',
+    name: 'Harpa Dei',
+    role: 'együttes',
+    activeTradition: 'Szakrális monofónia és középkori liturgikus kóruséneklés',
+    artisticProfile:
+      'Négy testvérből álló szakrális énekegyüttes, amely a középkori egyszólamú és korai polifonikus egyházi repertoárt tiszta intonációval, nyugodt légzéssel és templomi akusztikával szólaltatja meg.',
+    laymanProfile:
+      'Négy testvér kristálytiszta énekegyüttese, akik időtlen, békés templomi hangzással keltik életre Bingeni Szent Hildegárd kilencszáz éves dallamait.',
+    ...PERFORMER_BIOGRAPHIES['harpa-dei']!,
+  },
+  {
+    id: 'gregorian-chant-academy',
+    name: 'Gregorian Chant Academy',
+    role: 'együttes',
+    activeTradition: 'Solesmes-hagyományú gregorián és középkori neumakutatás',
+    artisticProfile:
+      'A középkori liturgikus egyszólamúság és neuma-írás hiteles artikulációját ápoló nemzetközi műhely, amely nagy figyelemmel kezeli a latin szöveg prozódiáját és a modális nyugalmat.',
+    laymanProfile:
+      'A középkori egyházi ének elkötelezett műhelye, amely pontos kottakövetéssel és nyugodt, tiszta énekhanggal vezet be Hildegárd misztikus világába.',
+    ...PERFORMER_BIOGRAPHIES['gregorian-chant-academy']!,
+  },
+  {
+    id: 'david-munrow',
+    name: 'David Munrow',
+    role: 'régizenei előadó',
+    activeTradition: 'Brit régizenei reneszánsz (Early Music Consort of London)',
+    artisticProfile:
+      'A 20. századi régizenei mozgalom legendás brit úttörője és az Early Music Consort of London alapítója, akinek 1976-os Notre-Dame felvétele mérföldkő Pérotin ritmikus móduszainak és organum-polifóniájának élő megszólaltatásában.',
+    laymanProfile:
+      'A régizene egyik legnagyobb brit úttörője: villanyozó ritmusérzékével és tiszta énekeseivel még a nyolcszáz éves párizsi katedráliszenét is lélegzetelállítóan frissé varázsolja!',
+    ...PERFORMER_BIOGRAPHIES['david-munrow']!,
+  },
+  {
+    id: 'notre-dame-score-ensemble',
+    name: 'Notre-Dame Polyphony Ensemble',
+    role: 'együttes',
+    activeTradition: 'Középkori Notre-Dame organum kottakövető előadói hagyomány',
+    artisticProfile:
+      'Középkori vokális műhely, amely Pérotin négyszólamú Viderunt omnes organumát a négy független szólam átlátható, kottakövető polifonikus egyensúlyával és tiszta gótikus akusztikával mutatja be.',
+    laymanProfile:
+      'Átlátható, kottakövető régizenei előadás, amelyben szinte szemmel is láthatod, hogyan tekereg három fürge felső szólam a hatalmas, kitartott mély alap fölött.',
+    ...PERFORMER_BIOGRAPHIES['notre-dame-score-ensemble']!,
+  },
+  {
+    id: 'apollos-fire',
+    name: "Apollo's Fire (Cleveland Baroque Orchestra)",
+    role: 'együttes',
+    activeTradition: 'Amerikai historikus régizenei és mediterrán udvari iskola',
+    artisticProfile:
+      'Jeannette Sorrell által 1992-ben alapított Grammy-díjas korhű hangszeres együttes, amely a Cantigas de Santa Maria ibériai-mediterrán világát színházi lendülettel, gazdag ütőhangszer- és szólóének-színekkel kelti életre.',
+    laymanProfile:
+      'Grammy-díjas, elképesztő energiájú amerikai régizenei együttes, amely valóságos középkori királyi ünnepet varázsol a színpadra a spanyol Cantigas dalaiból.',
+    ...PERFORMER_BIOGRAPHIES['apollos-fire']!,
+  },
+  {
+    id: 'arany-zoltan',
+    name: 'Arany Zoltán',
+    role: 'régizenei előadó',
+    activeTradition: 'Magyar középkori trubadúr- és historikus hangszeres iskola',
+    artisticProfile:
+      'Magyar régizenei előadó és hangszeres művész, aki korhű pengetős, fúvós és ütős hangszerekkel, közvetlen trubadúr-hitelességgel szólaltatja meg a középkori európai és magyar vonatkozású világi dallamkincset.',
+    laymanProfile:
+      'Népszerű magyar régizenei előadó, aki karakteres hangjával és régi hangszereivel olyan közel hozza a középkori trubadúrok világát, mintha csak egy régi vár udvarán hallgatnád.',
+    ...PERFORMER_BIOGRAPHIES['arany-zoltan']!,
+  },
+  {
+    id: 'dominique-vellard',
+    name: 'Dominique Vellard',
+    role: 'régizenei előadó',
+    activeTradition: 'Francia középkori vokális műhely (Ensemble Gilles Binchois)',
+    artisticProfile:
+      'Francia tenor, zenetudós és az Ensemble Gilles Binchois alapítója, aki a 14. századi Ars nova és Guillaume de Machaut polifóniájának letisztult, forráshű, tiszta kvart-kvint intonációjú tolmácsolója.',
+    laymanProfile:
+      'A középkori francia énekzene elismert mestere, akinek vezetése alatt Machaut miséjének sűrű, csillogó négy szólama kristálytisztán, felesleges túlzások nélkül ragyog fel.',
+    ...PERFORMER_BIOGRAPHIES['dominique-vellard']!,
+  },
+  {
+    id: 'ensemble-organum',
+    name: 'Ensemble Organum (Marcel Pérès)',
+    role: 'együttes',
+    activeTradition: 'Francia archeomuzikológiai és mediterrán-liturgikus vokális kutatás',
+    artisticProfile:
+      'Marcel Pérès által 1982-ben alapított úttörő együttes, amely a középkori latin liturgikus polifóniát és Machaut miséjét mély, rezonáns hangképzéssel, élő mediterrán-bizánci díszítőhagyományokkal és hiteles templomi akusztikával közelíti meg.',
+    laymanProfile:
+      'Bátor, összetéveszthetetlen hangzású francia együttes: mély, zengő férfihangjaikkal úgy szólaltatják meg Machaut 14. századi miséjét, mintha a reimsi katedrális kőfalai közé csöppentél volna!',
+    ...PERFORMER_BIOGRAPHIES['ensemble-organum']!,
+  },
+  {
+    id: 'ensemble-micrologus',
+    name: 'Ensemble Micrologus',
+    role: 'együttes',
+    activeTradition: 'Olasz középkori régizenei és vágánszenei kutatóműhely',
+    artisticProfile:
+      'Az olaszországi Assisiben 1984-ben alapított vezető középkori együttes, amely a Codex Buranus (középkori Carmina Burana) vágánsdalait hiteles ikonográfiai hangszer-rekonstrukciókkal, vitalitással és filológiai pontossággal kelti életre.',
+    laymanProfile:
+      'Olasz középkor-specialisták, akik nyers humorral, táncos dobbal és régi vonósokkal mutatják meg, hogyan mulattak és énekeltek valójában a 13. századi vándordiákok.',
+    ...PERFORMER_BIOGRAPHIES['ensemble-micrologus']!,
+  },
+  {
+    id: 'eric-boulanger-consort',
+    name: 'Goliard Medieval Consort',
+    role: 'együttes',
+    activeTradition: 'Középkori egyetemi és vágánsdal-rekonstrukciós műhely',
+    artisticProfile:
+      'Historikus hangszerekkel dolgozó régizenei formáció, amely a 13. századi latin és középfelnémet vágánsköltészet (Codex Buranus) dallamait közvetlen, közösségi kocsmai és udvari karakterrel szólaltatja meg.',
+    laymanProfile:
+      'Lendületes, vidám középkori együttes, amelynek előadásában azonnal érzed a Carmina Burana eredeti, hétszáz éves életörömét és táncrendjét.',
+    ...PERFORMER_BIOGRAPHIES['eric-boulanger-consort']!,
+  },
+  {
+    id: 'jordi-savall',
+    name: 'Jordi Savall',
+    role: 'régizenei előadó',
+    activeTradition: 'Katalán-mediterrán historikus iskola (Hespèrion XXI / La Capella Reial)',
+    artisticProfile:
+      'Világhírű katalán viola da gamba művész, karmester és kutató, aki a Hespèrion XXI és a La Capella Reial de Catalunya élén a montserrati Llibre Vermell és a mediterrán régizene egyik legmeghatározóbb modern etalonját teremtette meg.',
+    laymanProfile:
+      'A régizene egyik legnagyobb élő legendája: katalán származása miatt szinte hazai terepen, megrendítő erővel és ragyogó hangszínekkel szólaltatja meg Montserrat középkori haláltáncát.',
+    ...PERFORMER_BIOGRAPHIES['jordi-savall']!,
+  },
+  {
+    id: 'montserrat-pilgrim-ensemble',
+    name: 'Montserrat Pilgrim Consort',
+    role: 'együttes',
+    activeTradition: 'Ibériai-katalán középkori zarándokzene és körtánc-rekonstrukció',
+    artisticProfile:
+      'A montserrati Llibre Vermell zarándokénekeinek közösségi körtánc-jellegét (ball rodó), ütőhangszeres lüktetését és tiszta vokális refrénjeit középpontba állító régizenei előadói műhely.',
+    laymanProfile:
+      'Közvetlen, ritmusos középkori előadás, amelyben szinte látod magad előtt a hegyi kolostor udvarán körtáncot járó 14. századi zarándokokat.',
+    ...PERFORMER_BIOGRAPHIES['montserrat-pilgrim-ensemble']!,
+  },
+  {
+    id: 'stile-antico',
+    name: 'Stile Antico',
+    role: 'együttes',
+    activeTradition: 'Brit karmester nélküli reneszánsz a cappella kamarakórus',
+    artisticProfile:
+      'Tizenkét énekesből álló, karmester nélkül működő, többszörösen Grammy-jelölt brit együttes, amely Josquin des Prez és a reneszánsz polifónia kamarazenei párbeszédét rendkívüli rugalmassággal és tiszta hangzással tolmácsolja.',
+    laymanProfile:
+      'Karmester nélkül, egymás szemét és lélegzetét figyelve éneklő brit sztáregyüttes: Josquin motettáját olyan selymes, hibátlan harmóniában hallod tőlük, mintha egyetlen hangszer zengene.',
+    ...PERFORMER_BIOGRAPHIES['stile-antico']!,
+  },
+  {
+    id: 'tallis-scholars',
+    name: 'The Tallis Scholars (Peter Phillips)',
+    role: 'együttes',
+    activeTradition: 'Brit reneszánsz egyházzenei a cappella iskola',
+    artisticProfile:
+      'Peter Phillips által 1973-ban alapított világhírű brit énekegyüttes, amely négy évtizede a reneszánsz szakrális polifónia (különösen Palestrina Missa Papae Marcelli miséje) kristálytiszta, vibratómentes intonációjának etalonja.',
+    laymanProfile:
+      'A reneszánsz kóruszene egyik leghíresebb együttese: üvegtiszta, lebegő hangzásukon azonnal megérted, miért tartották Palestrina zenéjét évszázadokon át az égi tökéletesség mintájának.',
+    ...PERFORMER_BIOGRAPHIES['tallis-scholars']!,
+  },
+  {
+    id: 'dresdner-kammerchor',
+    name: 'Dresdner Kammerchor (Hans-Christoph Rademann)',
+    role: 'együttes',
+    activeTradition: 'Német historikus kamarakórus-hagyomány (Drezda)',
+    artisticProfile:
+      'Hans-Christoph Rademann által 1985-ben alapított német élvonalbeli kamarakórus, amely Palestrina hatszólamú polifóniáját meleg, telt kontinentális kórus-hangzással és plasztikus szövegformálással adja elő.',
+    laymanProfile:
+      'Világszínvonalú német kamarakórus, amely a brit hangzásnál melegebb, sűrűbb templomi ragyogással kelti életre Palestrina remekművét.',
+    ...PERFORMER_BIOGRAPHIES['dresdner-kammerchor']!,
+  },
+  {
+    id: 'benko-daniel',
+    name: 'Benkő Dániel',
+    role: 'lantművész',
+    activeTradition: 'Magyar reneszánsz lantiskola és Bakfark-összkiadás (Hungaroton)',
+    artisticProfile:
+      'Magyar lantművész és zenetudós, a Bakfark Consort alapítója, aki a Hungaroton történelmi Bakfark-összkiadásával (1970-es és 1980-as évek) visszahozta a 16. századi magyar lantmester polifonikus műveit a nemzetközi koncertéletbe.',
+    laymanProfile:
+      'A magyar lantjáték úttörője, aki elsőként rögzítette lemezre Bakfark Bálint teljes életművét: az ő tiszta, elmélyült játéka mutatta meg a világnak ezt a reneszánsz magyar kincset.',
+    ...PERFORMER_BIOGRAPHIES['benko-daniel']!,
+  },
+  {
+    id: 'kecskes-egyuttes',
+    name: 'Kecskés Együttes',
+    role: 'együttes',
+    activeTradition: 'Magyar historikus régizenei és reneszánsz udvari műhely',
+    artisticProfile:
+      'Kecskés András által 1981-ben alapított, nemzetközileg elismert magyar régizenei együttes, amely a Kárpát-medence és a magyar reneszánsz udvarok (köztük Bakfark Bálint) hangszeres örökségét korhű hangszereken ápolja.',
+    laymanProfile:
+      'A magyar régizene egyik legpatinásabb műhelye, amely eredeti mintájú régi hangszereken idézi meg a 16. századi magyar és erdélyi királyi udvarok hangulatát.',
+    ...PERFORMER_BIOGRAPHIES['kecskes-egyuttes']!,
+  },
+  {
+    id: 'natalie-dessay',
+    name: 'Natalie Dessay',
+    role: 'szoprán',
+    activeTradition: 'Francia koloratúrszoprán és barokk-koraoperai drámai iskola',
+    artisticProfile:
+      'Világhírű francia szopránénekesnő, akinek kivételes színpadi jelenléte és ragyogó, hajlékony hangja Monteverdi L\'Orfeo Prológusában („La Musica”) a zene mindenható erejét személyesíti meg.',
+    laymanProfile:
+      'Karizmatikus francia szoprán, aki Monteverdi operájának nyitányában magát a Zene istennőjét kelti életre ragyogó, azonnal magával ragadó énekléssel.',
+    ...PERFORMER_BIOGRAPHIES['natalie-dessay']!,
+  },
+  {
+    id: 'rinaldo-alessandrini',
+    name: 'Rinaldo Alessandrini',
+    role: 'régizenei előadó',
+    activeTradition: 'Olasz kora barokk és madrigál-hagyomány (Concerto Italiano)',
+    artisticProfile:
+      'Olasz csembalista, karmester és a Concerto Italiano alapítója, a Monteverdi-kutatás és az olasz anyanyelvű recitativo-artikuláció egyik legnagyobb élő tekintélye.',
+    laymanProfile:
+      'Monteverdi zenéjének egyik legnagyobb olasz mestere: irányítása alatt a milánói Scala zenekara és szólistái szikrázó, hiteles 1607-es tűzzel szólaltatják meg az Orfeuszt.',
+    ...PERFORMER_BIOGRAPHIES['rinaldo-alessandrini']!,
+  },
+  {
+    id: 'garsington-opera',
+    name: 'Garsington Opera',
+    role: 'együttes',
+    activeTradition: 'Brit operafesztivál és historikus színpadi produkciók (Laurence Cummings)',
+    artisticProfile:
+      'Az angliai Garsington Opera elismert fesztiválműhelye, amely az English Concert és korhű barokk zenészek bevonásával friss, színházszerű, átlátható produkciókban viszi színre Monteverdi operáit.',
+    laymanProfile:
+      'Élénk, közvetlen brit operafesztivál-produkció, amelyben nagyszerűen látható és hallható, hogyan született meg 1607-ben a modern zenei színház.',
+    ...PERFORMER_BIOGRAPHIES['garsington-opera']!,
+  },
+  {
+    id: 'bertrand-chamayou',
+    name: 'Bertrand Chamayou',
+    role: 'zongoraművész',
+    activeTradition: 'Francia virtuóz zongoraiskola és kortárs Liszt-interpretáció',
+    artisticProfile:
+      'Többszörös Victoires de la Musique-díjas francia zongoraművész, akinek Liszt-játékát tűpontos artikuláció, kifinomult hangszínpaletta és gótikusan feszült drámai arányérzék jellemzi.',
+    laymanProfile:
+      'Elképesztő technikájú és kifinomult francia zongoraművész: Liszt Haláltáncában a legsuttogóbb kísérteties színektől a villámló csúcspontokig minden apró részletet hallhatóvá tesz.',
+    ...PERFORMER_BIOGRAPHIES['bertrand-chamayou']!,
+  },
+  {
+    id: 'denis-matsuev',
+    name: 'Denis Matsuev',
+    role: 'zongoraművész',
+    activeTradition: 'Orosz nagyvirtuóz zongoraiskola (Csajkovszkij-verseny győztese)',
+    artisticProfile:
+      'A XI. Nemzetközi Csajkovszkij-verseny győztes orosz zongoravirtuóza, aki orkánerejű oktávtechnikájával, hatalmas dinamikai tartalékaival és elemi színpadi lendületével teszi felejthetetlenné Liszt Totentanzát.',
+    laymanProfile:
+      'Vulkánerejű orosz zongoravirtuóz, akinek keze alatt szinte szikrázik a billentyűzet Liszt démoni Haláltáncában.',
+    ...PERFORMER_BIOGRAPHIES['denis-matsuev']!,
+  },
+  {
+    id: 'kocsis-zoltan',
+    name: 'Kocsis Zoltán',
+    role: 'karmester',
+    activeTradition: 'Budapesti Zeneakadémia és Nemzeti Filharmonikusok magyar iskolája',
+    artisticProfile:
+      'Kétszeres Kossuth-díjas magyar zongoraművész, karmester és zeneszerző, aki a Nemzeti Filharmonikusok főzeneigazgatójaként és a magyar Liszt- és Bartók-hagyomány legnagyobb megújítójaként borotvaéles ritmikai fegyelemmel vezényelte a Totentanzot.',
+    laymanProfile:
+      'A magyar komolyzene egyik legfényesebb csillaga: legendás Liszt-ismerőként és szikrázó energiájú karmesterként hihetetlen feszes lendületet ad a Haláltáncnak.',
+    ...PERFORMER_BIOGRAPHIES['kocsis-zoltan']!,
+  },
+  {
+    id: 'cristian-macelaru',
+    name: 'Cristian Măcelaru',
+    role: 'karmester',
+    activeTradition: 'Kortárs európai szimfonikus hagyomány (WDR Sinfonieorchester Köln)',
+    artisticProfile:
+      'Grammy-díjas román-amerikai karmester, a kölni WDR Sinfonieorchester vezető karmestere, akinek 2022-es Carmina Burana koncertje borotvaéles ritmikai precizitással és nagyszabású kórus-egyensúllyal ragyog.',
+    laymanProfile:
+      'Grammy-díjas sztárkarmester, aki hatalmas kölni koncertfelvételén elképesztő fegyelemmel és kirobbanó tűzzel vezényli végig Carl Orff teljes Carmina Buranáját.',
+    ...PERFORMER_BIOGRAPHIES['cristian-macelaru']!,
+  },
+  {
+    id: 'uc-davis-symphony',
+    name: 'UC Davis Symphony Orchestra & Chorus',
+    role: 'együttes',
+    activeTradition: 'Amerikai egyetemi szimfonikus-oratóriumi koncertműhely (Mondavi Center)',
+    artisticProfile:
+      'A Kaliforniai Egyetem (UC Davis) nagy létszámú szimfonikus zenekara és összevont kórusa, amely a Mondavi Center kiváló akusztikájában lendületes, élő közösségi energiával adja elő Carl Orff Carmina Buranáját.',
+    laymanProfile:
+      'Hatalmas létszámú amerikai egyetemi zenekar és kórus, amelynek élő koncertjén igazán átélheted a Carmina Burana közösségi, sodró erejét.',
+    ...PERFORMER_BIOGRAPHIES['uc-davis-symphony']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -1431,6 +2014,20 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   STRAUSS_ZARATHUSTRA,
   ZIMMER_INTERSTELLAR,
   RACHMANINOFF_OP3_2,
+  HURRIAN_HYMN_H6,
+  GRECO_ROMAN_SEIKILOS_MESOMEDES,
+  HILDEGARD_O_IGNIS,
+  PEROTIN_VIDERUNT_OMNES,
+  ALFONSO_CANTIGAS,
+  MACHAUT_MESSE_NOSTRE_DAME,
+  CARMINA_BURANA_MEDIEVAL,
+  DANSE_MACABRE_MEDIEVAL,
+  JOSQUIN_AVE_MARIA,
+  PALESTRINA_MISSA_PAPAE_MARCELLI,
+  BAKFARK_FANTASIA,
+  MONTEVERDI_ORFEO,
+  LISZT_TOTENTANZ,
+  ORFF_CARMINA_BURANA,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

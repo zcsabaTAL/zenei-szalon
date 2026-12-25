@@ -1,3 +1,7 @@
+import {
+  formatComposerLifespan,
+  formatHistoricalYear,
+} from './historicalDate';
 import { getHungarianConnectionForWork } from '../data/hungarianConnections';
 import {
   LIBRARY_SHELF_LABELS,
@@ -153,7 +157,8 @@ export function searchSalonGlobal(
       .map((profile) => `${profile.fullName} ${profile.shortName}`)
       .join(' ');
     const primaryText = `${work.title} ${work.shortTitle} ${work.catalogNumber}`;
-    const secondaryText = `${composer?.fullName ?? ''} ${composer?.shortName ?? ''} ${coComposerNames} ${work.keySignature} ${work.compositionYear}`;
+    const formattedYear = formatHistoricalYear(work.compositionYear);
+    const secondaryText = `${composer?.fullName ?? ''} ${composer?.shortName ?? ''} ${coComposerNames} ${work.keySignature} ${work.compositionYear} ${formattedYear}`;
     const sectionText = work.formalSections
       .map(
         (section) =>
@@ -175,7 +180,7 @@ export function searchSalonGlobal(
           category: 'works',
           targetId: work.id,
           title: work.title,
-          subtitle: `${formatWorkComposers(work, 'short')} · ${work.compositionYear} · ${work.keySignature}`,
+          subtitle: `${formatWorkComposers(work, 'short')} · ${formattedYear} · ${work.keySignature}`,
           badge: ERA_LABELS[work.era],
         },
       });
@@ -189,10 +194,11 @@ export function searchSalonGlobal(
   }> = [];
   for (const composer of COMPOSERS) {
     const primaryText = `${composer.fullName} ${composer.shortName}`;
-    const composerLifespan = composer.deathYear
-      ? `${composer.birthYear} - ${composer.deathYear}`
-      : `szül. ${composer.birthYear}`;
-    const secondaryText = `${composer.majorCenters.join(' ')} ${composer.nationalityOrOrigin} ${composer.birthYear}${composer.deathYear ? ` ${composer.deathYear}` : ''}`;
+    const composerLifespan = formatComposerLifespan(
+      composer.birthYear,
+      composer.deathYear,
+    );
+    const secondaryText = `${composer.majorCenters.join(' ')} ${composer.nationalityOrOrigin} ${composerLifespan} ${composer.birthYear}${composer.deathYear ? ` ${composer.deathYear}` : ''}`;
     const timelineText = composer.biographyTimeline
       .map((m) => `${m.period} ${m.place} ${m.title} ${m.detail}`)
       .join(' ');

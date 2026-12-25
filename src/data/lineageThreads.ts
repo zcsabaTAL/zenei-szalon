@@ -2,6 +2,7 @@ import {
   COMPOSERS,
   getWorksForComposer,
 } from './salonCatalog';
+import { formatComposerLifespan } from '../services/historicalDate';
 import type { ComposerProfile } from '../types/musicology';
 
 export interface LineageConnection {
@@ -51,10 +52,6 @@ export interface ChronologicalComposerEntry {
   readonly workIds: readonly string[];
 }
 
-function formatComposerSpan(birthYear: number, deathYear?: number): string {
-  return deathYear ? `${birthYear} - ${deathYear}` : `szül. ${birthYear}`;
-}
-
 export const CHRONOLOGICAL_COMPOSERS: readonly ChronologicalComposerEntry[] = [
   ...COMPOSERS,
 ]
@@ -65,7 +62,7 @@ export const CHRONOLOGICAL_COMPOSERS: readonly ChronologicalComposerEntry[] = [
   )
   .map((composer) => ({
     composer,
-    spanLabel: formatComposerSpan(composer.birthYear, composer.deathYear),
+    spanLabel: formatComposerLifespan(composer.birthYear, composer.deathYear),
     workIds: getWorksForComposer(composer.id).map((work) => work.id),
   }));
 
@@ -884,6 +881,655 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
       '1. Christian Petzold és a BWV Anh. 114: A The Toys 1965-ös A Lover\'s Concerto című slágerének dallama Anna Magdalena Bach 1725-ös kottafüzetéből ismert, ezért évszázadokig J. S. Bach művének tartották. Hans-Joachim Schulze zenetudományi forráskutatásai igazolták, hogy a G-dúr menüett valódi szerzője a drezdai orgonista, Christian Petzold.',
       '2. A BWV 565 szerzőségi vitája: A világhírű d-moll toccata és fúga (BWV 565) legkorábbi fennmaradt kézirata Bach halála után keletkezett, és több stilisztikai sajátossága eltér Bach hiteles orgonaműveitől. Peter Williams 1981 óta tartó zenetudományi vitában vetette fel, hogy a mű más szerzőtől vagy egy korai hegedű-átiratból eredhet.',
       '3. A doo-wop I - vi - IV - V fordulat és Bach valódi öröksége: Az 1950-es évek popzenéjének jellegzetes I - vi - IV - V (pl. Stand By Me) akkordköre az általános nyugati diatonikus kadencia- és Tin Pan Alley-hagyomány terméke, nem a Brandenburgi versenyek közvetlen találmánya. Bach valódi harmóniai öröksége a funkcionális basso continuo gondolkodás, a kvintkör-szekvencia és az önálló, dallamként vezetett basszusszólam.',
+    ],
+  },
+  {
+    id: 'lineage-notation-polyphony',
+    kicker: '7. Kottaírás és polifónia',
+    title:
+      'Az ékírástól a katedrálisig: a kottaírás, a skála és a polifónia születése',
+    eraSpan: 'Kr. e. 1400 - 1750',
+    thesis:
+      'Háromezer-egyszázötven év zenetörténeti íve megmutatja, hogyan nőtt ki a babilóniai agyagtáblák diatonikus hangolási rendszeréből és az antik görög betűkottából a középkori monofónia, a Notre-Dame katedrális négyszólamú organuma, az Ars nova izoritmikus miseciklusa, a reneszánsz átható imitáció és végül Johann Sebastian Bach barokk fúgaépítészete.',
+    laymanGuide:
+      'Hogyan lett a kőbe és agyagba vésett ókori dallamokból több szólamú, katedrálisnyi kórus- és orgonazene? Utazz végig 3150 éven, és hallgasd meg a saját füleddel, hogyan tanulta meg az emberiség leírni a hangokat, majd egyre több önálló dallamot egyszerre összefonni!',
+    steps: [
+      {
+        id: 'np-hurrian-h6',
+        order: 1,
+        yearOrPeriod: 'Kr. e. 1400 körül',
+        title: 'Ugariti hurrita himnusz (h.6): a diatonikus hangolás hajnala',
+        roleBadge: 'Ékírásos hangolás és kotta',
+        scholarlyNote:
+          'Az ugariti palotában talált h.6 agyagtábla babilóniai akkád húr- és hangköznevekkel rögzíti Nikkal istennő himnuszát. Jay Rahn (2022) igazolta, hogy a mezopotámiai lírahangolás belső szimmetriája és tiszta kvint-kvart ciklusa már Kr. e. 1400 körül valódi hétfokú diatonikus rendszert alkotott.',
+        laymanNote:
+          'Mielőtt a mai öt vonalas kotta megszületett volna, az ókori Közel-Keleten már pontosan tudták, hogyan kell hét tiszta hangra behangolni egy lírát, és agyagba vésték az emberiség legelső lejegyzett dalát.',
+        composerId: 'hurrian-scribe',
+        performerId: 'michael-levy',
+        workId: 'hurrian-hymn-h6',
+        conceptId: 'node-cuneiform-diatonic-tuning',
+        citationId: 'rahn-2022',
+        connectionToNext: {
+          relationBadge: 'Húr-utasítás -> betű- és ritmuskotta',
+          bridgeFact:
+            'Másfél évezreddel később a görög-római antikvitás már nemcsak hangköz-utasításokat, hanem minden szótag fölé pontos magasság- és időtartam-betűjeleket írt, így a dallam ritmusa is megmaradt.',
+        },
+      },
+      {
+        id: 'np-seikilos-mesomedes',
+        order: 2,
+        yearOrPeriod: 'Kr. u. 1 - 2. század',
+        title: 'Szeikilosz sírverse és Meszomédész: antik modális betűkotta',
+        roleBadge: 'Antik görög-római dallamkincs',
+        scholarlyNote:
+          'Szeikilosz kis-ázsiai síroszlopa a legrégebbi teljes, hiánytalanul fennmaradt dallam az antikvitásból, míg Hadrianus császár udvari költője, Meszomédész himnuszai középkori elméleti kódexeken át maradtak fenn (Aleksey Nikolsky, 2016; Jorge Bergua Cavero, 2013). A betűkotta fölé írt ritmusjelek pontosan rögzítik a verslábak és dallamlépések kapcsolatát.',
+        laymanNote:
+          'Szeikilosz kőoszlopán a görög betűk fölött apró jelek mutatják meg, meddig tarts ki egy hangot: ennek köszönhetően ma is pontosan úgy énekelheted el ezt az életigenlő dalt, ahogyan kétezer éve a Római Birodalomban szólt!',
+        composerId: 'mesomedes',
+        performerId: 'seikilo-ensemble',
+        workId: 'greco-roman-seikilos-mesomedes',
+        conceptId: 'node-ancient-modal-notation',
+        citationId: 'nikolsky-2016',
+        connectionToNext: {
+          relationBadge: 'Antik modalitás -> középkori neuma és monofónia',
+          bridgeFact:
+            'A középkori kolostorok az ókori modális hangsorokat egyházi hangnemekké (móduszokká) rendezték, a neuma-írás és Guido vonalrendszere pedig lehetővé tette a szárnyaló liturgikus monofónia rögzítését.',
+        },
+      },
+      {
+        id: 'np-hildegard',
+        order: 3,
+        yearOrPeriod: '1150 körül',
+        title: 'Bingeni Szent Hildegárd: O ignis Spiritus Paracliti',
+        roleBadge: 'Látnoki középkori monofónia',
+        scholarlyNote:
+          'Hildegárd a hagyományos gregorián szűkebb hangterjedelmét messze túlszárnyalva több mint két oktávon ívelő, kvint- és oktávugrásokkal dinamizált egyszólamú szekvenciát alkotott (Nathaniel M. Campbell, 2013), amelyben a modális centrumhoz való visszatérés hatalmas belső drámát hordoz.',
+        laymanNote:
+          'Hallgasd meg, milyen elképesztő erőt tud adni egyetlen dallamszólam is: Hildegárd éneke hatalmas ívekben szárnyal felfelé, mint a lángnyelv, amelyről a szövege szól.',
+        composerId: 'hildegard',
+        performerId: 'harpa-dei',
+        workId: 'hildegard-o-ignis',
+        conceptId: 'node-hildegard-visionary-monophony',
+        citationId: 'campbell-2013',
+        connectionToNext: {
+          relationBadge: 'Egyszólamúság -> négyszólamú katedrális-polifónia',
+          bridgeFact:
+            'Alig néhány évtizeddel Hildegárd után a párizsi Notre-Dame énekesei a gregorián dallamot hatalmas, elnyújtott basszuspillérekké lassították, és föléje három fürge, ritmikus móduszban mozgó új szólamot építettek.',
+        },
+      },
+      {
+        id: 'np-perotin',
+        order: 4,
+        yearOrPeriod: '1198 körül',
+        title: 'Pérotin: Viderunt omnes (négyszólamú Notre-Dame organum)',
+        roleBadge: 'A többszólamúság áttörése',
+        scholarlyNote:
+          'Pérotin négyszólamú Viderunt omnes organuma a nyugati polifónia első monumentális mérföldköve: a kitartott gregorián tenor felett a duplum, a triplum és a quadruplum hat ritmikus módusz szabályos hármas lüktetésében fonódik össze, tökéletesen kihasználva a frissen épülő Notre-Dame szentélyének akusztikáját (David Poirier-Quinot, 2025; Valérie Nunes-Le Page és Frédéric Billiet, 2022).',
+        laymanNote:
+          'Itt történik meg a nagy csoda: egyetlen dallam helyett egyszerre négy szólam szólal meg a párizsi Notre-Dame boltívei alatt, a mély hang szinte orgonaként tartja az alapot, a felső három pedig örömteli táncot jár felette!',
+        composerId: 'perotin',
+        performerId: 'david-munrow',
+        workId: 'perotin-viderunt-omnes',
+        conceptId: 'node-notre-dame-organum',
+        citationId: 'poirier-quinot-2025',
+        connectionToNext: {
+          relationBadge: 'Organum -> Ars nova izoritmikus miseciklus',
+          bridgeFact:
+            'A 14. században az Ars nova menzurális kottaírása már a kettes és hármas ritmusosztást is pontosan jelölte, így Guillaume de Machaut bonyolult izoritmikus építkezéssel először fogta egyetlen egységes ciklusba a teljes miseordináriumot.',
+        },
+      },
+      {
+        id: 'np-machaut',
+        order: 5,
+        yearOrPeriod: '1360 körül',
+        title: 'Guillaume de Machaut: Messe de Nostre Dame',
+        roleBadge: 'Ars nova és izoritmika',
+        scholarlyNote:
+          'Machaut négy szólamban komponálta meg a teljes miseordináriumot (Kyrie, Gloria, Credo, Sanctus, Agnus Dei, Ite missa est), izoritmikus talea- és color-szerkezettel, hocket-szólamjátékkal és dupla vezetőhangos zárlatokkal teremtve egységes nagyformát (Christina Linklater, 2000).',
+        laymanNote:
+          'Machaut olyan mérnöki pontossággal rakta össze a Boldogasszony miséjét, mint egy gótikus székesegyház kőcsipkéjét: a ritmus és a dallam külön fogaskerekekként forog egymásban.',
+        composerId: 'machaut',
+        performerId: 'dominique-vellard',
+        workId: 'machaut-messe-nostre-dame',
+        conceptId: 'node-ars-nova-isorhythm',
+        citationId: 'linklater-2000',
+        connectionToNext: {
+          relationBadge: 'Rétegzett Ars nova -> egyenrangú reneszánsz imitáció',
+          bridgeFact:
+            'A 15 - 16. századi reneszánszban a szólamok közötti hierarchia kiegyenlítődött: Josquin des Prez és Palestrina az átható imitációval minden énekszólamnak egyenlő szerepet és kristálytiszta szövegérthetőséget adott.',
+        },
+      },
+      {
+        id: 'np-josquin-palestrina',
+        order: 6,
+        yearOrPeriod: '1485 - 1562',
+        title: 'Josquin des Prez (Ave Maria) és Palestrina (Missa Papae Marcelli)',
+        roleBadge: 'Reneszánsz imitatív polifónia',
+        scholarlyNote:
+          'Josquin Ave Maria ... virgo serena motettájában a négy egyenrangú szólam átható imitációban adja tovább a témát és kifinomult musica ficta zárlatokkal tagolja a formát (Roger Wibberley, 1996), míg Palestrina Missa Papae Marcelli miséje a hatszólamú ellenpont és a trienti szövegérthetőség örök etalonjává vált (Abigail Pahl, 2025).',
+        laymanNote:
+          'A reneszánsz kórusokban minden énekszólam egyenlő beszélgetőtárs lett: hallgasd meg, hogyan adogatják egymásnak a dallamot Josquin és Palestrina műveiben, mintha egy hibátlanul hangolt beszélgetést követnél!',
+        composerId: 'palestrina',
+        performerId: 'tallis-scholars',
+        workId: 'palestrina-missa-papae-marcelli',
+        conceptId: 'node-renaissance-imitative-polyphony',
+        citationId: 'pahl-2025',
+        connectionToNext: {
+          relationBadge: 'Reneszánsz imitáció -> barokk tonális fúga',
+          bridgeFact:
+            'A reneszánsz imitatív motetta és Palestrina szigorú ellenpont-iskolája (stilus antiquus) közvetlenül alapozta meg Johann Sebastian Bach tonális fúgaépítészetét és fordítható kontrapunktját.',
+        },
+      },
+      {
+        id: 'np-bach-bwv582',
+        order: 7,
+        yearOrPeriod: '1706 - 1750',
+        title: 'J. S. Bach: c-moll passacaglia és fúga, BWV 582',
+        roleBadge: 'Barokk fúga-betetőzés',
+        scholarlyNote:
+          'Bach orgona-kettősfúgájában a három évezredes diatonikus hangrendszer, a katedrális-akusztika és a reneszánsz imitációs ellenpont a funkcionális dúr-moll tonalitás és a háromszoros fordítható kontrapunkt csúcsán forr egybe (Peter Williams, 2003; George B. Stauffer, 2024).',
+        laymanNote:
+          'És megérkeztünk a csúcsra: Bach weimari orgonafúgájában minden összeáll, amit az emberiség háromezer év alatt a skáláról, a kottáról és a többszólamú párbeszédről megtanult!',
+        composerId: 'bach',
+        performerId: 'reitze-smits',
+        workId: 'bach-bwv582',
+        conceptId: 'node-fugue-architecture',
+        citationId: 'williams-2003',
+      },
+    ],
+  },
+  {
+    id: 'lineage-organ-cosmos',
+    kicker: '8. Orgona és térakusztika',
+    title:
+      'A víziorgonától a csillagokig: az orgona és a katedrális-akusztika 2200 éve',
+    eraSpan: 'Kr. u. 228 - 2014',
+    thesis:
+      'Az alexandriai és aquincumi római víziorgonától (hydraulis) a párizsi Notre-Dame 12. századi boltozatain, Johann Sebastian Bach weimari templomi orgonáján és Richard Strauss filozófiai felhangsor-fanfárján át Hans Zimmer 2014-es Interstellar-orgonájáig egyetlen folyamatos akusztikai és szimbolikus hagyomány köti össze a sípok erejét a kozmikus tágassággal.',
+    laymanGuide:
+      'Tudtad, hogy a világ egyik legrégebbi fennmaradt orgonája itt Budapesten, Óbudán (Aquincumban) került elő, és ugyanebből a hatalmas levegőoszlopból született meg kétezer évvel később az Interstellar űrzenéje is? Kövesd végig a sípok és hatalmas terek történetét!',
+    steps: [
+      {
+        id: 'ocos-aquincum-hydraulis',
+        order: 1,
+        yearOrPeriod: 'Kr. u. 130 - 228',
+        title: 'Római császárkor és az aquincumi víziorgona (hydraulis)',
+        roleBadge: 'Antik orgona és magyar régészeti kincs',
+        scholarlyNote:
+          'A görög-római császárkor (Meszomédész és Szeikilosz kora) hangzásvilágának csúcstechnológiája Ktészibiosz víziorgonája (hydraulis) volt: ennek a világon egyedülálló, Kr. u. 228-ra datált feliratos bronzmaradványát 1931-ben Budapesten, az aquincumi tűzoltók székházában tárták fel, közvetlen hidat verve a római zeneelmélet és a magyar kultúrtörténet között (Jorge Bergua Cavero, 2013).',
+        laymanNote:
+          'Már a Római Birodalomban is szóltak igazi sípos orgonák, amelyeket víznyomás látott el levegővel: a világ leghíresebb épen maradt darabja épp Budapesten, az óbudai Aquincum Múzeumban látható!',
+        composerId: 'mesomedes',
+        performerId: 'farya-faraji',
+        workId: 'greco-roman-seikilos-mesomedes',
+        conceptId: 'node-roman-hydraulis-acoustics',
+        citationId: 'bergua-cavero-2013',
+        connectionToNext: {
+          relationBadge: 'Antik térhangzás -> gótikus katedrális-akusztika',
+          bridgeFact:
+            'A középkorban a sípos orgona és a többszólamú ének az égbe törő gótikus katedrálisok hatalmas, több másodperces utózengésű kőtereibe költözött.',
+        },
+      },
+      {
+        id: 'ocos-notre-dame',
+        order: 2,
+        yearOrPeriod: '1198 körül',
+        title: 'Pérotin és a Notre-Dame de Paris szentélyének akusztikája',
+        roleBadge: 'Gótikus katedrális-rezonancia',
+        scholarlyNote:
+          'Az ANR PHEND (Past Has Ears at Notre-Dame) 2022 - 2025-ös archeoakusztikai szimulációi igazolták, hogy Pérotin Viderunt omnes című művének elnyújtott tenor-orgonapontjai és tiszta kvint-oktáv pillérei pontosan a 12. századi Notre-Dame kőboltozatainak hosszú utózengésére komponált térzenei megoldások (David Poirier-Quinot, 2025; Valérie Nunes-Le Page és Frédéric Billiet, 2022).',
+        laymanNote:
+          'Amikor Pérotin zenéjét hallgatod, gondolj arra, hogy maga a párizsi székesegyház kőépülete volt a láthatatlan „ötödik hangszer”, amely összeolvasztotta a hangokat!',
+        composerId: 'perotin',
+        performerId: 'notre-dame-score-ensemble',
+        workId: 'perotin-viderunt-omnes',
+        conceptId: 'node-notre-dame-organum',
+        citationId: 'poirier-quinot-2025',
+        connectionToNext: {
+          relationBadge: 'Katedrális-tenor -> 32 lábas barokk orgona',
+          bridgeFact:
+            'Ötszáz évvel később a középkori templomi tenor-pillérek és a mechanikus sípos orgona technológiája Johann Sebastian Bach weimari és lipcsei orgona-architektúrájában érte el tetőpontját.',
+        },
+      },
+      {
+        id: 'ocos-bach-bwv582',
+        order: 3,
+        yearOrPeriod: '1706 - 1712',
+        title: 'J. S. Bach: c-moll passacaglia és fúga, BWV 582',
+        roleBadge: 'Barokk orgonaregisztráció csúcsa',
+        scholarlyNote:
+          'Bach weimari templomi orgonáján a 16 és 32 lábas pedálregiszterek fizikai rezgése, a felhangsoros mixtúrák és a fokozatos regiszterépítés az egész templomteret élő akusztikai szervezetté alakítja (George B. Stauffer, 2024; Peter Williams, 2003).',
+        laymanNote:
+          'Bach orgonaművében a legmélyebb pedálsípok szó szerint megrezgetik a templom padlóját, miközben a felső regiszterek ragyogó felhangokkal töltik meg a teret.',
+        composerId: 'bach',
+        performerId: 'david-goode',
+        workId: 'bach-bwv582',
+        conceptId: 'node-historic-organ-registration',
+        citationId: 'stauffer-2024',
+        connectionToNext: {
+          relationBadge: 'Templomi síp -> kozmikus szimfonikus orgonapont',
+          bridgeFact:
+            'A 19. század végén Richard Strauss a mély templomi orgonát nagyzenekari trombitákkal és üstdobokkal egyesítette, hogy magát a kozmoszt és a napfelkeltét állítsa színpadra.',
+        },
+      },
+      {
+        id: 'ocos-strauss-zarathustra',
+        order: 4,
+        yearOrPeriod: '1896',
+        title: 'Richard Strauss: Imígyen szóla Zarathustra, op. 30',
+        roleBadge: 'Természeti felhangsor és nagyorgona',
+        scholarlyNote:
+          'A nyitó Sonnenaufgang (Napkelte) a 32 lábas mély C orgonasíp, a nagybőgők és a kontrafagott kozmikus alapjáról indítja a tiszta természeti felhangsor (C - G - C) trombitafanfárját, amelyet teljes nagyorgonás C-dúr apoteózis koronáz meg (Bianca Teodora Băilă, 2024).',
+        laymanNote:
+          'A világ leghíresebb űrfilmes napkelte-zenéje valójában egyetlen mély orgonasíp és a természet alaphangjainak hatalmas felrobbanása!',
+        composerId: 'richard-strauss',
+        performerId: 'andres-orozco-estrada',
+        workId: 'strauss-zarathustra',
+        conceptId: 'node-tone-poem-bitonality-zarathustra',
+        citationId: 'baila-2024',
+        connectionToNext: {
+          relationBadge: 'Zarathustra űrfanfár -> 21. századi csillagközi orgona',
+          bridgeFact:
+            'Több mint egy évszázaddal Strauss után Hans Zimmer a londoni Temple Church 1926-os Harrison & Harrison nagyorgonáját tette a 21. századi űrfantázia emberi és kozmikus szívévé.',
+        },
+      },
+      {
+        id: 'ocos-zimmer-interstellar',
+        order: 5,
+        yearOrPeriod: '2014',
+        title: 'Hans Zimmer: Interstellar (Csillagok között) szvit',
+        roleBadge: '21. századi katedrális-űrzene',
+        scholarlyNote:
+          'Hans Zimmer az Interstellar partitúrájában Roger Sayer orgonaművésszel a templomi nagyorgona fújtatóit, 32 lábas pedáljait és minimalista arpeggio-rétegeit ötvözte a modern hollywoodi kadenciákkal (Frank Lehman, 2013), lezárva az aquincumi víziorgonától a csillagokig ívelő 2200 éves kört.',
+        laymanNote:
+          'Amikor az Interstellar orgonája a csúcsponton felzúg, ugyanannak a hatalmas emberi találmánynak a legújabb fejezetét hallod, amely kétezer éve a római víziorgonával indult el!',
+        composerId: 'hans-zimmer',
+        performerId: 'richard-mcveigh',
+        workId: 'zimmer-interstellar',
+        conceptId: 'node-film-organ-minimalism-zimmer',
+        citationId: 'lehman-2013',
+      },
+    ],
+  },
+  {
+    id: 'lineage-chromatic-frontiers',
+    kicker: '9. Kromatika és vágy',
+    title: 'A kromatika, a vágy és a tonalitás határainak kitágítása',
+    eraSpan: '1607 - 1936',
+    thesis:
+      'Claudio Monteverdi 1607-es seconda pratica forradalmától Mozart suttogó enharmonikus fordulatán, Liszt h-moll szonátájának tonalitást feszítő sejtjein és Wagner Trisztán-akkordján át Richard Strauss bitonális kérdőjeléig és a 20. századi oktatonikus-tengelytonális rendszerekig (Prokofjev, Bartók) a félhangos feszültség vált az emberi szenvedély és keresés legfőbb zenei nyelvére.',
+    laymanGuide:
+      'Mi okozza azt a különleges, libabőrös, sóvárgó feszültséget egy operában vagy szimfóniában? Kövesd végig háromszázharminc éven át, hogyan merészkedtek a zeneszerzők Monteverditől Wagnerig és Bartókig egyre bátrabb, váratlan félhangos akkordok közé!',
+    steps: [
+      {
+        id: 'cf-monteverdi-orfeo',
+        order: 1,
+        yearOrPeriod: '1607',
+        title: "Claudio Monteverdi: L'Orfeo (a seconda pratica áttörése)",
+        roleBadge: 'A drámai disszonancia felszabadítása',
+        scholarlyNote:
+          'Monteverdi 1607-es mantovai operájában a szöveg érzelmi drámája („Tu se\' morta”) először írta felül a régi ellenpont (prima pratica) disszonancia-tilalmait: merész kromatikus sóhajokkal és váratlan harmóniai váltásokkal tette közvetlenül hallhatóvá a fájdalmat és a vágyat (Kristen Duerhammer, 2011; Roger Wibberley, 1996).',
+        laymanNote:
+          'Monteverdi volt az első, aki bátran kimondta: ha a történetben valaki szíve megszakad, a zenének is fájnia kell! Merész, váratlan akkordjaival megnyitotta az utat a későbbi operák érzelmi mélysége előtt.',
+        composerId: 'monteverdi',
+        performerId: 'rinaldo-alessandrini',
+        workId: 'monteverdi-orfeo',
+        conceptId: 'node-seconda-pratica-early-opera',
+        citationId: 'duerhammer-2011',
+        connectionToNext: {
+          relationBadge: 'Kora barokk sóhaj -> klasszikus enharmonikus csoda',
+          bridgeFact:
+            'Közel kétszáz évvel később Mozart a legletisztultabb bécsi klasszikus keretbe csempészett olyan megrendítő félhangos csúszást, amely előrevetítette a 19. századi romantika kromatikáját.',
+        },
+      },
+      {
+        id: 'cf-mozart-ave-verum',
+        order: 2,
+        yearOrPeriod: '1791',
+        title: 'W. A. Mozart: Ave verum corpus, K. 618',
+        roleBadge: 'Klasszikus kromatikus átlényegülés',
+        scholarlyNote:
+          'Mozart mindössze 46 ütemes utolsó évi motettájában a „cuius latus perforatum” szavaknál váratlan kromatikus-enharmonikus elmozdulással és szűkített szeptimfeszültséggel nyitja meg a D-dúr egyensúlyt a fájdalom felé (Alfred Einstein, 1945).',
+        laymanNote:
+          'Ebben a háromperces, suttogó gyöngyszemben pontosan a darab közepén egyetlen finom, sötétedő félhangos csavarral Mozart szó szerint a lelkedig hatol.',
+        composerId: 'mozart',
+        performerId: 'stephen-cleobury',
+        workId: 'mozart-ave-verum',
+        conceptId: 'node-chromaticism-enharmony-tritone',
+        citationId: 'einstein-1945',
+        connectionToNext: {
+          relationBadge: 'Klasszikus színezés -> romantikus tonalitásfeszítés',
+          bridgeFact:
+            'A 19. század közepén Liszt Ferenc már nem csak díszítésként használta a kromatikát: a teljes nagyforma alapépítőkövévé tette a nyitó szűkített skálát és a témák átváltozását.',
+        },
+      },
+      {
+        id: 'cf-liszt-sonata',
+        order: 3,
+        yearOrPeriod: '1852 - 1853',
+        title: 'Liszt Ferenc: h-moll zongoraszonáta, S. 178',
+        roleBadge: 'Weimari kromatika és tématranszformáció',
+        scholarlyNote:
+          'Liszt h-moll szonátájának nyitó ereszkedő frig-cigány skálája és feloldatlan szűkített feszültségei szétfeszítik a klasszikus kadenciális biztonságot, közvetlen ihletforrást adva veje és barátja, Richard Wagner Trisztán-partitúrájához (Hamburger Klára, 1986; Alan Walker, 1989).',
+        laymanNote:
+          'Liszt weimari szonátája már az első másodpercekben sötét, titokzatos, lebegő hangokkal indít, amelyekből fél órán át szinte varázslatos módon nő ki a teljes dráma.',
+        composerId: 'liszt',
+        performerId: 'vladimir-horowitz',
+        workId: 'liszt-sonata-bminor',
+        conceptId: 'node-double-function-sonata',
+        citationId: 'hamburger-1986',
+        connectionToNext: {
+          relationBadge: 'Weimari kromatika -> Trisztán-akkord',
+          bridgeFact:
+            'Néhány évvel Liszt szonátája után Richard Wagner egyetlen, órákon át feloldatlanul hagyott négyhangos akkorddal a nyugati harmóniatörténet legnagyobb fordulópontját idézte elő.',
+        },
+      },
+      {
+        id: 'cf-wagner-tristan',
+        order: 4,
+        yearOrPeriod: '1857 - 1859',
+        title: 'Richard Wagner: Trisztán és Izolda (Előjáték és Szerelmi halál)',
+        roleBadge: 'A Trisztán-akkord és végtelen vágy',
+        scholarlyNote:
+          'A nyitó Trisztán-akkord (f - h - disz - gisz) és annak folyamatos, dominánsra csúszó, tonikai oldást kerülő szekvenciái a nyugati tonalitás végső kitágítását jelentik, megnyitva a 20. századi harmóniavilág kapuját (John Rothgeb, 1995).',
+        laymanNote:
+          'Wagner leghíresebb akkordja olyan, mint egy beteljesületlen szerelmi sóhaj, amely újabb és újabb kérdésekbe csúszik át, míg a legvégén megérkezik a megbékélés.',
+        composerId: 'wagner',
+        performerId: 'daniel-barenboim',
+        workId: 'wagner-tristan',
+        conceptId: 'node-tristan-chord-chromaticism',
+        citationId: 'rothgeb-1995',
+        connectionToNext: {
+          relationBadge: 'Kromatikus vágy -> bitonális és oktatonikus 20. század',
+          bridgeFact:
+            'Wagner örökségét Richard Strauss két hangnem (C-dúr és H-dúr) feloldatlan egymás mellé állításáig vitte a Zarathustrában, majd Prokofjev és Bartók új szimmetrikus hangrendszerekkel lépett túl a 19. századi tonalitáson.',
+        },
+      },
+      {
+        id: 'cf-strauss-zarathustra',
+        order: 5,
+        yearOrPeriod: '1896',
+        title: 'Richard Strauss: Imígyen szóla Zarathustra (C/H bitonalitás)',
+        roleBadge: 'Két hangnem filozófiai ütközése',
+        scholarlyNote:
+          'A Zarathustra záró Éjszakai vándor dala tételében Strauss a magas vonósok átszellemült H-dúr harmóniáját a mélybőgők három sötét C pizzicatójával ütközteti, feloldatlan bitonális kérdőjellel zárva le a késő romantika korszakát (Bianca Teodora Băilă, 2024).',
+        laymanNote:
+          'A darab végén két teljesen különböző hangnem, a magas H-dúr és a mély C-hang marad egymással szemben anélkül, hogy kibékülnének: ez a zenei kérdőjel nyitja meg a 20. század kapuját.',
+        composerId: 'richard-strauss',
+        performerId: 'bychkov',
+        workId: 'strauss-zarathustra',
+        conceptId: 'node-tone-poem-bitonality-zarathustra',
+        citationId: 'baila-2024',
+        connectionToNext: {
+          relationBadge: 'Késő romantikus határ -> modern szimmetrikus skálák',
+          bridgeFact:
+            'Az 1930-as évek közepén Prokofjev az oktatonikus-kromatikus elmozdulásokkal, Bartók Béla pedig a poláris tritonusz-tengelyrendszerrel adott új, kristálytiszta törvényszerűséget a kromatikának.',
+        },
+      },
+      {
+        id: 'cf-prokofiev-bartok',
+        order: 6,
+        yearOrPeriod: '1935 - 1936',
+        title:
+          'Prokofjev (Rómeó és Júlia) és Bartók Béla (Sz. 106): modern kromatika és tengelytonalitás',
+        roleBadge: '20. századi kromatikus szintézis',
+        scholarlyNote:
+          'Prokofjev 1935-ös balettjében az oktatonikus és félhangos elhajlások feszítik meg a klasszikus e-moll keretet (Inessa Bazayev, 2018), míg Bartók 1936-os Sz. 106-os nyitófúgájában az A és Esz közötti tritonusz-tengely szimmetrikus, logikus építészetté nemesíti a teljes tizenkétfokú kromatikát (Lendvai Ernő, 1955; Kroó György, 1980).',
+        laymanNote:
+          'Prokofjev Lovagok táncában és Bartók cselesztás mesterművében a merész félhangok már nem elbizonytalanítanak, hanem borotvaéles, felejthetetlen modern karaktert és drámát adnak a zenének!',
+        composerId: 'bartok',
+        performerId: 'fritz-reiner',
+        workId: 'bartok-sz106',
+        conceptId: 'node-axis-system-chromatic-diatonic',
+        citationId: 'lendvai-1955',
+      },
+    ],
+  },
+  {
+    id: 'lineage-court-dance-ostinato',
+    kicker: '10. Tánc, udvar és osztinátó',
+    title: 'Udvari táncoktól a modern osztinátóig és balettig',
+    eraSpan: '1280 - 1936',
+    thesis:
+      'A középkori kasztíliai udvar táncrefrénjeitől (Cantigas de Santa Maria) és Bakfark Bálint reneszánsz királyi lantművészetétől Vivaldi barokk pásztortáncán, Ravel hipnotikus Boléro-osztinátóján és a 20. századi forradalmi balettzenén (Sztravinszkij, Prokofjev) át Kodály Zoltán Galántai táncaiig a test mozgása és a visszatérő ritmusminta (ostinato) formálta a nyugati műzene legélettelibb oldalát.',
+    laymanGuide:
+      'A komolyzene gyökerei mélyen a táncban rejlenek! Hallgasd meg, hogyan él tovább ugyanaz az ellenállhatatlan, lábdobogtató lüktetés a 13. századi spanyol királyi udvartól a magyar reneszánsz lanton, Vivaldi tavaszi táncán és Ravel Boléróján át egészen Kodály tüzes verbunkosáig!',
+    steps: [
+      {
+        id: 'cdo-alfonso-cantigas',
+        order: 1,
+        yearOrPeriod: '1280 körül',
+        title: 'X. Alfonz: Cantigas de Santa Maria (CSM 100)',
+        roleBadge: 'Középkori udvari körtánc és refrén',
+        scholarlyNote:
+          'A Cantigas menzurális kottázása és refrénes virelai-zajal szerkezete (estribillo - mudanza - vuelta) az élő középkori udvari és mediterrán táncritmikát, valamint a keretdobos ostinato-kíséretet őrizte meg az utókornak (Mercedes Brea López, 2004).',
+        laymanNote:
+          'Bár Mária-éneknek indult, már az első másodpercben hallod benne a spanyol királyi udvar vidám, hármas lüktetésű táncát és a középkori dobok lüktetését!',
+        composerId: 'alfonso-x',
+        performerId: 'apollos-fire',
+        workId: 'alfonso-cantigas',
+        conceptId: 'node-medieval-secular-cantigas',
+        citationId: 'brea-lopez-2004',
+        connectionToNext: {
+          relationBadge: 'Udvari dallamkincs -> reneszánsz királyi lantművészet',
+          bridgeFact:
+            'A reneszánsz királyi udvarokban a pengetős lant vált a legnemesebb szólóhangszerré, amelyen Bakfark Bálint a táncos-díszítő udvari virtuozitást szigorú négyszólamú polifóniával egyesítette.',
+        },
+      },
+      {
+        id: 'cdo-bakfark',
+        order: 2,
+        yearOrPeriod: '1565',
+        title: 'Bakfark Bálint: IX. Lantfantázia (Krakkói lantkönyv)',
+        roleBadge: 'Magyar reneszánsz udvari lant',
+        scholarlyNote:
+          'Bakfark Bálint a budai és a krakkói királyi udvar ünnepelt lantistájaként a reneszánsz hangszeres fantázia műfaját a négyszólamú vokális motetta rangjára emelte, elegáns diminúciós futamokkal és feszes belső pulzussal (Ryszard J. Wieczorek, 2023).',
+        laymanNote:
+          'Képzeld el a 16. századi királyi paloták gyertyafényes termeit: Bakfark lantján egyszerre él a nemes, elmélyült reneszánsz párbeszéd és a fürge ujjú hangszeres elegancia.',
+        composerId: 'bakfark',
+        performerId: 'benko-daniel',
+        workId: 'bakfark-fantasia',
+        conceptId: 'node-renaissance-lute-polyphony',
+        citationId: 'wieczorek-2023',
+        connectionToNext: {
+          relationBadge: 'Reneszánsz udvari hangszer -> barokk koncert-tánc',
+          bridgeFact:
+            'A barokk korban az udvari és népi táncformák (siciliano, pasztorál, gigue) beépültek a versenyművekbe: Vivaldi a Tavasz fináléjában egyenesen egy 12/8-os, dudabasszusos pásztortáncot állított a koncertpódiumra.',
+        },
+      },
+      {
+        id: 'cdo-vivaldi',
+        order: 3,
+        yearOrPeriod: '1725',
+        title: 'Antonio Vivaldi: A négy évszak (Tavasz: 12/8-os pásztortánc)',
+        roleBadge: 'Barokk programtánc és dudabasszus',
+        scholarlyNote:
+          'A Tavasz III. tételében (Danza pastorale) Vivaldi az összetett négyes (12/8) metrumot és a mély vonósok kitartott dudabasszus-ostinatóját állítja éles kontrasztba a nyári és téli viharok kettes osztású, szikrázó motorikájával (Michael Talbot, 2000; Open Music Theory, 2014).',
+        laymanNote:
+          'A Tavasz utolsó tételében a mély vonósok úgy zúgnak, mint egy régi duda, a szólóhegedű pedig vidám, hintázó falusi táncba hívja a nimfákat és pásztorokat!',
+        composerId: 'vivaldi',
+        performerId: 'janine-jansen',
+        workId: 'vivaldi-four-seasons',
+        conceptId: 'node-baroque-ritornello-program-music',
+        citationId: 'talbot-2000',
+        connectionToNext: {
+          relationBadge: 'Barokk tánc-ostinato -> 20. századi hipnotikus balett',
+          bridgeFact:
+            'Kétszáz évvel később Maurice Ravel a spanyol táncritmust és az ostinato elvét a végletekig fokozta: Ida Rubinstein balettjében egyetlen kétütemes pergődob-mintára épített fel egy negyedórás zenekari csodát.',
+        },
+      },
+      {
+        id: 'cdo-ravel-bolero',
+        order: 4,
+        yearOrPeriod: '1928',
+        title: 'Maurice Ravel: Boléro (169-szer ismételt tánc-ostinato)',
+        roleBadge: 'Spanyol tánc-ostinato és crescendo',
+        scholarlyNote:
+          'Ravel 1928-as balettzenéje 169 változatlan 3/4-es pergődob-ostinato fölé rétegezi két spanyol-arabeszk dallamának tizennyolc fokozódó hangszerelési körét, a tiszta ritmus- és hangszín-dramaturgia egyik legmerészebb 20. századi példáját megteremtve (Gurminder Kaur Bhogal, 2020).',
+        laymanNote:
+          'Egyetlen spanyol táncritmus a kisdobon, negyedórán át megállás nélkül: Ravel zseniálisan bebizonyítja, hogy egyetlen hipnotikus táncminta is képes felrobbantani a koncerttermet.',
+        composerId: 'ravel',
+        performerId: 'altinoglu',
+        workId: 'ravel-bolero',
+        conceptId: 'node-bolero-ostinato-crescendo',
+        citationId: 'bhogal-2020',
+        connectionToNext: {
+          relationBadge: 'Hipnotikus balett -> forradalmi színpadi ritmus',
+          bridgeFact:
+            'A 20. századi balettszínpad másik két óriása, Sztravinszkij és Prokofjev az aszimmetrikus rituális dobütésekkel és a nehézkes lovagi léptekkel a táncot sorszerű drámává tette.',
+        },
+      },
+      {
+        id: 'cdo-stravinsky-prokofiev',
+        order: 5,
+        yearOrPeriod: '1913 - 1935',
+        title:
+          'Sztravinszkij (Tavaszi áldozat) és Prokofjev (Rómeó és Júlia: Lovagok tánca)',
+        roleBadge: 'Modern balett-ritmika',
+        scholarlyNote:
+          'Sztravinszkij 1913-as Tavaszi áldozatának aszimmetrikus ütemváltásai és rituális akkord-ostinatói (Richard Taruskin, 1996) közvetlenül előkészítették a talajt a modern szimfonikus balett számára, amelyben Prokofjev 1935-ös Lovagok tánca az arisztokrata bál ünnepélyes, mégis fenyegető hatalmi gépezetévé formálta a táncot (Inessa Bazayev, 2018).',
+        laymanNote:
+          'Itt a tánc már nem könnyed szórakozás, hanem elemi erejű színház: Sztravinszkij ősi tavaszi rítusa és Prokofjev súlyos páncélos lovagjai örökre átírták, mire képes a balettzene.',
+        composerId: 'prokofiev',
+        performerId: 'valery-gergiev',
+        workId: 'prokofiev-romeo-juliet',
+        conceptId: 'node-prokofiev-ballet-leitmotif',
+        citationId: 'bazayev-2018',
+        connectionToNext: {
+          relationBadge: 'Szimfonikus balett -> magyar verbunkos-apoteózis',
+          bridgeFact:
+            'Ugyanebben az évtizedben Kodály Zoltán a magyar történelmi tánc- és verbunkos-hagyományból (lassú - friss dramaturgiából) alkotott világszerte ünnepelt szimfonikus rapszódiát.',
+        },
+      },
+      {
+        id: 'cdo-kodaly-galanta',
+        order: 6,
+        yearOrPeriod: '1933',
+        title: 'Kodály Zoltán: Galántai táncok',
+        roleBadge: 'Magyar verbunkos és tánc-rondó',
+        scholarlyNote:
+          'Kodály 1933-ban egy 1800 körüli bécsi verbunkos-füzet és saját gyermekkori emlékei alapján épített nagyszabású, lassú-gyors fokozású rondóformát, amely a középkori-reneszánsz európai udvari táncoktól a 20. századi magyar nemzeti szimfonizmusig ívelő tánc-hagyomány méltó betetőzése (Eősze László, 1977).',
+        laymanNote:
+          'A sorozat végén hazatérünk Magyarországra: a Galántai táncok bús, szabad klarinétszólójából olyan tüzes, megállíthatatlan friss tánc robban ki, amelyre még a koncertteremben is nehéz mozdulatlanul ülni!',
+        composerId: 'kodaly',
+        performerId: 'ivan-fischer',
+        workId: 'kodaly-galanta',
+        conceptId: 'node-verbunkos-cimbalom-kodaly',
+        citationId: 'eosze-1977',
+      },
+    ],
+  },
+  {
+    id: 'lineage-macabre-goliard-revival',
+    kicker: '11. Haláltánc és Vágánsköltészet',
+    title:
+      'Haláltánc és Vágánsköltészet: a középkori Danse Macabre, a Dies irae és a Carmina Burana újjászületése',
+    eraSpan: '1230 - 1936',
+    thesis:
+      'Két hatalmas középkori szellemi hagyomány, a 13. századi vándordiákok sors- és életöröm-költészete (Codex Buranus) és a pestisjárványok korának kottázott haláltánca (Llibre Vermell: Ad mortem festinamus, valamint a Dies irae szekvencia) több évszázad múltán Liszt Ferenc démoni Totentanzában, Rahmanyinov orosz harang- és Dies irae-világában, végül Carl Orff 1936-os Carmina Buranájában született újjá elsöprő modern erővel.',
+    laymanGuide:
+      'Tudtad, hogy Carl Orff világhírű „O Fortuna” kórusa hétszáz éves vándordiák-versekre épül, Liszt Ferenc félelmetes Haláltánca pedig közvetlenül a középkori pestisjárványok táncából és gyászdallamából nőtt ki? Kövesd végig a középkori sötét humor, a haláltánc és a sorskerék hét évszázados újjászületését!',
+    steps: [
+      {
+        id: 'mg-carmina-medieval',
+        order: 1,
+        yearOrPeriod: '1230 körül',
+        title: 'Középkori Carmina Burana (Codex Buranus: vágánsdalok)',
+        roleBadge: '13. századi goliard költészet',
+        scholarlyNote:
+          'A bajorországi Benediktbeuern kolostorából fennmaradt Codex Buranus 254 költeménye a 12 - 13. századi egyetemi vándordiákok (goliardok) sors-szatíráját (Fortuna kereke), tavaszi táncdalait (Tempus est iocundum) és kocsmai bordalait (Bache, bene venies) őrzi, amelyek dallamait a zenetudomány konkordáns kéziratok segítségével keltette újra életre (Tuomas M. S. Lehtonen, 1996; Mercedes Brea López, 2004).',
+        laymanNote:
+          'Mielőtt még Carl Orff világhírűvé tette volna, ezek a dalok már hétszáz éve is éltek! Hallgasd meg, milyen frissen, szellemesen és táncosan szóltak eredeti középkori hangszereken a vándordiákok bordalai és tavaszi énekei.',
+        composerId: 'codex-buranus',
+        performerId: 'ensemble-micrologus',
+        workId: 'carmina-burana-medieval',
+        conceptId: 'node-goliard-carmina-burana',
+        citationId: 'lehtonen-1996',
+        connectionToNext: {
+          relationBadge: 'Sorskerék és mulandóság -> kottázott középkori haláltánc',
+          bridgeFact:
+            'A 14. századi nagy pestisjárvány (Fekete Halál) után a mulandóság gondolata a vágáns szatírából egyenesen a Danse Macabre, a mindenkit egyenlővé tevő haláltánc műfajába torkollott.',
+        },
+      },
+      {
+        id: 'mg-danse-macabre-medieval',
+        order: 2,
+        yearOrPeriod: '1399 körül',
+        title: 'Középkori Danse Macabre: Ad mortem festinamus (Llibre Vermell)',
+        roleBadge: 'A legkorábbi kottázott haláltánc',
+        scholarlyNote:
+          'A katalóniai Montserrat kolostorának 1399 körüli Vörös Könyvében (Llibre Vermell) fennmaradt Ad mortem festinamus („Siessünk a halál felé, hagyjuk el a bűnt”) a legkorábbi kottával fennmaradt európai haláltánc-ének: a komor memento mori szöveget meglepően élénk, közösségi zarándok-körtánc (ball rodó) ritmusával párosítja (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021; Erin Brooks, 2003).',
+        laymanNote:
+          'Képzeld el a csodálatos paradoxont: 1399-ben a montserrati zarándokok éppen a halálról és a mulandóságról énekelve jártak lendületes, élő körtáncot a kolostor udvarán!',
+        composerId: 'llibre-vermell',
+        performerId: 'jordi-savall',
+        workId: 'danse-macabre-medieval',
+        conceptId: 'node-danse-macabre-dies-irae',
+        citationId: 'greenia-sanchez-2021',
+        connectionToNext: {
+          relationBadge: 'Középkori haláltánc + Dies irae -> romantikus démoni parafrázis',
+          bridgeFact:
+            'Négyszázötven évvel később a pisai „A Halál diadala” freskó és Hans Holbein metszetei nyomán Liszt Ferenc a középkori Dies irae gyászdallamot a 19. század legvadabb zongoraversenyévé kovácsolta.',
+        },
+      },
+      {
+        id: 'mg-liszt-totentanz',
+        order: 3,
+        yearOrPeriod: '1849 - 1859',
+        title: 'Liszt Ferenc: Totentanz (Haláltánc - parafrázis a Dies irae-re), S. 126',
+        roleBadge: 'Romantikus haláltánc-parafrázis',
+        scholarlyNote:
+          'Liszt weimari remekműve a 13. századi gregorián Dies irae szekvenciát ütőhangszeres zongora-klaszterekkel, csontzörgő staccato- és glissando-variációkkal, valamint egy megrázóan szép központi templomi fúga-kánonnal formálja át a középkori Danse Macabre modern szimfonikus diadalává (Erin Brooks, 2003; Alan Walker, 1989).',
+        laymanNote:
+          'Liszt keze alatt a középkori haláltánc szó szerint felrobbantja a zongorát: dobszerű akkordütések, fagyos glissandók, majd egy gyönyörű békés templomi fúga után tomboló ördögi finálé következik!',
+        composerId: 'liszt',
+        performerId: 'bertrand-chamayou',
+        workId: 'liszt-totentanz',
+        conceptId: 'node-danse-macabre-dies-irae',
+        citationId: 'brooks-2003',
+        connectionToNext: {
+          relationBadge: 'Dies irae és harang-akusztika -> orosz késő romantika',
+          bridgeFact:
+            'A középkori Dies irae sorsmotívuma és a komor templomi harangzúgás Szergej Rahmanyinov egész életművének védjegyévé vált, már az 1892-es cisz-moll prelűd sorszerű mély háromhangos indításától kezdve.',
+        },
+      },
+      {
+        id: 'mg-rachmaninoff',
+        order: 4,
+        yearOrPeriod: '1892 - 1940',
+        title: 'Szergej Rahmanyinov: cisz-moll prelűd és a Dies irae öröksége',
+        roleBadge: 'Sorsharangok és modális tragikum',
+        scholarlyNote:
+          'Rahmanyinov zenei nyelvét mélyen áthatja a középkori Dies irae és az orosz ortodox harangzúgás retorikája (Blair Johnston, 2014): már a 19 évesen írt cisz-moll prelűd (op. 3 Nr. 2) három mély nyitóhangja és négy kottasorra írt sfffz visszatérése ugyanazt a végzetszerű, katedrálisnyi súlyt hordozza, amely később a Holtak szigetében és a Paganini-rapszódiában közvetlen Dies irae-idézetekben csúcsosodik ki.',
+        laymanNote:
+          'Rahmanyinov egész életében vonzódott a sötét, sorszerű középkori dallamokhoz és a mély harangokhoz: hallgasd meg a cisz-moll prelűd nyitó három kongását közvetlenül Liszt Haláltánca után, és azonnal érzed a rokonságot!',
+        composerId: 'rachmaninoff',
+        performerId: 'rachmaninoff-pianist',
+        workId: 'rachmaninoff-op3-2',
+        conceptId: 'node-russian-bell-prelude-rachmaninoff',
+        citationId: 'johnston-2014',
+        connectionToNext: {
+          relationBadge: 'Középkori gyökerek -> 20. századi szcenikus újjászületés',
+          bridgeFact:
+            '1934-ben Carl Orff kezébe került a 13. századi Codex Buranus nyomtatott kiadása: a középkori vágánsversekből és Fortuna forgó kerekéből 1936-ra a 20. század legismertebb kórus-kantátája született meg.',
+        },
+      },
+      {
+        id: 'mg-orff-carmina-burana',
+        order: 5,
+        yearOrPeriod: '1936 - 1937',
+        title: 'Carl Orff: Carmina Burana (O Fortuna és a 20. századi újjászületés)',
+        roleBadge: 'A Codex Buranus modern apoteózisa',
+        scholarlyNote:
+          'Orff szándékosan eltekintett a 13. századi eredeti dallamok rekonstrukciójától, és a Codex Buranus 24 kiválasztott versét (a nyitó-záró „O Fortuna” kerettől a tavaszi „Primo vere” és az „In taberna” férfikari szatíráig) elemi ritmikai ostinatókkal, statikus modális blokkokkal és két zongorás-ütőhangszeres robbanóerővel varázsolta 20. századi totális színházzá (Alexandra Kertz-Welzel, 2023; Tuomas M. S. Lehtonen, 1996).',
+        laymanNote:
+          'Így ér körbe hét évszázad: a 13. századi vándordiákok Fortuna kerekéről írt versei Carl Orff elsöprő erejű „O Fortuna” kórusában ma is az egész világ koncerttermeit megrengetik!',
+        composerId: 'carl-orff',
+        performerId: 'cristian-macelaru',
+        workId: 'orff-carmina-burana',
+        conceptId: 'node-orff-elemental-ostinato',
+        citationId: 'kertz-welzel-2023',
+      },
     ],
   },
 ];

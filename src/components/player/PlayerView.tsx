@@ -31,6 +31,10 @@ import {
 } from '../../data/visualMedia';
 import { useSynchronizedPlayer } from '../../hooks/useSynchronizedPlayer';
 import {
+  formatComposerLifespan,
+  formatHistoricalYear,
+} from '../../services/historicalDate';
+import {
   buildAbsoluteSalonUrl,
   type PlayerTabId,
 } from '../../services/salonRouter';
@@ -473,9 +477,10 @@ export function PlayerView({
                   />
                   <span className="player-header__composer">
                     {composer.fullName} (
-                    {composer.deathYear
-                      ? `${composer.birthYear} - ${composer.deathYear}`
-                      : `szül. ${composer.birthYear}`}
+                    {formatComposerLifespan(
+                      composer.birthYear,
+                      composer.deathYear,
+                    )}
                     )
                   </span>
                 </button>
@@ -504,9 +509,10 @@ export function PlayerView({
                       ? 'Hangszerelés'
                       : 'Eredeti mű'}
                     : {coComposer.fullName} (
-                    {coComposer.deathYear
-                      ? `${coComposer.birthYear} - ${coComposer.deathYear}`
-                      : `szül. ${coComposer.birthYear}`}
+                    {formatComposerLifespan(
+                      coComposer.birthYear,
+                      coComposer.deathYear,
+                    )}
                     )
                   </span>
                 </button>
@@ -546,7 +552,9 @@ export function PlayerView({
             </div>
             <div className="player-header__fact">
               <dt>Keletkezés</dt>
-              <dd className="tabular-nums">{work.compositionYear}</dd>
+              <dd className="tabular-nums">
+                {formatHistoricalYear(work.compositionYear)}
+              </dd>
             </div>
             <div className="player-header__fact">
               <dt>Hangnem</dt>

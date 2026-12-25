@@ -1,6 +1,15 @@
-export type EraId = 'barokk' | 'klasszika' | 'romantika' | 'huszadik-szazad';
+export type EraId =
+  | 'okor'
+  | 'kozepkor'
+  | 'reneszansz'
+  | 'barokk'
+  | 'klasszika'
+  | 'romantika'
+  | 'huszadik-szazad';
 
 export type GenreId =
+  | 'okori-himnusz'
+  | 'regizene-hangszeres'
   | 'billentyus-variacio'
   | 'szimfonia'
   | 'zongoraszonata'
@@ -77,6 +86,8 @@ export type PerformerRole =
   | 'karmester'
   | 'zongoraművész'
   | 'csembalóművész'
+  | 'lantművész'
+  | 'régizenei előadó'
   | 'tenor'
   | 'szoprán'
   | 'hegedűművész'

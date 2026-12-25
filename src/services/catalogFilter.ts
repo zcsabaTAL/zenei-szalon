@@ -1,3 +1,4 @@
+import { formatHistoricalYear } from './historicalDate';
 import type { ListenedFilterStatus } from '../types/listenerState';
 import type {
   ComposerProfile,
@@ -71,6 +72,7 @@ function buildWorkSearchHaystack(
     work.catalogNumber,
     work.keySignature,
     String(work.compositionYear),
+    formatHistoricalYear(work.compositionYear),
     work.instrumentationSummary,
     work.synopsisMusicological,
     work.synopsisLayman,

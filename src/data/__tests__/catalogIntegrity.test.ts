@@ -88,7 +88,7 @@ const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 const FABRICATED_PAGE_PATTERN = /\b(p\.|pp\.|oldal|o\.)\s*\d+/i;
 
 describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
-  it('contains the exact 36 verified canonical works with dual-layer musicological and layman texts and co-composer symmetry', () => {
+  it('contains the exact 50 verified canonical works with dual-layer musicological and layman texts and co-composer symmetry', () => {
     expect(SALON_WORKS.map((w) => w.id)).toEqual([
       'bach-bwv582',
       'beethoven-sym7',
@@ -126,6 +126,20 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'strauss-zarathustra',
       'zimmer-interstellar',
       'rachmaninoff-op3-2',
+      'hurrian-hymn-h6',
+      'greco-roman-seikilos-mesomedes',
+      'hildegard-o-ignis',
+      'perotin-viderunt-omnes',
+      'alfonso-cantigas',
+      'machaut-messe-nostre-dame',
+      'carmina-burana-medieval',
+      'danse-macabre-medieval',
+      'josquin-ave-maria',
+      'palestrina-missa-papae-marcelli',
+      'bakfark-fantasia',
+      'monteverdi-orfeo',
+      'liszt-totentanz',
+      'orff-carmina-burana',
     ]);
 
     for (const composer of COMPOSERS) {
@@ -211,9 +225,33 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getWorkById('strauss-zarathustra')!.formalSections).toHaveLength(9);
     expect(getWorkById('zimmer-interstellar')!.formalSections).toHaveLength(1);
     expect(getWorkById('rachmaninoff-op3-2')!.formalSections).toHaveLength(1);
+
+    // Verify exact section counts for the 14 Wave 33 works
+    expect(getWorkById('hurrian-hymn-h6')!.formalSections).toHaveLength(1);
+    expect(
+      getWorkById('greco-roman-seikilos-mesomedes')!.formalSections,
+    ).toHaveLength(1);
+    expect(getWorkById('hildegard-o-ignis')!.formalSections).toHaveLength(1);
+    expect(getWorkById('perotin-viderunt-omnes')!.formalSections).toHaveLength(1);
+    expect(getWorkById('alfonso-cantigas')!.formalSections).toHaveLength(1);
+    expect(
+      getWorkById('machaut-messe-nostre-dame')!.formalSections,
+    ).toHaveLength(6);
+    expect(
+      getWorkById('carmina-burana-medieval')!.formalSections,
+    ).toHaveLength(1);
+    expect(getWorkById('danse-macabre-medieval')!.formalSections).toHaveLength(1);
+    expect(getWorkById('josquin-ave-maria')!.formalSections).toHaveLength(1);
+    expect(
+      getWorkById('palestrina-missa-papae-marcelli')!.formalSections,
+    ).toHaveLength(3);
+    expect(getWorkById('bakfark-fantasia')!.formalSections).toHaveLength(1);
+    expect(getWorkById('monteverdi-orfeo')!.formalSections).toHaveLength(1);
+    expect(getWorkById('liszt-totentanz')!.formalSections).toHaveLength(1);
+    expect(getWorkById('orff-carmina-burana')!.formalSections).toHaveLength(6);
   });
 
-  it('validates all 82 verified YouTube recordings (75 embeddable + 7 embedRestricted) and exact section timings', () => {
+  it('validates all 113 verified YouTube recordings (98 embeddable + 15 embedRestricted, 50/50 embeddable default Recording A) and exact section timings', () => {
     const expectedRecordings: Record<
       string,
       {
@@ -715,6 +753,192 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: true,
         timingSource: 'curator-calibrated',
       },
+      'hurrian-h6-levy': {
+        videoId: '64aouN2oohM',
+        durationSec: 339,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'hurrian-h6-dumbrill': {
+        videoId: 'gynhfxQ1IO4',
+        durationSec: 221,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'hurrian-h6-pringle': {
+        videoId: 'w8tfBLvlN98',
+        durationSec: 273,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'greco-roman-seikilo-palera': {
+        videoId: 'QtZcsvBbPJM',
+        durationSec: 169,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'greco-roman-levy-seikilos': {
+        videoId: 'c4lsmdt_3LQ',
+        durationSec: 208,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'greco-roman-faraji-mesomedes': {
+        videoId: 'G1rf-Q6WmNc',
+        durationSec: 209,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'hildegard-o-ignis-harpadei': {
+        videoId: 'yNiRNiqzRsc',
+        durationSec: 297,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'hildegard-o-ignis-academy': {
+        videoId: '38AmZFhsa_c',
+        durationSec: 379,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'perotin-viderunt-score': {
+        videoId: 'W6TjML5oor4',
+        durationSec: 679,
+        embedRestricted: false,
+        timingSource: 'score-verified',
+      },
+      'perotin-viderunt-munrow': {
+        videoId: 'KA6oq_UYbyA',
+        durationSec: 711,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'alfonso-cantigas-arany': {
+        videoId: 'm3P2xWSS5YA',
+        durationSec: 161,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'alfonso-cantigas-apollos-fire': {
+        videoId: 'hCGyDmclpS8',
+        durationSec: 250,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'machaut-messe-organum': {
+        videoId: '1gEV42RKf6E',
+        durationSec: 3268,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'machaut-messe-vellard': {
+        videoId: 'ZBQxrD3d7MI',
+        durationSec: 1751,
+        embedRestricted: true,
+        timingSource: 'youtube-chapters',
+      },
+      'carmina-med-micrologus': {
+        videoId: 'fyD1exfAp3k',
+        durationSec: 357,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'carmina-med-boulanger': {
+        videoId: 'TDYVmKzU9RU',
+        durationSec: 194,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'danse-med-condor': {
+        videoId: 'nrUvOL7CVvk',
+        durationSec: 255,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'danse-med-savall': {
+        videoId: 'xzAqfYVp9mg',
+        durationSec: 319,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'josquin-ave-maria-voces8': {
+        videoId: 'kyGlFisv7Ng',
+        durationSec: 357,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'josquin-ave-maria-stile-antico': {
+        videoId: 'xGkb5KFwx1I',
+        durationSec: 351,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'palestrina-marcelli-tallis': {
+        videoId: '6RfiPXiXneY',
+        durationSec: 1874,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'palestrina-marcelli-dresden': {
+        videoId: 'KSmT4VIjEtI',
+        durationSec: 961,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'bakfark-fantasia9-benko': {
+        videoId: 'yA08_ALF5_E',
+        durationSec: 146,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'bakfark-fantasia9-kecskes': {
+        videoId: 'xIEHIO_OeKw',
+        durationSec: 216,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'monteverdi-orfeo-garsington': {
+        videoId: 'uJgQclZZSO0',
+        durationSec: 320,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'monteverdi-orfeo-alessandrini': {
+        videoId: 'JnYaVGI3mA4',
+        durationSec: 109,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'monteverdi-orfeo-dessay': {
+        videoId: 'NIr_SWt_NzY',
+        durationSec: 443,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'liszt-totentanz-chamayou': {
+        videoId: 'ZrmaZGjWg1I',
+        durationSec: 1080,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
+      'liszt-totentanz-matsuev-kocsis': {
+        videoId: 'Iow2olsuZoM',
+        durationSec: 875,
+        embedRestricted: true,
+        timingSource: 'curator-calibrated',
+      },
+      'orff-cb-macelaru': {
+        videoId: 'Yb6jULNu5ik',
+        durationSec: 3656,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
+      'orff-cb-uctv': {
+        videoId: 'QEllLECo4OM',
+        durationSec: 4270,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
     };
 
     const seenRecordingIds = new Set<string>();
@@ -722,6 +946,8 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     let restrictedCount = 0;
 
     for (const work of SALON_WORKS) {
+      // Every canonical work must have an immediately embeddable default Recording A
+      expect(work.recordings[0]?.embedRestricted).toBe(false);
       for (const recording of work.recordings) {
         expect(seenRecordingIds.has(recording.id)).toBe(false);
         seenRecordingIds.add(recording.id);
@@ -755,12 +981,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    expect(seenRecordingIds.size).toBe(82);
-    expect(embeddableCount).toBe(75);
-    expect(restrictedCount).toBe(7);
+    expect(seenRecordingIds.size).toBe(113);
+    expect(embeddableCount).toBe(98);
+    expect(restrictedCount).toBe(15);
   });
 
-  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 80 bibliography citations', () => {
+  it('maintains 100% referential integrity across the 4-pillar knowledge graph and 96 bibliography citations', () => {
     expect(KNOWLEDGE_PILLARS).toHaveLength(4);
     expect(KNOWLEDGE_PILLARS.map((p) => p.id)).toEqual([
       'form-architecture',
@@ -769,11 +995,11 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'historical-context',
     ]);
 
-    expect(KNOWLEDGE_NODES).toHaveLength(56);
-    expect(getNodesByPillar('form-architecture')).toHaveLength(20);
-    expect(getNodesByPillar('harmony-tonality')).toHaveLength(13);
-    expect(getNodesByPillar('performance-practice')).toHaveLength(13);
-    expect(getNodesByPillar('historical-context')).toHaveLength(10);
+    expect(KNOWLEDGE_NODES).toHaveLength(70);
+    expect(getNodesByPillar('form-architecture')).toHaveLength(25);
+    expect(getNodesByPillar('harmony-tonality')).toHaveLength(16);
+    expect(getNodesByPillar('performance-practice')).toHaveLength(16);
+    expect(getNodesByPillar('historical-context')).toHaveLength(13);
 
     for (const pillar of KNOWLEDGE_PILLARS) {
       expect(getNodesByPillar(pillar.id).length).toBeGreaterThanOrEqual(8);
@@ -819,12 +1045,31 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'lehman-2013',
       'johnston-2014',
     ];
+    const wave33OpenAccessCitationIds = [
+      'rahn-2022',
+      'nikolsky-2016',
+      'bergua-cavero-2013',
+      'campbell-2013',
+      'poirier-quinot-2025',
+      'nunes-le-page-2022',
+      'brea-lopez-2004',
+      'linklater-2000',
+      'lehtonen-1996',
+      'greenia-sanchez-2021',
+      'wibberley-1996',
+      'pahl-2025',
+      'wieczorek-2023',
+      'duerhammer-2011',
+      'brooks-2003',
+      'kertz-welzel-2023',
+    ];
     const wave27OpenAccessSet = new Set([
       ...wave27OpenAccessCitationIds,
       ...wave31OpenAccessCitationIds,
+      ...wave33OpenAccessCitationIds,
     ]);
 
-    expect(LITERATURE_CITATIONS).toHaveLength(80);
+    expect(LITERATURE_CITATIONS).toHaveLength(96);
     expect(LITERATURE_CITATIONS.map((c) => c.id)).toEqual([
       'lendvai-1955',
       'kroo-1980',
@@ -872,6 +1117,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'durr-2005',
       ...wave27OpenAccessCitationIds,
       ...wave31OpenAccessCitationIds,
+      ...wave33OpenAccessCitationIds,
     ]);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
@@ -1049,15 +1295,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 31 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (48 journals, 32 monographs, 141 Wikipedia, 29 IMSLP scores, 36 MEK OSZK, 11 videos, 12 portals = 309, 56 concepts)', () => {
-    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(48);
+  it('validates Wave 33 LIBRARY_SOURCES and CONCEPT_WIKIPEDIA_LINKS integrity (64 journals, 32 monographs, 198 Wikipedia, 39 IMSLP scores, 50 MEK OSZK, 11 videos, 12 portals = 406, 70 concepts)', () => {
+    expect(JOURNAL_LIBRARY_ITEMS).toHaveLength(64);
     expect(MONOGRAPH_LIBRARY_ITEMS).toHaveLength(32);
-    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(141);
-    expect(IMSLP_SCORE_ITEMS).toHaveLength(29);
-    expect(MEK_LIBRARY_ITEMS).toHaveLength(36);
+    expect(WIKIPEDIA_LIBRARY_ITEMS).toHaveLength(198);
+    expect(IMSLP_SCORE_ITEMS).toHaveLength(39);
+    expect(MEK_LIBRARY_ITEMS).toHaveLength(50);
     expect(VIDEO_LIBRARY_ITEMS).toHaveLength(11);
     expect(PORTAL_LIBRARY_ITEMS).toHaveLength(12);
-    expect(LIBRARY_SOURCES).toHaveLength(309);
+    expect(LIBRARY_SOURCES).toHaveLength(406);
 
     const workIds = new Set(SALON_WORKS.map((w) => w.id));
     const composerIds = new Set(COMPOSERS.map((c) => c.id));
@@ -1066,7 +1312,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     const seenLibraryIds = new Set<string>();
 
     const allowedUrlPattern =
-      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|real\.mtak\.hu\/|magyarzene\.eu\/|(www\.)?mtosmt\.org\/|ojs\.zrc-sazu\.si\/|www\.gmth\.de\/|doiserbia\.nb\.rs\/|elischolar\.library\.yale\.edu\/|taju\.uniarts\.fi\/|manuscript-journal\.ru\/|kmhj\.ukma\.edu\.ua\/|www\.akjournals\.com\/|imti\.sias\.ru\/|reference-global\.com\/|studia\.reviste\.ubbcluj\.ro\/|www\.erudit\.org\/|pressto\.amu\.edu\.pl\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}|doaj\.org\/|matthewfrankemusicology\.com\/|openmusictheory\.github\.io\/|viva\.pressbooks\.pub\/openmusictheory\/|www\.open\.edu\/openlearn\/|openlibrary\.org\/subjects\/music_theory|guides\.lib\.virginia\.edu\/|play\.google\.com\/store\/apps\/details\?id=com\.imslp\.app|oszk\.hu\/zenemuvek|hangtar\.oszk\.hu\/|fszek\.hu\/music\/|lfze\.hu\/data\/LFZE\.HU\/|zeneigyujtemeny\.wordpress\.com\/)/;
+      /^https:\/\/(doi\.org\/10\.|real-j\.mtak\.hu\/|real\.mtak\.hu\/|magyarzene\.eu\/|(www\.)?mtosmt\.org\/|ojs\.zrc-sazu\.si\/|www\.gmth\.de\/|doiserbia\.nb\.rs\/|elischolar\.library\.yale\.edu\/|taju\.uniarts\.fi\/|manuscript-journal\.ru\/|kmhj\.ukma\.edu\.ua\/|www\.akjournals\.com\/|imti\.sias\.ru\/|reference-global\.com\/|studia\.reviste\.ubbcluj\.ro\/|www\.erudit\.org\/|pressto\.amu\.edu\.pl\/|pmc\.ncbi\.nlm\.nih\.gov\/|journals\.openedition\.org\/|revistas\.ucm\.es\/|www\.mdpi\.com\/|hal\.science\/|idus\.us\.es\/|czasopisma\.ispan\.pl\/|ojs\.lib\.uwo\.ca\/|scholarworks\.uark\.edu\/|nrme\.no\/|journal\.fi\/|www\.caminodesantiago\.gal\/|digitalcommons\.cedarville\.edu\/|research\.ebsco\.com\/plink\/|search\.worldcat\.org\/search\?q=|(en|hu|nl)\.wikipedia\.org\/wiki\/|imslp\.org\/|mek\.oszk\.hu\/|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}|doaj\.org\/|matthewfrankemusicology\.com\/|openmusictheory\.github\.io\/|viva\.pressbooks\.pub\/openmusictheory\/|www\.open\.edu\/openlearn\/|openlibrary\.org\/subjects\/music_theory|guides\.lib\.virginia\.edu\/|play\.google\.com\/store\/apps\/details\?id=com\.imslp\.app|oszk\.hu\/zenemuvek|hangtar\.oszk\.hu\/|fszek\.hu\/music\/|lfze\.hu\/data\/LFZE\.HU\/|zeneigyujtemeny\.wordpress\.com\/)/;
 
     for (const item of LIBRARY_SOURCES) {
       expect(seenLibraryIds.has(item.id)).toBe(false);
@@ -1092,9 +1338,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    // Verify all 56 concepts have verified Wikipedia links and no orphan keys exist
+    // Verify all 70 concepts have verified Wikipedia links and no orphan keys exist
     const conceptLinkKeys = Object.keys(CONCEPT_WIKIPEDIA_LINKS);
-    expect(conceptLinkKeys).toHaveLength(56);
+    expect(conceptLinkKeys).toHaveLength(70);
     for (const node of KNOWLEDGE_NODES) {
       const links = CONCEPT_WIKIPEDIA_LINKS[node.id];
       expect(links).toBeDefined();
@@ -1107,9 +1353,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       expect(nodeIds.has(key)).toBe(true);
     }
 
-    // Verify every work has Wikipedia links, and all 29 public-domain works have IMSLP links
-    // Permanent EU-copyright IMSLP guard: ZERO IMSLP for Dubrovay, Stravinsky, Vaughan Williams, Max Richter, Kodály (d. 1967, EU copyright until 2038!), and living composer Hans Zimmer!
-    const copyrightProtectedWorkIds = new Set([
+    // Verify every work has Wikipedia links, and all 39 EU public-domain works with IMSLP scores have IMSLP links
+    // Permanent EU-copyright IMSLP guard: ZERO IMSLP for Dubrovay, Stravinsky, Vaughan Williams, Max Richter, Kodály (d. 1967, EU copyright until 2038), living composer Hans Zimmer, and Carl Orff (d. 1982, EU copyright until 2053). Also exclude ancient epigraphy/unpitched neumes without IMSLP editions.
+    const worksWithoutImslp = new Set([
       'dubrovay-fellini',
       'stravinsky-sacre',
       'vaughan-williams-lark',
@@ -1117,12 +1363,29 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'kodaly-galanta',
       'kodaly-hary-janos',
       'zimmer-interstellar',
+      'orff-carmina-burana',
+      'hurrian-hymn-h6',
+      'greco-roman-seikilos-mesomedes',
+      'carmina-burana-medieval',
     ]);
     expect(
       IMSLP_SCORE_ITEMS.some((item) => item.id === 'imslp-zimmer-interstellar'),
     ).toBe(false);
     expect(
       getWorkExternalSources('zimmer-interstellar').some(
+        (l) => l.kind === 'imslp',
+      ),
+    ).toBe(false);
+    // Mandatory permanent EU copyright IMSLP guard for Carl Orff (d. 1982, protected in EU until 2053)
+    expect(
+      IMSLP_SCORE_ITEMS.some(
+        (item) =>
+          item.id === 'imslp-orff-carmina-burana' ||
+          item.relatedWorkIds.includes('orff-carmina-burana'),
+      ),
+    ).toBe(false);
+    expect(
+      getWorkExternalSources('orff-carmina-burana').some(
         (l) => l.kind === 'imslp',
       ),
     ).toBe(false);
@@ -1133,23 +1396,23 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
           (l) => l.kind === 'wikipedia-en' || l.kind === 'wikipedia-hu',
         ),
       ).toBe(true);
-      if (copyrightProtectedWorkIds.has(work.id)) {
+      if (worksWithoutImslp.has(work.id)) {
         expect(workSources.some((l) => l.kind === 'imslp')).toBe(false);
       } else {
         expect(workSources.some((l) => l.kind === 'imslp')).toBe(true);
       }
     }
 
-    // Verify all 29 composers have verified HU Wikipedia URLs
+    // Verify all 42 composers have verified HU Wikipedia URLs
     for (const composer of COMPOSERS) {
       expect(composer.wikipediaHuUrl).toMatch(
         /^https:\/\/hu\.wikipedia\.org\/wiki\//,
       );
     }
 
-    // Verify exact 24 performers with HU Wikipedia URLs
+    // Verify exact 29 performers with HU Wikipedia URLs
     const performersWithHu = PERFORMERS.filter((p) => Boolean(p.wikipediaHuUrl));
-    expect(performersWithHu).toHaveLength(24);
+    expect(performersWithHu).toHaveLength(29);
     for (const performer of performersWithHu) {
       expect(performer.wikipediaHuUrl).toMatch(
         /^https:\/\/hu\.wikipedia\.org\/wiki\//,
@@ -1204,18 +1467,27 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(warWiki?.externalLinks).toHaveLength(1);
   });
 
-  it('validates Wave 31 composer (29/29 portraits!) and performer (72) biographies, verified portraits (79 assignments), and living-composer / ensemble / monogram fields', () => {
+  it('validates Wave 33 composer (42/42 portraits!) and performer (102) biographies, verified portraits (96 assignments), and living-composer / ensemble / monogram fields', () => {
     const portraitsDir = path.resolve(process.cwd(), 'public/portraits');
     let composerPortraitCount = 0;
     let performerPortraitCount = 0;
     const livingComposerIds = new Set(['dubrovay', 'max-richter', 'hans-zimmer']);
+    const anchorDateComposerIds = new Set([
+      'hurrian-scribe',
+      'mesomedes',
+      'codex-buranus',
+      'llibre-vermell',
+    ]);
 
-    expect(COMPOSERS).toHaveLength(29);
+    expect(COMPOSERS).toHaveLength(42);
     for (const composer of COMPOSERS) {
       expect(composer.birthDateAndPlace.length).toBeGreaterThan(8);
       if (livingComposerIds.has(composer.id)) {
         expect(composer.deathYear).toBeUndefined();
         expect(composer.deathDateAndPlace).toBeUndefined();
+      } else if (anchorDateComposerIds.has(composer.id)) {
+        expect(composer.deathYear).toBe(composer.birthYear);
+        expect(composer.deathDateAndPlace?.length ?? 0).toBeGreaterThan(8);
       } else {
         expect(composer.deathYear).toBeGreaterThan(composer.birthYear);
         expect(composer.deathDateAndPlace?.length ?? 0).toBeGreaterThan(8);
@@ -1294,6 +1566,32 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'jean-christophe-spinosi',
       'imperial-orchestra',
       'richard-mcveigh',
+      'michael-levy',
+      'richard-dumbrill',
+      'peter-pringle',
+      'seikilo-ensemble',
+      'farya-faraji',
+      'harpa-dei',
+      'gregorian-chant-academy',
+      'david-munrow',
+      'notre-dame-score-ensemble',
+      'apollos-fire',
+      'arany-zoltan',
+      'dominique-vellard',
+      'ensemble-organum',
+      'ensemble-micrologus',
+      'eric-boulanger-consort',
+      'montserrat-pilgrim-ensemble',
+      'tallis-scholars',
+      'dresdner-kammerchor',
+      'kecskes-egyuttes',
+      'natalie-dessay',
+      'rinaldo-alessandrini',
+      'garsington-opera',
+      'denis-matsuev',
+      'kocsis-zoltan',
+      'cristian-macelaru',
+      'uc-davis-symphony',
     ]);
     const customPerformerPortraitIds = new Set([
       'voices-of-music',
@@ -1304,7 +1602,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'constantinos-carydis',
     ]);
 
-    expect(PERFORMERS).toHaveLength(72);
+    expect(PERFORMERS).toHaveLength(102);
     for (const performer of PERFORMERS) {
       if (performer.role === 'együttes') {
         expect(performer.birthYear).toBeUndefined();
@@ -1392,14 +1690,14 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(
       getPerformerById('kings-college-choir')?.portrait?.objectPosition,
     ).toBe('center 42%');
-    expect(monogramPerformerIds.size).toBe(22);
-    expect(composerPortraitCount).toBe(29);
-    expect(performerPortraitCount).toBe(50);
-    expect(composerPortraitCount + performerPortraitCount).toBe(79);
+    expect(monogramPerformerIds.size).toBe(48);
+    expect(composerPortraitCount).toBe(42);
+    expect(performerPortraitCount).toBe(54);
+    expect(composerPortraitCount + performerPortraitCount).toBe(96);
   });
 
-  it('validates Wave 31 HUNGARIAN_CONNECTIONS integrity for all 36 canonical works and verified MEK OSZK URLs', () => {
-    expect(Object.keys(HUNGARIAN_CONNECTIONS)).toHaveLength(36);
+  it('validates Wave 33 HUNGARIAN_CONNECTIONS integrity for all 50 canonical works and verified MEK OSZK URLs', () => {
+    expect(Object.keys(HUNGARIAN_CONNECTIONS)).toHaveLength(50);
     for (const work of SALON_WORKS) {
       const conn = getHungarianConnectionForWork(work.id);
       expect(conn).toBeDefined();
@@ -1553,7 +1851,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 31 WORK_VISUAL_MEDIA local cover and 36/36 gallery assets on disk and distinct Wikimedia Commons links', () => {
+  it('validates Wave 33 WORK_VISUAL_MEDIA local cover and 50/50 gallery assets on disk and distinct Wikimedia Commons links', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     expect(Object.keys(WORK_VISUAL_MEDIA)).toHaveLength(SALON_WORKS.length);
 

@@ -779,6 +779,321 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 38%',
     },
   },
+  'hurrian-hymn-h6': {
+    coverPath: './covers/hurrian-hymn-h6.jpg',
+    coverAlt:
+      'A királynő arany lírája az uri királysírokból (Kr. e. 2500 körül, Iraki Nemzeti Múzeum)',
+    coverCaption:
+      'Az uri királyi arany líra (Kr. e. 2500 körül): a mezopotámiai és ugariti kísérőhangszer ősi típusa',
+    coverCredit:
+      'CC BY-SA 4.0 · Osama Shukir Muhammed Amin FRCP(Glasg) · Wikimedia Commons',
+    coverSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:The_Queen's_gold_lyre_from_the_Royal_Cemetery_at_Ur._C._2500_BCE._Iraq_Museum.jpg",
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/hurrian-hymn-h6-gallery.jpg',
+      alt: 'Az ősi Ugarit (Rász Samra) királyi palotájának és boltíves kőépületeinek régészeti romjai Szíriában',
+      title: 'Ugarit (Rász Samra) régészeti lelőhelye',
+      caption:
+        'Az ókori Ugarit királyi palotakomplexuma, ahol az RS 15.30+15.49+17.387 ékírásos zenei agyagtábla előkerült',
+      credit: 'CC BY 3.0 · Disdero · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ugarit_Corbel.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'greco-roman-seikilos-mesomedes': {
+    coverPath: './covers/greco-roman-seikilos-mesomedes.jpg',
+    coverAlt:
+      'Szeikilosz márvány síroszlopa a világ legrégebbi fennmaradt teljes görög kottás dalával (Kr. u. 1 - 2. század, Dán Nemzeti Múzeum)',
+    coverCaption:
+      'Szeikilosz sírfelirata (Tralleisz, Kr. u. 1 - 2. sz.): görög betűkotta és ritmusjelek kőbe vésve',
+    coverCredit: 'CC BY-SA 4.0 · Artem.G · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Seikilos_epitaph_04.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/greco-roman-seikilos-mesomedes-gallery.jpg',
+      alt: 'Krétai Meszomédész himnuszainak görög hangszeres-vokális betűkottás kéziratlapja',
+      title: 'Meszomédész himnuszainak kottaképe',
+      caption:
+        'Hadrianus császár krétai udvari költője, Meszomédész himnuszainak (a Múzsához, Hélioszhoz és Nemesziszhez) kéziratos hagyománya',
+      credit: 'Közkincs (Public Domain) · Dimitri1cantemir · Wikimedia Commons',
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Mesomede's_Hymns.jpg",
+      objectPosition: 'center 40%',
+    },
+  },
+  'hildegard-o-ignis': {
+    coverPath: './covers/hildegard-o-ignis.jpg',
+    coverAlt:
+      'Bingeni Szent Hildegárd középkori miniatúrája, amint isteni sugallatra jegyzi fel látomásait (Liber Scivias kódex)',
+    coverCaption:
+      'Bingeni Szent Hildegárd (1098 - 1179) középkori ábrázolása látomásainak lejegyzése közben',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg',
+    coverObjectPosition: 'center 34%',
+    galleryItem: {
+      path: './media/hildegard-o-ignis-gallery.jpg',
+      alt: 'Angyali karok körkörös középkori kódexminiatúrája Bingeni Szent Hildegárd látomásos művéből',
+      title: 'Angyali hierarchia (Hildegárd-kódex)',
+      caption:
+        'A Scivias-kódex ragyogó középkori miniatúrája: a mennyei harmónia és az O ignis Spiritus Paracliti látomásos tere',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:07angels-hildegard_von_bingen.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'perotin-viderunt-omnes': {
+    coverPath: './covers/perotin-viderunt-omnes.jpg',
+    coverAlt:
+      'A párizsi Notre-Dame székesegyház gótikus nyugati homlokzata, a korai többszólamú iskola szülőhelye',
+    coverCaption:
+      'A párizsi Notre-Dame katedrális, ahol 1198 karácsonyán Pérotin négyszólamú Viderunt omnes organuma felhangzott',
+    coverCredit: 'CC0 · Ali Sabbagh · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris%2C_4_October_2017.jpg',
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/perotin-viderunt-omnes-gallery.jpg',
+      alt: 'Pérotin középkori többszólamú organum-kéziratának (Alleluia nativitas) kottalapja',
+      title: 'Notre-Dame organum-kéziratlap (Pérotin)',
+      caption:
+        'A Notre-Dame iskola modális ritmusú organum-kottázása a 13. századi kéziratos hagyományban',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Perotin_-_Alleluia_nativitas.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'alfonso-cantigas': {
+    coverPath: './covers/alfonso-cantigas.jpg',
+    coverAlt:
+      'Középkori anafil trombitások kottával együtt ábrázolva X. Bölcs Alfonz Cantigas de Santa Maria kódexéből',
+    coverCaption:
+      'Zenészek és menzurális kottasorok X. Bölcs Alfonz kasztíliai udvarának Cantigas de Santa Maria kódexéből',
+    coverCredit:
+      'Közkincs (Public Domain) · X. Bölcs Alfonz udvari műhelye (1251 - 1284) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Anafil_players%2C_Cantigas_de_Santa_Maria%2C_Bl-2_286R_cropped_with_music.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/alfonso-cantigas-gallery.jpg',
+      alt: 'X. Bölcs Alfonz kasztíliai király diktálja a Cantigas de Santa Maria énekeit udvari írnokainak és muzsikusainak',
+      title: 'X. Alfonz udvari műhelye (Escorial-kódex)',
+      caption:
+        '13. századi spanyol kódexminiatúra a Cantigas de Santa Maria összeállításáról Toledóban és Sevillában',
+      credit:
+        'Közkincs (Public Domain) · 13. századi spanyol miniátor · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:13th-century_unknown_painters_-_Cantigas_de_Alfonso_el_Sabio_-_WGA16031.jpg',
+      objectPosition: 'center 36%',
+    },
+  },
+  'machaut-messe-nostre-dame': {
+    coverPath: './covers/machaut-messe-nostre-dame.jpg',
+    coverAlt:
+      'A reimsi Notre-Dame székesegyház gótikus nyugati homlokzata, Guillaume de Machaut kanonoki szolgálatának színhelye',
+    coverCaption:
+      'A reimsi Notre-Dame katedrális: Guillaume de Machaut 1360 körül itt alkotta meg a zenetörténet első egységes ciklusmiséjét',
+    coverCredit: 'CC BY-SA 4.0 · Gennadii Saus i Segura · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_west_facade_of_Notre-Dame_Cathedral_in_Reims.jpg',
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/machaut-messe-nostre-dame-gallery.jpg',
+      alt: 'Guillaume de Machaut Messe de Nostre Dame Kyrie tételének eredeti 14. századi kottaképe',
+      title: 'Messe de Nostre Dame: a Kyrie kézirata',
+      caption:
+        'A szerző felügyelete alatt készült 14. századi Ars Nova kódexlap a négyszólamú izoritmikus Kyrie tétellel',
+      credit:
+        'Közkincs (Public Domain) · 14. századi kézirat (Machaut műhelye) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Guillaume_de_Machaut_-_Kyrie_da_Missa_de_Notre-Dame.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'carmina-burana-medieval': {
+    coverPath: './covers/carmina-burana-medieval.jpg',
+    coverAlt:
+      'Szerencsekerék (Rota Fortunae) miniatúra a 13. századi Codex Buranus (Carmina Burana) kéziratból',
+    coverCaption:
+      'Fortuna kereke (Rota Fortunae): a 13. századi Codex Buranus legismertebb illuminált lapja',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:CarminaBurana_wheel.jpg',
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/carmina-burana-medieval-gallery.jpg',
+      alt: 'Középkori illuminált kéziratlap a Codex Buranus (Clm 4660) vágáns gyűjteményéből',
+      title: 'Codex Buranus (Clm 4660) kódexlap',
+      caption:
+        'A benediktbeuerni apátságban fennmaradt 13. századi vágáns énekeskönyv egyik díszített pergamenlapja',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:CarminaBurana2.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'danse-macabre-medieval': {
+    coverPath: './covers/danse-macabre-medieval.jpg',
+    coverAlt:
+      'Bernt Notke 15. századi Haláltánc (Danse Macabre) festményének részlete a tallinni Szent Miklós-templomból',
+    coverCaption:
+      'Bernt Notke Haláltánc (Danse Macabre, 15. sz. vége): a késő középkori haláltánc-képzet és az Ad mortem festinamus világa',
+    coverCredit: 'Közkincs (Public Domain) · Bernt Notke · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Bernt_Notke_Danse_Macabre.jpg',
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/danse-macabre-medieval-gallery.jpg',
+      alt: 'A montserrati Llibre Vermell (Vörös Könyv, 1399 körül) eredeti kottás pergamenlapja (Mariam matrem virginem)',
+      title: 'Llibre Vermell de Montserrat kódexlap',
+      caption:
+        'A katalán Montserrat bencés kolostor zarándok-kódexe, amely az Ad mortem festinamus táncos kottáját is megőrizte',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Mariam_matrem_virginem.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'josquin-ave-maria': {
+    coverPath: './covers/josquin-ave-maria.jpg',
+    coverAlt:
+      'Josquin des Prez reneszánsz fametszet-portréja (Petrus Opmeer gyűjteményéből, 1611)',
+    coverCaption:
+      'Josquin des Prez (kb. 1450 - 1521): a franko-flamand reneszánsz polifónia legnagyobb mestere',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Josquin_woodcut.jpg',
+    coverObjectPosition: 'center 32%',
+    galleryItem: {
+      path: './media/josquin-ave-maria-gallery.jpg',
+      alt: 'I. Ercole d Este ferrarai herceg reneszánsz portréja (Dosso Dossi), Josquin des Prez mecénása',
+      title: 'I. Ercole d Este, Ferrara hercege',
+      caption:
+        'A ferrarai udvar mecénása (Dosso Dossi festménye), aki 1503-ban a kor legmagasabb fizetésével hívta meg Josquint Itáliába',
+      credit:
+        'Közkincs (Public Domain) · Dosso Dossi · Wikimedia Commons',
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Ercole_I_d'Este.jpg",
+      objectPosition: 'center 28%',
+    },
+  },
+  'palestrina-missa-papae-marcelli': {
+    coverPath: './covers/palestrina-missa-papae-marcelli.jpg',
+    coverAlt:
+      'A római Lateráni Szent János-bazilika (San Giovanni in Laterano) monumentális homlokzata',
+    coverCaption:
+      'A római Lateráni Szent János-bazilika, ahol Palestrina 1555 és 1560 között karnagyként működött',
+    coverCredit: 'CC BY-SA 2.5 · Pedro Reis · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:San_Giovanni_Laterano_Rom.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/palestrina-missa-papae-marcelli-gallery.jpg',
+      alt: 'Giovanni Pierluigi da Palestrina Missa Papae Marcelli hatszólamú Kyrie tételének kottaképe',
+      title: 'Missa Papae Marcelli: hatszólamú Kyrie',
+      caption:
+        'A hatszólamú a cappella polifónia kristálytiszta, szövegérthető ellenpontja Palestrina főművében',
+      credit: 'GPL · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Palestrina_missa_papae_macelli_kyrie.PNG',
+      objectPosition: 'center 42%',
+    },
+  },
+  'bakfark-fantasia': {
+    coverPath: './covers/bakfark-fantasia.jpg',
+    coverAlt:
+      'Bakfark Bálint (Valentin Greff Bakfark) 16. századi reneszánsz portréja',
+    coverCaption:
+      'Bakfark Bálint (1507 - 1576): a brassói születésű magyar-erdélyi lantvirtuóz és polifonikus mester',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Valentin_Greff_Bakfark.jpg',
+    coverObjectPosition: 'center 28%',
+    galleryItem: {
+      path: './media/bakfark-fantasia-gallery.jpg',
+      alt: 'Bakfark Bálint 1564-es párizsi lanttabulatúrájának eredeti reneszánsz kottalapja',
+      title: 'Bakfark Bálint lanttabulatúrája (Párizs, 1564)',
+      caption:
+        'Francia típusú betűs lanttabulatúra Bakfark Bálint 16. századi nyomtatott gyűjteményéből',
+      credit:
+        'Közkincs (Public Domain) · Valentin Bakfark (1564) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Tabulature_Valentin_Bakfark.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'monteverdi-orfeo': {
+    coverPath: './covers/monteverdi-orfeo.jpg',
+    coverAlt:
+      'Orpheusz lanttal a kezében (Cesare Gennari 17. századi olasz festménye)',
+    coverCaption:
+      'Orpheusz, a zene erejével az Alvilágot is megható mítoszi énekes (Cesare Gennari festménye)',
+    coverCredit: 'Közkincs (Public Domain) · Cesare Gennari · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Cesare_Gennari_Orfeo.jpg',
+    coverObjectPosition: 'center 30%',
+    galleryItem: {
+      path: './media/monteverdi-orfeo-gallery.jpg',
+      alt: 'Claudio Monteverdi L Orfeo című operájának 1609-es velencei első kiadású címlapja (Ricciardo Amadino)',
+      title: 'Az 1609-es velencei L Orfeo címlapja',
+      caption:
+        'Claudio Monteverdi 1607-es mantovai ősbemutatója után Velencében megjelent partitúrájának eredeti címlapja',
+      credit:
+        'Közkincs (Public Domain) · Claudio Monteverdi (1609) · Wikimedia Commons',
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Frontispiece_of_L'Orfeo.jpg",
+      objectPosition: 'center 36%',
+    },
+  },
+  'liszt-totentanz': {
+    coverPath: './covers/liszt-totentanz.jpg',
+    coverAlt:
+      'A halál diadala (Il Trionfo della Morte) 14. századi freskó a pisai Camposanto Monumentaléból (Buonamico Buffalmacco)',
+    coverCaption:
+      'A halál diadala freskó a pisai Camposantóban (Buonamico Buffalmacco): Liszt 1838-as látogatásának közvetlen ihletforrása',
+    coverCredit:
+      'Közkincs (Public Domain) · Buonamico Buffalmacco · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Buonamico_Buffalmacco_001.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/liszt-totentanz-gallery.jpg',
+      alt: 'Haláltánc fametszet a Nürnbergi Krónikából (Michael Wolgemut, 1493)',
+      title: 'Haláltánc a Nürnbergi Krónikában (1493)',
+      caption:
+        'Michael Wolgemut 1493-as fametszete: a középkori haláltánc-ikonográfia és a Dies irae variációs szelleme',
+      credit:
+        'Közkincs (Public Domain) · Michael Wolgemut · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_-_Dance_of_Death_(CCLXIIIIv).jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'orff-carmina-burana': {
+    coverPath: './covers/orff-carmina-burana.jpg',
+    coverAlt:
+      'A bajorországi Benediktbeuern kolostor épületegyüttese, ahol a Carmina Burana kéziratot megtalálták',
+    coverCaption:
+      'A benediktbeuerni apátság: innen került elő 1803-ban a középkori versgyűjtemény, amelyből Carl Orff 1936-os kantátája született',
+    coverCredit: 'CC BY-SA 3.0 · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Kloster_Benediktbeuern-1.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/orff-carmina-burana-gallery.jpg',
+      alt: 'Carl Orff Carmina Burana 1959-es müncheni színlapja és előadási emléklapja',
+      title: 'Carmina Burana színpadi hagyomány (München, 1959)',
+      caption:
+        'Carl Orff szcenikus kantátájának bajorországi előadástörténeti emléke 1959-ből',
+      credit: 'CC BY-SA 3.0 · UweJuergens · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Orff%2C_C._Carmina_Burana_(M%C3%BCnchen%2C_1959).JPG',
+      objectPosition: 'center 38%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

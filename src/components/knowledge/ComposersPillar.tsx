@@ -26,6 +26,10 @@ import {
   getCitationsForWork,
   getNodesForWork,
 } from '../../data/salonKnowledgeGraph';
+import {
+  formatComposerLifespan,
+  formatHistoricalYear,
+} from '../../services/historicalDate';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { KnowledgeNode, LiteratureCitation } from '../../types/musicology';
@@ -45,7 +49,7 @@ export interface ComposersPillarProps {
 }
 
 function formatComposerYears(birthYear: number, deathYear?: number): string {
-  return deathYear ? `${birthYear} - ${deathYear}` : `szül. ${birthYear}`;
+  return formatComposerLifespan(birthYear, deathYear);
 }
 
 export function ComposersPillar({
@@ -414,7 +418,7 @@ export function ComposersPillar({
                           {GENRE_LABELS[work.genre]}
                         </span>
                         <span className="tabular-nums">
-                          {work.compositionYear}
+                          {formatHistoricalYear(work.compositionYear)}
                         </span>
                         <span>{work.keySignature}</span>
                         <span>{formatMinutesHu(work.estimatedDurationMin)}</span>

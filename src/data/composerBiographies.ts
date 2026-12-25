@@ -2521,6 +2521,1073 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  'hurrian-scribe': {
+    portrait: {
+      fileName: 'hurrian-scribe.jpg',
+      altText:
+        'Mezopotámiai királyi líra régészeti emléke Urból, az ugariti királyi írnok zenei hagyományának jelképe',
+      caption: 'Ókori mezopotámiai líra (Ur, Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Ur_lyre.jpg',
+      objectPosition: 'center 32%',
+    },
+    birthDateAndPlace: 'Kr. e. 1450 körül, Ugarit (Rász Samra, Szíria)',
+    deathDateAndPlace: 'Kr. e. 1380 körül, Ugarit királyi udvara',
+    nationalityOrOrigin: 'Hurri / Ugariti (Ókori Közel-Kelet)',
+    majorCenters: ['Ugarit (Rász Samra)', 'Babilon', 'Nippur', 'Ur'],
+    biographyNarrative:
+      'A 6. számú hurri himnusz (h.6) szerzője és lejegyzője a késő bronzkori Ugarit (a mai Szíria Földközi-tengeri partvidéke) kozmopolita királyi udvarában működött Kr. e. 1400 körül. Az ékírásos agyagtábla kolofonja két nevet is megőrzött: Ammurabi írnokot és Tapšiḫuni nevét (aki a dallam szerzője vagy előadója lehetett), egy olyan művelt udvari közegben, ahol a hurri, az akkád-babiloni és az ugariti kultúra termékenyen fonódott össze.\n\nA babiloni zeneelméleti hagyomány már évszázadokkal korábban matematikai pontossággal megnevezte a kilenchúros líra (sammû) hétfokú diatonikus hangolásait és hangközeit. Az ugariti írnok ezt az évezredes babiloni rendszert használta fel arra, hogy Nikkal holdistennőhöz szóló hurri kultikus éneket rögzítsen agyagba, megalkotva az emberiség legkorábbi fennmaradt, közel teljes kottás zeneművét.',
+    biographyTimeline: [
+      {
+        period: 'Kr. e. 1800 - 1500',
+        place: 'Nippur, Ur és Babilon',
+        title: 'A babiloni hétfokú hangolási rendszer kialakulása',
+        detail:
+          'Óbabiloni ékírásos táblák (köztük a CBS 10996 és a U.7/80) rögzítik a kilenchúros líra hét diatonikus hangolását és a hangköznevek pontos rendszerét.',
+      },
+      {
+        period: 'Kr. e. 1400 körül',
+        place: 'Ugarit királyi palotája (Rász Samra)',
+        title: 'A 6. számú hurri himnusz (h.6) agyagba vésése',
+        detail:
+          'Ammurabi írnok a nid qabli hangolású, Nikkal holdistennőhöz szóló zaluzi himnuszt ékírással rögzíti az RS 15.30+15.49+17.387 agyagtáblán.',
+        highlightsSalonWorkId: 'hurrian-hymn-h6',
+      },
+      {
+        period: '1950 - 1955',
+        place: 'Rász Samra (Szíria) és Damaszkusz',
+        title: 'Az ugariti kottatöredékek régészeti feltárása',
+        detail:
+          'Francia régészek Claude Schaeffer vezetésével feltárják a 36 hurri zenei agyagtábla-töredéket, köztük az egyetlen közel teljes darabot, a h.6-ot.',
+      },
+      {
+        period: '1974 - 2022',
+        place: 'Berkeley, Oxford és nemzetközi műhelyek',
+        title: 'A 3400 éves kotta megfejtése és élő hangzása',
+        detail:
+          'Anne Draffkorn Kilmer, Martin L. West, Richard Dumbrill és Jay Rahn kutatásai nyomán újra megszólal az emberiség legkorábbi lejegyzett dala.',
+      },
+    ],
+    historicalInfluences: [
+      'A sumér-babiloni templomi énekművészet és az uri királyi lírák hangszeres kultúrája',
+      'Az óbabiloni hétfokú diatonikus hangolás-elmélet (nid qabli, išartum, qablītum)',
+      'A kelet-mediterrán hurri-ugariti holdistennő-kultusz (Nikkal tisztelete)',
+    ],
+    historicalLegacy:
+      'Az ugariti királyi írnok agyagtáblája döntő bizonyítéka annak, hogy a hétfokú diatonikus zenei gondolkodás nem az ókori görögöknél született a semmiből, hanem legalább ezer évvel korábban már kiforrott elmélettel virágzott Mezopotámiában és Szíriában.',
+    keyWorks: [
+      {
+        title: '6. számú hurri himnusz Nikkal istennőhöz (h.6)',
+        catalogOrYear: 'RS 15.30+15.49+17.387 (Kr. e. 1400 körül)',
+        significance:
+          'A világ legrégebbi közel teljes fennmaradt kottás zeneműve, hurri szöveggel és babiloni hangköz-jelöléssel.',
+      },
+      {
+        title: 'Ugariti hurri kottatöredékek (h.1 - h.36)',
+        catalogOrYear: 'Kr. e. 14. század',
+        significance:
+          'Töredékes agyagtáblák sora, amelyek ugyanannak a királyi zenei műhelynek a liturgikus repertoárját dokumentálják.',
+      },
+      {
+        title: 'Babiloni hangolási tábla (U.7/80)',
+        catalogOrYear: 'Kr. e. 18. század (Ur)',
+        significance:
+          'A hurri himnusz megfejtésének kulcsa: a hét diatonikus líra-hangolás körkörös áthangolási rendszere.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Hurri_himnusz',
+    wikipediaAttribution:
+      'Életrajzi és történeti adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  mesomedes: {
+    portrait: {
+      fileName: 'mesomedes.jpg',
+      altText:
+        'Szeikilosz márvány síroszlopának görög betűkottás felirata, a görög-római császárkor hiteles zenei emléke',
+      caption: 'Szeikilosz sírfeliratának kottarészlete (Artem.G)',
+      creator: 'Artem.G',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Seikilos_epitaph_02.jpg',
+      objectPosition: 'center 30%',
+    },
+    birthDateAndPlace: 'Kr. u. 90 körül, Kréta (Római Birodalom)',
+    deathDateAndPlace: 'Kr. u. 150 körül, Róma (Antoninus Pius uralkodása)',
+    nationalityOrOrigin: 'Görög-római (Kréta / Tralleisz / Róma)',
+    majorCenters: ['Róma (Hadrianus udvara)', 'Kréta', 'Tralleisz (Kis-Ázsia)'],
+    biographyNarrative:
+      'Krétai Meszomédész (Kr. u. 2. század) a római császárkor legismertebb, kottás művekkel fennmaradt költő-zeneszerzője volt: felszabadított rabszolgaként (libertus) került Hadrianus római császár közvetlen udvari körébe, ahol kitharával kísért görög himnuszokat szerzett, köztük a császár kegyeltje, Antinoosz emlékére írt dicsőítő énekeket. Munkásságát még Antoninus Pius és később Caracalla császár is nagyra becsülte, síremléket állíttatva neki.\n\nA Szalonban Meszomédész himnuszai szoros párban állnak kortársa, a kis-ázsiai Tralleiszben élt Szeikilosz márvány síroszlopával (Kr. u. 1 - 2. század): együtt képviselik a Római Birodalom császárkorának hitelesen kottázott görög-római zenei világát. Amikor 1581-ben Vincenzo Galilei kinyomtatta Meszomédész himnuszait Firenzében, közvetlenül ezzel lobbantotta lángra az ókori zene iránti rajongást és az opera születését.',
+    biographyTimeline: [
+      {
+        period: 'Kr. u. 1 - 2. század',
+        place: 'Tralleisz (Római Kis-Ázsia)',
+        title: 'Szeikilosz márvány síroszlopának felállítása',
+        detail:
+          'Szeikilosz az élet rövidségét és derűs megélését hirdető négysoros görög dalt vés márványba pontos vokális betűkottával és ritmusjelekkel.',
+        highlightsSalonWorkId: 'greco-roman-seikilos-mesomedes',
+      },
+      {
+        period: 'Kr. u. 117 - 138',
+        place: 'Róma és Tivoli (Hadrianus udvara)',
+        title: 'Meszomédész császári udvari kithara-énekese és költője',
+        detail:
+          'Hadrianus császár udvarában megszületnek a Múzsához, Hélioszhoz és Nemesziszhez írt kottázott himnuszok.',
+      },
+      {
+        period: 'Kr. u. 138 - 161',
+        place: 'Róma',
+        title: 'Antoninus Pius császár évei és késő antik hírnév',
+        detail:
+          'Antoninus Pius mérsékli Meszomédész császári évjáradékát, ám himnuszai évszázadokon át népszerűek maradnak és bizánci kéziratokba másolódnak.',
+      },
+      {
+        period: '1581 és 1883',
+        place: 'Firenze és Aydın (Tralleisz)',
+        title: 'Galilei nyomtatott kiadása és a Szeikilosz-oszlop felfedezése',
+        detail:
+          'Vincenzo Galilei 1581-ben publikálja Meszomédészt, 1883-ban pedig előkerül a Szeikilosz-sírfelirat, teljes képet adva az antik görög-római dallamvilágról.',
+      },
+    ],
+    historicalInfluences: [
+      'A klasszikus görög kitharódia és az ókori görög zeneelmélet (Arisztoxenosz, Ptolemaiosz)',
+      'A görög vokális és hangszeres betűkotta-rendszer (alüpioszi táblázatok)',
+      'A hadrianusi római császári udvar hellenista művészeti és filozófiai köre',
+    ],
+    historicalLegacy:
+      'Meszomédész himnuszai és Szeikilosz sírfelirata az egyetlen közvetlen, kottával hitelesített hanghidunk a római császárkor élő énekkultúrájához, amely 1581-ben a firenzei Camerata révén még az európai opera megszületését is inspirálta.',
+    keyWorks: [
+      {
+        title: 'Szeikilosz sírfelirata (Hoszón dzész, phainu)',
+        catalogOrYear: 'Kr. u. 1 - 2. század (Tralleisz)',
+        significance:
+          'A világ legrégebbi teljes terjedelmében és pontos ritmussal fennmaradt zeneműve, kőbe vésve.',
+      },
+      {
+        title: 'Himnusz a Múzsához és Himnusz Hélioszhoz (Meszomédész)',
+        catalogOrYear: 'Kr. u. 2. század (Róma)',
+        significance:
+          'Hadrianus császár udvarában keletkezett, kéziratos görög kottával megmaradt kithara-himnuszok.',
+      },
+      {
+        title: 'Himnusz Nemesziszhez (Meszomédész)',
+        catalogOrYear: 'Kr. u. 2. század (Róma)',
+        significance:
+          'A sors és igazságosság istennőjéhez szóló, szigorú anapesztikus lejtésű római császárkori ének.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Mesomedes',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Szeikilosz_s%C3%ADrfelirata',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  hildegard: {
+    portrait: {
+      fileName: 'hildegard.jpg',
+      altText:
+        'Bingeni Szent Hildegárd középkori kódexminiatúrája (Meister des Hildegardis-Codex)',
+      caption: 'Középkori miniatúra a Hildegárd-kódexből',
+      creator: 'Meister des Hildegardis-Codex',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Meister_des_Hildegardis-Codex_004.jpg',
+      objectPosition: 'center 24%',
+    },
+    birthDateAndPlace: '1098 körül, Bermersheim vor der Höhe (Rajna-vidék)',
+    deathDateAndPlace: '1179. szeptember 17., Rupertsberg (Bingen mellett)',
+    nationalityOrOrigin: 'Német (Rajna-vidék, Német-római Birodalom)',
+    majorCenters: ['Disibodenberg', 'Rupertsberg (Bingen)', 'Eibingen', 'Mainz'],
+    biographyNarrative:
+      'Bingeni Szent Hildegárd a középkor egyik legrendkívülibb polihisztora: bencés apátnő, misztikus látnok, természettudós, gyógyító, teológus, költő és az európai zenetörténet első név szerint nagy életművel ismert zeneszerzője. Gyermekkorától kezdve látomásokat élt át, amelyeket „az élő fény” sugallataként írt le; nyolcéves korában került a disibodenbergi kolostorba Jutta von Sponheim mellé, akinek halála után, 1136-ban a közösség vezetője lett.\n\n1150 körül merész önállósággal megalapította saját női kolostorát a Bingen melletti Rupertsbergen, majd Eibingenben is. A Symphonia armonie celestium revelationum gyűjteményében fennmaradt 77 liturgikus éneke (köztük az O ignis Spiritus Paracliti) és az Ordo Virtutum erkölcsdrámája egyedülálló zenei világot képvisel: dallamai gyakran két és fél oktávot is átívelnek, szinte felrobbantva a hagyományos gregorián ének kereteit. 2012-ben XVI. Benedek pápa az egyháztanítók sorába emelte.',
+    biographyTimeline: [
+      {
+        period: '1098 - 1136',
+        place: 'Bermersheim és Disibodenberg',
+        title: 'Kolostori neveltetés és a disibodenbergi elöljáróság',
+        detail:
+          'Nemes rajnai családból került a bencés kolostorba; Jutta von Sponheim mellett elsajátította a latin liturgiát, a zsoltáréneklést és a gyógynövénytant.',
+      },
+      {
+        period: '1141 - 1151',
+        place: 'Disibodenberg és Trier',
+        title: 'A Scivias látomáskönyv és III. Jenő pápa elismerése',
+        detail:
+          'Clairvaux-i Szent Bernát támogatásával III. Jenő pápa nyilvánosan felolvastatta látomásait a trieri zsinaton, elismerve írói és prófétai küldetését.',
+      },
+      {
+        period: '1150 - 1165',
+        place: 'Rupertsberg (Bingen)',
+        title: 'Saját kolostor alapítása, a Symphonia és az O ignis Spiritus Paracliti',
+        detail:
+          'Önálló női bencés apátságában születtek szárnyaló látomásos szekvenciái, antifónái és az Ordo Virtutum zenés erkölcsdrámája.',
+        highlightsSalonWorkId: 'hildegard-o-ignis',
+      },
+      {
+        period: '1165 - 1179',
+        place: 'Eibingen, Mainz és prédikációs utak',
+        title: 'Négy prédikációs körút, levelezés császárokkal és a Riesencodex',
+        detail:
+          'Idős korában is bejárta a Rajna-vidéket, levelezett Barbarossa Frigyessel és pápákkal; halála után összegyűjtötték hatalmas életművét a wiesbadeni Riesencodexben.',
+      },
+    ],
+    historicalInfluences: [
+      'A nyugati bencés gregorián liturgia és a német-rajnai kolostori szekvencia-hagyomány',
+      'Boethius és a középkori egyházatyák szférák zenéje (musica mundana) kozmológiája',
+      'Saját látomásos költészete és a Szentlélek éltető erejének (viriditas) teológiája',
+    ],
+    historicalLegacy:
+      'Hildegárd merész, nagy hangterjedelmű, extatikus dallamvilága nyolcszáz év távlatából is páratlanul személyes hang a középkori egyszólamú zenében, és a 20. század végi régizenei reneszánsz egyik legnagyobb felfedezése lett.',
+    keyWorks: [
+      {
+        title: 'O ignis Spiritus Paracliti (szekvencia)',
+        catalogOrYear: 'Symphonia (1150-es évek)',
+        significance:
+          'A Szentlélek tüzéhez szóló látomásos, hatalmas ívű egyszólamú remekmű a Symphonia gyűjteményből.',
+      },
+      {
+        title: 'Ordo Virtutum (Az erények játéka)',
+        catalogOrYear: '1151 körül',
+        significance:
+          'A zenetörténet legkorábbi fennmaradt szerzői zenés erkölcsdrámája, 82 dallammal (amelyben egyedül az Ördög képtelen énekelni).',
+      },
+      {
+        title: 'Symphonia armonie celestium revelationum',
+        catalogOrYear: '1150 - 1175 körül',
+        significance:
+          '77 antifónából, himnuszból, responzóriumból és szekvenciából álló monumentális liturgikus ciklus.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hildegard_of_Bingen',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Bingeni_Szent_Hildeg%C3%A1rd',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  perotin: {
+    portrait: {
+      fileName: 'perotin.jpg',
+      altText:
+        'A párizsi Notre-Dame székesegyház középkori ábrázolása (Jean Fouquet miniatúrája), Pérotin működésének színhelye',
+      caption: 'A párizsi Notre-Dame Jean Fouquet miniatúráján (15. sz.)',
+      creator: 'Jean Fouquet',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:La_Descente_du_Saint-Esprit.jpg',
+      objectPosition: 'center 30%',
+    },
+    birthDateAndPlace: '1160 körül, Párizs (Francia Királyság)',
+    deathDateAndPlace: '1230 körül, Párizs',
+    nationalityOrOrigin: 'Francia (Párizs, Notre-Dame iskola)',
+    majorCenters: ['Párizs (Notre-Dame székesegyház)', 'Île-de-France'],
+    biographyNarrative:
+      'Pérotin (latinul Magister Perotinus Magnus, azaz „Nagy Pérotin mester”) a párizsi Notre-Dame iskola legnagyobb zeneszerzője volt, aki a 12. és 13. század fordulóján forradalmasította az európai többszólamúságot. Nevét és műveit elsősorban egy 1275 körül Párizsban tanult angol diák, a zenetörténetben Anonymus IV néven ismert szerző értekezése őrizte meg, aki kiemelte, hogy Pérotin elődje, Léonin kétszólamú organumait (a Magnus Liber Organit) továbbfejlesztette, rövidítette és sokkal pontosabb ritmikai szakaszokkal (clausulákkal) gazdagította.\n\nOdo de Sully párizsi püspök 1198-as és 1199-es rendelkezései nyomán Pérotin megalkotta a zenetörténet első monumentális három- és négyszólamú kompozícióit: az 1198 karácsonyára írt Viderunt omnes és az 1199-es Sederunt principes quadruplumokat. Ahogy a gótikus Notre-Dame katedrális kőboltívei az égbe emelkedtek, úgy feszítette meg Pérotin is az időt és a hangteret: a végtelenül lassú gregorián tenor felett három ragyogó, ritmikusan pulzáló szólam sző szédítő építményt.',
+    biographyTimeline: [
+      {
+        period: '1160 - 1185 körül',
+        place: 'Párizs',
+        title: 'Tanulóévek az épülő Notre-Dame énekiskolájában',
+        detail:
+          'A korai gótikus párizsi katedrális és egyetem intellektuális központjában elsajátította Léonin kétszólamú organum-művészetét.',
+      },
+      {
+        period: '1190 - 1198',
+        place: 'Párizs (Notre-Dame)',
+        title: 'A Magnus Liber Organi korszerűsítése és a ritmusmóduszok',
+        detail:
+          'Új, feszesebb discantus-clausulákkal modernizálta Léonin két- és háromszólamú liturgikus gyűjteményét.',
+      },
+      {
+        period: '1198 - 1199',
+        place: 'Párizs (Notre-Dame)',
+        title: 'A négyszólamú Viderunt omnes és Sederunt principes csúcsa',
+        detail:
+          'Odo de Sully püspök felkérésére megalkotta az európai zenetörténet első fennmaradt négyszólamú (quadruplum) remekműveit.',
+        highlightsSalonWorkId: 'perotin-viderunt-omnes',
+      },
+      {
+        period: '1200 - 1230 körül',
+        place: 'Párizs',
+        title: 'Háromszólamú organumok, conductusok és európai hatás',
+        detail:
+          'Művei Skóciától Itáliáig (W1, W2 és a firenzei F kódex) elterjedtek, megalapozva a 13. századi Ars Antiqua és motettaművészet nyelvét.',
+      },
+    ],
+    historicalInfluences: [
+      'Magister Léonin kétszólamú párizsi organum-stílusa (Magnus Liber Organi)',
+      'A római-párizsi gregorián graduálék és alleluiák (mint szerkezeti tenor-alapok)',
+      'A középkori skolasztikus aránytan és a gótikus katedrálisépítészet szimmetriája',
+    ],
+    historicalLegacy:
+      'Pérotin a nyugati többszólamúság első nagy építésze: ő mutatta meg, hogy három és négy önálló énekszólam pontos, ismétlődő ritmikai rendszerben (modális ritmika) képes tízperces, katedrális-léptékű formákat összefogni. Hatása a 20. századi minimalizmusig (Steve Reich!) nyúlik.',
+    keyWorks: [
+      {
+        title: 'Viderunt omnes (Organum quadruplum)',
+        catalogOrYear: '1198. karácsony',
+        significance:
+          'A zenetörténet első monumentális négyszólamú kompozíciója, karácsonyi graduálé-tenor felett.',
+      },
+      {
+        title: 'Sederunt principes (Organum quadruplum)',
+        catalogOrYear: '1199. Szent István első vértanú ünnepe',
+        significance:
+          'A Viderunt omnes párja: négy szólamú ünnepi organum, ragyogó hangkeresztezésekkel és csereszólamokkal.',
+      },
+      {
+        title: 'Alleluia Nativitas és Beata viscera',
+        catalogOrYear: '1200 körül',
+        significance:
+          'Háromszólamú organum (triplum) és egyszólamú verselt latin conductus a Notre-Dame repertoárjából.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/P%C3%A9rotin',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/P%C3%A9rotin',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'alfonso-x': {
+    portrait: {
+      fileName: 'alfonso-x.jpg',
+      altText:
+        'X. Bölcs Alfonz kasztíliai király 13. századi kódexminiatúrája (El libro de los juegos)',
+      caption: 'X. Bölcs Alfonz az El libro de los juegos kódexben (13. sz.)',
+      creator: 'Ismeretlen 13. századi kasztíliai miniátor',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Alfonso_X_el_Sabio_en_El_libro_de_los_juegos.jpg',
+      objectPosition: 'center 25%',
+    },
+    birthDateAndPlace: '1221. november 23., Toledo (Kasztíliai Királyság)',
+    deathDateAndPlace: '1284. április 4., Sevilla',
+    nationalityOrOrigin: 'Kasztíliai-spanyol (Kasztília és León királya)',
+    majorCenters: ['Toledo', 'Sevilla', 'Burgos', 'Murcia'],
+    biographyNarrative:
+      'X. Alfonz, az utókor által „Bölcs” (El Sabio) jelzővel tisztelt kasztíliai és leóni király (uralkodott 1252 - 1284) a 13. századi Európa legműveltebb uralkodója és mecénása volt. Udvarában, Toledóban és Sevillában példátlan kulturális virágzás bontakozott ki: keresztény, muszlim (mór) és zsidó tudósok, fordítók, csillagászok, jogászok és muzsikusok dolgoztak egymás mellett, megalkotva a kasztíliai jogkönyvet (Siete Partidas), az Alfonz-féle csillagászati táblákat és a Sakk-könyvet.\n\nA zenetörténet számára halhatatlan öröksége a galíciai-portugál nyelven összeállított Cantigas de Santa Maria, amely több mint 420 Mária-csodát és dicsőítő éneket (loores) őrzött meg kottával és páratlan hangszeres miniatúrákkal. Bár a király több éneket maga is szerzett, másokat udvari költői és zenészei alkottak személyes felügyelete alatt; felesége, Aragóniai Jolán révén ráadásul II. András magyar király unokája ült mellette a trónon.',
+    biographyTimeline: [
+      {
+        period: '1221 - 1252',
+        place: 'Toledo és Galícia',
+        title: 'Trónörökösi évek, galíciai-portugál líra és házasság',
+        detail:
+          'Galíciában nevelkedve megszerette a galíciai-portugál trubadúrlírát; 1249-ben feleségül vette Aragóniai Jolánt, Árpád-házi Jolán lányát.',
+      },
+      {
+        period: '1252 - 1270',
+        place: 'Toledo és Sevilla',
+        title: 'Trónra lépés és a toledói fordítóiskola aranykora',
+        detail:
+          'Keresztény, mór és zsidó tudósokkal megalapította kora legnagyobb kulturális műhelyét, és elindította a Cantigas de Santa Maria gyűjtését.',
+      },
+      {
+        period: '1270 - 1284',
+        place: 'Sevilla és El Escorial-hagyomány',
+        title: 'A Cantigas de Santa Maria négy királyi díszkódexe',
+        detail:
+          'Elkészültek a több mint 420 kottázott éneket és negyvennél több középkori hangszert bemutató pazar miniatúrás kéziratok.',
+        highlightsSalonWorkId: 'alfonso-cantigas',
+      },
+      {
+        period: '1282 - 1284',
+        place: 'Sevilla',
+        title: 'Politikai megpróbáltatások és sevillai búcsú',
+        detail:
+          'Fia, IV. Sancho lázadása idején Sevillában talált hűségre; végrendeletében a Cantigas kódexeit a sevillai katedrálisnak hagyta.',
+      },
+    ],
+    historicalInfluences: [
+      'A provanszál trubadúrköltészet és a galíciai-portugál cantiga-hagyomány',
+      'Az andalúziai-mór (arab) zenei ritmika, zajal-versforma és hangszerpark (ud, rebek, kanun)',
+      'A 13. századi európai Mária-tisztelet és a Santiago de Compostela-i zarándokutak zenéje',
+    ],
+    historicalLegacy:
+      'A Cantigas de Santa Maria a középkori világi-vallásos egyszólamú énekművészet legnagyobb kincsesbányája, amely egyszerre őrizte meg a 13. századi Ibéria keresztény, arab és zsidó zenei együttélésének hangjait és képi világát.',
+    keyWorks: [
+      {
+        title: 'Cantigas de Santa Maria (több mint 420 ének)',
+        catalogOrYear: 'CSM 1 - 427 (1252 - 1284)',
+        significance:
+          'A középkor legnagyobb kottás, illuminált népnyelvű énekgyűjteménye (köztük a Santa Maria, Strela do dia és a Rosa das rosas).',
+      },
+      {
+        title: 'Siete Partidas és Estoria de España',
+        catalogOrYear: '1256 - 1284',
+        significance:
+          'Alapvető kasztíliai jogi és történeti kódexek, amelyek a kasztíliai spanyol irodalmi nyelvet is megteremtették.',
+      },
+      {
+        title: 'Libro de los juegos (Játékok könyve)',
+        catalogOrYear: '1283',
+        significance:
+          'A középkori sakk-, kocka- és táblajátékok világhírű illuminált értekezése.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Alfonso_X_of_Castile',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/X._Alfonz_kaszt%C3%ADliai_kir%C3%A1ly',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  machaut: {
+    portrait: {
+      fileName: 'machaut.jpg',
+      altText:
+        'Guillaume de Machaut 14. századi francia kódexminiatúrája, amint a Természet átadja neki gyermekeit',
+      caption: 'Guillaume de Machaut 14. századi kéziratos miniatúrája',
+      creator: 'Wikimedia Commons',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Machaut_1.jpg',
+      objectPosition: 'center 25%',
+    },
+    birthDateAndPlace: '1300 körül, Machault (Champagne, Francia Királyság)',
+    deathDateAndPlace: '1377. április, Reims',
+    nationalityOrOrigin: 'Francia (Champagne / Reims)',
+    majorCenters: ['Reims', 'Prága és Luxemburg (udvari utazások)', 'Párizs'],
+    biographyNarrative:
+      'Guillaume de Machaut a 14. századi francia Ars Nova (Új művészet) legkiemelkedőbb költője és zeneszerzője volt, akinek sokoldalúságát kortársai és Geoffrey Chaucer is csodálták. Klerikusi tanulmányai után 1323 körül Luxemburgi János cseh király titkára és káplánja lett, akivel bejárta egész Közép- és Nyugat-Európát (Prágát, Sziléziát, Lengyelországot, Litvániát és Észak-Itáliát) egészen a király 1346-os crécyi haláláig.\n\n1337-ben kanonoki javadalmat nyert a reimsi Notre-Dame székesegyházban, ahol élete második felét töltötte, miközben francia hercegek és királyok (köztük V. Károly) megrendeléseire is dolgozott. Ő alkotta meg 1360 körül a zenetörténet első olyan négyszólamú ciklusmiséjét (Messe de Nostre Dame), amelynek mind a hat állandó tételét egyetlen zeneszerző írta egységes művészi koncepcióval, emellett ő emelte művészi csúcsra a polifonikus ballade, rondeau és virelai dalformákat.',
+    biographyTimeline: [
+      {
+        period: '1300 - 1323',
+        place: 'Machault és Reims',
+        title: 'Klerikusi képzés és költői-zenei alapok',
+        detail:
+          'Champagne-ban született; egyetemi és egyházi tanulmányai során alaposan elsajátította az új Ars Nova menzurális kottaírást.',
+      },
+      {
+        period: '1323 - 1346',
+        place: 'Luxemburg, Prága és európai hadjáratok',
+        title: 'Luxemburgi János cseh király titkára és utazó udvari mestere',
+        detail:
+          'Több mint két évtizeden át kísérte urát Közép-Európa udvaraiba, miközben hírneves költőként és motettaszerzőként vált ismertté.',
+      },
+      {
+        period: '1347 - 1365',
+        place: 'Reims (Notre-Dame székesegyház)',
+        title: 'Reimsi kanonokság és a Messe de Nostre Dame megszületése',
+        detail:
+          '1360 körül megkomponálta a négyszólamú Messe de Nostre Dame ciklusmisét, amely izoritmikus és szimmetrikus szerkezetével új korszakot nyitott.',
+        highlightsSalonWorkId: 'machaut-messe-nostre-dame',
+      },
+      {
+        period: '1365 - 1377',
+        place: 'Reims és Párizs',
+        title: 'Saját felügyeletű összkiadás-kódexek és kései hírnév',
+        detail:
+          'Korszakos öntudattal felügyelte teljes költői és zenei életművének illuminált kéziratos kiadását; 1377-ben Reimsben hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Philippe de Vitry Ars Nova értekezése, az izoritmia és a kettős osztású menzurális ritmika',
+      'A francia trouvère-költészet és az udvari szerelem (fin amor) eszménye',
+      'A 13. századi párizsi motetta és a reimsi székesegyház liturgikus gregorián hagyománya',
+    ],
+    historicalLegacy:
+      'Machaut a modern értelemben vett, saját életművét tudatosan megőrző zeneszerző archetípusa: a Messe de Nostre Dame nyitotta meg a nagy ciklikus misék évszázados hagyományát Dufaytől Josquinen és Palestrinán át Bachig és Beethovenig.',
+    keyWorks: [
+      {
+        title: 'Messe de Nostre Dame (négyszólamú ciklusmise)',
+        catalogOrYear: '1360 körül',
+        significance:
+          'A zenetörténet első teljes, egyetlen szerző által egységesen megkomponált többszólamú mise-ordináriuma.',
+      },
+      {
+        title: 'Ma fin est mon commencement (rondeau)',
+        catalogOrYear: '1350 - 1360 körül',
+        significance:
+          'Zseniális rák-kánon (palindrom-kompozíció), ahol a szöveg („Végem a kezdetem”) szó szerint megvalósul a szólamok visszafelé olvasásában.',
+      },
+      {
+        title: 'Le Remède de Fortune és 23 izoritmikus motetta',
+        catalogOrYear: '1340 - 1370',
+        significance:
+          'A 14. századi francia világi és szakrális költészet-zene egységének csúcsalkotásai.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Guillaume_de_Machaut',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Guillaume_de_Machaut',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'codex-buranus': {
+    portrait: {
+      fileName: 'codex-buranus.jpg',
+      altText:
+        'Középkori kocka- és táblajáték-miniatúra a 13. századi Codex Buranus (Carmina Burana) kódexből',
+      caption: 'Játékosok miniatúrája a Codex Buranus lapján (13. sz.)',
+      creator: 'Ismeretlen középkori írnok (Benediktbeuern)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Wurfzabel.jpg',
+      objectPosition: 'center 32%',
+    },
+    birthDateAndPlace: '1150 - 1230 körül, Nyugat- és Közép-Európa egyetemei',
+    deathDateAndPlace: '1230 után, Dél-Tirol / Bajorország (Benediktbeuern)',
+    nationalityOrOrigin: 'Nemzetközi középkori vágáns (latin, német, ófrancia)',
+    majorCenters: ['Párizs', 'Brixen / Seckau (Dél-Tirol)', 'Benediktbeuern'],
+    biographyNarrative:
+      'A Codex Buranus (ismertebb nevén Carmina Burana) nem egyetlen zeneszerző műve, hanem a 12 - 13. századi Európa legélénkebb, legmerészebb vándordiák-költőinek (vágánsok, goliárdok) és udvari muzsikusainak gyűjteménye. A több mint 250 vers között híres korabeli költők (Châtilloni Valter, az Archipoeta, Blois-i Péter, Walter von der Vogelweide) és tucatnyi névtelen egyetemi diák latin, középfelnémet és ófrancia költeményei szerepelnek.\n\nA kéziratot 1230 körül egy művelt délnémet-tiroli püspöki udvar számára másolták össze, és négy nagy tematikus világot ölel fel: erkölcsi-szatirikus versek (a kapzsiság és a vak Fortuna ellen), tavaszi szerelmes dalok, kocsmai-ivó- és szerencsejáték-énekek, valamint vallásos játékok. Mintegy 47 dal fölé korabeli vonal nélküli neumák kerültek, amelyek dallamait a zenetudomány konkordáns párizsi és angol kéziratok segítségével tette újra élővé.',
+    biographyTimeline: [
+      {
+        period: '1150 - 1220',
+        place: 'Párizs, Orléans, Köln és Bécs',
+        title: 'A goliárd és vágáns diák-költészet aranykora',
+        detail:
+          'Az egyetemi városok között vándorló latinul tudó diákok (Archipoeta, Châtilloni Valter és társaik) megalkotják az O Fortuna, az In taberna és a tavaszi dalok szövegeit.',
+      },
+      {
+        period: '1230 körül',
+        place: 'Dél-Tirol (Seckau vagy Brixen térsége)',
+        title: 'A Codex Buranus (Clm 4660) illuminált kéziratának összeállítása',
+        detail:
+          'Több írnok és miniátor összegyűjti a több mint 250 dalt, megfesti Fortuna kerekét, és 47 ének fölé vonal nélküli német neumákat jegyez.',
+        highlightsSalonWorkId: 'carmina-burana-medieval',
+      },
+      {
+        period: '1803 és 1847',
+        place: 'Benediktbeuern és München',
+        title: 'Újrafelfedezés és Johann Andreas Schmeller nyomtatott kiadása',
+        detail:
+          'A bajorországi kolostorok szekularizációjakor előkerül a kézirat, amelyet Schmeller 1847-ben Carmina Burana címen ad ki.',
+      },
+      {
+        period: '1964 - napjainkig',
+        place: 'Európai régizenei műhelyek',
+        title: 'A valódi 13. századi dallamok régizenei újjászületése',
+        detail:
+          'Thomas Binkley, René Clemencic, az Ensemble Micrologus és számos együttes visszafejti és lemezre veszi az eredeti középkori dallamokat.',
+      },
+    ],
+    historicalInfluences: [
+      'A 12. századi párizsi egyetemi latin líra és a Notre-Dame conductus-repertoárja',
+      'A provanszál trubadúrok és a német Minnesänger (Walter von der Vogelweide) dalművészete',
+      'Az antik római költészet (Horatius, Ovidius) és a középkori kolostori paródia-hagyomány',
+    ],
+    historicalLegacy:
+      'A Codex Buranus cáfolja a „sötét középkor” sztereotípiáját: szellemes, életigenlő, társadalomkritikus versei és dallamai hétszáz évvel később is elevenek, ráadásul 1936-ban Carl Orff világhírű kantátáját is megihlették.',
+    keyWorks: [
+      {
+        title: 'In taberna quando sumus és Bacche, bene venies',
+        catalogOrYear: 'CB 196 / CB 200 (13. század)',
+        significance:
+          'A középkori diák- és kocsmai dalok legismertebb szatirikus remekei, eredeti középkori ritmikával.',
+      },
+      {
+        title: 'Tempus est iocundum és In trutina',
+        catalogOrYear: 'CB 179 / CB 70 (13. század)',
+        significance:
+          'Az életöröm és a szerelem vívódásának legszebb középkori latin-német dalszövegei.',
+      },
+      {
+        title: 'O Fortuna és Fortune plango vulnera',
+        catalogOrYear: 'CB 17 / CB 16 (13. század)',
+        significance:
+          'A szerencse forgandóságát panaszló középkori énekek, amelyek eredeti dallama gyökeresen eltér Orff 1936-os zenéjétől.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Carmina_Burana',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Carmina_Burana',
+    wikipediaAttribution:
+      'Történeti adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'llibre-vermell': {
+    portrait: {
+      fileName: 'llibre-vermell.jpg',
+      altText:
+        'Középkori Haláltánc (Danse Macabre) fametszet (Guy Marchant, 1485), a Llibre Vermell és az Ad mortem festinamus korának képi világa',
+      caption: 'Guy Marchant 15. századi Haláltánc-fametszete (Párizs)',
+      creator: 'Guy Marchant',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Danse_Macabre_-_Guyot_Marchand9_(Abbot_and_Bailiff).jpg',
+      objectPosition: 'center 26%',
+    },
+    birthDateAndPlace: '1350 - 1399 körül, Montserrat (Katalónia)',
+    deathDateAndPlace: '1400 után, Montserrat bencés apátság',
+    nationalityOrOrigin: 'Katalán / Aragóniai (Montserrat bencés műhely)',
+    majorCenters: ['Montserrat (Katalónia)', 'Barcelona', 'Aragóniai Korona'],
+    biographyNarrative:
+      'A Llibre Vermell de Montserrat (Montserrati Vörös Könyv) névtelen szerzetes-zeneszerzői a 14. század végén, 1399 körül a Barcelona fölé magasodó Montserrat bencés kolostorában jegyezték le Európa egyik legkülönlegesebb zenei kincsét. A Fekete Madonna kegyhelyére érkező zarándokok éjszakánként a templomban és annak udvarán virrasztottak, ahol énekelni és táncolni vágytak, ezért a bölcs bencés atyák tíz lendületes, mégis jámbor éneket és körtáncot állítottak össze számukra.\n\nA gyűjtemény világhírű záródarabja az Ad mortem festinamus (A halál felé sietünk), a zenetörténet legkorábbi fennmaradt kottás haláltánc-éneke (Danse Macabre). A 14. századi nagy pestisjárványok árnyékában született dal különleges kettőssége, hogy a halandóság komoly latin figyelmeztetését magával ragadó, ellenállhatatlan középkori táncritmusba öltözteti.',
+    biographyTimeline: [
+      {
+        period: '1347 - 1353',
+        place: 'Európa és Katalónia',
+        title: 'A fekete halál és a haláltánc-gondolat megszületése',
+        detail:
+          'A nagy pestisjárványok hatására egész Európában elterjed a memento mori és a társadalmi rangokat eltörlő haláltánc művészi gondolata.',
+      },
+      {
+        period: '1399 körül',
+        place: 'Montserrat bencés kolostor (Katalónia)',
+        title: 'A Llibre Vermell összeállítása és az Ad mortem festinamus',
+        detail:
+          'A montserrati szerzetesek lejegyzik a tíz zarándokéneket (kánonok, virelai-k, körtáncok), köztük a legkorábbi kottás haláltánc-dalt.',
+        highlightsSalonWorkId: 'danse-macabre-medieval',
+      },
+      {
+        period: '1811 és 19. század',
+        place: 'Montserrat és Vic',
+        title: 'A kódex megmenekülése és a „Vörös Könyv” kötése',
+        detail:
+          'A napóleoni háborúk során a kolostor könyvtára leégett, de a Llibre Vermell éppen kölcsönben volt Vic városában, így megmenekült, és vörös bársonykötést kapott.',
+      },
+      {
+        period: '1979 - napjainkig',
+        place: 'Barcelona és nemzetközi régizenei színpadok',
+        title: 'Jordi Savall és a modern régizenei világsiker',
+        detail:
+          'Jordi Savall és a Hespèrion XX/XXI felvételei a világ egyik legnépszerűbb középkori repertoárdarabjává tették a montserrati zarándoktáncokat.',
+      },
+    ],
+    historicalInfluences: [
+      'A 14. századi francia-katalán Ars Nova kottázás és a virelai táncdal-forma',
+      'A népi katalán és ibériai körtánc (ball redon) ritmikai világa',
+      'A késő középkori Mária-zarándoklatok és a pestiskori memento mori költészet',
+    ],
+    historicalLegacy:
+      'A Llibre Vermell tíz fennmaradt éneke ritka, hiteles pillanatfelvétel arról, hogyan énekelt és táncolt a 14. századi közemberek tömege, az Ad mortem festinamus pedig a középkori haláltánc-hagyomány (és később Liszt, Saint-Saëns haláltáncainak) első kottás őse.',
+    keyWorks: [
+      {
+        title: 'Ad mortem festinamus (virelai / haláltánc)',
+        catalogOrYear: 'Llibre Vermell, fol. 26v - 27r (1399 körül)',
+        significance:
+          'A fennmaradt legrégebbi kottázott középkori haláltánc-ének, lüktető zarándok-körtánc ritmussal.',
+      },
+      {
+        title: 'Stella splendens in monte',
+        catalogOrYear: 'Llibre Vermell, fol. 22r - 22v (1399 körül)',
+        significance:
+          'Kétszólamú körtánc-dal (a ball redon), amely a montserrati kegyhely csillagát köszönti.',
+      },
+      {
+        title: 'O virgo splendens és Mariam matrem virginem',
+        catalogOrYear: 'Llibre Vermell (1399 körül)',
+        significance:
+          'Két- és háromszólamú kánonok és Mária-énekek a katalán bencés gyűjteményből.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+    wikipediaAttribution:
+      'Történeti adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  josquin: {
+    portrait: {
+      fileName: 'josquin.jpg',
+      altText:
+        'Josquin des Prez 16. századi reneszánsz fametszet-portréja (Petrus Opmeer nyomán)',
+      caption: 'Josquin des Prez 16. századi fametszet-portréja',
+      creator: 'Ismeretlen 16. századi fametsző',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Josquin_woodcut.jpg',
+      objectPosition: 'center 24%',
+    },
+    birthDateAndPlace: '1450 körül, Hainaut grófság (ma Belgium / Észak-Franciaország)',
+    deathDateAndPlace: '1521. augusztus 27., Condé-sur-l Escaut',
+    nationalityOrOrigin: 'Franko-flamand (Hainaut)',
+    majorCenters: ['Milánó', 'Róma (Sixtus-kápolna)', 'Ferrara', 'Condé-sur-l Escaut'],
+    biographyNarrative:
+      'Josquin des Prez (Josquin Lebloitte dit Desprez) a magas reneszánsz legnagyobb, kortársai által egyhangúlag „a zene fejedelmének” nevezett zeneszerzője volt, akiről Luther Márton híresen azt írta: „Josquin a hangjegyek ura, azok azt teszik, amit ő akar, míg más zeneszerzők azt teszik, amit a hangjegyek akarnak.” Fiatalkorában Saint-Quentin, majd Aix-en-Provence után Itáliába került, ahol a milánói Sforza-udvar, majd 1489 és 1495 között a római pápai Sixtus-kápolna énekese és zeneszerzője lett.\n\n1503-ban I. Ercole d Este ferrarai herceg a kor legmagasabb fizetésével csábította udvarába, megelőzve Heinrich Isaacot (bár udvari ügynöke figyelmeztette, hogy Josquin „csak akkor komponál, amikor kedve tartja, nem akkor, amikor kérik”). Élete utolsó másfél évtizedében szülőföldjén, Condé-sur-l Escaut prépostjaként alkotott; átlátszó, minden szólamot egyenrangúvá tevő imitatív polifóniája (amelynek jelképe az Ave Maria ... virgo serena) a reneszánsz zenei humanizmus diadala lett.',
+    biographyTimeline: [
+      {
+        period: '1450 - 1484',
+        place: 'Hainaut, Saint-Quentin és Aix-en-Provence',
+        title: 'Franko-flamand neveltetés és a korai motetták',
+        detail:
+          'A németalföldi kontrapunktikus iskola (Ockeghem hatása alatt) mestereként korán megalkotta az Ave Maria ... virgo serena motettát.',
+        highlightsSalonWorkId: 'josquin-ave-maria',
+      },
+      {
+        period: '1484 - 1495',
+        place: 'Milánó és Róma (Sixtus-kápolna)',
+        title: 'A Sforza-udvar és a pápai kápolna énekes-zeneszerzője',
+        detail:
+          'Rómában a Sixtus-kápolna tagjaként bevéste nevét a kóruskarzat falába, miközben itáliai dallamossággal egyesítette az északi ellenpontot.',
+      },
+      {
+        period: '1502 - 1504',
+        place: 'Velence és Ferrara',
+        title: 'Petrucci nyomtatott kiadásai és a ferrarai csúcsfizetés',
+        detail:
+          'Ottaviano Petrucci őskiadásai (köztük a Motetti A nyitódarabja, az Ave Maria) világhírűvé tették; I. Ercole d Este udvarában született a Missa Hercules Dux Ferrariae.',
+      },
+      {
+        period: '1504 - 1521',
+        place: 'Condé-sur-l Escaut',
+        title: 'Préposti évek, a Missa Pange lingua és késői mesterművek',
+        detail:
+          'Szülőföldjén komponálta a Miserere és a Missa Pange lingua remekeit; halála után még évtizedekig sokszorosították műveit.',
+      },
+    ],
+    historicalInfluences: [
+      'Johannes Ockeghem és Guillaume Dufay franko-flamand polifonikus iskolája',
+      'Az itáliai reneszánsz humanizmus, szövegközpontú deklamáció és tiszta hármashangzat-érzék',
+      'A nyomtatott kottakiadás (Ottaviano Petrucci) által megteremtett páneurópai közönség',
+    ],
+    historicalLegacy:
+      'Josquin des Prez a reneszánsz polifónia „Michelangelója”: ő tette általánossá a négy egyenrangú szólam átlátszó imitatív szerkesztését és a szöveg érzelmi jelentésének zenei kifejezését, közvetlenül kijelölve az utat Palestrina, Lassus és Bakfark Bálint számára.',
+    keyWorks: [
+      {
+        title: 'Ave Maria ... virgo serena (négyszólamú motetta)',
+        catalogOrYear: 'kb. 1485 / Petrucci 1502',
+        significance:
+          'A reneszánsz átimitatív polifónia és páros szólamvezetés legismertebb, kristálytiszta mintadarabja.',
+      },
+      {
+        title: 'Missa Pange lingua',
+        catalogOrYear: '1515 körül',
+        significance:
+          'Kései parafrazáló mise-főmű, ahol egyetlen gregorián himnusz szövi át mind a négy szólamot.',
+      },
+      {
+        title: 'Miserere mei, Deus és Nymphes des bois',
+        catalogOrYear: '1503 / 1497',
+        significance:
+          'Ötszólamú drámai zsoltármotetta és Ockeghem halálára írt megrendítő gyászének.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Josquin_des_Prez',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Josquin_des_Prez',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  palestrina: {
+    portrait: {
+      fileName: 'palestrina.jpg',
+      altText:
+        'Giovanni Pierluigi da Palestrina 16. századi itáliai olajfestmény-portréja',
+      caption: 'Giovanni Pierluigi da Palestrina korabeli portréja',
+      creator: 'Wikimedia Commons',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Giovanni_Pierluigi_da_Palestrina.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1525 körül, Palestrina (Pápai Állam, Róma mellett)',
+    deathDateAndPlace: '1594. február 2., Róma',
+    nationalityOrOrigin: 'Olasz (Római iskola)',
+    majorCenters: ['Palestrina', 'Róma (Szent Péter-bazilika, Laterán, Santa Maria Maggiore)'],
+    biographyNarrative:
+      'Giovanni Pierluigi da Palestrina a 16. századi római egyházi polifónia legnagyobb mestere, akinek neve évszázadokra egybeforrt a tökéletes, derűs, kiegyensúlyozott a cappella ellenponttal. A Róma melletti Palestrina városában született, gyermekként a római Santa Maria Maggiore bazilika kórusában énekelt, majd 1551-ben III. Gyula pápa a Szent Péter-bazilika Cappella Giulia karnagyává nevezte ki.\n\nKözel négy évtizedes római pályája során a város összes nagy pápai bazilikájában (Lateráni Szent János, Santa Maria Maggiore, majd 1571-től haláláig újra a Szent Péter-bazilika) vezette az énekkart. Több mint 100 misét és 300-nál is több motettát komponált; leghíresebb műve, a hatszólamú Missa Papae Marcelli (1567) a trienti zsinat szövegérthetőségi eszményének örök szimbóluma lett, Johann Joseph Fux 1725-ös Gradus ad Parnassum tankönyve pedig Palestrina stílusát tette meg a nyugati zeneszerzés-oktatás alapjává.',
+    biographyTimeline: [
+      {
+        period: '1525 - 1551',
+        place: 'Palestrina és Róma',
+        title: 'Gyermekkórista évek és szülővárosi orgonista szolgálat',
+        detail:
+          'A Santa Maria Maggiore kórusiskolájában tanult, majd Palestrina székesegyházának orgonistája és karnagya lett.',
+      },
+      {
+        period: '1551 - 1560',
+        place: 'Róma (Cappella Giulia és Laterán)',
+        title: 'Pápai kinevezés, első misekönyv és lateráni évek',
+        detail:
+          '1554-ben kiadta első misekönyvét III. Gyula pápának ajánlva, majd 1555-től a Lateráni Szent János-bazilika karnagyaként alkotott.',
+      },
+      {
+        period: '1561 - 1570',
+        place: 'Róma (Santa Maria Maggiore és Seminario Romano)',
+        title: 'A trienti zsinat és a Missa Papae Marcelli diadala',
+        detail:
+          '1567-ben megjelent Második misekönyvében a hatszólamú Missa Papae Marcelli, amely a tiszta, szövegérthető ellenpont örök mintájává vált.',
+        highlightsSalonWorkId: 'palestrina-missa-papae-marcelli',
+      },
+      {
+        period: '1571 - 1594',
+        place: 'Róma (Szent Péter-bazilika)',
+        title: 'Visszatérés a Cappella Giulia élére és hatalmas életmű',
+        detail:
+          'Súlyos családi járvány-veszteségek után is fáradhatatlanul alkotott; 1594-ben „Princeps Musicae” (a zene fejedelme) jelzővel temették el a Szent Péter-bazilikában.',
+      },
+    ],
+    historicalInfluences: [
+      'A franko-flamand reneszánsz polifónia (Josquin des Prez, Jean Mouton, Cristobal de Morales)',
+      'A római gregorián dallamkincs és a trienti zsinat (1545 - 1563) liturgikus reformeszménye',
+      'Az itáliai reneszánsz arányosság, nyugodt lépcsőzetes dallamív és szigorú disszonanciakezelés',
+    ],
+    historicalLegacy:
+      'Palestrina művészete az „abszolút egyházzene” etalonja lett: Fux tankönyvén keresztül Mozart, Haydn és Beethoven, a 19. században Liszt és Brahms, a 20. században pedig Kodály Zoltán és Bárdos Lajos is az ő tiszta ellenpontján nevelte a zenésznemzedékeket.',
+    keyWorks: [
+      {
+        title: 'Missa Papae Marcelli (hatszólamú mise)',
+        catalogOrYear: 'kb. 1562 / kiadva 1567',
+        significance:
+          'A reneszánsz a cappella polifónia és a trienti szövegérthetőség leghíresebb csúcsműve.',
+      },
+      {
+        title: 'Sicut cervus (négyszólamú motetta)',
+        catalogOrYear: '1584',
+        significance:
+          'A 42. zsoltár lebegő, tökéletesen kiegyensúlyozott imitatív megzenésítése.',
+      },
+      {
+        title: 'Stabat Mater (nyolcszólamú kettőskari szekvencia)',
+        catalogOrYear: '1590 körül',
+        significance:
+          'A Cappella Sistina számára írt drámai akkordikus remekmű, amelyet Richard Wagner is feldolgozott.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  bakfark: {
+    portrait: {
+      fileName: 'bakfark.jpg',
+      altText:
+        'Bakfark Bálint (Valentin Greff Bakfark) 16. századi reneszánsz portréja',
+      caption: 'Bakfark Bálint (1507 - 1576) 16. századi arcképe',
+      creator: 'Ismeretlen 16. századi mester',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Valentin_Greff_Bakfark.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1507, Brassó (Erdély, Magyar Királyság)',
+    deathDateAndPlace: '1576. augusztus 15. vagy 22., Padova (Velencei Köztársaság)',
+    nationalityOrOrigin: 'Magyar / Erdélyi szász (Pannonius)',
+    majorCenters: ['Brassó', 'Buda', 'Lyon', 'Vilnius és Krakkó', 'Bécs', 'Gyulafehérvár', 'Padova'],
+    biographyNarrative:
+      'Bakfark Bálint (Valentin Greff Bakfark) a 16. századi Európa legnagyobb lantvirtuóza és az első magyarországi születésű zeneszerző, aki egész kontinensünkre kiterjedő világhírnevet szerzett. Brassóban született, majd árvaságra jutva Szapolyai János király budai udvarában nevelkedett, ahol kiváló zenei képzést és nemességet nyert. Buda eleste után Nyugat-Európában (Tournon bíboros franciaországi körében és Itáliában) bűvölte el a hallgatóságot, majd 1549 és 1566 között II. Zsigmond Ágost lengyel király udvari lantosaként működött Vilniusban és Krakkóban.\n\n1553-ban Lyonban, majd 1565-ben Krakkóban jelent meg két korszakalkotó nyomtatott lantkönyve (utóbbiban büszkén „Pannonius” jelzővel írva alá nevét). Rövid bécsi császári szolgálat és János Zsigmond erdélyi fejedelmi udvarában töltött évek (1568 - 1571) után Padovában telepedett le, ahol 1576-ban pestisben hunyt el. Művészetének páratlan bravúrja, hogy a négy- és ötszólamú reneszánsz vokális polifóniát hiánytalanul, szigorú ellenponttal szólaltatta meg egyetlen lanton.',
+    biographyTimeline: [
+      {
+        period: '1507 - 1540',
+        place: 'Brassó és Buda',
+        title: 'Erdélyi származás és a budai királyi udvar',
+        detail:
+          'Brassói születése után Szapolyai János budai udvarában nevelkedett, ahol nemesi rangot kapott és kiművelte páratlan lanttechnikáját.',
+      },
+      {
+        period: '1549 - 1566',
+        place: 'Lyon, Vilnius, Krakkó és Königsberg',
+        title: 'Európai világhír, a lyoni (1553) és krakkói (1565) lantkönyvek',
+        detail:
+          'II. Zsigmond Ágost lengyel király udvari lantosaként kiadta két halhatatlan lantkönyvét, benne polifonikus fantáziáival (Fantasia No. 1 - 10) és Josquin-átirataival.',
+        highlightsSalonWorkId: 'bakfark-fantasia',
+      },
+      {
+        period: '1566 - 1571',
+        place: 'Poznań, Bécs és Gyulafehérvár',
+        title: 'II. Miksa császár és János Zsigmond erdélyi fejedelem udvarában',
+        detail:
+          'Dudics András közbenjárására Bécsben, majd Erdélyben szolgált, ahol 1570-ben János Zsigmond birtokadománnyal jutalmazta.',
+      },
+      {
+        period: '1572 - 1576',
+        place: 'Padova',
+        title: 'Itáliai letelepedés és az elégetett kéziratok legendája',
+        detail:
+          'Padovában telepedett le; 1576-ban a pestisjárvány idején halálát érezve maga égette el kiadatlan kottáit, nehogy méltatlan kezekbe kerüljenek.',
+      },
+    ],
+    historicalInfluences: [
+      'A franko-flamand reneszánsz vokális polifónia (Josquin des Prez, Nicolas Gombert, Clemens non Papa)',
+      'Francesco da Milano és az itáliai reneszánsz lant-ricercare hagyománya',
+      'A magyar, erdélyi és lengyel reneszánsz udvarok soknyelvű zenei közege',
+    ],
+    historicalLegacy:
+      'Bakfark Bálint a magyar zenetörténet első páneurópai klasszikusa: Lengyelországban évszázadokig élt a mondás, hogy „Bakfark után már nem mindenki foghat lantot”, a 20. században pedig Gombosi Ottó és Benkő Dániel munkája tette újra világszerte ünnepelt repertoárrá.',
+    keyWorks: [
+      {
+        title: 'Lantfantáziák (Fantasia No. 1 - 10)',
+        catalogOrYear: 'Lyon 1553 / Krakkó 1565',
+        significance:
+          'Szigorú négy- és ötszólamú imitatív szerkezetű polifonikus remekművek szóló reneszánsz lantra.',
+      },
+      {
+        title: 'Intavolatura Valentini Bacfarc Transilvani Coronensis',
+        catalogOrYear: 'Lyon, 1553 (Jacques Moderne)',
+        significance:
+          'Bakfark első nyomtatott lantkönyve, fantáziákkal, motetta-, chanson- és madrigál-intavolációkkal.',
+      },
+      {
+        title: 'Harmoniarum musicarum in usum testudinis factarum, Tomus primus',
+        catalogOrYear: 'Krakkó, 1565 (Łazarz Andrysowic)',
+        significance:
+          'A lengyel királynak ajánlott, „Pannonius” aláírású második gyűjtemény, benne Josquin és Gombert műveinek virtuóz átirataival.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/B%C3%A1lint_Bakfark',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Bakfark_B%C3%A1lint',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  monteverdi: {
+    portrait: {
+      fileName: 'monteverdi.jpg',
+      altText:
+        'Claudio Monteverdi olajfestmény-portréja (Bernardo Strozzi, 1630 körül)',
+      caption: 'Bernardo Strozzi festménye (1630 körül, Tiroler Landesmuseum)',
+      creator: 'Bernardo Strozzi',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Claudio_Monteverdi_(c.1630).jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1567. május 15. (keresztelés), Cremona',
+    deathDateAndPlace: '1643. november 29., Velence',
+    nationalityOrOrigin: 'Olasz (Cremona / Mantova / Velence)',
+    majorCenters: ['Cremona', 'Mantova (Gonzaga-udvar)', 'Velence (Szent Márk-bazilika)'],
+    biographyNarrative:
+      'Claudio Monteverdi a zenetörténet egyik legnagyobb korszakfordító lángelméje, aki a reneszánsz polifónia (prima pratica) világából egyetlen életművel vezette át az európai zenét a kora barokk drámai érzelemkifejezésébe (seconda pratica). Cremonában tanult Marc Antonio Ingegnerinél, majd 1590-től több mint húsz éven át a mantovai Gonzaga hercegi udvar vonósa, később karmestere volt; még Magyarországon is megfordult 1595-ben hercege kíséretében a törökellenes hadjáraton!\n\nMantovában alkotta meg 1607-ben az operatörténet első halhatatlan remekművét, a L Orfeót, valamint 1610-ben a monumentális Mária-vesperást. 1613-ban a velencei Szent Márk-bazilika karnagyává (maestro di cappella) választották, ahol harminc éven át Európa legnagyobb tekintélyű mestereként működött, sőt 70 év felett, a nyilvános velencei operaházak megnyitásakor megírta két kései zenedrámáját (Odüsszeusz hazatérése, Poppea megkoronázása).',
+    biographyTimeline: [
+      {
+        period: '1567 - 1589',
+        place: 'Cremona',
+        title: 'Tanulóévek és az első madrigálkönyvek',
+        detail:
+          'Már tizenöt évesen nyomtatásban jelentek meg első egyházi művei, majd Ingegneri irányításával kialakult merész madrigálstílusa.',
+      },
+      {
+        period: '1590 - 1606',
+        place: 'Mantova (és 1595-ben magyarországi út)',
+        title: 'A Gonzaga-udvar és a seconda pratica vitája',
+        detail:
+          'Ötödik madrigálkönyve előszavában megvédte a szöveg kifejezésének alárendelt merész disszonanciákat („a szó az összhang ura”).',
+      },
+      {
+        period: '1607 - 1612',
+        place: 'Mantova és Velence',
+        title: 'A L Orfeo (1607) és a Mária-vesperás (1610)',
+        detail:
+          '1607 februárjában Mantovában bemutatták a L Orfeót, a zenetörténet első érett operáját, majd megjelent az 1609-es partitúra és az 1610-es Vespro della Beata Vergine.',
+        highlightsSalonWorkId: 'monteverdi-orfeo',
+      },
+      {
+        period: '1613 - 1643',
+        place: 'Velence (Szent Márk-bazilika)',
+        title: 'Velencei főzeneigazgatóság és kései operaremekek',
+        detail:
+          'Három évtizeden át irányította a Szent Márk-bazilika zenéjét, és idős korában megalkotta a Poppea megkoronázása című zenés drámát.',
+      },
+    ],
+    historicalInfluences: [
+      'A 16. századi itáliai madrigál-művészet (Ingegneri, Marenzio, Wert)',
+      'A firenzei Camerata recitativo-kísérletei (Peri, Caccini) és az antik görög tragédia eszménye',
+      'A velencei többkórusos (cori spezzati) egyházzenei hagyomány (Giovanni Gabrieli)',
+    ],
+    historicalLegacy:
+      'Monteverdi az opera első igazi zsenije és a modern zenekari hangszín-dramaturgia feltalálója: a L Orfeo 1607 óta élő, megrázó emberi színház, amelyben a recitativo, az ária, a kórus és a hangszerek tökéletes drámai egységet alkotnak.',
+    keyWorks: [
+      {
+        title: 'L Orfeo (Favola in musica)',
+        catalogOrYear: 'SV 318 (1607, kiadva 1609)',
+        significance:
+          'Az operairodalom első, máig rendszeresen játszott remekműve, a barokk zenedráma alapköve.',
+      },
+      {
+        title: 'Vespro della Beata Vergine (Mária-vesperás)',
+        catalogOrYear: 'SV 206 (1610)',
+        significance:
+          'A kora barokk egyházzene csúcspontja, a régi polifónia és az új koncertáló stílus szintézise.',
+      },
+      {
+        title: 'L incoronazione di Poppea és Nyolc madrigálkönyv',
+        catalogOrYear: 'SV 308 (1643) / 1587 - 1638',
+        significance:
+          'A lélektani operadráma és a reneszánszból a barokkba vezető madrigálfejlődés enciklopédiája.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Claudio_Monteverdi',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Claudio_Monteverdi',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'carl-orff': {
+    portrait: {
+      fileName: 'carl-orff.jpg',
+      altText:
+        'Carl Orff német zeneszerző és zenepedagógus portréfotója 1970 körül (Orff-Zentrum München)',
+      caption: 'Carl Orff 1970 körül (Orff-Zentrum München)',
+      creator: 'Orff-Zentrum München',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Carl_Orff_um_1970.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1895. július 10., München (Bajorország)',
+    deathDateAndPlace: '1982. március 29., München',
+    nationalityOrOrigin: 'Német (Bajorország)',
+    majorCenters: ['München', 'Frankfurt am Main', 'Salzburg', 'Dießen am Ammersee'],
+    biographyNarrative:
+      'Carl Orff a 20. század egyik legjellegzetesebb, azonnal felismerhető német zeneszerzője és világszerte ható zenepedagógusa volt. Münchenben született katonatiszti, zenekedvelő családban, tanulmányait a Müncheni Zeneakadémián végezte, majd színházi karmesterként és Monteverdi-átiratok készítőjeként kereste saját zenei nyelvét. 1924-ben Dorothee Güntherrel megalapította a müncheni Güntherschulét, ahol kialakult az elemi ritmusra, mozgásra és ütőhangszerekre épülő Orff-Schulwerk zenepedagógiai módszer.\n\n1935 - 1936-ban, a középkori benediktbeuerni kódex (Codex Buranus) szövegeiből született meg világhírű szcenikus kantátája, a Carmina Burana (bemutató: Frankfurt, 1937), amelyben a késő romantikus bonyolultság helyett elemi osztinátó-ritmusokkal, nyers kórusblokkokkal és tiszta diatonikus dallamokkal ért el elsöprő színházi hatást. A II. világháború után a Trionfi-trilógia többi részével (Catulli Carmina, Trionfo di Afrodite), antik drámáival (Antigonae) és a salzburgi Orff Intézettel vált világszerte ismertté.',
+    biographyTimeline: [
+      {
+        period: '1895 - 1923',
+        place: 'München és Mannheim',
+        title: 'Zeneakadémiai évek, színházi karmesterség és Monteverdi-felfedezés',
+        detail:
+          'A müncheni tanulmányok után a L Orfeo és a barokk zenés színház tanulmányozása vezette el az elemi, gesztikus zeneszínház felé.',
+      },
+      {
+        period: '1924 - 1934',
+        place: 'München (Güntherschule)',
+        title: 'Az Orff-Schulwerk pedagógia és hangszerpark születése',
+        detail:
+          'Dorothee Güntherrel és Karl Maendlerrel megalkotta a ritmus- és mozgásalapú oktatási módszert és a híres Orff-ütőhangszereket.',
+      },
+      {
+        period: '1935 - 1937',
+        place: 'München és Frankfurt am Main',
+        title: 'A Carmina Burana megkomponálása és diadalmas ősbemutatója',
+        detail:
+          'Schmeller 1847-es középkori szövegkiadásából 100 százalékban új, 20. századi ritmikus zenét alkotott; az 1937-es frankfurti premier világsikert hozott.',
+        highlightsSalonWorkId: 'orff-carmina-burana',
+      },
+      {
+        period: '1943 - 1982',
+        place: 'Dießen am Ammersee, Salzburg és München',
+        title: 'Trionfi-trilógia, antik drámák és az Orff Intézet',
+        detail:
+          'Befejezte a Catulli Carmina és az Antigonae partitúráit, a salzburgi Mozarteumban pedig világhírű pedagógiai központot hozott létre; Andechs kolostorában nyugszik.',
+      },
+    ],
+    historicalInfluences: [
+      'Igor Stravinsky ritmikai osztinátó-világa (különösen a Les Noces ütőhangszeres-kórus hangzása)',
+      'Claudio Monteverdi barokk zenedrámája és az antik görög színház totális művészete',
+      'A bajor népzene, a gyermeki mondókák és az elemi pentaton-modális dallamformálás',
+    ],
+    historicalLegacy:
+      'Carl Orff két területen hagyott eltörölhetetlen nyomot a világkultúrában: a Carmina Burana (és nyitó-záró O Fortuna kórusa) a 20. század egyik legismertebb koncerttermi műve lett, az Orff-Schulwerk pedig a Kodály-módszer mellett a világ legelterjedtebb zenepedagógiai rendszere.',
+    keyWorks: [
+      {
+        title: 'Carmina Burana (Cantiones profanae)',
+        catalogOrYear: '1935 - 1936 (bemutató: 1937)',
+        significance:
+          'Szcenikus kantáta szólistákra, vegyes- és gyermekkarra, valamint nagy ütőhangszeres zenekarra, az O Fortuna keretével.',
+      },
+      {
+        title: 'Catulli Carmina és Trionfo di Afrodite',
+        catalogOrYear: '1943 / 1953',
+        significance:
+          'A Carmina Buranával együtt a Trionfi (Diadalok) színpadi trilógia másik két pillére.',
+      },
+      {
+        title: 'Orff-Schulwerk (Musik für Kinder) és Antigonae',
+        catalogOrYear: '1950 - 1954 / 1949',
+        significance:
+          'A világhírű gyermeki zenepedagógiai gyűjtemény és a Hölderlin-fordításra írt monumentális ütőhangszeres görög tragédia.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Carl_Orff',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Carl_Orff',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -3925,5 +4992,427 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Vladimir_Ashkenazy',
     wikipediaHuUrl:
       'https://hu.wikipedia.org/wiki/Vlagyimir_Davidovics_Askenazi',
+  },
+
+  'michael-levy': {
+    portrait: undefined,
+    birthYear: 1966,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság (London)',
+    careerHighlights: [
+      '1966-ban született brit zeneszerző és ókori líraművész, aki az antik mezopotámiai, görög, egyiptomi és héber líra-rekonstrukciók egyik legismertebb nemzetközi népszerűsítője.',
+      'Replikált ókori hangszereken (kithara, babiloni líra, kinnor) készített felvételei, köztük a 6. számú hurri himnusz és a Szeikilosz-dal előadásai milliókkal ismertették meg az ókori zenetörténetet.',
+      'Több évtizedes kutatómunkájában a modern zenetudományi megfejtéseket élő, meditatív pengetéstechnikával ötvözi.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+  },
+
+  'richard-dumbrill': {
+    portrait: undefined,
+    birthYear: 1951,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság / Franciaország (London)',
+    careerHighlights: [
+      '1951-ben született brit-francia archeomuzikológus, az ICONEA (International Conference of Near Eastern Archaeomusicology) társalapítója és a babiloni zeneelmélet egyik vezető kutatója.',
+      'A The Archaeomusicology of the Ancient Near East (2005) című monumentális kézikönyv szerzője, aki saját, eredeti ékírásos forrásokon alapuló megfejtést dolgozott ki a 6. számú hurri himnuszhoz.',
+      'Előadásaiban és rekonstrukcióiban az óbabiloni hangolási táblák és a korabeli ugariti lírahagyomány szoros összefüggését mutatja be.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Richard_Dumbrill',
+  },
+
+  'peter-pringle': {
+    portrait: undefined,
+    birthYear: 1945,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Kanada (Halifax / Montreal)',
+    careerHighlights: [
+      '1945-ben született kanadai énekes, előadóművész és ókori hangszerkutató, aki sumér, babiloni, óegyiptomi és ókori görög hangszerek (líra, hosszúnyakú lant) korhű megszólaltatására specializálódott.',
+      'A Gilgames-eposz, a Hurri himnusz és az ókori görög dallamtöredékek rekonstruált, eredeti nyelvű vokális-hangszeres felvételeivel nemzetközi elismerést szerzett.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Peter_Pringle',
+  },
+
+  'seikilo-ensemble': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2017,
+    nationalityOrOrigin: 'Görögország (Szaloniki)',
+    careerHighlights: [
+      'Szalonikiben működő görög régizenei és antik hangszeres együttes (Seikilo Ancient Greek Music), amely a Luthieros műhellyel együttműködve múzeumi leletek alapján rekonstruált kitharákon, lírákon és pandúrákon játszik.',
+      'Szeikilosz sírfeliratának és Meszomédész himnuszainak hiteles görög kiejtésű, kristálytiszta akusztikájú felvételeivel a modern antik zenekutatás egyik legnépszerűbb képviselője.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Seikilos_epitaph',
+  },
+
+  'farya-faraji': {
+    portrait: undefined,
+    birthYear: 1995,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Irán / Kanada',
+    careerHighlights: [
+      '1995-ben született iráni származású kanadai zeneszerző, énekes és történeti zenekutató, aki a kelet-mediterrán, antik görög-római, bizánci és közel-keleti zenei hagyományok hiteles rekonstrukciójával vált világszerte ismertté.',
+      'Meszomédész himnuszait, a Szeikilosz-sírfeliratot és a római császárkori görög dallamokat akusztikus kísérettel és történeti háttérmagyarázatokkal hozza közel a mai hallgatókhoz.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Mesomedes',
+  },
+
+  'harpa-dei': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2011,
+    nationalityOrOrigin: 'Németország / Ecuador (nemzetközi testvérkvartett)',
+    careerHighlights: [
+      '2011-ben alakult nemzetközi vokális testvérkvartett (Nikolai, Lucia, Marie-Elisée és Mirjana Gerstner), amely a világ szakrális énekhagyományát (gregorián, Hildegárd-szekvenciák, keleti keresztény himnuszok) szólaltatja meg tiszta a cappella hangzáson.',
+      'Bingeni Szent Hildegárd műveinek (köztük az O ignis Spiritus Paracliti szekvenciának) meditatív, rendkívül tiszta intonációjú felvételei nemzetközi közönséget értek el.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hildegard_of_Bingen',
+  },
+
+  'gregorian-chant-academy': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2015,
+    nationalityOrOrigin: 'Nemzetközi szakrális énekiskola',
+    careerHighlights: [
+      'A középkori egyszólamú latin liturgia, a gregorián kottaolvasás (neumaírás) és a kolostori énektechnika oktatására és dokumentálására specializálódott énekegyüttes és műhely.',
+      'Bingeni Szent Hildegárd O ignis Spiritus Paracliti szekvenciáját tiszta kolostori akusztikával és szövegközpontú, szigorúan a cappella frázisvezetéssel tolmácsolja.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Gregorian_chant',
+  },
+
+  'david-munrow': {
+    portrait: undefined,
+    birthYear: 1942,
+    deathYear: 1976,
+    nationalityOrOrigin: 'Egyesült Királyság (Birmingham / London)',
+    careerHighlights: [
+      '1942-ben Birminghamben született angol fúvósművész, zenetudós és az Early Music Consort of London alapítója, a 20. századi régizenei mozgalom legendás úttörője.',
+      '1976-os Music of the Gothic Era (Archiv Produktion) lemezkiadása, benne Pérotin Viderunt omnes és Sederunt principes előadásával, egész generációk számára nyitotta ki a párizsi Notre-Dame iskola világát.',
+      'BBC rádióműsoraival és több tucat történelmi fúvós hangszer virtuóz megszólaltatásával örökre megváltoztatta a középkori és reneszánsz zene megítélését.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/David_Munrow',
+  },
+
+  'notre-dame-score-ensemble': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2010,
+    nationalityOrOrigin: 'Nemzetközi régizenei énekegyüttes',
+    careerHighlights: [
+      'A párizsi Notre-Dame iskola (Léonin és Pérotin) 12 - 13. századi modális polifóniáját élő kottakövetéssel bemutató historikus férfi vokális együttes.',
+      'A Viderunt omnes négyszólamú organumának tiszta, szikár intonációjú felvétele kiválóan láttatja és hallatja a gregorián tenor felett pulzáló felső három szólam ritmikai szerkezetét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Notre-Dame_school',
+  },
+
+  'apollos-fire': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1992,
+    nationalityOrOrigin: 'Egyesült Államok (Cleveland, Ohio)',
+    careerHighlights: [
+      '1992-ben Jeannette Sorrell csembalóművész és karmester által alapított Grammy-díjas amerikai historikus régizenei és barokk zenekar (Apollo s Fire, The Cleveland Baroque Orchestra).',
+      'Kirobbanó színházi energiával és korhű hangszerekkel ötvözi a mediterrán középkori (Cantigas de Santa Maria, sephardic), reneszánsz és barokk repertoárt.',
+      'Rendszeres vendége a BBC Promsnak, a Carnegie Hallnak és a legnagyobb európai régizenei fesztiváloknak.',
+    ],
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Apollo's_Fire",
+  },
+
+  'arany-zoltan': {
+    portrait: undefined,
+    birthYear: 1978,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország',
+    careerHighlights: [
+      'Magyar régizenei multiinstrumentalista, hangszerjátékos és zeneszerző, aki autentikus középkori és reneszánsz hangszereken (tekerőlant, duda, lant, fidula, furulyák, ütőhangszerek) kelti életre Európa történelmi dallamkincsét.',
+      'X. Bölcs Alfonz Cantigas de Santa Maria gyűjteményének és a középkori európai táncdallamoknak nagy nemzetközi nézettséget elérő, magával ragadó hangzású előadásait készítette el.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Cantigas_de_Santa_Maria',
+  },
+
+  'dominique-vellard': {
+    portrait: undefined,
+    birthYear: 1953,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Párizs / Bázel)',
+    careerHighlights: [
+      '1953-ban született francia tenor, zenetudós és az 1979-ben alapított Ensemble Gilles Binchois művészeti vezetője, valamint a bázeli Schola Cantorum Basiliensis elismert professzora.',
+      'A középkori francia polifónia (Notre-Dame iskola, Guillaume de Machaut, Ars Nova) egyik legnagyobb tekintélyű historikus tolmácsolója.',
+      'A Messe de Nostre Dame előadásaiban az átlátszó, szólistikus férfihangzást és a 14. századi pythagoreus hangköz-tisztaságot helyezi előtérbe.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dominique_Vellard',
+  },
+
+  'ensemble-organum': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1982,
+    nationalityOrOrigin: 'Franciaország (Párizs / Moissac)',
+    careerHighlights: [
+      '1982-ben Marcel Pérès zenetudós és énekes által alapított korszakalkotó francia régizenei énekegyüttes, amely az órómai, bizánci, mozarab és korai francia liturgikus hagyományokat kutatja.',
+      'Guillaume de Machaut Messe de Nostre Dame című művének 1996-os Harmonia Mundi lemeze (korabeli francia latin kiejtéssel, gazdag díszítésekkel és mély, rezonáns férfihangokkal) világszenzációt keltett.',
+      'Az együttes alapvetően átalakította a 20 - 21. századi elképzelést a középkori egyházi éneklés hangszínéről.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Ensemble_Organum',
+  },
+
+  'ensemble-micrologus': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1984,
+    nationalityOrOrigin: 'Olaszország (Assisi / Spello)',
+    careerHighlights: [
+      '1984-ben Assisiben alapított világhírű olasz középkori régizenei együttes (Patrizia Bovi, Adolfo Broegg, Goffredo Degli Esposti és Gabriele Russo vezetésével).',
+      'Kétszeres Diapason d Or de l Année díjas együttes, amely a 12 - 15. századi olasz, francia és német világi-szakrális repertoárt (köztük a Codex Buranus eredeti dallamait) korhű hangszerekkel és erőteljes színházi jelenléttel szólaltatja meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Micrologus_(ensemble)',
+  },
+
+  'eric-boulanger-consort': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2010,
+    nationalityOrOrigin: 'Franciaország / Nemzetközi régizenei műhely',
+    careerHighlights: [
+      'A 13. századi vágáns énekkincs (Codex Buranus) és a középkori világi-szatirikus táncdalok korhű hangszeres-vokális előadására szakosodott régizenei consort.',
+      'A Carmina Burana rekonstruált középkori dallamait ütőhangszerekkel, vonósokkal és középkori fúvósokkal gazdagított, eleven kocsmai-vándordiák hangulattal kelti életre.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Carmina_Burana',
+  },
+
+  'jordi-savall': {
+    portrait: {
+      fileName: 'jordi-savall.jpg',
+      altText:
+        'Jordi Savall katalán viola da gamba művész és karmester portréfotója (2014, Amadalvarez)',
+      caption: 'Jordi Savall 2014-ben (Amadalvarez)',
+      creator: 'Amadalvarez',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Jordi_Savall_a_Medalla_Or_Generalitat_2014_6946.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1941,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Spanyolország / Katalónia (Igualada / Barcelona)',
+    careerHighlights: [
+      '1941-ben született katalán viola da gamba művész, karmester és zenetudós, a modern régizenei mozgalom egyik legnagyobb élő legendája, a Hespèrion XXI, a La Capella Reial de Catalunya és a Le Concert des Nations alapítója.',
+      'A Llibre Vermell de Montserrat, a Cantigas de Santa Maria és a mediterrán-európai középkori és reneszánsz zenei örökség világhírű újjáélesztője, az Alia Vox kiadó alapítója.',
+      'UNESCO Béke Művésze, Grammy-díjas előadó, aki többször is hatalmas sikerrel lépett fel Budapesten, a Müpában és a Zeneakadémián.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Jordi_Savall',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Jordi_Savall',
+  },
+
+  'montserrat-pilgrim-ensemble': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2005,
+    nationalityOrOrigin: 'Spanyolország / Katalónia (Montserrat hagyomány)',
+    careerHighlights: [
+      'A katalóniai Montserrat kegyhely 14. századi zarándok-kódexe (Llibre Vermell de Montserrat) vokális és körtánc-repertoárjának hiteles megszólaltatására összpontosító régizenei együttes.',
+      'Az Ad mortem festinamus középkori haláltánc-énekét tiszta dallamvezetéssel és eleven középkori dob- és vonóskísérettel állítja kontrasztba a nagyobb szimfonikus hagyományokkal.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+  },
+
+  'stile-antico': {
+    portrait: {
+      fileName: 'stile-antico.jpg',
+      altText:
+        'A Stile Antico brit reneszánsz vokális együttes londoni koncertjén (2020, Jdhhanley4693)',
+      caption: 'Stile Antico Londonban (2020, Jdhhanley4693)',
+      creator: 'Jdhhanley4693',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Stile_Antico_in_London_in_2020.jpg',
+      objectPosition: 'center 26%',
+    },
+    birthYear: undefined,
+    foundingYear: 2001,
+    nationalityOrOrigin: 'Egyesült Királyság (Oxford / London)',
+    careerHighlights: [
+      '2001-ben Oxfordban alakult, karmester nélkül, kamarazenei összhangban éneklő tizenkét fős brit reneszánsz vokális együttes.',
+      'Háromszoros Grammy-jelölt és Gramophone-díjas kórus, amely a Harmonia Mundi és a Decca Classics kiadóknál készített referenciaértékű Josquin-, Byrd-, Tallis- és Palestrina-lemezeket.',
+      'Josquin des Prez Ave Maria ... virgo serena motettájának ragyogó, kristálytiszta előadását a világ vezető koncerttermeiben ünneplik.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Stile_Antico',
+  },
+
+  'tallis-scholars': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1973,
+    nationalityOrOrigin: 'Egyesült Királyság (Oxford / London)',
+    careerHighlights: [
+      '1973-ban Peter Phillips által alapított világhírű brit a cappella együttes, a reneszánsz szakrális polifónia fél évszázados aranystandardja.',
+      'A Gimell Records kiadónál rögzítették Josquin des Prez összes miséjét (Gramophone Az év felvétele díj, 2021), valamint Palestrina Missa Papae Marcelli című művének legendás felvételét.',
+      'Több mint 2500 koncerttel világszerte, köztük a vatikáni Sixtus-kápolnában is, ők formálták a modern hallgatók fülét a reneszánsz kórusművészet hangzásához.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/The_Tallis_Scholars',
+  },
+
+  'dresdner-kammerchor': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1985,
+    nationalityOrOrigin: 'Németország (Drezda)',
+    careerHighlights: [
+      '1985-ben Hans-Christoph Rademann által alapított nemzetközi rangú német kamarakórus, amely a reneszánsz polifónia (Palestrina, Schütz) és a barokk kórusművészet egyik vezető műhelye.',
+      'Palestrina Missa Papae Marcelli című főművének drezdai-német hangzású, rendkívül meleg és kiegyensúlyozott értelmezése izgalmas ellenpontja a brit fiúszoprános és egyenes hangú iskolának.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dresdner_Kammerchor',
+  },
+
+  'benko-daniel': {
+    portrait: {
+      fileName: 'benko-daniel.jpg',
+      altText:
+        'Benkő Dániel magyar lantművész és zenetudós portréfotója (Díner Tamás)',
+      caption: 'Benkő Dániel portréfotója (Díner Tamás)',
+      creator: 'Díner Tamás',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Benk%C5%91_D%C3%A1niel.JPG',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1947,
+    deathYear: 2019,
+    nationalityOrOrigin: 'Magyarország (Budapest)',
+    careerHighlights: [
+      '1947-ben Budapesten született magyar lant- és gitárművész, a Liszt Ferenc Zeneművészeti Főiskola egykori tanára és a Bakfark Consort alapítója.',
+      'Homolya Istvánnal közösen ő készítette el Bakfark Bálint teljes életművének modern kritikai kiadását (Editio Musica Budapest), majd a Hungaroton számára lemezre vette Bakfark összes fennmaradt lantművét.',
+      'Felvételei és több mint hatvan lemeze nemzetközi szinten is megismertette a világgal a 16. századi magyar reneszánsz lantművészetet.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/D%C3%A1niel_Benk%C5%91',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Benk%C5%91_D%C3%A1niel',
+  },
+
+  'kecskes-egyuttes': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1981,
+    nationalityOrOrigin: 'Magyarország (Budapest / Szentendre)',
+    careerHighlights: [
+      '1981-ben Kecskés András lantművész és népzenekutató által alapított magyar régizenei együttes, a hazai historikus előadóművészet egyik úttörő műhelye.',
+      'Több évtizedes pályafutásuk során Bakfark Bálint fantáziái, a magyar reneszánsz és török kori zene, valamint a középkori európai kódexek (Cantigas, Carmina Burana) kincseit több tucat Hungaroton-lemezen és világszerte adott koncerteken szólaltatták meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/B%C3%A1lint_Bakfark',
+  },
+
+  'natalie-dessay': {
+    portrait: undefined,
+    birthYear: 1965,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Lyon / Párizs)',
+    careerHighlights: [
+      '1965-ben Lyonban született világhírű francia koloratúrszoprán, a párizsi Opéra, a Metropolitan Opera, a Bécsi Állami Operaház és a milánói Scala ünnepelt sztárja.',
+      'Emmanuelle Haïm és a Le Concert d Astrée oldalán (valamint a barokk operarepertoárban) rendkívüli drámai átéléssel és kristálytiszta vokális technikával szólaltatta meg Monteverdi L Orfeo (La Musica) és Händel műveit.',
+      'Operai visszavonulása után prózai színésznőként és sanzon-kamaraművészként is töretlen sikert aratott.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Natalie_Dessay',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Natalie_Dessay',
+  },
+
+  'rinaldo-alessandrini': {
+    portrait: undefined,
+    birthYear: 1960,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Olaszország (Róma)',
+    careerHighlights: [
+      '1960-ban Rómában született olasz csembalóművész, orgonista és karmester, a világhírű Concerto Italiano (1984) alapítója.',
+      'A 17. századi itáliai vokális zene, különösen Claudio Monteverdi madrigáljainak, a Mária-vesperásnak és a L Orfeónak egyik legnagyobb tekintélyű, több Gramophone-díjjal elismert tolmácsolója.',
+      'Előadásait az anyanyelvi olasz szövegdeklamáció, a temperamentumos ritmika és a kora barokk recitativo színházi élénksége jellemzi.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Rinaldo_Alessandrini',
+  },
+
+  'garsington-opera': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1989,
+    nationalityOrOrigin: 'Egyesült Királyság (Wormsley, Buckinghamshire)',
+    careerHighlights: [
+      '1989-ben Leonard Ingrams által alapított neves brit nyári operafesztivál, amely nemzetközi szólistákkal és neves korhű- és szimfonikus zenekarokkal (köztük az English Concert és a Philharmonia) állít színpadra operaremekeket.',
+      'Claudio Monteverdi L Orfeo című operájának szcenikus fesztivál-előadása élő színházi drámaisággal és látványos hangszeres közjátékokkal hozza közel az 1607-es mantovai művet.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Garsington_Opera',
+  },
+
+  'bertrand-chamayou': {
+    portrait: {
+      fileName: 'bertrand-chamayou.jpg',
+      altText:
+        'Bertrand Chamayou francia zongoraművész portréfotója (2010, Siren-Com)',
+      caption: 'Bertrand Chamayou 2010-ben (Siren-Com)',
+      creator: 'Siren-Com',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Bertrand_Chamayou_2010.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1981,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Toulouse / Párizs)',
+    careerHighlights: [
+      '1981-ben Toulouse-ban született francia zongoraművész, négyszeres Victoires de la Musique Classique díjas, a francia és a romantikus virtuóz repertoár (Liszt, Ravel, Saint-Saëns, Messiaen) egyik legkiválóbb kortárs mestere.',
+      'Liszt teljes Vándorévek (Années de pèlerinage) sorozatának és a Totentanznak (Haláltánc) briliáns, pengeéles ritmikájú és rafinált hangszínkultúrájú tolmácsolója.',
+      'A Warner Classics / Erato exkluzív művésze, a világ vezető szimfonikus zenekarainak állandó szólistája.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Bertrand_Chamayou',
+  },
+
+  'denis-matsuev': {
+    portrait: undefined,
+    birthYear: 1975,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Irkutszk / Moszkva)',
+    careerHighlights: [
+      '1975-ben Irkutszkban született orosz zongoravirtuóz, az 1998-as moszkvai XI. Nemzetközi Csajkovszkij Verseny első díjasa.',
+      'A nagy orosz romantikus zongoraiskola (Rahmanyinov, Csajkovszkij, Prokofjev és Liszt) monumentális hangerejű, elemi lendületű képviselője.',
+      'Liszt Totentanzának koncerttermi előadásában a szimfonikus méretű fortissimók és a kirobbanó oktáv-virtuozitás dominál.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Denis_Matsuev',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Gyenyisz_Leonyidovics_Macujev',
+  },
+
+  'kocsis-zoltan': {
+    portrait: undefined,
+    birthYear: 1952,
+    deathYear: 2016,
+    nationalityOrOrigin: 'Magyarország (Budapest)',
+    careerHighlights: [
+      '1952-ben Budapesten született kétszeres Kossuth-díjas magyar zongoraművész, karmester és zeneszerző, a 20. század második felének egyik legnagyobb szellemi erejű muzsikusa.',
+      'Fischer Ivánnal 1983-ban megalapította a Budapesti Fesztiválzenekart, 1997-től 2016-os haláláig pedig a Nemzeti Filharmonikus Zenekar főzeneigazgatójaként emelte nemzetközi csúcsra a magyar zenekari kultúrát.',
+      'Bartók, Debussy, Rahmanyinov és Liszt (különösen a Fischer Ivánnal rögzített Totentanz) felvételei a nemzetközi hanglemeztörténet megkerülhetetlen alapkövei.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Zolt%C3%A1n_Kocsis',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Kocsis_Zolt%C3%A1n',
+  },
+
+  'cristian-macelaru': {
+    portrait: undefined,
+    birthYear: 1980,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Románia / Egyesült Államok (Temesvár / Párizs)',
+    careerHighlights: [
+      '1980-ban Temesváron született Grammy-díjas román karmester és hegedűművész, az Orchestre National de France zeneigazgatója, a kölni WDR Sinfonieorchester vezető karmestere és a George Enescu Fesztivál művészeti vezetője.',
+      'A 20. századi nagyszabású vokális-szimfonikus partitúrák (köztük Carl Orff Carmina Buranájának) precíz, magával ragadó ritmikai fegyelemmel irányító karmestere.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Cristian_M%C4%83celaru',
+  },
+
+  'uc-davis-symphony': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1958,
+    nationalityOrOrigin: 'Egyesült Államok (Davis, Kalifornia)',
+    careerHighlights: [
+      '1958-ban alapított kaliforniai egyetemi szimfonikus zenekar (UC Davis Symphony Orchestra), amely a Mondavi Center akusztikailag kiváló koncerttermében rendszeresen ad elő monumentális oratóriumokat és szcenikus kantátákat.',
+      'Carl Orff Carmina Buranájának több száz fős egyesített kórussal (UC Davis University Chorus, Alumni Chorus és gyermekkar) készült élő koncertfelvétele elemi energiával szólaltatja meg a művet.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/University_of_California,_Davis',
   },
 };

@@ -19,13 +19,13 @@ import {
 
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
-describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc integritása', () => {
-  it('CHRONOLOGICAL_COMPOSERS mind a 29 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Corelli 1653 -> Max Richter 1966)', () => {
-    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(29);
+describe('WP21-B / WP22-B / WP33: Zenetörténeti idővonal és 11 kurátori hatáslánc integritása', () => {
+  it('CHRONOLOGICAL_COMPOSERS mind a 42 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Kr. e. 1400 -> Max Richter 1966)', () => {
+    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(42);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
-    expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.id).toBe('corelli');
-    expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.birthYear).toBe(1653);
-    expect(CHRONOLOGICAL_COMPOSERS[0]?.spanLabel).toBe('1653 - 1713');
+    expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.id).toBe('hurrian-scribe');
+    expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.birthYear).toBe(-1400);
+    expect(CHRONOLOGICAL_COMPOSERS[0]?.spanLabel).toBe('Kr. e. 1400 körül');
 
     const last = CHRONOLOGICAL_COMPOSERS[CHRONOLOGICAL_COMPOSERS.length - 1];
     expect(last?.composer.id).toBe('max-richter');
@@ -62,8 +62,8 @@ describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc
     }
   });
 
-  it('mind a 6 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
-    expect(LINEAGE_THREADS).toHaveLength(6);
+  it('mind a 11 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
+    expect(LINEAGE_THREADS).toHaveLength(11);
     expect(LINEAGE_THREADS.map((thread) => thread.id)).toEqual([
       'lineage-master-pupil',
       'lineage-variation-passacaglia',
@@ -71,6 +71,11 @@ describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc
       'lineage-pastorale-festive',
       'lineage-orchestration-color',
       'lineage-bach-modern-legacy',
+      'lineage-notation-polyphony',
+      'lineage-organ-cosmos',
+      'lineage-chromatic-frontiers',
+      'lineage-court-dance-ostinato',
+      'lineage-macabre-goliard-revival',
     ]);
 
     const seenStepIds = new Set<string>();

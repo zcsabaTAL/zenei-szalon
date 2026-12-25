@@ -1179,6 +1179,414 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'hurrian-hymn-h6': {
+    workId: 'hurrian-hymn-h6',
+    headline:
+      'Szabolcsi Bence keleti dallamtörténeti iskolája és a magyar ókortudomány közel-keleti zenei kutatásai',
+    triviaBullets: [
+      'Szabolcsi Bence, a magyar zenetudomány világhírű alapítója A melódia története című munkájában elsőként kötötte össze a régi keleti és mezopotámiai pentaton-diatonikus dallamrétegeket az egyetemes európai és magyar zenetörténettel.',
+      'A magyar ókortudományi iskola (köztük Ritoók Zsigmond akadémikus és a budapesti ELTE ókori kutatói) nemzetközileg is elismert munkát végzett az ókori keleti és görög zeneelmélet, valamint a himnuszköltészet filológiai feltárásában.',
+      'A budapesti Szépművészeti Múzeum ókori gyűjteménye és az MTA Zenetudományi Intézete rendszeresen kapcsolja össze a régészeti hangszerleletek kutatását a kortárs hangrekonstrukciós kísérletekkel.',
+    ],
+    historicalAnalysis:
+      'Bár a Kr. e. 1400 körül ékírással rögzített ugariti Hurri himnusz több mint kétezer évvel megelőzi a Kárpát-medencei honfoglalást, a magyar összehasonlító zenetudomány különösen érzékeny volt a közel-keleti és belső-ázsiai régi hangsorok rokonítására. Szabolcsi Bence, Kodály Zoltán és Ritoók Zsigmond munkássága hidat épített az ókori régészet, az ékírásos filológia és az élő zenetörténeti elemzés között.',
+    laymanSummary:
+      'A világ legrégebbi kottája Szíriából, Ugaritból került elő, mégis van hozzá magyar szál: Szabolcsi Bence és Ritoók Zsigmond világhírű magyar tudósok évtizedeken át kutatták, hogyan kapcsolódnak az ókori Kelet ősi dallamai és hangszerei az európai zene kezdeteihez.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Ókortudomány (Ritoók Zsigmond)',
+        url: 'https://mek.oszk.hu/02100/02185/html/1287.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'greco-roman-seikilos-mesomedes': {
+    workId: 'greco-roman-seikilos-mesomedes',
+    headline:
+      'Az aquincumi római víziorgona (hydraulis, Kr. u. 228): Budapest világszenzációja a római zenetörténetből',
+    triviaBullets: [
+      'Budapesten, az óbudai Aquincumban került elő 1931-ben Nagy Lajos régész ásatásán a világ egyetlen viszonylag épségben fennmaradt római kori orgonája, a Kr. u. 228-ból származó aquincumi víziorgona (hydraulis).',
+      'A hangszer bronz ajánlótáblája pontosan megőrizte adományozója nevét is: Gaius Iulius Viatorinus decurio ajándékozta az aquincumi posztósok és tűzoltók testületének (collegium centonariorum).',
+      'Az 52 bronzsíppal és négy regiszterrel épült budapesti hangszer 13 hangú kromatikus-diatonikus hangkészlete bizonyítja, hogy a Hadrianus és a Severus-császárok korában (amikor Meszomédész és Szeikilosz énekei is éltek) a római Pannonia provincia élénk hangszeres kultúrával bírt.',
+    ],
+    historicalAnalysis:
+      'Míg Itáliából és Rómából egyetlen klasszikus latin kotta sem maradt fenn, addig a Duna-parti Aquincum (a mai Budapest) adta a világnak a római zeneélet legfontosabb régészeti hangszertárgyi bizonyítékát. Nagy Lajos 1933-as monográfiája óta a hangszer több megszólaltatható rekonstrukciója is elkészült, így a Szeikilosz-sírfelirat és Meszomédész görög-római himnuszai szoros időbeli és kulturális rokonságban állnak a magyar főváros római kori örökségével.',
+    laymanSummary:
+      'Tudtad, hogy a világ egyetlen fennmaradt római kori orgonáját itt, Budapesten, Óbudán találták meg? Az aquincumi víziorgona Kr. u. 228-ból származik, és pontosan abban a római császárkorban szólt, amikor Szeikilosz és Meszomédész dalait énekelték!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Nagy Lajos (az aquincumi orgona feltárója)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/11042.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Ókortudomány (Ritoók Zsigmond)',
+        url: 'https://mek.oszk.hu/02100/02185/html/1287.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Régészet (Ilon Gábor)',
+        url: 'https://mek.oszk.hu/02100/02185/html/1315.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'hildegard-o-ignis': {
+    workId: 'hildegard-o-ignis',
+    headline:
+      'A Pray-kódex, az esztergomi gregorián rítus és a magyar középkori kolostori énekkultúra',
+    triviaBullets: [
+      'Ugyanabban a 12. században, amikor Bingeni Szent Hildegárd a Rajna-vidéki bencés apátságában megalkotta látomásos szekvenciáit, Magyarországon a boldvai bencés monostorban megszületett a kottás Pray-kódex (1192 - 1195), amely a Halotti beszéd mellett a korai magyarországi neumaírás egyik legfontosabb emléke.',
+      'A középkori Magyar Királyságban önálló, Európa-szerte egyedi dallamvariánsokkal rendelkező liturgia, az esztergomi rítus virágzott, amelynek dallamkincsét a 20. században Rajeczky Benjámin, Dobszay László és Szendrei Janka tárta fel.',
+      'A Schola Hungarica világhírű Hungaroton-lemezsorozata mutatta meg a nemzetközi közönségnek a középkori magyarországi és közép-európai egyszólamú énekkultúra gazdagságát.',
+    ],
+    historicalAnalysis:
+      'Hildegárd O ignis Spiritus Paracliti című szekvenciája ugyanazon bencés monasztikus hálózatból nőtt ki, amely Szent István korától Pannonhalmán, Zalaváron és Esztergomban is meghonosította az egyszólamú latin liturgiát. Rajeczky Benjámin és a magyar gregorián-kutató iskola bebizonyította, hogy a magyarországi kódexek dallamvilága eleven párbeszédben állt a német-rajnai és itáliai kolostori központokkal.',
+    laymanSummary:
+      'Amikor Szent Hildegárd a 12. században megírta ezt a varázslatos, lebegő dallamot, itthon épp akkor jegyezték le a híres Pray-kódex első kottáit is! A magyar gregorián kutatók (Rajeczky Benjámintól a Schola Hungarica kórusig) máig élő hidat tartanak fenn ehhez a középkori világhoz.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Rajeczky Benjámin',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'perotin-viderunt-omnes': {
+    workId: 'perotin-viderunt-omnes',
+    headline:
+      'III. Béla király párizsi diákjai, az esztergomi katedrálisiskola és a korai magyar többszólamúság',
+    triviaBullets: [
+      'A 12. század végén, pontosan Pérotin párizsi Notre-Dame-beli működésének éveiben (1198 körül), III. Béla magyar király második felesége Capet Margit francia királylány volt, és számos magyar klerikus (köztük az esztergomi és kalocsai főpapok) Párizsban, a Notre-Dame iskolájában tanult.',
+      'A középkori magyarországi többszólamú gyakorlat (organum és discantus) emlékei a 14 - 15. századi hazai kódexekben (többek között a Szalkai-kódex zeneelméleti jegyzeteiben és a pozsonyi, kassai töredékekben) maradtak fenn.',
+      'Rajeczky Benjámin és a magyar zenetörténészek kutatásai feltárták, hogyan jutott el a párizsi modális többszólamúság eszméje a közép-európai és magyar székesegyházi énekesiskolákba.',
+    ],
+    historicalAnalysis:
+      'III. Béla uralkodása alatt a francia-magyar dinasztikus és egyetemi kapcsolatok rendkívüli intenzitásúak voltak: magyar diákok hallgatták közvetlenül Párizsban az épülő Notre-Dame boltívei alatt megszólaló új többszólamú organumokat. Ez a közvetlen párizsi-esztergomi kulturális híd készítette elő a középkori magyar egyházi zeneelmélet és többszólamú kórusgyakorlat kibontakozását.',
+    laymanSummary:
+      'Hihetetlen belegondolni, de amikor 1198 karácsonyán Párizsban először szólt Pérotin négyszólamú csodája, magyar diákok is ott tanultak a városban! III. Béla király francia kapcsolatai révén a legújabb párizsi katedráliszene híre gyorsan eljutott Esztergomig.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Rajeczky Benjámin',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'alfonso-cantigas': {
+    workId: 'alfonso-cantigas',
+    headline:
+      'Árpád-házi Jolán spanyolországi királynéi öröksége, a Cantigas és a magyar régizenei reneszánsz',
+    triviaBullets: [
+      'X. Bölcs Alfonz kasztíliai király felesége, Aragóniai Jolán (Violante de Aragón), II. András magyar király unokája volt: édesanyja Árpád-házi Jolán magyar királylány, I. Jakab aragóniai király felesége!',
+      'A Cantigas de Santa Maria több mint 400 középkori Mária-éneke rendkívül népszerű a magyar régizenei életben is: a Szalon A felvételét a magyar régizenei hangszeres művész, Arany Zoltán szólaltatja meg, és itthon a Kecskés Együttes és a Musica Historica is évtizedek óta játssza a ciklus darabjait.',
+      'A középkori spanyol-magyar dinasztikus kapcsolatok mellett a magyar Mária-ének hagyomány (a Regnum Marianum dallamköre) közös európai zarándokzenei gyökereket mutat X. Alfonz gyűjteményével.',
+    ],
+    historicalAnalysis:
+      'Kevés középkori zenei emlék rendelkezik olyan közvetlen családi kötelékkel az Árpád-házhoz, mint X. Bölcs Alfonz udvara: felesége, Aragóniai Jolán révén II. András magyar király unokája ült a kasztíliai trónon akkor, amikor a Cantigas de Santa Maria kódexei készültek. A 20. század második felétől a magyar régizenei mozgalom (többek között a Kecskés Együttes és Arany Zoltán előadásai) újra közel hozta ezt a színes ibériai-mediterrán hangzásvilágot a hazai közönséghez.',
+    laymanSummary:
+      'Tudtad, hogy a Cantigas de Santa Maria összeállítójának, X. Bölcs Alfonz spanyol királynak a felesége magyar királyi unoka volt (II. András unokája, Árpád-házi Jolán lánya)? Ráadásul a Szalon egyik felvételén magyar zenész, Arany Zoltán kelti életre ezt a középkori csodát!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Rajeczky Benjámin',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'machaut-messe-nostre-dame': {
+    workId: 'machaut-messe-nostre-dame',
+    headline:
+      'A 14. századi francia-magyar Anjou-udvar és az Ars Nova eljutása a közép-európai térségbe',
+    triviaBullets: [
+      'Guillaume de Machaut éppen Nagy Lajos király (1342 - 1382) uralkodása idején írta meg a Messe de Nostre Dame-ot, amikor a francia eredetű Anjou-dinasztia visegrádi és budai udvara élénk diplomáciai és kulturális kapcsolatban állt Franciaországgal és Luxemburgi János cseh király (Machaut hosszú ideig szolgálatot teljesítő ura!) körével.',
+      'A magyar zenetörténet-írásban Szabolcsi Bence, Rajeczky Benjámin és Bárdos Lajos mutatta be, hogyan vált Machaut izoritmikus miseciklusa a későbbi közép-európai és reneszánsz többszólamú misék alapkövévé.',
+      'A 15. századi Szalkai-kódex (Sárospatak) tanúsítja, hogy a késő középkori magyar székesegyházi és kolostori iskolákban is tanították a menzurális kottaírás és a többszólamú ellenpont szabályait.',
+    ],
+    historicalAnalysis:
+      'Machaut pályájának jelentős szakasza Luxemburgi János cseh király szolgálatában zajlott, akinek diplomáciai útjai (többek között az 1335-ös visegrádi királytalálkozó politikai korszakában!) közvetlenül érintették a Kárpát-medencét és a közép-európai udvarokat. Az Ars Nova új ritmikai és ciklusalkotó gondolkodása a 14 - 15. század fordulóján a magyarországi káptalani iskolákban és a budai udvarban is ismertté vált.',
+    laymanSummary:
+      'Machaut évtizedeken át Luxemburgi János cseh király titkára volt, pontosan abban a 14. században, amikor a cseh, lengyel és magyar királyok Visegrádon találkoztak! Így a zenetörténet első teljes ciklusmiséjének szelleme közvetlenül összefonódik a közép-európai Anjou-korral.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Rajeczky Benjámin',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bárdos Lajos',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01046.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'carmina-burana-medieval': {
+    workId: 'carmina-burana-medieval',
+    headline:
+      'A középkori vágáns-diákok (goliárdok) a Kárpát-medencében, a magyar fordítások és a hazai régizenei előadások',
+    triviaBullets: [
+      'A 13. századi Codex Buranus (Carmina Burana) latin-német vágáns énekeit ugyanaz a vándorló egyetemi diák- és klerikusréteg hordozta Európa-szerte, amelynek tagjai a pécsi (1367), óbudai, bécsi és krakkói egyetemeket járó magyarországi diákok között is jelen voltak.',
+      'A Carmina Burana középkori verseit a magyar irodalom legnagyobb költői (köztük Weöres Sándor, Radnóti Miklós, Jékely Zoltán és Lator László) ültették át remekművű magyar fordításokba.',
+      'A magyar régizenei együttesek (köztük a Kecskés Együttes, a Musica Historica és a Schola Hungarica) számos budapesti és vidéki koncerten keltették életre a 13. századi kódex rekonstruált eredeti dallamait.',
+    ],
+    historicalAnalysis:
+      'A benediktbeuerni kódex vágáns költészete szorosan kapcsolódik a közép-európai és bajor-osztrák kolostori-egyetemi térhez, amelyben a középkori Magyar Királyság értelmisége is mozgott. A 20. századi magyar irodalom- és zenetörténet (Szabolcsi Bence, Rajeczky Benjámin és a Nyugat-nemzedék költői fordításai) kettős hidat teremtett: egyszerre tette népszerűvé az eredeti középkori költészetet és Carl Orff modern feldolgozását.',
+    laymanSummary:
+      'A Carmina Burana lázadó, vidám vándordiákjai pontosan olyan egyetemisták voltak, mint a középkori magyar deákok, akik Bécsben, Krakkóban vagy Pécsett tanultak! A verseiket ráadásul olyan magyar költőóriások fordították le nekünk, mint Radnóti Miklós és Weöres Sándor.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Rajeczky Benjámin',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'danse-macabre-medieval': {
+    workId: 'danse-macabre-medieval',
+    headline:
+      'Középkori magyar zarándokutak, a haláltánc-motívum hazai továbbélése és Liszt Ferenc Haláltánca',
+    triviaBullets: [
+      'A montserrati Llibre Vermell (1399) zarándoktáncai ugyanahhoz az európai kegyhely-hálózathoz tartoztak, amelyet a 14 - 15. században magyar zarándokok is rendszeresen látogattak (Santiago de Compostela, Róma és Aachen útvonalain).',
+      'Az Ad mortem festinamus középkori „haláltánc-éneke” közvetlen szellemi előzménye a magyar zenetörténet egyik leghíresebb darabjának, Liszt Ferenc Totentanz (Haláltánc, S. 126) című művének, valamint a hazai középkori művészeti memento mori ábrázolásoknak.',
+      'A hazai régizenei együttesek és Jordi Savall nagy sikerű budapesti (Müpa és Zeneakadémia) koncertjei a magyar koncertközönség kedvencévé tették a Llibre Vermell magával ragadó táncdallamait.',
+    ],
+    historicalAnalysis:
+      'A késő középkori haláltánc-gondolat (Danse Macabre) a pestisjárványok korában egész Európát, köztük a Magyar Királyság városait és kolostorait is átjárta: a „halál előtt mindenki egyenlő” gondolata összeköti a katalán Llibre Vermell zarándoktáncát a későbbi magyar irodalmi és zenei feldolgozásokkal (Liszt Totentanzától a 20. századi táncszínházig).',
+    laymanSummary:
+      'Ez a 600 éves spanyol zarándoktánc ugyanabból a középkori haláltánc-világból született, amely évszázadokkal később Liszt Ferencet is megihlette a híres Totentanz megírására! Jordi Savall többször is elhozta ezt a lüktető zenét Budapestre, a Müpába és a Zeneakadémiára.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'josquin-ave-maria': {
+    workId: 'josquin-ave-maria',
+    headline:
+      'Mátyás király budai reneszánsz udvara, Beatrix királyné itáliai zenészei és a franko-flamand polifónia',
+    triviaBullets: [
+      'Josquin des Prez pályájának itáliai csúcsidőszaka (Milánó, Róma, Ferrara) pontosan egybeesett Hunyadi Mátyás király és Aragóniai Beatrix királyné budai reneszánsz udvarának aranykorával, ahol a kor legnagyobb itáliai és németalföldi muzsikusai fordultak meg.',
+      'A híres nápolyi zeneteoretikus, Johannes Tinctoris személyesen Aragóniai Beatrix magyar királynénak ajánlotta több alapvető zeneelméleti értekezését, és a ferrarai udvar nagy lantos-énekesét, Pietro Bonót is meghívták Budára.',
+      'A budai királyi kápolna repertoárja a korabeli itáliai (milánói és ferrarai) udvarokéval vetekedett, így a franko-flamand motettaművészet, köztük Josquin stílusa a 15 - 16. század fordulóján közvetlenül hatott a magyarországi és erdélyi zeneéletre (és Bakfark Bálint Josquin-átirataira!).',
+    ],
+    historicalAnalysis:
+      'Mátyás király budai udvara az Alpoktól északra az itáliai reneszánsz legelső és egyik legfényesebb központja volt: a pápai követek ámulattal írtak a budai királyi énekkar többszólamú polifóniájáról, amelyet a milánói és ferrarai (Josquin későbbi otthona!) udvarokkal mértek össze. Fél évszázaddal később a magyar-erdélyi Bakfark Bálint maga is több Josquin-motettát dolgozott fel lanttabulatúrára, továbbörökítve a mester tökéletes imitatív szerkesztését.',
+    laymanSummary:
+      'Amikor Josquin des Prez Itáliában megírta ezt a ragyogó Ave Mariát, Mátyás király budai várában is világszínvonalú reneszánsz kórus énekelt, Beatrix királyné itáliai kapcsolatai révén! Később pedig a mi Bakfark Bálintunk is rajongott Josquin zenéjéért, és lantra írta át a műveit.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: I. Mátyás király',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09732/10229.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bakfark Bálint',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/00627.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'palestrina-missa-papae-marcelli': {
+    workId: 'palestrina-missa-papae-marcelli',
+    headline:
+      'Kodály Zoltán és Bárdos Lajos Palestrina-kultusza, valamint a magyar a cappella kórusmozgalom',
+    triviaBullets: [
+      'Kodály Zoltán a 20. századi magyar zenepedagógia és kóruskultúra két alappillérének a magyar népdalt és Palestrina tiszta a cappella polifóniáját tekintette; a Zeneakadémián generációk tanultak Palestrina-stílusú ellenpontot.',
+      'Bárdos Lajos karnagy, zenetudós és zeneszerző a budapesti Palestrina Kórus (1925 - 1933) és a Cecilia Kórus élén országos reneszánsz kórusmozgalmat indított el, elterjesztve Palestrina miséit és motettáit.',
+      'A Mátyás-templomban, az esztergomi bazilikában és a budapesti Zeneakadémián a Missa Papae Marcelli ma is a magyar egyházzenei és kórusrepertoár egyik legszentebb csúcsdarabja.',
+    ],
+    historicalAnalysis:
+      'Palestrina tiszta, nyugodt, emberi hangra szabott ellenpontja különösen mély gyökeret vert Magyarországon: a 19. században Liszt Ferenc római egyházzenei korszakában fordult nagy tisztelettel Palestrina felé, a 20. században pedig Kodály Zoltán, Bárdos Lajos és Gárdonyi Zoltán emelte a Palestrina-ellenpontot a magyar zeneakadémiai zeneszerzés- és karvezetőképzés kötelező alapjává.',
+    laymanSummary:
+      'A magyar kórusélet világhírű, és ebben Palestrinának óriási szerepe van! Kodály Zoltán és Bárdos Lajos (aki egyenesen Palestrina Kórus néven vezetett énekkart Budapesten) azért taníttatta generációkkal Palestrina zenéjét, mert nála tisztábban senki sem bánik az emberi hangok összhangjával.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Bárdos Lajos',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01046.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bakfark-fantasia': {
+    workId: 'bakfark-fantasia',
+    headline:
+      'Bakfark Bálint: Brassótól Budán és Krakkón át Padováig, Benkő Dániel világhírű Hungaroton összkiadásáig',
+    triviaBullets: [
+      'Bakfark Bálint (Valentin Greff Bakfark, 1507 - 1576) a brassói születésű, Szapolyai János budai királyi udvarában nevelkedett magyar-erdélyi lantos volt, az első magyarországi születésű zeneszerző, aki egész Európában szupersztárként hódította meg a reneszánsz udvarokat (Lyon, Krakkó, Königsberg, Bécs, Gyulafehérvár, Padova).',
+      'Az 1565-ös krakkói lantkönyvében büszkén „Pannonius” (magyarországi) jelzővel írta alá nevét, 1568 és 1571 között pedig János Zsigmond erdélyi fejedelem udvarában működött, ahol művészi érdemeiért nemesi birtokot kapott.',
+      'Műveinek 20. századi újjászületése magyar zenetudósok és előadók diadala: Gombosi Ottó 1935-ös alapvető monográfiája, Homolya István és Benkő Dániel kritikai kiadása (Editio Musica Budapest), valamint Benkő Dániel ötlemezes Hungaroton Bakfark-összkiadása (és a Kecskés Együttes felvételei) tette újra világszerte hallhatóvá a fantáziákat.',
+    ],
+    historicalAnalysis:
+      'Bakfark Bálint a 16. századi európai hangszerművészet igazi forradalmára volt: a többszólamú vokális reneszánsz polifóniát (Josquin, Gombert, Clemens non Papa technikáját) páratlan virtuozitással ültette át a tizenegy húros reneszánsz lantra. Bár 1576-ban a padovai pestisjárvány közeledtével kéziratait maga égette el, nyomtatott lyoni (1553) és krakkói (1565) lantkönyvei a magyar zenetörténet legértékesebb reneszánsz örökségét őrzik.',
+    laymanSummary:
+      'Bakfark Bálint volt a reneszánsz Magyarország első igazi európai világsztárja! Brassóban született, Budán nevelkedett, és olyan elképesztő ügyességgel játszott négyszólamú kóruszenét egyetlen lanton, hogy még lengyel mondás is született róla. A Szalonban Benkő Dániel és a Kecskés Együttes legendás magyar felvételein hallgathatod meg.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Bakfark Bálint',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/00627.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'monteverdi-orfeo': {
+    workId: 'monteverdi-orfeo',
+    headline:
+      'A magyar régizenei opera-újjászületés: Capella Savaria, Vashegyi György és a Zeneakadémia barokk műhelye',
+    triviaBullets: [
+      'Claudio Monteverdi 1607-es L Orfeo című remekműve a 20. század második felében vált a magyar korhű barokk előadóművészet (historikus régizene) egyik zászlóshajójává, az 1981-ben Szombathelyen alapított Capella Savaria és a budapesti Orfeo Zenekar (amely egyenesen Monteverdi operájáról kapta a nevét!) révén.',
+      'Vashegyi György karmester 1991-ben kifejezetten Monteverdi L Orfeo előadására alapította meg Budapesten az Orfeo Zenekart, amely azóta a Purcell Kórussal együtt nemzetközi rangú magyar régizenei műhellyé nőtte ki magát.',
+      'A budapesti Liszt Ferenc Zeneakadémia régizenei tanszéke, a Magyar Állami Operaház és a Müpa rendszeresen tűzi műsorra Monteverdi operáit és madrigáljait, hazai és nemzetközi sztárok közreműködésével.',
+    ],
+    historicalAnalysis:
+      'Monteverdi operája nemcsak az európai zenés színház 1607-es nyitánya, hanem a modern magyar korhű régizenei mozgalom szimbolikus születési pillanata is: az 1991-es budapesti Orfeo-produkcióból kinőtt együttesek és a Zeneakadémia historikus képzése emelte be Magyarországot a nemzetközi barokk operajátszás élvonalába.',
+    laymanSummary:
+      'Tudtad, hogy Magyarország egyik leghíresebb barokk együttese, az Orfeo Zenekar pontosan erről a Monteverdi-operáról kapta a nevét? Vashegyi György 1991-ben azért alapította meg Budapesten, hogy korhű hangszerekkel keltsék életre az operatörténet első nagy remekművét!',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'liszt-totentanz': {
+    workId: 'liszt-totentanz',
+    headline:
+      'Liszt Ferenc budapesti zongoraiskolája, a Zeneakadémia öröksége és Kocsis Zoltán elsöprő Totentanz-interpretációja',
+    triviaBullets: [
+      'A Totentanz (Haláltánc, S. 126) a magyar romantika világsztárja, a budapesti Zeneakadémia 1875-ös alapító elnöke, Liszt Ferenc egyik legmerészebb zongorás-zenekari alkotása, amelyet 1865-ben Hans von Bülow mutatott be Hágában, majd hamarosan Pest-Budán is a Liszt-kör csodált darabja lett.',
+      'A Szalon B felvételén a magyar zongora- és karmester-óriás, Kocsis Zoltán vezényli a Totentanzot Denis Matsuev elsöprő zongoraszólójával (EuroArts, 2011), amely a nemzetközi diszkográfia egyik legenergikusabb, démoni erejű koncertelőadása.',
+      'Liszt kései magyar korszaka és a Totentanz ütőhangszeres-perkusszív zongorakezelése közvetlen előfutára lett Bartók Béla I. és II. zongoraversenyének, megteremtve a 20. századi magyar zongoraiskola markáns hangját.',
+    ],
+    historicalAnalysis:
+      'Liszt Ferenc Haláltánca kulcsdarab a 19. századi magyar romantika és a 20. századi modernizmus között: a gregorián Dies irae szekvenciára épülő brutális akkord-ütések, glissandók és kísérteties fúgavariációk közvetlenül előrevetítik Bartók Béla és Dohnányi Ernő zongoraművészetét. A budapesti Zeneakadémia növendékei (Cziffra Györgytől Kocsis Zoltánig) generációkon át tették a Totentanzot a magyar zongoravirtuozitás névjegyévé.',
+    laymanSummary:
+      'A Totentanz a mi Liszt Ferencünk legvadabb, leglátványosabb zongorás-zenekari „horror-variációja”! Külön öröm, hogy a Szalonban Kocsis Zoltán vezényletével és Denis Matsuev kirobbanó szólójával is meghallgathatod, hogyan csap le a zongorára a középkori Dies irae dallama.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'orff-carmina-burana': {
+    workId: 'orff-carmina-burana',
+    headline:
+      'Orff Schulwerk és a Kodály-módszer zenepedagógiai párhuzama, valamint a budapesti Carmina Burana-sikerek',
+    triviaBullets: [
+      'A 20. századi nemzetközi zenepedagógia két legnagyobb hatású rendszere Carl Orff Schulwerk módszere (ütőhangszeres ritmusjáték, osztinátó, elemi mozgás) és Kodály Zoltán magyar ének-zenei koncepciója (relatív szolmizáció, kóruséneklés): a két iskola világszerte kiegészítette egymást, és a magyar óvodai-iskolai zenepedagógia is szívesen használja az Orff-hangszereket.',
+      'A Carmina Burana 1937-es frankfurti ősbemutatója után hamar meghódította a magyar koncerttermeket és színpadokat is: a Magyar Állami Operaház, az Erkel Színház, a Margitszigeti Szabadtéri Színpad és a Müpa egyik legbiztosabb teltházas közönségkedvence, gyakran táncszínházi koreográfiával.',
+      'A magyar kórusmozgalom (amely Kodály és Bárdos nyomán épült fel) kiváló táptalajt adott ahhoz, hogy az O Fortuna és a hatalmas vegyeskari-gyermekkari tételek itthon is elemi erővel szólaljanak meg.',
+    ],
+    historicalAnalysis:
+      'Carl Orff és Kodály Zoltán eltérő zenei nyelvből indult, mégis mély pedagógiai rokonság fűzte őket össze: mindketten hittek abban, hogy a zene elemi ritmusa, a közös éneklés és a tiszta pentaton-modális dallamvilág minden gyermek és felnőtt számára közvetlenül átélhető. A Carmina Burana ritmikai energiája és szcenikus ereje a 20. század második felétől a budapesti hangverseny- és balettélet egyik legnépszerűbb állandó műsordarabjává vált.',
+    laymanSummary:
+      'Ha valaha láttál iskolában vagy óvodában xilofont, metallofont és kézidobot (úgynevezett Orff-hangszereket), az pont ugyanennek a Carl Orffnak a találmánya, aki Kodály Zoltánnal együtt megreformálta a világ zeneoktatását! A Carmina Burana ráadásul Budapest szabadtéri színpadain és koncerttermeiben is évtizedek óta garantált teltház.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

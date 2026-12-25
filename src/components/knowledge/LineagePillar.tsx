@@ -126,7 +126,7 @@ export function LineagePillar({
         <div className="lineage-timeline-card__header">
           <div className="lineage-timeline-card__intro">
             <span className="salon-kicker">
-              Zenetörténeti idővonal (1653 - 2026)
+              Zenetörténeti idővonal (Kr. e. 1400 - 2026)
             </span>
             <h3
               id="lineage-timeline-heading"

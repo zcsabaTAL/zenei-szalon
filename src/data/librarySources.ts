@@ -101,6 +101,23 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'baila-2024',
   'lehman-2013',
   'johnston-2014',
+  // Wave 33: 16 live-verified Open Access scholarly articles
+  'rahn-2022',
+  'nikolsky-2016',
+  'bergua-cavero-2013',
+  'campbell-2013',
+  'poirier-quinot-2025',
+  'nunes-le-page-2022',
+  'brea-lopez-2004',
+  'linklater-2000',
+  'lehtonen-1996',
+  'greenia-sanchez-2021',
+  'wibberley-1996',
+  'pahl-2025',
+  'wieczorek-2023',
+  'duerhammer-2011',
+  'brooks-2003',
+  'kertz-welzel-2023',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -707,6 +724,164 @@ export const CITATION_SOURCE_LINKS: Readonly<
       label: 'Teljes cikk (Music Theory Online)',
       url: 'https://mtosmt.org/issues/mto.14.20.4/mto.14.20.4.johnston.html',
       kind: 'archive',
+    },
+  ],
+  // Wave 33: 16 live-verified Open Access scholarly articles
+  'rahn-2022': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.22.28.1/mto.22.28.1.rahn.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.28.1.7',
+      kind: 'doi',
+    },
+  ],
+  'nikolsky-2016': [
+    {
+      label: 'Teljes cikk (PubMed Central OA)',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4776054/',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI (Frontiers in Psychology)',
+      url: 'https://doi.org/10.3389/fpsyg.2016.00211',
+      kind: 'doi',
+    },
+  ],
+  'bergua-cavero-2013': [
+    {
+      label: 'Teljes cikk (OpenEdition / Anabases OA)',
+      url: 'https://journals.openedition.org/anabases/4347',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.4000/anabases.4347',
+      kind: 'doi',
+    },
+  ],
+  'campbell-2013': [
+    {
+      label: 'Teljes cikk (Eikón / Imago, UCM OA)',
+      url: 'https://revistas.ucm.es/index.php/EIKO/article/view/73380',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.5209/eiko.73380',
+      kind: 'doi',
+    },
+  ],
+  'poirier-quinot-2025': [
+    {
+      label: 'Teljes cikk (MDPI Acoustics OA)',
+      url: 'https://www.mdpi.com/2624-599X/7/4/66',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.3390/acoustics7040066',
+      kind: 'doi',
+    },
+  ],
+  'nunes-le-page-2022': [
+    {
+      label: 'Teljes tanulmány (HAL Open Science)',
+      url: 'https://hal.science/hal-03778963',
+      kind: 'archive',
+    },
+  ],
+  'brea-lopez-2004': [
+    {
+      label: 'Teljes cikk (Universidad de Sevilla idUS OA)',
+      url: 'https://idus.us.es/handle/11441/82498',
+      kind: 'archive',
+    },
+  ],
+  'linklater-2000': [
+    {
+      label: 'Teljes tanulmány (uO Research / DOI OA)',
+      url: 'https://doi.org/10.20381/ruor-16253',
+      kind: 'doi',
+    },
+  ],
+  'lehtonen-1996': [
+    {
+      label: 'Teljes cikk (Historiallinen Aikakauskirja / DOI OA)',
+      url: 'https://doi.org/10.54331/haik.172777',
+      kind: 'doi',
+    },
+  ],
+  'greenia-sanchez-2021': [
+    {
+      label: 'Teljes cikk (Ad limina / DOI OA)',
+      url: 'https://doi.org/10.61890/adlimina/12.2021/10',
+      kind: 'doi',
+    },
+  ],
+  'wibberley-1996': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.96.2.5/mto.96.2.5.wibberley.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.2.5.1',
+      kind: 'doi',
+    },
+  ],
+  'pahl-2025': [
+    {
+      label: 'Hivatalos DOI (Musical Offerings, Cedarville OA)',
+      url: 'https://doi.org/10.15385/jmo.2025.16.1.2',
+      kind: 'doi',
+    },
+  ],
+  'wieczorek-2023': [
+    {
+      label: 'Teljes cikk (Muzyka / IS PAN OA)',
+      url: 'https://czasopisma.ispan.pl/index.php/m/article/view/1686',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.36744/m.1686',
+      kind: 'doi',
+    },
+  ],
+  'duerhammer-2011': [
+    {
+      label: 'Teljes cikk (Nota Bene, Western University OA)',
+      url: 'https://ojs.lib.uwo.ca/index.php/notabene/article/view/6558',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.5206/notabene.v3i1.6558',
+      kind: 'doi',
+    },
+  ],
+  'brooks-2003': [
+    {
+      label: 'Teljes cikk (ScholarWorks@UARK OA)',
+      url: 'https://scholarworks.uark.edu/inquiry/vol4/iss1/5/',
+      kind: 'archive',
+    },
+  ],
+  'kertz-welzel-2023': [
+    {
+      label: 'Teljes cikk (Nordic Research in Music Education OA)',
+      url: 'https://nrme.no/index.php/nrme/article/view/5431',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.23865/nrme.v4.5431',
+      kind: 'doi',
     },
   ],
 };
@@ -4118,6 +4293,1317 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['rachmaninoff-op3-2'],
     relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
+  // Wave 33: +13 Composers, +14 Works, +30 Performers (verified EN/HU Wikipedia links)
+  {
+    id: 'wiki-composer-hurrian-scribe',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Ókori forrás',
+    title: 'Ugariti hurrita himnuszok (Kr. e. 1400 körül)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Kr. e. 1400 körül',
+    summary:
+      'Az ugariti királyi palotában feltárt hurrita agyagtáblák (köztük a h.6 Nikkal-himnusz), az akkád hangköznevek és az ókori babilóniai lírahangolás enciklopédikus áttekintése.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'hurrian-scribe',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedConceptIds: [
+      'node-cuneiform-diatonic-tuning',
+      'node-ancient-modal-notation',
+    ],
+  },
+  {
+    id: 'wiki-composer-mesomedes',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Krétai Meszomédész és Szeikilosz (Kr. u. 130 körül)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Kr. u. 130 körül',
+    summary:
+      'Hadrianus császár udvari kitharódoszának fennmaradt antik görög himnuszai és Szeikilosz kis-ázsiai sírverse.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Szeikilosz sírverse',
+        url: 'https://hu.wikipedia.org/wiki/Szeikilosz_s%C3%ADrverse',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Mesomedes',
+        url: 'https://en.wikipedia.org/wiki/Mesomedes',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mesomedes',
+    relatedWorkIds: ['greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: [
+      'node-ancient-modal-notation',
+      'node-roman-hydraulis-acoustics',
+    ],
+  },
+  {
+    id: 'wiki-composer-hildegard',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Bingeni Szent Hildegárd (1098 - 1179)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1098 - 1179',
+    summary:
+      'A 12. századi látnok apátnő élete, teológiai és természettudományi művei, valamint a Symphonia liturgikus énekgyűjtemény.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bingeni_Szent_Hildeg%C3%A1rd',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hildegard_of_Bingen',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'hildegard',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'wiki-composer-perotin',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Pérotin / Perotinus (1160 - 1230 körül)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1160 - 1230',
+    summary:
+      'A párizsi Notre-Dame iskola nagymesterének munkássága és a három- és négyszólamú organum (Viderunt omnes) születése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Perotinus',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/P%C3%A9rotin',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'perotin',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: ['node-notre-dame-organum'],
+  },
+  {
+    id: 'wiki-composer-alfonso-x',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Uralkodó és mecénás',
+    title: 'X. (Bölcs) Alfonz kasztíliai király (1221 - 1284)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1221 - 1284',
+    summary:
+      'A toledói és sevillai többkultúrájú királyi udvar és a 420 galíciai-portugál éneket tartalmazó Cantigas de Santa Maria kódex története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/X._Alfonz_kaszt%C3%ADliai_kir%C3%A1ly',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Alfonso_X_of_Castile',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'alfonso-x',
+    relatedWorkIds: ['alfonso-cantigas'],
+    relatedConceptIds: ['node-medieval-secular-cantigas'],
+  },
+  {
+    id: 'wiki-composer-machaut',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Guillaume de Machaut (1300 - 1377)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1300 - 1377',
+    summary:
+      'A 14. századi francia Ars nova legnagyobb zeneszerzője és költője, a Messe de Nostre Dame alkotója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Guillaume_de_Machaut',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Guillaume_de_Machaut',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'machaut',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'wiki-composer-codex-buranus',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Középkori forrás',
+    title: 'Codex Buranus és a Carmina Burana vágánsköltői (1230 körül)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1230 körül',
+    summary:
+      'A bajorországi Benediktbeuern kolostorából származó 13. századi kézirat és a középkori goliard költészet áttekintése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Carmina_Burana_(versgy%C5%B1jtem%C3%A9ny)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Carmina_Burana',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'codex-buranus',
+    relatedWorkIds: ['carmina-burana-medieval'],
+    relatedConceptIds: ['node-goliard-carmina-burana'],
+  },
+  {
+    id: 'wiki-composer-llibre-vermell',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Középkori kódex',
+    title: 'Llibre Vermell de Montserrat (1399 körül)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1399 körül',
+    summary:
+      'A katalóniai Montserrat kolostorának 14. századi „Vörös Könyve”, benne a zarándokok énekeivel és az Ad mortem festinamus haláltánccal.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'llibre-vermell',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'wiki-composer-josquin',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Josquin des Prez (1450 - 1521)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1450 - 1521',
+    summary:
+      'A franko-flamand reneszánsz polifónia legnagyobb mestere, az átható imitáció és a motettaművészet megújítója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Josquin_des_Prez',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Josquin_des_Prez',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'josquin',
+    relatedWorkIds: ['josquin-ave-maria'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-composer-palestrina',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Giovanni Pierluigi da Palestrina (1525 - 1594)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1525 - 1594',
+    summary:
+      'A római késő reneszánsz vokális polifónia klasszikusa, a Missa Papae Marcelli és a stilus antiquus ellenpont megteremtője.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'palestrina',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-composer-bakfark',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Bakfark Bálint (1507 - 1576)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1507 - 1576',
+    summary:
+      'Az erdélyi brassói születésű magyar lantművész és zeneszerző európai pályája, a Lyoni és a Krakkói lantkönyv története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bakfark_B%C3%A1lint',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/B%C3%A1lint_Bakfark',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bakfark',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'wiki-composer-monteverdi',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Claudio Monteverdi (1567 - 1643)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1567 - 1643',
+    summary:
+      'A mantovai és velencei mester élete, a seconda pratica esztétikája és az 1607-es L\'Orfeo operatörténeti jelentősége.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Claudio_Monteverdi',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Claudio_Monteverdi',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'monteverdi',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'wiki-composer-carl-orff',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Carl Orff (1895 - 1982)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1895 - 1982',
+    summary:
+      'A 20. századi német zeneszerző és zenepedagógus (Orff-Schulwerk) pályája, a Carmina Burana keletkezése és történeti kontextusa.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Carl_Orff',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Carl_Orff',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'carl-orff',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedConceptIds: ['node-orff-elemental-ostinato'],
+  },
+  // +14 Works
+  {
+    id: 'wiki-work-hurrian-hymn-h6',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Hurrita himnusz Nikkal istennőhöz (h.6)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Kr. e. 1400 körül',
+    summary:
+      'Az ugariti h.6 agyagtábla felfedezése, ékírásos hangköz-jelölései és modern archeomuzikológiai olvasatai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'hurrian-scribe',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedConceptIds: [
+      'node-cuneiform-diatonic-tuning',
+      'node-ancient-modal-notation',
+    ],
+  },
+  {
+    id: 'wiki-work-greco-roman-seikilos-mesomedes',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Szeikilosz sírverse és Meszomédész himnuszai',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Kr. u. 1 - 2. század',
+    summary:
+      'A legteljesebben fennmaradt antik görög-római kottás emlékek (Szeikilosz oszlopa és Meszomédész himnuszai) szövege és dallama.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Szeikilosz sírverse',
+        url: 'https://hu.wikipedia.org/wiki/Szeikilosz_s%C3%ADrverse',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Seikilos epitaph',
+        url: 'https://en.wikipedia.org/wiki/Seikilos_epitaph',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Angol Wikipédia · Mesomedes',
+        url: 'https://en.wikipedia.org/wiki/Mesomedes',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mesomedes',
+    relatedWorkIds: ['greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: [
+      'node-ancient-modal-notation',
+      'node-roman-hydraulis-acoustics',
+    ],
+  },
+  {
+    id: 'wiki-work-hildegard-o-ignis',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Bingeni Szent Hildegárd: O ignis Spiritus Paracliti',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1150 körül',
+    summary:
+      'Hildegárd Szentlélekhez írt szekvenciájának kéziratos forrásai, modális ívei és szellemi háttere.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Bingeni Szent Hildegárd',
+        url: 'https://hu.wikipedia.org/wiki/Bingeni_Szent_Hildeg%C3%A1rd',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Hildegard of Bingen',
+        url: 'https://en.wikipedia.org/wiki/Hildegard_of_Bingen',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'hildegard',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'wiki-work-perotin-viderunt-omnes',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Pérotin: Viderunt omnes (négyszólamú organum)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1198 körül',
+    summary:
+      'A Notre-Dame katedrális ünnepi négyszólamú karácsonyi organumának (quadruplum) keletkezése és szerkezete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Perotinus',
+        url: 'https://hu.wikipedia.org/wiki/Perotinus',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Viderunt omnes',
+        url: 'https://en.wikipedia.org/wiki/Viderunt_omnes',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'perotin',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: ['node-notre-dame-organum'],
+  },
+  {
+    id: 'wiki-work-alfonso-cantigas',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Cantigas de Santa Maria (CSM 100: Santa Maria, Strela do dia)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1280 körül',
+    summary:
+      'X. Alfonz galíciai-portugál Mária-énekeinek kódexei, hangszerminiatúrái és virelai/zajal formája.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Cantigas de Santa Maria',
+        url: 'https://en.wikipedia.org/wiki/Cantigas_de_Santa_Maria',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'alfonso-x',
+    relatedWorkIds: ['alfonso-cantigas'],
+    relatedConceptIds: ['node-medieval-secular-cantigas'],
+  },
+  {
+    id: 'wiki-work-machaut-messe-nostre-dame',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Guillaume de Machaut: Messe de Nostre Dame',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1360 körül',
+    summary:
+      'A 14. századi Ars nova legnagyobb miseciklusának tételrendje, izoritmikus építkezése és reimsi liturgiája.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Guillaume de Machaut',
+        url: 'https://hu.wikipedia.org/wiki/Guillaume_de_Machaut',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Messe de Nostre Dame',
+        url: 'https://en.wikipedia.org/wiki/Messe_de_Nostre_Dame',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'machaut',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'wiki-work-carmina-burana-medieval',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Középkori Carmina Burana (Codex Buranus)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1230 körül',
+    summary:
+      'A 13. századi Benediktbeuern-kódex vágánsversei, neumái és régizenei dallam-rekonstrukciói.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Carmina Burana (versgyűjtemény)',
+        url: 'https://hu.wikipedia.org/wiki/Carmina_Burana_(versgy%C5%B1jtem%C3%A9ny)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Carmina Burana',
+        url: 'https://en.wikipedia.org/wiki/Carmina_Burana',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'codex-buranus',
+    relatedWorkIds: ['carmina-burana-medieval'],
+    relatedConceptIds: ['node-goliard-carmina-burana'],
+  },
+  {
+    id: 'wiki-work-danse-macabre-medieval',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Középkori Haláltánc (Llibre Vermell: Ad mortem festinamus)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1399 körül',
+    summary:
+      'A középkori haláltánc (Danse Macabre) ikonográfiája és legkorábbi kottázott emléke a montserrati Vörös Könyvben.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Haláltánc (műfaj)',
+        url: 'https://hu.wikipedia.org/wiki/Hal%C3%A1lt%C3%A1nc_(m%C5%B1faj)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Llibre Vermell de Montserrat',
+        url: 'https://en.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Angol Wikipédia · Danse macabre',
+        url: 'https://en.wikipedia.org/wiki/Danse_macabre',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'llibre-vermell',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'wiki-work-josquin-ave-maria',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Josquin des Prez: Ave Maria ... virgo serena',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1485 körül',
+    summary:
+      'A reneszánsz motettaművészet legismertebb, négyszólamú imitatív remekművének formai és forrástörténeti áttekintése.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Ave Maria ... virgo serena',
+        url: 'https://en.wikipedia.org/wiki/Ave_Maria_..._virgo_serena',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'josquin',
+    relatedWorkIds: ['josquin-ave-maria'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-work-palestrina-missa-papae-marcelli',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Palestrina: Missa Papae Marcelli',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1562 körül',
+    summary:
+      'Palestrina hatszólamú miséjének története, a trienti zsinat körüli legenda forráskritikája és polifonikus szerkezete.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Missa Papae Marcelli',
+        url: 'https://en.wikipedia.org/wiki/Missa_Papae_Marcelli',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'palestrina',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-work-bakfark-fantasia',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Bakfark Bálint: IX. Lantfantázia (Krakkói lantkönyv, 1565)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1565',
+    summary:
+      'Bakfark Bálint reneszánsz lantfantáziáinak és négyszólamú hangszeres polifóniájának zenetörténeti háttere.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Bakfark Bálint',
+        url: 'https://hu.wikipedia.org/wiki/Bakfark_B%C3%A1lint',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Bálint Bakfark',
+        url: 'https://en.wikipedia.org/wiki/B%C3%A1lint_Bakfark',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bakfark',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'wiki-work-monteverdi-orfeo',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: "Claudio Monteverdi: L'Orfeo (SV 318)",
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1607',
+    summary:
+      'Az 1607-es mantovai ősbemutató, Alessandro Striggio librettója, a korabeli hangszerelés és a seconda pratica születése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/L%E2%80%99Orfeo',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: "https://en.wikipedia.org/wiki/L'Orfeo",
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'monteverdi',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'wiki-work-liszt-totentanz',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Liszt Ferenc: Totentanz (Haláltánc), S. 126',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1849',
+    summary:
+      'Liszt Dies irae parafrázisának keletkezéstörténete, a pisai Camposanto freskó és Holbein hatása, valamint a mű változatai.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Hal%C3%A1lt%C3%A1nc_(Liszt)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Totentanz_(Liszt)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'liszt',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedConceptIds: [
+      'node-danse-macabre-dies-irae',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'wiki-work-orff-carmina-burana',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Carl Orff: Carmina Burana (1936)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1936',
+    summary:
+      'A 24 tételes szcenikus kantáta szerkezete, a frankfurti ősbemutató (1937) és az O Fortuna nemzetközi hatástörténete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Carmina_Burana_(zenem%C5%B1)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Carmina_Burana_(Orff)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'carl-orff',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedConceptIds: [
+      'node-goliard-carmina-burana',
+      'node-orff-elemental-ostinato',
+    ],
+  },
+  // +30 Performers
+  {
+    id: 'wiki-performer-michael-levy',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó és hangszer',
+    title: 'Michael Levy · Ókori líra-rekonstrukció',
+    subtitle: 'Angol hangszertörténeti szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Ókori lírák',
+    summary:
+      'Az ókori közel-keleti és görög lírák hangszertörténeti háttere Michael Levy hurrita és antik görög-római felvételeihez.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Hurrian songs',
+        url: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'michael-levy',
+    relatedWorkIds: ['hurrian-hymn-h6', 'greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: ['node-cuneiform-diatonic-tuning'],
+  },
+  {
+    id: 'wiki-performer-richard-dumbrill',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Archeomuzikológus',
+    title: 'Richard Dumbrill',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'ICONÉA',
+    summary:
+      'A brit archeomuzikológus kutatásai a babilóniai és ugariti ékírásos zeneelméleti táblák megfejtésében.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Richard_Dumbrill',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'richard-dumbrill',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedConceptIds: ['node-cuneiform-diatonic-tuning'],
+  },
+  {
+    id: 'wiki-performer-peter-pringle',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó',
+    title: 'Peter Pringle · Ókori közel-keleti húros hangszerek',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Historikus líra',
+    summary:
+      'Ókori mezopotámiai és mediterrán húros hangszerek történelmi kontextusa Peter Pringle hurrita himnusz előadásához.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Hurrian songs',
+        url: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'peter-pringle',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedConceptIds: ['node-cuneiform-diatonic-tuning'],
+  },
+  {
+    id: 'wiki-performer-seikilo-ensemble',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: 'Seikilo Ancient World Music · Antik görög hangszerek',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Theszaloniki',
+    summary:
+      'Az antik görög hangszerek (kithara, líra, aulosz) és a Szeikilosz-sírvers görög régizenei rekonstrukciós háttere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Music of ancient Greece',
+        url: 'https://en.wikipedia.org/wiki/Music_of_ancient_Greece',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'seikilo-ensemble',
+    relatedWorkIds: ['greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: ['node-ancient-modal-notation'],
+  },
+  {
+    id: 'wiki-performer-farya-faraji',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó',
+    title: 'Farya Faraji · Római császárkori zenei rekonstrukció',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Antik prozódia',
+    summary:
+      'Az ókori görög-római költői metrika és vokális betűkotta háttere Farya Faraji Meszomédész- és Szeikilosz-felvételeihez.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Music of ancient Greece',
+        url: 'https://en.wikipedia.org/wiki/Music_of_ancient_Greece',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'farya-faraji',
+    relatedWorkIds: ['greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: ['node-roman-hydraulis-acoustics'],
+  },
+  {
+    id: 'wiki-performer-harpa-dei',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szakrális együttes',
+    title: 'Harpa Dei · Középkori liturgikus ének',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Szakrális énekegyüttes',
+    summary:
+      'A Harpa Dei énekegyüttes szakrális repertoárjának és a középkori egyszólamú éneknek a háttere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Gregorian chant',
+        url: 'https://en.wikipedia.org/wiki/Gregorian_chant',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'harpa-dei',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'wiki-performer-gregorian-chant-academy',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Gregorián műhely',
+    title: 'Gregorian Chant Academy · Középkori monofónia',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Solesmes-hagyomány',
+    summary:
+      'A gregorián és középkori neuma-éneklés történeti gyakorlata a Gregorian Chant Academy előadásához.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Gregorián ének',
+        url: 'https://hu.wikipedia.org/wiki/Gregori%C3%A1n_%C3%A9nek',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Gregorian chant',
+        url: 'https://en.wikipedia.org/wiki/Gregorian_chant',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'gregorian-chant-academy',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'wiki-performer-david-munrow',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó',
+    title: 'David Munrow (1942 - 1976)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1942 - 1976',
+    summary:
+      'A brit régizenei reneszánsz úttörője és az Early Music Consort of London alapítója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/David_Munrow',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'david-munrow',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: ['node-notre-dame-organum'],
+  },
+  {
+    id: 'wiki-performer-notre-dame-score-ensemble',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei műhely',
+    title: 'Notre-Dame Polyphony Ensemble · Párizsi organum-iskola',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Notre-Dame iskola',
+    summary:
+      'A 12 - 13. századi párizsi Notre-Dame polifonikus iskola történeti és előadói háttere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Notre-Dame school',
+        url: 'https://en.wikipedia.org/wiki/Notre-Dame_school',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'notre-dame-score-ensemble',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: ['node-notre-dame-organum'],
+  },
+  {
+    id: 'wiki-performer-apollos-fire',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: "Apollo's Fire (Cleveland Baroque Orchestra)",
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1992',
+    summary:
+      'Jeannette Sorrell Grammy-díjas korhű hangszeres együttesének története és mediterrán régizenei programjai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: "https://en.wikipedia.org/wiki/Apollo's_Fire",
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'apollos-fire',
+    relatedWorkIds: ['alfonso-cantigas'],
+    relatedConceptIds: ['node-medieval-secular-cantigas'],
+  },
+  {
+    id: 'wiki-performer-arany-zoltan',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó',
+    title: 'Arany Zoltán · Középkori trubadúr-hagyomány',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Magyar régizene',
+    summary:
+      'A középkori trubadúrének és historikus hangszerjáték háttere Arany Zoltán Cantigas-előadásához.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Trubadúr',
+        url: 'https://hu.wikipedia.org/wiki/Trubad%C3%BAr',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Early music',
+        url: 'https://en.wikipedia.org/wiki/Early_music',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'arany-zoltan',
+    relatedWorkIds: ['alfonso-cantigas'],
+    relatedConceptIds: ['node-medieval-secular-cantigas'],
+  },
+  {
+    id: 'wiki-performer-dominique-vellard',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó',
+    title: 'Dominique Vellard (szül. 1953)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1953',
+    summary:
+      'A francia tenor, zenetudós és az Ensemble Gilles Binchois alapítójának munkássága.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Dominique_Vellard',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'dominique-vellard',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'wiki-performer-ensemble-organum',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: 'Ensemble Organum (Marcel Pérès)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1982',
+    summary:
+      'Marcel Pérès 1982-ben alapított francia régizenei együttesének középkori liturgikus kutatásai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Ensemble_Organum',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ensemble-organum',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'wiki-performer-ensemble-micrologus',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: 'Ensemble Micrologus',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1984',
+    summary:
+      'Az olaszországi Assisiben alapított, nemzetközi hírű középkori régizenei együttes munkássága.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Ensemble_Micrologus',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ensemble-micrologus',
+    relatedWorkIds: ['carmina-burana-medieval'],
+    relatedConceptIds: ['node-goliard-carmina-burana'],
+  },
+  {
+    id: 'wiki-performer-eric-boulanger-consort',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: 'Goliard Medieval Consort · Középkori vágánszene',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Középkori együttes',
+    summary:
+      'A középkori vágánsköltészet (goliardok) és hangszeres előadói gyakorlat enciklopédikus háttere.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Vágánsköltészet',
+        url: 'https://hu.wikipedia.org/wiki/V%C3%A1g%C3%A1nsk%C3%B6lt%C3%A9szet',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Goliards',
+        url: 'https://en.wikipedia.org/wiki/Goliards',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'eric-boulanger-consort',
+    relatedWorkIds: ['carmina-burana-medieval'],
+    relatedConceptIds: ['node-goliard-carmina-burana'],
+  },
+  {
+    id: 'wiki-performer-jordi-savall',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei előadó',
+    title: 'Jordi Savall (szül. 1941)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1941',
+    summary:
+      'A katalán viola da gamba művész, karmester és kutató (Hespèrion XXI, La Capella Reial) pályája.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Jordi_Savall',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Jordi_Savall',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'jordi-savall',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'wiki-performer-montserrat-pilgrim-ensemble',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: 'Montserrat Pilgrim Consort · Llibre Vermell zarándokzene',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Montserrat-hagyomány',
+    summary:
+      'A katalóniai Montserrat kolostorának 14. századi zarándok-körtánc hagyománya.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Llibre Vermell de Montserrat',
+        url: 'https://en.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'montserrat-pilgrim-ensemble',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'wiki-performer-stile-antico',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Kamarakórus',
+    title: 'Stile Antico',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2001',
+    summary:
+      'A karmester nélkül működő, többszörösen Grammy-jelölt brit reneszánsz énekegyüttes története.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Stile_Antico',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'stile-antico',
+    relatedWorkIds: ['josquin-ave-maria'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-performer-tallis-scholars',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Kamarakórus',
+    title: 'The Tallis Scholars (Peter Phillips)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1973',
+    summary:
+      'Peter Phillips világhírű brit reneszánsz a cappella együttesének története és Palestrina-felvételei.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Tallis_Scholars',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'tallis-scholars',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-performer-dresdner-kammerchor',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Kamarakórus',
+    title: 'Dresdner Kammerchor',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1985',
+    summary:
+      'Hans-Christoph Rademann 1985-ben alapított drezdai kamarakórusának reneszánsz és barokk repertoárja.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Dresdner_Kammerchor',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'dresdner-kammerchor',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wiki-performer-benko-daniel',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Lantművész',
+    title: 'Benkő Dániel (1947 - 2019)',
+    subtitle: 'Magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1947 - 2019',
+    summary:
+      'A magyar lantművész, a Bakfark Consort alapítója és a Hungaroton Bakfark-összkiadásának alkotója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Benk%C5%91_D%C3%A1niel_(lantm%C5%B1v%C3%A9sz)',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedPerformerId: 'benko-daniel',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'wiki-performer-kecskes-egyuttes',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei együttes',
+    title: 'Kecskés Együttes',
+    subtitle: 'Magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1981',
+    summary:
+      'Kecskés András 1981-ben alapított magyar régizenei együttesének története és reneszánsz hangszerparkja.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Kecsk%C3%A9s_Egy%C3%BCttes',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedPerformerId: 'kecskes-egyuttes',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'wiki-performer-natalie-dessay',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán',
+    title: 'Natalie Dessay (szül. 1965)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1965',
+    summary:
+      'A világhírű francia szopránénekesnő pályája és kora barokk operai szerepei (Monteverdi: L\'Orfeo).',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Natalie_Dessay',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Natalie_Dessay',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'natalie-dessay',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'wiki-performer-rinaldo-alessandrini',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Régizenei karmester',
+    title: 'Rinaldo Alessandrini (szül. 1960)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1960',
+    summary:
+      'Az olasz csembalista, karmester és a Concerto Italiano alapítójának Monteverdi-életműve.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Rinaldo_Alessandrini',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'rinaldo-alessandrini',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'wiki-performer-garsington-opera',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Operafesztivál',
+    title: 'Garsington Opera',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1989',
+    summary:
+      'Az angliai Garsington Opera nyári fesztiváljának története és korhű barokk színpadi produkciói.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Garsington_Opera',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'garsington-opera',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'wiki-performer-bertrand-chamayou',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Bertrand Chamayou (szül. 1981)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1981',
+    summary:
+      'A többszörösen díjazott francia zongoraművész Liszt-, Ravel- és Saint-Saëns-repertoárja.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Bertrand_Chamayou',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bertrand-chamayou',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'wiki-performer-denis-matsuev',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Denis Matsuev (szül. 1975)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1975',
+    summary:
+      'A Csajkovszkij-verseny győztes orosz zongoravirtuóz pályája és Liszt-interpretációi.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Gyenyisz_Leonyidovics_Macujev',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Denis_Matsuev',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'denis-matsuev',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'wiki-performer-kocsis-zoltan',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester és zongoraművész',
+    title: 'Kocsis Zoltán (1952 - 2016)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1952 - 2016',
+    summary:
+      'A kétszeres Kossuth-díjas magyar zongoraművész, zeneszerző és a Nemzeti Filharmonikusok főzeneigazgatójának életműve.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Kocsis_Zolt%C3%A1n',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Zolt%C3%A1n_Kocsis',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'kocsis-zoltan',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedConceptIds: ['node-thematic-transformation'],
+  },
+  {
+    id: 'wiki-performer-cristian-macelaru',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Cristian Măcelaru (szül. 1980)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1980',
+    summary:
+      'A Grammy-díjas román-amerikai karmester pályája a WDR Sinfonieorchester Köln és az Orchestre National de France élén.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Cristian_M%C4%83celaru',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'cristian-macelaru',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedConceptIds: ['node-orff-elemental-ostinato'],
+  },
+  {
+    id: 'wiki-performer-uc-davis-symphony',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Egyetemi szimfonikus zenekar',
+    title: 'UC Davis Symphony Orchestra & Chorus (Mondavi Center)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Kaliforniai Egyetem',
+    summary:
+      'A Kaliforniai Egyetem (UC Davis) koncertműhelye és a Mondavi Center szimfonikus-oratóriumi előadásai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · University of California, Davis',
+        url: 'https://en.wikipedia.org/wiki/University_of_California,_Davis',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'uc-davis-symphony',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedConceptIds: ['node-orff-elemental-ostinato'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -4762,6 +6248,211 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedComposerId: 'rachmaninoff',
     relatedWorkIds: ['rachmaninoff-op3-2'],
     relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
+
+  // Wave 33: +10 EU public-domain IMSLP scores (STRICT ZERO IMSLP for Carl Orff d. 1982, protected in EU until 2053, and none for ancient clay/stone works!)
+  {
+    id: 'imslp-hildegard-o-ignis',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Bingeni Szent Hildegárd: O ignis Spiritus Paracliti',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs középkori kotta)',
+    yearLabel: '1150 körül',
+    summary:
+      'Hildegárd Szentlélek-szekvenciájának modern átiratai és neuma-alapú kottakiadásai a tág ívű monofónia követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/O_ignis_Spiritus_paracliti_(Hildegard)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'hildegard',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'imslp-perotin-viderunt-omnes',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Pérotin: Viderunt omnes (négyszólamú organum)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs középkori kotta)',
+    yearLabel: '1198 körül',
+    summary:
+      'A Notre-Dame iskola monumentális négyszólamú organumának modern partitúraátiratai a ritmikus móduszok és a kitartott tenor követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Viderunt_omnes_(P%C3%A9rotin)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'perotin',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: ['node-notre-dame-organum'],
+  },
+  {
+    id: 'imslp-alfonso-cantigas',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'X. Alfonz: Cantigas de Santa Maria (gyűjtemény)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs kódex-átiratok)',
+    yearLabel: '1280 körül',
+    summary:
+      'A Cantigas de Santa Maria (köztük a CSM 100 Santa Maria, Strela do dia) közkincs átiratai a virelai-zajal refrénforma tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Cantigas_de_Santa_Maria_(Alfonso_X_of_Castile)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'alfonso-x',
+    relatedWorkIds: ['alfonso-cantigas'],
+    relatedConceptIds: ['node-medieval-secular-cantigas'],
+  },
+  {
+    id: 'imslp-machaut-messe-nostre-dame',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Guillaume de Machaut: Messe de Nostre Dame',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs kóruspartitúra)',
+    yearLabel: '1360 körül',
+    summary:
+      'A teljes négyszólamú Ars nova miseciklus közkincs kottakiadásai az izoritmikus szerkezet és a dupla vezetőhangos zárlatok követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Messe_de_Nostre_Dame_(Machaut,_Guillaume_de)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'machaut',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'imslp-danse-macabre-medieval',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Llibre Vermell de Montserrat (Ad mortem festinamus)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs kódex-átiratok)',
+    yearLabel: '1399 körül',
+    summary:
+      'A montserrati Vörös Könyv énekei és a legkorábbi kottázott haláltánc (Ad mortem festinamus) közkincs átiratai.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Llibre_Vermell_de_Montserrat_(Anonymous)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'llibre-vermell',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'imslp-josquin-ave-maria',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Josquin des Prez: Ave Maria ... virgo serena (műjegyzék és kották)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs reneszánsz kiadások)',
+    yearLabel: '1485 körül',
+    summary:
+      'Josquin des Prez négyszólamú motettáinak közkincs kiadásai az átható imitáció és a musica ficta gyakorlatának tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Category:Josquin_Desprez',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'josquin',
+    relatedWorkIds: ['josquin-ave-maria'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'imslp-palestrina-missa-papae-marcelli',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Palestrina: Missa Papae Marcelli (hatszólamú partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Breitkopf & Härtel összkiadás)',
+    yearLabel: '1562 körül',
+    summary:
+      'A Missa Papae Marcelli klasszikus hatszólamú kóruspartitúrája a reneszánsz ellenpont és szövegérthetőség vizsgálatához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Missa_Papae_Marcelli_(Palestrina,_Giovanni_Pierluigi_da)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'palestrina',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'imslp-bakfark-fantasia',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Bakfark Bálint: Lantfantáziák és lantkönyvek (műjegyzék)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs lantkiadások)',
+    yearLabel: '1565',
+    summary:
+      'Bakfark Bálint reneszánsz lantműveinek közkincs kiadásai és tabulatúra-átiratai a négyszólamú hangszeres polifónia követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Category:Bakfark,_B%C3%A1lint',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'bakfark',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'imslp-monteverdi-orfeo',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: "Claudio Monteverdi: L'Orfeo, SV 318 (1609-es első kiadás és partitúrák)",
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs operapartitúra)',
+    yearLabel: '1607',
+    summary:
+      'A mantovai L\'Orfeo teljes partitúrája és historikus kiadásai a nyitó Toccatától a Prológuson át a drámai recitativókig.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/L%27Orfeo,_SV_318_(Monteverdi,_Claudio)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'monteverdi',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'imslp-liszt-totentanz',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Liszt Ferenc: Totentanz (Haláltánc), S. 126 (zenekari és zongorakotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Siegel 1865 első kiadás)',
+    yearLabel: '1849',
+    summary:
+      'Liszt Totentanzának közkincs zenekari partitúrája és kétzongorás kivonata a Dies irae variációk és a középső fúga-kánon tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Totentanz,_S.126_(Liszt,_Franz)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'liszt',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedConceptIds: [
+      'node-danse-macabre-dies-irae',
+      'node-thematic-transformation',
+    ],
   },
 ];
 
@@ -5804,6 +7495,407 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['rachmaninoff-op3-2'],
     relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
+  // Wave 33: +14 content-verified MEK OSZK entries (36 -> 50 total MEK items)
+  {
+    id: 'mek-hurrian-hymn-h6',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Szabolcsi Bence keleti dallamtörténete és a magyar ókortudomány',
+    subtitle: 'Magyar Életrajzi Lexikon és Magyarország a XX. században · MEK OSZK',
+    summary:
+      'Magyar zenetudományi és ókortudományi háttér Szabolcsi Bence dallamtörténetéről és Ritoók Zsigmond ókori zenefilológiai kutatásairól.',
+    laymanSummary:
+      'Megmutatja, hogyan kötötték össze magyar zenetudósok a világ legrégebbi mezopotámiai agyagtáblás dallamát az egyetemes zenetörténettel.',
+    externalLinks: [
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ókortudomány - Ritoók Zsigmond (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/1287.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'hurrian-scribe',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedConceptIds: ['node-cuneiform-diatonic-tuning'],
+  },
+  {
+    id: 'mek-greco-roman-seikilos-mesomedes',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Az aquincumi római víziorgona (Kr. u. 228) és Nagy Lajos feltárása',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Hiteles magyar régészeti és ókortudományi források a budapesti Aquincumban feltárt, Kr. u. 228-ból származó római víziorgonáról (hydraulis) és a császárkori zeneéletről.',
+    laymanSummary:
+      'Budapest világszenzációja: Óbudán találták meg a világ egyetlen viszonylag épségben fennmaradt római kori orgonáját!',
+    externalLinks: [
+      {
+        label: 'Nagy Lajos régész (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/11042.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ókortudomány - Ritoók Zsigmond (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/1287.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Régészet - Ilon Gábor (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/1315.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mesomedes',
+    relatedWorkIds: ['greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: ['node-roman-hydraulis-acoustics'],
+  },
+  {
+    id: 'mek-hildegard-o-ignis',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Pray-kódex, esztergomi rítus és Rajeczky Benjámin középkori kutatásai',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források a 12. századi magyarországi bencés kottaírásról (Pray-kódex) és Rajeczky Benjámin gregorián kutatásairól.',
+    laymanSummary:
+      'Mialatt Szent Hildegárd a Rajnánál írt szekvenciákat, itthon megszületett a kottás Pray-kódex és az esztergomi énekhagyomány.',
+    externalLinks: [
+      {
+        label: 'Rajeczky Benjámin (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'hildegard',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'mek-perotin-viderunt-omnes',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'III. Béla párizsi diákjai és a korai magyarországi többszólamúság',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a 12. század végi párizsi-esztergomi egyetemi kapcsolatokról és a korai hazai organum-hagyomány kutatásáról.',
+    laymanSummary:
+      'Pérotin 1198-as Notre-Dame-beli bemutatójakor III. Béla magyar diákjai is Párizsban tanultak, és hazahozták a többszólamúság hírét.',
+    externalLinks: [
+      {
+        label: 'Rajeczky Benjámin (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'perotin',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: ['node-notre-dame-organum'],
+  },
+  {
+    id: 'mek-alfonso-cantigas',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Árpád-házi Jolán spanyolországi öröksége és a magyar régizenei reneszánsz',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Források X. Alfonz kasztíliai udvarának magyar dinasztikus száláról (Aragóniai Jolán, II. András unokája) és a hazai régizenei előadóművészetről.',
+    laymanSummary:
+      'X. Bölcs Alfonz felesége II. András magyar király unokája volt, a Szalon A-felvételén pedig Arany Zoltán magyar régizenész szólaltatja meg a Cantigát.',
+    externalLinks: [
+      {
+        label: 'Rajeczky Benjámin (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'alfonso-x',
+    relatedWorkIds: ['alfonso-cantigas'],
+    relatedConceptIds: ['node-medieval-secular-cantigas'],
+  },
+  {
+    id: 'mek-machaut-messe-nostre-dame',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A 14. századi Anjou-udvar, az Ars Nova és a Szalkai-kódex polifóniája',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források Machaut közép-európai Anjou-kori párhuzamairól és a hazai menzurális polifónia kutatásáról (Rajeczky Benjámin, Bárdos Lajos).',
+    laymanSummary:
+      'Machaut Luxemburgi János cseh király szolgálatában alkotott a visegrádi királytalálkozó korában, miséjének szelleme a hazai kórusiskolákig elért.',
+    externalLinks: [
+      {
+        label: 'Rajeczky Benjámin (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bárdos Lajos (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01046.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'machaut',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'mek-carmina-burana-medieval',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Középkori vágáns-diákok a Kárpát-medencében és a Carmina Burana magyar fordításai',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Források a középkori magyar egyetemi diákkultúráról és a Codex Buranus verseinek hazai irodalmi-zenetörténeti befogadásáról.',
+    laymanSummary:
+      'A Carmina Burana lázadó vándordiákjai rokonai a régi magyar deákoknak, verseiket pedig Radnóti és Weöres Sándor is lefordította.',
+    externalLinks: [
+      {
+        label: 'Rajeczky Benjámin (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12663.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'codex-buranus',
+    relatedWorkIds: ['carmina-burana-medieval'],
+    relatedConceptIds: ['node-goliard-carmina-burana'],
+  },
+  {
+    id: 'mek-danse-macabre-medieval',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A haláltánc-motívum útja a középkori zarándoktánctól Liszt Ferencig',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar források a középkori memento mori és haláltánc-hagyomány továbbéléséről Liszt Ferenc Haláltáncáig és a modern hazai táncművészetig.',
+    laymanSummary:
+      'A montserrati zarándoktánc ugyanazt a középkori haláltánc-gondolatot indította el, amely később Liszt Ferenc Totentanzát is megihlette.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Táncművészet - Magyarország a XX. században (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'llibre-vermell',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: ['node-danse-macabre-dies-irae'],
+  },
+  {
+    id: 'mek-josquin-ave-maria',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Mátyás király budai reneszánsz udvara és a franko-flamand polifónia',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Források Hunyadi Mátyás és Beatrix királyné budai reneszánsz zenei udvaráról, valamint Bakfark Bálint Josquin-átiratairól.',
+    laymanSummary:
+      'Josquin itáliai fénykorában Mátyás király budai várában is Európa élvonalába tartozó reneszánsz kórus énekelt.',
+    externalLinks: [
+      {
+        label: 'I. Mátyás király (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09732/10229.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bakfark Bálint (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/00627.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'josquin',
+    relatedWorkIds: ['josquin-ave-maria'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'mek-palestrina-missa-papae-marcelli',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Kodály Zoltán és Bárdos Lajos Palestrina-kultusza Magyarországon',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a budapesti Palestrina Kórusról (Bárdos Lajos), Kodály Zoltán ellenpont-tanításáról és Liszt római Palestrina-tiszteletéről.',
+    laymanSummary:
+      'A magyar kóruskultúra két alappillére Kodály szerint a magyar népdal és Palestrina tiszta többszólamúsága.',
+    externalLinks: [
+      {
+        label: 'Bárdos Lajos (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01046.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'palestrina',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'mek-bakfark-fantasia',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Bakfark Bálint (1507 - 1576): az európai hírű magyar lantvirtuóz',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Hiteles magyar források a brassói születésű, budai, krakkói és padovai működésű Bakfark Bálint életéről és műveinek 20. századi magyar újjászületéséről.',
+    laymanSummary:
+      'Bakfark Bálint volt a reneszánsz Magyarország első európai világsztárja: egyetlen lanton játszott négyszólamú polifóniát.',
+    externalLinks: [
+      {
+        label: 'Bakfark Bálint (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/00627.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'bakfark',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'mek-monteverdi-orfeo',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Monteverdi L Orfeója és a magyar korhű barokk opera-újjászületés',
+    subtitle: 'Magyar Színházművészeti Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Források a magyar operajátszás történetéről és a hazai historikus régizenei együttesek (Capella Savaria, budapesti Orfeo Zenekar) működéséről.',
+    laymanSummary:
+      'A budapesti Orfeo Zenekar 1991-ben pontosan erről a Monteverdi-operáról kapta a nevét, elindítva a hazai barokk opera reneszánszát.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'monteverdi',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'mek-liszt-totentanz',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Liszt Ferenc Totentanza, a budapesti Zeneakadémia és a magyar zongoraiskola',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források Liszt Ferenc zongorás-zenekari örökségéről és a Totentanz perkusszív hatásáról Bartók Béla és Dohnányi Ernő művészetére.',
+    laymanSummary:
+      'Liszt legvadabb zongorás variációsorozata közvetlen előfutára volt Bartók zongoraversenyeinek, és ma is a magyar zongoraiskola csúcsdarabja.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók Béla (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'liszt',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedConceptIds: [
+      'node-danse-macabre-dies-irae',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'mek-orff-carmina-burana',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Carl Orff Schulwerk módszere, Kodály Zoltán párhuzama és budapesti sikerek',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar források Carl Orff és Kodály Zoltán zenepedagógiai rokonságáról, valamint a Carmina Burana hazai koncert- és táncszínházi sikereiről.',
+    laymanSummary:
+      'Az iskolákból ismert Orff-ütőhangszerek ugyanennek a Carl Orffnak a találmányai, aki Kodály Zoltánnal együtt újította meg a zeneoktatást.',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Táncművészet - Magyarország a XX. században (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'carl-orff',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedConceptIds: [
+      'node-goliard-carmina-burana',
+      'node-orff-elemental-ostinato',
+    ],
+  },
 ];
 
 export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -6785,6 +8877,240 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Prelude in C-sharp minor (Rachmaninoff)',
       url: 'https://en.wikipedia.org/wiki/Prelude_in_C-sharp_minor_(Rachmaninoff)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  // Wave 33: 13 new concepts (+ node-thematic-transformation)
+  'node-cuneiform-diatonic-tuning': [
+    {
+      label: 'Magyar Wikipédia · Diatonikus hangsor',
+      url: 'https://hu.wikipedia.org/wiki/Diatonikus_hangsor',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Hurrian songs',
+      url: 'https://en.wikipedia.org/wiki/Hurrian_songs',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Diatonic scale',
+      url: 'https://en.wikipedia.org/wiki/Diatonic_scale',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-ancient-modal-notation': [
+    {
+      label: 'Magyar Wikipédia · Kottaírás',
+      url: 'https://hu.wikipedia.org/wiki/Kotta%C3%ADr%C3%A1s',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Szeikilosz sírverse',
+      url: 'https://hu.wikipedia.org/wiki/Szeikilosz_s%C3%ADrverse',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Musical notation',
+      url: 'https://en.wikipedia.org/wiki/Musical_notation',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-roman-hydraulis-acoustics': [
+    {
+      label: 'Magyar Wikipédia · Aquincumi víziorgona',
+      url: 'https://hu.wikipedia.org/wiki/Aquincumi_v%C3%ADziorgona',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Víziorgona',
+      url: 'https://hu.wikipedia.org/wiki/V%C3%ADziorgona',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Water organ',
+      url: 'https://en.wikipedia.org/wiki/Water_organ',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-hildegard-visionary-monophony': [
+    {
+      label: 'Magyar Wikipédia · Bingeni Szent Hildegárd',
+      url: 'https://hu.wikipedia.org/wiki/Bingeni_Szent_Hildeg%C3%A1rd',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Szekvencia (zene)',
+      url: 'https://hu.wikipedia.org/wiki/Szekvencia_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Monophony',
+      url: 'https://en.wikipedia.org/wiki/Monophony',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-notre-dame-organum': [
+    {
+      label: 'Magyar Wikipédia · Organum',
+      url: 'https://hu.wikipedia.org/wiki/Organum',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Organum',
+      url: 'https://en.wikipedia.org/wiki/Organum',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Notre-Dame school',
+      url: 'https://en.wikipedia.org/wiki/Notre-Dame_school',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-medieval-secular-cantigas': [
+    {
+      label: 'Magyar Wikipédia · Trubadúr',
+      url: 'https://hu.wikipedia.org/wiki/Trubad%C3%BAr',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Középkori zene',
+      url: 'https://hu.wikipedia.org/wiki/K%C3%B6z%C3%A9pkori_zene',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Cantigas de Santa Maria',
+      url: 'https://en.wikipedia.org/wiki/Cantigas_de_Santa_Maria',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-ars-nova-isorhythm': [
+    {
+      label: 'Magyar Wikipédia · Ars nova (zene)',
+      url: 'https://hu.wikipedia.org/wiki/Ars_nova_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Ars nova',
+      url: 'https://en.wikipedia.org/wiki/Ars_nova',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Isorhythm',
+      url: 'https://en.wikipedia.org/wiki/Isorhythm',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-goliard-carmina-burana': [
+    {
+      label: 'Magyar Wikipédia · Vágánsköltészet',
+      url: 'https://hu.wikipedia.org/wiki/V%C3%A1g%C3%A1nsk%C3%B6lt%C3%A9szet',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Carmina Burana (versgyűjtemény)',
+      url: 'https://hu.wikipedia.org/wiki/Carmina_Burana_(versgy%C5%B1jtem%C3%A9ny)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Goliards',
+      url: 'https://en.wikipedia.org/wiki/Goliards',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-danse-macabre-dies-irae': [
+    {
+      label: 'Magyar Wikipédia · Haláltánc (műfaj)',
+      url: 'https://hu.wikipedia.org/wiki/Hal%C3%A1lt%C3%A1nc_(m%C5%B1faj)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Dies irae',
+      url: 'https://hu.wikipedia.org/wiki/Dies_irae',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Danse macabre',
+      url: 'https://en.wikipedia.org/wiki/Danse_macabre',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-renaissance-imitative-polyphony': [
+    {
+      label: 'Magyar Wikipédia · Polifónia',
+      url: 'https://hu.wikipedia.org/wiki/Polif%C3%B3nia',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Imitáció (zene)',
+      url: 'https://hu.wikipedia.org/wiki/Imit%C3%A1ci%C3%B3_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Imitation (music)',
+      url: 'https://en.wikipedia.org/wiki/Imitation_(music)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-renaissance-lute-polyphony': [
+    {
+      label: 'Magyar Wikipédia · Lant',
+      url: 'https://hu.wikipedia.org/wiki/Lant',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Bakfark Bálint',
+      url: 'https://hu.wikipedia.org/wiki/Bakfark_B%C3%A1lint',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Lute',
+      url: 'https://en.wikipedia.org/wiki/Lute',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-seconda-pratica-early-opera': [
+    {
+      label: 'Magyar Wikipédia · Opera (színmű)',
+      url: 'https://hu.wikipedia.org/wiki/Opera_(sz%C3%ADnm%C5%B1)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · L’Orfeo',
+      url: 'https://hu.wikipedia.org/wiki/L%E2%80%99Orfeo',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Seconda pratica',
+      url: 'https://en.wikipedia.org/wiki/Seconda_pratica',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-orff-elemental-ostinato': [
+    {
+      label: 'Magyar Wikipédia · Ostinato',
+      url: 'https://hu.wikipedia.org/wiki/Ostinato',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Carmina Burana (zenemű)',
+      url: 'https://hu.wikipedia.org/wiki/Carmina_Burana_(zenem%C5%B1)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Orff Schulwerk',
+      url: 'https://en.wikipedia.org/wiki/Orff_Schulwerk',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-thematic-transformation': [
+    {
+      label: 'Magyar Wikipédia · Haláltánc (Liszt)',
+      url: 'https://hu.wikipedia.org/wiki/Hal%C3%A1lt%C3%A1nc_(Liszt)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Totentanz (Liszt)',
+      url: 'https://en.wikipedia.org/wiki/Totentanz_(Liszt)',
       kind: 'wikipedia-en',
     },
   ],

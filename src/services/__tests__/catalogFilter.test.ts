@@ -56,12 +56,43 @@ describe('catalogFilter service', () => {
     ]);
 
     expect(
+      filterCatalogWorks(SALON_WORKS, { era: 'okor' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual(['hurrian-hymn-h6', 'greco-roman-seikilos-mesomedes']);
+
+    expect(
+      filterCatalogWorks(SALON_WORKS, { era: 'kozepkor' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual([
+      'hildegard-o-ignis',
+      'perotin-viderunt-omnes',
+      'carmina-burana-medieval',
+      'alfonso-cantigas',
+      'machaut-messe-nostre-dame',
+      'danse-macabre-medieval',
+    ]);
+
+    expect(
+      filterCatalogWorks(SALON_WORKS, { era: 'reneszansz' }, COMPOSERS).map(
+        (w) => w.id,
+      ),
+    ).toEqual([
+      'josquin-ave-maria',
+      'palestrina-missa-papae-marcelli',
+      'bakfark-fantasia',
+      'monteverdi-orfeo',
+    ]);
+
+    expect(
       filterCatalogWorks(SALON_WORKS, { era: 'romantika' }, COMPOSERS).map(
         (w) => w.id,
       ),
     ).toEqual([
       'gruber-silent-night',
       'adam-o-holy-night',
+      'liszt-totentanz',
       'liszt-sonata-bminor',
       'wagner-tristan',
       'mussorgsky-pictures',
@@ -113,7 +144,7 @@ describe('catalogFilter service', () => {
       filterCatalogWorks(SALON_WORKS, { genre: 'opera' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['wagner-tristan', 'puccini-tosca']);
+    ).toEqual(['monteverdi-orfeo', 'wagner-tristan', 'puccini-tosca']);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'oratorium' }, COMPOSERS).map(
@@ -126,6 +157,7 @@ describe('catalogFilter service', () => {
       'handel-messiah',
       'handel-messiah-part1',
       'telemann-hirten',
+      'orff-carmina-burana',
     ]);
 
     expect(
@@ -139,6 +171,12 @@ describe('catalogFilter service', () => {
         (w) => w.id,
       ),
     ).toEqual([
+      'hildegard-o-ignis',
+      'perotin-viderunt-omnes',
+      'machaut-messe-nostre-dame',
+      'danse-macabre-medieval',
+      'josquin-ave-maria',
+      'palestrina-missa-papae-marcelli',
       'mozart-ave-verum',
       'gruber-silent-night',
       'adam-o-holy-night',
@@ -150,6 +188,16 @@ describe('catalogFilter service', () => {
         (w) => w.id,
       ),
     ).toEqual([
+      'hurrian-hymn-h6',
+      'greco-roman-seikilos-mesomedes',
+      'hildegard-o-ignis',
+      'perotin-viderunt-omnes',
+      'carmina-burana-medieval',
+      'alfonso-cantigas',
+      'danse-macabre-medieval',
+      'josquin-ave-maria',
+      'bakfark-fantasia',
+      'monteverdi-orfeo',
       'bach-bwv582',
       'telemann-trumpet-d',
       'corelli-op6-8',
@@ -157,6 +205,7 @@ describe('catalogFilter service', () => {
       'mozart-ave-verum',
       'gruber-silent-night',
       'adam-o-holy-night',
+      'liszt-totentanz',
       'wagner-tristan',
       'rachmaninoff-op3-2',
       'puccini-tosca',
@@ -271,6 +320,7 @@ describe('catalogFilter service', () => {
     ).toEqual([
       'bach-bwv988',
       'mahler-sym5',
+      'orff-carmina-burana',
       'handel-messiah-part1',
       'richter-recomposed',
       'brahms-sym4',
@@ -280,6 +330,8 @@ describe('catalogFilter service', () => {
       'mussorgsky-pictures',
       'stravinsky-sacre',
       'telemann-hirten',
+      'palestrina-missa-papae-marcelli',
+      'machaut-messe-nostre-dame',
       'bach-bwv243',
       'liszt-sonata-bminor',
       'bartok-sz106',
@@ -290,17 +342,28 @@ describe('catalogFilter service', () => {
       'tchaikovsky-nutcracker',
       'wagner-tristan',
       'corelli-op6-8',
+      'liszt-totentanz',
       'vaughan-williams-lark',
       'ravel-bolero',
       'kodaly-galanta',
       'dubrovay-fellini',
       'bach-bwv582',
+      'perotin-viderunt-omnes',
       'zimmer-interstellar',
       'telemann-trumpet-d',
+      'monteverdi-orfeo',
+      'hildegard-o-ignis',
+      'josquin-ave-maria',
+      'hurrian-hymn-h6',
+      'carmina-burana-medieval',
+      'danse-macabre-medieval',
       'adam-o-holy-night',
       'prokofiev-romeo-juliet',
+      'alfonso-cantigas',
       'handel-messiah',
       'rachmaninoff-op3-2',
+      'greco-roman-seikilos-mesomedes',
+      'bakfark-fantasia',
       'mozart-ave-verum',
       'gruber-silent-night',
       'puccini-tosca',
@@ -314,18 +377,29 @@ describe('catalogFilter service', () => {
         COMPOSERS,
       ).map((w) => w.id),
     ).toEqual([
+      'greco-roman-seikilos-mesomedes',
+      'bakfark-fantasia',
       'mozart-ave-verum',
       'gruber-silent-night',
       'puccini-tosca',
       'leontovych-carol',
+      'alfonso-cantigas',
       'handel-messiah',
       'rachmaninoff-op3-2',
+      'hurrian-hymn-h6',
+      'carmina-burana-medieval',
+      'danse-macabre-medieval',
       'adam-o-holy-night',
       'prokofiev-romeo-juliet',
+      'hildegard-o-ignis',
+      'josquin-ave-maria',
+      'monteverdi-orfeo',
       'telemann-trumpet-d',
       'zimmer-interstellar',
+      'perotin-viderunt-omnes',
       'bach-bwv582',
       'corelli-op6-8',
+      'liszt-totentanz',
       'vaughan-williams-lark',
       'ravel-bolero',
       'kodaly-galanta',
@@ -336,9 +410,11 @@ describe('catalogFilter service', () => {
       'kodaly-hary-janos',
       'bach-bwv248',
       'bach-bwv140',
+      'machaut-messe-nostre-dame',
       'bach-bwv243',
       'liszt-sonata-bminor',
       'bartok-sz106',
+      'palestrina-missa-papae-marcelli',
       'telemann-hirten',
       'stravinsky-sacre',
       'mussorgsky-pictures',
@@ -348,6 +424,7 @@ describe('catalogFilter service', () => {
       'brahms-sym4',
       'richter-recomposed',
       'handel-messiah-part1',
+      'orff-carmina-burana',
       'mahler-sym5',
       'bach-bwv988',
     ]);
@@ -358,8 +435,11 @@ describe('catalogFilter service', () => {
     expect(facets.eras).toEqual([
       { id: 'barokk', count: 11 },
       { id: 'klasszika', count: 3 },
-      { id: 'romantika', count: 11 },
-      { id: 'huszadik-szazad', count: 11 },
+      { id: 'romantika', count: 12 },
+      { id: 'huszadik-szazad', count: 12 },
+      { id: 'okor', count: 2 },
+      { id: 'kozepkor', count: 6 },
+      { id: 'reneszansz', count: 4 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
       'bach',
@@ -391,11 +471,26 @@ describe('catalogFilter service', () => {
       'richard-strauss',
       'hans-zimmer',
       'rachmaninoff',
+      'hurrian-scribe',
+      'mesomedes',
+      'hildegard',
+      'perotin',
+      'alfonso-x',
+      'machaut',
+      'codex-buranus',
+      'llibre-vermell',
+      'josquin',
+      'palestrina',
+      'bakfark',
+      'monteverdi',
+      'carl-orff',
     ]);
+    expect(facets.composers.find((c) => c.id === 'liszt')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'vivaldi')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'bach')?.count).toBe(5);
     expect(facets.composers.find((c) => c.id === 'telemann')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'adam')?.count).toBe(1);
+    expect(facets.composers.find((c) => c.id === 'carl-orff')?.count).toBe(1);
   });
 });

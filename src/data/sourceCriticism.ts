@@ -1228,6 +1228,456 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'A tizenkilenc éves Rahmanyinov aprópénzért adta el a cisz-moll prelűd kottáját, aztán az egész világ megőrült érte, de a hiányzó nemzetközi szerzői jog miatt egy fillér jogdíjat sem látott a milliós példányszámokból! Szerencsére később maga is lemezre játszotta, így ma pontosan hallhatjuk, milyen feszesen és drámaian képzelte el.',
     citationIds: ['johnston-2014'],
   },
+
+  'hurrian-hymn-h6': {
+    workId: 'hurrian-hymn-h6',
+    headline:
+      'Az RS 15.30+15.49+17.387 ugariti agyagtábla és Kilmer, West, valamint Dumbrill eltérő ritmus-rekonstrukciói',
+    autographAndPrimarySource:
+      'A 6. számú hurri kultikus himnusz (h.6) eredeti ékírásos forrását az 1950-es évek elején tárták fel a szíriai Ugarit (Rász Samra) királyi palotájában: a három töredékből összeillesztett agyagtáblát (RS 15.30+15.49+17.387) ma a Damaszkuszi Nemzeti Múzeum őrzi. A felső rész hurri nyelvű himnuszszöveget (Nikkal holdistennőhöz), az alsó rész pedig babiloni-akkád hangközneveket és számjegyeket tartalmazó líra-hangolási utasításokat rögzít.',
+    editionMilestones: [
+      {
+        yearOrEra: 'Kr. e. 1400 körül',
+        label: 'Agyagtábla-lejegyzés az ugariti királyi udvarban',
+        detail:
+          'A kolofon megőrizte a műfaját (zaluzi), a hangolás nevét (nid qabli, hétfokú diatonikus skála) és az írnok nevét (Ammurabi, esetleg a szerző Tapšiḫuni), így ez a zenetörténet legrégebbi közel teljes lejegyzett kompozíciója.',
+      },
+      {
+        yearOrEra: '1974 - 1976',
+        label: 'Anne Draffkorn Kilmer és Richard Crocker úttörő megfejtése (Berkeley)',
+        detail:
+          'Kilmer a babiloni hangolási táblák (CBS 10996, U.7/80) alapján elsőként fordította le modern kottára a hangközpárokat, kétszólamú (harmóniai) kíséretet és azonos értékű ritmikai egységeket feltételezve.',
+      },
+      {
+        yearOrEra: '1994 - 2022',
+        label: 'M. L. West, Richard Dumbrill, Raoul Vitale és Jay Rahn alternatív olvasatai',
+        detail:
+          'Martin L. West egyszólamú dallamívet, Richard Dumbrill és Raoul Vitale eltérő skála-irányokat és líra-pengetést, míg a modern kvantitatív vizsgálatok (Nikolsky, Rahn) a babiloni skála-matematika és a szövegprozódia szigorú kapcsolatát emelték ki.',
+      },
+    ],
+    interpretiveCrux:
+      'Az ékírásos agyagtábla megadja a diatonikus hangkészletet (nid qabli hangolás) és a hangköznevek mellett álló számokat, de nem tartalmaz modern ütemvonalakat, pontos ritmusjeleket vagy tempóelőírást. Emiatt a kutatók (Kilmer, West, Dumbrill, Vitale) máig vitatják, hogy a számok a hang ismétlésszámát, időtartamát vagy a lírahúrok megszólaltatási rendjét jelölik-e, ezért minden mai előadás tudományosan megalapozott, ám nyitott hipotézis.',
+    laymanTakeaway:
+      'A 3400 éves agyagtábla elárulja a hangolást és a hangközöket, de a pontos ritmust és tempót nem vésték agyagba! Ezért hangzik egészen másképp a különböző kutatók és zenészek előadásában: mindannyian ugyanabból az ősi kottából dolgoznak, csak eltérően fejtik meg a hiányzó ritmust.',
+    citationIds: ['rahn-2022', 'nikolsky-2016'],
+  },
+
+  'greco-roman-seikilos-mesomedes': {
+    workId: 'greco-roman-seikilos-mesomedes',
+    headline:
+      'Kőbe vésett tralleiszi sírfelirat, Meszomédész kéziratai és a klasszikus latin kották hiányának őszinte forráskritikája',
+    autographAndPrimarySource:
+      'A Szeikilosz-dal (Kr. u. 1 - 2. század) eredeti hordozója egy kis-ázsiai (tralleiszi, ma Aydın, Törökország) márvány síroszlop, amelyet ma a koppenhágai Dán Nemzeti Múzeum őriz. Krétai Meszomédész (Hadrianus római császár udvari költője, Kr. u. 2. sz.) himnuszai középkori bizánci kéziratokon (köztük a velencei Marcianus és a nápolyi kódexeken) keresztül maradtak fenn görög vokális betűkottával.',
+    editionMilestones: [
+      {
+        yearOrEra: 'Kr. u. 1 - 2. század',
+        label: 'A tralleiszi márványoszlop és Meszomédész római udvari himnuszai',
+        detail:
+          'A Római Birodalom császárkorában a görög betűkottázás volt a művelt zenei lejegyzés nyelve: a Szeikilosz-oszlop a hangmagasságok fölött vízszintes vonalakkal és pontokkal a pontos ritmust is rögzítette.',
+      },
+      {
+        yearOrEra: '1581',
+        label: 'Vincenzo Galilei első nyomtatott Meszomédész-kiadása (Firenze)',
+        detail:
+          'Galileo Galilei édesapja, a firenzei Camerata zenetudósa publikálta elsőként nyomtatásban Meszomédész három himnuszát (a Múzsához, Hélioszhoz és Nemesziszhez), közvetlenül inspirálva a korai olasz opera születését.',
+      },
+      {
+        yearOrEra: '1883 / 2001',
+        label: 'W. M. Ramsay felfedezése és Egert Pöhlmann - M. L. West kritikai összkiadása',
+        detail:
+          'Ramsay 1883-ban publikálta a vasútépítésnél előkerült Szeikilosz-oszlopot, a Documents of Ancient Greek Music (2001) pedig modern filológiai alapra helyezte az összes fennmaradt antik kottatöredéket.',
+      },
+    ],
+    interpretiveCrux:
+      'Fontos és őszinte forráskritikai tény, hogy a klasszikus római birodalomból egyetlen latin nyelvű kottás zenemű sem maradt fenn; mindaz, amit a római császárkor valódi, hiteles zenéjeként kottából ismerünk, görög nyelvű és görög betűkottás (így a római Kis-Ázsiában született Szeikilosz-sírfelirat és Hadrianus császár római udvarában alkotó Meszomédész himnuszai). A kísérőhangszerek (kithara, aulosz, líra) szólamát a kotta nem rögzíti, így a kíséret mindig történeti rekonstrukció.',
+    laymanTakeaway:
+      'Fontos tudnod, hogy ókori latin kotta sajnos egyetlen sor sem maradt az utókorra! A római császárkor igazi, hiteles dallamait kizárólag görög kottákból ismerjük: Szeikilosz kőbe vésett, ritmussal együtt fennmaradt dalából és Hadrianus császár udvari költője, Meszomédész himnuszaiból.',
+    citationIds: ['bergua-cavero-2013', 'nikolsky-2016'],
+  },
+
+  'hildegard-o-ignis': {
+    workId: 'hildegard-o-ignis',
+    headline:
+      'A Dendermonde- és a Riesencodex: német neumaírás két hiteles kolostori kéziratban',
+    autographAndPrimarySource:
+      'Bingeni Szent Hildegárd Symphonia armonie celestium revelationum című gyűjteménye (amelynek egyik csúcspontja az O ignis Spiritus Paracliti szekvencia) két fő 12. századi kéziratban maradt fenn: a körülbelül 1175-ös Dendermonde-kódexben (Belgium, bencés apátság) és a közvetlenül Hildegárd halála után összeállított wiesbadeni Riesencodexben (Hessische Landesbibliothek, Hs. 2).',
+    editionMilestones: [
+      {
+        yearOrEra: '1175 - 1185 körül',
+        label: 'A Dendermonde-kódex és a wiesbadeni Riesencodex',
+        detail:
+          'A rupertsbergi kolostor szkriptóriumában, még Hildegárd közvetlen felügyelete mellett vagy közvetlen hagyatékából készült kódexek négyvonalas német neumaírással rögzítették az összesen 77 liturgikus ének dallamát.',
+      },
+      {
+        yearOrEra: '1969 / 1988',
+        label: 'Prudentiana Barth és Barbara Newman modern kritikai kiadásai',
+        detail:
+          'A 20. század második felében megjelent kritikai kotta- és szövegkiadások emelték ki Hildegárd zenéjét a kolostori feledésből, megindítva a nemzetközi régizenei Hildegárd-reneszánszt.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel a 12. századi neumaírás a pontos hangmagasságokat és díszítéseket (quilisma, liquescens) rögzíti, de nem jelöl szigorú ütemes ritmust vagy hangszeres kíséretet, az előadók között izgalmas vita zajlik két irányzat között: a szigorúan tiszta a cappella női kolostori éneklés és a középkori burdonos (orgonapontos) hangszeres kísérettel (fidula, szimfónia, hárfa) dúsított előadásmód között.',
+    laymanTakeaway:
+      'Hildegárd dallamait még a saját kolostorában, a 12. század végén jegyezték le két gyönyörű kéziratba. Mivel a középkori kotta nem ír elő szigorú ritmust vagy hangszereket, az előadók dönthetik el, hogy csak tiszta énekhangon vagy finom középkori búgó kísérettel szólaltatják meg.',
+    citationIds: ['campbell-2013'],
+  },
+
+  'perotin-viderunt-omnes': {
+    workId: 'perotin-viderunt-omnes',
+    headline:
+      'A Magnus Liber Organi, a firenzei Pluteo 29.1 kódex és a ligatúrák ritmikai megfejtése',
+    autographAndPrimarySource:
+      'Pérotin négyszólamú (quadruplum) Viderunt omnes organuma három fő 13. századi kéziratban, a párizsi Notre-Dame iskola Magnus Liber Organi hagyományában maradt fenn: a wolfenbütteli W1 (1230-as évek, skót eredetű) és W2 kódexekben, valamint a legpazarabb párizsi díszkéziratban, a firenzei Biblioteca Medicea Laurenziana Pluteo 29.1 (F) kódexében.',
+    editionMilestones: [
+      {
+        yearOrEra: '1198. karácsony',
+        label: 'Párizsi ősbemutató Odo de Sully püspök rendelete nyomán',
+        detail:
+          'Odo de Sully párizsi püspök 1198-as oklevele kifejezetten engedélyezte a négyszólamú organum éneklését a Notre-Dame-ban karácsony és újév ünnepén; egy későbbi angol diák (Anonymus IV, 1275 körül) név szerint is Pérotinnak tulajdonította a művet.',
+      },
+      {
+        yearOrEra: '1240 - 1260 körül',
+        label: 'A firenzei F kódex és a wolfenbütteli W1 - W2 források',
+        detail:
+          'A négyszólamú partitúra-elrendezésű pergamenlapok négy külön kottasoron, modális ligatúracsoportokkal őrizték meg a három felső szólam gyors táncos lüktetését a hatalmasra nyújtott gregorián tenor felett.',
+      },
+      {
+        yearOrEra: '1970 / 1995 - 2009',
+        label: 'Ethel Thurston és Edward H. Roesner kritikai kiadásai',
+        detail:
+          'A modern kritikai összkiadások (Les Éditions de l Oiseau-Lyre: Le Magnus Liber Organi de Notre-Dame de Paris) összevetették az összes fennmaradt kézirat variánsait és szövegalátételét.',
+      },
+    ],
+    interpretiveCrux:
+      'A Notre-Dame iskola korai kottázása még nem különítette el egyértelműen az egyes hangjegyek hosszát, hanem a hangok összekötési mintázataiból (ligatúrákból) kellett felismerni a hat ritmusmóduszt. Emellett élénk előadástörténeti vita zajlik a tempóról, a tenor éneklésének vagy orgonás megtámasztásának kérdéséről, valamint arról, hogy csak szólisták vagy kis férfikar énekelte-e a felső három szólamot.',
+    laymanTakeaway:
+      'Pérotin nevét egyetlen kézirat sem írta a kotta fölé: egy közel nyolcvan évvel később Párizsban tanuló angol diák jegyzeteiből (Anonymus IV) tudjuk biztosan, hogy ő írta ezt az 1198-as karácsonyi csodát! A kottából a ritmust a hangjegyek összekötési mintái árulják el.',
+    citationIds: ['poirier-quinot-2025'],
+  },
+
+  'alfonso-cantigas': {
+    workId: 'alfonso-cantigas',
+    headline:
+      'A négy királyi Cantigas-kódex (Toledo, Escorial E és T, Firenze) és a menzurális ritmus értelmezése',
+    autographAndPrimarySource:
+      'X. Bölcs Alfonz udvarának galíciai-portugál nyelvű Cantigas de Santa Maria gyűjteménye (több mint 420 ének) négy pazarul illuminált 13. századi királyi kéziratban maradt fenn: a toledói (To, ma Madrid, Biblioteca Nacional), a két escoriali (T és a legteljesebb, zenészminiatúrákkal teli E kódex), valamint a firenzei (F) kódexben.',
+    editionMilestones: [
+      {
+        yearOrEra: '1252 - 1284',
+        label: 'A kasztíliai királyi szkriptórium négy díszkódexe',
+        detail:
+          'A kódexek már a kor legmodernebb, franconiai típusú menzurális kottázásához közeli hangjegyformákat használtak, és több mint negyven korabeli keresztény, mór és zsidó hangszert is lerajzoltak a lapokon.',
+      },
+      {
+        yearOrEra: '1943 - 1964',
+        label: 'Higinio Anglés monumentális kritikai kiadása (Barcelona)',
+        detail:
+          'Anglés háromkötetes összkiadása először tette hozzáférhetővé modern kottában mind a 420 cantiga dallamát, bár szigorúan páros-páratlan ritmus-átírása később heves szakmai vitákat váltott ki.',
+      },
+      {
+        yearOrEra: '2000 - 2022',
+        label: 'Manuel Pedro Ferreira és modern korpuszkutatások',
+        detail:
+          'Az újabb kutatások a kódexek tényleges kéziratos hangjegyformáiból és a galíciai-portugál versritmusból kiindulva jóval rugalmasabb, élőbb ritmikai és modális képet rajzolnak fel.',
+      },
+    ],
+    interpretiveCrux:
+      'Bár a Cantigas-kódexekben gyönyörű hangszeres miniatúrák tucatjai láthatók (lútok, rebekek, duda, hárfa, ütősök, anafil trombiták), a kottasorok kizárólag az egyszólamú énekdallamot rögzítik. Így a mai előadók (például Jordi Savall, az Apollo s Fire vagy Arany Zoltán) maguk komponálják meg a középkori ibériai-andalúziai stílusú hangszeres kíséretet és az előjátékokat.',
+    laymanTakeaway:
+      'A spanyol király négy gyönyörű képeskönyvben őrizte meg ezeket a dalokat, és még azt is lerajzoltatta hozzájuk, milyen hangszereken játszottak a zenészei! Viszont csak az énekdallamot írták le, ezért a színes hangszeres kíséretet ma minden együttes saját fantáziájával kelti életre.',
+    citationIds: ['nunes-le-page-2022', 'brea-lopez-2004'],
+  },
+
+  'machaut-messe-nostre-dame': {
+    workId: 'machaut-messe-nostre-dame',
+    headline:
+      'A szerző által felügyelt párizsi összkiadás-kódexek (BnF fr. 1584 - 1586) és a musica ficta kérdése',
+    autographAndPrimarySource:
+      'Guillaume de Machaut a zenetörténetben példa nélkül álló gondossággal maga felügyelte összegyűjtött költői és zenei műveinek díszkéziratait. A Messe de Nostre Dame öt 14. századi kéziratban maradt fenn, amelyek közül a legfontosabbak a párizsi Bibliothèque nationale de France gyűjteményében őrzött A (fr. 1584), B (fr. 1585), E (fr. 9221), G (fr. 22546) és Vg (Vogüé) kódexek.',
+    editionMilestones: [
+      {
+        yearOrEra: '1360 - 1377',
+        label: 'A Machaut-műhely hitelesített kódexei (Reims és Párizs)',
+        detail:
+          'A szerző felügyelete alatt készült kódexek pontos Ars Nova menzurális kottázással, kottánként két-két nyitott oldalon egymással szemben (choirbook elrendezésben) őrizték meg mind a hat tételt.',
+      },
+      {
+        yearOrEra: '1926 - 1954 / 1956',
+        label: 'Friedrich Ludwig és Leo Schrade kritikai összkiadásai',
+        detail:
+          'Ludwig és Schrade modern partitúrái tették a 20. században világhírűvé a Messe de Nostre Dame-ot mint a zenetörténet első egységes szerzői ciklusmiséjét.',
+      },
+      {
+        yearOrEra: '1990 - 2000',
+        label: 'Daniel Leech-Wilkinson és a liturgikus rekonstrukciók korszaka',
+        detail:
+          'Az újabb kutatások tisztázták, hogy a mű nem IV. Károly 1364-es koronázására, hanem Machaut és fivére reimsi Szűz Mária-emlékmiséjére készült, és új megvilágításba helyezték a korabeli francia latin kiejtést és a szólista éneklést.',
+      },
+    ],
+    interpretiveCrux:
+      'Machaut partitúrájának két legizgalmasabb előadói kérdése a musica ficta (a kéziratban ki nem írt, de a korabeli énekesek által hallásból alkalmazott módosítójelek, például a kettős vezetőhangos zárlatok) és a liturgikus előadói apparátus: míg a korábbi 20. századi felvételek hangszerekkel és nagy kórussal játszották, a modern forráskritika (Ensemble Organum, Dominique Vellard) tiszta, négy szólista férfiénekesből álló reimsi káptalani hangzást és korabeli pythagoreus hangolást részesít előnyben.',
+    laymanTakeaway:
+      'Machaut annyira vigyázott a műveire, hogy még életében saját felügyelete mellett luxus-összkiadásokat készíttetett belőlük, így ma pontosan tudjuk, mit írt! A nagy kérdés csak az, hol énekeltek a középkori mesterek apró félhang-módosításokat emlékezetből, és milyen erőteljes, katedrálisba illő férfi hangszínen szólaltak meg.',
+    citationIds: ['linklater-2000'],
+  },
+
+  'carmina-burana-medieval': {
+    workId: 'carmina-burana-medieval',
+    headline:
+      'A müncheni Codex Buranus (Clm 4660) vonal nélküli neumái és a konkordáns kéziratokból végzett rekonstrukció',
+    autographAndPrimarySource:
+      'A Carmina Burana egyetlen eredeti kézirata a 1230 körül (valószínűleg Dél-Tirolban, Seckau vagy Brixen térségében) összeállított, majd a bajorországi Benediktbeuern apátságban 1803-ban felfedezett Codex Buranus, amelyet ma a müncheni Bayerische Staatsbibliothek őriz Clm 4660 (valamint a Fragmenta Burana, Clm 4660a) jelzettel.',
+    editionMilestones: [
+      {
+        yearOrEra: '1230 körül',
+        label: 'A Codex Buranus keletkezése (vonal nélküli neumák)',
+        detail:
+          'A több mint 250 vers közül mintegy 47 fölé írtak kottajeleket, ám ezek úgynevezett adiasztematikus (vonalrendszer nélküli) német neumák, amelyek csak a dallam mozgásirányát mutatják, a pontos hangközöket nem.',
+      },
+      {
+        yearOrEra: '1847',
+        label: 'Johann Andreas Schmeller első nyomtatott szövegkiadása',
+        detail:
+          'Schmeller adta a kéziratnak a Carmina Burana (Benediktbeuerni énekek) címet; ebből a kotta nélküli szövegkiadásból merített közel kilencven évvel később Carl Orff is.',
+      },
+      {
+        yearOrEra: '1964 - 1996',
+        label: 'Thomas Binkley, René Clemencic és a konkordáns dallam-rekonstrukciók',
+        detail:
+          'A zenetudósok a párizsi Notre-Dame (F), a Saint-Martial, az angol és a német konkordáns (vonalrendszeres!) kéziratokban megtalálták számos Carmina Burana-vers pontos dallamát, összeillesztve őket a müncheni kódex neumáival.',
+      },
+    ],
+    interpretiveCrux:
+      'A Codex Buranus zenei rekonstrukciójának kulcsa a konkordancia-kutatás: mivel a müncheni kézirat vonal nélküli neumái önmagukban nem olvashatók le pontos hangmagasságra, a régizenei együttesek (Studio der frühen Musik, Clemencic Consort, Ensemble Micrologus) azokból a korabeli francia, angol és német kottás kéziratokból állítják vissza a valódi 13. századi dallamokat, amelyekben ugyanaz a szöveg vagy dallammodell vonalrendszerre is lejegyzésre került.',
+    laymanTakeaway:
+      'A 13. századi Carmina Burana kéziratban kottavonalak nélkül írták a hangjegyeket, nagyjából úgy, mint egy zenei emlékeztetőt! A zenetudósok igazi nyomozómunkával, más korabeli párizsi és angol kottás könyvekből keresték ki az egyező dallamokat, hogy ma újra hallhassuk az eredeti középkori vágáns énekeket.',
+    citationIds: ['lehtonen-1996'],
+  },
+
+  'danse-macabre-medieval': {
+    workId: 'danse-macabre-medieval',
+    headline:
+      'A montserrati Llibre Vermell (1399 körül) és az Ad mortem festinamus egyedülálló táncos kottája',
+    autographAndPrimarySource:
+      'Az Ad mortem festinamus (a fennmaradt legrégebbi kottás középkori haláltánc-ének) a katalóniai Montserrat bencés kolostor könyvtárában őrzött Llibre Vermell de Montserrat (Vörös Könyv, Ms. 1, 1399 körül) 26v - 27r fólióin maradt fenn. A 19. századi vörös bársonykötéséről elnevezett kódex mindössze tíz kottás zarándokéneket és körtáncot tartalmaz, ám ezek pótolhatatlan ablakot nyitnak a késő középkori népi-vallásos zenére.',
+    editionMilestones: [
+      {
+        yearOrEra: '1399 körül',
+        label: 'A montserrati bencés kolostor zarándok-kódexe',
+        detail:
+          'A kézirat híres előszava (fol. 22r) szó szerint elmagyarázza a célját: mivel a zarándokok a templomban virrasztás közben énekelni és táncolni akarnak, a szerzetesek tisztességes, jámbor körtánc-dalokat (a ball redon) jegyeztek le számukra.',
+      },
+      {
+        yearOrEra: '19. század / 1979 - 1990',
+        label: 'Kritikai kiadások és Jordi Savall korszakalkotó lemezfelvétele',
+        detail:
+          'A katalán zenetudomány (Higinio Anglés, Maricarmen Gómez Muntané) kritikai kiadásai és Jordi Savall Hespèrion XX együttesének 1979-es lemeze tette világhírűvé a Llibre Vermell tíz darabját.',
+      },
+    ],
+    interpretiveCrux:
+      'A Llibre Vermell egyszólamú darabjainál (köztük az Ad mortem festinamus virelai-formájú táncdalánál) a kézirat pontos fekete menzurális kottával rögzíti a dallamot és a ritmust, de nem ír elő hangszerelést. A régizenei előadók a korabeli katalán-aragóniai ikonográfia alapján énekesek, fidula, csörgődob, duda és fúvósok váltakozásával teremtik meg a kegyhely előtti élő zarándok-körtánc hangulatát.',
+    laymanTakeaway:
+      'A montserrati szerzetesek azért írták le ezt a könyvet 1399 körül, mert a templomban éjszakázó zarándokok mindenképp énekelni és táncolni akartak, a szerzetesek pedig inkább adtak nekik illedelmes, de elképesztően fülbemászó vallásos táncdalokat! Így maradt fenn a zenetörténet első kottás haláltánc-dala.',
+    citationIds: ['greenia-sanchez-2021'],
+  },
+
+  'josquin-ave-maria': {
+    workId: 'josquin-ave-maria',
+    headline:
+      'A müncheni kézirat, Petrucci 1502-es velencei őskiadása és a New Josquin Edition forráskritikája',
+    autographAndPrimarySource:
+      'Josquin des Prez négyszólamú Ave Maria ... virgo serena motettájának autográf kézirata nem maradt fenn, ám a reneszánsz egyik legtöbbet másolt és nyomtatott zeneműveként több mint két tucat 15 - 16. századi kéziratban (köztük a legkorábbi, kb. 1485-ös müncheni Bayerische Staatsbibliothek Mus. Ms. 3154 kéziratban) őrződött meg.',
+    editionMilestones: [
+      {
+        yearOrEra: '1485 körül',
+        label: 'A legkorábbi kéziratos forrás (München, Mus. Ms. 3154)',
+        detail:
+          'A Leopold-kódex néven is ismert tiroli-innsbrucki kézirat tanúsítja, hogy Josquin már viszonylag fiatalon, az 1470 - 1480-as években megalkotta ezt a korszaknyitó imitatív motettát.',
+      },
+      {
+        yearOrEra: '1502',
+        label: 'Ottaviano Petrucci: Motetti A (Velence)',
+        detail:
+          'A mozgatható hangjegynyomtatás úttörője, Ottaviano Petrucci éppen Josquin Ave Mariájával nyitotta meg első motetta-kötetét, amely a művet egész Európa-szerte a reneszánsz polifónia etalonjává emelte.',
+      },
+      {
+        yearOrEra: '1987 - 2016',
+        label: 'New Josquin Edition (NJE 23.6) kritikai összkiadás',
+        detail:
+          'A modern nemzetközi zenetudományi összkiadás tételesen szétválasztotta a hiteles Josquin-műveket a 16. századi hamis tulajdonításoktól, az Ave Mariát pedig egyértelműen az életmű csúcsának igazolta.',
+      },
+    ],
+    interpretiveCrux:
+      'A kéziratok és az 1502-es Petrucci-nyomat között finom, de fontos arány- és metrumeltérések találhatók (különösen a középső hármas lüktetésű Ave vera virginitas szakasz tempóarányában, a proportio tripla értelmezésében), valamint élénk a vita az énekkar méretéről és a tiszta intoneálásról (középhangú hangolás, egy szólamra jutó énekesek száma).',
+    laymanTakeaway:
+      'Amikor 1502-ben Velencében elindult a modern kottanyomtatás, a világ első nyomtatott motettáskönyvének legelső darabja pontosan Josquin Ave Mariája volt! Több mint huszonöt korabeli kéziratban is ránk maradt, mert a reneszánsz kor „legnagyobb slágereként” mindenki ezt akarta énekelni.',
+    citationIds: ['wibberley-1996'],
+  },
+
+  'palestrina-missa-papae-marcelli': {
+    workId: 'palestrina-missa-papae-marcelli',
+    headline:
+      'Az 1567-es második misekönyv és a trienti zsinat „megmentette a polifóniát” legendájának forráskritikája',
+    autographAndPrimarySource:
+      'Giovanni Pierluigi da Palestrina hatszólamú Missa Papae Marcelli művének legkorábbi forrása a vatikáni Cappella Sistina egyik kézirata (CS 22, az 1560-as évek eleje), az első hiteles nyomtatott kiadás pedig Palestrina Missarum liber secundus (Második misekönyv, Róma, Valerio és Aloysio Dorico, 1567) című, II. Fülöp spanyol királynak ajánlott kötete.',
+    editionMilestones: [
+      {
+        yearOrEra: '1562 - 1565 körül',
+        label: 'A Cappella Sistina-kézirat és a bíborosi meghallgatás Rómában',
+        detail:
+          'A trienti zsinat (1545 - 1563) után Borromeo Szent Károly és Vitellozzo Vitelli bíborosok Rómában próbálták ki, hogy a többszólamú misék szövege érthető marad-e; Palestrina miséje mintaszerű tisztaságával nyűgözte le a testületet.',
+      },
+      {
+        yearOrEra: '1567',
+        label: 'Első nyomtatott kiadás: Missarum liber secundus (Róma)',
+        detail:
+          'A Dorico fivérek római nyomtatványa tette ismertté a művet az 1555-ben mindössze 22 napig uralkodó II. Marcell pápa emlékére adott címmel.',
+      },
+      {
+        yearOrEra: '19. - 21. század',
+        label: 'A „polifónia megmentője” mítosz forráskritikai árnyalása',
+        detail:
+          'A modern zsinattörténeti kutatások kimutatták, hogy a trienti zsinat valójában soha nem akarta teljesen betiltani a többszólamú zenét (csupán a világi dallamok és a szöveg-érthetetlenség ellen lépett fel); a drámai „megmentő” legenda csak a 17. században, Agostino Agazzari írása nyomán kerekedett ki.',
+      },
+    ],
+    interpretiveCrux:
+      'A forráskritika egyik leghíresebb korrekciója a trienti legenda helyretétele: Palestrina nem egy betiltástól „mentette meg” a többszólamúságot, hanem zseniális tökélyre fejlesztette a homofon akkordikus deklamáció (Credo, Gloria) és a lebegő hatszólamú imitatív polifónia (Kyrie, Agnus Dei) egyensúlyát. Az előadók a korabeli római hangmagasság (chiavette transzpozíció) és a pápai férfikar kontra modern vegyeskar kérdésében kínálnak eltérő megoldásokat.',
+    laymanTakeaway:
+      'A híres történet szerint Palestrina ezzel a misével mentette meg a többszólamú zenét a trienti zsinat betiltásától. A történészek ma már tudják, hogy a zsinat valójában nem akarta betiltani a kóruszenét, csak érthető szöveget kért, de Palestrina olyan tökéletesen teljesítette ezt a kérést, hogy a legenda évszázadokra ráragadt a műre!',
+    citationIds: ['pahl-2025'],
+  },
+
+  'bakfark-fantasia': {
+    workId: 'bakfark-fantasia',
+    headline:
+      'A lyoni (1553) és krakkói (1565) lanttabulatúrák, valamint az elégetett padovai kéziratok rejtélye',
+    autographAndPrimarySource:
+      'Bakfark Bálint 1576-ban, a padovai pestisjárvány idején halálát érezve személyesen égette el kiadatlan kéziratait, így műveit kizárólag két életében megjelent nyomtatott lantkönyve, valamint néhány korabeli német, lengyel és francia gyűjteményes kiadás őrizte meg: az Intavolatura (Lyon, Jacques Moderne, 1553) és a Harmoniarum musicarum in usum testudinis factarum, Tomus primus (Krakkó, Łazarz Andrysowic, 1565).',
+    editionMilestones: [
+      {
+        yearOrEra: '1553',
+        label: 'Lyoni első lantkönyv (Intavolatura Valentini Bacfarc)',
+        detail:
+          'Jacques Moderne lyoni nyomdájában, olasz típusú számozott lanttabulatúrával jelent meg Bakfark első gyűjteménye, benne három nagyszabású polifonikus fantáziával és vokális átiratokkal.',
+      },
+      {
+        yearOrEra: '1565',
+        label: 'Krakkói lantkönyv (Harmoniarum musicarum, Tomus primus)',
+        detail:
+          'II. Zsigmond Ágost lengyel királynak ajánlva, Bakfark itt írta alá nevét büszkén „Pannonius” (magyarországi) jelzővel; ez a kötet a 16. századi lengyel és közép-európai kottanyomtatás egyik legszebb emléke.',
+      },
+      {
+        yearOrEra: '1976 - 1982',
+        label: 'Homolya István és Benkő Dániel kritikai összkiadása (EMB)',
+        detail:
+          'Az Editio Musica Budapest kiadásában megjelent teljes Bakfark-összkiadás a korabeli tabulatúrákat modern kétsoros polifonikus partitúrába és játszható lant-átírásba is átültette.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel a reneszánsz lanttabulatúra nem hangmagasságokat, hanem az ujjak fogáshelyét (bundokat és húrokat) rögzíti, a kotta pontosan mutatja Bakfark elképesztő kéztechnikáját, ugyanakkor az előadónak magának kell hangszínnel és artikulációval kibontania az önállóan mozgó négy polifonikus szólamot, elkerülve a pusztán akkordikus pengetést.',
+    laymanTakeaway:
+      'Bakfark 1576-ban, a padovai pestis idején saját kezűleg elégette a fiókjában maradt kottáit, mert attól félt, senki sem tudná őket méltón eljátszani! Szerencsére két nyomtatott lantkönyve (Lyonból és Krakkóból) megmenekült, és magyar kutatók, élükön Benkő Dániellel, újra megtanították a világnak ezt a csodálatos zenét.',
+    citationIds: ['wieczorek-2023'],
+  },
+
+  'monteverdi-orfeo': {
+    workId: 'monteverdi-orfeo',
+    headline:
+      'Az 1607-es mantovai szövegkönyv két eltérő befejezése és az 1609-es velencei partitúra hangszerelési utasításai',
+    autographAndPrimarySource:
+      'Claudio Monteverdi autográf kézirata elveszett, ám a mű kivételesen gazdag első kiadásban maradt fenn: Alessandro Striggio librettóját az 1607-es mantovai ősbemutatóra kinyomtatták, Monteverdi teljes partitúráját pedig 1609-ben (majd változatlan utánnyomásban 1615-ben) Ricciardo Amadino adta ki Velencében.',
+    editionMilestones: [
+      {
+        yearOrEra: '1607. febr. 24.',
+        label: 'Mantovai ősbemutató és Striggio eredeti tragikus librettója',
+        detail:
+          'Az 1607-es nyomtatott szövegkönyv végén az opera még az ókori mítoszhoz hűen tragikusan zárul: a feldühödött bacchánsnők széttépik Orpheuszt.',
+      },
+      {
+        yearOrEra: '1609',
+        label: 'Velencei első partitúrakiadás (Ricciardo Amadino) az Apollón-fináléval',
+        detail:
+          'Az 1609-es teljes partitúrában már a megbékítő, mennybe emelkedő Apollón-befejezés szerepel, és Monteverdi rendkívüli részletességgel felsorolja a több mint negyven hangszerből álló zenekari apparátust (köztük a regált, a pozanokat és a kettős hárfát).',
+      },
+      {
+        yearOrEra: '1969 - 2011',
+        label: 'Nikolaus Harnoncourt, Rinaldo Alessandrini és a modern historikus urtext-korszak',
+        detail:
+          'A 20. század eleji túlzsúfolt nagyzenekari átiratok (Respighi, Orff, Malipiero) után a korhű barokk előadópraxis visszatért az 1609-es velencei partitúra pontos basso continuo-utasításaihoz és színházi drámaiságához.',
+      },
+    ],
+    interpretiveCrux:
+      'Az 1609-es partitúra két máig izgalmas forráskritikai kérdést hordoz: egyrészt a nyitó Toccata pontos hangmagasságát és a „sordino” (hangtompító) előírásának értelmezését (amely egy egész hanggal magasabbra, D-dúrba emelte a korabeli natúrtrombitákat), másrészt a basso continuo hangszerek (csembaló, teorba, chitarroni, faorgona, regál) drámai váltogatását a földi pásztorjelenetek és az Alvilág között.',
+    laymanTakeaway:
+      'Az 1607-es mantovai szövegkönyv végén Orpheuszt még széttépték a dühös bacchánsnők, de az 1609-es velencei kottában Monteverdi már egy felemelő, égi Apollón-befejezést írt! Ráadásul ez volt a zenetörténet első olyan kottája, ahol a zeneszerző pontosan előírta, melyik jelenetben milyen hangszerek szóljanak.',
+    citationIds: ['duerhammer-2011'],
+  },
+
+  'liszt-totentanz': {
+    workId: 'liszt-totentanz',
+    headline:
+      'Az 1849-es, 1853-as és 1859-es weimari változatok, valamint a De profundis vázlatok útja a végleges partitúráig',
+    autographAndPrimarySource:
+      'Liszt Ferenc közel két évtizeden át, több teljes átdolgozásban formálta a Totentanz (Haláltánc, S. 126) partitúráját. A korai 1849-es és 1853-as kéziratos változatokat a weimari Goethe- und Schiller-Archiv őrzi, az 1859-es végleges verziót pedig 1865-ben a lipcsei C. F. W. Siegel kiadó jelentette meg nyomtatásban.',
+    editionMilestones: [
+      {
+        yearOrEra: '1838 - 1849',
+        label: 'A pisai Camposanto-élmény és az első teljes weimari változat (1849)',
+        detail:
+          'Liszt 1838-ban Pisában látta a Halál diadala freskót (amelyet akkor Orcagnának, ma Buonamico Buffalmaccónak tulajdonítanak); első teljes, De profundis epizódot is tartalmazó partitúráját 1849-ben fejezte be Weimarban.',
+      },
+      {
+        yearOrEra: '1853 és 1859',
+        label: 'Második és harmadik, végleges weimari átdolgozás',
+        detail:
+          'Liszt elhagyta a lírai De profundis szakaszt, sokkal feszesebbre és démonibbra csiszolta a Dies irae variációs láncát, valamint átdolgozta a zenekari hangszerelést és a kísérteties fúga-variációt.',
+      },
+      {
+        yearOrEra: '1865 / 1919',
+        label: 'Első nyomtatott kiadás (Siegel) és Busoni kiadása az 1849-es ősverzióból',
+        detail:
+          'Hans von Bülow 1865. április 15-i hágai ősbemutatójával egy évben jelent meg a végleges partitúra; Ferruccio Busoni 1919-ben publikálta először a teljesen eltérő hangulatú 1849-es De profundis változatot.',
+      },
+    ],
+    interpretiveCrux:
+      'A Totentanz előadástörténetének különlegessége, hogy mind az 1849-es (De profundis-os), mind az 1859-es végleges változat, sőt Liszt saját szólózongora-átirata (S. 525) is fennmaradt. A végleges 1865-ös kiadáson belül is nagy különbség van a kíméletlenül perkusszív, démoni-modernista olvasatok (mint Kocsis Zoltán és Bertrand Chamayou) és a szélesebb, romantikus-szimfonikus hangvétel (mint Denis Matsuev) között.',
+    laymanTakeaway:
+      'Liszt több mint húsz évig érlelte a Haláltáncot az 1838-as pisai freskóélményétől az 1865-ös bemutatóig! Két korábbi, egészen más hangulatú verziót is megírt, mire megszületett a mai, villámcsapásszerűen feszes és démoni végleges változat.',
+    citationIds: ['brooks-2003', 'walker-1989'],
+  },
+
+  'orff-carmina-burana': {
+    workId: 'orff-carmina-burana',
+    headline:
+      'Schmeller 1847-es szövegkiadása és Orff 1936-os eredeti partitúrája: 20. századi zene, nem a középkori neumák átirata',
+    autographAndPrimarySource:
+      'Carl Orff 1935 - 1936 között Münchenben komponálta a Carmina Burana szcenikus kantátát, kizárólag Johann Andreas Schmeller 1847-es nyomtatott szövegkiadására (és Michel Hofmann jogász-klasszikafilológus válogatására) támaszkodva. A végleges partitúrát a mainzi B. Schott s Söhne (Schott Music) kiadó adta ki 1937-ben, közvetlenül a frankfurti ősbemutató évében.',
+    editionMilestones: [
+      {
+        yearOrEra: '1934 - 1936',
+        label: 'A szövegválogatás és a partitúra megkomponálása (München)',
+        detail:
+          'Orff egy antikváriumban bukkant rá Schmeller 1847-es Carmina Burana kötetére, amelynek címlapján Fortuna kereke állt; 24 verset válogatott össze latin, középfelnémet és ófrancia nyelven, teljesen új, 20. századi zenét írva hozzájuk.',
+      },
+      {
+        yearOrEra: '1937. jún. 8.',
+        label: 'Frankfurti ősbemutató és Schott-kiadás',
+        detail:
+          'Oskar Wälterlin rendezésében és Bertil Wetzelsberger vezényletével zajlott a premier; Orff ezután legendásan arra kérte kiadóját, a Schottot, hogy „mindent, amit korábban írtam, megsemmisíthetnek: a Carmina Buranával kezdődik az életművem”.',
+      },
+      {
+        yearOrEra: '1956',
+        label: 'Wilhelm Killmayer kamaraváltozata (két zongora és ütőhangszerek)',
+        detail:
+          'Orff jóváhagyásával készült el a kétzongorás-ütőhangszeres változat, míg a nagyzenekari 1937-es Schott-partitúra maradt a szimfonikus koncerttermek hiteles alapforrása.',
+      },
+    ],
+    interpretiveCrux:
+      'A legfontosabb forráskritikai tévhit, amelyet a Szalon a középkori Codex Buranus és Orff művének egymás mellé állításával tisztáz: Carl Orff egyáltalán nem használta fel a 13. századi kézirat neuma-dallamait! Zenéje 100 százalékban 20. századi, saját alkotás (Stravinsky Les Noces és az osztinátó-ritmika hatásával), amely csupán a középkori versek szövegét és szerencsekerék-keretét vette át.',
+    laymanTakeaway:
+      'Sokan hiszik azt, hogy az O Fortuna dallama valódi középkori ének, pedig ez egyáltalán nem igaz! Carl Orff 1936-ban csak a 700 éves verseket vette át egy kotta nélküli könyvből, a híres, elsöprő zenét viszont az első hangtól az utolsóig ő maga találta ki a 20. században.',
+    citationIds: ['kertz-welzel-2023', 'lehtonen-1996'],
+  },
 };
 
 export function getSourceCriticismForWork(

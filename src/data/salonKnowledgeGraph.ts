@@ -323,9 +323,10 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Mérvadó forrás- és műhelymonográfia Liszt weimari éveiről: dokumentálja az 1852-1853-as h-moll szonáta keletkezéstörténetét, autográf kéziratának javításait (beleértve a zárókóda átdolgozását) és a weimari tanítványi kör előadói hagyományát.',
     laymanSummary:
       'Lendületes, dokumentumokban gazdag életrajzi és zenetörténeti könyv Liszt weimari alkotóműhelyéről, ahol a h-moll szonáta megszületett és megújította a romantikus zongorazenét.',
-    relatedWorkIds: ['liszt-sonata-bminor'],
+    relatedWorkIds: ['liszt-sonata-bminor', 'liszt-totentanz'],
     relatedConceptIds: [
       'node-double-function-sonata',
+      'node-thematic-transformation',
       'node-liszt-academy-tradition',
       'node-fugue-architecture',
       'node-rubato-agogics',
@@ -1735,6 +1736,321 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     relatedWorkIds: ['rachmaninoff-op3-2'],
     relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
+  // Wave 33: 16 live-verified Open Access scholarly articles (Antiquity, Medieval, Renaissance, Totentanz, Carmina Burana)
+  {
+    id: 'rahn-2022',
+    author: 'Jay Rahn',
+    year: 2022,
+    title: 'Was Mesopotamian Tuning Diatonic? A Parsimonious Answer',
+    publisher:
+      'Music Theory Online, 28(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Jay Rahn (2022): Was Mesopotamian Tuning Diatonic? A Parsimonious Answer. Music Theory Online, 28(1) (Society for Music Theory, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti kutatás az ókori babilóniai és ugariti ékírásos húr- és hangköz-táblák (köztük a hurrita h.6 himnusz) hangolási rendszeréről, igazolva a hétfokú diatonikus kvint-kvart ciklus belső szimmetriáját.',
+    laymanSummary:
+      'Ez az ingyen olvasható tanulmány bebizonyítja, hogy már 3400 éve, az ókori Mezopotámiában is nagyon hasonló hétfokú skálára hangolták a lírákat, mint amilyet ma a zongora fehér billentyűin hallasz!',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedConceptIds: [
+      'node-cuneiform-diatonic-tuning',
+      'node-ancient-modal-notation',
+    ],
+  },
+  {
+    id: 'nikolsky-2016',
+    author: 'Aleksey Nikolsky',
+    year: 2016,
+    title:
+      'Evolution of Tonal Organization in Music Optimizes Neural Mechanisms in Symbolic Encoding of Perceptual Reality. Part-2: Ancient to Seventeenth Century',
+    publisher: 'Frontiers in Psychology, 7:211 (Open Access)',
+    city: 'Lausanne',
+    formattedCitation:
+      'Aleksey Nikolsky (2016): Evolution of Tonal Organization in Music Optimizes Neural Mechanisms in Symbolic Encoding of Perceptual Reality. Part-2: Ancient to Seventeenth Century. Frontiers in Psychology, 7:211 (Open Access).',
+    relevanceSummary:
+      'Átfogó, nyílt hozzáférésű történeti-kognitív zeneelméleti tanulmány a modális hangrendszerek és korai kottaírás fejlődéséről az ókori Mezopotámiától (hurrita himnusz) és a görög-római antikvitástól (Szeikilosz, Meszomédész) a középkori monofóniáig (Hildegárd, Cantigas).',
+    laymanSummary:
+      'Nagyszabású, szabadon olvasható kutatás arról, hogyan jutott el az emberi hallás és a kottaírás az ókori agyagtábláktól és görög kőoszlopoktól a középkori templomi és udvari dallamokig.',
+    relatedWorkIds: [
+      'hurrian-hymn-h6',
+      'greco-roman-seikilos-mesomedes',
+      'hildegard-o-ignis',
+      'alfonso-cantigas',
+    ],
+    relatedConceptIds: [
+      'node-cuneiform-diatonic-tuning',
+      'node-ancient-modal-notation',
+      'node-hildegard-visionary-monophony',
+    ],
+  },
+  {
+    id: 'bergua-cavero-2013',
+    author: 'Jorge Bergua Cavero és Diana Mathieson',
+    year: 2013,
+    title:
+      'Invention and Imitation: an overview of musical settings of Classical poetry and the rediscovery of Ancient music, from the Middle Ages to the Renaissance',
+    publisher: 'Anabases, 18 (OpenEdition Journals, Open Access)',
+    city: 'Toulouse',
+    formattedCitation:
+      'Jorge Bergua Cavero és Diana Mathieson (2013): Invention and Imitation: an overview of musical settings of Classical poetry and the rediscovery of Ancient music, from the Middle Ages to the Renaissance. Anabases, 18 (OpenEdition Journals, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű klasszika-filológiai és zenetörténeti tanulmány az antik görög-római zenei emlékek (Meszomédész himnuszai, Szeikilosz, antik hangszerek és metrika) fennmaradásáról és középkori-reneszánsz újrafelfedezéséről.',
+    laymanSummary:
+      'Ebből az online elérhető írásból megtudhatod, milyen kalandos utakon maradtak fenn Meszomédész és Szeikilosz antik dallamai, és hogyan hatottak később a középkori és reneszánsz zeneszerzőkre.',
+    relatedWorkIds: ['greco-roman-seikilos-mesomedes'],
+    relatedConceptIds: [
+      'node-ancient-modal-notation',
+      'node-roman-hydraulis-acoustics',
+    ],
+  },
+  {
+    id: 'campbell-2013',
+    author: 'Nathaniel M. Campbell',
+    year: 2013,
+    title:
+      'Imago expandit splendorem suum: Hildegard of Bingen\'s Visio-Theological Designs in the Rupertsberg Scivias Manuscript',
+    publisher:
+      'Eikón / Imago, 4 (Universidad Complutense de Madrid, Open Access)',
+    city: 'Madrid',
+    formattedCitation:
+      'Nathaniel M. Campbell (2013): Imago expandit splendorem suum: Hildegard of Bingen\'s Visio-Theological Designs in the Rupertsberg Scivias Manuscript. Eikón / Imago, 4 (Universidad Complutense de Madrid, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű médiavisztikai tanulmány Bingeni Szent Hildegárd látomásos teológiájáról, a rupertsbergi műhely kéziratos összművészetéről és a Symphonia szárnyaló egyszólamú szekvenciáinak (O ignis Spiritus Paracliti) szellemi hátteréről.',
+    laymanSummary:
+      'Szabadon olvasható betekintés Bingeni Szent Hildegárd lenyűgöző kolostori műhelyébe: megértheted belőle, hogyan kapcsolódnak össze látomásai, költészete és égbe szárnyaló dallamai.',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedConceptIds: ['node-hildegard-visionary-monophony'],
+  },
+  {
+    id: 'poirier-quinot-2025',
+    author: 'David Poirier-Quinot és Jean-Marc Lyzwa',
+    year: 2025,
+    title:
+      'Vaulted Harmonies: Archaeoacoustic Concert in Notre-Dame de Paris',
+    publisher: 'Acoustics, 7(4), 66 (MDPI, Open Access)',
+    city: 'Bázel',
+    formattedCitation:
+      'David Poirier-Quinot, Jean-Marc Lyzwa, Jérôme Mouscadet és Brian F. G. Katz (2025): Vaulted Harmonies: Archaeoacoustic Concert in Notre-Dame de Paris. Acoustics, 7(4), 66 (MDPI, Open Access).',
+    relevanceSummary:
+      'Friss, nyílt hozzáférésű archeoakusztikai tanulmány a párizsi Notre-Dame 12. századi építési fázisainak virtuális hangtér-rekonstrukciójáról, igazolva, hogyan formálta a kőboltozat utózengése Léonin és Pérotin négyszólamú organum-polifóniáját.',
+    laymanSummary:
+      'Izgalmas, modern akusztikai időutazás: francia kutatók számítógéppel újjáépítették a 12. századi párizsi Notre-Dame visszhangját, és megmutatták, miért pont ott született meg Pérotin négyszólamú zenéje.',
+    relatedWorkIds: ['perotin-viderunt-omnes'],
+    relatedConceptIds: [
+      'node-roman-hydraulis-acoustics',
+      'node-notre-dame-organum',
+    ],
+  },
+  {
+    id: 'nunes-le-page-2022',
+    author: 'Valérie Nunes-Le Page és Frédéric Billiet',
+    year: 2022,
+    title:
+      'The Past Has Ears at Notre-Dame: interactions between archaeoacoustics and musicology for new interpretation proposals for the polyphonies of Notre-Dame',
+    publisher:
+      'Musiktheorie - Zeitschrift für Musikwissenschaft / HAL (Open Access)',
+    city: 'Párizs',
+    formattedCitation:
+      'Valérie Nunes-Le Page és Frédéric Billiet (2022): The Past Has Ears at Notre-Dame: interactions between archaeoacoustics and musicology for new interpretation proposals for the polyphonies of Notre-Dame. Musiktheorie / HAL (Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi és archeoakusztikai tanulmány a Notre-Dame-iskola organum-repertoárjának (Pérotin) és a későbbi francia katedrális-polifóniának (Machaut) előadói térkezeléséről, tempójáról és intonációjáról.',
+    laymanSummary:
+      'Ebből az ingyen elérhető francia kutatásból megtudhatod, hogyan segít a régi templomok akusztikájának vizsgálata abban, hogy ma hitelesebben szólaltassuk meg Pérotin és Machaut középkori műveit.',
+    relatedWorkIds: ['perotin-viderunt-omnes', 'machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-notre-dame-organum', 'node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'brea-lopez-2004',
+    author: 'Mercedes Brea López',
+    year: 2004,
+    title: 'Tradiciones que confluyen en las Cantigas de Santa Maria',
+    publisher:
+      'Alcanate: Revista de estudios Alfonsíes, 4 (Universidad de Sevilla idUS, Open Access)',
+    city: 'Sevilla',
+    formattedCitation:
+      'Mercedes Brea López (2004): Tradiciones que confluyen en las Cantigas de Santa Maria. Alcanate: Revista de estudios Alfonsíes, 4 (Universidad de Sevilla idUS, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű tanulmány X. Alfonz kasztíliai udvarának többkultúrájú (keresztény, mór, szefárd) költői-zenei szintéziséről, a virelai-zajal refrénformáról és a középkori világi-paraliturgikus líra (Cantigas, Codex Buranus) európai kapcsolatairól.',
+    laymanSummary:
+      'Szabadon hozzáférhető tanulmány arról, hogyan találkozott a középkori Spanyolországban a trubadúrok, az arab zenészek és a vándordiákok zenei világa X. Alfonz király csodás dalaiban.',
+    relatedWorkIds: ['alfonso-cantigas', 'carmina-burana-medieval'],
+    relatedConceptIds: [
+      'node-medieval-secular-cantigas',
+      'node-goliard-carmina-burana',
+    ],
+  },
+  {
+    id: 'linklater-2000',
+    author: 'Christina Linklater',
+    year: 2000,
+    title:
+      'Guillaume de Machaut\'s Messe de Nostre Dame in the context of fourteenth-century polyphonic music for the Mass Ordinary',
+    publisher: 'University of Ottawa / uO Research (Open Access)',
+    city: 'Ottawa',
+    formattedCitation:
+      'Christina Linklater (2000): Guillaume de Machaut\'s Messe de Nostre Dame in the context of fourteenth-century polyphonic music for the Mass Ordinary. University of Ottawa / uO Research (Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi forrástanulmány Machaut Messe de Nostre Dame miséjének egységes ciklikus felépítéséről, izoritmikus talea- és color-szerkesztéséről, valamint a 14. századi Ars nova miseordinárium-hagyományáról.',
+    laymanSummary:
+      'Világos, nyílt hozzáférésű elemzés arról, miért volt korszakalkotó újítás, hogy Machaut a 14. században egyetlen egységes négyszólamú remekműbe foglalta a teljes mise tételeit.',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedConceptIds: ['node-ars-nova-isorhythm'],
+  },
+  {
+    id: 'lehtonen-1996',
+    author: 'Tuomas M. S. Lehtonen',
+    year: 1996,
+    title:
+      'Golias, satiiri ja sydänkeskiajan murros: Carmina Burana kulttuurihistoriallisena lähteenä',
+    publisher: 'Historiallinen Aikakauskirja, 94 (Open Access / DOI)',
+    city: 'Helsinki',
+    formattedCitation:
+      'Tuomas M. S. Lehtonen (1996): Golias, satiiri ja sydänkeskiajan murros: Carmina Burana kulttuurihistoriallisena lähteenä. Historiallinen Aikakauskirja, 94 (Open Access).',
+    relevanceSummary:
+      'Történeti-irodalomtudományi elemzés a 13. századi Codex Buranus (Carmina Burana) goliard szatírájáról, Fortuna kerekének szimbolikájáról és a középkori vágánsversek modern kulturális utóéletéről (Carl Orff).',
+    laymanSummary:
+      'Ebből a kutatásból megismerheted, kik voltak valójában a 13. század szellemes, lázadó vándordiákjai, akiknek a szerencse kerekéről írt verseiből Carl Orff híres műve is kinőtt.',
+    relatedWorkIds: ['carmina-burana-medieval', 'orff-carmina-burana'],
+    relatedConceptIds: [
+      'node-goliard-carmina-burana',
+      'node-orff-elemental-ostinato',
+    ],
+  },
+  {
+    id: 'greenia-sanchez-2021',
+    author: 'George D. Greenia és Xosé Manuel Sánchez Sánchez',
+    year: 2021,
+    title:
+      'The Rattle of Time and Travel: The Acoustics of Medieval Pilgrimage',
+    publisher: 'Ad limina, 12 (Open Access / DOI)',
+    city: 'Santiago de Compostela',
+    formattedCitation:
+      'George D. Greenia és Xosé Manuel Sánchez Sánchez (2021): The Rattle of Time and Travel: The Acoustics of Medieval Pilgrimage. Ad limina, 12 (Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű kulturális akusztikai tanulmány a középkori zarándoklatok hangtájáról, a zarándokkórusokról, a kolostori éjszakai virrasztások körtáncairól (Llibre Vermell de Montserrat) és a közösségi ritmus szerepéről.',
+    laymanSummary:
+      'Izgalmas, ingyen olvasható utazás a középkori zarándokutak hangvilágába: megmutatja, hogyan hangzottak a harangok, a vándordalok és a montserrati kolostor éjszakai körtáncai.',
+    relatedWorkIds: ['danse-macabre-medieval'],
+    relatedConceptIds: [
+      'node-medieval-secular-cantigas',
+      'node-danse-macabre-dies-irae',
+    ],
+  },
+  {
+    id: 'wibberley-1996',
+    author: 'Roger Wibberley',
+    year: 1996,
+    title: 'Josquin\'s Ave Maria: Musica Ficta versus Mode',
+    publisher:
+      'Music Theory Online, 2(5) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Roger Wibberley (1996): Josquin\'s Ave Maria: Musica Ficta versus Mode. Music Theory Online, 2(5) (Society for Music Theory, Open Access).',
+    relevanceSummary:
+      'Klasszikus, nyílt hozzáférésű zeneelméleti elemzés Josquin des Prez Ave Maria ... virgo serena motettájának imitatív szerkezetéről, a reneszánsz modális rendszerről és a musica ficta módosítások gyakorlatáról Josquintől Palestrináig, Bakfarkig és Monteverdiig.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, milyen rejtett szabályok és finom hangmagasság-igazítások (musica ficta) adják Josquin, Palestrina és Bakfark reneszánsz zenéjének különleges, tiszta ragyogását.',
+    relatedWorkIds: [
+      'josquin-ave-maria',
+      'palestrina-missa-papae-marcelli',
+      'bakfark-fantasia',
+      'monteverdi-orfeo',
+    ],
+    relatedConceptIds: [
+      'node-renaissance-imitative-polyphony',
+      'node-renaissance-lute-polyphony',
+      'node-seconda-pratica-early-opera',
+    ],
+  },
+  {
+    id: 'pahl-2025',
+    author: 'Abigail Pahl',
+    year: 2025,
+    title:
+      'After Death He Did Not Die: An Examination of Palestrina\'s Continuing Legacy',
+    publisher: 'Musical Offerings, 16(1) (Cedarville University, Open Access)',
+    city: 'Cedarville, OH',
+    formattedCitation:
+      'Abigail Pahl (2025): After Death He Did Not Die: An Examination of Palestrina\'s Continuing Legacy. Musical Offerings, 16(1) (Cedarville University, Open Access).',
+    relevanceSummary:
+      'Friss, nyílt hozzáférésű zenetudományi tanulmány Palestrina Missa Papae Marcelli miséjéről, a trienti zsinat körüli szövegérthetőségi reformról, Josquin örökségéről és a palestrinai ellenpont évszázados továbbéléséről.',
+    laymanSummary:
+      'Ebből az új, nyílt hozzáférésű cikkből megértheted, miért tartja a zenetörténet Palestrina miséjét a reneszánsz kóruspolifónia „megmentőjének”, és hogyan tanultak belőle a későbbi nagy mesterek.',
+    relatedWorkIds: ['palestrina-missa-papae-marcelli', 'josquin-ave-maria'],
+    relatedConceptIds: ['node-renaissance-imitative-polyphony'],
+  },
+  {
+    id: 'wieczorek-2023',
+    author: 'Ryszard J. Wieczorek',
+    year: 2023,
+    title:
+      'Music and Patronage in Light of Letters of Dedication: Wacław of Szamotuły, Valentin Bakfark and King Sigismund II Augustus',
+    publisher: 'Muzyka, 68(1) (IS PAN, Open Access)',
+    city: 'Varsó',
+    formattedCitation:
+      'Ryszard J. Wieczorek (2023): Music and Patronage in Light of Letters of Dedication: Wacław of Szamotuły, Valentin Bakfark and King Sigismund II Augustus. Muzyka, 68(1) (IS PAN, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű közép-európai reneszánsz zenetörténeti tanulmány Bakfark Bálint krakkói királyi udvari működéséről, 1565-ös krakkói lantkönyvének ajánlásairól és szigorú négyszólamú imitatív fantáziaművészetéről.',
+    laymanSummary:
+      'Friss, ingyen olvasható kutatás a mi Bakfark Bálintunk európai sikertörténetéről: kiderül belőle, hogyan vált a magyar lantmester a lengyel királyi udvar ünnepelt csillagává.',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedConceptIds: ['node-renaissance-lute-polyphony'],
+  },
+  {
+    id: 'duerhammer-2011',
+    author: 'Kristen Duerhammer',
+    year: 2011,
+    title:
+      'Cartesian Mind-Body Separation in the Characters of Monteverdi\'s Orfeo',
+    publisher:
+      'Nota Bene: Canadian Undergraduate Journal of Musicology, 3(1) (Western University, Open Access)',
+    city: 'London, ON',
+    formattedCitation:
+      'Kristen Duerhammer (2011): Cartesian Mind-Body Separation in the Characters of Monteverdi\'s Orfeo. Nota Bene: Canadian Undergraduate Journal of Musicology, 3(1) (Western University, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi elemzés Claudio Monteverdi 1607-es L\'Orfeo operájának szereplő-dramaturgiájáról, a seconda pratica érzelemkifejező disszonanciáiról és a korai zenedráma retorikai eszközeiről.',
+    laymanSummary:
+      'Szabadon olvasható tanulmány arról, hogyan formálta meg Monteverdi 1607-ben az első igazán élő, hús-vér operaszereplőket, akiknek minden lelki rezdülését közvetlenül hallod a zenében.',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedConceptIds: ['node-seconda-pratica-early-opera'],
+  },
+  {
+    id: 'brooks-2003',
+    author: 'Erin Brooks',
+    year: 2003,
+    title:
+      'The Dies Irae ("Day of Wrath") and Totentanz ("Dance of Death"): Medieval Themes Revisited in 19th Century Music and Culture',
+    publisher:
+      'Inquiry: The University of Arkansas Undergraduate Research Journal, 4(1) (ScholarWorks@UARK, Open Access)',
+    city: 'Fayetteville, AR',
+    formattedCitation:
+      'Erin Brooks (2003): The Dies Irae ("Day of Wrath") and Totentanz ("Dance of Death"): Medieval Themes Revisited in 19th Century Music and Culture. Inquiry, 4(1) (ScholarWorks@UARK, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű kultúr- és zenetörténeti tanulmány a középkori Danse Macabre hagyomány (Llibre Vermell, Holbein) és a gregorián Dies irae szekvencia 19. századi romantikus újjászületéséről, különös tekintettel Liszt Ferenc Totentanzára (S. 126).',
+    laymanSummary:
+      'Élvezetes, online elérhető áttekintés arról, hogyan vált a középkori haláltánc és a sötét Dies irae gyászdallam Liszt Ferenc egyik legvadabb, leglátványosabb zongoraversenyévé.',
+    relatedWorkIds: ['danse-macabre-medieval', 'liszt-totentanz'],
+    relatedConceptIds: [
+      'node-danse-macabre-dies-irae',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'kertz-welzel-2023',
+    author: 'Alexandra Kertz-Welzel',
+    year: 2023,
+    title: 'Dancing with devils: Carl Orff and National Socialism revisited',
+    publisher: 'Nordic Research in Music Education, 4 (Open Access / DOI)',
+    city: 'Oslo',
+    formattedCitation:
+      'Alexandra Kertz-Welzel (2023): Dancing with devils: Carl Orff and National Socialism revisited. Nordic Research in Music Education, 4 (Open Access).',
+    relevanceSummary:
+      'Korszerű, nyílt hozzáférésű forráskritikai tanulmány Carl Orff 1930-as évekbeli működéséről, a Carmina Burana (1936 - 1937) elementáris ritmikai-szcenikus hatásáról és a mű történelmi kontextusának árnyalt, szakmai megítéléséről.',
+    laymanSummary:
+      'Őszinte, kiegyensúlyozott modern kutatás Carl Orffról és a Carmina Burana keletkezésének nehéz történelmi koráról, amely segít árnyaltan, tények alapján érteni a művet és alkotóját.',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedConceptIds: ['node-orff-elemental-ostinato'],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -1965,6 +2281,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'ravel-bolero',
       'prokofiev-romeo-juliet',
       'strauss-zarathustra',
+      'orff-carmina-burana',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -1980,6 +2297,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'sacre-p2-sacrificial',
       'pictures-prom1',
       'pictures-kiev',
+      'orff-1-fortuna',
     ],
     citationIds: [
       'harnoncourt-1989',
@@ -2161,6 +2479,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bach-bwv243',
       'bach-bwv140',
       'strauss-zarathustra',
+      'perotin-viderunt-omnes',
+      'josquin-ave-maria',
+      'palestrina-missa-papae-marcelli',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2177,6 +2498,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv243-7',
       'bwv243-11',
       'bwv140-1',
+      'perotin-viderunt-full',
+      'josquin-ave-maria-full',
+      'palestrina-1-kyrie',
     ],
     citationIds: [
       'williams-2003',
@@ -2284,6 +2608,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'wagner-tristan',
       'strauss-zarathustra',
       'rachmaninoff-op3-2',
+      'monteverdi-orfeo',
+      'liszt-totentanz',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2295,6 +2621,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'sacre-p1-intro',
       'sacre-p2-intro',
       'mozart-ave-verum-full',
+      'monteverdi-orfeo-full',
+      'liszt-totentanz-full',
     ],
     citationIds: [
       'williams-2003',
@@ -3139,6 +3467,244 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     relatedSectionIds: ['rach-op3-2-full'],
     citationIds: ['johnston-2014'],
   },
+  // Wave 33: 13 new concepts (+ node-thematic-transformation for liszt-totentanz symmetry)
+  {
+    id: 'node-cuneiform-diatonic-tuning',
+    pillarId: 'harmony-tonality',
+    title: 'Ékírásos diatonikus hangolás és babilóniai húrrendszer (Kr. e. 1400)',
+    summary:
+      'Hogyan rögzítette az ugariti hurrita h.6 agyagtábla babilóniai hangköznevekkel és kvint-kvart ciklussal az emberiség legkorábbi ismert hétfokú diatonikus hangolását.',
+    deepExplanation:
+      'Az ugariti palotában feltárt h.6 agyagtábla (Kr. e. 1400 körül) két részből áll: a felső sávban a hurrita nyelvű himnuszszöveg (Nikkal holdistennőhöz), az alsó sávban pedig akkád (babilóniai) hangköznevek és számjegyek szerepelnek, amelyek a kilenchúros líra (sammû) húrpárjaira utalnak. Jay Rahn (2022) belső szimmetria-elemzéssel igazolta, hogy a mezopotámiai elméleti táblák hétféle hangolási eljárása (a húrfeszítés szisztematikus korrigálása a „tiszta” zakû hangközökig) valóságos hétfokú diatonikus rendszert alkot, több mint ezer évvel megelőzve az ókori görög Püthagorasz-féle elméletet (Aleksey Nikolsky, 2016).',
+    laymanExplanation:
+      'Amikor a hurrita himnuszt hallgatod, döbbenetes dologra jössz rá: már 3400 éve is ugyanarra a hét tiszta hangból álló skálára hangolták a régi közel-keleti lírákat, amelyre ma a legtöbb európai dallam épül!',
+    relatedWorkIds: ['hurrian-hymn-h6'],
+    relatedSectionIds: ['hurrian-h6-full'],
+    citationIds: ['rahn-2022', 'nikolsky-2016'],
+  },
+  {
+    id: 'node-ancient-modal-notation',
+    pillarId: 'harmony-tonality',
+    title: 'Ókori és korai középkori modális kottaírás (betűkottától a neumákig)',
+    summary:
+      'A hangmagasság és ritmus rögzítésének útja a babilóniai hangköz-utasításoktól a görög-római vokális betűkottán át a középkori egyházi móduszokig és menzurális kottáig.',
+    deepExplanation:
+      'A nyugati zene írásbelisége három nagy kísérleten át jutott el a mai ötvonalas kottáig (Aleksey Nikolsky, 2016). Az ókori Közel-Keleten (hurrita h.6) még húr- és hangköznevekkel rögzítették az utasításokat (Jay Rahn, 2022). A görög-római antikvitás (Szeikilosz sírverse, Meszomédész himnuszai) már pontos ábécés magasság- és ritmusjeleket írt a szövegsorok fölé (Jorge Bergua Cavero és Diana Mathieson, 2013). A középkor elején a vonal nélküli neumák a dallam irányát jelezték, majd Guido vonalrendszere (Hildegárd) és a 13. századi menzurális kotta (Cantigas de Santa Maria) tette végleg pontossá a modális dallamok és táncritmusok lejegyzését.',
+    laymanExplanation:
+      'A kottaírás nem egyetlen nap alatt született meg: először agyagtáblára írt húrszámok, aztán görög betűk fölé tett ritmusjelek, majd hullámzó középkori jelecskék (neumák) segítették az énekeseket, mire kialakult a mai kotta!',
+    relatedWorkIds: [
+      'hurrian-hymn-h6',
+      'greco-roman-seikilos-mesomedes',
+      'hildegard-o-ignis',
+      'alfonso-cantigas',
+    ],
+    relatedSectionIds: [
+      'hurrian-h6-full',
+      'greco-roman-full',
+      'hildegard-o-ignis-full',
+      'alfonso-cantigas-full',
+    ],
+    citationIds: ['nikolsky-2016', 'bergua-cavero-2013', 'rahn-2022'],
+  },
+  {
+    id: 'node-roman-hydraulis-acoustics',
+    pillarId: 'performance-practice',
+    title: 'Római víziorgona (hydraulis), kithara és antik-gótikus térakusztika',
+    summary:
+      'Az aquincumi római víziorgonától a párizsi Notre-Dame 12. századi boltozataiig: hogyan formálja a hangszerfizika és az épített tér a zenét.',
+    deepExplanation:
+      'A görög-római császárkorban a líra és a kithara mellett a víznyomással stabilizált sípos orgona (hydraulis) jelentette a hangzástechnika csúcsát (Jorge Bergua Cavero és Diana Mathieson, 2013). Magyarország páratlan régészeti büszkesége a Kr. u. 228-as aquincumi víziorgona, amely bizonyítja a római zenei gyakorlat elterjedtségét a Duna mentén is. Az épített tér és a kitartott síphang vagy énekes tenor-orgonapont közös akusztikai logikája ezer évvel később a gótikus Notre-Dame de Paris szentélyében éledt újjá, ahol az archeoakusztikai szimulációk szerint a több másodperces utózengés közvetlenül meghatározta Pérotin négyszólamú organumának harmóniai tisztaságát (David Poirier-Quinot és Jean-Marc Lyzwa, 2025).',
+    laymanExplanation:
+      'Már az ókori Rómában és Óbudán (Aquincumban) is zengett igazi sípos víziorgona, ezer évvel később pedig a párizsi Notre-Dame hatalmas kőboltozata vált élő hangszerré Pérotin énekesei fölött!',
+    relatedWorkIds: [
+      'greco-roman-seikilos-mesomedes',
+      'perotin-viderunt-omnes',
+    ],
+    relatedSectionIds: ['greco-roman-full', 'perotin-viderunt-full'],
+    citationIds: ['bergua-cavero-2013', 'poirier-quinot-2025'],
+  },
+  {
+    id: 'node-hildegard-visionary-monophony',
+    pillarId: 'performance-practice',
+    title: 'Látnoki középkori monofónia és tág dallamívek (Szent Hildegárd)',
+    summary:
+      'Hogyan bontotta ki Bingeni Szent Hildegárd az egyszólamú liturgikus szekvenciát több mint két oktávot átívelő, melizmatikus szárnyalássá.',
+    deepExplanation:
+      'Míg a hagyományos gregorián ének általában egy oktávon belül, kis lépésekkel mozog, Bingeni Szent Hildegárd 12. századi Symphonia-énekei (köztük az O ignis Spiritus Paracliti) merész kvint- és oktávugrásokkal, tág, gyakran két oktávot is meghaladó hangterjedelemmel és gazdag melizmákkal fejezik ki látomásos teológiáját (Nathaniel M. Campbell, 2013). Az egyetlen szólam belső feszültségét a modális alaphang (finalis) és a kvint-pillér (repercussa) közötti folyamatos elrugaszkodás és hazatérés teremti meg (Aleksey Nikolsky, 2016).',
+    laymanExplanation:
+      'Bár csak egyetlen dallam szól kíséret nélkül, Hildegárd éneke mégsem unalmas: hirtelen, bátor ugrásokkal szárnyal fel a magasba, majd békésen ereszkedik vissza az alaphangra, mintha maga a lélegzet válna zenévé.',
+    relatedWorkIds: ['hildegard-o-ignis'],
+    relatedSectionIds: ['hildegard-o-ignis-full'],
+    citationIds: ['campbell-2013', 'nikolsky-2016'],
+  },
+  {
+    id: 'node-notre-dame-organum',
+    pillarId: 'form-architecture',
+    title: 'Notre-Dame organum, ritmikus móduszok és a katedrális-polifónia',
+    summary:
+      'Kitartott gregorián tenor-pillérek és hármas lüktetésű ritmikus móduszok találkozása Pérotin négyszólamú organumában és későbbi katedrális-utóélete.',
+    deepExplanation:
+      'A 12. század végi Párizsban a Notre-Dame-iskola (Léonin és Pérotin) megteremtette a nyugati zene első monumentális többszólamúságát. Pérotin Viderunt omnes (organum quadruplum) művében az eredeti gregorián dallam hangjait hatalmas, percekig kitartott orgonapontokká (tenor) nyújtja szét, míg a három felső szólam (duplum, triplum, quadruplum) hat szabályos, hármas lüktetésű ritmikus móduszban, tiszta kvart-kvint-oktáv pillérekkel fonódik egymásba. A 2022 - 2025-ös archeoakusztikai kutatások (Valérie Nunes-Le Page és Frédéric Billiet, 2022; David Poirier-Quinot és Jean-Marc Lyzwa, 2025) igazolták, hogy ez a szerkesztés tökéletesen alkalmazkodott a katedrális szentélyének akusztikájához, és közvetlenül készítette elő Guillaume de Machaut 14. századi katedrális-miséjét.',
+    laymanExplanation:
+      'Képzelj el egy óriási, mozdulatlan mély énekhangot alul, mint a katedrális kőoszlopát, miközben fölötte három fürge szólam örömteli, hármas lüktetésű táncot jár egymást keresztezve!',
+    relatedWorkIds: ['perotin-viderunt-omnes', 'machaut-messe-nostre-dame'],
+    relatedSectionIds: ['perotin-viderunt-full', 'machaut-1-kyrie'],
+    citationIds: ['poirier-quinot-2025', 'nunes-le-page-2022'],
+  },
+  {
+    id: 'node-medieval-secular-cantigas',
+    pillarId: 'historical-context',
+    title: 'Középkori világi és zarándokzene: Cantigas, trubadúrok és virelai',
+    summary:
+      'Refrénes udvari énekek, ibériai convivencia és zarándok-körtáncok a Cantigas de Santa Maria, a Codex Buranus és a Llibre Vermell világában.',
+    deepExplanation:
+      'A középkor zenéje korántsem csak szigorú kolostori énekből állt: az udvarokban, egyetemeken és zarándokutakon pezsgő hangszeres-vokális kultúra virágzott. X. Alfonz kasztíliai udvarában keresztény, mór és szefárd zenészek közösen hozták létre a Cantigas de Santa Maria refrénes (estribillo - mudanza - vuelta, virelai/zajal) formavilágát (Mercedes Brea López, 2004). Ugyanez a közösségi refrénes és körtáncos (ball rodó) ritmika köti össze a bajor Codex Buranus vágánsdalait a katalóniai Montserrat zarándokainak éjszakai énekeivel és hangtájával (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021).',
+    laymanExplanation:
+      'A középkorban nemcsak imádkoztak, hanem önfeledten énekeltek és körtáncot jártak is! Ezekben a dalokban mindig van egy könnyen megjegyezhető refrén, amelyet együtt énekelt a királyi udvar vagy a zarándokok tömege.',
+    relatedWorkIds: [
+      'alfonso-cantigas',
+      'carmina-burana-medieval',
+      'danse-macabre-medieval',
+    ],
+    relatedSectionIds: [
+      'alfonso-cantigas-full',
+      'carmina-med-full',
+      'danse-med-full',
+    ],
+    citationIds: ['brea-lopez-2004', 'greenia-sanchez-2021'],
+  },
+  {
+    id: 'node-ars-nova-isorhythm',
+    pillarId: 'form-architecture',
+    title: 'Ars nova, izoritmika (talea és color) és az egységes miseciklus',
+    summary:
+      'Hogyan fogta össze Guillaume de Machaut a 14. században külön ismétlődő ritmus- és dallammintákkal a zenetörténet első egységes polifonikus miséjét.',
+    deepExplanation:
+      'A 14. századi francia Ars nova forradalma a menzurális kottaírás tökéletesítésével lehetővé tette a páros és páratlan ritmusosztások szabad kombinálását. Guillaume de Machaut Messe de Nostre Dame című remekművében az izoritmika elvét alkalmazta: a tenor szólam külön ismétlődő ritmusképletre (talea) és eltérő hosszúságú dallamívre (color) épül, így a két minta fáziseltolódva, újra és újra friss kombinációban találkozik (Christina Linklater, 2000). A hocket-szólamjáték, a dupla vezetőhangos zárlat és a reimsi katedrális akusztikai tere egységes építészeti egésszé forrasztja a teljes miseordináriumot (Valérie Nunes-Le Page és Frédéric Billiet, 2022).',
+    laymanExplanation:
+      'Az izoritmika olyan, mint két különböző méretű, egymásba kapcsolódó fogaskerék: az egyik a dallam hangjait, a másik a ritmust ismétli, ezért minden újabb körben más-más ponton találkoznak össze, mint egy középkori kaleidoszkóp!',
+    relatedWorkIds: ['machaut-messe-nostre-dame'],
+    relatedSectionIds: [
+      'machaut-1-kyrie',
+      'machaut-4-sanctus',
+      'machaut-6-ite',
+    ],
+    citationIds: ['linklater-2000', 'nunes-le-page-2022'],
+  },
+  {
+    id: 'node-goliard-carmina-burana',
+    pillarId: 'historical-context',
+    title: 'Vágánsköltészet (Goliardok), Fortuna kereke és a Carmina Burana',
+    summary:
+      'A 13. századi Benediktbeuern-kódex lázadó egyetemi diákverseitől a kocsmai szatírán át Carl Orff 1936-os világhírű kantátájáig.',
+    deepExplanation:
+      'A bajorországi Benediktbeuern kolostorából 1803-ban előkerült Codex Buranus (1230 körül) a középkori vándordiákok és klerikusok (goliardok) legfontosabb költői antológiája (Tuomas M. S. Lehtonen, 1996). Latin és középfelnémet verseikben a szeszélyes sorskerék (Fortuna), a tavaszi szerelem és a csípős társadalom- és egyházszatíra fonódik össze a korabeli európai világi dallamkincs (Mercedes Brea López, 2004) hagyományával. Míg a régizenei együttesek a kódex vonal nélküli neumáiból és rokon kéziratokból rekonstruálják az eredeti 13. századi énekeket, Carl Orff 1936-ban vadonatúj, elemi ritmikájú 20. századi szcenikus kantátát komponált a versekre.',
+    laymanExplanation:
+      'Ugyanazokat a hétszáz éves vándordiák-verseket hallgathatod meg a Szalonban két egészen más világban: először eredeti középkori dobokkal és trubadúrhangszerekkel, majd Carl Orff elsöprő erejű nagyzenekarával és óriási kórusával!',
+    relatedWorkIds: ['carmina-burana-medieval', 'orff-carmina-burana'],
+    relatedSectionIds: [
+      'carmina-med-full',
+      'orff-1-fortuna',
+      'orff-4-in-taberna',
+    ],
+    citationIds: ['lehtonen-1996', 'brea-lopez-2004'],
+  },
+  {
+    id: 'node-danse-macabre-dies-irae',
+    pillarId: 'historical-context',
+    title: 'Danse Macabre (Haláltánc) és a Dies irae hétszáz éves útja',
+    summary:
+      'A montserrati zarándokok 1399-es haláltáncától (Ad mortem festinamus) és a 13. századi Dies irae szekvenciától Liszt Ferenc démoni Totentanzáig.',
+    deepExplanation:
+      'A 14. századi pestisjárványok nyomán kibontakozó Danse Macabre (Haláltánc) műfajának legkorábbi kottázott emléke az 1399-es montserrati Llibre Vermell „Ad mortem festinamus” virelai-je, amely közösségi zarándok-körtáncként dolgozta fel a mulandóságot (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021). A 19. században ez a középkori ikonográfia (a pisai Camposanto freskója és Hans Holbein metszetei) a 13. századi gregorián „Dies irae” (A harag napja) gyászszekvenciával egyesülve született újjá a romantikus koncertpódiumon, legmerészebben Liszt Ferenc 1849-es Totentanzában (Erin Brooks, 2003).',
+    laymanExplanation:
+      'Mi köti össze a középkori zarándokok körtáncát, a híres „Dies irae” vészjósló dallamát és Liszt Ferenc villámló Haláltáncát? Az a mélyen emberi gondolat, hogy a halál előtt mindenki egyenlő, a zene pedig képes szembeszállni a félelemmel!',
+    relatedWorkIds: ['danse-macabre-medieval', 'liszt-totentanz'],
+    relatedSectionIds: ['danse-med-full', 'liszt-totentanz-full'],
+    citationIds: ['brooks-2003', 'greenia-sanchez-2021'],
+  },
+  {
+    id: 'node-renaissance-imitative-polyphony',
+    pillarId: 'form-architecture',
+    title: 'Reneszánsz átható imitáció, musica ficta és a Palestrina-stílus',
+    summary:
+      'Egyenrangú szólamok párbeszéde Josquin des Prez motettájától Palestrina hatszólamú miséjéig és Bakfark hangszeres lantpolifóniájáig.',
+    deepExplanation:
+      'A reneszánsz polifónia legnagyobb vívmánya az átható imitáció (pervasive imitation), amelyben minden egyes szövegsor új dallammotívummal jelenik meg, és valamennyi szólam egyenrangúan veszi át azt. Josquin des Prez Ave Maria ... virgo serena motettájában a szólam-párok párbeszédét és a kifinomult musica ficta zárlatokat (Roger Wibberley, 1996) vitte tökélyre. Giovanni Pierluigi da Palestrina a Missa Papae Marcelli hatszólamú szövetében a disszonanciák szigorú előkészítésével és kristálytiszta szövegdeklarációval megteremtette a stilus antiquus örök mintáját (Abigail Pahl, 2025), amelynek hangszeres tükörképe Bakfark Bálint négyszólamú lantfantáziája.',
+    laymanExplanation:
+      'A reneszánsz többszólamúságban nincs „főszereplő” és „egyszerű kíséret”: minden énekes (vagy Bakfarknál a lant négy szólama) ugyanazt a nemes dallamot adja tovább egymásnak kristálytiszta harmóniában!',
+    relatedWorkIds: [
+      'josquin-ave-maria',
+      'palestrina-missa-papae-marcelli',
+      'bakfark-fantasia',
+    ],
+    relatedSectionIds: [
+      'josquin-ave-maria-full',
+      'palestrina-1-kyrie',
+      'bakfark-fantasia9-full',
+    ],
+    citationIds: ['wibberley-1996', 'pahl-2025'],
+  },
+  {
+    id: 'node-renaissance-lute-polyphony',
+    pillarId: 'performance-practice',
+    title: 'Reneszánsz lant-tabulatúra és négyszólamú hangszeres fantázia (Bakfark)',
+    summary:
+      'Hogyan ültette át Bakfark Bálint a németalföldi vokális motetta szigorú négyszólamú polifóniáját egyetlen reneszánsz lantra.',
+    deepExplanation:
+      'A 16. századi lantirodalomban a pengetős hangszer gyors lecsengése miatt legtöbbször szabad, laza „látszatpolifóniával” (Freistimmigkeit) éltek. Az erdélyi magyar Bakfark Bálint azonban az 1553-as lyoni és az 1565-ös krakkói lantkönyvében a királyi udvarok csodálatát kiváltva valódi, teljes értékű négyszólamú imitatív polifóniát (ricercare-fantáziát) írt egyetlen hatkórusos lantra, francia tabulatúrában lejegyezve, kifinomult musica ficta zárlatokkal és virtuóz díszítő futamokkal (Ryszard J. Wieczorek, 2023; Roger Wibberley, 1996).',
+    laymanExplanation:
+      'Próbáld elképzelni, milyen nehéz négy különálló kórus-szólamot egyszerre elpengetni egyetlen lanton! Bakfark Bálint pontosan ezzel a varázslattal hódította meg a 16. századi Európa legnagyobb királyi udvarait.',
+    relatedWorkIds: ['bakfark-fantasia'],
+    relatedSectionIds: ['bakfark-fantasia9-full'],
+    citationIds: ['wieczorek-2023', 'wibberley-1996'],
+  },
+  {
+    id: 'node-seconda-pratica-early-opera',
+    pillarId: 'harmony-tonality',
+    title: 'Seconda pratica, recitativo és az opera születése (Monteverdi: L\'Orfeo)',
+    summary:
+      'Az 1607-es mantovai fordulópont: hogyan helyezte Claudio Monteverdi a költői szöveg érzelmi drámáját a szigorú reneszánsz ellenpont fölé.',
+    deepExplanation:
+      'A 16 - 17. század fordulóján kirobbant Artusi - Monteverdi vitában Claudio Monteverdi a régi, ellenpontot mindenek fölé helyező prima pratica (Josquin, Palestrina, Roger Wibberley, 1996) mellé odaállította a seconda pratica elvét: „a beszéd legyen a harmónia ura, ne a szolgája”. 1607-es L\'Orfeo című operájában a beszédszerű recitativo (stile rappresentativo), a szereplőkhöz rendelt hangszeres színek és a merész, előkészítetlen érzelmi disszonanciák megteremtették a modern nyugati operaszínházat (Kristen Duerhammer, 2011).',
+    laymanExplanation:
+      'Monteverdi 1607-es Orfeusza a modern opera születésnapja: itt fordult meg először a világ, és a zene minden szabálya alárendelődött annak, hogy a szereplők örömét, döbbenetét és gyászát átélhetővé tegye!',
+    relatedWorkIds: ['monteverdi-orfeo'],
+    relatedSectionIds: ['monteverdi-orfeo-full'],
+    citationIds: ['duerhammer-2011', 'wibberley-1996'],
+  },
+  {
+    id: 'node-orff-elemental-ostinato',
+    pillarId: 'form-architecture',
+    title: 'Elemi ostinato, ritmikai blokkok és totális színház (Carl Orff)',
+    summary:
+      'Hogyan épít Carl Orff a Carmina Buranában szűk dallammagokból, mániákusan ismétlődő ostinatókból és ütőhangszeres tömbökből elemi kóruserőt.',
+    deepExplanation:
+      'Carl Orff 1936-os Carmina Burana című szcenikus kantátájában tudatosan szakított a késő romantikus tematikus kidolgozással: a 13. századi Codex Buranus verseit (Tuomas M. S. Lehtonen, 1996) statikus harmóniatömbök, szűk hangterjedelmű ráolvasásszerű dallamok, aszimmetrikus ütemváltások (Sztravinszkij hatása) és két zongorával erősített, mániákusan ismétlődő ütőhangszeres ostinatók hajtják (Alexandra Kertz-Welzel, 2023). A nyitó és záró „O Fortuna” keretszerkezete a középkori sorskerék megállíthatatlan forgását fordítja le modern koncerttermi élménnyé.',
+    laymanExplanation:
+      'Az „O Fortuna” elsöprő erejének titka az egyszerűség: Orff nem bonyolítja túl a dallamot, hanem egyetlen hipnotikus, egyre hangosabb ritmushullámot indít el, amely végül az egész zenekart és kórust magával ragadja!',
+    relatedWorkIds: ['orff-carmina-burana'],
+    relatedSectionIds: [
+      'orff-1-fortuna',
+      'orff-3-uf-dem-anger',
+      'orff-6-blanziflor-fortuna',
+    ],
+    citationIds: ['kertz-welzel-2023', 'lehtonen-1996'],
+  },
+  {
+    id: 'node-thematic-transformation',
+    pillarId: 'form-architecture',
+    title: 'Tematikus transzformáció és romantikus karaktervariáció (Liszt: Totentanz)',
+    summary:
+      'Hogyan lényegít át Liszt Ferenc egyetlen középkori dallammagot (Dies irae) démoni csontzörgésből békés templomi fúgává és katartikus finálévá.',
+    deepExplanation:
+      'A weimari években (1848 - 1861) Liszt Ferenc a variáció és a szonáta elvét egyesítve tökéletesítette a tematikus transzformáció módszerét (Alan Walker, 1989). A Totentanz (S. 126) zongoraversenyben a 13. századi Dies irae nyolcsoros dallama ritmusának, tempójának, artikulációjának és harmóniai környezetének radikális átalakításával jár be szélsőséges karaktervilágokat a nyers, klaszterszerű ütőhangszeres nyitánytól és a szatirikus glissando-variációktól a meditatív IV. kánon-fúgáig és a diadalmasan démoni fináléig (Erin Brooks, 2003).',
+    laymanExplanation:
+      'A tematikus transzformáció olyan, mint egy zenei kaméleon: Liszt ugyanazt a régi, sötét „Dies irae” dallamot hol rémisztő csontváz-tánccá, hol meghatóan szép templomi imává változtatja át a füled hallatára!',
+    relatedWorkIds: ['liszt-totentanz'],
+    relatedSectionIds: ['liszt-totentanz-full'],
+    citationIds: ['walker-1989', 'brooks-2003'],
+  },
 ];
 
 export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
@@ -3561,6 +4127,157 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Orosz harangok a zongorán: A kijevi nagykaputól a cisz-moll prelűdig',
     explanation:
       'Muszorgszkij 1874-es Egy kiállítás képei záró harangzúgása és Rahmanyinov 1892-es cisz-moll prelűdjének mély, négy sorra írt akkordtornyai ugyanabból az orosz ortodox harang-akusztikai és monumentális zongorahagyományból táplálkoznak.',
+  },
+  // Wave 33: 15 new edges connecting all 14 new Antiquity / Medieval / Renaissance / Totentanz / Carmina Burana works
+  {
+    id: 'edge-hurrian-greco-roman-notation',
+    sourceWorkId: 'hurrian-hymn-h6',
+    targetWorkId: 'greco-roman-seikilos-mesomedes',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-ancient-modal-notation',
+    label: 'Agyagtáblától a kőoszlopig: az ókori kottaírás születése',
+    explanation:
+      'A Kr. e. 1400 körüli ugariti hurrita himnusz ékírásos húr-utasításaitól másfél évezreddel később Szeikilosz és Meszomédész pontos görög-római vokális betű- és ritmuskottájáig ível az antik zenei írásbeliség útja.',
+  },
+  {
+    id: 'edge-greco-roman-perotin-acoustics',
+    sourceWorkId: 'greco-roman-seikilos-mesomedes',
+    targetWorkId: 'perotin-viderunt-omnes',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-roman-hydraulis-acoustics',
+    label: 'Az aquincumi víziorgonától a Notre-Dame katedrális akusztikájáig',
+    explanation:
+      'A római császárkor hangszertudománya (a budapesti Aquincumban fennmaradt hydraulis víziorgona) és a 12. századi párizsi Notre-Dame több másodperces utózengésű szentélye egyaránt a kitartott alaphangok és a térakusztika szövetségére épít.',
+  },
+  {
+    id: 'edge-hildegard-perotin-monophony-to-polyphony',
+    sourceWorkId: 'hildegard-o-ignis',
+    targetWorkId: 'perotin-viderunt-omnes',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-hildegard-visionary-monophony',
+    label: 'A szárnyaló egyszólamúságtól a négyszólamú katedrális-organumig',
+    explanation:
+      'Alig fél évszázad választja el Bingeni Szent Hildegárd tág ívű egyszólamú szekvenciáját (O ignis Spiritus Paracliti) Pérotin négyszólamú párizsi organumától (Viderunt omnes): e két pólus között született meg a nyugati többszólamúság.',
+  },
+  {
+    id: 'edge-perotin-machaut-cathedral',
+    sourceWorkId: 'perotin-viderunt-omnes',
+    targetWorkId: 'machaut-messe-nostre-dame',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-notre-dame-organum',
+    label: 'Párizstól Reimsig: a Notre-Dame organumtól az első teljes miseciklusig',
+    explanation:
+      'Pérotin négyszólamú Notre-Dame organuma nyitotta meg az utat, amelyen másfél évszázaddal később Guillaume de Machaut a reimsi katedrális számára megalkotta a teljes miseordinárium első egységes négyszólamú ciklusát.',
+  },
+  {
+    id: 'edge-perotin-bach-organ-cathedral',
+    sourceWorkId: 'perotin-viderunt-omnes',
+    targetWorkId: 'bach-bwv582',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-historic-organ-registration',
+    label: 'Katedrális-pillérek: Pérotin kitartott tenorjától Bach orgonapedáljáig',
+    explanation:
+      'Pérotin percekig kitartott gregorián tenor-pillérei ugyanazt a monumentális, térbetöltő basszusfunkciót töltik be a középkori Notre-Dame-ban, amelyet ötszáz évvel később Bach c-moll passacagliájának 32 lábas orgonapedálja.',
+  },
+  {
+    id: 'edge-alfonso-carmina-medieval',
+    sourceWorkId: 'alfonso-cantigas',
+    targetWorkId: 'carmina-burana-medieval',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-medieval-secular-cantigas',
+    label: '13. századi középkori életöröm: ibériai Cantigas és bajor Codex Buranus',
+    explanation:
+      'Ugyanabban a 13. században, amikor X. Alfonz spanyol udvarában a Cantigas refrénes táncdalai születtek, a bajor Codex Buranus vándordiákjai latin és középfelnémet vágánsdalokban énekelték meg a tavaszt, a bort és a sorsot.',
+  },
+  {
+    id: 'edge-machaut-josquin-polyphony',
+    sourceWorkId: 'machaut-messe-nostre-dame',
+    targetWorkId: 'josquin-ave-maria',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-ars-nova-isorhythm',
+    label: 'Az Ars nova izoritmikától a reneszánsz átható imitációig',
+    explanation:
+      'Machaut 14. századi, rétegzett izoritmikus négyszólamúságát Josquin des Prez egy évszázaddal később négy egyenrangú, egymást kristálytisztán utánzó szólam párbeszédévé (pervasive imitation) simította.',
+  },
+  {
+    id: 'edge-josquin-palestrina-renaissance',
+    sourceWorkId: 'josquin-ave-maria',
+    targetWorkId: 'palestrina-missa-papae-marcelli',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-renaissance-imitative-polyphony',
+    label: 'A reneszánsz polifónia aranykora: Josquin motettájától Palestrina miséjéig',
+    explanation:
+      'Josquin des Prez Ave Maria motettájának tiszta négyszólamú imitációs szövetét Giovanni Pierluigi da Palestrina a Missa Papae Marcelli hatszólamú, trienti szövegérthetőségű klasszikus egyensúlyává teljesítette ki.',
+  },
+  {
+    id: 'edge-palestrina-bach-counterpoint',
+    sourceWorkId: 'palestrina-missa-papae-marcelli',
+    targetWorkId: 'bach-bwv582',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-fugue-architecture',
+    label: 'Stilus antiquus és barokk fúga: Palestrinától J. S. Bachig',
+    explanation:
+      'Palestrina szigorú vokális ellenpontja (amelyet maga Bach is másolt és tanított Lipcsében) adta az alapot ahhoz, hogy Bach a c-moll fúgában a többszólamú imitációt a modern funkcionális tonalitással ötvözze.',
+  },
+  {
+    id: 'edge-josquin-bakfark-lute',
+    sourceWorkId: 'josquin-ave-maria',
+    targetWorkId: 'bakfark-fantasia',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-renaissance-lute-polyphony',
+    label: 'Vokális motetta egyetlen lanton: Josquin öröksége Bakfark Bálintnál',
+    explanation:
+      'Bakfark Bálint korszakalkotó érdeme, hogy a Josquin des Prez által megalkotott szigorú, négyszólamú vokális reneszánsz motettát kompromisszum nélkül ültette át egyetlen reneszánsz lantra.',
+  },
+  {
+    id: 'edge-monteverdi-wagner-opera',
+    sourceWorkId: 'monteverdi-orfeo',
+    targetWorkId: 'wagner-tristan',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-seconda-pratica-early-opera',
+    label: 'Az opera első és legmerészebb forradalma: Monteverdi és Wagner',
+    explanation:
+      'Ahogyan Monteverdi 1607-ben a seconda pratica elvével a szöveg drámájának rendelte alá a harmóniát az Orfeuszban, úgy vitte el ugyanezt az eszmét a tonalitás legvégső határáig 250 évvel később Wagner a Trisztán és Izoldában.',
+  },
+  {
+    id: 'edge-danse-macabre-liszt-totentanz',
+    sourceWorkId: 'danse-macabre-medieval',
+    targetWorkId: 'liszt-totentanz',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-danse-macabre-dies-irae',
+    label: 'Négyszázötven év haláltánca: az 1399-es Llibre Vermelltől Liszt Totentanzáig',
+    explanation:
+      'A montserrati zarándokok 1399-es Ad mortem festinamus haláltánc-körtánca és a gregorián Dies irae szekvencia 1849-ben Liszt Ferenc weimari műhelyében született újjá a romantika legdémonibb zongoraversenyeként.',
+  },
+  {
+    id: 'edge-liszt-totentanz-sonata',
+    sourceWorkId: 'liszt-totentanz',
+    targetWorkId: 'liszt-sonata-bminor',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-thematic-transformation',
+    label: 'Weimari ikerművek: tematikus transzformáció a Totentanzban és a h-moll szonátában',
+    explanation:
+      'Mind Liszt 1849-es Totentanza (S. 126), mind az 1853-as h-moll szonátája (S. 178) ugyanabban a weimari műhelyben született, és egyetlen tömör dallammag drámai átváltozásából épít egytételes monumentális nagyformát.',
+  },
+  {
+    id: 'edge-carmina-medieval-orff',
+    sourceWorkId: 'carmina-burana-medieval',
+    targetWorkId: 'orff-carmina-burana',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-goliard-carmina-burana',
+    label: 'Hétszáz év a Codex Buranustól Carl Orff szcenikus kantátájáig',
+    explanation:
+      'A 13. századi bajor kolostor vándordiákjainak versei (Fortuna kereke, Tempus est iocundum, In taberna) hétszáz évvel később Carl Orff 1936-os Carmina Buranájában nyertek elsöprő erejű 20. századi koncerttermi formát.',
+  },
+  {
+    id: 'edge-orff-bolero-ostinato',
+    sourceWorkId: 'orff-carmina-burana',
+    targetWorkId: 'ravel-bolero',
+    relationType: 'ostinato-rokonsag',
+    bridgeNodeId: 'node-orff-elemental-ostinato',
+    label: '20. századi ostinato-erőterek: Ravel Bolérójától az O Fortunáig',
+    explanation:
+      'Mind Ravel 1928-as Bolérója, mind Carl Orff 1936-os Carmina Buranájának nyitó O Fortuna kórusa a hagyományos kidolgozás helyett mániákusan ismétlődő ritmikai ostinatóból és hatalmas dinamikai fokozásból teremt elemi katarzist.',
   },
 ];
 

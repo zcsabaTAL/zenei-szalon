@@ -7,6 +7,7 @@ import {
   getComposerById,
 } from '../../data/salonCatalog';
 import { getWorkVisualMedia } from '../../data/visualMedia';
+import { formatHistoricalYear } from '../../services/historicalDate';
 import { useSalonState } from '../../state/SalonStateContext';
 import type { MusicalWork } from '../../types/musicology';
 import { PortraitAvatar } from '../common/PortraitAvatar';
@@ -128,7 +129,8 @@ export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
                 size="sm"
               />
               <p className="work-card__composer">
-                {formatWorkComposers(work, 'full')} ({work.compositionYear})
+                {formatWorkComposers(work, 'full')} (
+                {formatHistoricalYear(work.compositionYear)})
               </p>
             </div>
           )}
