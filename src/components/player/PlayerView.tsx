@@ -328,7 +328,12 @@ export function PlayerView({
       return;
     }
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
         return;
       }
       const target = event.target as HTMLElement | null;

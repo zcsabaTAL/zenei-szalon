@@ -95,7 +95,9 @@ export function findLatestResumeSession(
     }
 
     const durationSec =
-      record.durationSec > 0 ? record.durationSec : recording.totalDurationSec;
+      Number.isFinite(record.durationSec) && record.durationSec > 0
+        ? record.durationSec
+        : recording.totalDurationSec;
     if (
       !Number.isFinite(record.positionSec) ||
       record.positionSec <= RESUME_MIN_POSITION_SEC ||
@@ -171,7 +173,7 @@ export function formatShortPerformerLabel(
   maxLength = 26,
 ): string {
   const primary = performerSummary
-    .split(/\s+·\s+|\s+\(/)[0]
+    .split(/\s+·\s+|\s+\(|\s+és\s+az?\s+|\s+&\s+/)[0]
     ?.trim();
   const base = primary && primary.length > 0 ? primary : performerSummary.trim();
   if (base.length <= maxLength) {

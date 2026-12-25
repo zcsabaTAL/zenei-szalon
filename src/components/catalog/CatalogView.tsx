@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -77,6 +77,7 @@ export function CatalogView() {
   const [isGuideDismissed, setIsGuideDismissed] =
     useState<boolean>(readGuideDismissed);
   const [detailWorkId, setDetailWorkId] = useState<string | null>(null);
+  const [resumeCoverFailed, setResumeCoverFailed] = useState(false);
   const detailTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const eraWorkCounts = useMemo(() => countWorksByEra(SALON_WORKS), []);
@@ -85,6 +86,11 @@ export function CatalogView() {
     () => findLatestResumeSession(activeProfile, SALON_WORKS),
     [activeProfile],
   );
+  const resumeWorkId = latestResume?.work.id ?? null;
+
+  useEffect(() => {
+    setResumeCoverFailed(false);
+  }, [resumeWorkId]);
   const resumeMedia = latestResume
     ? getWorkVisualMedia(latestResume.work.id)
     : undefined;
@@ -273,7 +279,7 @@ export function CatalogView() {
           aria-labelledby="catalog-resume-heading"
         >
           <div className="catalog-resume-card__media">
-            {resumeMedia && (
+            {resumeMedia && !resumeCoverFailed && (
               <img
                 src={resumeMedia.coverPath}
                 alt={resumeMedia.coverAlt}
@@ -283,6 +289,7 @@ export function CatalogView() {
                 style={{
                   objectPosition: resumeMedia.coverObjectPosition ?? 'center',
                 }}
+                onError={() => setResumeCoverFailed(true)}
               />
             )}
             <div className="catalog-resume-card__body">
@@ -382,10 +389,10 @@ export function CatalogView() {
                 })
               }
             >
-              <div className="catalog-lineage-card__meta-row tabular-nums">
+              <span className="catalog-lineage-card__meta-row tabular-nums">
                 <span>{thread.eraSpan}</span>
                 <span>{thread.steps.length} állomás</span>
-              </div>
+              </span>
               <span className="catalog-lineage-card__title">
                 {thread.title}
               </span>

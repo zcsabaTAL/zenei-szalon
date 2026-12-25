@@ -332,11 +332,17 @@ export function YoutubeEmbedStage({
                     ({candidate.recordingYear})
                   </span>
                   {candidate.embedRestricted && (
-                    <ExternalLink
-                      size={13}
-                      aria-hidden="true"
-                      className="player-quick-ab__ext-icon"
-                    />
+                    <>
+                      <ExternalLink
+                        size={13}
+                        aria-hidden="true"
+                        className="player-quick-ab__ext-icon"
+                      />
+                      <span className="sr-only">
+                        {' '}
+                        (külső YouTube + szinkron időmérő)
+                      </span>
+                    </>
                   )}
                 </button>
               );
