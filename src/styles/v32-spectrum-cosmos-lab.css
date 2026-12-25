@@ -1,0 +1,684 @@
+/* Wave 32: 7. Mesterlabor - Spektrum, Vagy es Kozmosz (Ravel, Wagner, Prokofjev, Strauss, Zimmer, Rahmanyinov) */
+/* Strictly token-driven via src/styles/tokens.css: warm jewel palette only */
+
+.lab-module-card--spectrum {
+  border-color: var(--lab-teal);
+}
+
+.lab-spectrum-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.lab-spectrum-badge-pill--unlocked {
+  border-style: solid;
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber-soft);
+  color: var(--lab-amber);
+}
+
+.lab-spectrum-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 1020px) {
+  .lab-spectrum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lab-spectrum-box {
+  min-width: 0;
+}
+
+.lab-spectrum-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lab-spectrum-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.lab-spectrum-pill--amber {
+  border-color: var(--lab-amber);
+  background-color: var(--lab-amber-soft);
+  color: var(--lab-amber);
+}
+
+.lab-spectrum-pill--teal {
+  border-color: var(--lab-teal);
+  background-color: var(--lab-teal-soft);
+  color: var(--lab-teal);
+}
+
+.lab-spectrum-pill--terracotta {
+  border-color: var(--lab-terracotta);
+  background-color: var(--lab-terracotta-soft);
+  color: var(--lab-terracotta);
+}
+
+.lab-spectrum-pill--emerald {
+  border-color: var(--lab-emerald);
+  background-color: var(--lab-emerald-soft);
+  color: var(--lab-emerald);
+}
+
+.lab-spectrum-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--lab-surface);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.lab-spectrum-readout strong {
+  color: var(--text-primary);
+}
+
+.lab-spectrum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lab-spectrum-stop-btn {
+  background-color: var(--bg-surface-elevated);
+  border-color: var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.lab-spectrum-stop-btn:hover {
+  border-color: var(--lab-terracotta);
+  background-color: var(--lab-terracotta-soft);
+  color: var(--lab-terracotta);
+}
+
+.lab-spectrum-bridge-wrap {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--space-1);
+}
+
+.lab-spectrum-bridge-wrap .lab-btn--bridge {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Experiment 19: Ravel Bolero Spectral Organ */
+.bolero-partials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .bolero-partials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bolero-partial-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.bolero-partial-btn:active {
+  transform: translateY(1px);
+}
+
+.bolero-partial-btn:hover {
+  border-color: var(--lab-amber);
+}
+
+.bolero-partial-btn__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bolero-partial-btn__sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bolero-partial-btn--horn.bolero-partial-btn--active {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber-soft);
+}
+
+.bolero-partial-btn--horn.bolero-partial-btn--active .bolero-partial-btn__head {
+  color: var(--lab-amber);
+}
+
+.bolero-partial-btn--celesta.bolero-partial-btn--active {
+  border-color: var(--lab-teal);
+  border-bottom-color: var(--lab-teal-depth);
+  background-color: var(--lab-teal-soft);
+}
+
+.bolero-partial-btn--celesta.bolero-partial-btn--active .bolero-partial-btn__head {
+  color: var(--lab-teal);
+}
+
+.bolero-partial-btn--piccolo2.bolero-partial-btn--active {
+  border-color: var(--lab-emerald);
+  border-bottom-color: var(--lab-emerald-depth);
+  background-color: var(--lab-emerald-soft);
+}
+
+.bolero-partial-btn--piccolo2.bolero-partial-btn--active .bolero-partial-btn__head {
+  color: var(--lab-emerald);
+}
+
+.bolero-partial-btn--piccolo1.bolero-partial-btn--active {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta-soft);
+}
+
+.bolero-partial-btn--piccolo1.bolero-partial-btn--active .bolero-partial-btn__head {
+  color: var(--lab-terracotta);
+}
+
+.bolero-controls-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .bolero-controls-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bolero-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.bolero-switch-btn:active {
+  transform: translateY(1px);
+}
+
+.bolero-switch-btn:hover {
+  border-color: var(--lab-amber);
+}
+
+.bolero-switch-btn--snare-active {
+  border-color: var(--lab-emerald);
+  border-bottom-color: var(--lab-emerald-depth);
+  background-color: var(--lab-emerald-soft);
+  color: var(--lab-emerald);
+}
+
+.bolero-switch-btn--cmajor-active {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+.bolero-switch-btn--emajor-active {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta);
+  color: var(--lab-on-accent);
+}
+
+/* Experiment 20: Wagner Tristan & Prokofiev Lab */
+.spectrum-tabs-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.spectrum-tabs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .spectrum-tabs-2,
+  .spectrum-tabs-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spectrum-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.spectrum-mode-tab:active {
+  transform: translateY(1px);
+}
+
+.spectrum-mode-tab:hover {
+  border-color: var(--lab-teal);
+}
+
+.spectrum-mode-tab--active-teal {
+  border-color: var(--lab-teal);
+  border-bottom-color: var(--lab-teal-depth);
+  background-color: var(--lab-teal);
+  color: var(--lab-on-accent);
+}
+
+.spectrum-mode-tab--active-amber {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+.spectrum-mode-tab--active-terracotta {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta);
+  color: var(--lab-on-accent);
+}
+
+.spectrum-subpanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--lab-surface);
+}
+
+.tristan-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .tristan-res-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tristan-res-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.tristan-res-btn:active {
+  transform: translateY(1px);
+}
+
+.tristan-res-btn:hover {
+  border-color: var(--lab-amber);
+}
+
+.tristan-res-btn--active-terracotta {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta-soft);
+}
+
+.tristan-res-btn--active-amber {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber-soft);
+}
+
+.tristan-res-btn--active-emerald {
+  border-color: var(--lab-emerald);
+  border-bottom-color: var(--lab-emerald-depth);
+  background-color: var(--lab-emerald-soft);
+}
+
+.tristan-res-btn__label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tristan-res-btn__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.prokofiev-juliet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.prokofiev-juliet-btn:active {
+  transform: translateY(1px);
+}
+
+.prokofiev-juliet-btn:hover {
+  border-color: var(--lab-teal);
+}
+
+.prokofiev-juliet-btn--active {
+  border-color: var(--lab-teal);
+  border-bottom-color: var(--lab-teal-depth);
+  background-color: var(--lab-teal-soft);
+  color: var(--lab-teal);
+}
+
+/* Experiment 21: Strauss & Zimmer Cosmos */
+.bitonal-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .bitonal-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bitonal-layer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.bitonal-layer-btn:active {
+  transform: translateY(1px);
+}
+
+.bitonal-layer-btn__title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bitonal-layer-btn__sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.bitonal-layer-btn--c.bitonal-layer-btn--active {
+  border-color: var(--lab-teal);
+  border-bottom-color: var(--lab-teal-depth);
+  background-color: var(--lab-teal-soft);
+}
+
+.bitonal-layer-btn--c.bitonal-layer-btn--active .bitonal-layer-btn__title {
+  color: var(--lab-teal);
+}
+
+.bitonal-layer-btn--b.bitonal-layer-btn--active {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber-soft);
+}
+
+.bitonal-layer-btn--b.bitonal-layer-btn--active .bitonal-layer-btn__title {
+  color: var(--lab-amber);
+}
+
+.interstellar-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 520px) {
+  .interstellar-levels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.interstellar-level-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.interstellar-level-btn:active {
+  transform: translateY(1px);
+}
+
+.interstellar-level-btn:hover {
+  border-color: var(--lab-amber);
+}
+
+.interstellar-level-btn--active {
+  border-color: var(--lab-amber);
+  border-bottom-color: var(--lab-amber-depth);
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+/* Experiment 22: Rachmaninoff Moscow Bells */
+.rach-bells-pad-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.rach-bell-strike-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--lab-amber);
+  border-bottom: 3px solid var(--lab-amber-depth);
+  background-color: var(--lab-amber-soft);
+  color: var(--lab-amber);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.rach-bell-strike-btn:hover {
+  background-color: var(--lab-amber);
+  color: var(--lab-on-accent);
+}
+
+.rach-bell-strike-btn:active {
+  transform: translateY(1px);
+}
+
+.rach-bell-strike-btn--struck {
+  border-color: var(--lab-terracotta);
+  border-bottom-color: var(--lab-terracotta-depth);
+  background-color: var(--lab-terracotta);
+  color: var(--lab-on-accent);
+}
+
+.spectrum-svg-transition {
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast),
+    r var(--transition-fast),
+    height var(--transition-fast),
+    y var(--transition-fast),
+    fill var(--transition-fast),
+    stroke var(--transition-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bolero-partial-btn,
+  .bolero-switch-btn,
+  .spectrum-mode-tab,
+  .tristan-res-btn,
+  .prokofiev-juliet-btn,
+  .bitonal-layer-btn,
+  .interstellar-level-btn,
+  .rach-bell-strike-btn,
+  .spectrum-svg-transition {
+    transform: none;
+    transition: none;
+  }
+}

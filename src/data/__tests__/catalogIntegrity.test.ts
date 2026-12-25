@@ -20,23 +20,30 @@ import {
 } from '../librarySources';
 import {
   ALL_LAB_EXPERIMENTS,
+  BOLERO_SPECTRAL_PARTIALS,
   FESTIVE_STAGE_VOICES,
   FOUNDATIONS_CHORDS,
   FOUNDATIONS_SCALES,
   FOUNDATIONS_STAFF_NOTES,
   HAYDN_DYNAMIC_LEVELS,
+  INTERSTELLAR_LAYERS,
   LAB_BADGES,
   LAB_QUICK_JUMPS,
   LAB_QUIZ_QUESTIONS,
   MODAL_SCALES,
   MYTH_CARDS,
+  PROKOFIEV_DISPLACEMENT_LEVELS,
+  RACHMANINOFF_BELL_SECTIONS,
   RAVEL_GALLERY_STATIONS,
   SACRE_BRIDGE_TARGET,
   SACRE_RHYTHM_PRESETS,
   SPECIAL_INSTRUMENT_WORLDS,
+  SPECTRUM_COSMOS_BRIDGES,
   TELEMANN_BRIDGE_TARGET,
   TELEMANN_CLARINO_HARMONICS,
+  TRISTAN_RESOLUTIONS,
   VIVALDI_SEASONS_LAB,
+  ZARATHUSTRA_SUNRISE_WAVES,
 } from '../soundLabContent';
 import {
   COMPOSERS,
@@ -1440,16 +1447,24 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       TELEMANN_CLARINO_HARMONICS,
       TELEMANN_BRIDGE_TARGET,
       SPECIAL_INSTRUMENT_WORLDS,
+      BOLERO_SPECTRAL_PARTIALS,
+      TRISTAN_RESOLUTIONS,
+      PROKOFIEV_DISPLACEMENT_LEVELS,
+      ZARATHUSTRA_SUNRISE_WAVES,
+      INTERSTELLAR_LAYERS,
+      RACHMANINOFF_BELL_SECTIONS,
+      SPECTRUM_COSMOS_BRIDGES,
       WORK_VISUAL_MEDIA,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
   });
 
-  it('validates Wave 30 Sound Lab integrity (18 experiments, 7 badges, 12 myth cards, 12 quiz questions, verified jump targets)', () => {
-    expect(ALL_LAB_EXPERIMENTS).toHaveLength(18);
-    expect(LAB_BADGES).toHaveLength(7);
-    expect(MYTH_CARDS).toHaveLength(12);
-    expect(LAB_QUIZ_QUESTIONS).toHaveLength(12);
+  it('validates Wave 32 Sound Lab integrity (22 experiments, 8 badges, 15 myth cards, 15 quiz questions, verified jump targets)', () => {
+    expect(ALL_LAB_EXPERIMENTS).toHaveLength(22);
+    expect(ALL_LAB_EXPERIMENTS.length).toBeLessThanOrEqual(50);
+    expect(LAB_BADGES).toHaveLength(8);
+    expect(MYTH_CARDS).toHaveLength(15);
+    expect(LAB_QUIZ_QUESTIONS).toHaveLength(15);
     expect(HAYDN_DYNAMIC_LEVELS).toHaveLength(3);
     expect(VIVALDI_SEASONS_LAB).toHaveLength(4);
     expect(FESTIVE_STAGE_VOICES).toHaveLength(4);
@@ -1457,14 +1472,23 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(RAVEL_GALLERY_STATIONS).toHaveLength(4);
     expect(TELEMANN_CLARINO_HARMONICS).toHaveLength(12);
     expect(SPECIAL_INSTRUMENT_WORLDS).toHaveLength(3);
+    expect(BOLERO_SPECTRAL_PARTIALS).toHaveLength(4);
+    expect(TRISTAN_RESOLUTIONS).toHaveLength(3);
+    expect(PROKOFIEV_DISPLACEMENT_LEVELS).toHaveLength(3);
+    expect(ZARATHUSTRA_SUNRISE_WAVES).toHaveLength(3);
+    expect(INTERSTELLAR_LAYERS).toHaveLength(4);
+    expect(RACHMANINOFF_BELL_SECTIONS).toHaveLength(3);
+    expect(Object.keys(SPECTRUM_COSMOS_BRIDGES)).toHaveLength(7);
 
     const quickJumpIds = LAB_QUICK_JUMPS.map((jump) => jump.id);
     const stageIdx = quickJumpIds.indexOf('lab-module-stage');
     const repertoireIdx = quickJumpIds.indexOf('lab-module-repertoire');
+    const spectrumIdx = quickJumpIds.indexOf('lab-module-spectrum');
     const mythsIdx = quickJumpIds.indexOf('lab-myths');
     expect(stageIdx).toBeGreaterThan(-1);
     expect(repertoireIdx).toBe(stageIdx + 1);
-    expect(mythsIdx).toBe(repertoireIdx + 1);
+    expect(spectrumIdx).toBe(repertoireIdx + 1);
+    expect(mythsIdx).toBe(spectrumIdx + 1);
 
     const experimentSet = new Set(ALL_LAB_EXPERIMENTS);
     for (const badge of LAB_BADGES) {
@@ -1508,7 +1532,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       TELEMANN_BRIDGE_TARGET,
       ...RAVEL_GALLERY_STATIONS,
       ...SPECIAL_INSTRUMENT_WORLDS,
+      ...Object.values(SPECTRUM_COSMOS_BRIDGES),
     ];
+
+    for (const target of Object.values(SPECTRUM_COSMOS_BRIDGES)) {
+      expect(target.ctaLabel.length).toBeGreaterThan(10);
+    }
 
     for (const target of repertoireBridgeTargets) {
       const work = getWorkById(target.workId);

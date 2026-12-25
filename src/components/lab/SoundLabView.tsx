@@ -21,7 +21,9 @@ import { MythBusterCards } from './MythBusterCards';
 import { RhythmTempoModule } from './RhythmTempoModule';
 import { StageAndFestiveModule } from './StageAndFestiveModule';
 import { NewRepertoireLabModule } from './NewRepertoireLabModule';
+import { SpectrumCosmosLabModule } from './SpectrumCosmosLabModule';
 import '../../styles/v30-repertoire-lab.css';
+import '../../styles/v32-spectrum-cosmos-lab.css';
 
 const ALL_LAB_SECTION_IDS: readonly string[] = LAB_QUICK_JUMPS.map(
   (jump) => jump.id,
@@ -194,8 +196,8 @@ export function SoundLabView() {
         <p className="lab-micro-text lab-hero__lead">
           Itt nincs száraz tankönyv: indulj a kotta alapjaitól, húzd a
           csúszkákat, és <strong>hallgasd meg élőben</strong>, mitől működik
-          Bach, Telemann, Vivaldi, Haydn, Ravel, Stravinsky, Bartók és Kodály
-          varázslata!
+          Bach, Telemann, Vivaldi, Wagner, Ravel, Strauss, Prokofjev,
+          Rahmanyinov, Zimmer, Stravinsky, Bartók és Kodály varázslata!
         </p>
       </header>
 
@@ -308,6 +310,15 @@ export function SoundLabView() {
           onToggleCollapse={() =>
             toggleSectionCollapse('lab-module-repertoire')
           }
+        />
+
+        <SpectrumCosmosLabModule
+          completedExperiments={completedExperiments}
+          onCompleteExperiment={handleCompleteExperiment}
+          onBeforePlaySound={handleBeforePlaySound}
+          onOpenWorkAt={handleOpenWorkAt}
+          isCollapsed={collapsedSections.has('lab-module-spectrum')}
+          onToggleCollapse={() => toggleSectionCollapse('lab-module-spectrum')}
         />
 
         <MythBusterCards

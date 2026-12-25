@@ -76,7 +76,7 @@ function createMockYoutubeFactory() {
   return { factory, players };
 }
 
-describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 jelvény, 12 mítosz kártya, 12 kérdéses mester-kvíz)', () => {
+describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 jelvény, 15 mítosz kártya, 15 kérdéses mester-kvíz)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
@@ -84,7 +84,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
     labAudioEngine.stopAll();
   });
 
-  it('megnyitja az 5. Hanglabor nézetet, 0 / 18 HUD-ról feloldja mind a 7 jelvényt (18 / 18) 0 console.error mellett', async () => {
+  it('megnyitja az 5. Hanglabor nézetet, 0 / 22 HUD-ról feloldja mind a 8 jelvényt (22 / 22) 0 console.error mellett', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -101,7 +101,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
 
       const hud = screen.getByTestId('lab-hud');
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 0 / 18 kísérlet',
+        'Felfedezve: 0 / 22 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-jump-lab-module-foundations'),
@@ -112,6 +112,9 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       expect(
         within(hud).getByTestId('lab-jump-lab-module-repertoire'),
       ).toHaveTextContent('6. Mesterlabor');
+      expect(
+        within(hud).getByTestId('lab-jump-lab-module-spectrum'),
+      ).toHaveTextContent('7. Spektrum & Kozmosz');
       expect(
         within(hud).getByTestId('lab-badge-badge-foundations'),
       ).toHaveAttribute('data-unlocked', 'false');
@@ -131,6 +134,12 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       expect(
         within(hud).getByTestId('lab-badge-badge-modern-repertoire'),
       ).toHaveTextContent('Zenekar- és Kánonmester');
+      expect(
+        within(hud).getByTestId('lab-badge-badge-spectrum-cosmos'),
+      ).toHaveAttribute('data-unlocked', 'false');
+      expect(
+        within(hud).getByTestId('lab-badge-badge-spectrum-cosmos'),
+      ).toHaveTextContent('Spektrum- és Kozmoszmester');
 
       // Mute toggle switches between Hang BE and Hang KI
       const muteBtn = within(hud).getByTestId('lab-mute-toggle');
@@ -157,7 +166,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         'Teljesítve',
       );
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 1 / 18 kísérlet',
+        'Felfedezve: 1 / 22 kísérlet',
       );
 
       await user.click(screen.getByTestId('staff-note-btn-0'));
@@ -177,7 +186,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-foundations-chords'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 2 / 18 kísérlet',
+        'Felfedezve: 2 / 22 kísérlet',
       );
 
       await user.click(screen.getByTestId('foundations-scale-pentatonic'));
@@ -187,7 +196,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-foundations-scales'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 3 / 18 kísérlet',
+        'Felfedezve: 3 / 22 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-badge-badge-foundations'),
@@ -199,7 +208,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         'Teljesítve',
       );
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 4 / 18 kísérlet',
+        'Felfedezve: 4 / 22 kísérlet',
       );
 
       fireEvent.change(screen.getByTestId('bach-stretto-slider'), {
@@ -207,7 +216,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       });
       expect(screen.getByTestId('lab-done-bach-stretto')).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 5 / 18 kísérlet',
+        'Felfedezve: 5 / 22 kísérlet',
       );
       expect(within(hud).getByTestId('lab-badge-fuga-epitesz')).toHaveAttribute(
         'data-unlocked',
@@ -245,7 +254,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       );
       await user.click(screen.getByTestId('bartok-lens-right'));
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 11 / 18 kísérlet',
+        'Felfedezve: 11 / 22 kísérlet',
       );
       expect(within(hud).getByTestId('lab-badge-tukor-kutato')).toHaveAttribute(
         'data-unlocked',
@@ -278,7 +287,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-stage-haydn-surprise'),
       ).toHaveTextContent('Teljesítve');
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 12 / 18 kísérlet',
+        'Felfedezve: 12 / 22 kísérlet',
       );
 
       // Experiment 13: Vivaldi Weather Mixer (4 distinct SVG weather scenes)
@@ -294,7 +303,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-stage-vivaldi-weather'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 13 / 18 kísérlet',
+        'Felfedezve: 13 / 22 kísérlet',
       );
 
       // Experiment 14: Festive & Stage Timbre Palette (4 voices reshape SVG emblem + harmonic bars)
@@ -322,13 +331,13 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       ).toBeInTheDocument();
 
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 14 / 18 kísérlet',
+        'Felfedezve: 14 / 22 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-badge-badge-stage-festive'),
       ).toHaveAttribute('data-unlocked', 'true');
 
-      // Module 6: Mesterlabor: Ritmus, Szín és Kánon (18/18 -> unlocks Zenekar- és Kánonmester)
+      // Module 6: Mesterlabor: Ritmus, Szín és Kánon (18/22 -> unlocks Zenekar- és Kánonmester)
       expect(screen.getByTestId('lab-module-repertoire')).toBeInTheDocument();
 
       await user.click(screen.getByTestId('sacre-step-2'));
@@ -336,7 +345,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-repertoire-sacre-rhythm'),
       ).toHaveTextContent('Teljesítve');
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 15 / 18 kísérlet',
+        'Felfedezve: 15 / 22 kísérlet',
       );
 
       await user.click(screen.getByTestId('ravel-station-castle'));
@@ -344,7 +353,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-repertoire-ravel-palette'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 16 / 18 kísérlet',
+        'Felfedezve: 16 / 22 kísérlet',
       );
 
       await user.click(screen.getByTestId('telemann-harmonic-12'));
@@ -352,7 +361,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-repertoire-telemann-clarino'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 17 / 18 kísérlet',
+        'Felfedezve: 17 / 22 kísérlet',
       );
 
       await user.click(screen.getByTestId('special-world-leontovych-bells'));
@@ -360,35 +369,73 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
         screen.getByTestId('lab-done-repertoire-kodaly-ostinato'),
       ).toBeInTheDocument();
       expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
-        'Felfedezve: 18 / 18 kísérlet',
+        'Felfedezve: 18 / 22 kísérlet',
       );
       expect(
         within(hud).getByTestId('lab-badge-badge-modern-repertoire'),
       ).toHaveAttribute('data-unlocked', 'true');
 
-      // Progress persisted to localStorage (all 18 experiments)
+      // Module 7: Mesterlabor: Spektrum, Vágy és Kozmosz (22/22 -> unlocks Spektrum- és Kozmoszmester)
+      expect(screen.getByTestId('lab-module-spectrum')).toBeInTheDocument();
+
+      await user.click(screen.getByTestId('bolero-partial-piccolo2'));
+      expect(
+        screen.getByTestId('lab-done-spectrum-bolero-organ'),
+      ).toHaveTextContent('Teljesítve');
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 19 / 22 kísérlet',
+      );
+
+      await user.click(screen.getByTestId('tristan-res-liebestod-b'));
+      expect(
+        screen.getByTestId('lab-done-spectrum-tristan-prokofiev'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 20 / 22 kísérlet',
+      );
+
+      await user.click(screen.getByTestId('zarathustra-wave-3'));
+      expect(
+        screen.getByTestId('lab-done-spectrum-zarathustra-cosmos'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 21 / 22 kísérlet',
+      );
+
+      await user.click(screen.getByTestId('rach-section-reprise-4staff'));
+      expect(
+        screen.getByTestId('lab-done-spectrum-rachmaninoff-bells'),
+      ).toBeInTheDocument();
+      expect(within(hud).getByTestId('lab-progress-count')).toHaveTextContent(
+        'Felfedezve: 22 / 22 kísérlet',
+      );
+      expect(
+        within(hud).getByTestId('lab-badge-badge-spectrum-cosmos'),
+      ).toHaveAttribute('data-unlocked', 'true');
+
+      // Progress persisted to localStorage (all 22 experiments)
       const stored = JSON.parse(
         window.localStorage.getItem(LAB_PROGRESS_STORAGE_KEY) ?? '[]',
       );
-      expect(stored).toHaveLength(18);
+      expect(stored).toHaveLength(22);
       expect(consoleErrorSpy).not.toHaveBeenCalled();
     } finally {
       consoleErrorSpy.mockRestore();
     }
   });
 
-  it('megfordítja a 12 Mítosz vs. Valóság kártyát, végigviszi a 12 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
+  it('megfordítja a 15 Mítosz vs. Valóság kártyát, végigviszi a 15 kérdéses kvízt (elrontott kérdés újrapróbálásával) és a híd gombbal Mahler Adagiettójára ugrik', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-lab'));
 
-    // Verify all 12 myth cards render and flip cleanly (including Wave 30 Stravinsky, Ravel & Telemann)
+    // Verify all 15 myth cards render and flip cleanly (including Wave 30 & Wave 32)
     const mythSection = screen.getByTestId('lab-myth-cards');
     const allMythButtons = mythSection.querySelectorAll(
       '[data-testid^="myth-card-"]',
     );
-    expect(allMythButtons).toHaveLength(12);
+    expect(allMythButtons).toHaveLength(15);
 
     const reppMythCard = screen.getByTestId('myth-card-myth-repp-beethoven');
     expect(reppMythCard).toHaveAttribute('data-flipped', 'false');
@@ -432,9 +479,9 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
     expect(telemannMythCard).toHaveAttribute('data-flipped', 'true');
     expect(telemannMythCard).toHaveTextContent('Clarino');
 
-    // 12-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q12 correctly
+    // 15-question quiz: miss Q1 (option 1 is wrong), answer Q2..Q15 correctly
     const quizSection = screen.getByTestId('lab-quiz');
-    expect(quizSection).toHaveTextContent('12 kérdéses kihívás');
+    expect(quizSection).toHaveTextContent('15 kérdéses kihívás');
 
     // Q1: wrong option (index 1) -> gentle warm feedback
     await user.click(within(quizSection).getByTestId('lab-quiz-option-1'));
@@ -442,8 +489,8 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
     expect(q1Feedback).toHaveTextContent('Jó gondolat');
     await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
 
-    // Q2..Q12: click whichever option has data-correct="true"
-    for (let step = 0; step < 11; step += 1) {
+    // Q2..Q15: click whichever option has data-correct="true"
+    for (let step = 0; step < 14; step += 1) {
       const correctOption = [0, 1, 2]
         .map((idx) =>
           within(quizSection).getByTestId(`lab-quiz-option-${idx}`),
@@ -457,9 +504,9 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       await user.click(within(quizSection).getByTestId('lab-quiz-next-btn'));
     }
 
-    // Summary shows 11 / 12 and retry-missed button
+    // Summary shows 14 / 15 and retry-missed button
     const summary = within(quizSection).getByTestId('lab-quiz-summary');
-    expect(summary).toHaveTextContent('11 / 12');
+    expect(summary).toHaveTextContent('14 / 15');
     const retryMissedBtn = within(summary).getByTestId(
       'lab-quiz-retry-missed-btn',
     );
@@ -915,6 +962,12 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       screen.getByTestId('lab-collapse-lab-module-repertoire'),
     ).toHaveAttribute('aria-expanded', 'false');
     expect(
+      screen.getByTestId('lab-collapse-lab-module-spectrum'),
+    ).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.queryByTestId('lab-exp-bolero-organ'),
+    ).not.toBeInTheDocument();
+    expect(
       screen.getByTestId('lab-collapse-lab-module-myths'),
     ).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByTestId('lab-collapse-lab-module-quiz')).toHaveAttribute(
@@ -927,6 +980,7 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
     expect(screen.getByTestId('lab-exp-staff')).toBeInTheDocument();
     expect(screen.getByTestId('lab-exp-bartok-arch')).toBeInTheDocument();
     expect(screen.getByTestId('lab-exp-sacre-rhythm')).toBeInTheDocument();
+    expect(screen.getByTestId('lab-exp-bolero-organ')).toBeInTheDocument();
   });
 
   it('Wave 17: mobil nézetben (<= 720px) alapértelmezetten becsukva indul a LabHud, és egy koppintással kinyitható', async () => {
@@ -1200,6 +1254,204 @@ describe('Wave 7-30: 5. Hanglabor (Alapozó + 6 mestermodul, 18 kísérlet, 7 je
       clarinoHarmonicSpy.mockRestore();
       telemannPhraseSpy.mockRestore();
       specialWorldSpy.mockRestore();
+      consoleErrorSpy.mockRestore();
+    }
+  });
+
+  it('Wave 32: 7. Mesterlabor (Ravel Boléro, Wagner/Prokofjev, Strauss/Zimmer, Rahmanyinov) SVG reakciók, Web Audio hívások és fejezet-hidak 0 console.error mellett', async () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    const boleroSpy = vi.spyOn(labAudioEngine, 'playBoleroSpectralOrgan');
+    const tristanProkofievSpy = vi.spyOn(
+      labAudioEngine,
+      'playTristanProkofievLab',
+    );
+    const cosmosSpy = vi.spyOn(
+      labAudioEngine,
+      'playZarathustraInterstellarCosmos',
+    );
+    const rachBellsSpy = vi.spyOn(labAudioEngine, 'playRachmaninoffBells');
+    const rachSingleBellSpy = vi.spyOn(
+      labAudioEngine,
+      'playSingleRachmaninoffBell',
+    );
+    try {
+      const user = userEvent.setup();
+      render(<App playerControllerFactory={manualPlayerFactory} />);
+
+      await user.click(screen.getByTestId('nav-lab'));
+
+      // --- Experiment 19: Ravel Bolero Spectral Organ ---
+      const boleroSvg = screen.getByTestId('bolero-spectral-svg');
+      expect(boleroSvg).toHaveAttribute('data-modulation', 'c-major');
+      const initialWavePath = screen
+        .getByTestId('bolero-waveform-path')
+        .getAttribute('d');
+
+      await user.click(screen.getByTestId('bolero-partial-piccolo2'));
+      const waveAfterPiccolo2 = screen
+        .getByTestId('bolero-waveform-path')
+        .getAttribute('d');
+      expect(waveAfterPiccolo2).not.toBe(initialWavePath);
+
+      await user.click(screen.getByTestId('bolero-partial-piccolo1'));
+      await user.click(screen.getByTestId('bolero-snare-toggle'));
+      await user.click(screen.getByTestId('bolero-mod-e-major'));
+      expect(boleroSvg).toHaveAttribute('data-modulation', 'e-major');
+      expect(screen.getByTestId('bolero-emajor-surge')).toBeInTheDocument();
+      expect(
+        screen.getByTestId('bolero-waveform-path').getAttribute('d'),
+      ).not.toBe(waveAfterPiccolo2);
+
+      await user.click(screen.getByTestId('bolero-play-btn'));
+      expect(boleroSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          horn: true,
+          celesta: true,
+          piccolo2: true,
+          piccolo1: true,
+          snareOstinato: false,
+          modulation: 'e-major',
+        }),
+      );
+      await user.click(screen.getByTestId('bolero-stop-btn'));
+
+      // --- Experiment 20: Wagner Tristan & Prokofiev Lab ---
+      const tristanNeedle = screen.getByTestId('tristan-tension-needle');
+      expect(tristanNeedle).toHaveAttribute('data-tension', '88');
+      await user.click(screen.getByTestId('tristan-res-liebestod-b'));
+      expect(screen.getByTestId('tristan-tension-needle')).toHaveAttribute(
+        'data-tension',
+        '14',
+      );
+      expect(tristanProkofievSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          mode: 'tristan',
+          resolution: 'liebestod-b',
+        }),
+      );
+
+      await user.click(screen.getByTestId('tristan-prokofiev-tab-prokofiev'));
+      const prokofievSvg = screen.getByTestId('prokofiev-svg');
+      expect(prokofievSvg).toHaveAttribute('data-displacement', '100');
+      expect(screen.getByTestId('prokofiev-disp-arrow-1')).toBeInTheDocument();
+
+      await user.click(screen.getByTestId('prokofiev-disp-0'));
+      expect(prokofievSvg).toHaveAttribute('data-displacement', '0');
+      expect(
+        screen.queryByTestId('prokofiev-disp-arrow-1'),
+      ).not.toBeInTheDocument();
+
+      await user.click(screen.getByTestId('prokofiev-disp-50'));
+      expect(prokofievSvg).toHaveAttribute('data-displacement', '50');
+      await user.click(screen.getByTestId('prokofiev-juliet-toggle'));
+      expect(prokofievSvg).toHaveAttribute('data-juliet', 'true');
+      expect(screen.getByTestId('prokofiev-juliet-scene')).toBeInTheDocument();
+      expect(tristanProkofievSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          mode: 'prokofiev',
+          displacementPct: 50,
+          julietWindow: true,
+        }),
+      );
+
+      // --- Experiment 21: Strauss Zarathustra & Zimmer Interstellar Cosmos ---
+      const sunriseSvg = screen.getByTestId('zarathustra-sunrise-svg');
+      expect(sunriseSvg).toHaveAttribute('data-wave', '1');
+      const wave1SunR = screen
+        .getByTestId('zarathustra-sun-orb')
+        .getAttribute('r');
+      await user.click(screen.getByTestId('zarathustra-wave-3'));
+      expect(sunriseSvg).toHaveAttribute('data-wave', '3');
+      expect(
+        Number(screen.getByTestId('zarathustra-sun-orb').getAttribute('r')),
+      ).toBeGreaterThan(Number(wave1SunR));
+      expect(cosmosSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          mode: 'zarathustra-sunrise',
+          sunriseWave: 3,
+        }),
+      );
+
+      await user.click(screen.getByTestId('cosmos-tab-zarathustra-bitonal'));
+      const bitonalSvg = screen.getByTestId('zarathustra-bitonal-svg');
+      expect(bitonalSvg).toHaveAttribute('data-clash', 'true');
+      expect(
+        screen.getByTestId('zarathustra-bitonal-clash'),
+      ).toBeInTheDocument();
+      await user.click(screen.getByTestId('zarathustra-layer-c'));
+      expect(bitonalSvg).toHaveAttribute('data-nature-c', 'false');
+      expect(
+        screen.queryByTestId('zarathustra-bitonal-clash'),
+      ).not.toBeInTheDocument();
+      expect(cosmosSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          mode: 'zarathustra-bitonal',
+          natureC: false,
+          spiritBMajor: true,
+        }),
+      );
+
+      // Interstellar 1..4 concentric spacetime rings
+      await user.click(screen.getByTestId('cosmos-tab-interstellar'));
+      const interstellarSvg = screen.getByTestId('interstellar-svg');
+      expect(interstellarSvg).toHaveAttribute('data-layers', '2');
+      expect(screen.getByTestId('interstellar-ring-4')).toHaveAttribute(
+        'data-active',
+        'false',
+      );
+      fireEvent.change(screen.getByTestId('interstellar-layer-slider'), {
+        target: { value: '4' },
+      });
+      expect(interstellarSvg).toHaveAttribute('data-layers', '4');
+      expect(screen.getByTestId('interstellar-ring-4')).toHaveAttribute(
+        'data-active',
+        'true',
+      );
+      expect(cosmosSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          mode: 'interstellar',
+          interstellarLayers: 4,
+        }),
+      );
+
+      // --- Experiment 22: Rachmaninoff Moscow Bells ---
+      const staffVisualizer = screen.getByTestId('rach-staff-visualizer');
+      expect(staffVisualizer).toHaveAttribute('data-staff-count', '2');
+      await user.click(screen.getByTestId('rach-section-reprise-4staff'));
+      expect(staffVisualizer).toHaveAttribute('data-staff-count', '4');
+      expect(screen.getByTestId('rach-sfff-badge')).toBeInTheDocument();
+      expect(rachBellsSpy).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          section: 'reprise-4staff',
+          pedalResonancePct: 70,
+        }),
+      );
+
+      fireEvent.change(screen.getByTestId('rach-pedal-slider'), {
+        target: { value: '95' },
+      });
+      await user.click(screen.getByTestId('rach-bell-C#'));
+      expect(rachSingleBellSpy).toHaveBeenLastCalledWith('C#', 95);
+
+      // --- Bridge Jump Check: Strauss C/H Bitonality jumps directly to 1766s (29:26) ---
+      await user.click(screen.getByTestId('cosmos-tab-zarathustra-bitonal'));
+      await user.click(screen.getByTestId('cosmos-bridge-btn'));
+      expect(screen.getByTestId('player-view')).toHaveTextContent(
+        'Imígyen szóla Zarathustra',
+      );
+      expect(screen.getByTestId('player-current-time')).toHaveTextContent(
+        '29:26',
+      );
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      boleroSpy.mockRestore();
+      tristanProkofievSpy.mockRestore();
+      cosmosSpy.mockRestore();
+      rachBellsSpy.mockRestore();
+      rachSingleBellSpy.mockRestore();
       consoleErrorSpy.mockRestore();
     }
   });

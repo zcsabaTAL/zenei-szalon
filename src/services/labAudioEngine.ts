@@ -99,6 +99,52 @@ export interface SpecialInstrumentPlayOptions {
   readonly onStepChange?: (stepIndex: number | null) => void;
 }
 
+export type BoleroModulationId = 'c-major' | 'e-major';
+
+export interface BoleroSpectralPlayOptions {
+  readonly horn: boolean;
+  readonly celesta: boolean;
+  readonly piccolo2: boolean;
+  readonly piccolo1: boolean;
+  readonly snareOstinato: boolean;
+  readonly modulation: BoleroModulationId;
+  readonly onStepChange?: (stepIndex: number | null) => void;
+}
+
+export type TristanResolutionId = 'tristan-e7' | 'deceptive-f' | 'liebestod-b';
+export type ProkofievDisplacementPct = 0 | 50 | 100;
+
+export interface TristanProkofievPlayOptions {
+  readonly mode: 'tristan' | 'prokofiev';
+  readonly resolution?: TristanResolutionId;
+  readonly displacementPct?: ProkofievDisplacementPct;
+  readonly julietWindow?: boolean;
+  readonly onStepChange?: (stepIndex: number | null) => void;
+}
+
+export type CosmosLabModeId =
+  | 'zarathustra-sunrise'
+  | 'zarathustra-bitonal'
+  | 'interstellar';
+
+export interface CosmosLabPlayOptions {
+  readonly mode: CosmosLabModeId;
+  readonly sunriseWave?: 1 | 2 | 3;
+  readonly natureC?: boolean;
+  readonly spiritBMajor?: boolean;
+  readonly interstellarLayers?: 1 | 2 | 3 | 4;
+  readonly onStepChange?: (stepIndex: number | null) => void;
+}
+
+export type RachmaninoffBellSectionId = 'lento' | 'agitato' | 'reprise-4staff';
+export type RachmaninoffBellPitchId = 'A' | 'G#' | 'C#';
+
+export interface RachmaninoffBellsPlayOptions {
+  readonly section: RachmaninoffBellSectionId;
+  readonly pedalResonancePct: number;
+  readonly onStepChange?: (stepIndex: number | null) => void;
+}
+
 type WindowWithWebkitAudio = Window & {
   AudioContext?: typeof AudioContext;
   webkitAudioContext?: typeof AudioContext;
@@ -343,6 +389,93 @@ const LEONTOVYCH_TENOR_LINE_HZ: readonly number[] = [
 ];
 const LEONTOVYCH_BASS_BELLS_HZ: readonly number[] = [
   98.0, 87.31, 77.78, 73.42,
+];
+
+// Wave 32 (v32) acoustic laboratory pitch tables
+// Ravel Bolero Rehearsal 8 Theme A in C major (transposed up a major third for E major)
+const BOLERO_C_MAJOR_HZ: readonly number[] = [
+  261.63, 246.94, 261.63, 293.66, 261.63, 246.94, 220.0, 261.63,
+];
+const MAJOR_THIRD_RATIO = Math.pow(2, 4 / 12);
+
+// Wagner Tristan und Isolde Prelude: cello motif, Tristan chord, oboe chromatic sigh, resolutions
+const TRISTAN_CHORD_HZ: readonly number[] = [174.61, 246.94, 311.13, 415.3];
+const TRISTAN_OBOE_SIGH_HZ: readonly number[] = [415.3, 440.0, 466.16, 493.88];
+const TRISTAN_E7_CHORD_HZ: readonly number[] = [164.81, 207.65, 246.94, 293.66];
+const TRISTAN_DECEPTIVE_F_HZ: readonly number[] = [
+  87.31, 130.81, 174.61, 220.0, 261.63,
+];
+const TRISTAN_LIEBESTOD_B_HZ: readonly number[] = [
+  123.47, 185.0, 246.94, 311.13, 369.99, 493.88,
+];
+
+// Prokofiev Romeo and Juliet: Dance of the Knights (e-moll) + Juliet B-section window
+const PROKOFIEV_DIATONIC_HZ: readonly number[] = [
+  329.63, 392.0, 493.88, 392.0, 329.63, 246.94, 293.66, 329.63,
+];
+const PROKOFIEV_HALF_DISPLACED_HZ: readonly number[] = [
+  329.63, 392.0, 523.25, 392.0, 311.13, 246.94, 311.13, 329.63,
+];
+const PROKOFIEV_FULL_DISPLACED_HZ: readonly number[] = [
+  329.63, 392.0, 523.25, 493.88, 311.13, 233.08, 311.13, 329.63,
+];
+const PROKOFIEV_BASS_OSTINATO_HZ: readonly number[] = [
+  82.41, 123.47, 98.0, 123.47, 82.41, 116.54, 73.42, 82.41,
+];
+const PROKOFIEV_TENOR_SAX_HZ: readonly number[] = [
+  164.81, 196.0, 233.08, 246.94, 155.56, 185.0, 155.56, 164.81,
+];
+const PROKOFIEV_JULIET_FLUTE_HZ: readonly number[] = [
+  493.88, 587.33, 739.99, 659.25, 587.33, 554.37, 493.88, 369.99,
+];
+const PROKOFIEV_JULIET_BASS_HZ: readonly number[] = [
+  123.47, 146.83, 185.0, 164.81, 146.83, 138.59, 123.47, 185.0,
+];
+
+// Richard Strauss Also sprach Zarathustra + Hans Zimmer Interstellar pitch tables
+const ZARATHUSTRA_TRUMPET_FANFARE_HZ: readonly number[] = [
+  261.63, 392.0, 523.25,
+];
+const ZARATHUSTRA_SPIRIT_B_HZ: readonly number[] = [
+  493.88, 622.25, 739.99, 987.77,
+];
+const ZARATHUSTRA_NATURE_C_HZ: readonly number[] = [
+  65.41, 98.0, 65.41, 65.41,
+];
+
+const INTERSTELLAR_MOTIF_HZ: readonly number[] = [
+  440.0, 659.25, 493.88, 659.25, 523.25, 659.25, 493.88, 659.25,
+];
+const INTERSTELLAR_PEDAL_HZ: readonly number[] = [
+  43.65, 43.65, 49.0, 49.0, 55.0, 55.0, 41.2, 41.2,
+];
+const INTERSTELLAR_ARPEGGIO_CHORDS_HZ: readonly (readonly number[])[] = [
+  [174.61, 220.0, 261.63, 329.63], // Fmaj7
+  [196.0, 246.94, 293.66, 329.63], // G6
+  [220.0, 261.63, 329.63, 440.0], // Am
+  [196.0, 246.94, 329.63, 392.0], // Em/G
+];
+
+// Rachmaninoff Prelude in C-sharp minor Op. 3 No. 2 Russian bell octaves
+const RACHMANINOFF_BELL_OCTAVES: Readonly<
+  Record<
+    RachmaninoffBellPitchId,
+    {
+      readonly subHz: number;
+      readonly lowHz: number;
+      readonly highHz: number;
+    }
+  >
+> = {
+  A: { subHz: 55.0, lowHz: 110.0, highHz: 220.0 },
+  'G#': { subHz: 51.91, lowHz: 103.83, highHz: 207.65 },
+  'C#': { subHz: 34.65, lowHz: 69.3, highHz: 138.59 },
+};
+const RACHMANINOFF_AGITATO_TOP_HZ: readonly number[] = [
+  277.18, 311.13, 329.63, 369.99, 392.0, 415.3, 440.0, 523.25, 554.37,
+];
+const RACHMANINOFF_AGITATO_INNER_HZ: readonly number[] = [
+  207.65, 220.0, 246.94, 277.18, 293.66, 311.13, 329.63, 415.3, 415.3,
 ];
 
 function clamp(value: number, min: number, max: number): number {
@@ -4037,6 +4170,1514 @@ class SoundLabAudioEngine {
         this.activeStepClearCallback = null;
         onStepChange(null);
       });
+    }
+  }
+
+  private schedulePiccoloFluteNote(
+    ctx: AudioContext,
+    options: {
+      readonly freqHz: number;
+      readonly startAt: number;
+      readonly durationSec: number;
+      readonly peakGain: number;
+      readonly pan?: number;
+      readonly space?: CathedralSpaceId;
+      readonly reverbMix?: number;
+      readonly airyLevel?: number;
+    },
+  ): void {
+    const safeFreq = clamp(options.freqHz, 220, 12500);
+    const safeDuration = Math.max(0.12, options.durationSec);
+    const space = options.space ?? 'salon';
+    const reverbMix = options.reverbMix ?? 0.36;
+
+    try {
+      const voiceGain = ctx.createGain();
+      const attack = Math.min(0.032, safeDuration * 0.32);
+      const release = Math.min(0.095, safeDuration * 0.42);
+      const sustainEnd = Math.max(
+        options.startAt + attack,
+        options.startAt + safeDuration - release,
+      );
+
+      voiceGain.gain.setValueAtTime(0.0001, options.startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, options.peakGain),
+        options.startAt + attack,
+      );
+      voiceGain.gain.setValueAtTime(
+        Math.max(0.001, options.peakGain),
+        sustainEnd,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        options.startAt + safeDuration,
+      );
+
+      const oscMain = ctx.createOscillator();
+      const oscOver = ctx.createOscillator();
+      oscMain.type = 'sine';
+      oscOver.type = 'sine';
+      setParamValue(oscMain.frequency, safeFreq, options.startAt);
+      setParamValue(
+        oscOver.frequency,
+        clamp(safeFreq * 2, 440, 13000),
+        options.startAt,
+      );
+
+      const gMain = ctx.createGain();
+      const gOver = ctx.createGain();
+      gMain.gain.setValueAtTime(0.84, options.startAt);
+      gOver.gain.setValueAtTime(0.16, options.startAt);
+
+      oscMain.connect(gMain);
+      oscOver.connect(gOver);
+      gMain.connect(voiceGain);
+      gOver.connect(voiceGain);
+
+      if (safeDuration >= 0.24) {
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = 'sine';
+        setParamValue(lfo.frequency, 5.6, options.startAt);
+        lfoGain.gain.setValueAtTime(0.0001, options.startAt);
+        lfoGain.gain.linearRampToValueAtTime(
+          safeFreq * 0.005,
+          options.startAt + 0.12,
+        );
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscMain.frequency);
+        this.registerSource(lfo);
+        lfo.start(options.startAt);
+        lfo.stop(options.startAt + safeDuration + 0.03);
+      }
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt: options.startAt,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+
+      this.registerSource(oscMain, voiceGain);
+      this.registerSource(oscOver, voiceGain);
+      oscMain.start(options.startAt);
+      oscOver.start(options.startAt);
+      oscMain.stop(options.startAt + safeDuration + 0.03);
+      oscOver.stop(options.startAt + safeDuration + 0.03);
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz: safeFreq,
+        startAt: options.startAt,
+        durationSec: safeDuration,
+        peakGain: options.peakGain,
+        wave: 'sine',
+        attackSec: 0.03,
+        releaseSec: 0.09,
+        pan: options.pan,
+        space,
+        reverbMix,
+      });
+    }
+
+    // Airy embouchure jet chiff
+    this.scheduleNoiseTransient(ctx, {
+      startAt: options.startAt,
+      durationSec: 0.026,
+      peakGain: options.peakGain * (options.airyLevel ?? 0.16),
+      filterType: 'bandpass',
+      filterFreqHz: clamp(safeFreq * 1.4, 1600, 6400),
+      filterQ: 2.2,
+      space,
+      reverbMix: reverbMix * 0.7,
+      pan: options.pan,
+    });
+  }
+
+  private scheduleBoleroSnareHit(
+    ctx: AudioContext,
+    startAt: number,
+    peakGain: number,
+    isAccent: boolean,
+  ): void {
+    // Crisp filtered snare wire burst
+    this.scheduleNoiseTransient(ctx, {
+      startAt,
+      durationSec: isAccent ? 0.092 : 0.056,
+      peakGain: peakGain * (isAccent ? 1.0 : 0.72),
+      filterType: 'bandpass',
+      filterFreqHz: isAccent ? 2850 : 3250,
+      filterQ: 1.15,
+      space: 'salon',
+      reverbMix: 0.24,
+      pan: -0.08,
+    });
+
+    // Tight snare drum shell body resonance (also ensures audible pulse on minimal mocks)
+    this.scheduleTone(ctx, {
+      freqHz: isAccent ? 192 : 206,
+      startAt,
+      durationSec: isAccent ? 0.068 : 0.044,
+      peakGain: peakGain * (isAccent ? 0.42 : 0.26),
+      wave: 'triangle',
+      attackSec: 0.003,
+      releaseSec: 0.036,
+      pan: -0.08,
+      space: 'salon',
+      reverbMix: 0.2,
+    });
+  }
+
+  private scheduleTromboneGlissando(
+    ctx: AudioContext,
+    startAt: number,
+    startHz: number,
+    endHz: number,
+    durationSec: number,
+    peakGain: number,
+    pan = 0.2,
+  ): void {
+    const safeDuration = Math.max(0.24, durationSec);
+    try {
+      const voiceGain = ctx.createGain();
+      voiceGain.gain.setValueAtTime(0.0001, startAt);
+      voiceGain.gain.linearRampToValueAtTime(
+        Math.max(0.001, peakGain),
+        startAt + 0.025,
+      );
+      voiceGain.gain.setValueAtTime(
+        Math.max(0.001, peakGain * 0.92),
+        startAt + safeDuration * 0.72,
+      );
+      voiceGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        startAt + safeDuration,
+      );
+
+      let target: AudioNode = voiceGain;
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2200, startAt);
+        lp.frequency.exponentialRampToValueAtTime(
+          780,
+          startAt + safeDuration * 0.92,
+        );
+        setParamValue(lp.Q, 1.5, startAt);
+        lp.connect(voiceGain);
+        target = lp;
+      }
+
+      const oscSaw = ctx.createOscillator();
+      const oscTri = ctx.createOscillator();
+      oscSaw.type = 'sawtooth';
+      oscTri.type = 'triangle';
+      oscSaw.frequency.setValueAtTime(startHz, startAt);
+      oscSaw.frequency.exponentialRampToValueAtTime(
+        Math.max(40, endHz),
+        startAt + safeDuration * 0.86,
+      );
+      oscTri.frequency.setValueAtTime(startHz, startAt);
+      oscTri.frequency.exponentialRampToValueAtTime(
+        Math.max(40, endHz),
+        startAt + safeDuration * 0.86,
+      );
+
+      const gSaw = ctx.createGain();
+      const gTri = ctx.createGain();
+      gSaw.gain.setValueAtTime(0.68, startAt);
+      gTri.gain.setValueAtTime(0.42, startAt);
+
+      oscSaw.connect(gSaw);
+      oscTri.connect(gTri);
+      gSaw.connect(target);
+      gTri.connect(target);
+
+      this.routeOutput(ctx, voiceGain, {
+        startAt,
+        pan,
+        space: 'cathedral',
+        reverbMix: 0.42,
+      });
+
+      this.registerSource(oscSaw, voiceGain);
+      this.registerSource(oscTri, voiceGain);
+      oscSaw.start(startAt);
+      oscTri.start(startAt);
+      oscSaw.stop(startAt + safeDuration + 0.03);
+      oscTri.stop(startAt + safeDuration + 0.03);
+    } catch {
+      this.scheduleTone(ctx, {
+        freqHz: endHz,
+        startAt,
+        durationSec: safeDuration,
+        peakGain,
+        wave: 'sawtooth',
+        attackSec: 0.02,
+        releaseSec: 0.1,
+        pan,
+        space: 'cathedral',
+        reverbMix: 0.42,
+      });
+    }
+  }
+
+  private scheduleClockTick(
+    ctx: AudioContext,
+    startAt: number,
+    peakGain: number,
+    isAccent: boolean,
+  ): void {
+    this.scheduleNoiseTransient(ctx, {
+      startAt,
+      durationSec: 0.012,
+      peakGain: peakGain * (isAccent ? 1.0 : 0.68),
+      filterType: 'bandpass',
+      filterFreqHz: isAccent ? 3600 : 2800,
+      filterQ: 3.4,
+      space: 'chapel',
+      reverbMix: 0.14,
+      pan: isAccent ? 0.14 : -0.14,
+    });
+    this.scheduleTone(ctx, {
+      freqHz: isAccent ? 2280 : 1760,
+      startAt,
+      durationSec: 0.018,
+      peakGain: peakGain * (isAccent ? 0.28 : 0.18),
+      wave: 'sine',
+      attackSec: 0.002,
+      releaseSec: 0.012,
+      pan: isAccent ? 0.14 : -0.14,
+      space: 'chapel',
+      reverbMix: 0.12,
+    });
+  }
+
+  playBoleroSpectralOrgan(options: BoleroSpectralPlayOptions): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+    const stepSec = 0.34;
+    const isEMajor = options.modulation === 'e-major';
+    const transpose = isEMajor ? MAJOR_THIRD_RATIO : 1;
+
+    const allHarmonicLayersOff =
+      !options.horn &&
+      !options.celesta &&
+      !options.piccolo2 &&
+      !options.piccolo1;
+    const useHorn =
+      options.horn || (allHarmonicLayersOff && !options.snareOstinato);
+    const useSnare = options.snareOstinato || allHarmonicLayersOff;
+
+    const activeSpectralCount =
+      (useHorn ? 1 : 0) +
+      (options.celesta ? 1 : 0) +
+      (options.piccolo2 ? 1 : 0) +
+      (options.piccolo1 ? 1 : 0);
+    const mixScale = 1 / Math.sqrt(Math.max(1, activeSpectralCount * 0.72));
+
+    BOLERO_C_MAJOR_HZ.forEach((rawFreq, idx) => {
+      const freq = rawFreq * transpose;
+      const startAt = base + idx * stepSec;
+      const isFinal = idx === BOLERO_C_MAJOR_HZ.length - 1;
+      const noteDur = isFinal ? stepSec * 2.05 : stepSec * 0.94;
+
+      // 1st harmonic: warm French horn fundamental (Rehearsal 8)
+      if (useHorn) {
+        const hornGain =
+          allHarmonicLayersOff && !options.snareOstinato
+            ? 0.095
+            : (isFinal ? 0.145 : 0.13) * mixScale;
+        this.scheduleBaroqueTrumpetNote(ctx, {
+          freqHz: freq,
+          startAt,
+          durationSec: noteDur,
+          peakGain: hornGain,
+          space: 'salon',
+          pan: -0.18,
+          warmHorn: true,
+        });
+      }
+
+      // 2nd and 4th harmonics: crystalline celesta octave + double-octave
+      if (options.celesta) {
+        this.scheduleCelestaNote(
+          ctx,
+          freq * 2,
+          startAt + 0.004,
+          isFinal ? 0.88 : stepSec * 1.28,
+          0.11 * mixScale,
+          0.08,
+        );
+        this.scheduleCelestaNote(
+          ctx,
+          freq * 4,
+          startAt + 0.008,
+          isFinal ? 0.68 : stepSec * 0.96,
+          0.058 * mixScale,
+          0.14,
+        );
+      }
+
+      // 3rd harmonic: Piccolo 2 in G (duodecima = octave + fifth)
+      if (options.piccolo2) {
+        this.schedulePiccoloFluteNote(ctx, {
+          freqHz: freq * 3,
+          startAt: startAt + 0.006,
+          durationSec: noteDur * 0.92,
+          peakGain: 0.082 * mixScale,
+          pan: -0.06,
+          space: 'salon',
+          reverbMix: 0.34,
+        });
+      }
+
+      // 5th harmonic: Piccolo 1 in E (two octaves + major third)
+      if (options.piccolo1) {
+        this.schedulePiccoloFluteNote(ctx, {
+          freqHz: freq * 5,
+          startAt: startAt + 0.008,
+          durationSec: noteDur * 0.88,
+          peakGain: 0.064 * mixScale,
+          pan: 0.22,
+          space: 'salon',
+          reverbMix: 0.36,
+          airyLevel: 0.2,
+        });
+      }
+
+      // Authentic 3/4 Bolero snare ostinato with triplet subdivisions
+      if (useSnare) {
+        const snareLevel =
+          allHarmonicLayersOff && !options.snareOstinato ? 0.068 : 0.092;
+        const beatInBar = idx % 3;
+        this.scheduleBoleroSnareHit(ctx, startAt, snareLevel, beatInBar === 0);
+
+        if (beatInBar === 0 || beatInBar === 1) {
+          // Crisp Bolero sixteenth-triplet figure leading into next beat
+          const tripBase = startAt + stepSec * 0.5;
+          const tripStep = (stepSec * 0.5) / 3;
+          this.scheduleBoleroSnareHit(ctx, tripBase, snareLevel * 0.62, false);
+          this.scheduleBoleroSnareHit(
+            ctx,
+            tripBase + tripStep,
+            snareLevel * 0.58,
+            false,
+          );
+          this.scheduleBoleroSnareHit(
+            ctx,
+            tripBase + tripStep * 2,
+            snareLevel * 0.68,
+            false,
+          );
+        } else if (!isFinal) {
+          this.scheduleBoleroSnareHit(
+            ctx,
+            startAt + stepSec * 0.5,
+            snareLevel * 0.72,
+            false,
+          );
+        }
+      }
+
+      // Dramatic E-major finale trombone glissando + bass drum accent on final beat
+      if (isEMajor && isFinal) {
+        this.scheduleTromboneGlissando(
+          ctx,
+          startAt + 0.04,
+          164.81,
+          82.41,
+          0.66,
+          0.165,
+          0.22,
+        );
+        this.scheduleTimpaniBoom(ctx, startAt, 0.18, 112, 52, 0.68);
+      }
+    });
+
+    if (options.onStepChange) {
+      const onStepChange = options.onStepChange;
+      this.activeStepClearCallback = () => onStepChange(null);
+      const totalSteps = BOLERO_C_MAJOR_HZ.length;
+      for (let idx = 0; idx < totalSteps; idx += 1) {
+        this.scheduleTimer(idx * stepSec * 1000 + 20, () => {
+          onStepChange(idx);
+        });
+      }
+      this.scheduleTimer(((totalSteps - 1) * stepSec + 0.76) * 1000, () => {
+        this.activeStepClearCallback = null;
+        onStepChange(null);
+      });
+    }
+  }
+
+  playTristanProkofievLab(options: TristanProkofievPlayOptions): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+    const stepOffsetsSec: number[] = [];
+    let endOffsetSec = 0;
+
+    if (options.mode === 'tristan') {
+      const resolution = options.resolution ?? 'tristan-e7';
+      const offsets: readonly number[] = [0, 1.05, 2.25, 3.45];
+      offsets.forEach((sec) => stepOffsetsSec.push(sec));
+
+      // Step 0: Cello rising minor sixth (A2 -> F3 -> E3)
+      const celloNotes: readonly {
+        readonly freq: number;
+        readonly offset: number;
+        readonly dur: number;
+      }[] = [
+        { freq: 110.0, offset: 0, dur: 0.42 },
+        { freq: 174.61, offset: 0.36, dur: 0.44 },
+        { freq: 164.81, offset: 0.74, dur: 0.34 },
+      ];
+      for (const note of celloNotes) {
+        this.scheduleBowedStringNote(ctx, {
+          freqHz: note.freq,
+          startAt: base + note.offset,
+          durationSec: note.dur,
+          peakGain: 0.135,
+          attackSec: 0.06,
+          releaseSec: 0.12,
+          lowpassHz: 1500,
+          vibrato: true,
+          pan: -0.22,
+          space: 'cathedral',
+          reverbMix: 0.42,
+        });
+      }
+
+      // Step 1: Iconic Tristan chord (F3 - B3 - D#4 - G#4)
+      const tristanAt = base + offsets[1];
+      TRISTAN_CHORD_HZ.forEach((freq, idx) => {
+        this.scheduleBowedStringNote(ctx, {
+          freqHz: freq,
+          startAt: tristanAt + idx * 0.012,
+          durationSec: 1.22,
+          peakGain: 0.092,
+          attackSec: 0.085,
+          releaseSec: 0.2,
+          lowpassHz: 2350,
+          vibrato: idx >= 2,
+          pan: -0.24 + idx * 0.16,
+          space: 'cathedral',
+          reverbMix: 0.48,
+        });
+        if (idx >= 2) {
+          this.scheduleClarinetNote(
+            ctx,
+            freq,
+            tristanAt + 0.02,
+            1.14,
+            0.068,
+            idx === 2 ? -0.06 : 0.14,
+          );
+        }
+      });
+
+      // Step 2: Oboe chromatic sigh (G#4 -> A4 -> A#4 -> B4) into unresolved E7
+      const sighAt = base + offsets[2];
+      TRISTAN_E7_CHORD_HZ.forEach((freq, idx) => {
+        this.scheduleBowedStringNote(ctx, {
+          freqHz: freq,
+          startAt: sighAt,
+          durationSec: 1.24,
+          peakGain: 0.084,
+          attackSec: 0.07,
+          releaseSec: 0.18,
+          lowpassHz: 2200,
+          vibrato: idx >= 2,
+          pan: -0.26 + idx * 0.17,
+          space: 'cathedral',
+          reverbMix: 0.46,
+        });
+      });
+      TRISTAN_OBOE_SIGH_HZ.forEach((freq, idx) => {
+        const isLast = idx === TRISTAN_OBOE_SIGH_HZ.length - 1;
+        this.scheduleClarinetNote(
+          ctx,
+          freq,
+          sighAt + idx * 0.26,
+          isLast ? 0.54 : 0.29,
+          isLast ? 0.115 : 0.098,
+          0.12,
+        );
+      });
+
+      // Step 3: Resolution branch
+      const resAt = base + offsets[3];
+      if (resolution === 'tristan-e7') {
+        const e7Spread: readonly number[] = [
+          82.41, 164.81, 207.65, 246.94, 293.66, 493.88,
+        ];
+        e7Spread.forEach((freq, idx) => {
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt: resAt + idx * 0.01,
+            durationSec: 1.62,
+            peakGain: idx === 0 ? 0.095 : 0.078,
+            attackSec: 0.09,
+            releaseSec: 0.34,
+            lowpassHz: 2300,
+            vibrato: idx >= 3,
+            pan: -0.3 + idx * 0.12,
+            space: 'cathedral',
+            reverbMix: 0.54,
+          });
+        });
+        this.scheduleClarinetNote(ctx, 493.88, resAt + 0.03, 1.48, 0.088, 0.14);
+      } else if (resolution === 'deceptive-f') {
+        TRISTAN_DECEPTIVE_F_HZ.forEach((freq, idx) => {
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt: resAt + idx * 0.01,
+            durationSec: 1.6,
+            peakGain: idx === 0 ? 0.115 : 0.088,
+            attackSec: 0.07,
+            releaseSec: 0.32,
+            lowpassHz: 2500,
+            vibrato: idx >= 2,
+            pan: -0.28 + idx * 0.14,
+            space: 'cathedral',
+            reverbMix: 0.5,
+          });
+        });
+        this.scheduleBaroqueTrumpetNote(ctx, {
+          freqHz: 174.61,
+          startAt: resAt + 0.02,
+          durationSec: 1.4,
+          peakGain: 0.088,
+          space: 'cathedral',
+          pan: -0.14,
+          warmHorn: true,
+        });
+      } else {
+        // 'liebestod-b': radiant B major (H-dur) transfiguration with harp and celesta halo
+        TRISTAN_LIEBESTOD_B_HZ.forEach((freq, idx) => {
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt: resAt + idx * 0.014,
+            durationSec: 1.78,
+            peakGain: idx === 0 ? 0.105 : 0.082,
+            attackSec: 0.11,
+            releaseSec: 0.38,
+            lowpassHz: 2900,
+            vibrato: idx >= 2,
+            pan: -0.32 + idx * 0.13,
+            space: 'cathedral',
+            reverbMix: 0.58,
+          });
+          this.scheduleHarpPluck(
+            ctx,
+            freq,
+            resAt + idx * 0.065,
+            1.35,
+            0.056,
+            -0.25 + idx * 0.1,
+          );
+        });
+        [493.88, 622.25, 739.99, 987.77].forEach((freq, idx) => {
+          this.scheduleCelestaNote(
+            ctx,
+            freq,
+            resAt + 0.12 + idx * 0.09,
+            1.15,
+            0.062,
+            0.08 + idx * 0.08,
+          );
+        });
+      }
+
+      endOffsetSec = 5.15;
+    } else if (options.julietWindow) {
+      // Prokofiev B-section Moderato tranquillo: solo flute, celesta, translucent strings
+      const stepSec = 0.36;
+      PROKOFIEV_JULIET_FLUTE_HZ.forEach((freq, idx) => {
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        const isFinal = idx === PROKOFIEV_JULIET_FLUTE_HZ.length - 1;
+        const noteDur = isFinal ? stepSec * 2.1 : stepSec * 1.04;
+        stepOffsetsSec.push(offsetSec);
+
+        this.schedulePiccoloFluteNote(ctx, {
+          freqHz: freq,
+          startAt,
+          durationSec: noteDur,
+          peakGain: 0.12,
+          pan: 0.1,
+          space: 'salon',
+          reverbMix: 0.42,
+        });
+
+        this.scheduleCelestaNote(
+          ctx,
+          freq * (idx % 2 === 0 ? 1 : 2),
+          startAt + 0.015,
+          isFinal ? 0.92 : stepSec * 1.35,
+          0.066,
+          0.26,
+        );
+
+        const bassHz = PROKOFIEV_JULIET_BASS_HZ[idx] ?? 123.47;
+        this.scheduleBowedStringNote(ctx, {
+          freqHz: bassHz,
+          startAt,
+          durationSec: noteDur * 1.08,
+          peakGain: 0.082,
+          attackSec: 0.065,
+          releaseSec: 0.16,
+          lowpassHz: 1800,
+          vibrato: true,
+          pan: -0.26,
+          space: 'salon',
+          reverbMix: 0.42,
+        });
+        if (idx % 2 === 0 || isFinal) {
+          this.scheduleHarpPluck(ctx, bassHz * 2, startAt, 0.72, 0.06, -0.14);
+        }
+      });
+
+      endOffsetSec = PROKOFIEV_JULIET_FLUTE_HZ.length * stepSec + 0.55;
+    } else {
+      // Prokofiev Dance of the Knights (Allegro pesante, e-moll)
+      const displacement = options.displacementPct ?? 100;
+      const melodyTable =
+        displacement === 0
+          ? PROKOFIEV_DIATONIC_HZ
+          : displacement === 50
+            ? PROKOFIEV_HALF_DISPLACED_HZ
+            : PROKOFIEV_FULL_DISPLACED_HZ;
+      let cursorSec = 0;
+
+      melodyTable.forEach((freq, idx) => {
+        const isHeavyBeat = idx % 2 === 0;
+        const isFinal = idx === melodyTable.length - 1;
+        const stepDur = isFinal ? 0.54 : isHeavyBeat ? 0.44 : 0.24;
+        const startAt = base + cursorSec;
+        stepOffsetsSec.push(cursorSec);
+        cursorSec += stepDur;
+
+        const bassHz = PROKOFIEV_BASS_OSTINATO_HZ[idx] ?? 82.41;
+
+        // Heavy low brass / tuba ostinato
+        this.scheduleBaroqueTrumpetNote(ctx, {
+          freqHz: bassHz,
+          startAt,
+          durationSec: Math.max(0.18, stepDur * 0.88),
+          peakGain: isHeavyBeat ? 0.135 : 0.105,
+          space: 'salon',
+          pan: -0.24,
+          warmHorn: true,
+        });
+
+        // Pounding low strings & timpani weight on dotted downbeats
+        this.schedulePizzicatoHit(
+          ctx,
+          bassHz * 2,
+          startAt,
+          0.18,
+          isHeavyBeat ? 0.11 : 0.08,
+          isHeavyBeat,
+        );
+        if (isHeavyBeat || isFinal) {
+          this.scheduleTimpaniBoom(
+            ctx,
+            startAt,
+            isFinal ? 0.145 : 0.115,
+            bassHz * 1.45,
+            bassHz,
+            0.34,
+          );
+        }
+
+        // Biting angular violin theme
+        this.scheduleBowedStringNote(ctx, {
+          freqHz: freq,
+          startAt,
+          durationSec: isFinal ? 0.68 : stepDur * 0.92,
+          peakGain: isHeavyBeat ? 0.12 : 0.098,
+          attackSec: 0.022,
+          releaseSec: 0.08,
+          lowpassHz: 3100,
+          vibrato: false,
+          pan: 0.24,
+          space: 'salon',
+          reverbMix: 0.3,
+        });
+
+        // Chromatic/octatonic crunch layers scaled by displacementPct
+        if (displacement >= 50 && (idx === 2 || idx === 4 || idx === 6)) {
+          this.scheduleBaroqueTrumpetNote(ctx, {
+            freqHz: freq * 0.5,
+            startAt: startAt + 0.008,
+            durationSec: stepDur * 0.84,
+            peakGain: displacement === 100 ? 0.09 : 0.062,
+            space: 'salon',
+            pan: 0.16,
+            warmHorn: false,
+          });
+        }
+
+        if (displacement === 100) {
+          // Distinctive Prokofiev reedy tenor-sax middle layer + Capulet semitone crunch
+          const saxHz = PROKOFIEV_TENOR_SAX_HZ[idx] ?? 164.81;
+          this.scheduleClarinetNote(
+            ctx,
+            saxHz,
+            startAt + 0.006,
+            Math.max(0.16, stepDur * 0.88),
+            0.105,
+            0.04,
+          );
+        }
+      });
+
+      endOffsetSec = cursorSec + 0.42;
+    }
+
+    if (options.onStepChange) {
+      const onStepChange = options.onStepChange;
+      this.activeStepClearCallback = () => onStepChange(null);
+      stepOffsetsSec.forEach((offsetSec, idx) => {
+        this.scheduleTimer(offsetSec * 1000 + 20, () => {
+          onStepChange(idx);
+        });
+      });
+      this.scheduleTimer(endOffsetSec * 1000, () => {
+        this.activeStepClearCallback = null;
+        onStepChange(null);
+      });
+    }
+  }
+
+  playZarathustraInterstellarCosmos(options: CosmosLabPlayOptions): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+    const stepOffsetsSec: number[] = [];
+    let endOffsetSec = 0;
+
+    if (options.mode === 'zarathustra-sunrise') {
+      const wave = options.sunriseWave ?? 1;
+      const offsets: readonly number[] = [0, 0.62, 1.22, 1.82, 2.52];
+      offsets.forEach((sec) => stepOffsetsSec.push(sec));
+
+      // Step 0: 32-foot C1/C2 organ pedal + double bass drone
+      this.schedulePipeOrganNote(ctx, {
+        freqHz: 65.41,
+        startAt: base,
+        durationSec: wave === 3 ? 4.4 : 3.9,
+        peakGain: 0.14,
+        stops: ['subbass16', 'principal8'],
+        space: 'cathedral',
+        pan: 0,
+      });
+      this.scheduleTone(ctx, {
+        freqHz: 32.7,
+        startAt: base,
+        durationSec: wave === 3 ? 4.35 : 3.85,
+        peakGain: 0.085,
+        wave: 'sine',
+        attackSec: 0.18,
+        releaseSec: 0.45,
+        space: 'cathedral',
+        reverbMix: 0.45,
+      });
+      this.scheduleBowedStringNote(ctx, {
+        freqHz: 65.41,
+        startAt: base + 0.04,
+        durationSec: 2.5,
+        peakGain: 0.085,
+        attackSec: 0.16,
+        releaseSec: 0.28,
+        lowpassHz: 900,
+        vibrato: false,
+        pan: -0.25,
+        space: 'cathedral',
+        reverbMix: 0.5,
+      });
+
+      // Steps 1..3: 4 trumpets playing C4 - G4 - C5 fanfare
+      ZARATHUSTRA_TRUMPET_FANFARE_HZ.forEach((freq, idx) => {
+        const startAt = base + offsets[idx + 1];
+        const dur = idx === 2 ? 0.68 : 0.58;
+        this.scheduleBaroqueTrumpetNote(ctx, {
+          freqHz: freq,
+          startAt,
+          durationSec: dur,
+          peakGain: 0.125,
+          space: 'cathedral',
+          pan: -0.14,
+          warmHorn: false,
+        });
+        this.scheduleBaroqueTrumpetNote(ctx, {
+          freqHz: freq,
+          startAt: startAt + 0.008,
+          durationSec: dur,
+          peakGain: 0.11,
+          space: 'cathedral',
+          pan: 0.14,
+          warmHorn: false,
+        });
+      });
+
+      // Timpani C - G thunder under the C5 arrival
+      const timpAt = base + offsets[3];
+      this.scheduleTimpaniBoom(ctx, timpAt, 0.15, 78, 65.41, 0.42);
+      this.scheduleTimpaniBoom(ctx, timpAt + 0.28, 0.16, 112, 98.0, 0.42);
+
+      // Step 4: Sunrise wave harmonic climax
+      const climaxAt = base + offsets[4];
+      const scheduleChordTutti = (
+        chordHz: readonly number[],
+        startAt: number,
+        dur: number,
+        fullOrgan: boolean,
+      ) => {
+        chordHz.forEach((freq, cIdx) => {
+          this.scheduleBaroqueTrumpetNote(ctx, {
+            freqHz: freq,
+            startAt: startAt + cIdx * 0.006,
+            durationSec: dur,
+            peakGain: 0.088,
+            space: 'cathedral',
+            pan: -0.26 + (cIdx / Math.max(1, chordHz.length - 1)) * 0.52,
+            warmHorn: freq < 220,
+          });
+          this.scheduleBowedStringNote(ctx, {
+            freqHz: freq,
+            startAt,
+            durationSec: dur * 1.06,
+            peakGain: 0.074,
+            attackSec: 0.05,
+            releaseSec: 0.26,
+            lowpassHz: 3000,
+            vibrato: freq >= 260,
+            pan: 0.24 - (cIdx / Math.max(1, chordHz.length - 1)) * 0.48,
+            space: 'cathedral',
+            reverbMix: 0.56,
+          });
+          if (fullOrgan && cIdx < 5) {
+            this.schedulePipeOrganNote(ctx, {
+              freqHz: freq,
+              startAt,
+              durationSec: dur * 1.15,
+              peakGain: 0.09,
+              stops: [
+                'subbass16',
+                'principal8',
+                'flute4',
+                'nazard223',
+                'mixture',
+                'trumpet8',
+              ],
+              space: 'cathedral',
+              pan: -0.18 + cIdx * 0.09,
+            });
+          }
+        });
+      };
+
+      if (wave === 1) {
+        // Wave 1: C major -> C minor
+        scheduleChordTutti([130.81, 261.63, 329.63, 392.0, 523.25], climaxAt, 0.62, false);
+        scheduleChordTutti([130.81, 261.63, 311.13, 392.0, 523.25], climaxAt + 0.64, 1.15, false);
+        this.scheduleTimpaniBoom(ctx, climaxAt + 0.64, 0.175, 82, 65.41, 0.58);
+        endOffsetSec = 4.45;
+      } else if (wave === 2) {
+        // Wave 2: C minor -> C major
+        scheduleChordTutti([130.81, 261.63, 311.13, 392.0, 523.25], climaxAt, 0.62, false);
+        scheduleChordTutti([130.81, 261.63, 329.63, 392.0, 523.25], climaxAt + 0.64, 1.2, false);
+        this.scheduleTimpaniBoom(ctx, climaxAt + 0.64, 0.18, 114, 98.0, 0.55);
+        this.scheduleTimpaniBoom(ctx, climaxAt + 0.92, 0.19, 82, 65.41, 0.65);
+        endOffsetSec = 4.55;
+      } else {
+        // Wave 3: A minor -> diatonic surge -> huge C major cathedral organ + brass tutti
+        scheduleChordTutti([110.0, 220.0, 261.63, 329.63, 440.0], climaxAt, 0.48, false);
+        scheduleChordTutti([123.47, 246.94, 293.66, 349.23, 493.88], climaxAt + 0.5, 0.46, false);
+        scheduleChordTutti(
+          [130.81, 196.0, 261.63, 329.63, 392.0, 523.25],
+          climaxAt + 0.98,
+          1.45,
+          true,
+        );
+        this.scheduleTimpaniBoom(ctx, climaxAt + 0.98, 0.2, 86, 65.41, 0.72);
+        endOffsetSec = 5.15;
+      }
+    } else if (options.mode === 'zarathustra-bitonal') {
+      const requestedSpirit = options.spiritBMajor ?? true;
+      const requestedNature = options.natureC ?? true;
+      const useSpirit = requestedSpirit;
+      const useNature = requestedNature || !requestedSpirit;
+      const stepSec = 0.72;
+
+      for (let idx = 0; idx < 4; idx += 1) {
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        stepOffsetsSec.push(offsetSec);
+
+        if (useSpirit && (idx === 0 || idx === 2)) {
+          ZARATHUSTRA_SPIRIT_B_HZ.forEach((freq, sIdx) => {
+            this.schedulePiccoloFluteNote(ctx, {
+              freqHz: freq,
+              startAt: startAt + sIdx * 0.014,
+              durationSec: stepSec * 1.48,
+              peakGain: 0.056,
+              pan: -0.2 + sIdx * 0.14,
+              space: 'cathedral',
+              reverbMix: 0.58,
+            });
+            this.scheduleBowedStringNote(ctx, {
+              freqHz: freq,
+              startAt: startAt + 0.02,
+              durationSec: stepSec * 1.56,
+              peakGain: 0.048,
+              attackSec: 0.14,
+              releaseSec: 0.28,
+              lowpassHz: 3200,
+              vibrato: true,
+              pan: 0.22 - sIdx * 0.14,
+              space: 'cathedral',
+              reverbMix: 0.62,
+            });
+          });
+        }
+
+        if (useNature && (idx >= 1 || !useSpirit)) {
+          const natureHz = ZARATHUSTRA_NATURE_C_HZ[idx] ?? 65.41;
+          this.schedulePizzicatoHit(
+            ctx,
+            natureHz,
+            startAt,
+            0.46,
+            idx === 3 ? 0.145 : 0.125,
+            idx === 3,
+          );
+          if (idx === 3) {
+            this.scheduleTimpaniBoom(ctx, startAt, 0.095, 74, 65.41, 0.52);
+          }
+        }
+      }
+
+      endOffsetSec = 4 * stepSec + 0.65;
+    } else {
+      // 'interstellar': 8-step additive Hans Zimmer a-moll modal cycle (Fmaj7 - G6 - Am - Em/G)
+      const layers = clamp(Math.round(options.interstellarLayers ?? 4), 1, 4);
+      const stepSec = 0.42;
+      const layerNorm = 1 / Math.sqrt(Math.max(1, layers * 0.72));
+
+      INTERSTELLAR_MOTIF_HZ.forEach((motifHz, idx) => {
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        const isFinal = idx === INTERSTELLAR_MOTIF_HZ.length - 1;
+        stepOffsetsSec.push(offsetSec);
+
+        // Layer 1: intimate 2-note piano/organ motif
+        if (layers >= 1) {
+          this.schedulePianoVoice(
+            ctx,
+            motifHz,
+            startAt,
+            isFinal ? 1.1 : stepSec * 1.65,
+            0.135 * layerNorm,
+            {
+              brightness: 0.92,
+              pan: idx % 2 === 0 ? -0.14 : 0.14,
+              space: 'cathedral',
+              reverbMix: 0.48,
+            },
+          );
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: motifHz,
+            startAt: startAt + 0.008,
+            durationSec: isFinal ? 0.98 : stepSec * 1.2,
+            peakGain: 0.048 * layerNorm,
+            stops: ['flute4'],
+            space: 'cathedral',
+            pan: 0,
+          });
+        }
+
+        // Layer 2: crisp relativistic ticking clock sixteenth-note ostinato
+        if (layers >= 2) {
+          for (let sub = 0; sub < 4; sub += 1) {
+            this.scheduleClockTick(
+              ctx,
+              startAt + sub * (stepSec / 4),
+              0.088 * layerNorm,
+              sub === 0,
+            );
+          }
+        }
+
+        // Layer 3: swirling additive organ arpeggios
+        if (layers >= 3) {
+          const chordIdx = Math.floor(idx / 2) % INTERSTELLAR_ARPEGGIO_CHORDS_HZ.length;
+          const chord = INTERSTELLAR_ARPEGGIO_CHORDS_HZ[chordIdx] ?? [
+            220.0, 261.63, 329.63, 440.0,
+          ];
+          for (let aIdx = 0; aIdx < 3; aIdx += 1) {
+            const arpFreq = chord[(idx + aIdx) % chord.length] ?? 220.0;
+            this.schedulePipeOrganNote(ctx, {
+              freqHz: arpFreq,
+              startAt: startAt + aIdx * (stepSec / 3),
+              durationSec: stepSec * 0.62,
+              peakGain: 0.072 * layerNorm,
+              stops: ['principal8', 'flute4', 'nazard223'],
+              space: 'cathedral',
+              pan: -0.22 + aIdx * 0.22,
+            });
+          }
+        }
+
+        // Layer 4: 32-foot Temple Church organ pedal (F1 - G1 - A1 - E1) + lush strings tutti
+        if (layers >= 4 && idx % 2 === 0) {
+          const pedalHz = INTERSTELLAR_PEDAL_HZ[idx] ?? 43.65;
+          const barDur = idx === 6 ? stepSec * 2.6 : stepSec * 2.08;
+          this.schedulePipeOrganNote(ctx, {
+            freqHz: pedalHz * 2,
+            startAt,
+            durationSec: barDur,
+            peakGain: 0.145 * layerNorm,
+            stops: ['subbass16', 'principal8', 'mixture', 'trumpet8'],
+            space: 'cathedral',
+            pan: 0,
+          });
+          this.scheduleTone(ctx, {
+            freqHz: pedalHz,
+            startAt,
+            durationSec: barDur,
+            peakGain: 0.095 * layerNorm,
+            wave: 'sine',
+            attackSec: 0.08,
+            releaseSec: 0.28,
+            space: 'cathedral',
+            reverbMix: 0.5,
+          });
+
+          const chordIdx = Math.floor(idx / 2) % INTERSTELLAR_ARPEGGIO_CHORDS_HZ.length;
+          const chord = INTERSTELLAR_ARPEGGIO_CHORDS_HZ[chordIdx] ?? [
+            220.0, 261.63, 329.63, 440.0,
+          ];
+          chord.forEach((sFreq, sIdx) => {
+            this.scheduleBowedStringNote(ctx, {
+              freqHz: sFreq,
+              startAt: startAt + 0.015,
+              durationSec: barDur * 1.04,
+              peakGain: 0.068 * layerNorm,
+              attackSec: 0.11,
+              releaseSec: 0.28,
+              lowpassHz: 2700,
+              vibrato: sIdx >= 2,
+              pan: -0.32 + sIdx * 0.21,
+              space: 'cathedral',
+              reverbMix: 0.58,
+            });
+          });
+        }
+      });
+
+      endOffsetSec = INTERSTELLAR_MOTIF_HZ.length * stepSec + 0.72;
+    }
+
+    if (options.onStepChange) {
+      const onStepChange = options.onStepChange;
+      this.activeStepClearCallback = () => onStepChange(null);
+      stepOffsetsSec.forEach((offsetSec, idx) => {
+        this.scheduleTimer(offsetSec * 1000 + 20, () => {
+          onStepChange(idx);
+        });
+      });
+      this.scheduleTimer(endOffsetSec * 1000, () => {
+        this.activeStepClearCallback = null;
+        onStepChange(null);
+      });
+    }
+  }
+
+  playRachmaninoffBells(options: RachmaninoffBellsPlayOptions): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const base = ctx.currentTime + 0.025;
+    const resonance = clamp(options.pedalResonancePct, 0, 100) / 100;
+    const sustainScale = 0.65 + resonance * 1.15;
+    const reverbMix = 0.08 + resonance * 0.48;
+    const space: CathedralSpaceId = resonance > 0.55 ? 'cathedral' : 'salon';
+    const brightness = 1.12 - resonance * 0.22;
+
+    const stepOffsetsSec: number[] = [];
+    let endOffsetSec = 0;
+
+    if (options.section === 'lento') {
+      const stepSec = 0.62;
+      const bellOrder: readonly RachmaninoffBellPitchId[] = ['A', 'G#', 'C#'];
+
+      // Steps 0..2: Heavy descending A - G# - C# bass bell octaves
+      bellOrder.forEach((pitchId, idx) => {
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        stepOffsetsSec.push(offsetSec);
+        const bell = RACHMANINOFF_BELL_OCTAVES[pitchId];
+        const ringDur = (idx === 2 ? 1.55 : 1.05) * sustainScale;
+
+        this.schedulePianoVoice(ctx, bell.lowHz, startAt, ringDur, 0.165, {
+          brightness,
+          pan: -0.18,
+          space,
+          reverbMix,
+        });
+        this.schedulePianoVoice(
+          ctx,
+          bell.highHz,
+          startAt + 0.008,
+          ringDur * 0.94,
+          0.145,
+          {
+            brightness: brightness * 0.96,
+            pan: 0.12,
+            space,
+            reverbMix,
+          },
+        );
+        if (resonance > 0.12) {
+          this.scheduleTubularBellNote(
+            ctx,
+            bell.highHz,
+            startAt + 0.01,
+            ringDur * 0.85,
+            0.032 + resonance * 0.055,
+            0,
+          );
+        }
+      });
+
+      // Steps 3..5: Hushed pp alternating-hand cisz-moll echo chords
+      const echoChords: readonly (readonly number[])[] = [
+        [277.18, 329.63, 415.3],
+        [138.59, 207.65, 329.63],
+        [277.18, 329.63, 415.3, 554.37],
+      ];
+      echoChords.forEach((chord, cIdx) => {
+        const idx = cIdx + 3;
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        stepOffsetsSec.push(offsetSec);
+        const chordDur = (cIdx === 2 ? 1.25 : 0.72) * sustainScale;
+        const handPan = cIdx % 2 === 0 ? 0.2 : -0.2;
+
+        chord.forEach((freq, nIdx) => {
+          this.schedulePianoVoice(
+            ctx,
+            freq,
+            startAt + nIdx * 0.01,
+            chordDur,
+            0.068,
+            {
+              brightness: brightness * 0.82,
+              pan: handPan + (nIdx - 1) * 0.06,
+              space,
+              reverbMix,
+            },
+          );
+        });
+      });
+
+      endOffsetSec = 6 * stepSec + 0.75 * sustainScale;
+    } else if (options.section === 'agitato') {
+      // 9 steps of urgent 4/4 continuous eighth-note triplet chromatic surging waves
+      const stepSec = 0.22;
+      RACHMANINOFF_AGITATO_TOP_HZ.forEach((topHz, idx) => {
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        const isFinal = idx === RACHMANINOFF_AGITATO_TOP_HZ.length - 1;
+        stepOffsetsSec.push(offsetSec);
+
+        const innerHz = RACHMANINOFF_AGITATO_INNER_HZ[idx] ?? 207.65;
+        const swell = 0.85 + (idx / 8) * 0.35;
+        const tripDur = (isFinal ? 0.85 : 0.36) * sustainScale;
+
+        // Triplet 1: urgent chromatic top surge
+        this.schedulePianoVoice(ctx, topHz, startAt, tripDur, 0.125 * swell, {
+          brightness: brightness * 1.08,
+          pan: 0.18,
+          space,
+          reverbMix: reverbMix * 0.85,
+        });
+        // Triplet 2: inner harmonic pivot
+        this.schedulePianoVoice(
+          ctx,
+          innerHz,
+          startAt + stepSec / 3,
+          tripDur * 0.82,
+          0.088 * swell,
+          {
+            brightness,
+            pan: -0.06,
+            space,
+            reverbMix: reverbMix * 0.8,
+          },
+        );
+        // Triplet 3: upper octave rebound
+        this.schedulePianoVoice(
+          ctx,
+          topHz * 0.75,
+          startAt + (stepSec * 2) / 3,
+          tripDur * 0.78,
+          0.082 * swell,
+          {
+            brightness,
+            pan: 0.08,
+            space,
+            reverbMix: reverbMix * 0.8,
+          },
+        );
+
+        // Driving bass pulse on each triplet beat group (0, 3, 6)
+        if (idx % 3 === 0 || isFinal) {
+          const bassHz = idx === 0 ? 69.3 : idx === 3 ? 103.83 : 110.0;
+          this.schedulePianoVoice(
+            ctx,
+            bassHz,
+            startAt,
+            0.55 * sustainScale,
+            0.135 * swell,
+            {
+              brightness: brightness * 0.92,
+              pan: -0.26,
+              space,
+              reverbMix,
+            },
+          );
+        }
+      });
+
+      endOffsetSec = RACHMANINOFF_AGITATO_TOP_HZ.length * stepSec + 0.65 * sustainScale;
+    } else {
+      // 'reprise-4staff': monumental sfff 4-staff cathedral-bell return (6 steps)
+      const stepSec = 0.66;
+      const bellOrder: readonly RachmaninoffBellPitchId[] = ['A', 'G#', 'C#'];
+      const upperRepriseChords: readonly (readonly number[])[] = [
+        [220.0, 277.18, 329.63, 440.0],
+        [207.65, 246.94, 329.63, 415.3],
+        [277.18, 329.63, 415.3, 554.37],
+      ];
+
+      // Steps 0..2: Towering 4-staff A - G# - C# bass octaves + full upper harmonic chords + bell halo
+      bellOrder.forEach((pitchId, idx) => {
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        stepOffsetsSec.push(offsetSec);
+        const bell = RACHMANINOFF_BELL_OCTAVES[pitchId];
+        const ringDur = (idx === 2 ? 1.85 : 1.3) * sustainScale;
+
+        // Deep 4-staff bass octaves (sub + low + high)
+        this.schedulePianoVoice(ctx, bell.subHz, startAt, ringDur, 0.145, {
+          brightness: brightness * 0.85,
+          pan: -0.28,
+          space: 'cathedral',
+          reverbMix: Math.max(0.22, reverbMix),
+        });
+        this.schedulePianoVoice(
+          ctx,
+          bell.lowHz,
+          startAt + 0.005,
+          ringDur,
+          0.17,
+          {
+            brightness,
+            pan: -0.14,
+            space: 'cathedral',
+            reverbMix: Math.max(0.22, reverbMix),
+          },
+        );
+        this.schedulePianoVoice(
+          ctx,
+          bell.highHz,
+          startAt + 0.009,
+          ringDur * 0.96,
+          0.155,
+          {
+            brightness: brightness * 1.05,
+            pan: 0.1,
+            space: 'cathedral',
+            reverbMix: Math.max(0.22, reverbMix),
+          },
+        );
+
+        // Full upper staff sfff chords
+        const upperChord = upperRepriseChords[idx] ?? [277.18, 329.63, 415.3];
+        upperChord.forEach((cFreq, cIdx) => {
+          this.schedulePianoVoice(
+            ctx,
+            cFreq,
+            startAt + 0.012 + cIdx * 0.006,
+            ringDur * 0.9,
+            0.095,
+            {
+              brightness: brightness * 1.08,
+              pan: -0.08 + cIdx * 0.1,
+              space: 'cathedral',
+              reverbMix: Math.max(0.22, reverbMix),
+            },
+          );
+        });
+
+        // Resonant cathedral tubular bell overtone halo
+        this.scheduleTubularBellNote(
+          ctx,
+          bell.highHz,
+          startAt + 0.006,
+          ringDur * 1.05,
+          0.075 + resonance * 0.075,
+          0,
+        );
+      });
+
+      // Steps 3..5: Monumental sfff cisz-moll cathedral-bell cadence chords
+      const cadenceChords: readonly (readonly number[])[] = [
+        [69.3, 138.59, 277.18, 329.63, 415.3, 554.37],
+        [103.83, 207.65, 246.94, 311.13, 415.3, 493.88],
+        [69.3, 138.59, 207.65, 277.18, 329.63, 415.3, 554.37],
+      ];
+      cadenceChords.forEach((chord, cIdx) => {
+        const idx = cIdx + 3;
+        const offsetSec = idx * stepSec;
+        const startAt = base + offsetSec;
+        stepOffsetsSec.push(offsetSec);
+        const chordDur = (cIdx === 2 ? 1.95 : 1.15) * sustainScale;
+
+        chord.forEach((freq, nIdx) => {
+          this.schedulePianoVoice(
+            ctx,
+            freq,
+            startAt + nIdx * 0.007,
+            chordDur,
+            nIdx < 2 ? 0.13 : 0.088,
+            {
+              brightness: brightness * 1.05,
+              pan: -0.26 + (nIdx / Math.max(1, chord.length - 1)) * 0.52,
+              space: 'cathedral',
+              reverbMix: Math.max(0.22, reverbMix),
+            },
+          );
+        });
+        this.scheduleTubularBellNote(
+          ctx,
+          cIdx === 1 ? 207.65 : 138.59,
+          startAt + 0.01,
+          chordDur * 1.08,
+          0.072 + resonance * 0.07,
+          cIdx === 1 ? 0.16 : -0.16,
+        );
+      });
+
+      endOffsetSec = 6 * stepSec + 1.05 * sustainScale;
+    }
+
+    if (options.onStepChange) {
+      const onStepChange = options.onStepChange;
+      this.activeStepClearCallback = () => onStepChange(null);
+      stepOffsetsSec.forEach((offsetSec, idx) => {
+        this.scheduleTimer(offsetSec * 1000 + 20, () => {
+          onStepChange(idx);
+        });
+      });
+      this.scheduleTimer(endOffsetSec * 1000, () => {
+        this.activeStepClearCallback = null;
+        onStepChange(null);
+      });
+    }
+  }
+
+  playSingleRachmaninoffBell(
+    bell: RachmaninoffBellPitchId,
+    pedalResonancePct: number,
+  ): void {
+    const ctx = this.ensureContext();
+    if (!ctx) {
+      return;
+    }
+
+    this.stopAll();
+    const startAt = ctx.currentTime + 0.02;
+    const resonance = clamp(pedalResonancePct, 0, 100) / 100;
+    const spec = RACHMANINOFF_BELL_OCTAVES[bell];
+    const durationSec = 1.1 + resonance * 1.8;
+    const reverbMix = 0.1 + resonance * 0.48;
+    const space: CathedralSpaceId = resonance > 0.5 ? 'cathedral' : 'salon';
+    const brightness = 1.1 - resonance * 0.2;
+
+    // Rich Russian cathedral-piano octave strike + subtle sub-octave body
+    this.schedulePianoVoice(ctx, spec.subHz, startAt, durationSec, 0.105, {
+      brightness: brightness * 0.85,
+      pan: -0.22,
+      space,
+      reverbMix,
+    });
+    this.schedulePianoVoice(
+      ctx,
+      spec.lowHz,
+      startAt + 0.004,
+      durationSec,
+      0.175,
+      {
+        brightness,
+        pan: -0.1,
+        space,
+        reverbMix,
+      },
+    );
+    this.schedulePianoVoice(
+      ctx,
+      spec.highHz,
+      startAt + 0.008,
+      durationSec * 0.96,
+      0.16,
+      {
+        brightness: brightness * 1.04,
+        pan: 0.12,
+        space,
+        reverbMix,
+      },
+    );
+
+    // Metallic bell overtone shimmer scaled smoothly by pedalResonancePct
+    this.scheduleTubularBellNote(
+      ctx,
+      spec.highHz,
+      startAt + 0.008,
+      durationSec * 0.95,
+      0.03 + resonance * 0.085,
+      0,
+    );
+    if (resonance > 0.25) {
+      this.scheduleTubularBellNote(
+        ctx,
+        spec.highHz * 2,
+        startAt + 0.016,
+        durationSec * 0.72,
+        0.02 + resonance * 0.048,
+        0.18,
+      );
     }
   }
 }

@@ -16,7 +16,11 @@ export type LabExperimentId =
   | 'repertoire-sacre-rhythm'
   | 'repertoire-ravel-palette'
   | 'repertoire-telemann-clarino'
-  | 'repertoire-kodaly-ostinato';
+  | 'repertoire-kodaly-ostinato'
+  | 'spectrum-bolero-organ'
+  | 'spectrum-tristan-prokofiev'
+  | 'spectrum-zarathustra-cosmos'
+  | 'spectrum-rachmaninoff-bells';
 
 export type LabBadgeId =
   | 'badge-foundations'
@@ -25,7 +29,8 @@ export type LabBadgeId =
   | 'tema-magus'
   | 'tukor-kutato'
   | 'badge-stage-festive'
-  | 'badge-modern-repertoire';
+  | 'badge-modern-repertoire'
+  | 'badge-spectrum-cosmos';
 
 export interface LabBadgeDef {
   readonly id: LabBadgeId;
@@ -153,6 +158,79 @@ export interface SpecialInstrumentWorldDef {
   readonly ctaLabel: string;
 }
 
+export type BoleroSpectralPartialId =
+  | 'horn'
+  | 'celesta'
+  | 'piccolo2'
+  | 'piccolo1';
+
+export interface BoleroSpectralPartialDef {
+  readonly id: BoleroSpectralPartialId;
+  readonly partialLabel: string;
+  readonly instrument: string;
+  readonly intervalHint: string;
+  readonly multiplier: number;
+  readonly colorVar: string;
+  readonly description: string;
+}
+
+export type TristanResolutionId = 'tristan-e7' | 'deceptive-f' | 'liebestod-b';
+
+export interface TristanResolutionDef {
+  readonly id: TristanResolutionId;
+  readonly label: string;
+  readonly chordFormula: string;
+  readonly tensionPct: number;
+  readonly colorVar: string;
+  readonly explanation: string;
+}
+
+export interface ProkofievDisplacementDef {
+  readonly pct: 0 | 50 | 100;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly colorVar: string;
+  readonly explanation: string;
+}
+
+export interface ZarathustraWaveDef {
+  readonly wave: 1 | 2 | 3;
+  readonly label: string;
+  readonly harmonyTag: string;
+  readonly colorVar: string;
+  readonly explanation: string;
+}
+
+export interface InterstellarLayerDef {
+  readonly level: 1 | 2 | 3 | 4;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly colorVar: string;
+  readonly explanation: string;
+}
+
+export type RachmaninoffBellSectionId =
+  | 'lento'
+  | 'agitato'
+  | 'reprise-4staff';
+
+export interface RachmaninoffBellSectionDef {
+  readonly id: RachmaninoffBellSectionId;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly staffCount: 2 | 4;
+  readonly measureRange: string;
+  readonly colorVar: string;
+  readonly explanation: string;
+}
+
+export interface LabBridgeTarget {
+  readonly workId: string;
+  readonly recordingId: string;
+  readonly seekSec: number;
+  readonly ctaLabel: string;
+}
+
 export interface StaffNoteDef {
   readonly id: string;
   readonly label: string;
@@ -253,6 +331,10 @@ export const ALL_LAB_EXPERIMENTS: readonly LabExperimentId[] = [
   'repertoire-ravel-palette',
   'repertoire-telemann-clarino',
   'repertoire-kodaly-ostinato',
+  'spectrum-bolero-organ',
+  'spectrum-tristan-prokofiev',
+  'spectrum-zarathustra-cosmos',
+  'spectrum-rachmaninoff-bells',
 ];
 
 export const LAB_BADGES: readonly LabBadgeDef[] = [
@@ -332,6 +414,20 @@ export const LAB_BADGES: readonly LabBadgeDef[] = [
       'repertoire-kodaly-ostinato',
     ],
   },
+  {
+    id: 'badge-spectrum-cosmos',
+    label: 'Spektrum- és Kozmoszmester',
+    shortLabel: 'Kozmosz',
+    description:
+      'Kikeverted Ravel Boléro orgona-felhangjait, a Trisztán-akkordot, Strauss C/H bitonalitását, Zimmer űrorgonáját és Rahmanyinov moszkvai harangjait!',
+    moduleAnchor: 'lab-module-spectrum',
+    requiredExperiments: [
+      'spectrum-bolero-organ',
+      'spectrum-tristan-prokofiev',
+      'spectrum-zarathustra-cosmos',
+      'spectrum-rachmaninoff-bells',
+    ],
+  },
 ];
 
 export const LAB_QUICK_JUMPS = [
@@ -342,6 +438,7 @@ export const LAB_QUICK_JUMPS = [
   { id: 'lab-module-bartok', label: '4. Bartók' },
   { id: 'lab-module-stage', label: '5. Ünnep & Színpad' },
   { id: 'lab-module-repertoire', label: '6. Mesterlabor' },
+  { id: 'lab-module-spectrum', label: '7. Spektrum & Kozmosz' },
   { id: 'lab-myths', label: 'Tévhitek' },
   { id: 'lab-quiz', label: 'Kvíz' },
 ] as const;
@@ -992,6 +1089,248 @@ export const SPECIAL_INSTRUMENT_WORLDS: readonly SpecialInstrumentWorldDef[] = [
   },
 ];
 
+export const BOLERO_SPECTRAL_PARTIALS: readonly BoleroSpectralPartialDef[] = [
+  {
+    id: 'horn',
+    partialLabel: '1. felhang (Alaphang)',
+    instrument: 'Kürt (F)',
+    intervalHint: 'C4 alaphang',
+    multiplier: 1,
+    colorVar: 'var(--lab-amber)',
+    description:
+      'A kürt viszi a Boléro 8. körének meleg fődallamát C4-en. Erre az alaphangra épül rá a többi hangszer felhang-szintézise!',
+  },
+  {
+    id: 'celesta',
+    partialLabel: '2. és 4. felhang',
+    instrument: 'Cseleszta',
+    intervalHint: 'Oktáv + kettős oktáv (C5, C6)',
+    multiplier: 2,
+    colorVar: 'var(--lab-teal)',
+    description:
+      'A cseleszta acéllemezei egyszerre szólnak egy és két oktávval feljebb. Ettől üveges, orgonaszerű csillogást kap a dallam!',
+  },
+  {
+    id: 'piccolo2',
+    partialLabel: '3. felhang',
+    instrument: '2. Pikoló (G)',
+    intervalHint: 'Duodecima = oktáv + kvint (G5)',
+    multiplier: 3,
+    colorVar: 'var(--lab-emerald)',
+    description:
+      'A 2. pikoló párhuzamosan egy oktávval és egy kvinttel feljebb kíséri a kürtöt. A füled már nem külön dallamnak, hanem dús felhangnak hallja!',
+  },
+  {
+    id: 'piccolo1',
+    partialLabel: '5. felhang',
+    instrument: '1. Pikoló (E)',
+    intervalHint: 'Kettős oktáv fölötti nagyterc (E6)',
+    multiplier: 5,
+    colorVar: 'var(--lab-terracotta)',
+    description:
+      'Az 1. pikoló egészen fenn, kettős oktáv fölötti nagytercen ragyog. Mind a négy hangszer együtt egy misztikus orgonasíppá olvad össze!',
+  },
+];
+
+export const TRISTAN_RESOLUTIONS: readonly TristanResolutionDef[] = [
+  {
+    id: 'tristan-e7',
+    label: 'Trisztán-akkord -> E7',
+    chordFormula: 'f - h - disz - gisz -> E7',
+    tensionPct: 88,
+    colorVar: 'var(--lab-terracotta)',
+    explanation:
+      'A híres Trisztán-akkord (f - h - disz - gisz) elhúzott gisz előkehanggal siklik át E7-be, de az a-moll hazaérkezés elmarad. A vágyakozás már a 4. ütemben nyitva marad!',
+  },
+  {
+    id: 'deceptive-f',
+    label: 'Álzárlat (F-dúr kitérés)',
+    chordFormula: 'E7 -> F-dúr (VI. fok)',
+    tensionPct: 72,
+    colorVar: 'var(--lab-amber)',
+    explanation:
+      'Amikor a füled biztosan a-mollt várna, Wagner a 17. ütemben F-dúrra (VI. fok) tér ki. Ez az álzárlat hajtja tovább a „végtelen dallam” hullámait!',
+  },
+  {
+    id: 'liebestod-b',
+    label: 'Liebestod (H-dúr feloldás)',
+    chordFormula: 'e-moll (iv) -> H-dúr (I)',
+    tensionPct: 14,
+    colorVar: 'var(--lab-emerald)',
+    explanation:
+      'Az opera legvégén, a Szerelmi halál utolsó két ütemében a fafúvósok végre békés H-dúr megdicsőülésbe oldják a többórás kromatikus feszültséget.',
+  },
+];
+
+export const PROKOFIEV_DISPLACEMENT_LEVELS: readonly ProkofievDisplacementDef[] =
+  [
+    {
+      pct: 0,
+      label: '0%: Tiszta klasszikus e-moll',
+      shortLabel: '0% Tiszta',
+      colorVar: 'var(--lab-teal)',
+      explanation:
+        'Így szól a Lovagok táncának alapképlete tiszta, szabályos e-mollban. Feszes és komoly, de még hiányzik belőle Prokofjev csípős, modern éle.',
+    },
+    {
+      pct: 50,
+      label: '50%: Félreütéses kromatika',
+      shortLabel: '50% Csípős',
+      colorVar: 'var(--lab-amber)',
+      explanation:
+        'Prokofjev egy-egy hangot direkt félhanggal elcsúsztat („wrong-note” technika). Az e-moll alap megmarad, de a dallam már gőgös, fémes feszültséget kap!',
+    },
+    {
+      pct: 100,
+      label: '100%: Teljes Capulet-oktatonika',
+      shortLabel: '100% Capulet',
+      colorVar: 'var(--lab-terracotta)',
+      explanation:
+        'Oktatonikus hangtöredékek és félhangos eltolások teljes erővel: megérkezett a veronai bál páncélos, kérlelhetetlen Capulet-hatalma!',
+    },
+  ];
+
+export const ZARATHUSTRA_SUNRISE_WAVES: readonly ZarathustraWaveDef[] = [
+  {
+    wave: 1,
+    label: '1. hullám: Fényből árnyékba',
+    harmonyTag: 'C-dúr -> c-moll',
+    colorVar: 'var(--lab-teal)',
+    explanation:
+      'A 32 lábas mély C-orgonapont fölött felzeng a trombiták C - G - C felhangsor-motívuma. A zenekar fényes C-dúrból váratlanul sötét c-mollba billenti a horizontot!',
+  },
+  {
+    wave: 2,
+    label: '2. hullám: Árnyékból fénybe',
+    harmonyTag: 'c-moll -> C-dúr',
+    colorVar: 'var(--lab-amber)',
+    explanation:
+      'Megfordul a tükör: most komor c-mollból nyílik ki ragyogó C-dúrba a hangzás. Az üstdob kvint-ütései már előkészítik a végső kozmikus áttörést.',
+  },
+  {
+    wave: 3,
+    label: '3. hullám: Kozmikus napkelte',
+    harmonyTag: 'a-moll -> Teljes C-dúr Orgona-áttörés',
+    colorVar: 'var(--lab-terracotta)',
+    explanation:
+      'A harmadik emelkedés a-mollból feszül fel elsöprő C-dúr csúcspontba. A zenekar elnémulása után még magányosan továbbzeng a hatalmas koncertorgona!',
+  },
+];
+
+export const INTERSTELLAR_LAYERS: readonly InterstellarLayerDef[] = [
+  {
+    level: 1,
+    label: '1. réteg: Apa-lánya nyitómotívum',
+    shortLabel: '1. Motívum',
+    colorVar: 'var(--lab-teal)',
+    explanation:
+      'Mindössze két-három halk, tiszta zongora- és orgonahang indul el a-mollban. Ebből a meghitt, emberi magból nő ki az egész űr-univerzum.',
+  },
+  {
+    level: 2,
+    label: '2. réteg: Relativisztikus idő-ostinato',
+    shortLabel: '2. Idő-ketyegés',
+    colorVar: 'var(--lab-emerald)',
+    explanation:
+      'Finom, óraketyegésre emlékeztető lüktetés és zárlatkerülő akkordkör (Fmaj7 - G - a-moll - e-moll) lebegteti a zenét gravitáció nélkül.',
+  },
+  {
+    level: 3,
+    label: '3. réteg: Additív arpeggiók és vonósok',
+    shortLabel: '3. Arpeggiók',
+    colorVar: 'var(--lab-amber)',
+    explanation:
+      'Philip Glass minimalizmusát idéző, egyre sűrűbb triolás és tizenhatod-arpeggiók, valamint széles vonóshullámok építik fel a megállíthatatlan crescendót.',
+  },
+  {
+    level: 4,
+    label: '4. réteg: Temple Church űrorgona tutti',
+    shortLabel: '4. Űrorgona tutti',
+    colorVar: 'var(--lab-terracotta)',
+    explanation:
+      'Megnyílnak a londoni Temple Church 32 és 16 lábas mély pedálsípjai és trombitaregiszterei. A levegőáram egyszerre jelképezi az oxigént és a kozmosz erejét!',
+  },
+];
+
+export const RACHMANINOFF_BELL_SECTIONS: readonly RachmaninoffBellSectionDef[] =
+  [
+    {
+      id: 'lento',
+      label: 'A: Lento (Nagyharang és visszhang)',
+      shortLabel: 'A · Lento (2 sor)',
+      staffCount: 2,
+      measureRange: '1-13. ütem',
+      colorVar: 'var(--lab-teal)',
+      explanation:
+        'Három sötét, fortissimo basszushang (A - Gisz - Cisz) megkondítja a moszkvai nagyharangot. Utána váltott kézzel, pianissimóban suttognak vissza a felhang-visszhangok.',
+    },
+    {
+      id: 'agitato',
+      label: 'B: Agitato (4/4-es triolás vihar)',
+      shortLabel: 'B · Agitato (2 sor)',
+      staffCount: 2,
+      measureRange: '14-44. ütem',
+      colorVar: 'var(--lab-amber)',
+      explanation:
+        'Hirtelen felkavarodik a zene: 4/4-es, folyamatos nyolcadtriolás kromatikus hullámok gyorsulnak fel, míg egy zuhanó akkord-lavina be nem robbantja a csúcspontot!',
+    },
+    {
+      id: 'reprise-4staff',
+      label: "A': Négysoros sfff katedrális-repríz",
+      shortLabel: "A' · Repríz (4 sor)",
+      staffCount: 4,
+      measureRange: '45-62. ütem',
+      colorVar: 'var(--lab-terracotta)',
+      explanation:
+        'Rahmanyinovnak négy külön kottasorra van szüksége a sfff (sforzatissimo) erővel zúgó, kétkezes oktáv- és akkordtömbökhöz! A végén a harangzúgás távoli suttogásba hal el.',
+    },
+  ];
+
+export const SPECTRUM_COSMOS_BRIDGES = {
+  bolero: {
+    workId: 'ravel-bolero',
+    recordingId: 'ravel-bolero-altinoglu',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg Ravel Boléróját (Altinoglu)!',
+  },
+  tristan: {
+    workId: 'wagner-tristan',
+    recordingId: 'wagner-tristan-barenboim',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg Wagner Trisztánját (Barenboim)!',
+  },
+  prokofiev: {
+    workId: 'prokofiev-romeo-juliet',
+    recordingId: 'prokofiev-rj-gergiev',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg Prokofjev Lovagok táncát (Gergiev)!',
+  },
+  zarathustraSunrise: {
+    workId: 'strauss-zarathustra',
+    recordingId: 'strauss-zarathustra-orozco',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg Strauss Napkeltéjét (I. fejezet)!',
+  },
+  zarathustraBitonal: {
+    workId: 'strauss-zarathustra',
+    recordingId: 'strauss-zarathustra-orozco',
+    seekSec: 1766,
+    ctaLabel: 'Ugorj Strauss C/H bitonális zárására (IX. fejezet)!',
+  },
+  interstellar: {
+    workId: 'zimmer-interstellar',
+    recordingId: 'zimmer-interstellar-imperial',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg Zimmer Interstellar-szvitjét!',
+  },
+  rachmaninoff: {
+    workId: 'rachmaninoff-op3-2',
+    recordingId: 'rachmaninoff-op3-2-gilels',
+    seekSec: 0,
+    ctaLabel: 'Hallgasd meg Rahmanyinov cisz-moll prelűdjét!',
+  },
+} as const satisfies Record<string, LabBridgeTarget>;
+
 export const MYTH_CARDS: readonly MythCardDef[] = [
   {
     id: 'myth-repp-beethoven',
@@ -1124,6 +1463,42 @@ export const MYTH_CARDS: readonly MythCardDef[] = [
       'Valóság: Egyetlen szelep sem volt rajta, a varázslat a Clarino-felhangsorban rejlett!',
     realityExplanation:
       'Telemann idejében a natúrtrombitán egyáltalán nem voltak szelepek! A szólista kizárólag az ajka és a levegő finom feszítésével kapaszkodott fel a természetes felhangsor 8-16. hangja közé (Clarino-regiszter), ahol a hangok már sűrűn egymás mellett sorakoznak.',
+  },
+  {
+    id: 'myth-ravel-bolero-organ',
+    sourceTag: 'Gurminder Kaur Bhogal (2020) · Stephen McAdams (2022)',
+    mythTitle:
+      'Mítosz: „A Boléro közepén egy valódi templomi orgona szólal meg, vagy Ravel csak egyre hangosabban játszatja ugyanazt.”',
+    mythStatement:
+      'Sokan úgy hallják a 8. dallamállítást, mintha orgonasíp lépne be, mások pedig puszta hangerő-fokozásnak hiszik a művet.',
+    realityTitle:
+      'Valóság: Akusztikai orgona-fúzió négy hangszerből és precíz „zenekari szövet”!',
+    realityExplanation:
+      'Ravel egyáltalán nem írt orgonát a Boléróba! A 8. körben a kürt (1. felhang) mellé a cseleszta (2. és 4. felhang) és két pikoló (3. és 5. felhang) lép be párhuzamosan, így a füled mesterséges orgonasíppá olvasztja össze őket.',
+  },
+  {
+    id: 'myth-wagner-strauss-ending',
+    sourceTag: 'John Rothgeb (1995) · Bianca Teodora Băilă (2024)',
+    mythTitle:
+      'Mítosz: „Minden romantikus mű végén egyetlen tiszta, megnyugtató záróakkord adja meg a választ.”',
+    mythStatement:
+      'Gyakori elképzelés, hogy a 19. századi nagyzenekari és operai művek végül mindig hagyományos, vitathatatlan hármashangzatban nyugszanak meg.',
+    realityTitle:
+      'Valóság: Wagner órákig halogatja a feloldást, Strauss pedig nyitott kérdőjellel zár!',
+    realityExplanation:
+      'Wagner a Trisztán-akkord feszültségét álzárlatokkal csak a legutolsó H-dúr ütemekben engedi el. Richard Strauss még tovább ment: a Zarathustra végén fent éteri H-dúr, lent pedig három sötét, pengetett C-hang marad feloldatlan bitonális rejtélyben!',
+  },
+  {
+    id: 'myth-rachmaninoff-1919-tempo',
+    sourceTag: 'Blair Johnston (2014) · 1919 Ampico rekonstrukció',
+    mythTitle:
+      'Mítosz: „Rahmanyinov cisz-moll prelűdjét csak lomhán, túlzott szentimentalizmussal szabad eljátszani.”',
+    mythStatement:
+      'A sötét harangütések miatt sokan azt hiszik, maga a szerző is végtelenül elnyújtott tempóban zongorázta leghíresebb darabját.',
+    realityTitle:
+      'Valóság: Az 1919-es szerzői felvétel meglepően feszes, acélos és célratörő!',
+    realityExplanation:
+      'Rahmanyinov 1919-es Ampico gépzongora-tekercsének Bösendorfer-rekonstrukcióján mindössze 3 perc 46 másodperc alatt, rendkívüli ritmikai fegyelemmel és kristálytiszta rubatóval vezeti végig a drámát a négysoros sfff csúcspontig.',
   },
 ];
 
@@ -1481,6 +1856,98 @@ export const LAB_QUIZ_QUESTIONS: readonly LabQuizQuestion[] = [
         isCorrect: true,
         feedback:
           'Igazi Mesterlabor-válasz! Kodály Zoltán a III. tétel Tisza-parti népdalában és az V. tétel tüzes verbunkos Intermezzójában is főszerephez juttatta a csillogó magyar koncertcimbalmot!',
+      },
+    ],
+  },
+  {
+    id: 'q-ravel-bolero-harmonics',
+    prompt:
+      '13. Mely hangszerekből „épít” Ravel mesterséges orgonasípot a Boléro 8. dallamállításában?',
+    options: [
+      {
+        id: 'a',
+        label: 'Egyetlen hatalmas katedrálisorgonát és két tubát szólaltat meg együtt.',
+        isCorrect: false,
+        feedback:
+          'A Boléro partitúrájában nincs orgona! Ravel négy különálló zenekari hangszer természetes felhangjaiból keverte ki ezt a hangszínt.',
+      },
+      {
+        id: 'b',
+        label:
+          'Kürt (alaphang), cseleszta (2. és 4. felhang) és két pikoló (3. és 5. felhang) párhuzamos spektrális fúziójából.',
+        isCorrect: true,
+        feedback:
+          'Bravó, igazi Spektrummester vagy! Ravel pontosan az orgonasíp felhangsorát utánozta le kürttel, cselesztával és két magas pikolóval!',
+      },
+      {
+        id: 'c',
+        label:
+          'Csak pergődobból és pizzicato nagybőgőkből, dallamhangszer nélkül.',
+        isCorrect: false,
+        feedback:
+          'A pergődob adja a hipnotikus ritmust, de a 8. kör orgona-trükkjét a kürt, a cseleszta és a két pikoló közös felhangjai teremtik meg!',
+      },
+    ],
+  },
+  {
+    id: 'q-strauss-zarathustra-bitonality',
+    prompt:
+      '14. Miért olyan rejtélyes Richard Strauss Imígyen szóla Zarathustra című művének legvége (IX. fejezet)?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'Mert két félhangra feszülő hangnemben marad nyitva: fent éteri H-dúr (emberi szellem), lent pedig sötét, pengetett C-hangok (természet).',
+        isCorrect: true,
+        feedback:
+          'Tökéletes hallás! Strauss nem ad olcsó lezárást: a természet (C) és az emberi szellem (H-dúr) feloldatlan bitonális kérdőjelként lebeg tovább!',
+      },
+      {
+        id: 'b',
+        label:
+          'Mert pontosan ugyanazzal a harsány C-dúr trombitafanfárral zárul, mint amellyel a Napfelkelte indult.',
+        isCorrect: false,
+        feedback:
+          'A zárófejezet épp ellenkezőleg elcsendesedik: tizenkét éjféli harangütés után fent H-dúr ragyog, lent pedig három halk, pengetett C-hang felel.',
+      },
+      {
+        id: 'c',
+        label:
+          'Mert a zenekar közepén hirtelen megszólal egy bécsi keringő teljes hangerővel.',
+        isCorrect: false,
+        feedback:
+          'A ragyogó bécsi keringő a VIII. fejezetben (A táncdal) hallható! A IX. fejezet végén a C-dúr és a H-dúr feszül egymásnak suttogva.',
+      },
+    ],
+  },
+  {
+    id: 'q-zimmer-interstellar-organ',
+    prompt:
+      '15. Mi adja Hans Zimmer Interstellar-szvitjének különleges, időtlen és lebegő hangzásvilágát?',
+    options: [
+      {
+        id: 'a',
+        label:
+          'Hagyományos wagneri rézfúvós csataindulók és szigorú klasszikus V-I zárlatok sora.',
+        isCorrect: false,
+        feedback:
+          'Zimmer tudatosan elkerülte a harsány űrcsata-fanfárokat és a hagyományos V-I zárlatokat, hogy súlytalan kozmikus lebegést teremtsen.',
+      },
+      {
+        id: 'b',
+        label:
+          'Kizárólag elektronikus dobgép, akusztikus hangszerek nélkül.',
+        isCorrect: false,
+        feedback:
+          'Épp ellenkezőleg: a partitúra szíve egy igazi, évszázados akusztikus templomi sípos orgona és nagy vonószenekar!',
+      },
+      {
+        id: 'c',
+        label:
+          'A londoni Temple Church nagyorgonája és a zárlatkerülő, fokozatosan rétegzett (additív) minimalista ostinato.',
+        isCorrect: true,
+        feedback:
+          'Kozmikus telitalálat! A Temple Church 1926-os nagyorgonája és az egyre sűrűsödő, zárlatkerülő minimalista akkordkörök kötik össze Bach világát a 21. századi űrfilmmel!',
       },
     ],
   },
