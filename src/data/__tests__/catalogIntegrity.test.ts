@@ -206,7 +206,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getWorkById('rachmaninoff-op3-2')!.formalSections).toHaveLength(1);
   });
 
-  it('validates all 81 verified YouTube recordings (78 embeddable + 3 embedRestricted) and exact section timings', () => {
+  it('validates all 82 verified YouTube recordings (75 embeddable + 7 embedRestricted) and exact section timings', () => {
     const expectedRecordings: Record<
       string,
       {
@@ -1524,7 +1524,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     }
   });
 
-  it('validates Wave 29 WORK_VISUAL_MEDIA local cover and 30/30 gallery assets on disk and distinct Wikimedia Commons links', () => {
+  it('validates Wave 31 WORK_VISUAL_MEDIA local cover and 36/36 gallery assets on disk and distinct Wikimedia Commons links', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     expect(Object.keys(WORK_VISUAL_MEDIA)).toHaveLength(SALON_WORKS.length);
 

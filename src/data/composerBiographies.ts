@@ -2081,7 +2081,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         'Szergej Prokofjev zeneszerző portréfotója (Bain News Service, 1918 körül)',
       caption: 'Bain News Service portréfotója (1918 körül)',
       creator: 'Bain News Service',
-      license: 'Public domain',
+      license: 'Közkincs (Public Domain)',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Sergei_Prokofiev_circa_1918_over_Chair_Bain.jpg',
       objectPosition: 'center 18%',
@@ -2169,7 +2169,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       altText: 'Richard Wagner portréfotója (Franz Hanfstaengl, 1871)',
       caption: 'Franz Hanfstaengl portréfotója (München, 1871)',
       creator: 'Franz Hanfstaengl',
-      license: 'Public domain',
+      license: 'Közkincs (Public Domain)',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:RichardWagner.jpg',
       objectPosition: 'center 20%',
@@ -2264,7 +2264,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         'Richard Strauss német zeneszerző és karmester portréfotója (ismeretlen olasz fotográfus)',
       caption: 'Archív portréfotó (ismeretlen olasz fotográfus)',
       creator: 'Ismeretlen olasz fotográfus',
-      license: 'Public domain',
+      license: 'Közkincs (Public Domain)',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Italian_Photographer_-_Portrait_of_Richard_Strauss_(1864-1949).jpg',
       objectPosition: 'center 20%',
@@ -2404,7 +2404,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         title: 'Csillagok között (Interstellar) szimfonikus szvit',
         catalogOrYear: '2014',
         significance:
-          'Templomi orgonára, vonósokra és zongorára épülő kozmikus-intimepikus partitúra a Cornfield Chase, a Day One és a No Time for Caution tételekkel.',
+          'Templomi orgonára, vonósokra és zongorára épülő kozmikus, intim és epikus partitúra a Cornfield Chase, a Day One és a No Time for Caution tételekkel.',
       },
       {
         title: 'Az oroszlánkirály és a Gladiátor',
@@ -2432,7 +2432,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         'Szergej Rahmanyinov zongoraművész és zeneszerző portréfotója (Kubey-Rembrandt Studios)',
       caption: 'Kubey-Rembrandt Studios portréfotója (restaurált archív felvétel)',
       creator: 'Kubey-Rembrandt Studios',
-      license: 'Public domain',
+      license: 'Közkincs (Public Domain)',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff,_pianist_(SAYRE_1608)_(restored).jpg',
       objectPosition: 'center 18%',
@@ -2465,7 +2465,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         place: 'Moszkva és Drezda',
         title: 'Bolsoj karmesterség, III. zongoraverseny és a Virrasztás',
         detail:
-          'A Bolsoj Színház karmestereként, majd Drezdában és nyári ivankovói birtokán megalkotta a II. szimfóniát, a d-moll III. zongoraversenyt, a prelűdsorozatokat (op. 23, op. 32) és a Virrasztást.',
+          'A Bolsoj Színház karmestereként, majd Drezdában és nyári ivanovkai birtokán megalkotta a II. szimfóniát, a d-moll III. zongoraversenyt, a prelűdsorozatokat (op. 23, op. 32) és a Virrasztást.',
       },
       {
         period: '1917 - 1933',
@@ -2509,7 +2509,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
           'Huszonnégy variáció zongorára és zenekarra, a híres 18. inverziós variációval és a Dies irae motívummal.',
       },
       {
-        title: 'Virrasztás (Vsenoscsnoje bgyenyije) és Szimfonikus táncok',
+        title: 'Virrasztás (Vszenoscsnoje bgyenyije) és Szimfonikus táncok',
         catalogOrYear: 'op. 37 (1915) / op. 45 (1940)',
         significance:
           'Az a cappella orosz ortodox kórusművészet és a kései szimfonikus összegzés remekművei.',
@@ -3884,7 +3884,7 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
         'Szergej Rahmanyinov zongoraművész portréfotója (Kubey-Rembrandt Studios)',
       caption: 'Kubey-Rembrandt Studios portréfotója (restaurált archív felvétel)',
       creator: 'Kubey-Rembrandt Studios',
-      license: 'Public domain',
+      license: 'Közkincs (Public Domain)',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff,_pianist_(SAYRE_1608)_(restored).jpg',
       objectPosition: 'center 18%',

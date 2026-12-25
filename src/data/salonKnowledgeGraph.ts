@@ -1689,7 +1689,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       "Richard Strauss's philosophical beliefs expressed in his tone poem Also sprach Zarathustra",
     publisher:
       'Colloquia Artium, 1 (DOI: 10.61215/ca.2024.1.05, Open Access)',
-    city: 'Kolozsvár (Cluj-Napoca)',
+    city: 'Nagyvárad (Oradea)',
     formattedCitation:
       "Bianca Teodora Băilă (2024): Richard Strauss's philosophical beliefs expressed in his tone poem Also sprach Zarathustra. Colloquia Artium, 1 (DOI: 10.61215/ca.2024.1.05, Open Access).",
     relevanceSummary:

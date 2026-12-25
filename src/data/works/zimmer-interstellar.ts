@@ -40,7 +40,7 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
         'A két-három hangos, bensőséges nyitómotívum (apa-lánya téma) és a súlytalanul körbeforgó a-moll / F-dúr / G-dúr akkordok',
         'A relativisztikus időmúlást idéző, ketyegő ostinato és a fokozatosan sűrűsödő (additív) arpeggiók',
         'A katedrálisorgona regisztrációs íve a halk fuvolasípoktól a 32 lábas pedálok és rézsípok padlót rengető tuttijáig',
-        'Az A/B kontraszt: a koppenhágai szimfonikus nagyzenekar ragyogása szemben a Salisbury katedrális magányos Father Willis nagyorgonájával',
+        'Az A/B kontraszt: az Imperial Orchestra nagyzenekari és orgonás koncertjének ragyogása szemben a Salisbury katedrális magányos Father Willis nagyorgonájával',
       ],
       relatedConceptIds: [
         'node-film-organ-minimalism-zimmer',

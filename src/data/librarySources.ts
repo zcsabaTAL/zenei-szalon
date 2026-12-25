@@ -685,7 +685,7 @@ export const CITATION_SOURCE_LINKS: Readonly<
   ],
   'baila-2024': [
     {
-      label: 'Teljes cikk (Cultural Analysis / DOI OA)',
+      label: 'Teljes cikk (Colloquia Artium / DOI OA)',
       url: 'https://doi.org/10.61215/ca.2024.1.05',
       kind: 'doi',
     },

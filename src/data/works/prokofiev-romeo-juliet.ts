@@ -4,19 +4,19 @@ export const PROKOFIEV_ROMEO_JULIET: MusicalWork = {
   id: 'prokofiev-romeo-juliet',
   composerId: 'prokofiev',
   catalogNumber: 'op. 64, Nr. 13 (II. szvit, Nr. 1)',
-  title: 'Rómeó és Júlia: Lovagok tánca (Montague-k és Capulet-ek)',
+  title: 'Rómeó és Júlia: Lovagok tánca (Montague-k és Capuletek)',
   shortTitle: 'Rómeó és Júlia: Lovagok tánca',
   era: 'huszadik-szazad',
   genre: 'zenekari-mu',
   keySignature: 'e-moll / kromatikus-oktatónikus',
   compositionYear: 1935,
   compositionPlaceAndContext:
-    'Polenovo / Moszkva (Szovjetunió), 1935: Szergej Prokofjev Shakespeare tragédiájából a Kirov Színház számára alkotta meg monumentális, teljes estés balettjét (op. 64). Mivel a színházi bemutató többször elhúzódott (a teljes balett ősbemutatója végül 1938-ban Brnóban volt), Prokofjev 1936-ban két koncertszvitet állított össze; a II. szvit nyitótétele a „Montague-k és Capulet-ek”, amelynek központi része a világhírű, fenyegető „Lovagok tánca”.',
+    'Polenovo / Moszkva (Szovjetunió), 1935: Szergej Prokofjev Shakespeare tragédiájából a Kirov Színház számára alkotta meg monumentális, teljes estés balettjét (op. 64). Mivel a színházi bemutató többször elhúzódott (a teljes balett ősbemutatója végül 1938-ban Brnóban volt), Prokofjev 1936-ban két koncertszvitet állított össze; a II. szvit nyitótétele a „Montague-k és Capuletek”, amelynek központi része a világhírű, fenyegető „Lovagok tánca”.',
   instrumentationSummary:
     'Nagy szimfonikus zenekar jellegzetes, karcos mély regiszterrel és szólószínekkel: 2 fuvola, pikoló, 2 oboa, angolkürt, 2 klarinét, basszusklarinét, tenorszaxofon, 2 fagott, kontrafagott, 4 kürt, 3 trombita, kornett, 3 harsona, tuba, üstdob, kisdob, nagydob, cintányér, cseleszta, 2 hárfa és vonószenekar',
   estimatedDurationMin: 5,
   synopsisMusicological:
-    'Szergej Prokofjev 1935-ös „Lovagok tánca” (az op. 64-es balett I. felvonásának 13. száma, a II. zenekari szvit „Montague-k és Capulet-ek” tételének magja) a 20. századi balettdramaturgia és vezérmotívum-technika emblematikus csúcspontja (Inessa Bazayev, 2018). A veronai Capulet-bál páncélos, kérlelhetetlen hatalmi erődemonstrációját Prokofjev nagyszabású háromrészes (ABA) ívbe rendezi, amelyet a koncertváltozatban feszült, disszonáns Andante assai nyitóakkordok vezetnek be. Az A-rész (Allegro pesante) súlyos, szögletesen pontozott ritmusú e-moll indulója a mély rézfúvósok, a tuba, a tenorszaxofon és a mély vonósok kérlelhetetlen ostinatójára támaszkodik. Inessa Bazayev (2018) kutatásai pontosan feltárják, miért hat Prokofjev hangnyelve egyszerre klasszikusan világosnak és fenyegetően modernnek: az alapvetően tonális e-moll keretet oktatónikus skálaszegmensek és jellegzetes, kromatikusan félhanggal elcsúsztatott „félreütéses” (wrong-note displacement) hangok torzítják el, amelyek minden harmonikus biztonságot aláaknáznak. A középső B-részben hirtelen elnémul a vascsizmás gőg: törékeny, kamarazeneien lebegő, lírai fuvolaszóló és selymes vonóskíséret rajzolja meg Júlia ártatlan, védtelen alakját, mielőtt a visszatérő A-rész még nyersebb, könyörtelenebb erővel söpörné el a gyengédséget.',
+    'Szergej Prokofjev 1935-ös „Lovagok tánca” (az op. 64-es balett I. felvonásának 13. száma, a II. zenekari szvit „Montague-k és Capuletek” tételének magja) a 20. századi balettdramaturgia és vezérmotívum-technika emblematikus csúcspontja (Inessa Bazayev, 2018). A veronai Capulet-bál páncélos, kérlelhetetlen hatalmi erődemonstrációját Prokofjev nagyszabású háromrészes (ABA) ívbe rendezi, amelyet a koncertváltozatban feszült, disszonáns Andante assai nyitóakkordok vezetnek be. Az A-rész (Allegro pesante) súlyos, szögletesen pontozott ritmusú e-moll indulója a mély rézfúvósok, a tuba, a tenorszaxofon és a mély vonósok kérlelhetetlen ostinatójára támaszkodik. Inessa Bazayev (2018) kutatásai pontosan feltárják, miért hat Prokofjev hangnyelve egyszerre klasszikusan világosnak és fenyegetően modernnek: az alapvetően tonális e-moll keretet oktatónikus skálaszegmensek és jellegzetes, kromatikusan félhanggal elcsúsztatott „félreütéses” (wrong-note displacement) hangok torzítják el, amelyek minden harmonikus biztonságot aláaknáznak. A középső B-részben hirtelen elnémul a vascsizmás gőg: törékeny, kamarazeneien lebegő, lírai fuvolaszóló és selymes vonóskíséret rajzolja meg Júlia ártatlan, védtelen alakját, mielőtt a visszatérő A-rész még nyersebb, könyörtelenebb erővel söpörné el a gyengédséget.',
   synopsisLayman:
     'Ezt a zenét biztosan azonnal felismered már a legelső súlyos vonós- és rézfúvóslépésekről! Prokofjev a Rómeó és Júlia balettben a gazdag, gőgös és könyörtelen Capulet család álarcosbálját festette meg vele, ahol a páncélszerű, nehézkes lovagi tánc alatt ott izzik a két család ősi gyűlölete. A tétel úgy épül fel, mint egy rövid, ötperces akciófilm (A-B-A forma): először a mély harsonák, a tuba, a tenorszaxofon és a vonósok éles, szaggatott ritmusú, már-már gépies hatalmi menetelése hömpölyög feléd, tele Prokofjev jellegzetes, „direkt félrecsúsztatott”, csípős hangjaival. Aztán a közepén hirtelen kinyílik egy csendes, varázslatos ablak: a finom szólófuvola és a lágy vonósok elmesélik a törékeny, fiatal Júlia világát. De a békés álom nem tart sokáig: a záró részben a sötét lovagok tánca még nagyobb erővel tér vissza, és könyörtelenül bezárja a drámai kört!',
   comparativeListeningGuide:
@@ -27,7 +27,7 @@ export const PROKOFIEV_ROMEO_JULIET: MusicalWork = {
     {
       id: 'rj-knights-full',
       order: 1,
-      title: 'Montague-k és Capulet-ek (Lovagok tánca): ABA balettdramaturgia',
+      title: 'Montague-k és Capuletek (Lovagok tánca): ABA balettdramaturgia',
       structuralFunction:
         'Háromrészes (A-B-A) szimfonikus karaktertánc: fenyegető e-moll / oktatónikus Capulet-induló, törékeny fuvolás Júlia-középrész és elsöprő visszatérés',
       keySignature: 'e-moll / kromatikus-oktatónikus',
