@@ -103,7 +103,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       'true',
     );
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '30 / 273 forrás',
+      '36 / 309 forrás',
     );
     const shareBtn = screen.getByTestId('library-share-link-btn');
     expect(shareBtn).toBeInTheDocument();
@@ -132,7 +132,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
       'true',
     );
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '12 / 273 forrás',
+      '12 / 309 forrás',
     );
     expect(document.title).toBe('Adatbázisok és szakportálok | Zenei Szalon');
     const activeCard = screen

@@ -987,6 +987,198 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'ravel-bolero': {
+    workId: 'ravel-bolero',
+    headline:
+      'Maurice Ravel 1928-as budapesti vendégjátéka, Arányi Jelly ihlete és a magyar Operaház Boléro-balettjei',
+    triviaBullets: [
+      'Maurice Ravel szoros szakmai kapcsolatot ápolt a magyar hegedűiskolával: a budapesti születésű, Hubay Jenőnél tanult Arányi Jelly játéka ihlette 1924-ben híres Tzigane koncert-rapszódiáját.',
+      'Ravel 1928 novemberében (éppen a Boléro párizsi ősbemutatójának évében) személyesen is fellépett Budapesten, ahol a Zeneakadémián és a fővárosi koncertéletben nagy lelkesedéssel fogadták műveit.',
+      'A Boléro a Magyar Állami Operaház balettszínpadán és a magyar szimfonikus zenekarok (többek között a Nemzeti Filharmonikusok és a Budapesti Fesztiválzenekar) hangversenyein is évtizedek óta ünnepelt repertoárdarab.',
+    ],
+    historicalAnalysis:
+      'A két világháború közötti Budapest élénk párbeszédben állt a párizsi modernizmussal: Bartók és Kodály francia kapcsolatai mellett Ravel személyes budapesti vendégszereplése és magyar muzsikusokkal való együttműködése hamar hazai klasszikussá tette műveit. A Boléro szimfonikus és koreográfiai ereje egyaránt meghatározó pontja maradt a magyar tánc- és koncertéletnek.',
+    laymanSummary:
+      'Tudtad, hogy Maurice Ravel pontosan a Boléro bemutatójának évében, 1928-ban Budapesten is koncertezett, egyik leghíresebb hegedűművét pedig egy budapesti születésű magyar hegedűművésznő, Arányi Jelly ihlette? A Boléro azóta is a budapesti Operaház és a hazai szimfonikus estek közönségkedvence.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'prokofiev-romeo-juliet': {
+    workId: 'prokofiev-romeo-juliet',
+    headline:
+      'Seregi László legendás 1985-ös budapesti Rómeó és Júlia koreográfiája és a Bartók-Prokofjev párbeszéd',
+    triviaBullets: [
+      'Seregi László Kossuth-díjas magyar koreográfus 1985-ben a Magyar Állami Operaházban megalkotta a Rómeó és Júlia egyik legelismertebb európai balettváltozatát, amely évtizedek óta töretlen sikerrel szerepel Budapesten és külföldi színpadokon is.',
+      'Prokofjev és Bartók Béla zenéje a két világháború közötti és a II. világháború utáni budapesti szimfonikus hangversenyéletben szoros műhelypárhuzamként élt egymás mellett a motorikus ritmika és a népi-modális erő terén.',
+      'A Lovagok tánca (Montague-k és Capuletek) a hazai szimfonikus és ifjúsági koncertek egyik legismertebb 20. századi beavató részlete, amely azonnal megragadja a közönséget.',
+    ],
+    historicalAnalysis:
+      'A 20. századi magyar balettművészet egyik legnagyobb nemzetközi diadala Seregi László 1985-ös Rómeó és Júlia koreográfiája a Magyar Állami Operaházban: a reneszánsz szenvedélyt és humoros életközeliséget Prokofjev drámai vezérmotívumaira építve teremtett időtálló magyar színpadi klasszikust. A mű szimfonikus szvitjei párhuzamosan a budapesti hangversenytermek állandó alappillérei lettek.',
+    laymanSummary:
+      'Ha Budapesten az Operaházban megnézed a Rómeó és Júliát, egy világhírű magyar alkotást látsz: Seregi László 1985-ös koreográfiája Prokofjev elsöprő zenéjére a magyar baletttörténet egyik legnagyobb büszkesége, amely a Lovagok táncát generációk emlékezetébe égette bele.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Táncművészet',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'wagner-tristan': {
+    workId: 'wagner-tristan',
+    headline:
+      'Wagner pesti hangversenyei Liszt Ferenccel, a budapesti Operaház Wagner-korszaka és Marton Éva világsikere',
+    triviaBullets: [
+      'Richard Wagner 1863-ban és 1875-ben személyesen is vezényelt Pesten (1875-ben apósa és legfőbb szövetségese, Liszt Ferenc oldalán adott közös jótékonysági koncertet a Vigadóban a bayreuthi Festspielhaus javára).',
+      'A budapesti Operaház Wagner-hagyománya világszínvonalú múltra tekint vissza: Gustav Mahler 1889-es magyar nyelvű Ring-bemutatóitól Ferencsik Jánoson és a budapesti pályakezdésű Solti Györgyön át a Müpa Budapesti Wagner-napok sorozatáig ível.',
+      'A Kossuth-díjas magyar drámai szoprán, Marton Éva Bayreuthban és a világ vezető operaházaiban is ünnepelt Wagner-hősnőként öregbítette a magyar énekiskola hírnevét.',
+    ],
+    historicalAnalysis:
+      'Wagner életműve elválaszthatatlanul összefonódott a magyar zenetörténettel: Liszt Ferenc önzetlen barátsága, anyagi és művészi támogatása, majd Cosima Liszt házassága Bayreuth szellemi alapjait is meghatározta. Magyarországon Erkel Ferenc, Richter János, Gustav Mahler, Ferencsik János és Solti György munkássága emelte a Trisztán és Izoldát a hazai operakultúra egyik legmagasabb mércéjévé.',
+    laymanSummary:
+      'Richard Wagner többször is járt és vezényelt Pesten, sőt Liszt Ferenc lányát, Cosimát vette feleségül! A budapesti Vigadóban Liszt oldalán adott közös koncertet, a magyar Operaház és a Müpa Wagner-napjai pedig máig Európa egyik legfontosabb Wagner-központjává teszik Budapestet.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'strauss-zarathustra': {
+    workId: 'strauss-zarathustra',
+    headline:
+      'Bartók Béla 1902-es budapesti „villámcsapása” a Zarathustra hallgatásakor és Strauss pesti vendégfellépései',
+    triviaBullets: [
+      'A magyar zenetörténet egyik leghíresebb fordulópontja 1902 februárjában történt Budapesten: a húszéves Bartók Béla Kerner István vezényletével hallotta az Imígyen szóla Zarathustrát, és később saját önéletrajzában úgy írta le az élményt, mintha „villámcsapás érte volna” alkotói bénultságából.',
+      'A Zarathustra ihletése nyomán született meg Bartók első nagy szimfonikus költeménye, az 1903-as Kossuth, amely a modern magyar zenekari stílus születését jelezte.',
+      'Maga Richard Strauss is több alkalommal vendégszerepelt karmesterként Budapesten (a Magyar Királyi Operaházban és a Filharmóniai Társaság hangversenyein), műveit pedig Ferencsik János és Solti György is világszínvonalon tolmácsolta.',
+    ],
+    historicalAnalysis:
+      'Ritkán mutatható ki olyan közvetlen zenetörténeti láncreakció, mint a Zarathustra 1902-es budapesti előadásának hatása a fiatal Bartók Bélára. A német szimfonikus költemény merész hangszerelése és szabad formálása kiszabadította Bartókot a korai konzervatóriumi akadémizmusból, és megnyitotta az utat a Kossuth szimfonikus költemény, majd a 20. századi magyar szimfonikus iskola felé.',
+    laymanSummary:
+      'Tudtad, hogy Richard Strauss Zarathustrája „ébresztette fel” a fiatal Bartók Bélát? Amikor a húszéves Bartók 1902-ben Budapesten meghallotta ezt a művet, saját szavai szerint villámcsapásként érte a zenekar ereje, és azonnal új lendülettel látott neki saját nagy szimfonikus művei megírásának!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Bartók Béla',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'zimmer-interstellar': {
+    workId: 'zimmer-interstellar',
+    headline:
+      'Hans Zimmer teltházas budapesti arénakoncertjei, a magyar filmzenei örökség és a Müpa nagyorgonája',
+    triviaBullets: [
+      'Hans Zimmer nagyszabású élő szimfonikus turnéival (Hans Zimmer Live) többször is teltházas sikert aratott Budapesten a Papp László Budapest Sportarénában és az MVM Dome-ban, ahol az Interstellar szvit minden este a program katartikus csúcspontja.',
+      'Magyarország a hollywoodi szimfonikus filmzene egyik bölcsője és mai fellegvára: a háromszoros Oscar-díjas Rózsa Miklós örökségétől napjaink nemzetközi szuperprodukcióit rögzítő budapesti zenekarokig (például Budapest Scoring) élő a híd Budapest és Hollywood között.',
+      'Az Interstellar orgonás-zenekari világához különleges hazai párhuzamot ad a budapesti Müpa Bartók Béla Nemzeti Hangversenyterem monumentális koncertorgonája, ahol rendszeresen szólalnak meg szimfonikus és filmzenei orgonagálák.',
+    ],
+    historicalAnalysis:
+      'A 20. század második felétől és a 21. század elején a magyar szimfonikus előadóművészet és orgonakultúra természetes otthona lett a kortárs filmzenének is. A Liszt Ferenc által alapított Zeneakadémia hangszeres képzése és a budapesti stúdió- és koncertélet tette lehetővé, hogy Hans Zimmer zenéje itthon nemcsak mozivásznon, hanem élő szimfonikus és orgonakoncerteken is generációkat kapcsoljon össze.',
+    laymanSummary:
+      'Hans Zimmer többször is megtöltötte Budapest legnagyobb arénáit, és az Interstellar zúgó orgonaszólói itthon is óriási rajongótábort hoztak a szimfonikus zenének! Ráadásul a magyar zenészek Rózsa Miklós óta a mai budapesti filmzenei felvételekig és a Müpa hatalmas orgonájáig aktív részesei ennek a világnak.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'rachmaninoff-op3-2': {
+    workId: 'rachmaninoff-op3-2',
+    headline:
+      'Rahmanyinov budapesti zongoraestjei és a Zeneakadémia nagy orosz-romantikus zongoraiskolája',
+    triviaBullets: [
+      'Szergej Rahmanyinov az 1920-as és 1930-as években európai turnéi során többször is adott nagy sikerű zongoraestet Budapesten, ahol a Zeneakadémia közönsége és művészvilága hatalmas tisztelettel fogadta játékát.',
+      'A budapesti Liszt Ferenc Zeneakadémia zongoraiskolája (Dohnányi Ernőtől Cziffra Györgyön és Vásáry Tamáson át Kocsis Zoltánig) generációkon keresztül ápolta az orosz romantikus zongorairodalom, köztük Rahmanyinov prelűdjeinek és zongoraversenyeinek mély hangszínkultúráját.',
+      'Kocsis Zoltán világszerte elismert Rahmanyinov-lemezfelvételei (zongoraversenyek és szólódarabok) a 20. század végének legkarakteresebb magyar-orosz zongoraművészeti hídját építették fel.',
+    ],
+    historicalAnalysis:
+      'Liszt Ferenc budapesti zongoraiskolája és az orosz romantikus virtuozitás (Rahmanyinov tanára, Alekszandr Ziloti maga is Liszt weimari tanítványa volt!) közvetlen pedagógiai rokonságban állt egymással. Ez a szellemi vérrokonság magyarázza, miért aratott Rahmanyinov budapesti fellépésein rendkívüli sikert, és miért maradt a cisz-moll prelűd a hazai zongoraoktatás és koncertpódiumok egyik örök darabja.',
+    laymanSummary:
+      'Tudtad, hogy Rahmanyinov egyik zongoratanára közvetlenül Liszt Ferencnél tanult, és maga Rahmanyinov is többször koncertezett Budapesten? Nem véletlen, hogy a magyar zongoristák Cziffra Györgytől Kocsis Zoltánig és Vásáry Tamásig olyan mély átéléssel játsszák ezt a drámai, harangzúgó prelűdöt.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

@@ -1030,6 +1030,204 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'Az O Holy Night egy dél-franciaországi kisváros 1847-es éjféli miséjéről indult világhódító útjára, majd 1855-ben kapott angol szöveget. Sőt, 1906 karácsony estéjén zenetörténeti és technikatörténeti csoda is fűződik hozzá: ez volt az egyik legelső zenemű, amely valaha megszólalt a rádió hullámain!',
     citationIds: ['studwell-1995'],
   },
+
+  'ravel-bolero': {
+    workId: 'ravel-bolero',
+    headline:
+      'A 1928-as Durand-partitúra, a Bibliothèque nationale de France autográfja és a híres Toscanini-tempóvita',
+    autographAndPrimarySource:
+      'Maurice Ravel 1928 nyarán-őszén, Saint-Jean-de-Luzban és Montfort-l\'Amauryban komponált autográf partitúráját a párizsi Bibliothèque nationale de France (BnF) őrzi. A mű eredetileg „Fandango” munkacímmel indult, mielőtt Ravel a 3/4-es spanyol bolero táncformája mellett döntött.',
+    editionMilestones: [
+      {
+        yearOrEra: '1928. nov. 22.',
+        label: 'Párizsi ősbemutató a Palais Garnier-ben',
+        detail:
+          'Ida Rubinstein megrendelésére és főszereplésével, Bronisława Niżyńska koreográfiájával és Walther Straram vezényletével hangzott el először a Boléro, azonnali világsikert aratva.',
+      },
+      {
+        yearOrEra: '1929',
+        label: 'Éditions Durand első nyomtatott partitúra (Párizs)',
+        detail:
+          'A párizsi Durand kiadó jelentette meg az első teljes zenekari partitúrát, amelyben Ravel a nyitó tempót eredetileg negyed = 76-ban adta meg, majd később saját kezűleg lassabb, feszesebb tempó (negyed = 66 - 72) felé módosította.',
+      },
+      {
+        yearOrEra: '1930',
+        label: 'Ravel saját Lamoureux-felvétele és a Toscanini-vita',
+        detail:
+          'Amikor Arturo Toscanini 1930-ban Párizsban a kelleténél gyorsabban és fokozódó tempóval vezényelte a művet, Ravel a koncert után határozottan kijelentette, hogy a Bolérót végig hajthatatlanul azonos, lassú alaptempóban kell játszani; saját 1930-as lemezfelvétele ezt az eszményt rögzíti.',
+      },
+    ],
+    interpretiveCrux:
+      'A Boléro legfontosabb előadói és forráskritikai kérdése a tempófegyelem: a nyomtatott Durand-partitúra és Ravel 1930-as saját felvétele egyaránt kizárja a gyorsítást (accelerando), hiszen a hipnotikus feszültséget éppen a mozdulatlan sebesség és a növekvő hangszerelési tömeg kontrasztja adja. Emellett a szóló harsona, a szopránszaxofon és a pikoló-cseleszta felhangsoros összeolvadásának tiszta intonációja próbára teszi a világ legjobb zenekarait is.',
+    laymanTakeaway:
+      'Ravel egyszer még a világhírű karmesterrel, Arturo Toscaninivel is összekapott a koncert után, mert Toscanini a végén begyorsított a Boléróban! A kotta és Ravel saját 1930-as felvétele egyértelmű: a varázs éppen attól működik, ha a tempó az első ütemtől az utolsóig kőkeményen ugyanaz marad.',
+    citationIds: ['bhogal-2020', 'mcadams-2022'],
+  },
+
+  'prokofiev-romeo-juliet': {
+    workId: 'prokofiev-romeo-juliet',
+    headline:
+      'Az elvetett boldog befejezés, a két korai zenekari szvit (1936) és az 1938-as brnói vs. 1940-es kirovi verzió',
+    autographAndPrimarySource:
+      'Szergej Prokofjev 1935 nyarán a moszkvai Bolsoj Színház felkérésére írta meg a Rómeó és Júlia (op. 64) teljes zongorakivonatát és partitúráját (fő kéziratai a moszkvai RGALI és a Glinka Zenemúzeum archívumaiban maradtak fenn), miután a színház eredetileg elutasította a merész hangszerelést.',
+    editionMilestones: [
+      {
+        yearOrEra: '1935 - 1936',
+        label: 'A boldog vég elvetése és az I - II. zenekari szvit (op. 64bis és 64ter)',
+        detail:
+          'Prokofjev eredetileg Szergej Radlovval közösen boldog befejezést tervezett, mondván, hogy a halottak nem tudnak táncolni, de heves bírálatok után visszaállította Shakespeare tragikus végét; mielőtt a balettet színpadra vitték volna, két zenekari szvitben (benne a II. szvit nyitótételeként a Lovagok táncával) bemutatta a zenét.',
+      },
+      {
+        yearOrEra: '1938. dec. 30.',
+        label: 'Brnói színpadi ősbemutató (Csehszlovákia)',
+        detail:
+          'A teljes balett első színpadi előadását meglepő módon nem Moszkvában, hanem a csehszlovákiai Brnóban (Ivo Váňa Psota koreográfiájával) tartották meg.',
+      },
+      {
+        yearOrEra: '1940. jan. 11.',
+        label: 'Leningrádi Kirov Színház-bemutató és a Muzgiz-partitúra',
+        detail:
+          'Leonyid Lavrovszkij koreográfiájához és Galina Ulanova főszerepléséhez Prokofjev több helyen átdolgozta és dúsította a hangszerelést; ebből a leningrádi változatból alakult ki a később világszerte elterjedt színpadi kánon és a szovjet összkiadás szövege.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel a Rómeó és Júlia egyszerre él teljes 52 számú nagybalettként és három koncerttermi zenekari szvitként (op. 64bis, op. 64ter és op. 101), a karmestereknek választaniuk kell a sűrített koncertszvitek (ahol a Lovagok tánca külön nyitó tömbként áll) és a teljes színházi partitúra cselekményesebb tempó- és hangszerelés-variánsai között.',
+    laymanTakeaway:
+      'Hihetetlen, de Prokofjev először boldog befejezést írt a Rómeó és Júliához, mert szerinte az élő emberek jobban tudnak táncolni a végén! Szerencsére gyorsan meggondolta magát, a híres Lovagok táncát pedig előbb koncertteremben játszották el, mielőtt a balett egyáltalán színpadra került volna.',
+    citationIds: ['bazayev-2018'],
+  },
+
+  'wagner-tristan': {
+    workId: 'wagner-tristan',
+    headline:
+      'A 1857 - 1859-es zürichi-velencei autográf, a Breitkopf & Härtel első kiadás és a koncerttermi Előjáték + Szerelmi halál',
+    autographAndPrimarySource:
+      'Richard Wagner 1857 és 1859 között Zürichben, Velencében és Luzernben készítette el a Trisztán és Izolda (WWV 90) kompozíciós vázlatait és teljes autográf tisztázatát (utóbbi a bayreuthi Richard-Wagner-Museum / Nationalarchiv der Richard-Wagner-Stiftung gyűjteményében őrződik).',
+    editionMilestones: [
+      {
+        yearOrEra: '1859 - 1860',
+        label: 'Breitkopf & Härtel első kiadás (Lipcse) és Hans von Bülow zongorakivonata',
+        detail:
+          'A teljes partitúra és Hans von Bülow híres zongorakivonata már öt évvel az ősbemutató előtt nyomtatásban is megjelent; a bécsi Udvari Opera 77 próba után még „előadhatatlannak” nyilvánította a művet.',
+      },
+      {
+        yearOrEra: '1863 / 1865. jún. 10.',
+        label: 'Wagner koncerttermi összeállítása és a müncheni ősbemutató',
+        detail:
+          'Maga Wagner állította össze koncerttermi használatra az I. felvonás Előjátékának (Vorspiel) és a III. felvonás záró Szerelmi halálának (Liebestod, Wagner saját elnevezésével eredetileg Verklärung) ének nélküli zenekari párosítását; a teljes opera ősbemutatóját Hans von Bülow vezényelte Münchenben 1865-ben.',
+      },
+      {
+        yearOrEra: '1990 - 2013',
+        label: 'Richard Wagner Sämtliche Werke (Schott) kritikai összkiadás',
+        detail:
+          'A modern forráskritikai összkiadás pontosan elkülönítette Wagner eredeti 1859-es bejegyzéseit a későbbi müncheni és bayreuthi karmesteri próbajelzésektől.',
+      },
+    ],
+    interpretiveCrux:
+      'A koncerttermi Előjáték és Szerelmi halál párosításánál a karmestereknek meg kell teremteniük a hatalmas, megszakítás nélküli feszültségívet a nyitó cselló-oboa Trisztán-akkordtól a záró H-dúr feloldásig, úgy, hogy a koncertváltozatban Wagner zenekari átkötése pontosan illeszkedjen a két szélső pillér közé. A kotta agogikai és dinamikai árnyalatai (például a csúcspont előtti visszafogás) alapvetően meghatározzák, hogy a zenekar túlharsogja-e vagy bensőségesen felizzítja-e a végtelen dallamot.',
+    laymanTakeaway:
+      'A bécsi operaház 77 próba után feladta és „lejátszhatatlannak” kiáltotta ki a Trisztán és Izoldát! Maga Wagner viszont már a premier előtt összekötötte a nyitó Előjátékot a mű záró Szerelmi halálával, így született meg a hangversenytermek egyik legmegrendítőbb, negyedórás zenekari utazása.',
+    citationIds: ['rothgeb-1995'],
+  },
+
+  'strauss-zarathustra': {
+    workId: 'strauss-zarathustra',
+    headline:
+      'Az 1896-os müncheni autográf, a Jos. Aibl első kiadás és a Napkelte-fanfár orgona-hangszerelési titkai',
+    autographAndPrimarySource:
+      'Richard Strauss 1896. február 4. és augusztus 24. között Münchenben komponálta meg az Imígyen szóla Zarathustra (Also sprach Zarathustra, op. 30) partitúráját; az autográf kézirat a garmisch-partenkircheni Richard-Strauss-Archiv (Strauss család hagyatéka) kincse.',
+    editionMilestones: [
+      {
+        yearOrEra: '1896. nov. 27.',
+        label: 'Frankfurti ősbemutató a szerző vezényletével',
+        detail:
+          'Strauss a frankfurti Museumskonzerte sorozatban maga vezényelte a mű ősbemutatóját; a partitúra élére Friedrich Nietzsche Zarathustra-előbeszédének nyitó sorait nyomtatta programként.',
+      },
+      {
+        yearOrEra: '1896',
+        label: 'Jos. Aibl Verlag első nyomtatott partitúra (München)',
+        detail:
+          'A müncheni Aibl kiadó (később Universal Edition) adta közre az első nagyzenekari partitúrát, pontosan rögzítve a négyes fafúvós- és hatkürtos apparátust, a mély orgona-pedálhangot (kontra C) és a tizenkét mély harangütést.',
+      },
+      {
+        yearOrEra: '20. - 21. század',
+        label: 'Kritikai Richard Strauss Kiadás (RSW) és koncerttermi praxis',
+        detail:
+          'A modern forráskritika tisztázta a nyitó Napkelte-szakasz (Einleitung / Sonnenaufgang) orgona-belépésének és az utolsó H-dúr / C pizzicato zárlat dinamikai egyensúlyának részleteit.',
+      },
+    ],
+    interpretiveCrux:
+      'A nyitó Napkelte-fanfár egyik legérzékenyebb forrás- és akusztikai kérdése a mély C orgonapont: Strauss a kottában a nagybőgők és a kontrafagott alá 32 lábas (vagy mély pedálos) orgonahangot ír elő, amely a csúcspont (C-dúr fortissimo) után egyedül maradva zeng tovább. A teljes mű előadásánál pedig a karmesternek egyben kell tartania a kilenc egymásba fonódó Nietzsche-fejezetet, hogy a darab ne hulljon szét epizódokra, hanem eljusson a záró C/H bitonális kérdőjelig.',
+    laymanTakeaway:
+      'Sokan csak az első másfél percet ismerik a 2001: Űrodüsszeia filmből, pedig Strauss eredeti kottája egy teljes félórás, kilenc fejezetből álló zenekari utazás! A kotta azt is elárulja, hogy a híres nyitó zúgás alján egy hatalmas templomi orgona legmélyebb sípja remegteti meg a termet.',
+    citationIds: ['baila-2024'],
+  },
+
+  'zimmer-interstellar': {
+    workId: 'zimmer-interstellar',
+    headline:
+      'A 2014-es londoni Temple Church és AIR Studios felvételi partitúrák, valamint a szimfonikus és szólóorgona-átiratok',
+    autographAndPrimarySource:
+      'Hans Zimmer 2012 - 2014 között Santa Monicában (Remote Control Productions) és Londonban alkotta meg az Interstellar zenéjét: Christopher Nolan egyetlen egyoldalas személyes levele nyomán született meg az első vázlat, amelyet Steve Mazzaro, Andrew Kawczynski és a hangszerelő csapat (Bruce Fowler, Walt Fowler, Suzette Moriarty, Kevin Kaska) dolgozott ki teljes zenekari és orgonapartitúrává.',
+    editionMilestones: [
+      {
+        yearOrEra: '2014 tavasz - nyár',
+        label: 'Londoni ősfelvételek (Temple Church és AIR Lyndhurst Hall)',
+        detail:
+          'A filmzene gerincét adó orgonaszólamot Roger Sayer orgonaművész a londoni Temple Church 1926-os Harrison & Harrison orgonáján, a vonós- és fúvóskar szólamait pedig Gavin Greenaway vezényletével a londoni AIR Studios nagytermében rögzítették.',
+      },
+      {
+        yearOrEra: '2014. nov. / 2015',
+        label: 'WaterTower Music eredeti kiadás és Illuminated Star Projection bővített kiadás',
+        detail:
+          'A hivatalos filmzenealbumot és annak bővített, teljes jeleneteket is tartalmazó kiadását hamar követték a hivatalos koncerttermi szimfonikus szvitek.',
+      },
+      {
+        yearOrEra: '2015 - 2024',
+        label: 'Koncerttermi szimfonikus szvit és katedrálisorgona-átiratok',
+        detail:
+          'Az Interstellar hamar önálló koncertrepertoárrá nőtte ki magát: a nagy szimfonikus zenekari szvitek (például a Dán Nemzeti Szimfonikus Zenekar előadásai) mellett megjelentek a virtuóz szóló katedrálisorgona-átiratok (így Richard McVeigh salisburyi változata).',
+      },
+    ],
+    interpretiveCrux:
+      'A kortárs filmzenénél nincs egyetlen hagyományos „urtext” nyomtatott partitúra: a stúdiófelvétel (amely több tucat mikrofonnal és elektronikus rétegekkel rögzítette a Temple Church orgonáját) és az élő koncerttermi vagy szólóorgona-előadások között az előadóknak maguknak kell lefordítaniuk a stúdió-dinamikát valódi teremakusztikára, megtartva a finom apa-lánya zongoraintimitás és a mindent elsöprő 32 lábas orgonacsúcspont arányát.',
+    laymanTakeaway:
+      'Zimmer először a film forgatókönyvét sem olvasta el, csak egyetlen oldalnyi apa-lánya üzenetet kapott Christopher Nolantől! A zene lelkét adó hatalmas orgonahangzást pedig egy valódi londoni templomban, a Temple Churchben vették fel, ezért működik ennyire lenyűgözően élőben szimfonikus zenekarral és szóló katedrálisorgonán is.',
+    citationIds: ['lehman-2013'],
+  },
+
+  'rachmaninoff-op3-2': {
+    workId: 'rachmaninoff-op3-2',
+    headline:
+      'Az 1893-as Gutheil-kiadás, a szerzői jogi hiányosság tanulsága és Rahmanyinov saját 1919 - 1928-as felvételei',
+    autographAndPrimarySource:
+      'Szergej Rahmanyinov 1892 őszén Moszkvában komponálta a Morceaux de fantaisie (op. 3) öt zongoradarabját (az eredeti kéziratok orosz állami zenei archívumokban, köztük a moszkvai Glinka Zenemúzeumban őrződnek), és 1892. szeptember 26-án maga mutatta be a cisz-moll prelűdöt Moszkvában.',
+    editionMilestones: [
+      {
+        yearOrEra: '1893',
+        label: 'A. Gutheil első nyomtatott kiadás (Moszkva)',
+        detail:
+          'A tizenkilenc éves zeneszerző jelképes összegért adta el a kéziratot Karl Gutheil kiadójának; mivel Oroszország akkor még nem csatlakozott a berni szerzői jogi egyezményhez, a darabot világszerte milliószámra nyomtatták újra anélkül, hogy Rahmanyinov jogdíjat kapott volna belőle.',
+      },
+      {
+        yearOrEra: '1919 / 1921 / 1928',
+        label: 'Rahmanyinov saját hangfelvételei (Edison és Victor)',
+        detail:
+          'A szerző három alkalommal is lemezre játszotta a cisz-moll prelűdöt (1919-ben az Edison, majd 1921-ben és 1928-ban elektromos eljárással a Victor kiadónál), megőrizve saját feszes tempóját, sűrű pedálhasználatát és a középrész izzó drámaiságát.',
+      },
+      {
+        yearOrEra: '20. - 21. század',
+        label: 'Kritikai Rahmanyinov-kiadások (Boosey & Hawkes / Henle Urtext)',
+        detail:
+          'A korszerű urtext kiadások pontosan visszaadták Rahmanyinov négy kottasorra tördelt Tempo primo visszatérését, minden sfff dinamikai jelzését és akkord-artikulációját, eltávolítva a 19 - 20. század fordulóján elterjedt kalózkiadások önkényes egyszerűsítéseit.',
+      },
+    ],
+    interpretiveCrux:
+      'A cisz-moll prelűd előadástörténetének legnagyobb ellentmondása a népszerű szalonhagyomány és a szerzői felvételek közötti szakadék: míg sok 20. századi kiadás és előadó túlzóan lassú, szentimentális gyászindulóként játssza, Rahmanyinov saját 1919 - 1928-as felvételei szikár, előremutató Lento alaptempót, viharosan feszített Agitato középrészt és fegyelmezett, mégis monumentális négykottasoros harang-visszatérést tanúsítanak.',
+    laymanTakeaway:
+      'A tizenkilenc éves Rahmanyinov aprópénzért adta el a cisz-moll prelűd kottáját, aztán az egész világ megőrült érte, de a hiányzó nemzetközi szerzői jog miatt egy fillér jogdíjat sem látott a milliós példányszámokból! Szerencsére később maga is lemezre játszotta, így ma pontosan hallhatjuk, milyen feszesen és drámaian képzelte el.',
+    citationIds: ['johnston-2014'],
+  },
 };
 
 export function getSourceCriticismForWork(

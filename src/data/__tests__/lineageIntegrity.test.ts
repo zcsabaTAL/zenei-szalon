@@ -20,8 +20,8 @@ import {
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
 describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc integritása', () => {
-  it('CHRONOLOGICAL_COMPOSERS mind a 24 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Corelli 1653 -> Max Richter 1966)', () => {
-    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(24);
+  it('CHRONOLOGICAL_COMPOSERS mind a 29 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Corelli 1653 -> Max Richter 1966)', () => {
+    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(29);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.id).toBe('corelli');
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.birthYear).toBe(1653);
@@ -44,7 +44,9 @@ describe('WP21-B / WP22-B: Zenetörténeti idővonal és 6 kurátori hatáslánc
     const ravelEntry = CHRONOLOGICAL_COMPOSERS.find(
       (entry) => entry.composer.id === 'ravel',
     );
-    expect(ravelEntry?.workIds).toContain('mussorgsky-pictures');
+    expect(ravelEntry?.workIds).toEqual(
+      expect.arrayContaining(['mussorgsky-pictures', 'ravel-bolero']),
+    );
 
     const vivaldiEntry = CHRONOLOGICAL_COMPOSERS.find(
       (entry) => entry.composer.id === 'vivaldi',

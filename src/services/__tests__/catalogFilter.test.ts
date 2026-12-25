@@ -63,9 +63,12 @@ describe('catalogFilter service', () => {
       'gruber-silent-night',
       'adam-o-holy-night',
       'liszt-sonata-bminor',
+      'wagner-tristan',
       'mussorgsky-pictures',
       'brahms-sym4',
       'tchaikovsky-nutcracker',
+      'rachmaninoff-op3-2',
+      'strauss-zarathustra',
       'puccini-tosca',
       'mahler-sym5',
     ]);
@@ -80,7 +83,7 @@ describe('catalogFilter service', () => {
       filterCatalogWorks(SALON_WORKS, { composerId: 'ravel' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['mussorgsky-pictures']);
+    ).toEqual(['mussorgsky-pictures', 'ravel-bolero']);
     expect(
       filterCatalogWorks(SALON_WORKS, { composerId: 'vivaldi' }, COMPOSERS).map(
         (w) => w.id,
@@ -110,7 +113,7 @@ describe('catalogFilter service', () => {
       filterCatalogWorks(SALON_WORKS, { genre: 'opera' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['puccini-tosca']);
+    ).toEqual(['wagner-tristan', 'puccini-tosca']);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'oratorium' }, COMPOSERS).map(
@@ -129,7 +132,7 @@ describe('catalogFilter service', () => {
       filterCatalogWorks(SALON_WORKS, { genre: 'zongoramu' }, COMPOSERS).map(
         (w) => w.id,
       ),
-    ).toEqual(['dubrovay-fellini']);
+    ).toEqual(['rachmaninoff-op3-2', 'dubrovay-fellini']);
 
     expect(
       filterCatalogWorks(SALON_WORKS, { genre: 'korusmu' }, COMPOSERS).map(
@@ -154,11 +157,16 @@ describe('catalogFilter service', () => {
       'mozart-ave-verum',
       'gruber-silent-night',
       'adam-o-holy-night',
+      'wagner-tristan',
+      'rachmaninoff-op3-2',
       'puccini-tosca',
       'vaughan-williams-lark',
       'leontovych-carol',
+      'ravel-bolero',
       'kodaly-galanta',
+      'prokofiev-romeo-juliet',
       'dubrovay-fellini',
+      'zimmer-interstellar',
     ]);
 
     expect(
@@ -268,6 +276,7 @@ describe('catalogFilter service', () => {
       'brahms-sym4',
       'vivaldi-four-seasons',
       'beethoven-sym7',
+      'strauss-zarathustra',
       'mussorgsky-pictures',
       'stravinsky-sacre',
       'telemann-hirten',
@@ -279,14 +288,19 @@ describe('catalogFilter service', () => {
       'kodaly-hary-janos',
       'haydn-sym94',
       'tchaikovsky-nutcracker',
+      'wagner-tristan',
       'corelli-op6-8',
       'vaughan-williams-lark',
+      'ravel-bolero',
       'kodaly-galanta',
       'dubrovay-fellini',
       'bach-bwv582',
+      'zimmer-interstellar',
       'telemann-trumpet-d',
       'adam-o-holy-night',
+      'prokofiev-romeo-juliet',
       'handel-messiah',
+      'rachmaninoff-op3-2',
       'mozart-ave-verum',
       'gruber-silent-night',
       'puccini-tosca',
@@ -305,13 +319,18 @@ describe('catalogFilter service', () => {
       'puccini-tosca',
       'leontovych-carol',
       'handel-messiah',
+      'rachmaninoff-op3-2',
       'adam-o-holy-night',
+      'prokofiev-romeo-juliet',
       'telemann-trumpet-d',
+      'zimmer-interstellar',
       'bach-bwv582',
       'corelli-op6-8',
       'vaughan-williams-lark',
+      'ravel-bolero',
       'kodaly-galanta',
       'dubrovay-fellini',
+      'wagner-tristan',
       'haydn-sym94',
       'tchaikovsky-nutcracker',
       'kodaly-hary-janos',
@@ -323,6 +342,7 @@ describe('catalogFilter service', () => {
       'telemann-hirten',
       'stravinsky-sacre',
       'mussorgsky-pictures',
+      'strauss-zarathustra',
       'beethoven-sym7',
       'vivaldi-four-seasons',
       'brahms-sym4',
@@ -338,8 +358,8 @@ describe('catalogFilter service', () => {
     expect(facets.eras).toEqual([
       { id: 'barokk', count: 11 },
       { id: 'klasszika', count: 3 },
-      { id: 'romantika', count: 8 },
-      { id: 'huszadik-szazad', count: 8 },
+      { id: 'romantika', count: 11 },
+      { id: 'huszadik-szazad', count: 11 },
     ]);
     expect(facets.composers.map((c) => c.id)).toEqual([
       'bach',
@@ -366,8 +386,13 @@ describe('catalogFilter service', () => {
       'gruber',
       'telemann',
       'adam',
+      'prokofiev',
+      'wagner',
+      'richard-strauss',
+      'hans-zimmer',
+      'rachmaninoff',
     ]);
-    expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(1);
+    expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'vivaldi')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'bach')?.count).toBe(5);
     expect(facets.composers.find((c) => c.id === 'telemann')?.count).toBe(2);

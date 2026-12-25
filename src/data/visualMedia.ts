@@ -647,6 +647,138 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 40%',
     },
   },
+  'ravel-bolero': {
+    coverPath: './covers/ravel-bolero.jpg',
+    coverAlt:
+      'Ida Rubinstein táncművész archív portréja (1922), aki megrendelte és 1928-ban bemutatta Maurice Ravel Boléróját',
+    coverCaption:
+      'Ida Rubinstein (1922): a Boléro megrendelője és az 1928-as ősbemutató főszereplője',
+    coverCredit: 'Közkincs (Public domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Ida_Rubinstein_1922c.jpg',
+    coverObjectPosition: 'center 22%',
+    galleryItem: {
+      path: './media/palais-garnier-paris.jpg',
+      alt: 'A párizsi Palais Garnier operaház díszes főhomlokzata, a Boléro 1928-as ősbemutatójának helyszíne',
+      title: 'Palais Garnier, Párizs (1928-as ősbemutató)',
+      caption:
+        'A párizsi Palais Garnier, ahol 1928. november 22-én bemutatták Ravel Boléróját Bronisława Niżyńska koreográfiájával',
+      credit: 'CC BY 2.0 · Peter Rivera · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'prokofiev-romeo-juliet': {
+    coverPath: './covers/prokofiev-romeo-juliet.jpg',
+    coverAlt:
+      'Ford Madox Brown: Rómeó és Júlia (festmény), a veronai szerelmi tragédia romantikus ábrázolása',
+    coverCaption:
+      'Ford Madox Brown: Rómeó és Júlia (Shakespeare veronai tragédiájának festészeti ábrázolása)',
+    coverCredit: 'Közkincs (Public domain) · Ford Madox Brown · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Romeo_and_juliet_brown.jpg',
+    coverObjectPosition: 'center 24%',
+    galleryItem: {
+      path: './media/verona-italy.jpg',
+      alt: 'Verona történelmi belvárosának napfényes látképe Olaszországban',
+      title: 'Verona történelmi látképe',
+      caption:
+        'Verona, Shakespeare és Prokofjev Rómeó és Júlia tragédiájának és a Capulet-bál Lovagok táncának helyszíne',
+      credit: 'CC0 · Hoppend · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Verona_cityscape_sunny.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'wagner-tristan': {
+    coverPath: './covers/wagner-tristan.jpg',
+    coverAlt:
+      'Ludwig és Malwine Schnorr von Carolsfeld az 1865-ös müncheni Trisztán és Izolda ősbemutató jelmezében (Josef Albert fotója)',
+    coverCaption:
+      'Ludwig és Malwine Schnorr von Carolsfeld a Trisztán és Izolda 1865-ös ősbemutatóján (Josef Albert)',
+    coverCredit: 'Közkincs (Public domain) · Josef Albert · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Joseph_Albert_-_Ludwig_und_Malwine_Schnorr_von_Carolsfeld_-_Tristan_und_Isolde,_1865f.jpg',
+    coverObjectPosition: 'center 22%',
+    galleryItem: {
+      path: './media/bayreuth-festspielhaus.jpg',
+      alt: 'A bayreuthi Festspielhaus épülete, Richard Wagner saját ünnepi operaháza',
+      title: 'Bayreuthi Festspielhaus',
+      caption:
+        'A bayreuthi Ünnepi Játékok Háza, Wagner összművészeti örökségének és Trisztán-előadásainak otthona',
+      credit: 'CC BY-SA 2.5 · Rico Neitzel · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Bayreuth_Festspielhaus_2006-07-16.jpg',
+      objectPosition: 'center 38%',
+    },
+  },
+  'strauss-zarathustra': {
+    coverPath: './covers/strauss-zarathustra.jpg',
+    coverAlt:
+      'Ragyogó napfelkelte a tengerpart felett, Richard Strauss Imígyen szóla Zarathustra nyitó Napkelte-fanfárjának hangulatképe',
+    coverCaption:
+      'Napfelkelte a horizont felett: a Zarathustra C-dúr felhangsoros nyitó fanfárjának képi párhuzama',
+    coverCredit: 'CC BY 2.5 · Nick Harris · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Spring_Lake,_New_Jersey_Beach_at_Sunrise.jpg',
+    coverObjectPosition: 'center 45%',
+    galleryItem: {
+      path: './media/alte-oper-frankfurt.jpg',
+      alt: 'A frankfurti Alte Oper impozáns homlokzata, Richard Strauss 1896-os Zarathustra-ősbemutatójának városa',
+      title: 'Alte Oper, Frankfurt am Main',
+      caption:
+        'Frankfurt am Main koncertéletének szimbóluma: Richard Strauss 1896. november 27-én ebben a városban vezényelte a Zarathustra ősbemutatóját',
+      credit: 'CC BY-SA 3.0 de · Thomas Wolf · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Alte_Oper_Frankfurt_2019.jpg',
+      objectPosition: 'center 38%',
+    },
+  },
+  'zimmer-interstellar': {
+    coverPath: './covers/zimmer-interstellar.jpg',
+    coverAlt:
+      'A Tejút csillagos égboltja lézeres csillagászati megfigyeléssel a Paranal Obszervatórium felett (ESO/Y. Beletsky)',
+    coverCaption:
+      'A Tejút és a mélyűr látképe a Paranal Obszervatóriumból: Hans Zimmer Interstellar szvitjének kozmikus tere',
+    coverCredit: 'CC BY 4.0 · ESO/Y. Beletsky · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:ESO-VLT-Laser-phot-33a-07.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/salisbury-cathedral-organ.jpg',
+      alt: 'A salisburyi katedrális gótikus keleti homlokzata, az Interstellar szólóorgona-felvétel helyszíne',
+      title: 'Salisburyi Katedrális (Father Willis orgona)',
+      caption:
+        'A salisburyi katedrális, amelynek 1877-es Father Willis orgonáján Richard McVeigh tolmácsolja az Interstellar szvitet',
+      credit: 'CC BY-SA 4.0 · Antony McCallum · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:SalisburyCathedral-wyrdlight-EastExt.jpg',
+      objectPosition: 'center 36%',
+    },
+  },
+  'rachmaninoff-op3-2': {
+    coverPath: './covers/rachmaninoff-op3-2.jpg',
+    coverAlt:
+      'A moszkvai Kreml tornyai és aranykupolái, Rahmanyinov cisz-moll prelűdje harangzúgásának történelmi hangulatképe',
+    coverCaption:
+      'A moszkvai Kreml tornyai és harangjai: Rahmanyinov 1892-es cisz-moll prelűdjének orosz akusztikai világa',
+    coverCredit: 'CC BY 2.0 · Pavel Kazachkov · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg',
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/bolshoi-theatre-moscow.jpg',
+      alt: 'A moszkvai Bolsoj Színház klasszicista oszlopos főhomlokzata',
+      title: 'A moszkvai Bolsoj Színház',
+      caption:
+        'A moszkvai Bolsoj Színház, ahol Rahmanyinov 1904 és 1906 között karmesterként is formálta Moszkva zenei életét',
+      credit: 'CC BY 4.0 · Юрий Д.К. · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Bolshoi_Theatre_-_Moscow_-_2024-8.jpg',
+      objectPosition: 'center 38%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

@@ -82,9 +82,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     render(<App />);
 
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '30 / 30 mű',
+      '36 / 36 mű',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(30);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(36);
 
     // Open advanced filters (collapsed by default in Wave 4)
     expect(
@@ -111,7 +111,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'node-passacaglia-ostinato',
     );
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '4 / 30 mű',
+      '4 / 36 mű',
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(4);
 
@@ -121,7 +121,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       'carlos-kleiber',
     );
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 30 mű',
+      '1 / 36 mű',
     );
     expect(screen.getByTestId('work-card-title')).toHaveTextContent(
       'VII. (A-dúr) szimfónia, op. 92',
@@ -140,15 +140,15 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     // Conflicting filter triggers empty state
     await user.selectOptions(screen.getByTestId('filter-composer'), 'bach');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '0 / 30 mű',
+      '0 / 36 mű',
     );
     const emptyState = screen.getByTestId('catalog-empty-state');
     expect(emptyState).toBeInTheDocument();
 
-    // Reset via filter-reset-btn restores all 30 works and clears inputs
+    // Reset via filter-reset-btn restores all 36 works and clears inputs
     await user.click(screen.getByTestId('filter-reset-btn'));
     expect(screen.queryByTestId('catalog-empty-state')).not.toBeInTheDocument();
-    expect(screen.getAllByTestId('work-card')).toHaveLength(30);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(36);
     expect(screen.getByTestId('catalog-search-input')).toHaveValue('');
     expect(screen.getByTestId('filter-composer')).toHaveValue('all');
     expect(screen.getByTestId('filter-era')).toHaveValue('all');
@@ -263,7 +263,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
       screen.getByTestId('filter-listened-status'),
       'unlistened',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(29);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(35);
 
     // Simulate full browser reload by unmounting and mounting a fresh <App />
     unmount();
@@ -835,16 +835,16 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(howToGuide).toHaveTextContent('Indítsd el a felvételt');
     expect(howToGuide).toHaveTextContent('Kövesd az élő elemzést');
 
-    // 3. Portrait quick-filter has "Összes mű (30)" + 24 composer portrait buttons
+    // 3. Portrait quick-filter has "Összes mű (36)" + 29 composer portrait buttons
     const quickFilter = screen.getByTestId('composer-quick-filter');
     const allBtn = within(quickFilter).getByTestId('composer-quick-filter-all');
-    expect(allBtn).toHaveTextContent('Összes mű (30)');
+    expect(allBtn).toHaveTextContent('Összes mű (36)');
     expect(allBtn).toHaveAttribute('aria-pressed', 'true');
 
     const composerBtns = within(quickFilter).getAllByTestId(
       'composer-quick-filter-btn',
     );
-    expect(composerBtns).toHaveLength(24);
+    expect(composerBtns).toHaveLength(29);
 
     // Advanced filter bar is collapsed by default
     const filtersToggle = screen.getByTestId('catalog-filters-toggle-btn');
@@ -877,7 +877,7 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(lisztBtn).toHaveAttribute('aria-pressed', 'true');
     expect(allBtn).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 30 mű',
+      '1 / 36 mű',
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(1);
     expect(screen.getByTestId('work-card-title')).toHaveTextContent(
@@ -888,26 +888,32 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     );
     expect(screen.getByTestId('catalog-quick-reset-btn')).toBeInTheDocument();
 
-    // Clicking the active Liszt button again restores 30 / 30 mű
+    // Clicking the active Liszt button again restores 36 / 36 mű
     await user.click(lisztBtn!);
     expect(lisztBtn).toHaveAttribute('aria-pressed', 'false');
     expect(allBtn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '30 / 30 mű',
+      '36 / 36 mű',
     );
-    expect(screen.getAllByTestId('work-card')).toHaveLength(30);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(36);
 
-    // Filter to Ravel (co-composer -> 1 canonical work: mussorgsky-pictures)
+    // Filter to Ravel (2 canonical works: mussorgsky-pictures + ravel-bolero)
     const ravelBtn = composerBtns.find(
       (btn) => btn.getAttribute('data-composer-id') === 'ravel',
     )!;
     expect(ravelBtn).toBeDefined();
     await user.click(ravelBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '1 / 30 mű',
+      '2 / 36 mű',
     );
-    expect(screen.getByTestId('work-card-title')).toHaveTextContent(
-      'Egy kiállítás képei (Muszorgszkij - Ravel)',
+    const ravelTitles = screen
+      .getAllByTestId('work-card-title')
+      .map((el) => el.textContent);
+    expect(ravelTitles).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Egy kiállítás képei'),
+        expect.stringContaining('Boléro'),
+      ]),
     );
 
     // Filter to Vivaldi (2 canonical works via coComposerIds: Vivaldi Four Seasons + Richter Recomposed)
@@ -917,20 +923,20 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
     expect(vivaldiBtn).toBeDefined();
     await user.click(vivaldiBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '2 / 30 mű',
+      '2 / 36 mű',
     );
 
-    // Filter to Bach (5 canonical works: BWV 582 + BWV 248 + BWV 988 + BWV 243 + BWV 140), then restore via "Összes mű (30)"
+    // Filter to Bach (5 canonical works: BWV 582 + BWV 248 + BWV 988 + BWV 243 + BWV 140), then restore via "Összes mű (36)"
     const bachBtn = composerBtns.find(
       (btn) => btn.getAttribute('data-composer-id') === 'bach',
     )!;
     await user.click(bachBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '5 / 30 mű',
+      '5 / 36 mű',
     );
     await user.click(allBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '30 / 30 mű',
+      '36 / 36 mű',
     );
 
     // Expand advanced filters via toggle button

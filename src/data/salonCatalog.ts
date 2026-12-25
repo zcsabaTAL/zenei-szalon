@@ -29,14 +29,20 @@ import { LISZT_SONATA_BMINOR } from './works/liszt-sonata-bminor';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
 import { MOZART_AVE_VERUM } from './works/mozart-ave-verum';
 import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
+import { PROKOFIEV_ROMEO_JULIET } from './works/prokofiev-romeo-juliet';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
+import { RACHMANINOFF_OP3_2 } from './works/rachmaninoff-op3-2';
+import { RAVEL_BOLERO } from './works/ravel-bolero';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
+import { STRAUSS_ZARATHUSTRA } from './works/strauss-zarathustra';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
 import { TCHAIKOVSKY_NUTCRACKER } from './works/tchaikovsky-nutcracker';
 import { TELEMANN_HIRTEN } from './works/telemann-hirten';
 import { TELEMANN_TRUMPET_D } from './works/telemann-trumpet-d';
 import { VAUGHAN_WILLIAMS_LARK } from './works/vaughan-williams-lark';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
+import { WAGNER_TRISTAN } from './works/wagner-tristan';
+import { ZIMMER_INTERSTELLAR } from './works/zimmer-interstellar';
 import {
   COMPOSER_BIOGRAPHIES,
   PERFORMER_BIOGRAPHIES,
@@ -500,6 +506,96 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'A klasszikus balett korai vezérmotívum-dramaturgiája (Giselle)',
     ],
     ...COMPOSER_BIOGRAPHIES.adam!,
+  },
+  {
+    id: 'prokofiev',
+    fullName: 'Szergej Szergejevics Prokofjev',
+    shortName: 'Prokofjev',
+    birthYear: 1891,
+    deathYear: 1953,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi orosz neoklasszicizmus és szimfonikus balett mestere, aki a metsző ritmikai élű groteszk karaktereket, az oktatonikus-kromatikus elmozdulásokat és a ragyogó lírai dallamíveket páratlan színpadi erővel egyesítette.',
+    laymanSummary:
+      'A modern orosz balett és mesezene óriása, aki a Péter és a farkas mellett a 20. század egyik legdrámaibb színpadi zenéjét, a Rómeó és Júliát és annak félelmetes Lovagok táncát ajándékozta a világnak.',
+    stylisticHallmarks: [
+      'Oktatonikus és kromatikus harmóniai elmozdulások tonális keretben',
+      'Metsző, pontozott ritmikájú színpadi karakterfestés és groteszk irónia',
+      'Ragyogó lírai balettdallamok és karakteres fafúvós-rézfúvós kontrasztok',
+    ],
+    ...COMPOSER_BIOGRAPHIES.prokofiev!,
+  },
+  {
+    id: 'wagner',
+    fullName: 'Richard Wagner',
+    shortName: 'Wagner',
+    birthYear: 1813,
+    deathYear: 1883,
+    era: 'romantika',
+    portraitSummary:
+      'A 19. századi zenedráma, a vezérmotívum-technika és a végtelen kromatikus dallam megteremtője, akinek 1859-es Trisztán és Izoldája (és annak nyitó Trisztán-akkordja) alapjaiban formálta át a nyugati harmóniatörténetet.',
+    laymanSummary:
+      'A romantikus opera forradalmára és a bayreuthi színház megálmodója, aki a Trisztán és Izoldában megalkotta a zenetörténet leghíresebb, vágyakozó, megoldás nélkül lebegő harmóniáját.',
+    stylisticHallmarks: [
+      'Trisztán-kromatika, késleltetett tonikai oldások és enharmonikus modulációk',
+      'Vezérmotívumok (Leitmotiv) sűrű szimfonikus szövése és végtelen dallam',
+      'Gesamtkunstwerk: zene, költészet és színház monumentális egysége',
+    ],
+    ...COMPOSER_BIOGRAPHIES.wagner!,
+  },
+  {
+    id: 'richard-strauss',
+    fullName: 'Richard Strauss',
+    shortName: 'R. Strauss',
+    birthYear: 1864,
+    deathYear: 1949,
+    era: 'romantika',
+    portraitSummary:
+      'A késő romantikus szimfonikus költemény és a 20. század eleji német opera virtuóz hangszerelője, aki Liszt formai örökségét és Wagner kromatikáját filozofikus nagyzenekari építészetté és bitonális távlatokká fokozta.',
+    laymanSummary:
+      'A nagyzenekar egyik legmerészebb festője: az Imígyen szóla Zarathustra ikonikus, földrengető napfelkelte-fanfárját ma az egész világ ismeri, miközben a teljes szimfonikus költemény mély, izgalmas utazás az emberi kíváncsiságról.',
+    stylisticHallmarks: [
+      'Virtuóz nagyzenekari hangszerelés és ragyogó kürt-rézfúvós hangzás',
+      'Irodalmi és filozófiai ihletésű, egyetlen ívű szimfonikus költemények',
+      'Merész kromatika, C-dúr és H-dúr közötti bitonális feszültség',
+    ],
+    ...COMPOSER_BIOGRAPHIES['richard-strauss']!,
+  },
+  {
+    id: 'hans-zimmer',
+    fullName: 'Hans Florian Zimmer',
+    shortName: 'Hans Zimmer',
+    birthYear: 1957,
+    deathYear: undefined,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A kortárs szimfonikus filmzene egyik legnagyobb hatású német zeneszerzője, aki az elektronikus hangtervezést, a posztminimalista ostinatót és a monumentális katedrális-orgona akusztikáját egyesíti nagyzenekari dramaturgiával.',
+    laymanSummary:
+      'Napjaink legismertebb filmzeneszerzője, aki az Interstellar zenéjében egy évszázados londoni templomi nagyorgonát állított a csillagközi utazás középpontjába, közvetlen hidat verve Bach világa és a modern mozi közé.',
+    stylisticHallmarks: [
+      'Minimalista ostinato-építkezés és fokozatos hangszeres sűrítés',
+      'Monumentális templomi nagyorgona és modern szimfonikus zenekar szintézise',
+      'Modális és neo-riemanni filmes akkordkapcsolatok (Hollywood cadences)',
+    ],
+    ...COMPOSER_BIOGRAPHIES['hans-zimmer']!,
+  },
+  {
+    id: 'rachmaninoff',
+    fullName: 'Szergej Vasziljevics Rahmanyinov',
+    shortName: 'Rahmanyinov',
+    birthYear: 1873,
+    deathYear: 1943,
+    era: 'romantika',
+    portraitSummary:
+      'A késő romantikus orosz zongoraművészet és szimfonizmus utolsó nagy klasszikusa, akinél az ortodox harangzúgás akusztikája, a modális melankólia és a zongorai polifónia páratlan előadói hitelességgel forrt egybe.',
+    laymanSummary:
+      'Elképesztő kezű zongoravirtuóz és szívhez szóló orosz zeneszerző: 19 évesen írt cisz-moll prelűdje úgy zeng, mint a régi moszkvai templomok hatalmas bronzharangjai, és a Szalonban maga a szerző is eljátssza neked!',
+    stylisticHallmarks: [
+      'Orosz harang-akusztikát idéző mély basszusmotívumok és négy-kottasoros zongoraklimaxok',
+      'Modális (eól-dór) színezetű, hosszan ívelő romantikus dallamvezetés',
+      'Többszólamú, nagyzenekari telt hangzású zongoraletét',
+    ],
+    ...COMPOSER_BIOGRAPHIES.rachmaninoff!,
   },
 ];
 
@@ -1208,6 +1304,94 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       "A világ talán leghíresebb karácsonyi kórusa Cambridge-ből: a régi gótikus kápolna mennyezete alatt angyali tisztasággal zengik fel az O Holy Night ünnepi dallamát.",
     ...PERFORMER_BIOGRAPHIES['kings-college-choir']!,
   },
+  {
+    id: 'jean-christophe-spinosi',
+    name: 'Jean-Christophe Spinosi',
+    role: 'karmester',
+    activeTradition: 'Francia historikus és dinamikus szimfonikus karmesteriskola',
+    artisticProfile:
+      'Francia karmester és hegedűművész, az Ensemble Matheus alapítója, aki a hr-Sinfonieorchester élén Ravel eredeti, feszes tempójelzéséhez hű, vibráló ritmikai energiájú Bolérót vezényel.',
+    laymanProfile:
+      'Lendületes francia karmester, aki pontosan abban a feszes, pergő tempóban vezényli Ravel Boléróját, ahogyan maga a zeneszerző is megálmodta 1928-ban.',
+    ...PERFORMER_BIOGRAPHIES['jean-christophe-spinosi']!,
+  },
+  {
+    id: 'valery-gergiev',
+    name: 'Valery Gergiev',
+    role: 'karmester',
+    activeTradition: 'Szentpétervári Mariinszkij és London Symphony Orchestra orosz szimfonikus iskola',
+    artisticProfile:
+      'A szentpétervári Mariinszkij Színház és a London Symphony Orchestra élén készült Prokofjev-felvételeit súlyos rézfúvós artikuláció, színházi feszültség és markáns dinamikai kontrasztok jellemzik.',
+    laymanProfile:
+      'Orosz karmester, aki a London Symphony Orchestra élén elképesztő súllyal és színpadi drámával kelti életre Prokofjev Rómeó és Júliájának Lovagok táncát.',
+    ...PERFORMER_BIOGRAPHIES['valery-gergiev']!,
+  },
+  {
+    id: 'lorin-maazel',
+    name: 'Lorin Maazel',
+    role: 'karmester',
+    activeTradition: 'Amerikai és bécsi precíziós szimfonikus iskola (The Cleveland Orchestra)',
+    artisticProfile:
+      'Kivételes partitúramemóriájú karmester, akinek 1973-as clevelandi Prokofjev-felvétele kristálytiszta zenekari pontosságával, feszes tempójával és szikrázó hangszíneivel lett hanglemeztörténeti etalon.',
+    laymanProfile:
+      'Legendás karmester, aki a híres Cleveland Orchestra élén borotvaéles pontossággal és sodró energiával szólaltatja meg a Lovagok táncát.',
+    ...PERFORMER_BIOGRAPHIES['lorin-maazel']!,
+  },
+  {
+    id: 'daniel-barenboim',
+    name: 'Daniel Barenboim',
+    role: 'karmester',
+    activeTradition: 'Bayreuthi Wagner-hagyomány és West-Eastern Divan Orchestra',
+    artisticProfile:
+      'A bayreuthi Wagner-interpretáció egyik legnagyobb mestere, aki Waltraud Meierrel és a West-Eastern Divan Orchestra élén mélyen lélegző, izzó kromatikus ívben vezeti el a Trisztán-előjátékot a Szerelmi halál katarzisáig.',
+    laymanProfile:
+      'Világhírű karmester és zongoraművész, aki Waltraud Meier énekesnővel együtt olyan szenvedélyes, magával ragadó Wagner-előadást teremt, amelyben minden hang lélegzik.',
+    ...PERFORMER_BIOGRAPHIES['daniel-barenboim']!,
+  },
+  {
+    id: 'danish-national-symphony',
+    name: 'Danish National Symphony Orchestra',
+    role: 'együttes',
+    activeTradition: 'Koppenhágai DR Koncerthuset szimfonikus és filmzenei koncertműhely',
+    artisticProfile:
+      'Az 1925-ben alapított Dán Nemzeti Szimfonikus Zenekar, amely a DR Koncerthuset legendás akusztikájában és koncertorgonájával (Per Salo) világszínvonalú szimfonikus filmzenei előadásokkal hódította meg a közönséget.',
+    laymanProfile:
+      'A koppenhágai Dán Nemzeti Szimfonikus Zenekar, amely élő nagyzenekarral és dörgő koncertorgonával teszi felejthetetlen koncertélménnyé Hans Zimmer Interstellar-szvitjét.',
+    ...PERFORMER_BIOGRAPHIES['danish-national-symphony']!,
+  },
+  {
+    id: 'richard-mcveigh',
+    name: 'Richard McVeigh',
+    role: 'orgonaművész',
+    activeTradition: 'Angol katedrális-orgonaiskola (Salisbury Cathedral Father Willis orgona)',
+    artisticProfile:
+      'Brit orgonaművész, aki a salisburyi székesegyház 1877-es Father Willis nagyorgonáján monumentális szimfonikus regisztrációval és katedrális-utózengéssel szólaltatja meg Hans Zimmer Interstellar-szvitjét.',
+    laymanProfile:
+      'Brit orgonaművész, aki egy hatalmas középkori katedrális több ezer sípos orgonáján egyedül, két kézzel és lábbal varázsolja eléd az Interstellar teljes zenei világát.',
+    ...PERFORMER_BIOGRAPHIES['richard-mcveigh']!,
+  },
+  {
+    id: 'rachmaninoff-pianist',
+    name: 'Szergej Rahmanyinov (zongoraművészként)',
+    role: 'zongoraművész',
+    activeTradition: 'Orosz zongoraiskola és 1919-es történeti Ampico zeneszerzői felvétel',
+    artisticProfile:
+      'A 20. század egyik legnagyobb zongoraművésze, akinek 1919-es Ampico gépzongora-tekercsét Wayne Stahnke modern Bösendorfer Imperial hangszeren rekonstruálta, így közvetlenül a szerző saját agogikáját és harangbillentését hallhatjuk.',
+    laymanProfile:
+      'Igazi időutazás: magát Rahmanyinovot hallod zongorázni az 1919-ben rögzített felvétele alapján, modern koncertzongorán újra életre keltve, elképesztő erővel és eleganciával!',
+    ...PERFORMER_BIOGRAPHIES['rachmaninoff-pianist']!,
+  },
+  {
+    id: 'vladimir-ashkenazy',
+    name: 'Vladimir Ashkenazy',
+    role: 'zongoraművész',
+    activeTradition: 'Moszkvai Konzervatórium és modern Decca Rahmanyinov-hagyomány',
+    artisticProfile:
+      'A modern Rahmanyinov-interpretáció egyik megkerülhetetlen etalonja, aki telt, szimfonikus hangszínnel, kristálytiszta polifonikus szólamvezetéssel és mélyen átélt drámai ívvel formálja meg a cisz-moll prelűdöt.',
+    laymanProfile:
+      'Világhírű zongoraművész és karmester, akinek tiszta, mélyen zengő Rahmanyinov-felvétele tökéletes modern párja a zeneszerző saját 1919-es játékának.',
+    ...PERFORMER_BIOGRAPHIES['vladimir-ashkenazy']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -1241,6 +1425,12 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   BACH_BWV243,
   BACH_BWV140,
   ADAM_O_HOLY_NIGHT,
+  RAVEL_BOLERO,
+  PROKOFIEV_ROMEO_JULIET,
+  WAGNER_TRISTAN,
+  STRAUSS_ZARATHUSTRA,
+  ZIMMER_INTERSTELLAR,
+  RACHMANINOFF_OP3_2,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

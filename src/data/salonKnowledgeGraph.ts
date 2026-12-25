@@ -37,7 +37,7 @@ export const KNOWLEDGE_PILLARS: readonly KnowledgePillar[] = [
     title: 'Zenetörténeti műhely és esztétika',
     subtitle: 'Weimar, Bécs, Budapest, Mürzzuschlag, Maiernigg és Bázel',
     description:
-      'A harminc mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
+      'A harminchat mestermű szellemi háttere, előképei, a Liszt-féle Zeneakadémia öröksége és utóélete az európai zenekultúrában.',
   },
 ];
 
@@ -804,11 +804,15 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'stravinsky-sacre',
       'haydn-sym94',
       'mahler-sym5',
+      'ravel-bolero',
+      'prokofiev-romeo-juliet',
+      'strauss-zarathustra',
     ],
     relatedConceptIds: [
       'node-timbral-blend-stratification',
       'node-orchestration-promenade-pictures',
       'node-symphonic-tempo-dramaturgy',
+      'node-bolero-ostinato-crescendo',
     ],
   },
   {
@@ -906,7 +910,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Mértékadó zenetudományi monográfia a repetitív minimalizmus és posztminimalizmus kultúrtörténeti és formai működéséről: elemzési keretet ad a pulzáló hurkok, fáziseltolódások és a barokk motorikával párbeszédbe lépő kortárs újrakomponálás (köztük Max Richter Recomposed ciklusa) megértéséhez.',
     laymanSummary:
       'Érthetően tárja fel, miért hatnak ránk olyan hipnotikusan és ellenállhatatlanul a modern minimalista és posztminimalista ismétlődő ritmushurkok, amelyekből Max Richter is újjáépítette Vivaldi Négy évszakát.',
-    relatedWorkIds: ['richter-recomposed'],
+    relatedWorkIds: ['richter-recomposed', 'zimmer-interstellar'],
     relatedConceptIds: [
       'node-postminimalism-recomposition',
       'node-baroque-ritornello-program-music',
@@ -1586,6 +1590,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'brahms-sym4',
       'puccini-tosca',
       'adam-o-holy-night',
+      'wagner-tristan',
+      'rachmaninoff-op3-2',
     ],
     relatedConceptIds: [
       'node-english-pastoral-modality',
@@ -1619,6 +1625,115 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-baroque-ritornello-program-music',
       'node-postminimalism-recomposition',
     ],
+  },
+  {
+    id: 'bhogal-2020',
+    author: 'Gurminder Kaur Bhogal',
+    year: 2020,
+    title:
+      "Orchestral Tissue, Subordinate Arabesques, and Turning Inward in Maurice Ravel's Boléro",
+    publisher:
+      'Music Theory Online, 26(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Gurminder Kaur Bhogal (2020): Orchestral Tissue, Subordinate Arabesques, and Turning Inward in Maurice Ravel's Boléro. Music Theory Online, 26(2) (Society for Music Theory, Open Access).",
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti tanulmány Maurice Ravel Bolérójának hangszerelési szövetéről (orchestral tissue), a spanyol-arabeszk díszítések szerkezeti szerepéről és az állandó pergődob-ostinato fölött kibontakozó 15 perces crescendo pszichológiai hatásáról.',
+    laymanSummary:
+      'Ebből az ingyen elolvasható kutatásból megértheted, miért nem unalmas a Boléro még akkor sem, ha negyedórán át ugyanaz a pergődob-ritmus és ugyanaz a két dallam ismétlődik: Ravel a hangszínek és az apró spanyol díszítések varázslatával tart végig feszültségben.',
+    relatedWorkIds: ['ravel-bolero'],
+    relatedConceptIds: ['node-bolero-ostinato-crescendo'],
+  },
+  {
+    id: 'bazayev-2018',
+    author: 'Inessa Bazayev',
+    year: 2018,
+    title: "An Octatonic History of Prokofiev's Compositional Oeuvre",
+    publisher:
+      'Music Theory Online, 24(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Inessa Bazayev (2018): An Octatonic History of Prokofiev's Compositional Oeuvre. Music Theory Online, 24(2) (Society for Music Theory, Open Access).",
+    relevanceSummary:
+      'Átfogó, nyílt hozzáférésű elemzés Prokofjev oktatonikus és kromatikus harmóniai nyelvezetéről, bemutatva, hogyan egyesíti a zeneszerző a diatonikus klasszikus alapokat az orosz iskola szimmetrikus skáláival és karakteres balett-vezérmotívumaival a Rómeó és Júlia korszakában.',
+    laymanSummary:
+      'Ez az online elérhető tanulmány elárulja a titkot, mitől szól olyan fenyegetően és azonnal felismerhetően Prokofjev Lovagok tánca: a hagyományos dallamok közé váratlanul becsúszó „félhangos csavarok” és sötét szimmetrikus skálák adják a balett drámai erejét.',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: [
+      'node-prokofiev-ballet-leitmotif',
+      'node-octatonic-polytonality',
+    ],
+  },
+  {
+    id: 'rothgeb-1995',
+    author: 'John Rothgeb',
+    year: 1995,
+    title: 'The Tristan Chord: Identity and Origin',
+    publisher:
+      'Music Theory Online, 1(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'John Rothgeb (1995): The Tristan Chord: Identity and Origin. Music Theory Online, 1(1) (Society for Music Theory, Open Access).',
+    relevanceSummary:
+      'A Music Theory Online alapító évfolyamának klasszikus, nyílt hozzáférésű tanulmánya a Trisztán-akkord (f - h - disz - gisz) zeneelméleti azonosságáról, eredetéről és szólamvezetési feloldatlanságáról Wagner Trisztán és Izolda nyitányában.',
+    laymanSummary:
+      'A zenetörténet leghíresebb négy hangból álló akkordjáról szól ez a szabadon olvasható elemzés: megmutatja, hogyan teremt Wagner egyetlen feloldatlan, lebegő hangzattal négy órán át tartó szerelmi feszültséget.',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedConceptIds: ['node-tristan-chord-chromaticism'],
+  },
+  {
+    id: 'baila-2024',
+    author: 'Bianca Teodora Băilă',
+    year: 2024,
+    title:
+      "Richard Strauss's philosophical beliefs expressed in his tone poem Also sprach Zarathustra",
+    publisher:
+      'Colloquia Artium, 1 (DOI: 10.61215/ca.2024.1.05, Open Access)',
+    city: 'Kolozsvár (Cluj-Napoca)',
+    formattedCitation:
+      "Bianca Teodora Băilă (2024): Richard Strauss's philosophical beliefs expressed in his tone poem Also sprach Zarathustra. Colloquia Artium, 1 (DOI: 10.61215/ca.2024.1.05, Open Access).",
+    relevanceSummary:
+      'Friss, nyílt hozzáférésű zenetudományi tanulmány arról, hogyan fordítja le Richard Strauss Friedrich Nietzsche filozófiai eszméit zenekari formanyelvre, a C-dúr természeti felhangsortól a fúgaszerű tudomány-szakaszon át a feloldatlan C/H bitonális zárókérdésig.',
+    laymanSummary:
+      'Ebből a friss, ingyen olvasható cikkből megtudhatod, hogyan válik Nietzsche filozófiai könyve lélegzetelállító zenekari filmmé Richard Strauss kezében, a híres napkelte-fanfártól az utolsó, két hangnem között lebegő kérdőjelig.',
+    relatedWorkIds: ['strauss-zarathustra'],
+    relatedConceptIds: ['node-tone-poem-bitonality-zarathustra'],
+  },
+  {
+    id: 'lehman-2013',
+    author: 'Frank Lehman',
+    year: 2013,
+    title:
+      'Hollywood Cadences: Music and the Structure of Cinematic Expectation',
+    publisher:
+      'Music Theory Online, 19(4) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Frank Lehman (2013): Hollywood Cadences: Music and the Structure of Cinematic Expectation. Music Theory Online, 19(4) (Society for Music Theory, Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti kutatás a modern hollywoodi filmzene zárlati fordulatairól, modális-kromatika alapú kadenciáiról és érzelmi várakozás-szervezéséről, amely közvetlen elemzési keretet ad Hans Zimmer szimfonikus-orgonás ostinato-íveihez.',
+    laymanSummary:
+      'Ha valaha azon gondolkodtál, mitől szökik libabőr a karodra egy nagy filmzenei csúcspontnál, ez a nyílt hozzáférésű tanulmány megmutatja a modern hollywoodi akkordfordulatok és Hans Zimmer érzelmi fokozásainak titkos receptjét.',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+  },
+  {
+    id: 'johnston-2014',
+    author: 'Blair Johnston',
+    year: 2014,
+    title:
+      "Modal Idioms and Their Rhetorical Associations in Rachmaninoff's Works",
+    publisher:
+      'Music Theory Online, 20(4) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      "Blair Johnston (2014): Modal Idioms and Their Rhetorical Associations in Rachmaninoff's Works. Music Theory Online, 20(4) (Society for Music Theory, Open Access).",
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi elemzés Rahmanyinov modális fordulatairól, az orosz ortodox egyházi ének és a harangzúgás retorikai jelentésrétegeiről, valamint a mély basszus-ostinatók és sötét akkordtömbök drámai szerepéről az op. 3 No. 2 cisz-moll prelűd világában.',
+    laymanSummary:
+      'Ez az online elérhető tanulmány elmagyarázza, miért hangzik Rahmanyinov zenéje egyszerre mélyen orosznak, sorszerűnek és templomi harangokhoz hasonlónak: a régi egyházi skálák és a mély zongoraakkordok együtt teremtik meg a cisz-moll prelűd drámáját.',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
 ];
 
@@ -1826,7 +1941,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Bach nem írt elő részletes regisztrációt a BWV 582 kéziratában, így az előadó döntése, hogy romantikus fokozásként vagy barokk teraszos regiszterváltásokkal építi-e fel a húsz variációt. A mechanikus traktúrájú történeti orgonákon (mint az utrechti Domkerk 1831-es Bätz-orgonája) a játékos ujjhegyével szabályozza a szelep nyitását, ezáltal beszédszerű mikroszünetekkel (artikulációval) teszi hallhatóvá a belső szólamokat a hosszú utózengésű térben.',
     laymanExplanation:
       'Az orgonista olyan, mint egy karmester és hangszerelő egy személyben: a regiszterek behúzásával dönti el, melyik variáció szóljon fuvolaszerűen lágyan és melyik zengjen teljes, fémes ragyogással.',
-    relatedWorkIds: ['bach-bwv582'],
+    relatedWorkIds: ['bach-bwv582', 'strauss-zarathustra', 'zimmer-interstellar'],
     relatedSectionIds: ['bwv582-passacaglia', 'bwv582-fuga'],
     citationIds: ['harnoncourt-1989', 'williams-2003', 'stauffer-2024'],
   },
@@ -1847,6 +1962,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'haydn-sym94',
       'stravinsky-sacre',
       'mussorgsky-pictures',
+      'ravel-bolero',
+      'prokofiev-romeo-juliet',
+      'strauss-zarathustra',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -1886,7 +2004,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az V. szimfóniától Mahler szakít a tömbszerű késő romantikus hangzással, és minden hangszercsoportot önálló lineáris szólamként kezel (Theodor W. Adorno, 1960): a III. tétel Ländler-polifóniája és az V. tétel kettős fúga-epizódjai kamarazenei pontosságot követelnek hatalmas apparátustól. James L. Zychowicz (2011) a modern Mahler-kutatás és a Gesamtausgabe kottakiadások áttekintése mellett arra is rámutat, hogy a Bruno Waltertől Leonard Bernsteinig ívelő élő előadói hagyományban a kottában nem teljesen rögzíthető rétegek (az 1920-as évektől elterjedő állandó vonós vibrato, a kifejező portamento aránya) és a másodlagos paraméterek (dinamika, artikuláció, hangszín) szerkezetalkotó szerepet játszanak. A IV. tétel F-dúr Adagietto az előadástörténet egyik leghíresebb tempóvitájának középpontja: Alma Mahlernek szánt szerelmi vallomásként Mahler és Mengelberg 7-9 perces, folyékony tempóban játszotta, míg a későbbi hagyomány gyakran lassú gyászzenévé tágította. Orozco-Estrada (10:34) és Rattle (9:33) bő egyperces különbsége élőben mutatja meg, hogyan változtatja meg az agogika a tétel karakterét.',
     laymanExplanation:
       'Mahler óriási zenekara mégis úgy szól, mintha kamaramuzsikusok beszélgetnének egymással, a híres Adagietto vonós-hárfa tételében pedig már egyetlen perc tempókülönbség is egészen más érzelmi színt ad: elmélyült búcsút vagy áramló szerelmi vallomást.',
-    relatedWorkIds: ['mahler-sym5', 'beethoven-sym7'],
+    relatedWorkIds: ['mahler-sym5', 'beethoven-sym7', 'strauss-zarathustra'],
     relatedSectionIds: [
       'mahler5-mvt3',
       'mahler5-mvt4',
@@ -2042,6 +2160,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'handel-messiah-part1',
       'bach-bwv243',
       'bach-bwv140',
+      'strauss-zarathustra',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2162,6 +2281,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dubrovay-fellini',
       'stravinsky-sacre',
       'mozart-ave-verum',
+      'wagner-tristan',
+      'strauss-zarathustra',
+      'rachmaninoff-op3-2',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2243,6 +2365,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'puccini-tosca',
       'dubrovay-fellini',
       'adam-o-holy-night',
+      'wagner-tristan',
+      'rachmaninoff-op3-2',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -2625,6 +2749,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'stravinsky-sacre',
       'mussorgsky-pictures',
       'bartok-sz106',
+      'prokofiev-romeo-juliet',
     ],
     relatedSectionIds: [
       'sacre-p1-augurs',
@@ -2633,7 +2758,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'pictures-babayaga',
       'sz106-mvt1',
     ],
-    citationIds: ['taruskin-1996', 'hill-2000', 'russ-1992', 'lendvai-1955'],
+    citationIds: [
+      'taruskin-1996',
+      'hill-2000',
+      'russ-1992',
+      'lendvai-1955',
+      'bazayev-2018',
+    ],
   },
   {
     id: 'node-timbral-blend-stratification',
@@ -2652,6 +2783,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'haydn-sym94',
       'bartok-sz106',
       'tchaikovsky-nutcracker',
+      'ravel-bolero',
+      'strauss-zarathustra',
     ],
     relatedSectionIds: [
       'pictures-prom1',
@@ -2734,7 +2867,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 20. század második felének amerikai és európai minimalizmusa (Steve Reich, Philip Glass) a pulzáló ismétlést és a fáziseltolódást emelte fő formateremtő elvvé (Robert Fink, 2005). A 21. századi posztminimalizmus ezt a repetitív szerkesztést romantikus-barokk dallamossággal és elektronikus hangszíntervezéssel ötvözi: Max Richter 2012-es Recomposed ciklusában Vivaldi A négy évszak (Michael Talbot, 2000) hanganyagának mintegy háromnegyedét elhagyta, és a barokk standard metrumok (Open Music Theory, Shaffer - Hughes - Moseley, 2014: szimmetrikus kettes, hármas vagy négyes csoportosítású 2/3/4 és 6/9/12 ütemek) helyett a megmaradt emblematikus motívumokat aszimmetrikus csoportosítású 7/8-os fáziseltolódó hurkokba, ütemhatáron átkötött filmszerű akkordmezőkbe és motorikus ostinatókba szervezte újra, önálló kortárs nagyformát teremtve.',
     laymanExplanation:
       'A posztminimalista újrakomponálás nem egyszerű feldolgozás vagy remix: Max Richter úgy bánt Vivaldi 300 éves kottájával, mint egy építész, aki kiemeli a régi csarnok legszebb kőfaragásait, majd Vivaldi szabályos barokk négyes ütemei helyett 7/8-os, aszimmetrikusan lüktető, hipnotikus ritmushurkokba csúsztatja őket. Így azonnal ismerősnek hallod a dallamot, mégis egészen új, 21. századi időélményt kapsz!',
-    relatedWorkIds: ['richter-recomposed'],
+    relatedWorkIds: ['richter-recomposed', 'zimmer-interstellar'],
     relatedSectionIds: [
       'richter-spring-1',
       'richter-summer-3',
@@ -2918,6 +3051,93 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv140-7',
     ],
     citationIds: ['durr-2005', 'wolff-2000', 'harnoncourt-1989', 'remes-2020'],
+  },
+  {
+    id: 'node-bolero-ostinato-crescendo',
+    pillarId: 'form-architecture',
+    title: 'Ostinato-architektúra és hangszerelési crescendo (Ravel: Boléro)',
+    summary:
+      'Hogyan épít fel Maurice Ravel egyetlen 2 ütemes pergődob-ostinatóból és két C-dúr dallamfélből 15 perces, hipnotikus zenekari csúcspontot a hangszín-összeolvadás (orgonaregiszter-hatás) erejével.',
+    deepExplanation:
+      'A Boléro (1928) radikális formai kísérlet: nincs benne hagyományos tematikus kidolgozás, a C-dúr hangnem csak a 326. ütemben billen át drámai E-dúrba, mielőtt visszazuhan C-dúrba (Gurminder Kaur Bhogal, 2020). A teljes forma motorja a 169-szer megismételt 3/4-es pergődob-ostinato és a 18 szakaszra tagolt hangszín-crescendo. A 8. visszatérésben Ravel a kürt, két pikoló és a cseleszta párhuzamos szólamaival mesterségesen megépíti a természetes felhangsort (oktáv, duodecima, kettős oktáv, terc), halláspszichológiai „orgonaregiszter-összeolvadást” (blend) hozva létre (Stephen McAdams, Meghan Goodchild és Kit Soden, 2022), hasonló kumulatív ostinato-logikával, mint Bach BWV 582 passacagliájában.',
+    laymanExplanation:
+      'Ravel Bolérója olyan, mint egy végtelenül fegyelmezett, mégis eksztatikus menet: a kisdob negyedórán át pontosan ugyanazt a spanyol ritmust dobolja, a dallam sem változik, csak mindig újabb és újabb hangszerek csatlakoznak hozzá, míg végül az egész nagyzenekar vulkánként tör ki az utolsó percek hangnemváltásánál!',
+    relatedWorkIds: ['ravel-bolero'],
+    relatedSectionIds: ['bolero-full'],
+    citationIds: ['bhogal-2020', 'mcadams-2022'],
+  },
+  {
+    id: 'node-prokofiev-ballet-leitmotif',
+    pillarId: 'harmony-tonality',
+    title: 'Balett-vezérmotívumok és kromatikus-oktatonikus dráma (Prokofjev)',
+    summary:
+      'Hogyan formál Prokofjev a Rómeó és Júlia balettben szimfonikus vezérmotívumokat és súlyos, félhangos csavarokkal megfeszített e-moll ritmikát a Lovagok táncában.',
+    deepExplanation:
+      'Csajkovszkij szimfonikus balett-hagyományát (A diótörő) továbbgondolva Szergej Prokofjev a Rómeó és Júlia (op. 64) partitúrájában minden főszereplőt és konfliktust éles kontúrú vezérmotívum-rendszerrel jellemez. A „Montague-k és Capuletek” (Lovagok tánca) e-moll főtémája a nehézkes vonós-rézfúvós oszlopakkordokra és a jellegzetes, oktatonikus-kromatikus elhajlásokra (Inessa Bazayev, 2018) épül, miközben a középrész áttetsző, törékeny fuvolaszólója Júlia sebezhető, lírai világát állítja éles kontrasztba a családok kérlelhetetlen hatalmi gépezetével.',
+    laymanExplanation:
+      'A Lovagok táncában rögtön hallod a hatalmas, nehéz páncélos lépteket a mély vonósokon és rézfúvósokon: Prokofjev zseniális trükkje, hogy a klasszikus moll dallamba váratlan, sötét félhangos csavarokat szúr be, a középrészben pedig hirtelen egy finom, lebegő fuvoladallammal megmutatja Júlia törékeny világát is.',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedSectionIds: ['rj-knights-full'],
+    citationIds: ['bazayev-2018'],
+  },
+  {
+    id: 'node-tristan-chord-chromaticism',
+    pillarId: 'harmony-tonality',
+    title: 'A Trisztán-akkord, végtelen dallam és a tonalitás határa (Wagner)',
+    summary:
+      'Az f - h - disz - gisz hangzat, a késleltetett feloldás pszichológiája és a késő romantikus kromatika útja Liszttől Wagneren át Mahlerig.',
+    deepExplanation:
+      'Richard Wagner Trisztán és Izolda (WWV 90) nyitányának második ütemében megszólaló Trisztán-akkord (f - h - disz - gisz) a nyugati zenetörténet legtöbbet elemzett harmóniai csomópontja (John Rothgeb, 1995). Wagner a feszült, alterált szubdomináns jellegű hangzatot nem tonikára, hanem egy újabb feloldatlan domináns szeptimakkordra (E7) vezeti, majd szekvenciálisan egyre magasabbra emelve közel négy órán át halogatja a megnyugtató H-dúr beteljesülést (Szerelmi halál). Ez a folyamatos, félhangos szólamvezetés szervesen kapcsolódik Liszt Ferenc h-moll szonátájának kromatikus vívmányaihoz, és közvetlenül megtermékenyítette Gustav Mahler V. szimfóniájának kései romantikus harmóniavilágát is.',
+    laymanExplanation:
+      'Képzeld el, hogy valaki feltesz egy feszült, sóvárgó kérdést, de a válasz helyett egy újabb, még sürgetőbb kérdéssel felel rá! Pontosan ezt csinálja Wagner híres Trisztán-akkordja: sosem enged megpihenni, mindig félhangokkal csúszik tovább, és csak a záró Szerelmi halál utolsó perceiben érkezik meg a várva várt megbékélés.',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedSectionIds: ['tristan-prelude-liebestod'],
+    citationIds: ['rothgeb-1995'],
+  },
+  {
+    id: 'node-tone-poem-bitonality-zarathustra',
+    pillarId: 'form-architecture',
+    title: 'Filozófiai szimfonikus költemény és C/H bitonalitás (R. Strauss)',
+    summary:
+      'A természeti C-dúr felhangsor-fanfár és az emberi szellem H-dúr világának ütközése Richard Strauss Imígyen szóla Zarathustra című művében.',
+    deepExplanation:
+      'Richard Strauss 1896-os Imígyen szóla Zarathustra (op. 30) című szimfonikus költeménye kilenc egybefüggő szakaszban bontja ki Friedrich Nietzsche gondolati ívét (Bianca Teodora Băilă, 2024). A teljes nagyforma egyetlen hatalmas hangnemi kettősségre épül: a nyitó Napkelte (Sonnenaufgang) őserejű, mély C orgonaponton és a trombiták C - G - C felhangsoros fanfárján keresztül a természetet és a kozmoszt jelképezi, míg a H-dúr / h-moll pólus az emberi keresés és transzcendencia tere. A záró Éjszakai vándor dala tételben a két hangnem nem olvad össze: a magas vonósok éteri H-dúr akkordja és a mélybőgők három tompa C pizzicatója között nyitva marad a filozófiai kérdőjel, előrevetítve Mahler és a 20. század nagyformai tonalitáskezelését.',
+    laymanExplanation:
+      'A Zarathustra híres, űrfilmekből is ismert nyitó fanfárja a természet tiszta alaphangjaiból (C-dúr) nő ki, mint maga a napfelkelte. A mű végén viszont elképesztő csavar vár rád: miközben a magas vonósok békés H-dúrban lebegnek az ég felé, a mélybőgők még háromszor megpendítik a sötét C hangot, így a két világ kérdőjellel búcsúzik egymástól.',
+    relatedWorkIds: ['strauss-zarathustra'],
+    relatedSectionIds: [
+      'zarathustra-1-sunrise',
+      'zarathustra-9-nightwanderer',
+    ],
+    citationIds: ['baila-2024'],
+  },
+  {
+    id: 'node-film-organ-minimalism-zimmer',
+    pillarId: 'performance-practice',
+    title: 'Katedrálisorgona, posztminimalizmus és filmzenei kadenciák (Zimmer)',
+    summary:
+      'Hogyan kapcsolja össze Hans Zimmer az Interstellar szvitben a templomi orgona akusztikai monumentálisságát a posztminimalista arpeggio-hurkokkal és modern hollywoodi kadenciákkal.',
+    deepExplanation:
+      'Hans Zimmer 2014-es Csillagok között (Interstellar) partitúrájában a templomi nagyorgona nem régies egyházi díszlet, hanem kozmikus és emberi térteremtő hangszer, közvetlen akusztikai rokonságban J. S. Bach BWV 582-es orgonaművészetének monumentális regisztrációival. Zimmer a posztminimalista repetitív arpeggio-rétegződést (Max Richter Recomposed-világának rokonaként) ötvözi a modern filmzene érzelmi várakozást építő, modális-kromatika alapú „hollywoodi kadenciáival” (Frank Lehman, 2013): a 32 lábas mély pedálsípok, a metronómszerű idő-ketyegés és a fokozatosan sűrűsödő vonósrétegek intim apa-lánya zongoramotívumból építenek katedrálisnyi csúcspontot.',
+    laymanExplanation:
+      'Amikor Hans Zimmer Interstellar-zenéjében felzúg a hatalmas templomi orgona, nemcsak a csillagközi űr végtelenségét hallod, hanem egy emberi szívdobbanást is: a gyorsan pergő, ismétlődő arpeggiók és a mély, padlót rengető orgonasípok Bach több száz éves orgonahagyományát kötik össze a 21. századi filmzenével.',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedSectionIds: ['interstellar-suite-full'],
+    citationIds: ['lehman-2013'],
+  },
+  {
+    id: 'node-russian-bell-prelude-rachmaninoff',
+    pillarId: 'performance-practice',
+    title: 'Orosz harang-akusztika és négysoros zongoratekercs (Rahmanyinov)',
+    summary:
+      'Hogyan idézi meg Rahmanyinov cisz-moll prelűdje (op. 3 No. 2) a moszkvai harangok felhangdús zúgását, modális sóhajait és Muszorgszkij Kijevi nagykapujának rokon hangzását.',
+    deepExplanation:
+      'Szergej Rahmanyinov 1892-es cisz-moll prelűdje (op. 3 No. 2) az orosz romantikus zongorairodalom egyik legmarkánsabb harang-imitációja, közvetlen akusztikai és kulturális rokonságban Muszorgszkij Egy kiállítás képei zárótételének („A kijevi nagykapu”) ünnepi harangozásával. A mű nyitó három hangja (A - Gisz - Cisz) mély harangütésként határozza meg a sötét, modális színezetű retorikai teret (Blair Johnston, 2014). Az izgatott, triolás Agitato középrész után a visszatérés (Tempo primo) olyan hatalmas akkordtömeget igényel, hogy Rahmanyinov négy kottasorra (kétszer két sorra) írta ki a sfff dinamikájú, harangzúgásszerű csúcspontot, amelyet csak nagy pedálkultúrával és a belső szólamok tiszta kiemelésével lehet hitelesen megszólaltatni.',
+    laymanExplanation:
+      'Rahmanyinov olyan hatalmas, mély harangzúgást írt bele ebbe a mindössze négyperces zongoradarabba, hogy a csúcsponton a szokásos kettő helyett négy kottasorra volt szükség a hangjegyek leírásához! Ha behunyod a szemed, a három sorszerű mély nyitóhangban szinte hallod a régi moszkvai tornyok kongását.',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedSectionIds: ['rach-op3-2-full'],
+    citationIds: ['johnston-2014'],
   },
 ];
 
@@ -3281,6 +3501,66 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Két 19. századi karácsonyi világhimnusz: Csendes éj (1818) és O Holy Night (1847)',
     explanation:
       'Gruber 1818-as alpesi 6/8-os bölcsődala (Stille Nacht) és Adolphe Adam 1847-es párizsi operai ívű 12/8-os karácsonyi himnusza (Cantique de Noël) a 19. század két legmaradandóbb, egymást kiegészítő szentesti éneke.',
+  },
+  {
+    id: 'edge-bach-bolero-ostinato',
+    sourceWorkId: 'bach-bwv582',
+    targetWorkId: 'ravel-bolero',
+    relationType: 'ostinato-rokonsag',
+    bridgeNodeId: 'node-bolero-ostinato-crescendo',
+    label: 'Kétszáz év ostinato-fegyelme: Bach Passacagliájától Ravel Bolérójáig',
+    explanation:
+      'Mind Bach weimari c-moll passacagliája (BWV 582), mind Ravel 1928-as Bolérója egyetlen makacsul visszatérő alapmintára épít fokozódó, hatalmas ívű zenei katedrálist, sőt Ravel a Boléróban tudatosan utánozza a barokk orgona felhangsoros regisztereit.',
+  },
+  {
+    id: 'edge-tchaikovsky-prokofiev-ballet',
+    sourceWorkId: 'tchaikovsky-nutcracker',
+    targetWorkId: 'prokofiev-romeo-juliet',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-prokofiev-ballet-leitmotif',
+    label: 'Az orosz szimfonikus balett íve: Csajkovszkijtól Prokofjevig',
+    explanation:
+      'Csajkovszkij 1892-es A diótörő szvitjének színgazdag szimfonikus balett-hagyományát vitte tovább negyvennégy évvel később Prokofjev a Rómeó és Júlia drámai vezérmotívumaival és a Lovagok táncának elementáris erejével.',
+  },
+  {
+    id: 'edge-liszt-wagner-chromaticism',
+    sourceWorkId: 'liszt-sonata-bminor',
+    targetWorkId: 'wagner-tristan',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-tristan-chord-chromaticism',
+    label: 'Weimari-zürichi kromatikus szövetség: Liszt és Wagner',
+    explanation:
+      'Liszt Ferenc 1853-as h-moll zongoraszonátájának merész kromatikus harmóniái és tematikus transzformációi közvetlenül megelőlegezték és inspirálták veje és barátja, Richard Wagner 1857 - 1859-es Trisztán és Izolda partitúrájának tonalitástágító világát.',
+  },
+  {
+    id: 'edge-wagner-strauss-tone-poem',
+    sourceWorkId: 'wagner-tristan',
+    targetWorkId: 'strauss-zarathustra',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-tone-poem-bitonality-zarathustra',
+    label: 'A zenedráma zenekarától a filozófiai szimfonikus költeményig',
+    explanation:
+      'Richard Strauss az Imígyen szóla Zarathustrában (1896) Wagner Trisztánjának szimfonikus kromatikáját és vezérmotívum-hálózatát emelte át a tisztán zenekari, filozófiai programzene és a C/H bitonalitás világába.',
+  },
+  {
+    id: 'edge-bach-zimmer-organ',
+    sourceWorkId: 'bach-bwv582',
+    targetWorkId: 'zimmer-interstellar',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-film-organ-minimalism-zimmer',
+    label: 'Három évszázad orgona-monumentalitása: Bach BWV 582-től az Interstellarig',
+    explanation:
+      'Bach weimari templomi orgonafenségének 32 lábas mély pedálereje és folyamatos variációs építkezése több mint háromszáz évvel később Hans Zimmer Interstellar szvitjének katedrálisorgonás kozmikus csúcspontjaiban születik újjá.',
+  },
+  {
+    id: 'edge-mussorgsky-rachmaninoff-bells',
+    sourceWorkId: 'mussorgsky-pictures',
+    targetWorkId: 'rachmaninoff-op3-2',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-russian-bell-prelude-rachmaninoff',
+    label: 'Orosz harangok a zongorán: A kijevi nagykaputól a cisz-moll prelűdig',
+    explanation:
+      'Muszorgszkij 1874-es Egy kiállítás képei záró harangzúgása és Rahmanyinov 1892-es cisz-moll prelűdjének mély, négy sorra írt akkordtornyai ugyanabból az orosz ortodox harang-akusztikai és monumentális zongorahagyományból táplálkoznak.',
   },
 ];
 

@@ -1173,7 +1173,8 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         place: 'Párizs és Amerika',
         title: 'Boléro, a két zongoraverseny és utolsó évei',
         detail:
-          'Az 1928-as Boléro és a jazz-elemekkel átszőtt G-dúr és bal kézre írt D-dúr zongoraversenyek után súlyos neurológiai betegsége elnémította; 1937 decemberében hunyt el Párizsban.',
+          'Ida Rubinstein megrendelésére megalkotta az 1928-as Bolérót (ősbemutató: Párizs, Palais Garnier), majd a jazz-elemekkel átszőtt G-dúr és bal kézre írt D-dúr zongoraversenyek után súlyos neurológiai betegsége elnémította; 1937 decemberében hunyt el Párizsban.',
+        highlightsSalonWorkId: 'ravel-bolero',
       },
     ],
     historicalInfluences: [
@@ -2069,6 +2070,454 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Adolphe_Adam',
     wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Adolphe_Adam',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  prokofiev: {
+    portrait: {
+      fileName: 'prokofiev.jpg',
+      altText:
+        'Szergej Prokofjev zeneszerző portréfotója (Bain News Service, 1918 körül)',
+      caption: 'Bain News Service portréfotója (1918 körül)',
+      creator: 'Bain News Service',
+      license: 'Public domain',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Sergei_Prokofiev_circa_1918_over_Chair_Bain.jpg',
+      objectPosition: 'center 18%',
+    },
+    birthDateAndPlace: '1891. április 23., Szoncovka (Orosz Birodalom, ma Ukrajna)',
+    deathDateAndPlace: '1953. március 5., Moszkva',
+    nationalityOrOrigin: 'Orosz / szovjet',
+    majorCenters: ['Szentpétervár', 'Párizs', 'New York', 'Moszkva'],
+    biographyNarrative:
+      'Szergej Szergejevics Prokofjev a 20. század egyik legnagyobb hatású orosz zeneszerzője, virtuóz zongoraművésze és karmestere volt, aki műveiben a sziporkázó neoklasszikus iróniát, a motorikus ritmikát és a szívbe markoló lírát egyesítette. Csodagyerekként már hétévesen komponált, majd a Szentpétervári Konzervatóriumban Rimszkij-Korszakov, Ljadov és Cserepnyin tanítványaként keltett feltűnést merész, „rossz hangokkal” teli, mégis kristálytiszta szerkezetű zongoraműveivel és az 1917-es Klasszikus szimfóniával.\n\nAz 1917-es forradalom után közel két évtizeden át Nyugaton (az Egyesült Államokban, Németországban és Párizsban) élt, ahol Szergej Gyagilev Orosz Balettje számára komponált, és világszerte koncertezett. 1936-ban végleg hazatért a Szovjetunióba; ekkor született legnépszerűbb szimfonikus meséje (Péter és a farkas), a monumentalitásával lenyűgöző Alekszandr Nyevszkij filmkantáta, az V. szimfónia, a Háború és béke opera, valamint a 20. századi balettirodalom egyik legnagyobb remekműve, a Rómeó és Júlia (op. 64, 1935 - 1936).\n\nProkofjev egyéni hangrendszere a klasszikus tonalitást váratlan félhangos elcsúszásokkal, modális-oktatonikus fordulatokkal és karakteres vezérmotívumokkal feszítette meg. 1953. március 5-én, Sztálin halálával pontosan egy napon hunyt el Moszkvában; életműve a zongora-, szimfonikus és balettrepertoár egyik legmaradandóbb oszlopa.',
+    biographyTimeline: [
+      {
+        period: '1891 - 1914',
+        place: 'Szoncovka és Szentpétervár',
+        title: 'Csodagyermek-évek és a Szentpétervári Konzervatórium',
+        detail:
+          'Reinhold Glière magánnövendékeként, majd a Szentpétervári Konzervatóriumban Rimszkij-Korszakov és Ljadov irányításával tanult; I. zongoraversenyével elnyerte az Anton Rubinstein-díjat.',
+      },
+      {
+        period: '1918 - 1935',
+        place: 'New York és Párizs',
+        title: 'Nyugati emigráció, operák és Gyagilev-balettek',
+        detail:
+          'Az Egyesült Államokban bemutatta A három narancs szerelme című operát, Párizsban pedig Gyagilev Orosz Balettje számára írt sikeres baletteket és megalkotta a III. zongoraversenyt.',
+      },
+      {
+        period: '1935 - 1938',
+        place: 'Moszkva és Brno',
+        title: 'A Rómeó és Júlia balett (op. 64) és a hazatérés',
+        detail:
+          '1935-ben megkomponálta a Rómeó és Júlia nagybalettet és zenekari szvitjeit (benne a Lovagok táncával), 1936-ban végleg Moszkvába költözött, és megírta a Péter és a farkas szimfonikus mesét; a balett ősbemutatója 1938-ban Brnóban volt.',
+        highlightsSalonWorkId: 'prokofiev-romeo-juliet',
+      },
+      {
+        period: '1939 - 1953',
+        place: 'Moszkva',
+        title: 'Háborús szonáták, V. szimfónia és utolsó évei',
+        detail:
+          'A II. világháború éveiben születtek a VI-VIII. zongoraszonáták és a nagyszabású V. (B-dúr) szimfónia; a zsdanovi kultúrpolitikai támadások és betegsége ellenére haláláig alkotott.',
+      },
+    ],
+    historicalInfluences: [
+      'Orosz nemzeti és konzervatóriumi iskola (Rimszkij-Korszakov, Muszorgszkij, Csajkovszkij)',
+      'Bécsi klasszikus formai tömörség (Haydn és Mozart szelleme a Klasszikus szimfóniában)',
+      '20. századi oktatonikus-kromatikus harmóniavilág és Gyagilev párizsi balettesztétikája',
+    ],
+    historicalLegacy:
+      'Prokofjev új életet lehelt a 20. századi balett-, zongora- és szimfonikus irodalomba: vezérmotívumokra épülő dramaturgiája, szarkasztikus-motorikus ritmikája és éneklő lírája a koncerttermektől a filmzenéig máig meghatározó hatású.',
+    keyWorks: [
+      {
+        title: 'Rómeó és Júlia (balett és zenekari szvitek)',
+        catalogOrYear: 'op. 64 (1935 - 1936)',
+        significance:
+          'A 20. század egyik legdrámaibb és legtöbbet játszott szimfonikus balettpartitúrája, a híres Lovagok táncával.',
+      },
+      {
+        title: 'I. („Klasszikus”) és V. szimfónia',
+        catalogOrYear: 'op. 25 (1917) / op. 100 (1944)',
+        significance:
+          'A neoklasszikus szellemű formai játékosság és a monumentális háborús szimfonizmus két csúcspontja.',
+      },
+      {
+        title: 'Péter és a farkas',
+        catalogOrYear: 'op. 67 (1936)',
+        significance:
+          'A világ legismertebb hangszerbemutató szimfonikus meséje, amelyben minden szereplőt önálló hangszer és motívum képvisel.',
+      },
+      {
+        title: 'III. zongoraverseny és „Háborús” zongoraszonáták (VI-VIII.)',
+        catalogOrYear: 'op. 26 (1921) / op. 82 - 84',
+        significance:
+          'A modern zongorairodalom legvirtuózabb és legdrámaibb sarokkövei.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sergei_Prokofiev',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Szergej_Szergejevics_Prokofjev',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  wagner: {
+    portrait: {
+      fileName: 'wagner.jpg',
+      altText: 'Richard Wagner portréfotója (Franz Hanfstaengl, 1871)',
+      caption: 'Franz Hanfstaengl portréfotója (München, 1871)',
+      creator: 'Franz Hanfstaengl',
+      license: 'Public domain',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:RichardWagner.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1813. május 22., Lipcse',
+    deathDateAndPlace: '1883. február 13., Velence',
+    nationalityOrOrigin: 'Német (Szászország / Bajorország)',
+    majorCenters: ['Lipcse', 'Drezda', 'Zürich', 'München', 'Bayreuth'],
+    biographyNarrative:
+      'Wilhelm Richard Wagner a 19. századi operatörténet és harmóniavilág legnagyobb forradalmára volt, aki saját librettóival, összművészeti (Gesamtkunstwerk) eszményével, végtelen dallamával és a vezérmotívum (Leitmotiv) rendszerével alapjaiban alakította át a nyugati zenét. Lipcsében született, korai operái (A bolygó hollandi, Tannhäuser, Lohengrin) már a drezdai udvari karmesteri években megalapozták hírnevét, mielőtt az 1849-es drezdai felkelésben való részvétele miatt több mint egy évtizedre svájci száműzetésbe kényszerült.\n\nZürichi száműzetésében, Mathilde Wesendonck iránti szenvedélye és Arthur Schopenhauer filozófiája hatására alkotta meg 1857 és 1859 között a Trisztán és Izolda (Tristan und Isolde, WWV 90) zenedrámát. A mű nyitó Trisztán-akkordja és a feloldást négy órán át késleltető kromatikus harmóniavezetés egyetlen csapásra megrengette a hagyományos dúr-moll tonalitást. II. Lajos bajor király pártfogása lehetővé tette a Trisztán 1865-ös müncheni ősbemutatóját, valamint a bayreuthi Festspielhaus felépítését, ahol 1876-ban bemutatták A Nibelung gyűrűje négyestés tetralógiáját.\n\nSzoros szellemi és családi kötelék fűzte Liszt Ferenchez (Liszt lánya, Cosima lett Wagner második felesége és a bayreuthi örökség őrzője). Wagner 1883-ban Velencében hunyt el; zenéje Brucknertől, Mahlertől és Richard Strausstól kezdve Debussyn és Schönbergen át egészen a modern filmzenéig beláthatatlan hatást gyakorolt.',
+    biographyTimeline: [
+      {
+        period: '1813 - 1842',
+        place: 'Lipcse, Riga és Párizs',
+        title: 'Korai tanulóévek és A bolygó hollandi',
+        detail:
+          'Lipcsei színházi közegben nőtt fel; nélkülözéssel teli párizsi évei alatt formálódott ki romantikus operastílusa a Rienzi és A bolygó hollandi partitúráival.',
+      },
+      {
+        period: '1843 - 1849',
+        place: 'Drezda',
+        title: 'Udvari karmester: Tannhäuser és Lohengrin',
+        detail:
+          'A drezdai udvari operaház karmestereként megírta a Tannhäusert és a Lohengrint (utóbbit száműzetése után barátja, Liszt Ferenc mutatta be 1850-ben Weimarban).',
+      },
+      {
+        period: '1849 - 1865',
+        place: 'Zürich, Velence és München',
+        title: 'Száműzetés és a Trisztán és Izolda (WWV 90)',
+        detail:
+          'Svájci száműzetése alatt megkezdte A Nibelung gyűrűjét, majd 1857 - 1859-ben megalkotta a Trisztán és Izoldát; II. Lajos bajor király támogatásával 1865. június 10-én Münchenben Hans von Bülow vezényletével tartották a történelmi ősbemutatót.',
+        highlightsSalonWorkId: 'wagner-tristan',
+      },
+      {
+        period: '1872 - 1876',
+        place: 'Bayreuth',
+        title: 'A bayreuthi Festspielhaus és A Nibelung gyűrűje',
+        detail:
+          'Saját akusztikai és színpadi elképzelései szerint (rejtett zenekari árokkal) felépíttette a bayreuthi Ünnepi Játékok Házát, ahol 1876-ban elhangzott a teljes Ring-ciklus.',
+      },
+      {
+        period: '1877 - 1883',
+        place: 'Bayreuth és Velence',
+        title: 'Parsifal és velencei halála',
+        detail:
+          '1882-ben Bayreuthban bemutatták utolsó színpadi szent játékát, a Parsifalt; 1883 februárjában a velencei Palazzo Vendramin-Calergiben hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Ludwig van Beethoven IX. szimfóniájának drámai nagyformája és Carl Maria von Weber romantikus operája',
+      'Liszt Ferenc szimfonikus költeményeinek tematikus transzformációja és kromatikája',
+      'Arthur Schopenhauer filozófiája és a germán-kelta középkori mitológia',
+    ],
+    historicalLegacy:
+      'Wagner a modern zene egyik legnagyobb vízválasztója: a Trisztán-akkord kromatikája megnyitotta az utat a tonalitás 20. századi felbomlása felé, vezérmotívum-hálózata és szimfonikus zenekari dramaturgiája pedig nemcsak Mahler, Richard Strauss és Debussy zenéjét, hanem a 20 - 21. századi szimfonikus filmzenét is alapjaiban meghatározta.',
+    keyWorks: [
+      {
+        title: 'Trisztán és Izolda (Előjáték és Szerelmi halál)',
+        catalogOrYear: 'WWV 90 (1859 / bemutató: 1865)',
+        significance:
+          'A romantikus kromatika és a feloldatlan vágyakozás zenei csúcspontja, a modern harmóniatörténet fordulópontja.',
+      },
+      {
+        title: 'A Nibelung gyűrűje (tetralógia)',
+        catalogOrYear: 'WWV 86 (1848 - 1874)',
+        significance:
+          'Négyestés mitológiai zenedráma-ciklus (A Rajna kincse, A walkür, Siegfried, Az istenek alkonya), a vezérmotívum-technika legnagyobb monumentuma.',
+      },
+      {
+        title: 'A nürnbergi mesterdalnokok',
+        catalogOrYear: 'WWV 96 (1868)',
+        significance:
+          'Monumentális, polifóniával és derűs emberséggel teli német vígopera a művészetről és hagyományról.',
+      },
+      {
+        title: 'Parsifal',
+        catalogOrYear: 'WWV 111 (1882)',
+        significance:
+          'Bayreuth szent ünnepi színpadi játéka, rendkívüli lassú időkezeléssel és szimfonikus átszellemültséggel.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Richard_Wagner',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Richard_Wagner',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'richard-strauss': {
+    portrait: {
+      fileName: 'richard-strauss.jpg',
+      altText:
+        'Richard Strauss német zeneszerző és karmester portréfotója (ismeretlen olasz fotográfus)',
+      caption: 'Archív portréfotó (ismeretlen olasz fotográfus)',
+      creator: 'Ismeretlen olasz fotográfus',
+      license: 'Public domain',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Italian_Photographer_-_Portrait_of_Richard_Strauss_(1864-1949).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1864. június 11., München',
+    deathDateAndPlace: '1949. szeptember 8., Garmisch-Partenkirchen',
+    nationalityOrOrigin: 'Német (Bajorország)',
+    majorCenters: ['München', 'Weimar', 'Berlin', 'Bécs', 'Garmisch-Partenkirchen'],
+    biographyNarrative:
+      'Richard Georg Strauss a késő romantika és a 20. század elejének egyik legbriliánsabb szimfonikus hangszerelője, karmestere és operakomponistája volt. Münchenben született Franz Strauss, a bajor udvari zenekar híres szólókürtösének fiaként, így gyermekkora óta belülről ismerte a nagyzenekar minden hangszerének lehetőségeit. Bár kezdetben klasszikus-brahmsi szellemben indult, Meiningenben Hans von Bülow és Alexander Ritter hatására elköteleződött Liszt Ferenc és Richard Wagner programzenei öröksége mellett.\n\n1888 és 1898 között egymást követték káprázatos szimfonikus költeményei (Don Juan, Halál és megdicsőülés, Till Eulenspiegel, Imígyen szóla Zarathustra, Don Quixote, Egy hősi élet), amelyekben a nagyzenekar képes volt filozófiai eszméket, természeti jelenségeket és emberi jellemeket filmszerű plaszticitással megjeleníteni. Az 1896-os Imígyen szóla Zarathustra (Also sprach Zarathustra, op. 30) Nietzsche műve nyomán a C-dúr napkelte-fanfár és a H-dúr szellemi magasság feloldatlan bitonális feszültségét állítja szembe egymással.\n\nA századforduló után figyelme az opera felé fordult: a Salome (1905) és az Elektra (1909) expresszionista merészségét Hugo von Hofmannsthallal közös remekművei (A rózsalovag, Ariadné Naxos szigetén) követték. Élete alkonyán a Négy utolsó ének (1948) búcsúzó lírájával zárta le a nagy német romantikus hagyományt.',
+    biographyTimeline: [
+      {
+        period: '1864 - 1885',
+        place: 'München és Meiningen',
+        title: 'Kürtös családi gyökerek és Hans von Bülow tanítványa',
+        detail:
+          'Apja, Franz Strauss müncheni szólókürtös mellett klasszikus alapokat kapott, majd Meiningenben Hans von Bülow asszisztenseként és utódjaként fordult a liszti-wagneri zenekari modernizmus felé.',
+      },
+      {
+        period: '1888 - 1898',
+        place: 'Weimar, München és Frankfurt',
+        title: 'A szimfonikus költemények aranykora és a Zarathustra (1896)',
+        detail:
+          'A Don Juan, a Till Eulenspiegel és az 1896 novemberében Frankfurtban bemutatott Imígyen szóla Zarathustra (op. 30) világhírűvé tette briliáns hangszerelési művészetét.',
+        highlightsSalonWorkId: 'strauss-zarathustra',
+      },
+      {
+        period: '1905 - 1924',
+        place: 'Drezda, Berlin és Bécs',
+        title: 'Salome, Elektra, A rózsalovag és a Bécsi Állami Opera',
+        detail:
+          'A Salome és az Elektra drámai áttörése után Hugo von Hofmannsthallal megalkotta A rózsalovagot (1911), 1919 - 1924 között pedig a Bécsi Állami Operaház társigazgatójaként működött.',
+      },
+      {
+        period: '1933 - 1949',
+        place: 'Garmisch-Partenkirchen',
+        title: 'Kései kamarazenekari és vokális összegzés',
+        detail:
+          'Élete utolsó éveiben a Metamorfózisok (1945) gyászzenéjével és a Négy utolsó ének (1948) átszellemült dallamaival búcsúzott az európai romantikától.',
+      },
+    ],
+    historicalInfluences: [
+      'Richard Wagner zenekari kromatikája és vezérmotívum-hálózata',
+      'Liszt Ferenc és Hector Berlioz szimfonikus költemény-hagyománya',
+      'Wolfgang Amadeus Mozart áttetsző dallamossága és Friedrich Nietzsche filozófiai költészete',
+    ],
+    historicalLegacy:
+      'Richard Strauss a modern nagyzenekari hangszerelés és az utóromantikus opera egyik legfényesebb mestere: a Zarathustra 1902-es budapesti elhangzása személyesen ébresztette fel Bartók Béla szimfonikus alkotóerejét, a nyitó Napkelte-fanfár pedig Stanley Kubrick 2001: Űrodüsszeia című filmje révén az emberi civilizáció egyik legismertebb zenei jelképévé vált.',
+    keyWorks: [
+      {
+        title: 'Imígyen szóla Zarathustra (Also sprach Zarathustra)',
+        catalogOrYear: 'op. 30 (1896)',
+        significance:
+          'Nietzsche nyomán komponált filozófiai szimfonikus költemény, a C-dúr napkelte-fanfárral és a C/H bitonális zárókérdéssel.',
+      },
+      {
+        title: 'Don Juan és Till Eulenspiegel vidám csínyjei',
+        catalogOrYear: 'op. 20 (1888) / op. 28 (1895)',
+        significance:
+          'A zenekari virtuozitás, a hősies kürttémák és a szellemes zenei jellemábrázolás csúcsteljesítményei.',
+      },
+      {
+        title: 'Salome, Elektra és A rózsalovag (operák)',
+        catalogOrYear: '1905 / 1909 / 1911',
+        significance:
+          'A 20. századi német operaszínpad legnagyobb drámai és zenekari mesterművei.',
+      },
+      {
+        title: 'Négy utolsó ének (Vier letzte Lieder)',
+        catalogOrYear: '1948',
+        significance:
+          'Szopránra és zenekarra írt megrendítő őszi búcsúzás a romantikus dalhagyománytól.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Richard_Strauss',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Richard_Strauss',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'hans-zimmer': {
+    portrait: {
+      fileName: 'hans-zimmer.jpg',
+      altText: 'Hans Zimmer német filmzeneszerző portréfotója (ColliderVideo)',
+      caption: 'ColliderVideo portréfotója',
+      creator: 'ColliderVideo',
+      license: 'CC BY 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Hans-Zimmer-profile.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1957. szeptember 12., Frankfurt am Main',
+    nationalityOrOrigin: 'Német (Frankfurt am Main / London / Los Angeles)',
+    majorCenters: ['Frankfurt am Main', 'London', 'Los Angeles'],
+    biographyNarrative:
+      'Hans Florian Zimmer a kortárs filmzene egyik legbefolyásosabb és legszélesebb körben hallgatott német zeneszerzője, aki a klasszikus szimfonikus zenekart, a katedrálisorgonát, az elektronikus szintetizátorokat és a minimalista ostinato-építkezést egyetlen monumentális hangzásvilággá olvasztotta össze. Pályáját az 1970-es és 1980-as években Londonban, szintetizátor-programozóként és pop-rock billentyűsként (többek között a The Buggles együttesben) kezdte, majd Stanley Myers brit filmzeneszerző mellett sajátította el a szimfonikus hangszerelés mesterségét.\n\nAz 1988-as Esőember (Rain Man) után Hollywood meghatározó alkotójává vált: kétszeres Oscar-díjas (Az oroszlánkirály, 1994; Dűne, 2021), többszörös Grammy- és Golden Globe-díjas művész, a Gladiátor, A Karib-tenger kalózai, A sötét lovag és az Eredet zenéjének szerzője. Munkamódszere a hangszín-kutatást (sound design) helyezi a kompozíció középpontjába: minden filmhez egyedi hangszeres „hangszíntérképet” teremt.\n\nChristopher Nolan 2014-es Csillagok között (Interstellar) című sci-fi drámájához Zimmer egyetlen oldalnyi, személyes apa-lánya vallomás alapján írta meg a főtémát, mielőtt a film forgatókönyvét elolvasta volna. A mű hangzását a londoni Temple Church 1926-os Harrison & Harrison templomi orgonája (Roger Sayer közreműködésével), a 60 tagú vonóskar és a hipnotikus, növekvő minimalista arpeggio-rétegek teszik a 21. századi szimfonikus és orgonairodalom egyik legikonikusabb darabjává.',
+    biographyTimeline: [
+      {
+        period: '1957 - 1987',
+        place: 'Frankfurt am Main és London',
+        title: 'Szintetizátoros kísérletek és londoni filmzenei tanulóévek',
+        detail:
+          'Autodidakta billentyűsként és elektronikus hangkísérletezőként indult Londonban, majd Stanley Myers társaként egyesítette a szimfonikus zenekart a modern stúdiótechnikával.',
+      },
+      {
+        period: '1988 - 2005',
+        place: 'Los Angeles',
+        title: 'Esőember, Az oroszlánkirály és a Gladiátor világsikere',
+        detail:
+          'Az oroszlánkirály (1994) meghozta első Oscar-díját, a Gladiátor (2000) és A Karib-tenger kalózai pedig új korszakot nyitott a modern epikus filmzenében.',
+      },
+      {
+        period: '2005 - 2017',
+        place: 'Los Angeles és London',
+        title: 'Christopher Nolan-korszak és a Csillagok között (Interstellar, 2014)',
+        detail:
+          'A sötét lovag-trilógia és az Eredet után a 2014-es Csillagok között (Interstellar) katedrálisorgonás, posztminimalista szimfonikus partitúrájával új generációkhoz hozta közel az orgona és a nagyzenekar erejét.',
+        highlightsSalonWorkId: 'zimmer-interstellar',
+      },
+      {
+        period: '2018 - jelenleg',
+        place: 'Los Angeles és nemzetközi koncertturnék',
+        title: 'Dűne (második Oscar-díj) és világkörüli arénakoncertek',
+        detail:
+          'A Dűne (2021) zenéjéért elnyerte második Oscar-díját, miközben nagyszabású élő szimfonikus turnéival (köztük teltházas budapesti fellépésekkel) tölti meg Európa és Amerika legnagyobb koncerttermeit.',
+      },
+    ],
+    historicalInfluences: [
+      'Johann Sebastian Bach orgonairodalma és a templomi orgona akusztikai tere',
+      'Philip Glass és az amerikai minimalizmus repetitív arpeggio-építkezése',
+      'Késő romantikus szimfonikus dramaturgia (Wagner, Holst, Ennio Morricone) és elektronikus hangtervezés',
+    ],
+    historicalLegacy:
+      'Hans Zimmer megváltoztatta a 21. századi szimfonikus hallgatás kultúráját: az Interstellar orgonás-vonós partitúrájával bebizonyította, hogy a klasszikus katedrálisorgona, a minimalista ostinato és a modern filmzenei dramaturgia milliós közönséget képes megszólítani a hangversenytermekben is.',
+    keyWorks: [
+      {
+        title: 'Csillagok között (Interstellar) szimfonikus szvit',
+        catalogOrYear: '2014',
+        significance:
+          'Templomi orgonára, vonósokra és zongorára épülő kozmikus-intimepikus partitúra a Cornfield Chase, a Day One és a No Time for Caution tételekkel.',
+      },
+      {
+        title: 'Az oroszlánkirály és a Gladiátor',
+        catalogOrYear: '1994 / 2000',
+        significance:
+          'Világzenei kórusokat és nagyzenekari eposzt egyesítő mérföldkövek (előbbi Oscar-díjas).',
+      },
+      {
+        title: 'Eredet (Inception) és Dűne (Dune)',
+        catalogOrYear: '2010 / 2021',
+        significance:
+          'Az idő-manipuláció, a rézfúvós hangszín-architektúra és a szimfonikus-elektronikus hibrid hangzás 21. századi csúcspontjai.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hans_Zimmer',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Hans_Zimmer',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  rachmaninoff: {
+    portrait: {
+      fileName: 'rachmaninoff.jpg',
+      altText:
+        'Szergej Rahmanyinov zongoraművész és zeneszerző portréfotója (Kubey-Rembrandt Studios)',
+      caption: 'Kubey-Rembrandt Studios portréfotója (restaurált archív felvétel)',
+      creator: 'Kubey-Rembrandt Studios',
+      license: 'Public domain',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff,_pianist_(SAYRE_1608)_(restored).jpg',
+      objectPosition: 'center 18%',
+    },
+    birthDateAndPlace:
+      '1873. április 1., Szemjonovo (Novgorodi kormányzóság, Orosz Birodalom)',
+    deathDateAndPlace: '1943. március 28., Beverly Hills (Kalifornia, USA)',
+    nationalityOrOrigin: 'Orosz (később amerikai)',
+    majorCenters: ['Moszkva', 'Drezda', 'New York', 'Luzern', 'Beverly Hills'],
+    biographyNarrative:
+      'Szergej Vasziljevics Rahmanyinov az orosz késő romantika utolsó nagy mestere, a 20. század egyik legzseniálisabb zongoravirtuóza és kiváló karmestere volt. A Moszkvai Konzervatóriumban Nyikolaj Zverev, Alekszandr Ziloti, Szergej Tanyejev és Anton Arenszkij növendékeként, Pjotr Iljics Csajkovszkij személyes pártfogásával diplomázott nagy aranyéremmel 1892-ben. Még abban az évben, mindössze tizenkilenc éves korában írta meg a Morceaux de fantaisie (op. 3) ciklus 2. darabját, a cisz-moll prelűdöt, amelynek mély orosz harangzúgása egyetlen csapásra világhírűvé tette nevét.\n\nAz I. szimfónia 1897-es kudarca súlyos alkotói válságba sodorta, amelyből Nyikolaj Dahl orvos kezelésének segítségével a halhatatlan II. (c-moll) zongoraverseny (1901) diadalával emelkedett ki. A moszkvai Bolsoj Színház karmestereként, majd drezdai alkotói éveiben született a II. szimfónia, a III. zongoraverseny, A holtak szigete és az ortodox kórusművészet csúcsát jelentő Virrasztás (op. 37).\n\nAz 1917-es orosz forradalom után családjával örökre emigrációba vonult: Európában és az Egyesült Államokban legendás koncertzongoristaként tartotta el szeretteit, miközben ritkább, de annál sűrűbb kései remekműveket alkotott (Paganini-rapszódia, III. szimfónia, Szimfonikus táncok). 1943-ban Kaliforniában hunyt el; zenéje a végtelen orosz dallamosság, a harangszerű zongorahangzás és a mély nosztalgia megtestesítője.',
+    biographyTimeline: [
+      {
+        period: '1873 - 1892',
+        place: 'Szentpétervár és Moszkva',
+        title: 'A Moszkvai Konzervatórium aranyérme és a cisz-moll prelűd (op. 3 No. 2)',
+        detail:
+          'Tizenkilenc évesen nagy aranyéremmel végzett a Moszkvai Konzervatóriumban, majd 1892 őszén bemutatta a Morceaux de fantaisie cisz-moll prelűdjét, amely egész életében legkeresettebb ráadásdarabja maradt.',
+        highlightsSalonWorkId: 'rachmaninoff-op3-2',
+      },
+      {
+        period: '1897 - 1901',
+        place: 'Szentpétervár és Moszkva',
+        title: 'Alkotói válság és újjászületés a II. zongoraversennyel',
+        detail:
+          'Az I. szimfónia sikertelen bemutatója után három évig alig komponált; 1901-ben a c-moll II. zongoraverseny diadalmas premierjével tért vissza.',
+      },
+      {
+        period: '1904 - 1915',
+        place: 'Moszkva és Drezda',
+        title: 'Bolsoj karmesterség, III. zongoraverseny és a Virrasztás',
+        detail:
+          'A Bolsoj Színház karmestereként, majd Drezdában és nyári ivankovói birtokán megalkotta a II. szimfóniát, a d-moll III. zongoraversenyt, a prelűdsorozatokat (op. 23, op. 32) és a Virrasztást.',
+      },
+      {
+        period: '1917 - 1933',
+        place: 'New York és Európa',
+        title: 'Emigráció és világhírű zongorista-pálya',
+        detail:
+          'Az 1917-es forradalom után elhagyta Oroszországot; a 20. század egyik legnagyobb koncertzongoristájaként bejárta Amerikát és Európát (több alkalommal Budapesten is fellépve).',
+      },
+      {
+        period: '1934 - 1943',
+        place: 'Luzern (Villa Senar) és Beverly Hills',
+        title: 'Paganini-rapszódia és a Szimfonikus táncok',
+        detail:
+          'Svájci villájában megírta a Rapszódia egy Paganini-témára (1934) és a III. szimfónia partitúráját, majd amerikai búcsúműveként az 1940-es Szimfonikus táncokat.',
+      },
+    ],
+    historicalInfluences: [
+      'Pjotr Iljics Csajkovszkij lírai szimfonizmusa és orosz romantikus dallamvezetése',
+      'Az orosz ortodox egyházi ének (znamennyij raszpev), a Dies irae szekvencia és a harangzúgás akusztikája',
+      'Liszt Ferenc és Frédéric Chopin virtuóz romantikus zongoratechnikája',
+    ],
+    historicalLegacy:
+      'Rahmanyinov zongoraművei (a cisz-moll prelűdtől a II. és III. zongoraversenyig) a romantikus billentyűs irodalom legmélyebben szeretett oszlopai, saját korai lemezfelvételei pedig pótolhatatlan hiteles források az orosz romantikus rubato és akkord-hangszín művészetéről.',
+    keyWorks: [
+      {
+        title: 'cisz-moll prelűd (Morceaux de fantaisie)',
+        catalogOrYear: 'op. 3 No. 2 (1892)',
+        significance:
+          'A szerző világhírét megalapozó háromrészes harang-prelűd, négy sorra írt monumentális fortissimo visszatéréssel.',
+      },
+      {
+        title: 'II. (c-moll) és III. (d-moll) zongoraverseny',
+        catalogOrYear: 'op. 18 (1901) / op. 30 (1909)',
+        significance:
+          'A romantikus versenyműirodalom legikonikusabb lírai és virtuóz csúcspontjai.',
+      },
+      {
+        title: 'Rapszódia egy Paganini-témára',
+        catalogOrYear: 'op. 43 (1934)',
+        significance:
+          'Huszonnégy variáció zongorára és zenekarra, a híres 18. inverziós variációval és a Dies irae motívummal.',
+      },
+      {
+        title: 'Virrasztás (Vsenoscsnoje bgyenyije) és Szimfonikus táncok',
+        catalogOrYear: 'op. 37 (1915) / op. 45 (1940)',
+        significance:
+          'Az a cappella orosz ortodox kórusművészet és a kései szimfonikus összegzés remekművei.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sergei_Rachmaninoff',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Szergej_Vasziljevics_Rahmanyinov',
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
@@ -3321,5 +3770,162 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl:
       "https://en.wikipedia.org/wiki/Choir_of_King's_College,_Cambridge",
+  },
+
+  'jean-christophe-spinosi': {
+    portrait: undefined,
+    birthYear: 1964,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Brest / Párizs)',
+    careerHighlights: [
+      '1964-ben született francia hegedűművész és karmester, az 1991-ben alapított Ensemble Matheus művészeti vezetője.',
+      'A barokk és klasszikus operarepertoár (Vivaldi, Händel, Mozart, Rossini) egyik legenergikusabb historikus megújítója a párizsi Théâtre des Champs-Élysées és a Bécsi Állami Operaház vendégeként.',
+      'Kiváló szimfonikus érzékkel és színházi drámaisággal vezényli a francia nagyzenekari repertoárt, köztük Maurice Ravel Boléróját is.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Jean-Christophe_Spinosi',
+  },
+
+  'valery-gergiev': {
+    portrait: {
+      fileName: 'valery-gergiev.jpg',
+      altText: 'Valerij Gergijev karmester portréfotója (David Shankbone, 2010)',
+      caption: 'David Shankbone portréfotója (2010)',
+      creator: 'David Shankbone',
+      license: 'CC BY 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Valery_Gergiev_David_Shankbone_2010.jpg',
+      objectPosition: 'center 18%',
+    },
+    birthYear: 1953,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Moszkva / Szentpétervár)',
+    careerHighlights: [
+      '1953-ban Moszkvában született orosz karmester, a szentpétervári Konzervatóriumban Ilja Muszin tanítványa, az 1976-os Herbert von Karajan Karmesterverseny díjazottja.',
+      '1988-tól a szentpétervári Mariinszkij Színház művészeti vezetője és főigazgatója, korábban a London Symphony Orchestra (2007 - 2015) és a Müncheni Filharmonikusok vezető karmestere.',
+      'Az orosz szimfonikus és balettrepertoár (különösen Prokofjev Rómeó és Júlia balettje, Csajkovszkij és Sosztakovics művei) és Ravel Bolérójának elementáris erejű tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Valery_Gergiev',
+  },
+
+  'lorin-maazel': {
+    portrait: {
+      fileName: 'lorin-maazel.jpg',
+      altText: 'Lorin Maazel karmester portréfotója (Chris Lee / Barbara Haws)',
+      caption: 'Chris Lee és Barbara Haws portréfotója',
+      creator: 'Chris Lee / Barbara Haws',
+      license: 'CC BY 2.5',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Maazel_08.jpg',
+      objectPosition: 'center 18%',
+    },
+    birthYear: 1930,
+    deathYear: 2014,
+    nationalityOrOrigin: 'Egyesült Államok (Neuilly-sur-Seine / New York / Bécs)',
+    careerHighlights: [
+      '1930 és 2014 között élt amerikai karmester, hegedűművész és zeneszerző; csodagyerekként már kilencévesen vezényelte az NBC Szimfonikus Zenekart Arturo Toscanini meghívására.',
+      '1960-ban első amerikai karmesterként vezényelt a bayreuthi Ünnepi Játékokon; később a Cleveland Orchestra, a Bécsi Állami Operaház, a Bajor Rádió Szimfonikus Zenekara és a New York-i Filharmonikusok zeneigazgatója volt.',
+      'Fényképszerű partitúramemóriájával és precíz hangszerelési hallásával Prokofjev Rómeó és Júlia ciklusának egyik legelismertebb nemzetközi referenciáját rögzítette.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Lorin_Maazel',
+  },
+
+  'daniel-barenboim': {
+    portrait: {
+      fileName: 'daniel-barenboim.jpg',
+      altText:
+        'Daniel Barenboim karmester és zongoraművész portréfotója (Raimond Spekking, 2019)',
+      caption: 'Raimond Spekking portréfotója (Köln, 2019)',
+      creator: 'Raimond Spekking',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Verleihung_Konrad-Adenauer-Preis_der_Stadt_K%C3%B6ln_2019_an_Daniel_Barenboim-9447.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1942,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Argentína / Izrael / Spanyolország (Buenos Aires / Berlin)',
+    careerHighlights: [
+      '1942-ben Buenos Airesben született világhírű zongoraművész és karmester, aki Igor Markevitch és Wilhelm Furtwängler szellemi örökségét ötvözi.',
+      'Vezető karmestere volt az Orchestre de Paris-nak, a Chicago Symphony Orchestrának (1991 - 2006, Solti György utódjaként), a milánói Scalának és harminc éven át (1992 - 2023) a berlini Staatsoper Unter den Lindennek.',
+      'A bayreuthi Wagner-hagyomány (különösen a Trisztán és Izolda) egyik legavatottabb tolmácsolója, valamint az Edward Saiddal közösen alapított West-Eastern Divan Orchestra vezetője.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Daniel_Barenboim',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Daniel_Barenboim',
+  },
+
+  'danish-national-symphony': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1925,
+    nationalityOrOrigin: 'Dánia (Koppenhága)',
+    careerHighlights: [
+      '1925-ben Koppenhágában, a Dán Rádió (DR) égisze alatt alapított vezető skandináv szimfonikus zenekar, amely 2009 óta Jean Nouvel futurisztikus DR Koncerthuset termében játszik.',
+      'Olyan legendás karmesterek dolgoztak vele, mint Fritz Busch, Nikolai Malko, Herbert Blomstedt, Rafael Frühbeck de Burgos és Fabio Luisi.',
+      'A klasszikus szimfonikus repertoár mellett élő filmzenei gálakoncertjeivel (köztük Hans Zimmer Interstellar szvitjével és a koppenhágai filmzene-sorozattal) világszerte milliós digitális közönséget szólított meg.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Danish_National_Symphony_Orchestra',
+  },
+
+  'richard-mcveigh': {
+    portrait: undefined,
+    birthYear: 1983,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság (Salisbury / Winchester)',
+    careerHighlights: [
+      '1983-ban született brit orgonaművész és a Beauty in Sound koncertsorozat alapítója, aki korábban a salisburyi és a winchesteri katedrális orgonistájaként is működött.',
+      'A történelmi brit katedrálisorgonák (köztük a salisburyi 1877-es Father Willis hangszer) monumentális regisztrációs lehetőségeit klasszikus és modern filmzenei átiratokban egyaránt világszínvonalon mutatja be.',
+      'Hans Zimmer Interstellar szvitjének szóló katedrálisorgona-átirata milliókkal ismertette meg a templomi orgona kozmikus hangerejét és érzelmi mélységét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Salisbury_Cathedral',
+  },
+
+  'rachmaninoff-pianist': {
+    portrait: {
+      fileName: 'rachmaninoff.jpg',
+      altText:
+        'Szergej Rahmanyinov zongoraművész portréfotója (Kubey-Rembrandt Studios)',
+      caption: 'Kubey-Rembrandt Studios portréfotója (restaurált archív felvétel)',
+      creator: 'Kubey-Rembrandt Studios',
+      license: 'Public domain',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff,_pianist_(SAYRE_1608)_(restored).jpg',
+      objectPosition: 'center 18%',
+    },
+    birthYear: 1873,
+    deathYear: 1943,
+    nationalityOrOrigin: 'Oroszország / Egyesült Államok',
+    careerHighlights: [
+      'A 20. század egyik legnagyobb hatású koncertzongoristája, legendás kézátfogással (tizenketted hangköz!), acélos ritmikai fegyelemmel és éneklő romantikus dallamformálással.',
+      '1919 és 1942 között készült Edison- és Victor-lemezfelvételei (köztük saját cisz-moll prelűdjének 1919-es, 1921-es és 1928-as előadásai) a zenetörténet legértékesebb szerzői dokumentumai.',
+      'Saját op. 3 No. 2 prelűdjét szikár, feszült, minden szentimentalizmustól mentes drámai lendülettel játszotta, cáfolva a későbbi túlzóan lassú koncertszokásokat.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sergei_Rachmaninoff',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Szergej_Vasziljevics_Rahmanyinov',
+  },
+
+  'vladimir-ashkenazy': {
+    portrait: {
+      fileName: 'vladimir-ashkenazy.jpg',
+      altText:
+        'Vladimir Ashkenazy zongoraművész és karmester portréfotója (Petr Novák)',
+      caption: 'Petr Novák portréfotója',
+      creator: 'Petr Novák, Wikipedia',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Vladimir_Ashkenazy.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1937,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország / Izland / Svájc (Gorkij / Reykjavík)',
+    careerHighlights: [
+      '1937-ben Gorkijban született orosz származású izlandi-svájci zongoraművész és karmester, az 1955-ös varsói Chopin-verseny második helyezettje, az 1956-os Erzsébet királyné-verseny és az 1962-es moszkvai Csajkovszkij-verseny győztese.',
+      'Több évtizedes Decca-lemezsorozatában lemezre vette Rahmanyinov, Chopin, Beethoven és Szkrjabin teljes zongorairodalmi kulcsműveit, karmesterként pedig a Philharmonia, a Cseh Filharmonikusok és a Sydney Symphony élén állt.',
+      'Rahmanyinov mind a 24 prelűdjének (benne a cisz-moll op. 3 No. 2-nek) kristálytiszta, gazdag pedálkultúrájú felvétele a modern előadástörténet egyik alapvető mércéje.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Vladimir_Ashkenazy',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/Vlagyimir_Davidovics_Askenazi',
   },
 };

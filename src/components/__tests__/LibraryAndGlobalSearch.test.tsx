@@ -121,16 +121,16 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 273 items initially (42 journals + 32 monographs + 122 Wikipedia + 24 IMSLP + 30 MEK OSZK + 11 videos + 12 open-access portals)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(273);
+    // All 309 items initially (48 journals + 32 monographs + 141 Wikipedia + 29 IMSLP + 36 MEK OSZK + 11 videos + 12 open-access portals)
+    expect(screen.getAllByTestId('library-card')).toHaveLength(309);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '273 / 273 forrás',
+      '309 / 309 forrás',
     );
 
-    // Shelf: Szakfolyóirat-cikkek (42) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / DOI / EBSCO / WorldCat links
+    // Shelf: Szakfolyóirat-cikkek (48) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / Pressto / DOI / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
     const journalCards = screen.getAllByTestId('library-card');
-    expect(journalCards).toHaveLength(42);
+    expect(journalCards).toHaveLength(48);
 
     const peachCard = journalCards.find(
       (c) => c.getAttribute('data-library-id') === 'peach-2015',
@@ -255,10 +255,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://openmusictheory.github.io/sonataFramingModules.html',
     );
 
-    // Shelf: Wikipédia EN/HU (122)
+    // Shelf: Wikipédia EN/HU (141)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
     const wikiCards = screen.getAllByTestId('library-card');
-    expect(wikiCards).toHaveLength(122);
+    expect(wikiCards).toHaveLength(141);
 
     const reinerWikiCard = wikiCards.find(
       (c) => c.getAttribute('data-library-id') === 'wiki-performer-fritz-reiner',
@@ -293,10 +293,10 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta',
     );
 
-    // Shelf: MEK OSZK (30 curated Hungarian verified sources)
+    // Shelf: MEK OSZK (36 curated Hungarian verified sources)
     await user.click(screen.getByTestId('library-shelf-filter-mek'));
     const mekCards = screen.getAllByTestId('library-card');
-    expect(mekCards).toHaveLength(30);
+    expect(mekCards).toHaveLength(36);
     const nadasdyMekCard = mekCards.find(
       (c) => c.getAttribute('data-library-id') === 'mek-nadasdy-olah-puccini',
     )!;
@@ -364,10 +364,15 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     await user.click(collapseBtn);
     expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
 
-    // Shelf: IMSLP Partitúrák (24)
+    // Shelf: IMSLP Partitúrák (29; EU copyright guard: ZERO IMSLP for Hans Zimmer!)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
     const scoreCards = screen.getAllByTestId('library-card');
-    expect(scoreCards).toHaveLength(24);
+    expect(scoreCards).toHaveLength(29);
+    expect(
+      scoreCards.find(
+        (c) => c.getAttribute('data-library-id') === 'imslp-zimmer-interstellar',
+      ),
+    ).toBeUndefined();
     expect(
       scoreCards.find(
         (c) => c.getAttribute('data-library-id') === 'imslp-mozart-ave-verum',

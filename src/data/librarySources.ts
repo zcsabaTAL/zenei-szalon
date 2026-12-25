@@ -94,6 +94,13 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'coca-2013',
   'remes-2020',
   'lebel-1996',
+  // Wave 31: 6 live-verified Open Access scholarly articles
+  'bhogal-2020',
+  'bazayev-2018',
+  'rothgeb-1995',
+  'baila-2024',
+  'lehman-2013',
+  'johnston-2014',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -647,6 +654,59 @@ export const CITATION_SOURCE_LINKS: Readonly<
       label: 'Ritmusértékek, pontozás és átkötés',
       url: 'https://openmusictheory.github.io/rhythmicValues.html',
       kind: 'portal',
+    },
+  ],
+  // Wave 31: 6 live-verified Open Access scholarly articles
+  'bhogal-2020': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.20.26.2/mto.20.26.2.bhogal.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.26.2.2',
+      kind: 'doi',
+    },
+  ],
+  'bazayev-2018': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.18.24.2/mto.18.24.2.bazayev.html',
+      kind: 'archive',
+    },
+  ],
+  'rothgeb-1995': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.95.1.1/mto.95.1.1.rothgeb.art',
+      kind: 'archive',
+    },
+  ],
+  'baila-2024': [
+    {
+      label: 'Teljes cikk (Cultural Analysis / DOI OA)',
+      url: 'https://doi.org/10.61215/ca.2024.1.05',
+      kind: 'doi',
+    },
+  ],
+  'lehman-2013': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.13.19.4/mto.13.19.4.lehman.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Katarzyna Lisiecka (2021): Interstellar elemzés (DOAJ / Pressto OA)',
+      url: 'https://pressto.amu.edu.pl/index.php/i/article/view/27650',
+      kind: 'archive',
+    },
+  ],
+  'johnston-2014': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.14.20.4/mto.14.20.4.johnston.html',
+      kind: 'archive',
     },
   ],
 };
@@ -3607,6 +3667,457 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['adam-o-holy-night'],
     relatedConceptIds: ['node-carol-ostinato-shchedryk'],
   },
+  // Wave 31: +5 Composers, +6 Works, +8 Performers
+  {
+    id: 'wiki-composer-prokofiev',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Szergej Prokofjev (1891 - 1953)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1891 - 1953',
+    summary:
+      'Szergej Prokofjev szentpétervári tanulmányai, párizsi emigrációs évei, szovjet hazatérése, balettjei (Rómeó és Júlia), szimfóniái és zongoraművei két nyelven.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Szergej_Szergejevics_Prokofjev',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Sergei_Prokofiev',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'prokofiev',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: ['node-prokofiev-ballet-leitmotif'],
+  },
+  {
+    id: 'wiki-composer-wagner',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Richard Wagner (1813 - 1883)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1813 - 1883',
+    summary:
+      'Richard Wagner zenedrámai reformja, a Gesamtkunstwerk és a vezérmotívum rendszere, kapcsolata Liszt Ferenccel, a Trisztán és Izolda és a Bayreuthi Ünnepi Játékok története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Richard_Wagner',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Richard_Wagner',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'wagner',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedConceptIds: ['node-tristan-chord-chromaticism'],
+  },
+  {
+    id: 'wiki-composer-richard-strauss',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Richard Strauss (1864 - 1949)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1864 - 1949',
+    summary:
+      'A késő romantika szimfonikus költeményeinek és operáinak mestere, Liszt és Wagner örököse, az Imígyen szóla Zarathustra, a Salome és A rózsalovag alkotója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Richard_Strauss',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Richard_Strauss',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-zarathustra'],
+    relatedConceptIds: ['node-tone-poem-bitonality-zarathustra'],
+  },
+  {
+    id: 'wiki-composer-hans-zimmer',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Hans Zimmer (szül. 1957)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1957',
+    summary:
+      'A kétszeres Oscar-díjas kortárs filmzeneszerző életútja, az akusztikus nagyzenekar, a katedrális-orgona és a szintetizátorok összefonása az Interstellar és más főművek tükrében.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Hans_Zimmer',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hans_Zimmer',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'hans-zimmer',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+  },
+  {
+    id: 'wiki-composer-rachmaninoff',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Szergej Rahmanyinov (1873 - 1943)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1873 - 1943',
+    summary:
+      'A késő romantika orosz zeneszerzője, karmestere és 20. századi zongoravirtuóza: moszkvai indulása, a cisz-moll prelűd világsikere, zongoraversenyei és amerikai emigrációja.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Szergej_Vasziljevics_Rahmanyinov',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Sergei_Rachmaninoff',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
+  {
+    id: 'wiki-work-ravel-bolero',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Maurice Ravel: Boléro',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1928',
+    summary:
+      'Ravel 1928-as egytételes zenekari balettjének története, Ida Rubinstein megrendelése, a kisdob-ostinato, a 18 hangszerelési variáció és az egyetlen nagy E-dúr modulációs kirobbanás.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bol%C3%A9ro_(Ravel)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Bol%C3%A9ro',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'ravel',
+    relatedWorkIds: ['ravel-bolero'],
+    relatedConceptIds: ['node-bolero-ostinato-crescendo'],
+  },
+  {
+    id: 'wiki-work-prokofiev-romeo-juliet',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Szergej Prokofjev: Rómeó és Júlia, op. 64',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1935 / 1938',
+    summary:
+      'Prokofjev Shakespeare-balettjének keletkezéstörténete, brnói ősbemutatója, a 2. szvit felépítése és a Montague-k és Capuletek (A lovagok tánca) vezérmotívuma.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Romeo_and_Juliet_(Prokofiev)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'prokofiev',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: ['node-prokofiev-ballet-leitmotif'],
+  },
+  {
+    id: 'wiki-work-wagner-tristan',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Richard Wagner: Trisztán és Izolda, WWV 90',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1859 / 1865',
+    summary:
+      'Wagner 1865-ös müncheni zenedrámájának története, a nyitó Trisztán-akkord, a végtelen dallam és a záró Szerelmi halál (Liebestod) késleltetett H-dúr feloldása.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Triszt%C3%A1n_%C3%A9s_Izolda_(opera)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Tristan_und_Isolde',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'wagner',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedConceptIds: ['node-tristan-chord-chromaticism'],
+  },
+  {
+    id: 'wiki-work-strauss-zarathustra',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Richard Strauss: Imígyen szóla Zarathustra, op. 30',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1896',
+    summary:
+      'Friedrich Nietzsche műve nyomán született kilencszakaszos szimfonikus költemény: a C-G-C természeti felhang-fanfártól a tizenkétfokú fúgán át a C-dúr és H-dúr bitonális zárásig.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Also_sprach_Zarathustra_(Strauss)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-zarathustra'],
+    relatedConceptIds: ['node-tone-poem-bitonality-zarathustra'],
+  },
+  {
+    id: 'wiki-work-zimmer-interstellar',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Hans Zimmer: Interstellar (filmzene és szvit)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '2014',
+    summary:
+      'Christopher Nolan filmjéhez komponált zene története: a londoni Temple Church 1926-os Harrison & Harrison nagyorgonája, a minimalista arpeggio-építkezés és a Cornfield Chase motívuma.',
+    externalLinks: [
+      {
+        label: 'Csillagok között (Magyar Wikipédia)',
+        url: 'https://hu.wikipedia.org/wiki/Csillagok_k%C3%B6z%C3%B6tt',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Interstellar soundtrack (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Interstellar_(soundtrack)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'hans-zimmer',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+  },
+  {
+    id: 'wiki-work-rachmaninoff-op3-2',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Műszócikk',
+    title: 'Szergej Rahmanyinov: cisz-moll prelűd, op. 3 Nr. 2',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1892',
+    summary:
+      'Az 1892-es Morceaux de fantaisie sorozat világhírű nyitóharang-prelűdjének háromtagú formája, négyszólamú (négy sorra írt) kottázása és a szerző saját 1919-es felvétele.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Prelude_in_C-sharp_minor_(Rachmaninoff)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
+  {
+    id: 'wiki-performer-jean-christophe-spinosi',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Jean-Christophe Spinosi (szül. 1964)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1964',
+    summary:
+      'A francia hegedűművész, karmester és az Ensemble Matheus alapítója, aki temperamentumos ritmikai feszességgel vezényli Ravel Boléróját.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Jean-Christophe_Spinosi',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'jean-christophe-spinosi',
+    relatedWorkIds: ['ravel-bolero'],
+    relatedConceptIds: ['node-bolero-ostinato-crescendo'],
+  },
+  {
+    id: 'wiki-performer-valery-gergiev',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Valery Gergiev (szül. 1953)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1953',
+    summary:
+      'Az orosz szimfonikus és operarepertoár, különösen Prokofjev és a Mariinszkij-hagyomány karmesterének életrajza és a London Symphony Orchestrával készült Prokofjev-felvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Valerij_Abiszalovics_Gergijev',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Valery_Gergiev',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'valery-gergiev',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: ['node-prokofiev-ballet-leitmotif'],
+  },
+  {
+    id: 'wiki-performer-lorin-maazel',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Lorin Maazel (1930 - 2014)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1930 - 2014',
+    summary:
+      'A Cleveland Orchestra, a Bécsi Állami Operaház és a New York Philharmonic legendás karmestere, akinek 1973-as clevelandi Prokofjev Rómeó és Júlia összfelvétele etalon.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Lorin_Maazel',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Lorin_Maazel',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'lorin-maazel',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: ['node-prokofiev-ballet-leitmotif'],
+  },
+  {
+    id: 'wiki-performer-daniel-barenboim',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Daniel Barenboim (szül. 1942)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1942',
+    summary:
+      'A zongoraművész és karmester több évtizedes bayreuthi Wagner-hagyománya, a Berlini Állami Operaház és a West-Eastern Divan Orchestra vezetése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Daniel_Barenboim',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Daniel_Barenboim',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'daniel-barenboim',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedConceptIds: ['node-tristan-chord-chromaticism'],
+  },
+  {
+    id: 'wiki-performer-danish-national-symphony',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Együttes',
+    title: 'Danish National Symphony Orchestra (Koppenhága)',
+    subtitle: 'Angol nyelvű enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1925',
+    summary:
+      'A koppenhágai DR Koncerthuset 1925-ben alapított szimfonikus zenekara, amely világszínvonalú élő filmzenei koncertsorozataival (köztük Hans Zimmer Interstellar-szvitjével) vált híressé.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Danish_National_Symphony_Orchestra',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'danish-national-symphony',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+  },
+  {
+    id: 'wiki-performer-richard-mcveigh',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Orgonaművész és hangszer',
+    title: 'Richard McVeigh és a Salisbury-katedrális nagyorgonája',
+    subtitle: 'Angol nyelvű hangszertörténeti és helyszín-szócikkek (CC BY-SA 4.0)',
+    yearLabel: 'Salisbury / Father Willis',
+    summary:
+      'Háttérforrások a brit katedrális-orgona hagyományhoz és a Salisbury-katedrális 1877-es Henry Willis nagyorgonájához, amelyen Richard McVeigh az Interstellar orgonaátiratát szólaltatja meg.',
+    externalLinks: [
+      {
+        label: 'Salisbury Cathedral (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Salisbury_Cathedral',
+        kind: 'wikipedia-en',
+      },
+      {
+        label: 'Pipe organ (Angol Wikipédia)',
+        url: 'https://en.wikipedia.org/wiki/Pipe_organ',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'richard-mcveigh',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+  },
+  {
+    id: 'wiki-performer-rachmaninoff-pianist',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Szergej Rahmanyinov mint zongoraművész (1873 - 1943)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1873 - 1943',
+    summary:
+      'A 20. század egyik legnagyobb zongoravirtuózának előadói profilja és saját 1919-es Edison-felvétele a cisz-moll prelűdről.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Szergej_Vasziljevics_Rahmanyinov',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Sergei_Rachmaninoff',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'rachmaninoff-pianist',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
+  {
+    id: 'wiki-performer-vladimir-ashkenazy',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Vladimir Ashkenazy (szül. 1937)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1937',
+    summary:
+      'Az orosz-izlandi zongoraművész és karmester pályája, valamint meghatározó Rahmanyinov összfelvételei.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Vladimir_Ashkenazy',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Vladimir_Ashkenazy',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'vladimir-ashkenazy',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -4150,6 +4661,107 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
       'node-carol-ostinato-shchedryk',
       'node-rubato-agogics',
     ],
+  },
+  // Wave 31: +5 EU public-domain IMSLP scores (STRICT ZERO IMSLP for living composer Hans Zimmer!)
+  {
+    id: 'imslp-ravel-bolero',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Maurice Ravel: Boléro (zenekari partitúra és átiratok)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs: Ravel elhunyt 1937)',
+    yearLabel: '1928',
+    summary:
+      'Ravel 1928-as Bolérójának közkincs zenekari partitúrája és kétzongorás átirata a kisdob-ostinato és a tizennyolc hangszerelési réteg kottából történő követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Bol%C3%A9ro_(Ravel,_Maurice)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'ravel',
+    relatedWorkIds: ['ravel-bolero'],
+    relatedConceptIds: ['node-bolero-ostinato-crescendo'],
+  },
+  {
+    id: 'imslp-prokofiev-romeo-juliet',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Szergej Prokofjev: Rómeó és Júlia, op. 64 (balett- és szvitkották)',
+    subtitle: 'Petrucci Music Library (IMSLP / EU közkincs: Prokofjev elhunyt 1953)',
+    yearLabel: '1935',
+    summary:
+      'Prokofjev Rómeó és Júlia balettjének és szvitjeinek közkincs kottakiadásai a Montague-k és Capuletek (A lovagok tánca) vezérmotívumának és rézfúvós hangszerelésének tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Romeo_and_Juliet,_Op.64_(Prokofiev,_Sergey)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'prokofiev',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: ['node-prokofiev-ballet-leitmotif'],
+  },
+  {
+    id: 'imslp-wagner-tristan',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Richard Wagner: Trisztán és Izolda, WWV 90 (partitúra és zongorakivonat)',
+    subtitle: 'Petrucci Music Library (IMSLP / Breitkopf & Härtel első kiadás)',
+    yearLabel: '1859',
+    summary:
+      'A Trisztán és Izolda teljes zenekari partitúrája és Hans von Bülow klasszikus zongorakivonata a nyitó Trisztán-akkord, a kromatikus vágy-motívum és a Liebestod elemzéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Tristan_und_Isolde,_WWV_90_(Wagner,_Richard)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'wagner',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedConceptIds: ['node-tristan-chord-chromaticism'],
+  },
+  {
+    id: 'imslp-strauss-zarathustra',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Richard Strauss: Imígyen szóla Zarathustra, op. 30 (zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Jos. Aibl első kiadás)',
+    yearLabel: '1896',
+    summary:
+      'Az 1896-os szimfonikus költemény teljes közkincs zenekari partitúrája a C-G-C nyitó orgona-trombita fanfár, a tudomány-fúga és a C-dúr / H-dúr bitonális befejezés követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Also_sprach_Zarathustra,_Op.30_(Strauss,_Richard)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-zarathustra'],
+    relatedConceptIds: ['node-tone-poem-bitonality-zarathustra'],
+  },
+  {
+    id: 'imslp-rachmaninoff-op3-2',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Szergej Rahmanyinov: Morceaux de fantaisie, op. 3 (cisz-moll prelűd)',
+    subtitle: 'Petrucci Music Library (IMSLP / Gutheil 1893 első kiadás)',
+    yearLabel: '1892',
+    summary:
+      'A cisz-moll prelűd (op. 3 Nr. 2) közkincs első és kritikai zongorakiadásai a harang-ostinato és a négysoros, sfffz visszatérés pontos kottaképének követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Morceaux_de_fantaisie,_Op.3_(Rachmaninoff,_Sergei)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
 ];
 
@@ -5009,6 +5621,188 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedComposerId: 'adam',
     relatedWorkIds: ['adam-o-holy-night'],
     relatedConceptIds: ['node-carol-ostinato-shchedryk'],
+  },
+  // Wave 31: +6 curated Hungarian verified MEK OSZK sources
+  {
+    id: 'mek-ravel-bolero',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Táncművészet és hangszerelés',
+    title: 'Ravel Bolérója, a budapesti Operaház balettje és a 20. századi magyar zenekari színérzék',
+    subtitle: 'Magyar Színházművészeti Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar színház- és zenetörténeti források a 20. századi budapesti táncművészetről, a Magyar Állami Operaház modern balettrepertoárjáról és Bartók párizsi-impresszionista kapcsolódásairól.',
+    laymanSummary:
+      'Megmutatja, hogyan találkozott Ravel párizsi balettvilága és hangszerelő művészete a magyar Operaház színpadával és Bartók zenekari gondolkodásával.',
+    externalLinks: [
+      {
+        label: 'Táncművészet (Magyarország a XX. században, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók Béla (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'ravel',
+    relatedWorkIds: ['ravel-bolero'],
+    relatedConceptIds: ['node-bolero-ostinato-crescendo'],
+  },
+  {
+    id: 'mek-prokofiev-romeo-juliet',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Budapesti baletthagyomány',
+    title: 'Prokofjev Rómeó és Júliája a magyar balettművészet és az Operaház történetében',
+    subtitle: 'Magyar Színházművészeti Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Hitelesített magyar színház- és zenetörténeti források a Magyar Állami Operaház 20. századi balettműhelyéről, Seregi László korszakáról és a hazai zenekari Prokofjev-előadásokról.',
+    laymanSummary:
+      'Háttérforrások arról, miért vált Prokofjev Rómeó és Júliája a budapesti Operaház egyik legnagyobb hatású balett-előadásává.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Táncművészet (Magyarország a XX. században, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/544.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'prokofiev',
+    relatedWorkIds: ['prokofiev-romeo-juliet'],
+    relatedConceptIds: ['node-prokofiev-ballet-leitmotif'],
+  },
+  {
+    id: 'mek-wagner-tristan',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Wagner és Liszt',
+    title: 'Richard Wagner, Liszt Ferenc és a budapesti Trisztán és Izolda hagyomány',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar források Liszt Ferenc és Richard Wagner szoros művészi-családi kapcsolatáról, Wagner 1863-as és 1875-ös pesti hangversenyeiről, valamint a budapesti Operaház Wagner-előadásairól.',
+    laymanSummary:
+      'Kiderül belőle, milyen mély szálak fűzték Wagnert Liszt Ferenchez és Budapesthez a Trisztán és Izolda születésétől a magyar operaszínpadig.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (SZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'wagner',
+    relatedWorkIds: ['wagner-tristan'],
+    relatedConceptIds: ['node-tristan-chord-chromaticism'],
+  },
+  {
+    id: 'mek-strauss-zarathustra',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Bartók és a szimfonikus költemény',
+    title: 'Richard Strauss Zarathustrája, Liszt műfajteremtése és Bartók 1902-es budapesti fordulópontja',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Hitelesített magyar lexikonforrások arról, hogyan indította el Bartók Béla alkotói megújulását Richard Strauss Imígyen szóla Zarathustra 1902-es budapesti bemutatója, Liszt szimfonikus költeményeinek örökségén.',
+    laymanSummary:
+      'Elolvashatod a magyar lexikonokban, miként adott a fiatal Bartóknak villámcsapásszerű zenei élményt Strauss Zarathustrája 1902-ben Budapesten.',
+    externalLinks: [
+      {
+        label: 'Bartók Béla (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/01171.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-zarathustra'],
+    relatedConceptIds: ['node-tone-poem-bitonality-zarathustra'],
+  },
+  {
+    id: 'mek-zimmer-interstellar',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Modern hangverseny- és filmkultúra',
+    title: 'A szimfonikus filmzene, az orgonahangzás és a modern magyar hangversenyélet',
+    subtitle: 'Magyarország a XX. században és Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti összefoglalók a 20. század második felének hazai szimfonikus, elektroakusztikus és filmzenei kultúrájáról, amelyben Hans Zimmer budapesti arénakoncertjei is visszhangra találtak.',
+    laymanSummary:
+      'Kontextusba helyezi, hogyan nőtt össze a klasszikus nagyzenekar és az orgona világa a mai filmzenei hangversenyekkel Magyarországon is.',
+    externalLinks: [
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'hans-zimmer',
+    relatedWorkIds: ['zimmer-interstellar'],
+    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+  },
+  {
+    id: 'mek-rachmaninoff-op3-2',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Zongoraiskola és hangversenyélet',
+    title: 'Rahmanyinov cisz-moll prelűdje és a budapesti romantikus zongorahagyomány',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar források a Liszt Ferenc alapította budapesti zongoraiskoláról és a 20. századi magyar hangversenyéletről, amelyben Rahmanyinov művei és lemezei alapvető repertoárdarabbá váltak.',
+    laymanSummary:
+      'Bemutatja a hidat Liszt zongoraiskolája és az orosz romantikus zongorairodalom, köztük Rahmanyinov világhírű cisz-moll prelűdje között.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Hangversenyélet és zenei intézmények (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
 ];
 
@@ -5893,6 +6687,104 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Chorale cantata',
       url: 'https://en.wikipedia.org/wiki/Chorale_cantata',
+      kind: 'wikipedia-en',
+    },
+  ],
+  // Wave 31: 6 new concepts
+  'node-bolero-ostinato-crescendo': [
+    {
+      label: 'Magyar Wikipédia · Ostinato',
+      url: 'https://hu.wikipedia.org/wiki/Ostinato',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Boléro (Ravel)',
+      url: 'https://hu.wikipedia.org/wiki/Bol%C3%A9ro_(Ravel)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Boléro',
+      url: 'https://en.wikipedia.org/wiki/Bol%C3%A9ro',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-prokofiev-ballet-leitmotif': [
+    {
+      label: 'Magyar Wikipédia · Vezérmotívum',
+      url: 'https://hu.wikipedia.org/wiki/Vez%C3%A9rmot%C3%ADvum',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Leitmotif',
+      url: 'https://en.wikipedia.org/wiki/Leitmotif',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Romeo and Juliet (Prokofiev)',
+      url: 'https://en.wikipedia.org/wiki/Romeo_and_Juliet_(Prokofiev)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-tristan-chord-chromaticism': [
+    {
+      label: 'Magyar Wikipédia · Trisztán és Izolda (opera)',
+      url: 'https://hu.wikipedia.org/wiki/Triszt%C3%A1n_%C3%A9s_Izolda_(opera)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Tristan chord',
+      url: 'https://en.wikipedia.org/wiki/Tristan_chord',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-tone-poem-bitonality-zarathustra': [
+    {
+      label: 'Magyar Wikipédia · Szimfonikus költemény',
+      url: 'https://hu.wikipedia.org/wiki/Szimfonikus_k%C3%B6ltem%C3%A9ny',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Symphonic poem',
+      url: 'https://en.wikipedia.org/wiki/Symphonic_poem',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Polytonality',
+      url: 'https://en.wikipedia.org/wiki/Polytonality',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-film-organ-minimalism-zimmer': [
+    {
+      label: 'Magyar Wikipédia · Filmzene',
+      url: 'https://hu.wikipedia.org/wiki/Filmzene',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Film score',
+      url: 'https://en.wikipedia.org/wiki/Film_score',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Pipe organ',
+      url: 'https://en.wikipedia.org/wiki/Pipe_organ',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-russian-bell-prelude-rachmaninoff': [
+    {
+      label: 'Magyar Wikipédia · Prelúdium (zene)',
+      url: 'https://hu.wikipedia.org/wiki/Prel%C3%BAdium_(zene)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Prelude (music)',
+      url: 'https://en.wikipedia.org/wiki/Prelude_(music)',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Prelude in C-sharp minor (Rachmaninoff)',
+      url: 'https://en.wikipedia.org/wiki/Prelude_in_C-sharp_minor_(Rachmaninoff)',
       kind: 'wikipedia-en',
     },
   ],
