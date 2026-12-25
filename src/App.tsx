@@ -1,10 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CloudSyncAdapter } from './cloud/cloudService';
 import { CatalogView } from './components/catalog/CatalogView';
-import { KnowledgeGraphView } from './components/knowledge/KnowledgeGraphView';
-import { SoundLabView } from './components/lab/SoundLabView';
 import { AppShell } from './components/layout/AppShell';
-import { LibraryView } from './components/library/LibraryView';
 import { PlayerView } from './components/player/PlayerView';
 import { SALON_WORKS, getWorkById } from './data/salonCatalog';
 import type { PlayerControllerFactory } from './services/youtubePlayerAdapter';
@@ -13,6 +10,38 @@ import './styles/salon.css';
 import './styles/player.css';
 import './styles/knowledge.css';
 import './styles/lab.css';
+import './styles/v35-favorites-and-perf.css';
+
+const KnowledgeGraphView = lazy(() =>
+  import('./components/knowledge/KnowledgeGraphView').then((module) => ({
+    default: module.KnowledgeGraphView,
+  })),
+);
+
+const LibraryView = lazy(() =>
+  import('./components/library/LibraryView').then((module) => ({
+    default: module.LibraryView,
+  })),
+);
+
+const SoundLabView = lazy(() =>
+  import('./components/lab/SoundLabView').then((module) => ({
+    default: module.SoundLabView,
+  })),
+);
+
+function ViewLoadingFallback({ label }: { readonly label: string }) {
+  return (
+    <div
+      data-testid="view-loading-fallback"
+      className="salon-view-loading"
+      role="status"
+      aria-live="polite"
+    >
+      <span>{label}</span>
+    </div>
+  );
+}
 
 export interface AppProps {
   readonly playerControllerFactory?: PlayerControllerFactory;
@@ -106,11 +135,31 @@ function SalonWorkspace({ playerControllerFactory }: SalonWorkspaceProps) {
         />
       )}
 
-      {activeView === 'knowledge-graph' && <KnowledgeGraphView />}
+      {activeView === 'knowledge-graph' && (
+        <Suspense
+          fallback={
+            <ViewLoadingFallback label="Portrék és Fogalmak betöltése..." />
+          }
+        >
+          <KnowledgeGraphView />
+        </Suspense>
+      )}
 
-      {activeView === 'library' && <LibraryView />}
+      {activeView === 'library' && (
+        <Suspense
+          fallback={<ViewLoadingFallback label="Könyvtár betöltése..." />}
+        >
+          <LibraryView />
+        </Suspense>
+      )}
 
-      {activeView === 'lab' && <SoundLabView />}
+      {activeView === 'lab' && (
+        <Suspense
+          fallback={<ViewLoadingFallback label="Hanglabor betöltése..." />}
+        >
+          <SoundLabView />
+        </Suspense>
+      )}
     </AppShell>
   );
 }

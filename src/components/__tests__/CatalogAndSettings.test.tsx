@@ -66,9 +66,9 @@ describe('WP2: AppShell, TopSalonBar, SettingsDrawer és CatalogView', () => {
 
     // Navigate to KnowledgeGraphView
     await user.click(navGraph);
-    expect(screen.getByTestId('knowledge-graph-view')).toHaveTextContent(
-      'VII. (A-dúr) szimfónia, op. 92',
-    );
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toHaveTextContent('VII. (A-dúr) szimfónia, op. 92');
     expect(navGraph).toHaveAttribute('aria-current', 'page');
 
     // Return to CatalogView

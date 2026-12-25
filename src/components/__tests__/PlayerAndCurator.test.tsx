@@ -1174,7 +1174,9 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     );
     await user.click(citationButtons[0]!);
 
-    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('pillar-tab-literature')).toHaveAttribute(
       'aria-selected',
       'true',

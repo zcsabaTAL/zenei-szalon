@@ -96,7 +96,7 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
       expect(navLab).toHaveTextContent('5. Hanglabor');
       await user.click(navLab);
 
-      expect(screen.getByTestId('sound-lab-view')).toBeInTheDocument();
+      expect(await screen.findByTestId('sound-lab-view')).toBeInTheDocument();
       expect(navLab).toHaveAttribute('aria-current', 'page');
 
       const hud = screen.getByTestId('lab-hud');
@@ -431,7 +431,7 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
     await user.click(screen.getByTestId('nav-lab'));
 
     // Verify all 15 myth cards render and flip cleanly (including Wave 30 & Wave 32)
-    const mythSection = screen.getByTestId('lab-myth-cards');
+    const mythSection = await screen.findByTestId('lab-myth-cards');
     const allMythButtons = mythSection.querySelectorAll(
       '[data-testid^="myth-card-"]',
     );
@@ -556,7 +556,7 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
 
       // 1. Haydn II. Andante (haydn-sym94-fischer, seekSec: 540 -> 09:00)
       await user.click(screen.getByTestId('nav-lab'));
-      await user.click(screen.getByTestId('lab-bridge-haydn'));
+      await user.click(await screen.findByTestId('lab-bridge-haydn'));
       expect(screen.getByTestId('player-view')).toHaveTextContent(
         'Üstdob-szimfónia',
       );
@@ -651,7 +651,7 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
     expect(miniDock).toHaveTextContent('Most szól');
 
     // Trigger Web Audio sound in Sound Lab -> background YT player pauses cleanly
-    await user.click(screen.getByTestId('bach-layers-play-btn'));
+    await user.click(await screen.findByTestId('bach-layers-play-btn'));
     await vi.waitFor(() => {
       expect(miniDock).toHaveTextContent('Szüneteltetve');
     });
@@ -670,7 +670,7 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
       await user.click(screen.getByTestId('nav-lab'));
 
       // Gothic Cathedral SVG initial layer states (bass + counter active; harmony + fugue inactive)
-      expect(screen.getByTestId('bach-cathedral-svg')).toBeInTheDocument();
+      expect(await screen.findByTestId('bach-cathedral-svg')).toBeInTheDocument();
       expect(screen.getByTestId('bach-arch-bass')).toHaveAttribute(
         'data-layer-active',
         'true',
@@ -826,7 +826,7 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
       await user.click(screen.getByTestId('nav-lab'));
 
       // 1. One-click preset: Éjszaka csillagai -> palindrome + night + celesta
-      await user.click(screen.getByTestId('bartok-preset-night'));
+      await user.click(await screen.findByTestId('bartok-preset-night'));
       expect(screen.getByTestId('bartok-mode-palindrome')).toHaveAttribute(
         'aria-pressed',
         'true',

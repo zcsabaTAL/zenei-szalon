@@ -88,7 +88,9 @@ describe('Wave 34 (v34): Kurátori főoldal és Hallgatóterem gyorsvezérlés',
     )!;
     await user.click(macabreCard);
 
-    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('lineage-thread-detail')).toHaveTextContent(
       'Haláltánc',
     );

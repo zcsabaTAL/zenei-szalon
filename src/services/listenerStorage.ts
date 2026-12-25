@@ -729,6 +729,34 @@ export function toggleFavoriteRecording(
   });
 }
 
+/**
+ * Sets or unsets a single exclusive favorite (default) recording for a given work.
+ * Selecting another recording of the same work replaces the previous favorite for that work;
+ * selecting the already-favorite recording clears it back to the curator's default.
+ */
+export function toggleExclusiveFavoriteRecording(
+  state: ListenerState,
+  recordingId: string,
+  workRecordingIds: readonly string[],
+): ListenerState {
+  const trimmed = recordingId.trim();
+  if (!trimmed || !workRecordingIds.includes(trimmed)) {
+    return state;
+  }
+
+  const workRecSet = new Set(workRecordingIds);
+  return updateActiveProfile(state, (profile) => {
+    const alreadyFavorite = profile.favoriteRecordingIds.includes(trimmed);
+    const withoutThisWork = profile.favoriteRecordingIds.filter(
+      (id) => !workRecSet.has(id),
+    );
+    const favoriteRecordingIds = alreadyFavorite
+      ? withoutThisWork
+      : [...withoutThisWork, trimmed];
+    return { ...profile, favoriteRecordingIds };
+  });
+}
+
 export function toggleListenedWork(
   state: ListenerState,
   workId: string,

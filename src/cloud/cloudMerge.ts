@@ -17,6 +17,8 @@ const MAX_PHOTO_URL_LENGTH = 512;
 const MAX_ID_LENGTH = 80;
 const MAX_LISTENED_WORKS = 100;
 const MAX_LISTENED_RECORDINGS = 200;
+const MAX_FAVORITE_WORKS = 100;
+const MAX_FAVORITE_RECORDINGS = 200;
 const MAX_PLAYBACK_POSITIONS = 100;
 const MAX_LAB_EXPERIMENTS = 50;
 const MAX_ISO_LENGTH = 40;
@@ -46,6 +48,8 @@ export interface CloudUserProfileDoc {
   readonly showLaymanLayer: boolean;
   readonly listenedWorkIds: readonly string[];
   readonly listenedRecordingIds: readonly string[];
+  readonly favoriteWorkIds?: readonly string[];
+  readonly favoriteRecordingIds?: readonly string[];
   readonly playbackPositions: Readonly<Record<string, PlaybackPositionRecord>>;
   readonly labCompletedExperiments: readonly LabExperimentId[];
   readonly updatedAt: string;
@@ -325,6 +329,11 @@ export function parseCloudUserProfileDoc(
       raw.listenedRecordingIds,
       MAX_LISTENED_RECORDINGS,
     ),
+    favoriteWorkIds: sanitizeIdList(raw.favoriteWorkIds, MAX_FAVORITE_WORKS),
+    favoriteRecordingIds: sanitizeIdList(
+      raw.favoriteRecordingIds,
+      MAX_FAVORITE_RECORDINGS,
+    ),
     playbackPositions: sanitizePlaybackPositions(raw.playbackPositions),
     labCompletedExperiments: sanitizeLabExperiments(raw.labCompletedExperiments),
     updatedAt: normalizeIsoTimestamp(raw.updatedAt),
@@ -361,6 +370,14 @@ export function buildCloudUserProfileDoc(
       targetProfile.listenedRecordingIds,
       MAX_LISTENED_RECORDINGS,
     ),
+    favoriteWorkIds: sanitizeIdList(
+      targetProfile.favoriteWorkIds,
+      MAX_FAVORITE_WORKS,
+    ),
+    favoriteRecordingIds: sanitizeIdList(
+      targetProfile.favoriteRecordingIds,
+      MAX_FAVORITE_RECORDINGS,
+    ),
     playbackPositions: sanitizePlaybackPositions(targetProfile.playbackPositions),
     labCompletedExperiments: sanitizeLabExperiments(labCompleted),
     updatedAt: normalizeIsoTimestamp(updatedAtIso),
@@ -394,6 +411,17 @@ export function mergeLocalAndCloudSalonData(
   const mergedRecordingIds = sanitizeIdList(
     [...activeProfile.listenedRecordingIds, ...cloudDoc.listenedRecordingIds],
     MAX_LISTENED_RECORDINGS,
+  );
+  const mergedFavoriteWorkIds = sanitizeIdList(
+    [...activeProfile.favoriteWorkIds, ...(cloudDoc.favoriteWorkIds ?? [])],
+    MAX_FAVORITE_WORKS,
+  );
+  const mergedFavoriteRecordingIds = sanitizeIdList(
+    [
+      ...(cloudDoc.favoriteRecordingIds ?? []),
+      ...activeProfile.favoriteRecordingIds,
+    ],
+    MAX_FAVORITE_RECORDINGS,
   );
   const mergedLabCompleted = sanitizeLabExperiments([
     ...sanitizedLocalLab,
@@ -433,6 +461,8 @@ export function mergeLocalAndCloudSalonData(
           ...profile,
           listenedWorkIds: mergedWorkIds,
           listenedRecordingIds: mergedRecordingIds,
+          favoriteWorkIds: mergedFavoriteWorkIds,
+          favoriteRecordingIds: mergedFavoriteRecordingIds,
           playbackPositions: { ...mergedPositions },
         }
       : profile,

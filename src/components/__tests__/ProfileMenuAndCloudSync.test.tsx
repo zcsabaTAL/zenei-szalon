@@ -86,7 +86,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
     labAudioEngine.stopAll();
   });
 
-  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v34 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
+  it('vendég módban mutatja a Súgó gombot, a Profil menüt, a Közérthető magyarázat kapcsolót és a v35 verziót a panelben jeleníti meg (nem a fejlécben), és Escape / külső kattintásra bezárja a panelt', async () => {
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -124,7 +124,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
         within(panel).getByTestId('settings-toggle-btn'),
       ).toBeInTheDocument();
       expect(within(panel).getByTestId('app-version-badge')).toHaveTextContent(
-        'Zenei Szalon · v34',
+        'Zenei Szalon · v35',
       );
 
       // Wave 26: Tippek és útmutatók toggle inside ProfileMenu & Súgó moved cleanly into Profile menu and footer (not cluttering TopSalonBar)
@@ -227,11 +227,13 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       expect(mockCloud.loadUserProfile).toHaveBeenCalledWith('uid-csalad-1');
       expect(mockCloud.saveUserProfile).toHaveBeenCalledTimes(1);
 
-      // Verify cloud doc has exact 10 keys, zero email, and lossless union of local + cloud
+      // Verify cloud doc has exact 12 keys (10 core + 2 optional favorite arrays), zero email, and lossless union of local + cloud
       const savedAfterMerge = mockCloud.getStoredDoc();
       expect(savedAfterMerge).not.toBeNull();
       expect(Object.keys(savedAfterMerge!).sort()).toEqual([
         'displayName',
+        'favoriteRecordingIds',
+        'favoriteWorkIds',
         'labCompletedExperiments',
         'listenedRecordingIds',
         'listenedWorkIds',
@@ -273,7 +275,7 @@ describe('Wave 8B: Top-right ProfileMenu, Google Sign-In és Firestore /users/{u
       // Switch to 5. Hanglabor: merged 2 / 22 progress is immediately visible
       await user.keyboard('{Escape}');
       await user.click(screen.getByTestId('nav-lab'));
-      expect(screen.getByTestId('lab-progress-count')).toHaveTextContent(
+      expect(await screen.findByTestId('lab-progress-count')).toHaveTextContent(
         'Felfedezve: 2 / 22 kísérlet',
       );
 

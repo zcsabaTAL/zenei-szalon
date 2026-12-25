@@ -45,7 +45,9 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(
       screen.queryByTestId('global-search-results'),
     ).not.toBeInTheDocument();
-    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('pillar-tab-concepts')).toHaveAttribute(
       'aria-selected',
       'true',
@@ -94,7 +96,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(merrickMatch).toBeDefined();
     await user.click(merrickMatch!);
 
-    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(await screen.findByTestId('library-view')).toBeInTheDocument();
     expect(screen.getByTestId('nav-library')).toHaveAttribute(
       'aria-current',
       'page',
@@ -120,19 +122,23 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-library'));
-    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(await screen.findByTestId('library-view')).toBeInTheDocument();
     expect(screen.getByTestId('library-source-notice')).toHaveTextContent(
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // All 406 items initially (64 journals + 32 monographs + 198 Wikipedia + 39 IMSLP + 50 MEK OSZK + 11 videos + 12 open-access portals)
-    expect(screen.getAllByTestId('library-card')).toHaveLength(406);
+    // Wave 35: 24-card incremental initial render out of 406 total sources
+    expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
       '406 / 406 forrás',
     );
+    await user.click(screen.getByTestId('library-show-all-btn'));
+    expect(screen.getAllByTestId('library-card')).toHaveLength(406);
 
     // Shelf: Szakfolyóirat-cikkek (64) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / Pressto / DOI / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
+    expect(screen.getAllByTestId('library-card')).toHaveLength(24);
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const journalCards = screen.getAllByTestId('library-card');
     expect(journalCards).toHaveLength(64);
 
@@ -233,6 +239,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // Shelf: Monográfiák (32, including 3 Open Music Theory open textbook chapters)
     await user.click(screen.getByTestId('library-shelf-filter-monographs'));
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const monographCards = screen.getAllByTestId('library-card');
     expect(monographCards).toHaveLength(32);
     const omtSonataCard = monographCards.find(
@@ -261,6 +268,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // Shelf: Wikipédia EN/HU (198)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const wikiCards = screen.getAllByTestId('library-card');
     expect(wikiCards).toHaveLength(198);
 
@@ -299,6 +307,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // Shelf: MEK OSZK (50 curated Hungarian verified sources)
     await user.click(screen.getByTestId('library-shelf-filter-mek'));
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const mekCards = screen.getAllByTestId('library-card');
     expect(mekCards).toHaveLength(50);
     const nadasdyMekCard = mekCards.find(
@@ -370,6 +379,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // Shelf: IMSLP Partitúrák (39; EU copyright guard: ZERO IMSLP for Hans Zimmer and Carl Orff!)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const scoreCards = screen.getAllByTestId('library-card');
     expect(scoreCards).toHaveLength(39);
     expect(
@@ -438,7 +448,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // 1. Open Library and filter by "Mahler"
     await user.click(screen.getByTestId('nav-library'));
-    const libSearch = screen.getByTestId('library-search-input');
+    const libSearch = await screen.findByTestId('library-search-input');
     await user.type(libSearch, 'Mahler');
     expect(libSearch).toHaveValue('Mahler');
     expect(
@@ -667,6 +677,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // 4. Switch to "monographs" shelf: Open Music Theory card renders textbook SVG medallion
     await user.click(screen.getByTestId('library-shelf-filter-monographs'));
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const omtCard = screen
       .getAllByTestId('library-card')
       .find((c) => c.getAttribute('data-library-id') === 'omt-sonata-theory')!;
@@ -679,6 +690,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
 
     // 5. Switch to "wikipedia" shelf: banner displays composer portraits and biography cards render ./portraits/
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
+    await user.click(screen.getByTestId('library-show-all-btn'));
     const wikiBanner = screen.getByTestId('library-visual-banner');
     expect(wikiBanner).toHaveAttribute('data-shelf', 'wikipedia');
     const wikiMiniatures = within(wikiBanner).getAllByTestId(

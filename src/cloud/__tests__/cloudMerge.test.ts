@@ -27,13 +27,15 @@ const EXPECTED_FIRESTORE_KEYS = [
   'showLaymanLayer',
   'listenedWorkIds',
   'listenedRecordingIds',
+  'favoriteWorkIds',
+  'favoriteRecordingIds',
   'playbackPositions',
   'labCompletedExperiments',
   'updatedAt',
 ].sort();
 
 describe('Wave 8B: cloudMerge (Firestore /users/{uid} szerződés és veszteségmentes összefésülés)', () => {
-  it('pontosan a 10 Firestore-mezőt építi fel, email mező nélkül, -0 -> 0 normalizálással', () => {
+  it('pontosan a 12 Firestore-mezőt építi fel, email mező nélkül, -0 -> 0 normalizálással', () => {
     let local = createDefaultListenerState();
     local = setTheme(local, 'dark-salon');
     local = setShowLaymanLayer(local, true);

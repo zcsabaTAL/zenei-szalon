@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Landmark,
   Play,
+  Star,
   X,
 } from 'lucide-react';
 import { getHungarianConnectionForWork } from '../../data/hungarianConnections';
@@ -42,6 +43,8 @@ export function WorkDetailModal({ work, onClose }: WorkDetailModalProps) {
     state,
     isWorkListened,
     toggleWorkListened,
+    isWorkFavorite,
+    toggleWorkFavorite,
     openWorkInPlayer,
   } = useSalonState();
 
@@ -121,6 +124,7 @@ export function WorkDetailModal({ work, onClose }: WorkDetailModalProps) {
 
   const composer = getComposerById(work.composerId);
   const listened = isWorkListened(work.id);
+  const favorite = isWorkFavorite(work.id);
   const media = getWorkVisualMedia(work.id);
   const showCover = Boolean(media && !coverFailed);
   const hungarianConnection = getHungarianConnectionForWork(work.id);
@@ -362,6 +366,22 @@ export function WorkDetailModal({ work, onClose }: WorkDetailModalProps) {
           >
             <Play size={18} aria-hidden="true" />
             <span>Hallgatás és elemzés indítása</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="work-detail-favorite-toggle"
+            className="salon-btn work-detail-modal__favorite-btn"
+            aria-pressed={favorite}
+            data-active={String(favorite)}
+            onClick={() => toggleWorkFavorite(work.id)}
+          >
+            <Star
+              size={18}
+              aria-hidden="true"
+              className={favorite ? 'favorite-star-icon--filled' : undefined}
+            />
+            <span>{favorite ? 'Kedvencek között' : 'Kedvencnek jelölés'}</span>
           </button>
 
           <button

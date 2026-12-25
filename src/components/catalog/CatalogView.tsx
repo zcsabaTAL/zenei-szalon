@@ -10,6 +10,7 @@ import {
   Play,
   RotateCcw,
   SlidersHorizontal,
+  Star,
   X,
 } from 'lucide-react';
 import {
@@ -72,6 +73,7 @@ export function CatalogView() {
   const [filters, setFilters] = useState<CatalogFilterValues>(
     DEFAULT_CATALOG_FILTERS,
   );
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [sortBy, setSortBy] = useState<CatalogSortOrder>('chronological');
   const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false);
   const [isGuideDismissed, setIsGuideDismissed] =
@@ -133,8 +135,15 @@ export function CatalogView() {
     writeGuideDismissed(false);
   }, []);
 
+  const favoriteWorkCount = useMemo(() => {
+    const validIds = new Set(SALON_WORKS.map((work) => work.id));
+    return activeProfile.favoriteWorkIds.filter((id) => validIds.has(id))
+      .length;
+  }, [activeProfile.favoriteWorkIds]);
+
   const activeFilterCount = useMemo(() => {
     let count = 0;
+    if (favoritesOnly) count += 1;
     if (filters.query.trim().length > 0) count += 1;
     if (filters.composerId !== 'all') count += 1;
     if (filters.era !== 'all') count += 1;
@@ -143,7 +152,7 @@ export function CatalogView() {
     if (filters.performerId !== 'all') count += 1;
     if (filters.listenedStatus !== 'all') count += 1;
     return count;
-  }, [filters]);
+  }, [filters, favoritesOnly]);
 
   const hasActiveFilters = activeFilterCount > 0;
 
@@ -160,15 +169,24 @@ export function CatalogView() {
           performerId: filters.performerId,
           listenedStatus: filters.listenedStatus,
           listenedWorkIds: activeProfile.listenedWorkIds,
+          favoritesOnly,
+          favoriteWorkIds: activeProfile.favoriteWorkIds,
           sortBy,
         },
         COMPOSERS,
       ),
-    [filters, activeProfile.listenedWorkIds, sortBy],
+    [
+      filters,
+      activeProfile.listenedWorkIds,
+      favoritesOnly,
+      activeProfile.favoriteWorkIds,
+      sortBy,
+    ],
   );
 
   const handleResetFilters = useCallback(() => {
     setFilters(DEFAULT_CATALOG_FILTERS);
+    setFavoritesOnly(false);
     setSortBy('chronological');
   }, []);
 
@@ -515,17 +533,37 @@ export function CatalogView() {
             data-testid="era-quick-filter"
             className="era-quick-filter"
             role="group"
-            aria-label="Gyors szűrés korszak szerint"
+            aria-label="Gyors szűrés kedvencek és korszak szerint"
           >
+            <button
+              type="button"
+              data-testid="favorites-quick-filter-btn"
+              className="era-quick-filter__btn era-quick-filter__btn--favorites"
+              aria-pressed={favoritesOnly}
+              data-active={String(favoritesOnly)}
+              onClick={() => setFavoritesOnly((prev) => !prev)}
+            >
+              <Star
+                size={15}
+                aria-hidden="true"
+                className={`era-quick-filter__star${favoritesOnly ? ' favorite-star-icon--filled' : ''}`}
+              />
+              <span>Kedvencek</span>
+              <span className="era-quick-filter__count tabular-nums">
+                ({favoriteWorkCount})
+              </span>
+            </button>
+
             <button
               type="button"
               data-testid="era-quick-filter-all"
               className="era-quick-filter__btn"
-              aria-pressed={filters.era === 'all'}
-              data-active={String(filters.era === 'all')}
-              onClick={() =>
-                setFilters((current) => ({ ...current, era: 'all' }))
-              }
+              aria-pressed={!favoritesOnly && filters.era === 'all'}
+              data-active={String(!favoritesOnly && filters.era === 'all')}
+              onClick={() => {
+                setFavoritesOnly(false);
+                setFilters((current) => ({ ...current, era: 'all' }));
+              }}
             >
               <span>Összes korszak</span>
               <span className="era-quick-filter__count tabular-nums">
@@ -621,11 +659,14 @@ export function CatalogView() {
           aria-label="Nincs találat"
         >
           <h3 className="catalog-empty-state__title">
-            Nincs a szűrési feltételeknek megfelelő zenemű
+            {favoritesOnly && favoriteWorkCount === 0
+              ? 'Még nincs kedvencnek jelölt műved'
+              : 'Nincs a szűrési feltételeknek megfelelő zenemű'}
           </h3>
           <p className="catalog-empty-state__desc">
-            Próbálj tágabb keresőszót választani, vagy állítsd vissza a
-            kombinált szűrőket az alapértelmezett nézethez.
+            {favoritesOnly && favoriteWorkCount === 0
+              ? 'Kattints bármely mű csillag ikonjára, hogy összeállítsd a saját családi kedvenclistádat.'
+              : 'Próbálj tágabb keresőszót választani, vagy állítsd vissza a kombinált szűrőket az alapértelmezett nézethez.'}
           </p>
           <button
             type="button"
@@ -633,7 +674,11 @@ export function CatalogView() {
             onClick={handleResetFilters}
           >
             <RotateCcw size={18} aria-hidden="true" />
-            <span>Szűrők visszaállítása</span>
+            <span>
+              {favoritesOnly && favoriteWorkCount === 0
+                ? 'Összes mű megjelenítése'
+                : 'Szűrők visszaállítása'}
+            </span>
           </button>
         </div>
       ) : (

@@ -107,6 +107,7 @@ const SHELF_FILTERS: readonly ShelfFilterDef[] = [
 ];
 
 const NODE_BY_ID = new Map(KNOWLEDGE_NODES.map((node) => [node.id, node]));
+export const LIBRARY_PAGE_SIZE = 24;
 
 type ResolvedLibraryCardVisual =
   | {
@@ -264,6 +265,7 @@ export function LibraryView() {
     Readonly<Record<string, boolean>>
   >({});
   const [isSearchExpanded, setIsSearchExpanded] = useState(true);
+  const [visibleCount, setVisibleCount] = useState<number>(LIBRARY_PAGE_SIZE);
   const previousFocusIdRef = useRef<string | null>(libraryFocusId);
   const selectedWork = getWorkById(selectedWorkId) ?? SALON_WORKS[0];
 
@@ -322,6 +324,28 @@ export function LibraryView() {
       return tokens.every((token) => haystack.includes(token));
     });
   }, [libraryShelf, libraryQuery]);
+
+  useEffect(() => {
+    setVisibleCount(LIBRARY_PAGE_SIZE);
+  }, [libraryShelf, libraryQuery]);
+
+  const focusedItemIndex = useMemo(
+    () =>
+      libraryFocusId
+        ? filteredItems.findIndex((item) => item.id === libraryFocusId)
+        : -1,
+    [filteredItems, libraryFocusId],
+  );
+
+  const effectiveVisibleCount =
+    focusedItemIndex >= visibleCount ? focusedItemIndex + 1 : visibleCount;
+
+  const visibleItems = useMemo(
+    () => filteredItems.slice(0, effectiveVisibleCount),
+    [filteredItems, effectiveVisibleCount],
+  );
+
+  const remainingCount = Math.max(0, filteredItems.length - visibleItems.length);
 
   useEffect(() => {
     if (
@@ -558,7 +582,7 @@ export function LibraryView() {
           role="region"
           aria-label="Könyvtári források listája"
         >
-          {filteredItems.map((item) => {
+          {visibleItems.map((item) => {
             const isFocused = item.id === libraryFocusId;
             const isVideoEmbedActive =
               item.shelf === 'videos' &&
@@ -894,6 +918,42 @@ export function LibraryView() {
               </article>
             );
           })}
+        </div>
+      )}
+
+      {remainingCount > 0 && (
+        <div
+          data-testid="library-pagination-bar"
+          className="library-pagination"
+          role="region"
+          aria-label="További könyvtári források betöltése"
+        >
+          <p className="library-pagination__status tabular-nums">
+            Megjelenítve: {visibleItems.length} / {filteredItems.length} forrás
+          </p>
+          <div className="library-pagination__actions">
+            <button
+              type="button"
+              data-testid="library-load-more-btn"
+              className="salon-btn salon-btn--primary"
+              onClick={() =>
+                setVisibleCount((prev) =>
+                  Math.max(effectiveVisibleCount, prev) + LIBRARY_PAGE_SIZE,
+                )
+              }
+            >
+              További {Math.min(LIBRARY_PAGE_SIZE, remainingCount)} forrás
+              betöltése
+            </button>
+            <button
+              type="button"
+              data-testid="library-show-all-btn"
+              className="salon-btn"
+              onClick={() => setVisibleCount(filteredItems.length)}
+            >
+              Összes megjelenítése ({filteredItems.length})
+            </button>
+          </div>
         </div>
       )}
     </section>

@@ -14,6 +14,7 @@ import {
   Network,
   Pause,
   Play,
+  Star,
   X,
 } from 'lucide-react';
 import { getHungarianConnectionForWork } from '../../data/hungarianConnections';
@@ -237,6 +238,10 @@ export function PlayerView({
     clearRequestedPlayerTab,
     isWorkListened,
     toggleWorkListened,
+    isWorkFavorite,
+    toggleWorkFavorite,
+    getFavoriteRecordingIdForWork,
+    toggleDefaultRecordingForWork,
     isRecordingListened,
     toggleRecordingListened,
     previousViewLabel,
@@ -373,6 +378,8 @@ export function PlayerView({
       Boolean(profile),
     );
   const workListened = isWorkListened(work.id);
+  const workFavorite = isWorkFavorite(work.id);
+  const favoriteRecordingId = getFavoriteRecordingIdForWork(work.id);
   const externalSources = getWorkExternalSources(work.id);
   const relatedVideos = getRelatedVideosForWork(work.id);
   const visualMedia = getWorkVisualMedia(work.id);
@@ -460,6 +467,24 @@ export function PlayerView({
           </button>
 
           <div className="player-view__top-actions">
+            <button
+              type="button"
+              data-testid="player-work-favorite-toggle"
+              className="salon-btn player-view__favorite-btn"
+              aria-pressed={workFavorite}
+              data-active={String(workFavorite)}
+              onClick={() => toggleWorkFavorite(work.id)}
+            >
+              <Star
+                size={17}
+                aria-hidden="true"
+                className={
+                  workFavorite ? 'favorite-star-icon--filled' : undefined
+                }
+              />
+              <span>{workFavorite ? 'Kedvenc' : 'Kedvencekbe'}</span>
+            </button>
+
             <button
               type="button"
               data-testid="player-work-listened-toggle"
@@ -631,6 +656,7 @@ export function PlayerView({
               stageContainerRef={stageContainerRef}
               recording={activeRecording}
               recordings={resolvedRecordings}
+              favoriteRecordingId={favoriteRecordingId}
               structureSyncMessage={structureSyncMessage}
               momentShareUrl={playerShareUrl}
               workTitle={work.title}
@@ -640,6 +666,9 @@ export function PlayerView({
               onTogglePlay={togglePlay}
               onSeek={seekTo}
               onSwitchRecording={switchRecording}
+              onToggleFavoriteRecording={(recordingId) =>
+                toggleDefaultRecordingForWork(work.id, recordingId)
+              }
               onSwitchToManualSync={switchToManualSyncMode}
               onReturnToEmbedded={returnToEmbeddedMode}
               onSaveCustomVideo={saveCustomVideoUrl}
@@ -748,11 +777,15 @@ export function PlayerView({
                 work={work}
                 recordings={resolvedRecordings}
                 activeRecordingId={activeRecording.id}
+                favoriteRecordingId={favoriteRecordingId}
                 activeSectionId={sectionSync.activeSection?.id ?? null}
                 structureSyncMessage={structureSyncMessage}
                 showLaymanLayer={state.showLaymanLayer}
                 isRecordingListened={isRecordingListened}
                 onSwitchRecording={switchRecording}
+                onToggleFavoriteRecording={(recordingId) =>
+                  toggleDefaultRecordingForWork(work.id, recordingId)
+                }
                 onJumpToRecordingSection={switchRecordingToSection}
                 onToggleRecordingListened={(recordingId) =>
                   toggleRecordingListened(recordingId, work.id)

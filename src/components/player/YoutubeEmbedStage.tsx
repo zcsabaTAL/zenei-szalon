@@ -9,6 +9,7 @@ import {
   Play,
   RotateCcw,
   RotateCw,
+  Star,
   Timer,
 } from 'lucide-react';
 import { formatShortPerformerLabel } from '../../services/catalogDiscovery';
@@ -24,6 +25,7 @@ export interface YoutubeEmbedStageProps {
   readonly stageContainerRef: RefObject<HTMLDivElement | null>;
   readonly recording: ResolvedRecording;
   readonly recordings?: readonly ResolvedRecording[];
+  readonly favoriteRecordingId?: string | null;
   readonly structureSyncMessage?: string;
   readonly momentShareUrl?: string;
   readonly workTitle: string;
@@ -33,6 +35,7 @@ export interface YoutubeEmbedStageProps {
   readonly onTogglePlay: () => void;
   readonly onSeek: (targetSec: number) => void;
   readonly onSwitchRecording?: (recordingId: string) => void;
+  readonly onToggleFavoriteRecording?: (recordingId: string) => void;
   readonly onSwitchToManualSync: () => void;
   readonly onReturnToEmbedded: () => void;
   readonly onSaveCustomVideo: (urlOrId: string) => boolean;
@@ -43,6 +46,7 @@ export function YoutubeEmbedStage({
   stageContainerRef,
   recording,
   recordings,
+  favoriteRecordingId = null,
   structureSyncMessage,
   momentShareUrl,
   workTitle,
@@ -52,6 +56,7 @@ export function YoutubeEmbedStage({
   onTogglePlay,
   onSeek,
   onSwitchRecording,
+  onToggleFavoriteRecording,
   onSwitchToManualSync,
   onReturnToEmbedded,
   onSaveCustomVideo,
@@ -289,9 +294,37 @@ export function YoutubeEmbedStage({
               <ArrowLeftRight size={14} aria-hidden="true" />
               <span>Gyors előadóváltás (A/B)</span>
             </span>
-            <span className="player-quick-ab__hint">
-              1 kattintás: ugyanerre a szakaszra ugrik
-            </span>
+
+            <div className="player-quick-ab__header-right">
+              <span className="player-quick-ab__hint">
+                1 kattintás: ugyanerre a szakaszra ugrik
+              </span>
+              {onToggleFavoriteRecording && (
+                <button
+                  type="button"
+                  data-testid="player-quick-ab-set-default-btn"
+                  className="salon-btn player-quick-ab__default-btn"
+                  aria-pressed={favoriteRecordingId === recording.id}
+                  data-active={String(favoriteRecordingId === recording.id)}
+                  onClick={() => onToggleFavoriteRecording(recording.id)}
+                >
+                  <Star
+                    size={14}
+                    aria-hidden="true"
+                    className={
+                      favoriteRecordingId === recording.id
+                        ? 'favorite-star-icon--filled'
+                        : undefined
+                    }
+                  />
+                  <span>
+                    {favoriteRecordingId === recording.id
+                      ? 'Kedvenc alapértelmezett'
+                      : 'Beállítás alapértelmezettnek'}
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
 
           <div
@@ -301,6 +334,7 @@ export function YoutubeEmbedStage({
           >
             {recordings.map((candidate, index) => {
               const isActive = candidate.id === recording.id;
+              const isFavoriteDefault = candidate.id === favoriteRecordingId;
               const letter = String.fromCharCode(65 + index);
               return (
                 <button
@@ -309,6 +343,7 @@ export function YoutubeEmbedStage({
                   data-testid="player-quick-ab-btn"
                   data-recording-id={candidate.id}
                   data-active={String(isActive)}
+                  data-favorite-default={String(isFavoriteDefault)}
                   aria-pressed={isActive}
                   title={
                     candidate.embedRestricted
@@ -325,6 +360,19 @@ export function YoutubeEmbedStage({
                   <span className="player-quick-ab__letter" aria-hidden="true">
                     {letter}
                   </span>
+                  {isFavoriteDefault && (
+                    <>
+                      <Star
+                        size={13}
+                        aria-hidden="true"
+                        className="player-quick-ab__fav-star"
+                      />
+                      <span className="sr-only">
+                        {' '}
+                        (kedvenc alapértelmezett felvétel)
+                      </span>
+                    </>
+                  )}
                   <span className="player-quick-ab__name">
                     {formatShortPerformerLabel(candidate.performerSummary)}
                   </span>

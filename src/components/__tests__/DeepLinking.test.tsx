@@ -71,12 +71,14 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
     );
   });
 
-  it('a #/eloado/kirill-petrenko link közvetlenül Kirill Petrenko portréját nyitja meg és frissíti a document.title-t', () => {
+  it('a #/eloado/kirill-petrenko link közvetlenül Kirill Petrenko portréját nyitja meg és frissíti a document.title-t', async () => {
     window.history.replaceState(null, '', '#/eloado/kirill-petrenko');
 
     render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
 
-    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toBeInTheDocument();
     const detailPanel = screen.getByTestId('performer-detail-panel');
     expect(detailPanel).toHaveTextContent('Kirill Petrenko');
     expect(screen.getByTestId('performer-share-link-btn')).toBeInTheDocument();
@@ -97,7 +99,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
 
     render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
 
-    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(await screen.findByTestId('library-view')).toBeInTheDocument();
     expect(screen.getByTestId('library-shelf-filter-mek')).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -117,7 +119,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
     expect(document.title).toBe('Könyvtár | Zenei Szalon');
   });
 
-  it('Wave 26: a #/konyvtar?polc=portals&tetel=portal-oszk-hangtar link közvetlenül a 7. polcot (Adatbázisok és szakportálok) nyitja meg', () => {
+  it('Wave 26: a #/konyvtar?polc=portals&tetel=portal-oszk-hangtar link közvetlenül a 7. polcot (Adatbázisok és szakportálok) nyitja meg', async () => {
     window.history.replaceState(
       null,
       '',
@@ -126,7 +128,7 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
 
     render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
 
-    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(await screen.findByTestId('library-view')).toBeInTheDocument();
     expect(screen.getByTestId('library-shelf-filter-portals')).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -143,12 +145,12 @@ describe('Wave 19: Hash-alapú mélyhivatkozások (#/...), előzmények és 1 ka
     expect(activeCard).toHaveAttribute('data-active', 'true');
   });
 
-  it('a #/hanglabor link megnyitja az 5. Hanglabort, és ZERO megosztás / link másolás gomb található benne', () => {
+  it('a #/hanglabor link megnyitja az 5. Hanglabort, és ZERO megosztás / link másolás gomb található benne', async () => {
     window.history.replaceState(null, '', '#/hanglabor');
 
     render(<App playerControllerFactory={createDeterministicPlayerFactory()} />);
 
-    const labView = screen.getByTestId('sound-lab-view');
+    const labView = await screen.findByTestId('sound-lab-view');
     expect(labView).toBeInTheDocument();
     expect(document.title).toBe('Hanglabor | Zenei Szalon');
     expect(within(labView).queryByText(/Link másolása/i)).not.toBeInTheDocument();

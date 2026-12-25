@@ -18,7 +18,8 @@ rules_version = '2';
 //         any other authenticated user.
 // PII Policy: Zero email PII is stored in Firestore ('email' key is
 //             explicitly forbidden as defense-in-depth).
-// Exact Allowed and Required Fields (10 keys total):
+// Exact Required Fields (10 core keys, always required for backwards
+// compatibility with existing documents):
 //   - version: int (required, must equal 1 on create, immutable on update)
 //   - displayName: string (required, 1..60 characters)
 //   - photoURL: null or string (required key, if string <= 512 chars and
@@ -33,6 +34,9 @@ rules_version = '2';
 //   - updatedAt: timestamp or ISO 8601 string (required; if string, 1..40
 //                chars matching strict ISO 8601 format; note that regex
 //                checks format only and not calendar date logic)
+// Optional Allowed Fields (2 additional keys, 12 allowed keys total):
+//   - favoriteWorkIds: list (optional; if present, <= 100 entries)
+//   - favoriteRecordingIds: list (optional; if present, <= 200 entries)
 //
 // Note on CEL limits: Firestore Security Rules v2 does not support
 // iterating over dynamic list elements or arbitrary map keys. Collection
@@ -115,7 +119,7 @@ service cloud.firestore {
     // Domain Validators (Used in BOTH create and update)
     // ===============================================================
 
-    function userProfileFields() {
+    function requiredUserProfileFields() {
       return [
         'version',
         'displayName',
@@ -130,10 +134,27 @@ service cloud.firestore {
       ];
     }
 
+    function allowedUserProfileFields() {
+      return [
+        'version',
+        'displayName',
+        'photoURL',
+        'theme',
+        'showLaymanLayer',
+        'listenedWorkIds',
+        'listenedRecordingIds',
+        'playbackPositions',
+        'labCompletedExperiments',
+        'updatedAt',
+        'favoriteWorkIds',
+        'favoriteRecordingIds'
+      ];
+    }
+
     function isValidUserProfile(data) {
       return !('email' in data) &&
-             hasOnlyAllowedFields(data, userProfileFields()) &&
-             hasRequiredFields(data, userProfileFields()) &&
+             hasOnlyAllowedFields(data, allowedUserProfileFields()) &&
+             hasRequiredFields(data, requiredUserProfileFields()) &&
              data.version is int &&
              data.version == 1 &&
              validStringLength(data.displayName, 1, 60) &&
@@ -145,7 +166,9 @@ service cloud.firestore {
              isValidList(data.listenedRecordingIds, 200) &&
              isValidMapSize(data.playbackPositions, 100) &&
              isValidList(data.labCompletedExperiments, 50) &&
-             isValidUpdatedAt(data.updatedAt);
+             isValidUpdatedAt(data.updatedAt) &&
+             (!('favoriteWorkIds' in data) || isValidList(data.favoriteWorkIds, 100)) &&
+             (!('favoriteRecordingIds' in data) || isValidList(data.favoriteRecordingIds, 200));
     }
 
     // ===============================================================

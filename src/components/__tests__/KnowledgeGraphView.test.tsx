@@ -33,7 +33,9 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toBeInTheDocument();
 
     const composersTab = screen.getByTestId('pillar-tab-composers');
     const conceptsTab = screen.getByTestId('pillar-tab-concepts');
@@ -99,7 +101,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    await user.click(await screen.findByTestId('pillar-tab-concepts'));
 
     const doubleFugueCard = screen
       .getAllByTestId('concept-card')
@@ -146,7 +148,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-performers'));
+    await user.click(await screen.findByTestId('pillar-tab-performers'));
 
     const haitinkCard = screen
       .getAllByTestId('performer-card')
@@ -186,7 +188,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-literature'));
+    await user.click(await screen.findByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
     expect(litCards).toHaveLength(96);
@@ -438,7 +440,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    await user.click(await screen.findByTestId('pillar-tab-concepts'));
 
     // Initial state: all concepts visible
     const allConceptsCount = screen.getAllByTestId('concept-card').length;
@@ -498,7 +500,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('literature-view-list-btn'));
     expect(screen.getByTestId('literature-bibliography-list')).toBeInTheDocument();
     await user.click(screen.getByTestId('literature-open-portals-btn'));
-    expect(screen.getByTestId('library-view')).toBeInTheDocument();
+    expect(await screen.findByTestId('library-view')).toBeInTheDocument();
     expect(screen.getByTestId('library-shelf-filter-portals')).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -527,7 +529,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Navigate to KnowledgeGraph -> Concepts -> node-arch-form-bartok
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    await user.click(await screen.findByTestId('pillar-tab-concepts'));
 
     const archCard = screen
       .getAllByTestId('concept-card')
@@ -670,7 +672,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-performers'));
+    await user.click(await screen.findByTestId('pillar-tab-performers'));
 
     // Default first performer is Reitze Smits -> Wave 23 curated portrait (reitze-smits.jpg, 38% 34%, no commonsUrl)
     const detailPanel = screen.getByTestId('performer-detail-panel');
@@ -1288,7 +1290,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(screen.getByTestId('pillar-tab-concepts'));
+    await user.click(await screen.findByTestId('pillar-tab-concepts'));
 
     const mappedCases = [
       {

@@ -47,6 +47,8 @@ import {
   setShowGuidanceTips as setShowGuidanceTipsPure,
   setShowLaymanLayer as setShowLaymanLayerPure,
   setTheme as setThemePure,
+  toggleExclusiveFavoriteRecording,
+  toggleFavoriteWork,
   toggleListenedRecording,
   toggleListenedWork,
 } from '../services/listenerStorage';
@@ -190,6 +192,14 @@ export interface SalonStateContextValue {
   readonly isWorkListened: (workId: string) => boolean;
   readonly toggleWorkListened: (workId: string) => void;
   readonly markWorkAsListened: (workId: string) => void;
+  readonly isWorkFavorite: (workId: string) => boolean;
+  readonly toggleWorkFavorite: (workId: string) => void;
+  readonly getFavoriteRecordingIdForWork: (workId: string) => string | null;
+  readonly isRecordingFavorite: (recordingId: string) => boolean;
+  readonly toggleDefaultRecordingForWork: (
+    workId: string,
+    recordingId: string,
+  ) => void;
   readonly isRecordingListened: (recordingId: string) => boolean;
   readonly toggleRecordingListened: (recordingId: string, workId?: string) => void;
   readonly markRecordingAsListened: (recordingId: string, workId?: string) => void;
@@ -1028,6 +1038,52 @@ export function SalonStateProvider({
     [commitState],
   );
 
+  const isWorkFavorite = useCallback(
+    (workId: string): boolean => activeProfile.favoriteWorkIds.includes(workId),
+    [activeProfile],
+  );
+
+  const toggleWorkFavorite = useCallback(
+    (workId: string) => {
+      commitState((prev) => toggleFavoriteWork(prev, workId));
+    },
+    [commitState],
+  );
+
+  const getFavoriteRecordingIdForWork = useCallback(
+    (workId: string): string | null => {
+      const work = getWorkById(workId);
+      if (!work) {
+        return null;
+      }
+      const matched = activeProfile.favoriteRecordingIds.find((recId) =>
+        work.recordings.some((rec) => rec.id === recId),
+      );
+      return matched ?? null;
+    },
+    [activeProfile],
+  );
+
+  const isRecordingFavorite = useCallback(
+    (recordingId: string): boolean =>
+      activeProfile.favoriteRecordingIds.includes(recordingId),
+    [activeProfile],
+  );
+
+  const toggleDefaultRecordingForWork = useCallback(
+    (workId: string, recordingId: string) => {
+      const work = getWorkById(workId);
+      if (!work) {
+        return;
+      }
+      const workRecordingIds = work.recordings.map((rec) => rec.id);
+      commitState((prev) =>
+        toggleExclusiveFavoriteRecording(prev, recordingId, workRecordingIds),
+      );
+    },
+    [commitState],
+  );
+
   const isRecordingListened = useCallback(
     (recordingId: string): boolean =>
       activeProfile.listenedRecordingIds.includes(recordingId),
@@ -1147,13 +1203,19 @@ export function SalonStateProvider({
       if (options?.recordingId) {
         setSelectedRecordingId(options.recordingId);
       } else {
+        const currentProfile = getActiveProfile(stateRef.current);
+        const preferredRecId =
+          currentProfile.favoriteRecordingIds.find((recId) =>
+            resolvedWork.recordings.some((rec) => rec.id === recId),
+          ) ?? null;
         setSelectedRecordingId((prevRecordingId) => {
           const belongsToWork = resolvedWork.recordings.some(
             (rec) => rec.id === prevRecordingId,
           );
-          return belongsToWork
-            ? prevRecordingId
-            : (resolvedWork.recordings[0]?.id ?? null);
+          if (belongsToWork) {
+            return prevRecordingId;
+          }
+          return preferredRecId ?? resolvedWork.recordings[0]?.id ?? null;
         });
       }
 
@@ -1269,6 +1331,11 @@ export function SalonStateProvider({
       isWorkListened,
       toggleWorkListened,
       markWorkAsListened,
+      isWorkFavorite,
+      toggleWorkFavorite,
+      getFavoriteRecordingIdForWork,
+      isRecordingFavorite,
+      toggleDefaultRecordingForWork,
       isRecordingListened,
       toggleRecordingListened,
       markRecordingAsListened,
@@ -1330,6 +1397,11 @@ export function SalonStateProvider({
       isWorkListened,
       toggleWorkListened,
       markWorkAsListened,
+      isWorkFavorite,
+      toggleWorkFavorite,
+      getFavoriteRecordingIdForWork,
+      isRecordingFavorite,
+      toggleDefaultRecordingForWork,
       isRecordingListened,
       toggleRecordingListened,
       markRecordingAsListened,

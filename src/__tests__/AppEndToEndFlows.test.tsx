@@ -402,7 +402,9 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
     expect(archConceptChip).toBeDefined();
     await user.click(archConceptChip!);
 
-    expect(screen.getByTestId('knowledge-graph-view')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('knowledge-graph-view'),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('nav-knowledge-graph')).toHaveAttribute(
       'aria-current',
       'page',

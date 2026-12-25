@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, CheckCircle2, Play } from 'lucide-react';
+import { BookOpen, CheckCircle2, Play, Star } from 'lucide-react';
 import {
   ERA_LABELS,
   GENRE_LABELS,
@@ -21,7 +21,8 @@ export interface WorkCardProps {
 }
 
 export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
-  const { isWorkListened, openWorkInPlayer } = useSalonState();
+  const { isWorkListened, isWorkFavorite, toggleWorkFavorite, openWorkInPlayer } =
+    useSalonState();
   const [coverFailed, setCoverFailed] = useState(false);
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
 
   const composer = getComposerById(work.composerId);
   const listened = isWorkListened(work.id);
+  const favorite = isWorkFavorite(work.id);
   const media = getWorkVisualMedia(work.id);
   const showCover = Boolean(media && !coverFailed);
 
@@ -72,6 +74,20 @@ export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
                   {GENRE_LABELS[work.genre]}
                 </span>
               </span>
+
+              {favorite && (
+                <span
+                  data-testid="work-card-favorite-badge"
+                  className="salon-badge work-card__cover-pill work-card__cover-pill--favorite"
+                >
+                  <Star
+                    size={14}
+                    aria-hidden="true"
+                    className="favorite-star-icon--filled"
+                  />
+                  <span>Kedvenc</span>
+                </span>
+              )}
 
               {listened && (
                 <span
@@ -166,6 +182,27 @@ export function WorkCard({ work, onOpenDetails }: WorkCardProps) {
           >
             <BookOpen size={16} aria-hidden="true" />
             <span>Részletek</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="work-card-favorite-toggle"
+            className="salon-btn work-card__favorite-btn"
+            aria-pressed={favorite}
+            data-active={String(favorite)}
+            aria-label={
+              favorite
+                ? `${work.shortTitle} eltávolítása a kedvencekből`
+                : `${work.shortTitle} hozzáadása a kedvencekhez`
+            }
+            title={favorite ? 'Eltávolítás a kedvencekből' : 'Hozzáadás a kedvencekhez'}
+            onClick={() => toggleWorkFavorite(work.id)}
+          >
+            <Star
+              size={17}
+              aria-hidden="true"
+              className={favorite ? 'favorite-star-icon--filled' : undefined}
+            />
           </button>
         </div>
       </div>

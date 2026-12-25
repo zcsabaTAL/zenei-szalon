@@ -8,6 +8,7 @@ import {
   Disc3,
   ShieldCheck,
   Sliders,
+  Star,
   User,
 } from 'lucide-react';
 import { TIMING_SOURCE_LABELS } from '../../data/salonCatalog';
@@ -21,11 +22,13 @@ export interface InterpretationLabProps {
   readonly work: MusicalWork;
   readonly recordings: readonly ResolvedRecording[];
   readonly activeRecordingId: string;
+  readonly favoriteRecordingId?: string | null;
   readonly activeSectionId?: string | null;
   readonly structureSyncMessage: string;
   readonly showLaymanLayer: boolean;
   readonly isRecordingListened: (recordingId: string) => boolean;
   readonly onSwitchRecording: (recordingId: string) => void;
+  readonly onToggleFavoriteRecording?: (recordingId: string) => void;
   readonly onJumpToRecordingSection?: (
     recordingId: string,
     sectionId: string,
@@ -38,11 +41,13 @@ export function InterpretationLab({
   work,
   recordings,
   activeRecordingId,
+  favoriteRecordingId = null,
   activeSectionId = null,
   structureSyncMessage,
   showLaymanLayer,
   isRecordingListened,
   onSwitchRecording,
+  onToggleFavoriteRecording,
   onJumpToRecordingSection,
   onToggleRecordingListened,
   onOpenPerformer,
@@ -118,6 +123,7 @@ export function InterpretationLab({
       <div className="interpretation-lab__recordings">
         {recordings.map((recording) => {
           const isActive = recording.id === activeRecordingId;
+          const isFavoriteDefault = recording.id === favoriteRecordingId;
           const listened = isRecordingListened(recording.id);
           const timingLabel = TIMING_SOURCE_LABELS[recording.timingSource];
           const isVerifiedSource =
@@ -155,6 +161,19 @@ export function InterpretationLab({
                     )}
                     <span>{timingLabel}</span>
                   </span>
+                  {isFavoriteDefault && (
+                    <span
+                      data-testid="recording-default-badge"
+                      className="recording-card__default-badge"
+                    >
+                      <Star
+                        size={13}
+                        aria-hidden="true"
+                        className="favorite-star-icon--filled"
+                      />
+                      <span>Kedvenc alapértelmezett</span>
+                    </span>
+                  )}
                 </div>
 
                 <span className="recording-card__duration tabular-nums">
@@ -203,6 +222,36 @@ export function InterpretationLab({
                       : 'Hallgatás ezzel az előadóval'}
                   </span>
                 </button>
+
+                {onToggleFavoriteRecording && recordings.length >= 2 && (
+                  <button
+                    type="button"
+                    data-testid="recording-default-toggle"
+                    data-recording-id={recording.id}
+                    className="salon-btn recording-card__default-btn"
+                    aria-pressed={isFavoriteDefault}
+                    data-active={String(isFavoriteDefault)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onToggleFavoriteRecording(recording.id);
+                    }}
+                  >
+                    <Star
+                      size={15}
+                      aria-hidden="true"
+                      className={
+                        isFavoriteDefault
+                          ? 'favorite-star-icon--filled'
+                          : undefined
+                      }
+                    />
+                    <span>
+                      {isFavoriteDefault
+                        ? 'Alapértelmezett (visszaállítás)'
+                        : 'Legyen ez az alapértelmezett'}
+                    </span>
+                  </button>
+                )}
 
                 <button
                   type="button"
