@@ -251,7 +251,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getWorkById('orff-carmina-burana')!.formalSections).toHaveLength(6);
   });
 
-  it('validates all 114 verified YouTube recordings (97 embeddable + 17 embedRestricted, 50/50 embeddable default Recording A) and exact section timings', () => {
+  it('validates all 115 verified YouTube recordings (110 embeddable + 5 optional archival C embedRestricted, 100% embeddable A/B coverage) and exact section timings', () => {
     const expectedRecordings: Record<
       string,
       {
@@ -315,10 +315,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
-      'brahms-sym4-rattle': {
-        videoId: 'VqeqZXlbfhU',
-        durationSec: 2548,
-        embedRestricted: true,
+      'brahms-sym4-stutzmann': {
+        videoId: 'lKllRGGWdfs',
+        durationSec: 2598,
+        embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
       'mahler-sym5-orozco': {
@@ -327,10 +327,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
-      'mahler-sym5-rattle': {
-        videoId: 'mVjHOp2SFfU',
-        durationSec: 4144,
-        embedRestricted: true,
+      'mahler-sym5-nelsons': {
+        videoId: 'oky-C8CUQUg',
+        durationSec: 4570,
+        embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
       'bartok-sz106-reiner': {
@@ -417,10 +417,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
-      'stravinsky-sacre-bernstein': {
-        videoId: 'rP42C-4zL3w',
-        durationSec: 2078,
-        embedRestricted: true,
+      'stravinsky-sacre-rattle-brso': {
+        videoId: 'KKk8gr1chTc',
+        durationSec: 2043,
+        embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
       'stravinsky-sacre-stravinsky': {
@@ -699,10 +699,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
-      'prokofiev-rj-maazel': {
-        videoId: 'XX6GHiFKovw',
-        durationSec: 308,
-        embedRestricted: true,
+      'prokofiev-rj-cleveland': {
+        videoId: 'yH64s09G00c',
+        durationSec: 179,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'wagner-tristan-barenboim': {
@@ -735,10 +735,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
-      'zimmer-interstellar-mcveigh': {
-        videoId: '1hhHhLP3_To',
-        durationSec: 1085,
-        embedRestricted: true,
+      'zimmer-interstellar-lapwood': {
+        videoId: 'ieFGwtEa9Qo',
+        durationSec: 468,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'rachmaninoff-op3-2-gilels': {
@@ -747,15 +747,15 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
+      'rachmaninoff-op3-2-lugansky': {
+        videoId: 'qnEfzOHdOXM',
+        durationSec: 295,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
       'rachmaninoff-op3-2-composer': {
         videoId: 'yKbTbkgaF00',
         durationSec: 226,
-        embedRestricted: true,
-        timingSource: 'curator-calibrated',
-      },
-      'rachmaninoff-op3-2-ashkenazy': {
-        videoId: 'CPcVmxn6bWk',
-        durationSec: 230,
         embedRestricted: true,
         timingSource: 'curator-calibrated',
       },
@@ -813,10 +813,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'score-verified',
       },
-      'perotin-viderunt-munrow': {
-        videoId: 'KA6oq_UYbyA',
-        durationSec: 711,
-        embedRestricted: true,
+      'perotin-viderunt-cathedral': {
+        videoId: '2IwXtqYM-Wk',
+        durationSec: 663,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'alfonso-cantigas-arany': {
@@ -825,10 +825,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
-      'alfonso-cantigas-apollos-fire': {
-        videoId: 'hCGyDmclpS8',
-        durationSec: 250,
-        embedRestricted: true,
+      'alfonso-cantigas-enharmonia': {
+        videoId: 'BPsfdo9FcfU',
+        durationSec: 224,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'machaut-messe-organum': {
@@ -837,10 +837,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
-      'machaut-messe-vellard': {
-        videoId: 'ZBQxrD3d7MI',
-        durationSec: 1751,
-        embedRestricted: true,
+      'machaut-messe-graindelavoix': {
+        videoId: 'w_2OnhEB-8E',
+        durationSec: 4412,
+        embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
       'carmina-med-micrologus': {
@@ -849,10 +849,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
-      'carmina-med-boulanger': {
-        videoId: 'TDYVmKzU9RU',
-        durationSec: 194,
-        embedRestricted: true,
+      'carmina-med-arany': {
+        videoId: 'ZlipG4F3WeE',
+        durationSec: 182,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'danse-med-condor': {
@@ -861,10 +861,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
-      'danse-med-savall': {
-        videoId: 'xzAqfYVp9mg',
-        durationSec: 319,
-        embedRestricted: true,
+      'danse-med-bartholomew': {
+        videoId: 'jJmuMCpiVEc',
+        durationSec: 475,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'josquin-ave-maria-voces8': {
@@ -873,10 +873,10 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
-      'josquin-ave-maria-stile-antico': {
-        videoId: 'xGkb5KFwx1I',
-        durationSec: 351,
-        embedRestricted: true,
+      'josquin-ave-maria-tallis': {
+        videoId: 'scQ5YBRpwNg',
+        durationSec: 327,
+        embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
       'palestrina-marcelli-tallis': {
@@ -927,6 +927,12 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'curator-calibrated',
       },
+      'liszt-totentanz-berezovsky': {
+        videoId: 'VXtS9eOOuuY',
+        durationSec: 1280,
+        embedRestricted: false,
+        timingSource: 'curator-calibrated',
+      },
       'liszt-totentanz-matsuev-kocsis': {
         videoId: 'Iow2olsuZoM',
         durationSec: 875,
@@ -952,9 +958,26 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     let restrictedCount = 0;
 
     for (const work of SALON_WORKS) {
-      // Every canonical work must have an immediately embeddable default Recording A
+      // Every canonical work must have an embeddable default Recording A,
+      // and every multi-recording work must have at least 2 in-app playable recordings (v38).
       expect(work.recordings[0]?.embedRestricted).toBe(false);
+      if (work.recordings.length >= 2) {
+        const playableInWork = work.recordings.filter(
+          (r) => !r.embedRestricted,
+        ).length;
+        expect(playableInWork).toBeGreaterThanOrEqual(2);
+      }
+      // v38 editorial hygiene: never leak "beágyazva azonnal lejátszható" into user prose
+      expect(work.comparativeListeningGuide).not.toMatch(/beágyazva|beágyazott/i);
+      expect(work.comparativeListeningGuideLayman).not.toMatch(
+        /beágyazva|beágyazott/i,
+      );
       for (const recording of work.recordings) {
+        expect(recording.performerSummary).not.toMatch(/beágyazva|beágyazott/i);
+        expect(recording.interpretationCharacter).not.toMatch(
+          /beágyazva|beágyazott/i,
+        );
+        expect(recording.recommendedFor).not.toMatch(/beágyazva|beágyazott/i);
         expect(seenRecordingIds.has(recording.id)).toBe(false);
         seenRecordingIds.add(recording.id);
 
@@ -987,9 +1010,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    expect(seenRecordingIds.size).toBe(114);
-    expect(embeddableCount).toBe(97);
-    expect(restrictedCount).toBe(17);
+    expect(seenRecordingIds.size).toBe(115);
+    expect(embeddableCount).toBe(110);
+    expect(restrictedCount).toBe(5);
   });
 
   it('maintains 100% referential integrity across the 4-pillar knowledge graph and 98 bibliography citations', () => {
@@ -1604,6 +1627,14 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'kocsis-zoltan',
       'cristian-macelaru',
       'uc-davis-symphony',
+      'ensemble-enharmonia',
+      'bartholomew-faire',
+      'nathalie-stutzmann',
+      'graindelavoix',
+      'franz-welser-most',
+      'boris-berezovsky',
+      'nikolai-lugansky',
+      'anna-lapwood',
     ]);
     const customPerformerPortraitIds = new Set([
       'voices-of-music',
@@ -1614,7 +1645,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       'constantinos-carydis',
     ]);
 
-    expect(PERFORMERS).toHaveLength(102);
+    expect(PERFORMERS).toHaveLength(110);
     for (const performer of PERFORMERS) {
       if (performer.role === 'együttes') {
         expect(performer.birthYear).toBeUndefined();
@@ -1702,7 +1733,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(
       getPerformerById('kings-college-choir')?.portrait?.objectPosition,
     ).toBe('center 42%');
-    expect(monogramPerformerIds.size).toBe(48);
+    expect(monogramPerformerIds.size).toBe(56);
     expect(composerPortraitCount).toBe(42);
     expect(performerPortraitCount).toBe(54);
     expect(composerPortraitCount + performerPortraitCount).toBe(96);

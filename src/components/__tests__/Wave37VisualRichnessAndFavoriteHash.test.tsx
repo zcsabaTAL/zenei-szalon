@@ -187,18 +187,40 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     );
   });
 
-  it('U2: a Tavaszi áldozat alapértelmezett A-felvétele a beágyazható Cristian Măcelaru (2022) felvétel, míg Bernstein és Sztravinszkij tisztán embedRestricted', () => {
+  it('U2 (v37-v38): a Tavaszi áldozat A/B verziói (Măcelaru + Rattle BRSO) belső lejátszásúak, míg a szerzői C felvétel Csak YouTube-on jelvényt kap; az Alfonso X Cantigas mindkét verziója hibamentesen lejátszható', async () => {
     const sacre = getWorkById('stravinsky-sacre')!;
     expect(sacre.recordings).toHaveLength(3);
     expect(sacre.recordings[0]?.id).toBe('stravinsky-sacre-macelaru');
     expect(sacre.recordings[0]?.youtubeVideoId).toBe('5iP3jjNDb4o');
     expect(sacre.recordings[0]?.embedRestricted).toBe(false);
     expect(sacre.recordings[0]?.embedVerified).toBe(true);
-    expect(sacre.recordings[1]?.id).toBe('stravinsky-sacre-bernstein');
-    expect(sacre.recordings[1]?.embedRestricted).toBe(true);
+    expect(sacre.recordings[1]?.id).toBe('stravinsky-sacre-rattle-brso');
+    expect(sacre.recordings[1]?.youtubeVideoId).toBe('KKk8gr1chTc');
+    expect(sacre.recordings[1]?.embedRestricted).toBe(false);
+    expect(sacre.recordings[1]?.embedVerified).toBe(true);
     expect(sacre.recordings[2]?.id).toBe('stravinsky-sacre-stravinsky');
     expect(sacre.recordings[2]?.embedRestricted).toBe(true);
     expect(SACRE_BRIDGE_TARGET.recordingId).toBe('stravinsky-sacre-macelaru');
     expect(SACRE_BRIDGE_TARGET.seekSec).toBe(192);
+
+    const cantigas = getWorkById('alfonso-cantigas')!;
+    expect(cantigas.recordings).toHaveLength(2);
+    expect(cantigas.recordings.every((r) => !r.embedRestricted)).toBe(true);
+
+    // Verify clean "Csak YouTube-on" badge appears ONLY on restricted C recording, NOT on A/B
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '#/mu/stravinsky-sacre');
+    render(<App playerControllerFactory={manualPlayerFactory} />);
+    const ytBadges = await screen.findAllByTestId(
+      'player-quick-ab-youtube-only-badge',
+    );
+    expect(ytBadges).toHaveLength(1);
+    expect(ytBadges[0]).toHaveTextContent('Csak YouTube-on');
+
+    await user.click(screen.getByTestId('player-tab-ab'));
+    expect(screen.getAllByTestId('recording-youtube-only-badge')).toHaveLength(
+      1,
+    );
+    expect(screen.getAllByTestId('recording-youtube-only-note')).toHaveLength(1);
   });
 });

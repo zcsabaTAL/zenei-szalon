@@ -20,9 +20,9 @@ export const PEROTIN_VIDERUNT_OMNES: MusicalWork = {
   synopsisLayman:
     'Képzeld el 1198 karácsonyát Párizsban: a frissen felépült Notre-Dame székesegyház égbe törő kőoszlopai alatt a gyülekezet még sosem hallott négy egymásba fonódó szólamot egyszerre! Perotin Viderunt omnes című műve valóságos gótikus zenei forradalom volt, amelynek működését egyetlen képpel azonnal megértheted. Alul a mély énekesek (a tenor) egy régi karácsonyi gregorián dallam egyetlen hangját akár egy teljes percig is kitartják, mint egy hatalmas, mozdulatlan kőoszlopot. Közben fölöttük három másik énekszólam vidám, hipnotikus, hármas lüktetésű táncritmusban kergetőzik, cserélget helyet és csillog, mint a színes üvegablakon átszűrődő fény! A darab közepén aztán jönnek a még izgalmasabb részek (clausulák), amikor hirtelen a mély alap is megmozdul, és mind a négy szólam egyszerre kezd lüktetni. Ha szereted a modern minimalista zenét (például Steve Reichet vagy Philip Glasst), leesik majd az állad, mennyire frissnek és hipnotikusnak hat ez a több mint 800 éves zene!',
   comparativeListeningGuide:
-    'A két kiváló felvétel a modern szinkronizált kottás és a klasszikus 20. századi régizenei gondolkodás izgalmas párbeszédét kínálja (Valérie Nunes-Le Page és Frédéric Billiet, 2022; David Poirier-Quinot és Jean-Marc Lyzwa, 2025). Az alapértelmezett, beágyazva azonnal lejátszható 2018-as szinkronizált kottás előadás (Notre-Dame vokális együttes, 11:19) tisztán átlátható vokális textúrát és a képernyőn pontosan követhető négyszólamú partitúrát ad, így valós időben láthatóvá válik, mikor tartja ki a tenor a hosszú hangokat, hogyan cserélnek egymással motívumot a felső szólamok, és hol vált a mű feszesebb diszkantus-szakaszba. A B felvételen David Munrow és a The Early Music Consort of London legendás 1976-os felvétele (11:51, külső YouTube + szinkron időmérő módban) az angol régizenei mozgalom ikonikus, vibráló energiájú olvasata: éles, karakteres énekhangzással, elképesztő ritmikai tűzzel és a tenor-pilléreket markánsan alátámasztó korhű hangszeres színekkel varázsolja el a hallgatót.',
+    'A két kiváló felvétel a szinkronizált kottás elemzés és a mélyen zengő katedrális-hangzás izgalmas párbeszédét kínálja (Valérie Nunes-Le Page és Frédéric Billiet, 2022; David Poirier-Quinot és Jean-Marc Lyzwa, 2025). A 2018-as szinkronizált kottás előadás (Notre-Dame vokális együttes, 11:19) tisztán átlátható vokális textúrát és a képernyőn pontosan követhető négyszólamú partitúrát ad, így valós időben láthatóvá válik, mikor tartja ki a tenor a hosszú hangokat, hogyan cserélnek egymással motívumot a felső szólamok, és hol vált a mű feszesebb diszkantus-szakaszba. A B felvétel (Notre-Dame korhű vokális előadás, 11:03) kotta nélkül, teljes egészében a gótikus akusztika és a négyszólamú vokális rezonancia sodrására összpontosít, kiemelve a kvint- és oktávpillérek hipnotikus felhangjátékát.',
   comparativeListeningGuideLayman:
-    'Két zseniális módja annak, hogy felfedezd ezt a 800 éves gótikus csodát! Az alapértelmezett, azonnal induló szinkronizált kottás előadás (11:19) a legjobb „röntgenkép”: nézd közben a képernyőt, és azonnal meglátod a szemeddel is, hogyan húzódik alul a hosszú, egyenes alapvonal, miközben fölötte a három felső szólam úgy fonódik össze, mint egy középkori kőcsipke! Utána érdemes átkattintani a B felvételre (külső YouTube-ablakban és szinkron időmérővel): David Munrow és londoni régizenei együttese 1976-ban (11:51) elképesztő lendülettel, tüzes ritmussal és színes középkori hangszerekkel keltette életre Perotin világát!',
+    'Két szuper módja annak, hogy felfedezd ezt a 800 éves gótikus csodát! A szinkronizált kottás előadás (11:19) a legjobb „röntgenkép”: nézd közben a képernyőt, és azonnal meglátod a szemeddel is, hogyan húzódik alul a hosszú, egyenes alapvonal, miközben fölötte a három felső szólam úgy fonódik össze, mint egy középkori kőcsipke! A B felvételen (11:03) pedig dőlj hátra, hunyd le a szemed, és hagyd, hogy magával ragadjon a visszhangos gótikus katedrális négy szólamának zúgó harmóniája!',
   formalSections: [
     {
       id: 'perotin-viderunt-full',
@@ -63,31 +63,31 @@ export const PEROTIN_VIDERUNT_OMNES: MusicalWork = {
         { sectionId: 'perotin-viderunt-full', startSec: 0, endSec: 679 },
       ],
       interpretationCharacter:
-        'Átlátható, letisztult vokális előadás (11:19, beágyazva azonnal lejátszható) négyszólamú kottaképpel: tökéletesen követhetővé teszi a tenor orgonapontjait, a három felső szólam kereszteződéseit és a ritmikai móduszok váltásait.',
+        'Átlátható, letisztult vokális előadás (11:19) négyszólamú kottaképpel: tökéletesen követhetővé teszi a tenor orgonapontjait, a három felső szólam kereszteződéseit és a ritmikai móduszok váltásait.',
       recommendedFor:
-        'Kezdd ezzel közvetlenül a Szalonban: a szemeddel és a füleddel egyszerre láthatod, hogyan épül fel a nyugati zenetörténet egyik első nagy négyszólamú polifon remekműve!',
+        'Kezdd ezzel: a szemeddel és a füleddel egyszerre láthatod, hogyan épül fel a nyugati zenetörténet egyik első nagy négyszólamú polifon remekműve!',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'perotin-viderunt-munrow',
-      performerIds: ['david-munrow'],
-      performerSummary: 'David Munrow · The Early Music Consort of London',
-      ensembleOrInstrument: 'The Early Music Consort of London (ének és középkori hangszerek)',
-      recordingYear: 1976,
-      labelOrVenue: 'Archiv Produktion / The Early Music Consort of London (Music of the Gothic Era)',
-      youtubeVideoId: 'KA6oq_UYbyA',
-      totalDurationSec: 711,
+      id: 'perotin-viderunt-cathedral',
+      performerIds: ['notre-dame-score-ensemble'],
+      performerSummary: 'Notre-Dame korhű vokális előadás (archív felvétel, 2017)',
+      ensembleOrInstrument: 'Négyszólamú férfikar (organum quadruplum)',
+      recordingYear: 2017,
+      labelOrVenue: 'Notre-Dame iskola korhű vokális felvétele',
+      youtubeVideoId: '2IwXtqYM-Wk',
+      totalDurationSec: 663,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'perotin-viderunt-full', startSec: 0, endSec: 711 },
+        { sectionId: 'perotin-viderunt-full', startSec: 0, endSec: 663 },
       ],
       interpretationCharacter:
-        'A 20. századi régizenei mozgalom legendás, elementáris erejű klasszikusa (11:51): David Munrow tűéles ritmikai energiával és a mély tenor-orgonapontokat erősítő hangszeres alátámasztással teszi lüktetővé a 12. századi katedráliszenét.',
+        'Dús, katedrális-akusztikájú vokális felvétel (11:03): feszes ritmikai móduszokkal, erőteljes tenor-alapozással és telt, zengő felső szólamokkal emeli ki Perotin gótikus hangzásépítészetét.',
       recommendedFor:
-        'Legendás A/B pár: kiadói beágyazási korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal érhető el!',
-      embedVerified: false,
-      embedRestricted: true,
+        'Nagyszerű A/B pár a kottás elemzőfelvétel mellé, ha a tiszta hangzásra és a gótikus térrezonanciára szeretnél koncentrálni.',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

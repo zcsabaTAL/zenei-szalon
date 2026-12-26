@@ -5415,4 +5415,100 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     wikipediaUrl:
       'https://en.wikipedia.org/wiki/University_of_California,_Davis',
   },
+
+  'ensemble-enharmonia': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2015,
+    nationalityOrOrigin: 'Európai régizenei együttes',
+    careerHighlights: [
+      'Középkori és kora reneszánsz vokális-hangszeres repertoárra szakosodott régizenei műhely.',
+      'A Cantigas de Santa Maria galíciai-portugál dicsőítő énekeit (köztük a CSM 100 Santa Maria, Strela do dia tételét) historikus dallam- és ritmusérzékkel szólaltatja meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Cantigas_de_Santa_Maria',
+  },
+
+  'bartholomew-faire': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2010,
+    nationalityOrOrigin: 'Egyesült Királyság / középkori régizenei együttes',
+    careerHighlights: [
+      'Középkori és kora újkori vokális-hangszeres zarándok- és udvari zenét korabeli hangszerekkel felidéző régizenei együttes.',
+      'A montserrati Llibre Vermell „Ad mortem festinamus” haláltáncát rituális, hosszabb ívű kórus- és hangszeres felépítéssel kelti életre.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Llibre_Vermell_de_Montserrat',
+  },
+
+  'nathalie-stutzmann': {
+    portrait: undefined,
+    birthYear: 1965,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Suresnes / Párizs)',
+    careerHighlights: [
+      '1965-ben született francia karmester és alténekesnő, az Atlanta Symphony Orchestra zeneigazgatója és a Philadelphia Orchestra korábbi vezető vendégkarmestere.',
+      'A Bayreuthi Ünnepi Játékok (Tannhäuser) és a London Symphony Orchestra rendszeres dirigense, akinek 2022-es londoni Brahms IV. szimfónia koncertje kivételes vokális lélegzéssel és építészeti tisztasággal tűnik ki.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Nathalie_Stutzmann',
+  },
+
+  graindelavoix: {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1999,
+    nationalityOrOrigin: 'Belgium (Antwerpen)',
+    careerHighlights: [
+      '1999-ben Björn Schmelzer antropológus és zenetudós által Antwerpenben alapított nemzetközi vokális kollektíva.',
+      'A középkori és reneszánsz polifóniát (köztük Guillaume de Machaut Messe de Nostre Dame-ját) az élő mediterrán hangképzés, a díszítésművészet és a mély zenei expresszivitás ötvözésével újítja meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Graindelavoix',
+  },
+
+  'franz-welser-most': {
+    portrait: undefined,
+    birthYear: 1960,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Ausztria (Linz / Bécs)',
+    careerHighlights: [
+      '1960-ban Linzben született osztrák karmester, 2002 óta a The Cleveland Orchestra zeneigazgatója, korábban a Bécsi Állami Operaház főzeneigazgatója és a Bécsi Filharmonikusok háromszoros Újévi Koncert-karmestere.',
+      'A Cleveland Orchestra kristálytiszta artikulációjával és szikár ritmikai fegyelmével a 20. századi szimfonikus repertoár (Prokofjev, Bartók, Strauss) kiemelkedő tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Franz_Welser-M%C3%B6st',
+  },
+
+  'boris-berezovsky': {
+    portrait: undefined,
+    birthYear: 1969,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Moszkva)',
+    careerHighlights: [
+      '1969-ben Moszkvában született zongoraművész, az 1990-es moszkvai Nemzetközi Csajkovszkij Verseny aranyérmese.',
+      'Liszt Transzcendens etűdjeinek és Totentanzának virtuóz, kolosszális technikájú és rendkívüli hangszínfantáziájú előadója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Boris_Berezovsky_(pianist)',
+  },
+
+  'nikolai-lugansky': {
+    portrait: undefined,
+    birthYear: 1972,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország (Moszkva)',
+    careerHighlights: [
+      '1972-ben Moszkvában született zongoraművész, Tatyjana Nyikolajeva és Szergej Dorenszkij tanítványa, az 1994-es Nemzetközi Csajkovszkij Verseny díjazottja.',
+      'Korunk egyik legelismertebb Rahmanyinov-specialistája: a cisz-moll prelűdöt mély, bronzos harangtónussal, nemes arányérzékkel és kristálytiszta szólamvezetéssel formálja meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Nikolai_Lugansky',
+  },
+
+  'anna-lapwood': {
+    portrait: undefined,
+    birthYear: 1995,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság (High Wycombe / London)',
+    careerHighlights: [
+      '1995-ben született brit orgonaművész, karmester és műsorvezető, a londoni Royal Albert Hall hivatalos orgonaművésze és korábban a cambridge-i Pembroke College zeneigazgatója.',
+      'A Royal Albert Hall 9999 sípos Henry Willis nagyorgonáján előadott élő Hans Zimmer Interstellar-koncertjei milliók számára hozták közel a sípos orgona akusztikai varázsát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Anna_Lapwood',
+  },
 };

@@ -20,9 +20,9 @@ export const PROKOFIEV_ROMEO_JULIET: MusicalWork = {
   synopsisLayman:
     'Ezt a zenét biztosan azonnal felismered már a legelső súlyos vonós- és rézfúvóslépésekről! Prokofjev a Rómeó és Júlia balettben a gazdag, gőgös és könyörtelen Capulet család álarcosbálját festette meg vele, ahol a páncélszerű, nehézkes lovagi tánc alatt ott izzik a két család ősi gyűlölete. A tétel úgy épül fel, mint egy rövid, ötperces akciófilm (A-B-A forma): először a mély harsonák, a tuba, a tenorszaxofon és a vonósok éles, szaggatott ritmusú, már-már gépies hatalmi menetelése hömpölyög feléd, tele Prokofjev jellegzetes, „direkt félrecsúsztatott”, csípős hangjaival. Aztán a közepén hirtelen kinyílik egy csendes, varázslatos ablak: a finom szólófuvola és a lágy vonósok elmesélik a törékeny, fiatal Júlia világát. De a békés álom nem tart sokáig: a záró részben a sötét lovagok tánca még nagyobb erővel tér vissza, és könyörtelenül bezárja a drámai kört!',
   comparativeListeningGuide:
-    'Két legendás karmester egészen eltérő szemszögből világítja meg a Capulet-bál ötperces drámáját (Inessa Bazayev, 2018). Valery Gergiev és a London Symphony Orchestra 2010-es élő koncertfelvétele (5:29) szélesebb, balettszínházian fenyegető súllyal, izzó orosz rézfúvós-brutalitással és erős dinamikai kontrasztokkal hangsúlyozza az A-rész hatalmi gőgjét, miközben a Júlia-középrésznek költői teret enged. Lorin Maazel és a The Cleveland Orchestra 1973-as ikonikus, referenciának számító felvétele (5:08) feszesebb, borotvaéles artikulációjú, szikárabb és szinte sebészi pontossággal emeli ki Prokofjev oktatónikus-kromatikus eltolódásait és a tenorszaxofon nyers hangszínét.',
+    'Két világhírű szimfonikus zenekar egészen eltérő szemszögből világítja meg a Capulet-bál drámáját (Inessa Bazayev, 2018). Valery Gergiev és a London Symphony Orchestra 2010-es élő koncertfelvétele (5:29, teljes tétel a Júlia-középrésszel együtt) szélesebb, balettszínházian fenyegető súllyal, izzó orosz rézfúvós-brutalitással és erős dinamikai kontrasztokkal hangsúlyozza az A-rész hatalmi gőgjét. A B felvételen Franz Welser-Möst és a The Cleveland Orchestra 2020-as hivatalos koncertfelvétele (2:59, tömörített koncert-részlet a fő lovagi témára fókuszálva) sebészi clevelandi artikulációval és borotvaéles rézfúvós-pontossággal emeli ki Prokofjev oktatónikus-kromatikus eltolódásait.',
   comparativeListeningGuideLayman:
-    'Két világhírű zenekar két egészen eltérő „Lovagok táncát” mutat meg neked! Valery Gergiev a Londoni Szimfonikusokkal (5:29) kicsit lassabb, súlyosabb, igazán félelmetes színházi erőt hoz ki a mély rézfúvósokból, így még meghatóbb, amikor középen megszólal a lágy fuvola. Lorin Maazel 1973-as clevelandi legendás felvétele (5:08) viszont feszesebb, harapósabb, tűpontos ritmikával és kristálytisztán hallható tenorszaxofonnal söpör végig a tételen!',
+    'Két világhírű zenekar két egészen eltérő „Lovagok táncát” mutat meg neked! Valery Gergiev a Londoni Szimfonikusokkal (5:29) a teljes tételt adja, súlyos, színházi rézfúvóserővel és a megható fuvolás Júlia-középrésszel. Franz Welser-Möst és a The Cleveland Orchestra (2:59, koncentrált koncert-részlet) pedig kristálytiszta amerikai zenekari precizitással, tűéles ritmussal csap bele a leghíresebb lovagi főtémába.',
   formalSections: [
     {
       id: 'rj-knights-full',
@@ -71,24 +71,24 @@ export const PROKOFIEV_ROMEO_JULIET: MusicalWork = {
       embedRestricted: false,
     },
     {
-      id: 'prokofiev-rj-maazel',
-      performerIds: ['lorin-maazel'],
-      performerSummary: 'Lorin Maazel · The Cleveland Orchestra (1973)',
-      ensembleOrInstrument: 'The Cleveland Orchestra',
-      recordingYear: 1973,
-      labelOrVenue: 'Masonic Auditorium, Cleveland / Decca (stúdiófelvétel)',
-      youtubeVideoId: 'XX6GHiFKovw',
-      totalDurationSec: 308,
+      id: 'prokofiev-rj-cleveland',
+      performerIds: ['franz-welser-most'],
+      performerSummary: 'Franz Welser-Möst · The Cleveland Orchestra (2020, koncert-részlet)',
+      ensembleOrInstrument: 'The Cleveland Orchestra (vezényel: Franz Welser-Möst)',
+      recordingYear: 2020,
+      labelOrVenue: 'Severance Hall, Cleveland / The Cleveland Orchestra (hivatalos koncertfelvétel)',
+      youtubeVideoId: 'yH64s09G00c',
+      totalDurationSec: 179,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'rj-knights-full', startSec: 0, endSec: 308 },
+        { sectionId: 'rj-knights-full', startSec: 0, endSec: 179 },
       ],
       interpretationCharacter:
-        'Legendás, sebészi pontosságú 1973-as Decca referencia-felvétel (5:08): Lorin Maazel feszesebb tempóval, kristálytiszta clevelandi vonós-artikulációval és tűéles kromatikus-oktatónikus körvonalakkal teszi hallhatóvá a partitúra minden részletét.',
+        'Tűéles clevelandi zenekari artikuláció (2:59, a fő lovagi táncra koncentráló élő koncert-részlet): Franz Welser-Möst feszes ritmikával és kristálytiszta rézfúvós- és fafúvóskontrasztokkal mutatja meg Prokofjev kromatikus feszültségeit.',
       recommendedFor:
-        'Kihagyhatatlan A/B összevetés Gergiev mellé: figyeld meg, milyen feszesen és átláthatóan ragyog a Cleveland Orchestra fúvóskara és a tenorszaxofon! (Kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal hallgatható.)',
-      embedVerified: false,
-      embedRestricted: true,
+        'Kiváló élő A/B összevetés Gergiev londoni előadása mellé: nézd meg közelről a Cleveland Orchestra fúvóskarát és vonósait a Severance Hallban!',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

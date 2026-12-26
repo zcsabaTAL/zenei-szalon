@@ -20,9 +20,9 @@ export const ALFONSO_CANTIGAS: MusicalWork = {
   synopsisLayman:
     'Ha azt hitted, hogy a középkor csak komor, lassú kőtemplomi énekekből állt, akkor a Santa Maria, Strela do dia azonnal megváltoztatja a képet! Képzeld el a 13. századi spanyol királyi udvart Toledóban és Sevillában, ahol Bölcs Alfonz király körül keresztény, arab és zsidó zenészek, költők és festők dolgoztak együtt. A kódexek gyönyörű képein még ma is láthatjuk a hangszereiket: arab lantot (oud), hajlított vonós rebecet, hárfát és pörgős keretdobokat! Ez a dal Szűz Máriát, a „nappal csillagát” köszönti, de olyan fülbemászó, táncos, napfényes refrénnel, amelyet már az első hallgatás után dúdolni fogsz. A formája is zseniálisan egyszerű: mindig visszatér a vidám, fülbemászó refrén, közötte pedig a versszakok mesélnek és díszítgetnek. Igazi középkori mediterrán életöröm!',
   comparativeListeningGuide:
-    'Mivel a Cantigas de Santa Maria kéziratai a dallamot és a ritmust rögzítik, de a konkrét hangszerelést az előadók kreatív, a kódexminiatúrákra támaszkodó gyakorlatára bízzák (Mercedes Brea López, 2004), két remek, egymástól markánsan eltérő megközelítést hallhatsz. Az alapértelmezett, beágyazva azonnal lejátszható felvételen Arany Zoltán magyar régizenei előadó 2014-es interpretációja (2:41) tömör, közvetlen, trubadúrszerűen férfias és táncosan feszes: karakteres historikus hangszereivel és tiszta dallamvezetésével a vándorló középkori énekesek (joglares) nyers, hiteles báját hozza közel. A B felvételen az Apollo\'s Fire (Jeannette Sorrell) 2021-es élő koncertje (4:10, külső YouTube + szinkron időmérő módban) ezzel szemben dús, színpadias, sokszínű együtteses megszólalás: váltakozó szóló- és kórusénekkel, gazdag ütőhangszeres rétegzéssel és nagy dinamikai ívvel varázsol igazi udvari ünnepet a színpadra.',
+    'Mivel a Cantigas de Santa Maria kéziratai a dallamot és a ritmust rögzítik, de a konkrét hangszerelést az előadók kreatív, a kódexminiatúrákra támaszkodó gyakorlatára bízzák (Mercedes Brea López, 2004), két remek, egymástól markánsan eltérő megközelítést hallhatsz. Arany Zoltán magyar régizenei előadó 2014-es interpretációja (2:41) tömör, közvetlen, trubadúrszerűen férfias és táncosan feszes: karakteres historikus hangszereivel és tiszta dallamvezetésével a vándorló középkori énekesek (joglares) nyers, hiteles báját hozza közel. A B felvételen az Ensemble Enharmonia 2021-es előadása (3:44) tágasabb lélegzetű, meditatívan ragyogó és gazdagon díszített együtteses megszólalást kínál, amelyben a D-dór refrén és a versszakok finom hangszeres rétegzéssel bontakoznak ki.',
   comparativeListeningGuideLayman:
-    'Két fantasztikus, teljesen más hangulatú előadás ugyanarról a 750 éves slágerről! Az alapértelmezett, azonnal induló felvételen a magyar Arany Zoltán (2:41) karcos, közvetlen, igazi középkori trubadúros tűzzel és remek historikus hangszerekkel szólaltatja meg a dalt. A B felvételen (külső YouTube-ablakban, szinkron időmérővel) az Apollo\'s Fire élő koncertje (4:10) igazi, ragyogó, színes udvari ünneppé tágítja ugyanazt a dallamot sok zenésszel, kórusos refrénnel és gazdag ütős kísérettel!',
+    'Két fantasztikus, teljesen más hangulatú előadás ugyanarról a 750 éves slágerről! A magyar Arany Zoltán (2:41) karcos, közvetlen, igazi középkori trubadúros tűzzel és remek historikus hangszerekkel szólaltatja meg a dalt. Az Ensemble Enharmonia előadása (3:44) ezzel szemben szellősebb, ünnepélyesebb, énekes-hangszeres színekkel gazdagon kibontott középkori hangulatot teremt.',
   formalSections: [
     {
       id: 'alfonso-cantigas-full',
@@ -62,31 +62,31 @@ export const ALFONSO_CANTIGAS: MusicalWork = {
         { sectionId: 'alfonso-cantigas-full', startSec: 0, endSec: 161 },
       ],
       interpretationCharacter:
-        'Karcos, energikus, közvetlen trubadúr-előadás (2:41, beágyazva azonnal lejátszható) magyar régizenei művésztől: feszes táncritmussal, karakteres korhű hangszerekkel és tiszta galíciai-portugál énekhanggal.',
+        'Karcos, energikus, közvetlen trubadúr-előadás (2:41) magyar régizenei művésztől: feszes táncritmussal, karakteres korhű hangszerekkel és tiszta galíciai-portugál énekhanggal.',
       recommendedFor:
-        'Kezdd ezzel közvetlenül a Szalonban: hallgasd meg, milyen vagány, közvetlen és energikus ez a 13. századi dallam egy magyar régizenész keze alatt!',
+        'Kezdd ezzel: hallgasd meg, milyen vagány, közvetlen és energikus ez a 13. századi dallam egy magyar régizenész keze alatt!',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'alfonso-cantigas-apollos-fire',
-      performerIds: ['apollos-fire'],
-      performerSummary: 'Apollo\'s Fire · Jeannette Sorrell (élő koncert)',
-      ensembleOrInstrument: 'Apollo\'s Fire barokk és régizenei együttes (ének, vonósok, pengetősök, ütőhangszerek)',
+      id: 'alfonso-cantigas-enharmonia',
+      performerIds: ['ensemble-enharmonia'],
+      performerSummary: 'Ensemble Enharmonia · Santa Maria, Strela do dia (2021)',
+      ensembleOrInstrument: 'Ensemble Enharmonia (középkori ének- és hangszeregyüttes)',
       recordingYear: 2021,
-      labelOrVenue: 'Apollo\'s Fire / Jeannette Sorrell (élő koncertfelvétel)',
-      youtubeVideoId: 'hCGyDmclpS8',
-      totalDurationSec: 250,
+      labelOrVenue: 'Ensemble Enharmonia (régizenei felvétel, 2021)',
+      youtubeVideoId: 'BPsfdo9FcfU',
+      totalDurationSec: 224,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'alfonso-cantigas-full', startSec: 0, endSec: 250 },
+        { sectionId: 'alfonso-cantigas-full', startSec: 0, endSec: 224 },
       ],
       interpretationCharacter:
-        'Színpompás, lendületes, kirobbanó életörömű koncertfelvétel (4:10): Jeannette Sorrell együttese dús hangszerelési variációkkal, csillogó ütőhangszerekkel és váltakozó énekszólamokkal épít igazi középkori udvari ünnepet.',
+        'Tágas, meditatívabb és áttetszően rétegzett együtteses előadás (3:44): a D-dór refrén és a versszakok finoman lélegző hangszeres közjátékokkal, ünnepélyes középkori tónusban bontakoznak ki.',
       recommendedFor:
-        'Szuper A/B pár Arany Zoltán mellé: kiadói beágyazási korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal hallgatható!',
-      embedVerified: false,
-      embedRestricted: true,
+        'Remek A/B pár Arany Zoltán feszes, trubadúros változata mellé: hallgasd meg, mennyivel líraibb, szellősebb arcát mutatja meg ugyanaz a 13. századi dallam!',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

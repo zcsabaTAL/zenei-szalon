@@ -78,7 +78,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(102);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(110);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -896,7 +896,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     await user.click(screen.getByTestId('performer-role-filter-zongoramuvesz'));
     const pianistCards = screen.getAllByTestId('performer-card');
-    expect(pianistCards).toHaveLength(11);
+    expect(pianistCards).toHaveLength(13);
     expect(pianistCards[0]).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'Vladimir Horowitz',
@@ -920,7 +920,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('performer-role-filter-hegedumuvesz'));
     expect(screen.getAllByTestId('performer-card')).toHaveLength(6);
     await user.click(screen.getByTestId('performer-role-filter-egyuttes'));
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(34);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(37);
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'alapítva: 2007',
     );

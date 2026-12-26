@@ -347,7 +347,7 @@ export function YoutubeEmbedStage({
                   aria-pressed={isActive}
                   title={
                     candidate.embedRestricted
-                      ? `${candidate.performerSummary} (${candidate.recordingYear}) · külső YouTube + szinkron időmérő`
+                      ? `${candidate.performerSummary} (${candidate.recordingYear}) · kiadói korlátozás miatt csak a YouTube-on játszható le`
                       : `${candidate.performerSummary} (${candidate.recordingYear})`
                   }
                   className="player-quick-ab__btn"
@@ -380,17 +380,17 @@ export function YoutubeEmbedStage({
                     ({candidate.recordingYear})
                   </span>
                   {candidate.embedRestricted && (
-                    <>
+                    <span
+                      data-testid="player-quick-ab-youtube-only-badge"
+                      className="player-quick-ab__yt-badge"
+                    >
                       <ExternalLink
-                        size={13}
+                        size={12}
                         aria-hidden="true"
                         className="player-quick-ab__ext-icon"
                       />
-                      <span className="sr-only">
-                        {' '}
-                        (külső YouTube + szinkron időmérő)
-                      </span>
-                    </>
+                      <span>Csak YouTube-on</span>
+                    </span>
                   )}
                 </button>
               );

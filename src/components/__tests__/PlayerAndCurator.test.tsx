@@ -1002,10 +1002,10 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(rows).toHaveLength(2);
     expect(rows[0]).toHaveAttribute('data-recording-id', 'mahler-sym5-orozco');
     expect(rows[0]).toHaveAttribute('data-active', 'true');
-    expect(rows[1]).toHaveAttribute('data-recording-id', 'mahler-sym5-rattle');
+    expect(rows[1]).toHaveAttribute('data-recording-id', 'mahler-sym5-nelsons');
     expect(rows[1]).toHaveAttribute('data-active', 'false');
 
-    // Opening applause spacer rendered for Orozco-Estrada (33s), not for Rattle (0s)
+    // Opening applause spacer rendered for Orozco-Estrada (33s), not for Nelsons (0s)
     expect(
       within(rows[0]!).getByTestId('proportion-opening-offset'),
     ).toHaveAttribute('title', 'Nyitó taps / hangolás: 00:33');
@@ -1013,12 +1013,12 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
       within(rows[1]!).queryByTestId('proportion-opening-offset'),
     ).not.toBeInTheDocument();
 
-    // Highlight strip shows IV. Adagietto tempo divergence (+11%, +01:01)
+    // Highlight strip shows V. Rondo-Finale tempo divergence (+21%, +03:25)
     const divergences = within(chart).getByTestId('proportion-divergences');
     expect(divergences).toHaveTextContent('Legnagyobb tempóeltérések');
-    expect(divergences).toHaveTextContent('IV. Adagietto');
-    expect(divergences).toHaveTextContent('+11%');
-    expect(divergences).toHaveTextContent('+01:01');
+    expect(divergences).toHaveTextContent('V. Rondo-Finale');
+    expect(divergences).toHaveTextContent('+21%');
+    expect(divergences).toHaveTextContent('+03:25');
 
     // Tabular breakdown starts collapsed and expands on click
     const tableToggle = within(chart).getByTestId('proportion-table-toggle');
@@ -1031,41 +1031,41 @@ describe('WP3: PlayerView, Formai térkép, R3 Fallback, A/B labor és Kurátor 
     expect(tableToggle).toHaveAttribute('aria-expanded', 'true');
     const table = within(chart).getByTestId('proportion-table');
     expect(table).toHaveTextContent('10:34');
-    expect(table).toHaveTextContent('09:33');
+    expect(table).toHaveTextContent('11:11');
 
     await user.click(tableToggle);
     expect(tableToggle).toHaveAttribute('aria-expanded', 'false');
 
-    // Clicking Rattle's IV. Adagietto segment switches recording AND seeks directly to exact startSec (2673s -> 44:33)
-    const rattleAdagiettoSegment = within(rows[1]!)
+    // Clicking Nelsons's IV. Adagietto segment switches recording AND seeks directly to exact startSec (2919s -> 48:39)
+    const nelsonsAdagiettoSegment = within(rows[1]!)
       .getAllByTestId('proportion-segment')
       .find((seg) => seg.getAttribute('data-section-id') === 'mahler5-mvt4');
-    expect(rattleAdagiettoSegment).toBeDefined();
-    await user.click(rattleAdagiettoSegment!);
+    expect(nelsonsAdagiettoSegment).toBeDefined();
+    await user.click(nelsonsAdagiettoSegment!);
 
     expect(rows[1]).toHaveAttribute('data-active', 'true');
     expect(rows[0]).toHaveAttribute('data-active', 'false');
     expect(screen.getByTestId('player-current-time')).toHaveTextContent(
-      '44:33',
+      '48:39',
     );
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'IV. Adagietto',
     );
     expect(screen.getByTestId('structure-sync-indicator')).toHaveTextContent(
-      'Sir Simon Rattle',
+      'Andris Nelsons',
     );
     expect(screen.getByTestId('structure-sync-indicator')).toHaveTextContent(
-      '44:33',
+      '48:39',
     );
 
-    // Clicking another segment on the already-active recording seeks directly to its startSec (mvt2 = 784s -> 13:04)
-    const rattleMvt2Segment = within(rows[1]!)
+    // Clicking another segment on the already-active recording seeks directly to its startSec (mvt2 = 850s -> 14:10)
+    const nelsonsMvt2Segment = within(rows[1]!)
       .getAllByTestId('proportion-segment')
       .find((seg) => seg.getAttribute('data-section-id') === 'mahler5-mvt2');
-    expect(rattleMvt2Segment).toBeDefined();
-    await user.click(rattleMvt2Segment!);
+    expect(nelsonsMvt2Segment).toBeDefined();
+    await user.click(nelsonsMvt2Segment!);
     expect(screen.getByTestId('player-current-time')).toHaveTextContent(
-      '13:04',
+      '14:10',
     );
     expect(screen.getByTestId('active-section-title')).toHaveTextContent(
       'II. Stürmisch bewegt',

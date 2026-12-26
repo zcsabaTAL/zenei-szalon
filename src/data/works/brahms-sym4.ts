@@ -20,9 +20,9 @@ export const BRAHMS_SYM4: MusicalWork = {
   synopsisLayman:
     'Brahms negyedik, utolsó szimfóniája az őszi bölcsesség, a mély tragédia és a tökéletes mesterségbeli rend remekműve. A nyitótétel sóhajtásszerű, lépcsőzetesen lefelé hajló dallammal indul, amelyből szinte észrevétlenül növekszik ki egy hatalmas dráma; figyelj a harmóniák hirtelen elsötétülésére és megvilágosodására, mert Brahms mesterien kölcsönöz akkordokat a névrokon (azonos alaphangú) dúr és moll hangnemekből, és feszült, sűrű előkészítő akkordokkal (mint a nápolyi vagy bővített szextakkord) fokozza a tetőpontokat! A második tétel kürtökkel nyíló, ódon mesék hangulatát idéző lassú ének, a harmadik tétel pedig váratlan, csilingelő háromszöggel fűszerezett, felszabadult tánc. A mű koronája a zárótétel: Brahms a barokk nagymester, Bach egyetlen rövid, nyolclépéses dallamára épít harminc lélegzetelállító változatot, a magányos fuvolaszólótól a megrendítő harsonakorálig és a viharszerű végkifejletig.',
   comparativeListeningGuide:
-    'Andrés Orozco-Estrada és a hr-Sinfonieorchester frankfurti koncertfelvétele (43:45) átlátszó, rugalmas kamarazenei párbeszédekre épít: a német rádiózenekar világos fafúvós- és vonósszólamai különösen a II. tétel fríg színezeteiben és a IV. tétel középső fuvola- és harsonavariációiban engedik tisztán hallani a polifonikus rétegeket. Sir Simon Rattle és a Berliner Philharmoniker felvétele (42:28, szinkronizált partitúrával) sűrűbb, sötétebben izzó berlini vonóshangzással és hatalmas belső drámai ívvel fogja össze a ciklust, a kotta követhetősége pedig páratlan segítséget nyújt a terc-láncok és a passacaglia 30 variációjának azonosításához.',
+    'Andrés Orozco-Estrada és a hr-Sinfonieorchester frankfurti koncertfelvétele (43:45) átlátszó, rugalmas kamarazenei párbeszédekre épít: a német rádiózenekar világos fafúvós- és vonósszólamai különösen a II. tétel fríg színezeteiben és a IV. tétel középső fuvola- és harsonavariációiban engedik tisztán hallani a polifonikus rétegeket. Nathalie Stutzmann és a London Symphony Orchestra 2022-es londoni koncertfelvétele (43:18, Barbican Centre) sűrűbb, énekszerűbben lélegző vonóshangzással, markáns építészeti kontrasztokkal és megrendítő belső drámai ívvel fogja össze a ciklust és a záró passacaglia harminc variációját.',
   comparativeListeningGuideLayman:
-    'Próbáljuk ki az A/B váltást a nyitótétel sóhajtásszerű főtémájánál vagy a zárótétel harminc variációja közben: Andrés Orozco-Estrada frankfurti koncertvideóján élőben láthatjuk a zenekar minden rezdülését, a kürtök és fuvolák párbeszédét, míg Sir Simon Rattle és a Berlini Filharmonikusok szinkronizált kottás felvételén a szemünkkel is végigkísérhetjük, hogyan tér vissza újra és újra a zárótétel nyolc hangja.',
+    'Próbáld ki az A/B váltást a nyitótétel sóhajtásszerű főtémájánál vagy a zárótétel harminc variációja közben: Andrés Orozco-Estrada frankfurti koncertjén a német zenekar világos, kamarazenei tisztaságát hallhatod, míg Nathalie Stutzmann és a Londoni Szimfonikusok 2022-es londoni előadásán éneklőbb, drámaian hömpölygő, nagy ívű olvasatban bontakozik ki ugyanaz a partitúra.',
   formalSections: [
     {
       id: 'brahms4-mvt1',
@@ -143,28 +143,28 @@ export const BRAHMS_SYM4: MusicalWork = {
       embedRestricted: false,
     },
     {
-      id: 'brahms-sym4-rattle',
-      performerIds: ['simon-rattle'],
+      id: 'brahms-sym4-stutzmann',
+      performerIds: ['nathalie-stutzmann'],
       performerSummary:
-        'Sir Simon Rattle és a Berliner Philharmoniker (partitúrával)',
-      ensembleOrInstrument: 'Berliner Philharmoniker (szinkronizált kottával)',
-      recordingYear: 2008,
-      labelOrVenue: 'Berliner Philharmoniker (szinkronizált partitúrával)',
-      youtubeVideoId: 'VqeqZXlbfhU',
-      totalDurationSec: 2548,
+        'Nathalie Stutzmann · London Symphony Orchestra (London, 2022)',
+      ensembleOrInstrument: 'London Symphony Orchestra',
+      recordingYear: 2022,
+      labelOrVenue: 'Barbican Centre, London / DW Classical Music (élő koncert, 2022)',
+      youtubeVideoId: 'lKllRGGWdfs',
+      totalDurationSec: 2598,
       timingSource: 'youtube-chapters',
       sectionTimings: [
-        { sectionId: 'brahms4-mvt1', startSec: 0, endSec: 803 },
-        { sectionId: 'brahms4-mvt2', startSec: 803, endSec: 1537 },
-        { sectionId: 'brahms4-mvt3', startSec: 1537, endSec: 1924 },
-        { sectionId: 'brahms4-mvt4', startSec: 1924, endSec: 2548 },
+        { sectionId: 'brahms4-mvt1', startSec: 0, endSec: 820 },
+        { sectionId: 'brahms4-mvt2', startSec: 820, endSec: 1568 },
+        { sectionId: 'brahms4-mvt3', startSec: 1568, endSec: 1949 },
+        { sectionId: 'brahms4-mvt4', startSec: 1949, endSec: 2598 },
       ],
       interpretationCharacter:
-        'Gazdag, bársonyosan sötét berlini vonóskultúra, feszes építészeti kohézió és szuggesztív, egyetlen ívbe fogott záró passacaglia szinkronizált partitúrával.',
+        'Énekszerűen lélegző, mély tónusú londoni vonóskultúra, feszes építészeti kohézió és szuggesztív, egyetlen drámai ívbe fogott záró passacaglia a Barbican Centre színpadán.',
       recommendedFor:
-        'A terc-láncos fejlesztő variálás és a IV. tétel 30 variációjának kottából történő, pontos zeneakadémiai elemzéséhez.',
-      embedVerified: false,
-      embedRestricted: true,
+        'A terc-láncos főtéma vokális frazeálásának és a IV. tétel 30 variációja drámai csúcspontjainak élő koncertes összevetéséhez.',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

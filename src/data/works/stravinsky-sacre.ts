@@ -20,9 +20,9 @@ export const STRAVINSKY_SACRE: MusicalWork = {
   synopsisLayman:
     'Képzeld el 1913 májusát Párizsban: a közönség elegáns balettre ült be, ehelyett egy feszült, földöntúli magasságban síró fagottszóló, majd olyan elemi erejű, kiszámíthatatlan dobütések és rézfúvós-robbanások fogadták, hogy a nézőtéren kitört a zenetörténet leghíresebb botránya. A Tavaszi áldozat két nagy felvonásban egy ősi pogány tavaszünnep rituáléját meséli el: az első részben a természet felébredését, a törzsek vad játékait és a Föld csókját hallod, a másodikban pedig az éjszakai misztériumot és a kiválasztott lány mindent elsöprő, halálig tartó áldozati táncát. A ritmusa azért hat olyan letaglózóan, mert az apró, sebes alaplüktetés (a nyolcadok és tizenhatodok) végig tűpontosan fut alatta, de Sztravinszkij szétveri a megszokott kettes-hármas-négyes csoportosítást, és az ütemvonalakon átnyúló hangsúlyokkal mindig ott csap le, ahol a legkevésbé számítasz rá!',
   comparativeListeningGuide:
-    'Három markánsan eltérő korszak és vezénylési iskola találkozik a Tavaszi áldozatban: Cristian Măcelaru és a WDR Sinfonieorchester 2022-es kölni HD koncertfelvétele (35:47, közvetlenül beágyazható ARD Klassik adás) kristálytiszta modern hangzással és látható zenekari ütő- és vonósmunkával mutatja be a mű minden rétegét. Mellette két történelmi referenciafelvétel (külső YouTube + szinkron időmérővel) áll: Leonard Bernstein 1958-as New York-i felvétele (szinkronizált zenekari partitúrával, 34:38) izzó, expresszionista drámaisággal, míg maga Igor Sztravinszkij 1960-as Columbia Symphony Orchestra felvétele (31:35) négy perccel feszesebb, szárazabb és szigorúan objektív ritmikai fegyelemmel tükrözi a szerző érett, neoklasszikus szemléletét.',
+    'Három markánsan eltérő vezénylési iskola találkozik a Tavaszi áldozatban: Cristian Măcelaru és a WDR Sinfonieorchester 2022-es kölni HD koncertfelvétele (35:47, ARD Klassik) kristálytiszta modern hangzással és látható zenekari ütő- és vonósmunkával mutatja be a mű minden rétegét. Sir Simon Rattle és a Bajor Rádió Szimfonikus Zenekara (BRSO) 2026-os müncheni koncertje (34:03, Isarphilharmonie, ARD Klassik) közel két perccel feszesebb, színházian robbanékony és izzó rézfúvós-energiával teljesíti ki az élő A/B összehasonlítást. Harmadik, archív történelmi dokumentumként maga Igor Sztravinszkij 1960-as Columbia Symphony Orchestra felvétele (31:35) szikár, szárazabb és szigorúan objektív ritmikai fegyelemmel tükrözi a szerző saját érett szemléletét.',
   comparativeListeningGuideLayman:
-    'Most már három teljesen különböző előadás között válthatsz: alapból Cristian Măcelaru és a WDR Sinfonieorchester 2022-es, élőben itt a Szalonban induló HD kölni koncertje szól, ahol közelről láthatod a vonósok, kürtök és ütősök fergeteges játékát! Mellette egyetlen kattintással összevetheted Leonard Bernstein tüzes, partitúrás 1958-as felvételével és magával Igor Sztravinszkij 1960-as, szikár és villámgyors saját vezényletével is.',
+    'Három lenyűgöző előadás között válthatsz: Cristian Măcelaru 2022-es kölni HD koncertje (35:47) tágas, borotvaélesen átlátható modern előadás, Sir Simon Rattle és a müncheni Bajor Rádió Szimfonikus Zenekara (34:03) pedig gyorsabb, tüzesebb, színházian kirobbanó koncertélmény. Harmadik, történelmi bónuszként magát Igor Sztravinszkijt is meghallgathatod 1960-ból (31:35, ez a szerzői felvétel kiadói korlátozás miatt csak a YouTube-on játszható le).',
   formalSections: [
     {
       id: 'sacre-p1-intro',
@@ -291,7 +291,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       musicologicalAnalysis:
         'A 20. századi zenekari irodalom egyik legnehezebb és leghíresebb fináléja (Peter Hill, 2000), amely Lucy Weir (2013) színpadtörténeti elemzése szerint a 20. század négy nagy balettrendezésében is a modern táncművészet legfőbb fizikai és szimbolikus erőpróbájává vált. A nagyívű rondóformában (A-B-A-C-A) az Open Music Theory (Shaffer, Hughes, Moseley, 2014) két pulzusrétegének szélsőséges elválását halljuk: míg a villámgyors tizenhatod-osztásréteg (division layer) állandó marad, az A-szakasz sebesen váltakozó ütemei (3/16, 2/16, 3/16, 2/8, 5/16) és az ütemvonalakon átkötött (tied) hangok minden hagyományos páros, hármas vagy négyes csoportosítási réteget (grouping layer) szétzúznak. A teljes zenekar feszült csendek (rests) és üstdob-nagydob csapások között ugrik előre, a középső epizódokban a kürtök és az üstdobok hipnotikus, szaggatott párbeszéde fokozza a kimerülésig tartó extázist, majd az utolsó visszatérés után a fuvolák felfelé süvítő skáláját egyetlen brutális, mély záróütés metszi el: a Kiválasztott összeesik.',
       laymanGuide:
-        'Elérkeztél a 20. századi zene egyik legelképesztőbb fináléjához: a Kiválasztott lány addig táncol, míg holtan össze nem esik. Figyeld meg Cristian Măcelaru élő kölni HD koncertfelvételén a vonósok és az ütőhangszeresek megfeszített összjátékát (vagy Bernstein partitúrás videóján a kottát): a legkisebb tizenhatod-lüktetés végig egyforma marad, de a karmesternek minden másodpercben más hosszúságú, 3/16-os, 2/16-os, 5/16-os csoportokat és ütemvonalakon átkötött ütéseket kell összetartania! Vesd össze Măcelaru borotvaéles élő előadását Bernstein tüzes drámájával és Sztravinszkij saját 1960-as felvételével: egészen az utolsó, mindent lezáró dobbanásig lebilincselő élmény!',
+        'Elérkeztél a 20. századi zene egyik legelképesztőbb fináléjához: a Kiválasztott lány addig táncol, míg holtan össze nem esik. Figyeld meg Cristian Măcelaru kölni vagy Sir Simon Rattle müncheni élő HD koncertfelvételén a vonósok és az ütőhangszeresek megfeszített összjátékát: a legkisebb tizenhatod-lüktetés végig egyforma marad, de a karmesternek minden másodpercben más hosszúságú, 3/16-os, 2/16-os, 5/16-os csoportokat és ütemvonalakon átkötött ütéseket kell összetartania! Vesd össze Măcelaru precíz építkezését Rattle tüzes müncheni drámájával és Sztravinszkij saját 1960-as felvételével: egészen az utolsó, mindent lezáró dobbanásig lebilincselő élmény!',
       listeningFocus: [
         'Az állandó tizenhatod-osztás felett száguldó, aszimmetrikus csoportosítás (3/16, 2/16 és 5/16 váltakozása) és az éles szünetek',
         'A középső rész könyörtelen kürt- és üstdob-fokozása az ütemvonalakon átnyúló hangsúlyokkal',
@@ -334,41 +334,43 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       interpretationCharacter:
         'Korszerű, kristálytiszta 2022-es kölni HD koncertfelvétel precíz ritmikai kontúrokkal, látható vonós- és ütőhangszeres artikulációval és hivatalos másodpercpontos fejezetbontással.',
       recommendedFor:
-        'Azonnali, hibamentes beágyazott lejátszáshoz és élő koncertélményhez: láthatod közelről a nyolcad-lüktetést kalapáló vonóskart és a Danse sacrale ütőhangszeres katarzisát.',
+        'Élő koncertélményhez: láthatod közelről a nyolcad-lüktetést kalapáló vonóskart és a Danse sacrale ütőhangszeres katarzisát.',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'stravinsky-sacre-bernstein',
-      performerIds: ['bernstein'],
-      performerSummary: 'Leonard Bernstein · New York Philharmonic (1958, partitúrával)',
-      ensembleOrInstrument: 'New York Philharmonic (szinkronizált zenekari partitúrával)',
-      recordingYear: 1958,
-      labelOrVenue: 'Columbia Masterworks / Hotel St. George, New York',
-      youtubeVideoId: 'rP42C-4zL3w',
-      totalDurationSec: 2078,
+      id: 'stravinsky-sacre-rattle-brso',
+      performerIds: ['simon-rattle'],
+      performerSummary:
+        'Sir Simon Rattle · Bajor Rádió Szimfonikus Zenekara (BRSO, München, 2026)',
+      ensembleOrInstrument:
+        'Bavarian Radio Symphony Orchestra (BRSO, élő koncert, ARD Klassik)',
+      recordingYear: 2026,
+      labelOrVenue: 'Isarphilharmonie, München / ARD Klassik (2026)',
+      youtubeVideoId: 'KKk8gr1chTc',
+      totalDurationSec: 2043,
       timingSource: 'youtube-chapters',
       sectionTimings: [
         { sectionId: 'sacre-p1-intro', startSec: 0, endSec: 208 },
-        { sectionId: 'sacre-p1-augurs', startSec: 208, endSec: 406 },
-        { sectionId: 'sacre-p1-abduction', startSec: 406, endSec: 483 },
-        { sectionId: 'sacre-p1-rounds', startSec: 483, endSec: 705 },
-        { sectionId: 'sacre-p1-tribes', startSec: 705, endSec: 817 },
-        { sectionId: 'sacre-p1-sage', startSec: 817, endSec: 879 },
-        { sectionId: 'sacre-p1-earth', startSec: 879, endSec: 952 },
-        { sectionId: 'sacre-p2-intro', startSec: 952, endSec: 1262 },
-        { sectionId: 'sacre-p2-circles', startSec: 1262, endSec: 1460 },
-        { sectionId: 'sacre-p2-glorification', startSec: 1460, endSec: 1552 },
-        { sectionId: 'sacre-p2-evocation', startSec: 1552, endSec: 1604 },
-        { sectionId: 'sacre-p2-ancestors', startSec: 1604, endSec: 1807 },
-        { sectionId: 'sacre-p2-sacrificial', startSec: 1807, endSec: 2078 },
+        { sectionId: 'sacre-p1-augurs', startSec: 208, endSec: 396 },
+        { sectionId: 'sacre-p1-abduction', startSec: 396, endSec: 474 },
+        { sectionId: 'sacre-p1-rounds', startSec: 474, endSec: 677 },
+        { sectionId: 'sacre-p1-tribes', startSec: 677, endSec: 833 },
+        { sectionId: 'sacre-p1-sage', startSec: 833, endSec: 853 },
+        { sectionId: 'sacre-p1-earth', startSec: 853, endSec: 935 },
+        { sectionId: 'sacre-p2-intro', startSec: 935, endSec: 1200 },
+        { sectionId: 'sacre-p2-circles', startSec: 1200, endSec: 1375 },
+        { sectionId: 'sacre-p2-glorification', startSec: 1375, endSec: 1475 },
+        { sectionId: 'sacre-p2-evocation', startSec: 1475, endSec: 1517 },
+        { sectionId: 'sacre-p2-ancestors', startSec: 1517, endSec: 1729 },
+        { sectionId: 'sacre-p2-sacrificial', startSec: 1729, endSec: 2043 },
       ],
       interpretationCharacter:
-        'Izzó színházi drámaiság, hatalmas dinamikai feszültség és hipnotikus éjszakai atmoszféra; a felvételhez maga Igor Sztravinszkij is legendás elismeréssel („Wow!”) fűzött megjegyzést.',
+        'Izzó színházi drámaiságú, közel két perccel feszesebb müncheni HD élő koncertfelvétel (34:03): Sir Simon Rattle és a BRSO hatalmas rézfúvós-energiával, borotvaéles ritmikai hangsúlyokkal és mind a 13 pontos fejezetidőbélyeggel teszi felejthetetlenné az A/B összevetést.',
       recommendedFor:
-        'Partitúra-olvasáshoz (külső YouTube + szinkron időmérő): a videón futó zenekari kottával szemmel is követheted a híres Sacre-akkordot, a politonális rétegeket és a Danse sacrale őrült ütemváltásait.',
-      embedVerified: false,
-      embedRestricted: true,
+        'Feszült, dinamikus A/B pár Măcelaru mellé: ugorj át a Tavaszi jóslatokra vagy a Danse sacrale fináléra, és vesd össze a két zenekar artikulációját!',
+      embedVerified: true,
+      embedRestricted: false,
     },
     {
       id: 'stravinsky-sacre-stravinsky',
@@ -398,7 +400,7 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       interpretationCharacter:
         'A zeneszerző saját, 1960-as sztereó referenciafelvétele: négy perccel feszesebb, szárazabb, kristálytisztán artikulált és szigorúan objektív ritmikai feszességgel vezényelt olvasat.',
       recommendedFor:
-        'A/B/C összehasonlításhoz (külső YouTube + szinkron időmérő): közvetlenül hallhatod, milyen szikár, precíz tempóban képzelte el saját remekművét maga a szerző (az Adoration-pillanat 13:05-nél külön is megfigyelhető).',
+        'Pótolhatatlan szerzői dokumentum: közvetlenül hallhatod, milyen szikár, precíz tempóban képzelte el saját remekművét maga Igor Sztravinszkij.',
       embedVerified: false,
       embedRestricted: true,
     },

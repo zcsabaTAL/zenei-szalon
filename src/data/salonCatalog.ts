@@ -1975,6 +1975,94 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Hatalmas létszámú amerikai egyetemi zenekar és kórus, amelynek élő koncertjén igazán átélheted a Carmina Burana közösségi, sodró erejét.',
     ...PERFORMER_BIOGRAPHIES['uc-davis-symphony']!,
   },
+  {
+    id: 'ensemble-enharmonia',
+    name: 'Ensemble Enharmonia',
+    role: 'együttes',
+    activeTradition: 'Európai középkori és kora reneszánsz régizenei műhely',
+    artisticProfile:
+      'Középkori ibériai és mediterrán ének- és hangszeres repertoárra specializálódott együttes, amely X. Alfonz Santa Maria, Strela do dia (CSM 100) tételét áttetsző dallamvezetéssel és táncos ritmikával szólaltatja meg.',
+    laymanProfile:
+      'Elmélyült, mégis lendületes régizenei együttes, amely gyönyörű középkori hangszínekkel kelti életre a 13. századi spanyol királyi udvar híres Mária-énekét.',
+    ...PERFORMER_BIOGRAPHIES['ensemble-enharmonia']!,
+  },
+  {
+    id: 'bartholomew-faire',
+    name: 'Bartholomew Faire',
+    role: 'együttes',
+    activeTradition: 'Középkori és reneszánsz vokális-hangszeres régizenei hagyomány',
+    artisticProfile:
+      'Korhű középkori hangszerekkel és vokális szólamokkal dolgozó régizenei együttes, amely a montserrati Llibre Vermell „Ad mortem festinamus” haláltáncát rituális, kibontott nagyívű formában adja elő.',
+    laymanProfile:
+      'Középkori hangszerekkel és énekkarral játszó együttes, amely mély, ünnepélyes és hipnotikus utazássá tágítja az 1399-es haláltáncot.',
+    ...PERFORMER_BIOGRAPHIES['bartholomew-faire']!,
+  },
+  {
+    id: 'nathalie-stutzmann',
+    name: 'Nathalie Stutzmann',
+    role: 'karmester',
+    activeTradition: 'Francia-német romantikus szimfonikus hagyomány (London Symphony Orchestra)',
+    artisticProfile:
+      'Énekesi múltjából fakadó kivételes frazeálási érzékkel és szigorú építészeti világossággal vezénylő francia karmester, aki a London Symphony Orchestra élén gazdag, mélyen lélegző Brahms IV. szimfóniát formál meg.',
+    laymanProfile:
+      'Világhírű francia karmesternő és énekesnő, akinek vezénylése alatt a Londoni Szimfonikusok szinte énekelve, hatalmas érzelmi ívvel szólaltatják meg Brahms IV. szimfóniáját.',
+    ...PERFORMER_BIOGRAPHIES['nathalie-stutzmann']!,
+  },
+  {
+    id: 'graindelavoix',
+    name: 'Björn Schmelzer · Graindelavoix',
+    role: 'együttes',
+    activeTradition: 'Antwerpeni kísérleti-historikus középkori vokális műhely',
+    artisticProfile:
+      'Björn Schmelzer antwerpeni vokális kollektívája, amely Guillaume de Machaut Messe de Nostre Dame-ját merész, mediterrán-archaikus hangképzéssel, élő díszítésekkel és teljes liturgikus feszültséggel kelti életre.',
+    laymanProfile:
+      'Bátor, lenyűgözően különleges belga énekegyüttes: náluk a 14. századi katedráliszene nem múzeumi kiállítás, hanem vibráló, zsigeri emberi ének.',
+    ...PERFORMER_BIOGRAPHIES['graindelavoix']!,
+  },
+  {
+    id: 'franz-welser-most',
+    name: 'Franz Welser-Möst',
+    role: 'karmester',
+    activeTradition: 'Osztrák-amerikai szimfonikus hagyomány (The Cleveland Orchestra)',
+    artisticProfile:
+      'A The Cleveland Orchestra hosszú ideje hivatalban lévő osztrák zeneigazgatója, aki kristálytiszta zenekari egyensúllyal és feszes ritmikai precizitással formálja meg Prokofjev Rómeó és Júlia Lovagok táncát.',
+    laymanProfile:
+      'A világhírű Cleveland Orchestra osztrák vezető karmestere, aki borotvaéles ritmussal és félelmetesen pontos rézfúvóshangzással vezényli Prokofjev Lovagok táncát.',
+    ...PERFORMER_BIOGRAPHIES['franz-welser-most']!,
+  },
+  {
+    id: 'boris-berezovsky',
+    name: 'Boris Berezovsky',
+    role: 'zongoraművész',
+    activeTradition: 'Orosz virtuóz zongoraiskola (Moszkva / Párizs)',
+    artisticProfile:
+      'A Csajkovszkij Verseny 1990-es aranyérmese, aki a Radio France Filharmonikus Zenekarával és Constantin Trinks vezényletével páratlan erővel és színgazdagsággal szólaltatja meg Liszt Totentanzát.',
+    laymanProfile:
+      'Elképesztő technikájú orosz sztárzongorista, aki élő párizsi koncertjén szinte szikrákat szórva, megállíthatatlan tűzzel játssza el Liszt Haláltáncát.',
+    ...PERFORMER_BIOGRAPHIES['boris-berezovsky']!,
+  },
+  {
+    id: 'nikolai-lugansky',
+    name: 'Nikolai Lugansky',
+    role: 'zongoraművész',
+    activeTradition: 'Moszkvai Konzervatórium orosz romantikus zongoraiskolája',
+    artisticProfile:
+      'Napjaink egyik legmeghatározóbb Rahmanyinov-tolmácsolója, aki a cisz-moll prelűd harangmotívumát mély, nemes zongorahangzással, tágas légzéssel és tökéletesen felépített drámai csúcsponttal adja elő.',
+    laymanProfile:
+      'Korunk egyik legnagyobb Rahmanyinov-zongoristája: mély, zengő haranghangzása és tökéletesen adagolt feszültsége azonnal beszippant.',
+    ...PERFORMER_BIOGRAPHIES['nikolai-lugansky']!,
+  },
+  {
+    id: 'anna-lapwood',
+    name: 'Anna Lapwood',
+    role: 'orgonaművész',
+    activeTradition: 'Brit katedrális- és koncertorgona-hagyomány (Royal Albert Hall)',
+    artisticProfile:
+      'A londoni Royal Albert Hall hivatalos orgonaművésze, aki a 9999 sípos Henry Willis nagyorgonán élőben kelti életre Hans Zimmer Interstellar-szvitjének kozmikus regisztrációs ívét.',
+    laymanProfile:
+      'A londoni Royal Albert Hall világhírű fiatal orgonaművésze, aki egy 9999 sípos óriásorgonán, élőben rengeti meg a teret Hans Zimmer Interstellarjával.',
+    ...PERFORMER_BIOGRAPHIES['anna-lapwood']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [

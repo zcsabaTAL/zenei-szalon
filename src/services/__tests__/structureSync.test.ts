@@ -233,7 +233,7 @@ describe('structureSync service', () => {
       ).activeSection?.id,
     ).toBe('mahler5-mvt1');
 
-    // Adagietto tempo-contrast proportional sync: midpoint of Orozco 10:34 (2779..3413 -> 3096s) maps to midpoint of Rattle 9:33 (2673..3246 -> 2959.5s)
+    // Adagietto tempo-contrast proportional sync: midpoint of Orozco 10:34 (2779..3413 -> 3096s) maps to midpoint of Nelsons 11:11 (2919..3590 -> 3254.5s)
     const adagiettoMid = computeStructureSyncTarget(
       mahlerOrozco,
       mahlerRattle,
@@ -241,7 +241,7 @@ describe('structureSync service', () => {
     );
     expect(adagiettoMid?.sectionId).toBe('mahler5-mvt4');
     expect(adagiettoMid?.relativeProgress).toBeCloseTo(0.5, 5);
-    expect(adagiettoMid?.targetTimeSec).toBeCloseTo(2959.5, 5);
+    expect(adagiettoMid?.targetTimeSec).toBeCloseTo(3254.5, 5);
 
     // Same applause-offset guarantee for Brahms 4 (Orozco startSec: 24 vs Rattle startSec: 0)
     const brahmsOrozco = BRAHMS_SYM4.recordings[0]!;

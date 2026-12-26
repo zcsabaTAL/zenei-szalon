@@ -20,9 +20,9 @@ export const MAHLER_SYM5: MusicalWork = {
   synopsisLayman:
     'Mahler ötödik szimfóniája egy több mint egyórás, egész világot átfogó érzelmi utazás a sötét gyásztól a ragyogó életörömig. Egyetlen magányos trombita ünnepélyes, megrendítő jelzésével indul, majd viharos kétségbeesésen, egy varázslatos, szólókürttel tündöklő osztrák táncos középtételen és a zenetörténet egyik legismertebb, csak vonósokra és hárfára írt szerelmi vallomásán (Adagietto) át érkezik meg a szellemes, ellenállhatatlanul életigenlő, diadalmas fináléba.',
   comparativeListeningGuide:
-    'A két élő koncertfelvétel összevetése kiválóan megvilágítja Mahler tempó- és hangszíndramaturgiájának tág határait (Theodor W. Adorno, 1960; James L. Zychowicz, 2011). Ahogyan Zychowicz a Gesamtausgabe kottakiadásai és a Bruno Waltertől Leonard Bernsteinig ívelő előadói hagyomány elemzése során rámutat, Mahler műveiben a kottában nem teljesen rögzíthető rétegek (az 1920-as évektől elterjedő állandó vonós vibrato és a kifejező portamento aránya), valamint a másodlagos paraméterek (dinamika, artikuláció, hangszín) önálló szerkezetalkotó erővel bírnak. Andrés Orozco-Estrada és a hr-Sinfonieorchester frankfurti előadása (76:38) bő hét perccel tágasabb, monumentálisabb ívet rajzol, amelyben a IV. Adagietto 10 perc 34 másodpercig (10:34) bontakozik ki elmélyült, súlyos lírával és tágas szünetekkel. Sir Simon Rattle és a Berliner Philharmoniker szinkronizált partitúrás előadása (69:04) karcsúbb, lendületesebb és sűrűbben izzó: az Adagietto 9 perc 33 másodperces (9:33), bő egy perccel folyékonyabb tempója és áttetszőbb portamento-kezelése közelebb áll a korabeli (Willem Mengelberg és Bruno Walter nevével fémjelzett) szerelmi vallomás karakterhez, szemben a késő huszadik századi lassú rekviem-hagyománnyal.',
+    'A két élő koncertfelvétel összevetése kiválóan megvilágítja Mahler tempó- és hangszíndramaturgiájának tág határait (Theodor W. Adorno, 1960; James L. Zychowicz, 2011). Ahogyan Zychowicz a Gesamtausgabe kottakiadásai és a Bruno Waltertől Leonard Bernsteinig ívelő előadói hagyomány elemzése során rámutat, Mahler műveiben a kottában nem teljesen rögzíthető rétegek (az 1920-as évektől elterjedő állandó vonós vibrato és a kifejező portamento aránya), valamint a másodlagos paraméterek (dinamika, artikuláció, hangszín) önálló szerkezetalkotó erővel bírnak. Andrés Orozco-Estrada és a hr-Sinfonieorchester frankfurti előadása (76:38) áttetszőbb kamarazenei párbeszédekkel és 10 perc 34 másodperces (10:34) IV. Adagiettóval rajzolja meg a ciklust. Andris Nelsons és a Lucerne Festival Orchestra 2015-ös luzerni élő koncertje (76:10, KKL Luzern) feszesebb I. gyászindulót és ragyogóbb, izzóan monumentális zenekari hangtömböket állít szembe a még tágasabb, 11 perc 11 másodperces (11:11) meditatív Adagiettóval és egy sziporkázóan sodró Rondo-Fináléval.',
   comparativeListeningGuideLayman:
-    'Különösen izgalmas a két karmester közötti A/B váltás a híres negyedik tételben, az Adagiettóban: Andrés Orozco-Estrada több mint egy perccel lassabban, elmélyült, tágas nyugalommal (10:34) vezeti a vonósokat és a hárfát, míg Sir Simon Rattle folyékonyabban, szinte suttogó, intim szerelmi vallomásként (9:33) formálja ugyanazt a kottát, miközben a képernyőn a teljes partitúrát is követhetjük.',
+    'Különösen izgalmas a két karmester közötti A/B váltás a híres negyedik tételben, az Adagiettóban és a hatalmas fináléban: Andrés Orozco-Estrada frankfurti koncertjén a letisztult, kamarazenei részletek és a 10:34-es Adagietto ragad magával, míg Andris Nelsons és a Luzerni Fesztiválzenekar (2015) még elmélyültebb, 11:11-es, szinte időtlen vonós-hárfa álomba merül, majd kirobbanó, ünnepi fináléval zárja a művet.',
   formalSections: [
     {
       id: 'mahler5-mvt1',
@@ -172,29 +172,29 @@ export const MAHLER_SYM5: MusicalWork = {
       embedRestricted: false,
     },
     {
-      id: 'mahler-sym5-rattle',
-      performerIds: ['simon-rattle'],
+      id: 'mahler-sym5-nelsons',
+      performerIds: ['andris-nelsons'],
       performerSummary:
-        'Sir Simon Rattle és a Berliner Philharmoniker (partitúrával)',
-      ensembleOrInstrument: 'Berliner Philharmoniker (szinkronizált kottával)',
-      recordingYear: 2002,
-      labelOrVenue: 'Berliner Philharmoniker (szinkronizált partitúrával)',
-      youtubeVideoId: 'mVjHOp2SFfU',
-      totalDurationSec: 4144,
+        'Andris Nelsons · Lucerne Festival Orchestra (KKL Luzern, 2015)',
+      ensembleOrInstrument: 'Lucerne Festival Orchestra',
+      recordingYear: 2015,
+      labelOrVenue: 'KKL Luzern / DW Classical Music (élő koncert, 2015)',
+      youtubeVideoId: 'oky-C8CUQUg',
+      totalDurationSec: 4570,
       timingSource: 'youtube-chapters',
       sectionTimings: [
-        { sectionId: 'mahler5-mvt1', startSec: 0, endSec: 784 },
-        { sectionId: 'mahler5-mvt2', startSec: 784, endSec: 1654 },
-        { sectionId: 'mahler5-mvt3', startSec: 1654, endSec: 2673 },
-        { sectionId: 'mahler5-mvt4', startSec: 2673, endSec: 3246 },
-        { sectionId: 'mahler5-mvt5', startSec: 3246, endSec: 4144 },
+        { sectionId: 'mahler5-mvt1', startSec: 0, endSec: 850 },
+        { sectionId: 'mahler5-mvt2', startSec: 850, endSec: 1825 },
+        { sectionId: 'mahler5-mvt3', startSec: 1825, endSec: 2919 },
+        { sectionId: 'mahler5-mvt4', startSec: 2919, endSec: 3590 },
+        { sectionId: 'mahler5-mvt5', startSec: 3590, endSec: 4570 },
       ],
       interpretationCharacter:
-        'Feszesebb, izzóan koncentrált 69 perces olvasat a Berlini Filharmonikusok páratlan virtuozitásával és bő egy perccel folyékonyabb, 9:33-as Adagiettóval, szinkronizált partitúrával.',
+        'Szuggesztív, hatalmas dinamikai kontrasztokkal teli luzerni élő koncertfelvétel (76:10): a világ elit zenészeiből álló Lucerne Festival Orchestra páratlan vonósfénnyel formálja az elmélyült, 11:11-es Adagiettót és a diadalmas Rondo-Finálét.',
       recommendedFor:
-        'A mahleri polifónia, a III. tétel táncszövetének, a IV. tétel áramlóbb tempójának és a finálé kettős fúgájának kottából történő követéséhez.',
-      embedVerified: false,
-      embedRestricted: true,
+        'A mahleri polifónia, a KKL Luzern legendás akusztikája, a III. tétel táncszövetének és a finálé kettős fúgájának élő koncertes összevetéséhez.',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

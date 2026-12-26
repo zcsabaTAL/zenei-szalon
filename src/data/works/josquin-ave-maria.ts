@@ -20,9 +20,9 @@ export const JOSQUIN_AVE_MARIA: MusicalWork = {
   synopsisLayman:
     'Ha egyetlen darabon szeretnéd megérteni, mitől olyan varázslatos és időtlen a reneszánsz kóruszene, akkor Josquin des Prez Ave Mariája a tökéletes belépő! 1485 körül született, mégis hihetetlenül friss és átlátható: Josquin szakított a régi, túlzsúfolt középkori sűrűséggel, és kitalálta a „zenei stafétabotot”. Az elején figyeld meg, hogyan lép be egyesével a szoprán, az alt, a tenor és a basszus ugyanazzal az angyali dallammal, mintha négy énekes szép sorban átadná egymásnak a fényt egy visszhangos katedrálisban! Aztán a négy szólam játékos párokba rendeződik (a két magas hang felelget a két mélynek), majd a darab közepén, az „Ave vera virginitas” sornál hirtelen átvált a ritmus egy lebegő, ringatózó hármas lüktetésbe! A legszebb pillanat azonban a legvége: amikor az imádság elér a személyes kéréshez („O Mater Dei, memento mei” - Isten anyja, emlékezz rám), a sokszólamú fonat egyszerre elhallgat, és mind a négy szólam együtt, lassú, szívbe markoló, kristálytiszta akkordokban suttogja el az utolsó szavakat!',
   comparativeListeningGuide:
-    'Két világszínvonalú brit énekegyüttes teszi lehetővé Josquin szövetszerű polifóniájának mikroszkopikus összehasonlítását (Roger Wibberley, 1996). Az alapértelmezett, beágyazva azonnal lejátszható felvételen a VOCES8 2020-as interpretációja (5:57) szinte lézerpontos intonációval, éteri akusztikai egyensúllyal és üvegtiszta dinamikai árnyalással emeli ki a zárlatok musica ficta harmóniáit és a záró „O Mater Dei” homofóniájának megállított idejét. A B felvételen a karmester nélkül dolgozó Stile Antico 2021-es előadása (5:51, külső YouTube + szinkron időmérő módban) meleg, kamarazeneien lélegző és rendkívül rugalmas: mivel az énekesek közvetlenül egymásra figyelve formálják a frázisokat, a biciniumok (szólampárok) felelgetése és a hármas ütemű „Ave vera virginitas” szakasz különösen természetes, élő ívet kap.',
+    'Két világszínvonalú brit énekegyüttes teszi lehetővé Josquin szövetszerű polifóniájának mikroszkopikus összehasonlítását (Roger Wibberley, 1996). A VOCES8 2020-as interpretációja (5:57) szinte lézerpontos intonációval, éteri akusztikai egyensúllyal és üvegtiszta dinamikai árnyalással emeli ki a zárlatok musica ficta harmóniáit és a záró „O Mater Dei” homofóniájának megállított idejét. A B felvételen a Peter Phillips vezette The Tallis Scholars ikonikus előadása (5:27) fél perccel feszesebb, ragyogóan áttetsző reneszánsz katedrálishangzással, egyenes, vibratómentes vonalvezetéssel mutatja meg a négyszólamú imitációs háló szerkezeti fegyelmét.',
   comparativeListeningGuideLayman:
-    'Két csodálatos brit énekegyüttes énekli el ugyanazt a négyszólamú mesterművet, alig néhány másodperc hosszúságbeli eltéréssel, mégis érezhető a különbség! Az alapértelmezett, azonnal induló VOCES8 felvétel (5:57) hangzása olyan kristálytiszta és sima, mint a csiszolt üveg: náluk szinte látod magad előtt a levegőben lebegő akkordokat, főleg a legutolsó, szívbemarkoló „O Mater Dei” imádságnál! A B felvételen (külső YouTube-ablakban, szinkron időmérővel) a Stile Antico (5:51) karmester nélkül, igazi kamarazenészként, egymás szemét figyelve énekel, ezért a hangzásuk meleg, emberközeli és csodásan lélegző.',
+    'Két csodálatos brit énekegyüttes énekli el ugyanazt a négyszólamú mesterművet, mégis rögtön hallod a különbséget! A VOCES8 felvétele (5:57) olyan sima, meleg és lebegő, mint a csiszolt üveg, különösen a legutolsó, szívbemarkoló „O Mater Dei” imádságnál. A The Tallis Scholars (Peter Phillips vezényletével, 5:27) valamivel élénkebb, kristályfényű, tiszta katedrális-hangzással emeli ki a négy szólam egymásnak felelgető párbeszédét.',
   formalSections: [
     {
       id: 'josquin-ave-maria-full',
@@ -63,31 +63,31 @@ export const JOSQUIN_AVE_MARIA: MusicalWork = {
         { sectionId: 'josquin-ave-maria-full', startSec: 0, endSec: 357 },
       ],
       interpretationCharacter:
-        'Kristálytiszta akusztikai egyensúlyú, éteri intonációjú előadás (5:57, beágyazva azonnal lejátszható): minden imitációs belépés és musica ficta zárlat borotvaélesen csillog, a záró „O Mater Dei” homofóniája pedig szinte megállítja az időt.',
+        'Kristálytiszta akusztikai egyensúlyú, éteri intonációjú előadás (5:57): minden imitációs belépés és musica ficta zárlat borotvaélesen csillog, a záró „O Mater Dei” homofóniája pedig szinte megállítja az időt.',
       recommendedFor:
-        'Tökéletes első hallgatásra közvetlenül a Szalonban: a VOCES8 üvegtiszta, lebegő templomi akusztikával bontja ki Josquin polifóniáját!',
+        'Tökéletes első hallgatásra: a VOCES8 üvegtiszta, lebegő templomi akusztikával bontja ki Josquin polifóniáját!',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'josquin-ave-maria-stile-antico',
-      performerIds: ['stile-antico'],
-      performerSummary: 'Stile Antico (karmester nélküli brit énekegyüttes)',
-      ensembleOrInstrument: 'Stile Antico (a cappella reneszánsz énekegyüttes)',
-      recordingYear: 2021,
-      labelOrVenue: 'Decca Classics / Stile Antico (stúdiófelvétel)',
-      youtubeVideoId: 'xGkb5KFwx1I',
-      totalDurationSec: 351,
+      id: 'josquin-ave-maria-tallis',
+      performerIds: ['tallis-scholars'],
+      performerSummary: 'The Tallis Scholars · Peter Phillips (reneszánsz etalon)',
+      ensembleOrInstrument: 'The Tallis Scholars (a cappella énekegyüttes, vezényel: Peter Phillips)',
+      recordingYear: 1995,
+      labelOrVenue: 'Gimell Records / The Tallis Scholars (Peter Phillips)',
+      youtubeVideoId: 'scQ5YBRpwNg',
+      totalDurationSec: 327,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'josquin-ave-maria-full', startSec: 0, endSec: 351 },
+        { sectionId: 'josquin-ave-maria-full', startSec: 0, endSec: 327 },
       ],
       interpretationCharacter:
-        'Meleg tónusú, organikus lélegzésű, karmester nélküli kamarazenei előadás (5:51): a szólamok belépései és a bicinium-párbeszédek természetes szövegmondással, feszültség nélkül bontakoznak ki.',
+        'A reneszánsz vokális polifónia világhírű angol referencia-előadása (5:27): Peter Phillips egyenes, vibratómentes szólamfénye és feszesebb tempója röntgenélességgel rajzolja ki a biciniumok felelgetését és a hármas ütemű csúcspontot.',
       recommendedFor:
-        'Remek A/B pár a VOCES8 mellé: Decca/VEVO kiadói korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal érhető el!',
-      embedVerified: false,
-      embedRestricted: true,
+        'Ideális A/B összevetés a VOCES8 mellé: hallgasd meg, mennyivel feszesebb és katedrális-fényűbb a The Tallis Scholars klasszikus olvasata!',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

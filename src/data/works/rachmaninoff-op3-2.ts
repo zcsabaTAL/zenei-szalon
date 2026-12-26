@@ -19,9 +19,9 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
   synopsisLayman:
     'El tudod hinni, hogy Rahmanyinov mindössze 19 éves volt, amikor megírta ezt a négyperces zongorabombát? Annyira világhírű lett vele, hogy élete végéig szinte egyetlen koncertet sem tudott úgy befejezni, hogy a közönség ne kiabálta volna: „Cisz-moll!” A darab a moszkvai templomok mély, megrendítő harangjait idézi meg három világos szakaszban. Az elején három súlyos, mély basszushang (A - Gisz - Cisz) kondul meg, mintha egy hatalmas rézharangot húznának meg, majd halk, sötét visszhangok felelgetnek neki. Aztán a közepén (Agitato) hirtelen felzaklatott, nyugtalan, egyre gyorsuló kromatikus futamok söpörnek végig a billentyűkön, mintha vihar kerekedne. És ekkor jön a libabőrös csúcspont: Rahmanyinov két kéz helyett szinte egy egész zenekart írt bele négy kottasorba, és a három híres haranghang sfff erővel, fülsiketítő katedrálisi pompával robban vissza, hogy a végén szinte a föld alá süllyedő suttogásban csendesedjen el!',
   comparativeListeningGuide:
-    'Páratlan zenetörténeti és előadáskritikai élményt kínál ez a hármas összevetés (Blair Johnston, 2014). Az alapértelmezett, beágyazva azonnal indítható felvételen Emil Gilels 1969-es archív koncertelőadását hallod (4:08), amely bronzos hangszínnel, acélos harangbillentéssel és rendíthetetlen, szimfonikus erejű négysoros reprízzel bontja ki a művet. A második felvételen (3:46, kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal) magát a zeneszerzőt, Szergej Rahmanyinovot hallod: 1919-es amerikai Ampico gépzongora-tekercsének Wayne Stahnke által készített, világhírű Bösendorfer Imperial (Telarc) digitális-mechanikus rekonstrukcióján lenyűgözően szikár, fegyelmezett, minden felesleges szentimentalizmustól mentes, acélos ritmikájú szerzői játékot hallasz, elképesztő belső feszültséggel. Vladimir Ashkenazy 1975-ös klasszikus Decca stúdiófelvétele (3:50, szintén külső YouTube-módban) ezzel szemben a modern sztereó hangversenyzongora gazdagabb pedálrezonanciájával, sötétebb, bársonyosabb orosz tónussal és tágasabb harang-csúcsponttal zárja a sort.',
+    'Páratlan zenetörténeti és előadáskritikai élményt kínál ez a hármas összevetés (Blair Johnston, 2014). Emil Gilels 1969-es archív koncertelőadása (4:08) bronzos hangszínnel, acélos harangbillentéssel és rendíthetetlen, szimfonikus erejű négysoros reprízzel bontja ki a művet. Nikolai Lugansky 2019-es előadása (4:55) tágasabb, sötéten zengő orosz harangrezonanciával, mély költőiséggel és aprólékosan adagolt Agitato-fokozással nyújt kiváló kortárs A/B kontrasztot. Harmadik, archív történelmi dokumentumként magát a zeneszerzőt, Szergej Rahmanyinovot hallhatod 1919-es Ampico gépzongora-tekercsének Wayne Stahnke-féle Bösendorfer Imperial (Telarc) rekonstrukcióján (3:46): meglepően szikár, fegyelmezett, minden felesleges szentimentalizmustól mentes szerzői játék.',
   comparativeListeningGuideLayman:
-    'Igazi időutazás és három legendás zongorista találkozása vár rád! Azonnal itt a Szalonban elindíthatod Emil Gilels 1969-es, bronzos és monumentális koncertfelvételét (4:08). Mellette egyetlen kattintással (külső YouTube-ablakban + kézi szinkronnal) meghallgathatod magát Rahmanyinovot (3:46, 1919-es gépzongora-tekercsének modern Bösendorfer-rekonstrukcióján), aki meglepően feszesen, célratörően játssza a saját művét, valamint Vladimir Ashkenazy 1975-ös híres Decca-felvételét (3:50), amely sötéten bársonyos, zengő haranghangzással borít be!',
+    'Igazi időutazás és három legendás zongorista találkozása vár rád! Emil Gilels 1969-es koncertfelvétele (4:08) bronzos és monumentális, Nikolai Lugansky előadása (4:55) pedig mélyen zengő, sötéten költői orosz haranghangzással borít be. Harmadik, történelmi különlegességként pedig magát Rahmanyinovot is meghallgathatod 1919-ből (3:46, ez a szerzői archív felvétel kiadói korlátozás miatt csak a YouTube-on játszható le).',
   formalSections: [
     {
       id: 'rach-op3-2-full',
@@ -39,7 +39,7 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
         'A nyitó háromhangos, ereszkedő basszus-harangmotívum (A - Gisz - Cisz) és a halk, kísérteties akkordvisszhangok',
         'A középső Agitato szakasz nyugtalan, kromatikusan örvénylő triolái és viharos gyorsulása',
         'A négy kottasorba írt, sfff erővel berobbanó katedrálisharang-repríz',
-        'Az A/B/C előadói kontraszt: Emil Gilels beágyazva azonnal indítható, bronzos koncertjátéka szemben Rahmanyinov saját (1919-es) feszes, acélos játékával és Ashkenazy bársonyos 1975-ös pedálhangzásával',
+        'Az A/B/C előadói kontraszt: Emil Gilels bronzos 1969-es koncertjátéka, Nikolai Lugansky mélyen zengő modern olvasata és Rahmanyinov saját (1919-es) feszes, acélos szerzői felvétele',
       ],
       relatedConceptIds: [
         'node-russian-bell-prelude-rachmaninoff',
@@ -52,7 +52,7 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
     {
       id: 'rachmaninoff-op3-2-gilels',
       performerIds: ['emil-gilels'],
-      performerSummary: 'Emil Gilels (szólózongora, beágyazva hallgatható)',
+      performerSummary: 'Emil Gilels (szólózongora, 1969)',
       ensembleOrInstrument: 'Szólózongora',
       recordingYear: 1969,
       labelOrVenue: 'Archív koncertfelvétel (Emil Gilels)',
@@ -63,9 +63,29 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
         { sectionId: 'rach-op3-2-full', startSec: 0, endSec: 248 },
       ],
       interpretationCharacter:
-        'Bronzos, hatalmas hangerejű orosz zongorista-etalon (4:08, beágyazva azonnal lejátszható): Emil Gilels acélos harangbillentéssel, feszült Agitato drámával és rendíthetetlen négysoros csúcsponttal szólaltatja meg a művet.',
+        'Bronzos, hatalmas hangerejű orosz zongorista-etalon (4:08): Emil Gilels acélos harangbillentéssel, feszült Agitato drámával és rendíthetetlen négysoros csúcsponttal szólaltatja meg a művet.',
       recommendedFor:
-        'Azonnal indítható a Szalonban, és elképesztő A/B kontrasztot ad Rahmanyinov saját 1919-es játékával és Ashkenazy Decca-lemezével!',
+        'Klasszikus kiindulópont, amely lenyűgöző kontrasztot alkot Nikolai Lugansky tágasabb olvasatával és Rahmanyinov saját 1919-es játékával.',
+      embedVerified: true,
+      embedRestricted: false,
+    },
+    {
+      id: 'rachmaninoff-op3-2-lugansky',
+      performerIds: ['nikolai-lugansky'],
+      performerSummary: 'Nikolai Lugansky (szólózongora, 2019)',
+      ensembleOrInstrument: 'Szólózongora',
+      recordingYear: 2019,
+      labelOrVenue: 'Koncertfelvétel (Nikolai Lugansky)',
+      youtubeVideoId: 'qnEfzOHdOXM',
+      totalDurationSec: 295,
+      timingSource: 'curator-calibrated',
+      sectionTimings: [
+        { sectionId: 'rach-op3-2-full', startSec: 0, endSec: 295 },
+      ],
+      interpretationCharacter:
+        'Mélyen zengő, nemes arányú orosz romantikus referencia-előadás (4:55): Nikolai Lugansky dús pedálrezonanciával, sejtelmes Lento harangvisszhangokkal és hatalmas ívű, katedrálisi erejű sfff reprízzel formálja meg a darabot.',
+      recommendedFor:
+        'Kiváló A/B összevetés Emil Gilels mellé: hallgasd meg, mennyivel tágasabb lélegzettel és sötétebb harangszínekkel építkezik korunk egyik legnagyobb Rahmanyinov-zongoristája!',
       embedVerified: true,
       embedRestricted: false,
     },
@@ -87,27 +107,7 @@ export const RACHMANINOFF_OP3_2: MusicalWork = {
       interpretationCharacter:
         'Kivételes dokumentumértékű szerzői előadás (3:46): az 1919-es Ampico tekercs Wayne Stahnke-féle Bösendorfer Imperial (Telarc) rekonstrukciója kristálytiszta modern hangminőségben mutatja meg Rahmanyinov meglepően feszes, drámaian fegyelmezett, csillogóan pontos rubatóját és acélos csúcspont-építését.',
       recommendedFor:
-        'Kihagyhatatlan történelmi kincs: hallgasd meg magát Rahmanyinovot (kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal érhető el)!',
-      embedVerified: false,
-      embedRestricted: true,
-    },
-    {
-      id: 'rachmaninoff-op3-2-ashkenazy',
-      performerIds: ['vladimir-ashkenazy'],
-      performerSummary: 'Vladimir Ashkenazy (Decca, 1975)',
-      ensembleOrInstrument: 'Szólózongora (Decca)',
-      recordingYear: 1975,
-      labelOrVenue: 'Kingsway Hall, London / Decca (stúdiófelvétel)',
-      youtubeVideoId: 'CPcVmxn6bWk',
-      totalDurationSec: 230,
-      timingSource: 'curator-calibrated',
-      sectionTimings: [
-        { sectionId: 'rach-op3-2-full', startSec: 0, endSec: 230 },
-      ],
-      interpretationCharacter:
-        'Sötét, monumentális orosz romantikus referencia-felvétel (3:50): Vladimir Ashkenazy dús, mélyen zengő pedáltechnikával, sejtelmes Lento visszhangokkal és padlót rengető, katedrálisi erejű sfff reprízzel szólaltatja meg a művet.',
-      recommendedFor:
-        'Klasszikus Decca referencia-felvétel (kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal érhető el).',
+        'Pótolhatatlan zenetörténeti kincs: magát a zeneszerzőt hallhatod saját művénél.',
       embedVerified: false,
       embedRestricted: true,
     },

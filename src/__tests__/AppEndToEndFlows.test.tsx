@@ -424,7 +424,7 @@ describe('WP5: Teljes alkalmazasszintu folyamat-integracios tesztek (US-01..US-0
       'true',
     );
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(102);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(110);
 
     // Switch to Literature pillar and verify EBSCO verified citations
     await user.click(screen.getByTestId('pillar-tab-literature'));

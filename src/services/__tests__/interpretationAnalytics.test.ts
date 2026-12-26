@@ -95,44 +95,46 @@ describe('interpretationAnalytics', () => {
     }
   });
 
-  it('Mahler V. szimfónia: elkülöníti Orozco-Estrada 33 mp-es nyitó offsetjét és kiemeli a IV. Adagietto pontos (+01:01 / +11%) tempókontrasztját', () => {
+  it('Mahler V. szimfónia: elkülöníti Orozco-Estrada 33 mp-es nyitó offsetjét és kiemeli a V. Rondo-Finale pontos (+03:25 / +21%) és a IV. Adagietto (+00:37 / +6%) tempókontrasztját', () => {
     const { work, recordings } = getResolvedWork('mahler-sym5');
     const comparison = buildInterpretationComparison(work, recordings);
 
     expect(comparison.isMultiSection).toBe(true);
     expect(comparison.rows).toHaveLength(2);
     expect(comparison.maxTotalDurationSec).toBe(4598);
-    expect(comparison.minTotalDurationSec).toBe(4144);
-    expect(comparison.totalSpreadSec).toBe(454);
+    expect(comparison.minTotalDurationSec).toBe(4570);
+    expect(comparison.totalSpreadSec).toBe(28);
 
     const orozcoRow = comparison.rows.find(
       (r) => r.recordingId === 'mahler-sym5-orozco',
     )!;
-    const rattleRow = comparison.rows.find(
-      (r) => r.recordingId === 'mahler-sym5-rattle',
+    const nelsonsRow = comparison.rows.find(
+      (r) => r.recordingId === 'mahler-sym5-nelsons',
     )!;
     expect(orozcoRow.openingOffsetSec).toBe(33);
     expect(orozcoRow.openingOffsetWidthPct).toBeCloseTo((33 / 4598) * 100, 3);
-    expect(rattleRow.openingOffsetSec).toBe(0);
-    expect(rattleRow.openingOffsetWidthPct).toBe(0);
+    expect(nelsonsRow.openingOffsetSec).toBe(0);
+    expect(nelsonsRow.openingOffsetWidthPct).toBe(0);
 
-    // IV. Adagietto: Rattle 573s (09:33) vs Orozco-Estrada 634s (10:34) -> +61s, +11%
+    // IV. Adagietto: Orozco-Estrada 634s (10:34) vs Nelsons 671s (11:11) -> +37s, +6%
     const adagiettoRow = comparison.sectionRows.find(
       (row) => row.sectionId === 'mahler5-mvt4',
     )!;
-    expect(adagiettoRow.fastest?.recordingId).toBe('mahler-sym5-rattle');
-    expect(adagiettoRow.fastest?.durationSec).toBe(573);
-    expect(adagiettoRow.slowest?.recordingId).toBe('mahler-sym5-orozco');
-    expect(adagiettoRow.slowest?.durationSec).toBe(634);
-    expect(adagiettoRow.diffSec).toBe(61);
-    expect(adagiettoRow.diffPct).toBe(11);
+    expect(adagiettoRow.fastest?.recordingId).toBe('mahler-sym5-orozco');
+    expect(adagiettoRow.fastest?.durationSec).toBe(634);
+    expect(adagiettoRow.slowest?.recordingId).toBe('mahler-sym5-nelsons');
+    expect(adagiettoRow.slowest?.durationSec).toBe(671);
+    expect(adagiettoRow.diffSec).toBe(37);
+    expect(adagiettoRow.diffPct).toBe(6);
 
-    // Adagietto must be highlighted in topDivergences (meaningful >= 10% and >= 12s)
-    const adagiettoInTop = comparison.topDivergences.find(
-      (div) => div.sectionId === 'mahler5-mvt4',
+    // V. Rondo-Finale must be highlighted in topDivergences (Nelsons 980s vs Orozco 1185s -> +205s, +21%)
+    const finaleInTop = comparison.topDivergences.find(
+      (div) => div.sectionId === 'mahler5-mvt5',
     );
-    expect(adagiettoInTop).toBeDefined();
-    expect(adagiettoInTop?.isMeaningful).toBe(true);
+    expect(finaleInTop).toBeDefined();
+    expect(finaleInTop?.isMeaningful).toBe(true);
+    expect(finaleInTop?.diffSec).toBe(205);
+    expect(finaleInTop?.diffPct).toBe(21);
   });
 
   it('Kodály Háry János-szvit: a 27 mp-es nyitó taps offset nem torzítja az I. tétel tiszta zenei időtartamát', () => {

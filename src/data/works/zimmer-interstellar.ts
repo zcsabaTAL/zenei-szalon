@@ -20,9 +20,9 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
   synopsisLayman:
     'Ha valaha elgondolkodtál azon, mi köze lehet egy 21. századi sci-fi filmzenének Johann Sebastian Bach templomi orgonájához, az Interstellar-szvit megadja a leglibabőrösebb választ! Amikor Christopher Nolan felkérte Hans Zimmert, először el sem árulta neki, hogy űrfilmről van szó: csak egyetlen rövid levelet írt egy apáról és a lányáról. Zimmer ezért nem harsány űrcsatás fanfárokat, hanem egy egészen emberi, törékeny zongora- és orgonadallamot írt, majd a londoni Temple Church hatalmas, évszázados sípos orgonájára ültette rá! Hallgasd, hogyan születik meg két-három egyszerű, ismétlődő hangból és finom óraketyegésszerű lüktetésből egy egész univerzum: a kis arpeggiók (Philip Glass minimalizmusához hasonlóan) rétegről rétegre sűrűsödnek, míg végül a mély orgonapedálok és a teljes zenekar szó szerint megrengetik a teret!',
   comparativeListeningGuide:
-    'Két lenyűgözően különböző perspektívából hallhatod Zimmer kozmikus orgona- és zenekari világát (Frank Lehman, 2013). Az Imperial Orchestra szimfonikus koncertfelvétele (6:43, beágyazva is azonnal lejátszható) nagyzenekari és orgonás energiával bontja ki a fő motívumokat. Ezzel szemben Richard McVeigh 2021-es szólófelvétele (18:05, kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal) az angliai Salisbury Cathedral legendás, 1877-es Father Willis katedrálisorgonáján zenekar nélkül mutatja meg a teljes öt tételes ívet (Stay, Cornfield Chase, Dust / Day One, No Time For Caution, End Credits).',
+    'Két lenyűgözően különböző perspektívából hallhatod Zimmer kozmikus orgona- és zenekari világát (Frank Lehman, 2013). Az Imperial Orchestra szimfonikus koncertfelvétele (6:43) nagyzenekari és orgonás energiával bontja ki a fő motívumokat. Ezzel szemben Anna Lapwood élő londoni koncertje (7:48, Classic FM Live) a Royal Albert Hall 9999 sípos Henry Willis nagyorgonáján, önálló katedrálisorgona-erejével és lélegzetelállító regisztrációs ívével teszi kézzelfoghatóvá, miért válhatott a sípos orgona az Interstellar szívévé.',
   comparativeListeningGuideLayman:
-    'Igazi különlegesség ez a két felvétel együtt! Az Imperial Orchestra élő koncertje (6:43) azonnal elindul a Szalonban teljes nagyzenekarral és orgonával, míg Richard McVeigh 18 perces salisburyi szólóorgona-szvitje egyetlen óriási középkori katedrálisorgonán varázsolja eléd az egész Interstellar-történetet!',
+    'Igazi különlegesség ez a két élő koncert együtt! Az Imperial Orchestra (6:43) teljes szimfonikus zenekarral és orgonával varázsol el, míg Anna Lapwood élő Royal Albert Hall-előadása (7:48) megmutatja, hogyan képes egyetlen orgonaművész a 9999 sípos óriásorgonán szó szerint megrengetni a koncerttermet.',
   formalSections: [
     {
       id: 'interstellar-suite-full',
@@ -40,7 +40,7 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
         'A két-három hangos, bensőséges nyitómotívum (apa-lánya téma) és a súlytalanul körbeforgó a-moll / F-dúr / G-dúr akkordok',
         'A relativisztikus időmúlást idéző, ketyegő ostinato és a fokozatosan sűrűsödő (additív) arpeggiók',
         'A katedrálisorgona regisztrációs íve a halk fuvolasípoktól a 32 lábas pedálok és rézsípok padlót rengető tuttijáig',
-        'Az A/B kontraszt: az Imperial Orchestra nagyzenekari és orgonás koncertjének ragyogása szemben a Salisbury katedrális magányos Father Willis nagyorgonájával',
+        'Az A/B kontraszt: az Imperial Orchestra nagyzenekari és orgonás koncertjének ragyogása szemben Anna Lapwood szóló nagyorgona-előadásával a Royal Albert Hallban',
       ],
       relatedConceptIds: [
         'node-film-organ-minimalism-zimmer',
@@ -64,33 +64,33 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
         { sectionId: 'interstellar-suite-full', startSec: 0, endSec: 403 },
       ],
       interpretationCharacter:
-        'Szuggesztív, ragyogó hangzású szimfonikus koncertszvit (6:43, beágyazott lejátszásra hitelesítve): az Imperial Orchestra nagyszabású vonós-, rézfúvós- és orgonahangzással bontja ki az Interstellar ikonikus témáit és dinamikai ívét.',
+        'Szuggesztív, ragyogó hangzású szimfonikus koncertszvit (6:43): az Imperial Orchestra nagyszabású vonós-, rézfúvós- és orgonahangzással bontja ki az Interstellar ikonikus témáit és dinamikai ívét.',
       recommendedFor:
-        'Ideális első meghallgatáshoz közvetlenül a Szalonban, ha a teljes szimfonikus zenekar és az orgona közös filmszerű erejét szeretnéd átélni!',
+        'Ideális első meghallgatáshoz, ha a teljes szimfonikus zenekar és az orgona közös filmszerű erejét szeretnéd átélni.',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'zimmer-interstellar-mcveigh',
-      performerIds: ['richard-mcveigh'],
+      id: 'zimmer-interstellar-lapwood',
+      performerIds: ['anna-lapwood'],
       performerSummary:
-        'Richard McVeigh · Salisbury Cathedral Father Willis Nagyorgona (2021)',
+        'Anna Lapwood · Royal Albert Hall Nagyorgona (Classic FM Live)',
       ensembleOrInstrument:
-        'Salisbury Cathedral Father Willis Nagyorgona (szóló)',
-      recordingYear: 2021,
-      labelOrVenue: 'Salisbury Cathedral, Anglia (Beauty in Sound felvétel)',
-      youtubeVideoId: '1hhHhLP3_To',
-      totalDurationSec: 1085,
+        'Royal Albert Hall Henry Willis Nagyorgona (9999 síp, élő szóló)',
+      recordingYear: 2023,
+      labelOrVenue: 'Royal Albert Hall, London (Classic FM Live)',
+      youtubeVideoId: 'ieFGwtEa9Qo',
+      totalDurationSec: 468,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'interstellar-suite-full', startSec: 0, endSec: 1085 },
+        { sectionId: 'interstellar-suite-full', startSec: 0, endSec: 468 },
       ],
       interpretationCharacter:
-        'Monumentális, 18 perces szóló katedrálisorgona-szvit (18:05) az 1877-es Father Willis nagyorgonán, a gótikus boltívek lenyűgöző utózengésével. Pontos tételek a videóban: Stay (00:00), Cornfield Chase (06:19), Dust / Day One (08:44), No Time For Caution (11:52) és End Credits (15:48).',
+        'Lenyűgöző, zsigeri erejű élő nagyorgona-szvit (7:48) a londoni Royal Albert Hall legendás Henry Willis orgonáján: Anna Lapwood suttogó, intim fuvolaregiszterekből építi fel a 32 lábas pedálok és nyelves trombitasípok padlót rengető csúcspontját.',
       recommendedFor:
-        'Kihagyhatatlan az orgona szerelmeseinek: hallgasd meg a 11:52-nél kezdődő „No Time For Caution” tételt (kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal hallgatható)!',
-      embedVerified: false,
-      embedRestricted: true,
+        'Kihagyhatatlan az orgona szerelmeseinek: közelről láthatod a regiszterváltásokat és a pedálmunkát a „No Time For Caution” kozmikus csúcspontján!',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

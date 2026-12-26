@@ -20,9 +20,9 @@ export const MACHAUT_MESSE_NOSTRE_DAME: MusicalWork = {
   synopsisLayman:
     'A Messe de Nostre Dame a zenetörténet első nagy „szerzői albuma” az egyházzene világában: Guillaume de Machaut volt az első ismert zeneszerző 1364 körül, aki nem külön-külön darabokat írt, hanem a szentmise mind a hat állandó részét egyetlen hatalmas, összetartozó négyszólamú remekművé kovácsolta össze a reimsi katedrális számára! Ne számíts lágy, későbbi romantikus harmóniákra: Machaut zenéje olyan, mint egy középkori kőfaragás, éles, feszült, különös és lenyűgözően egyedi. Két zseniális „titkos trükkre” érdemes fülelned benne. Az egyik az izoritmia, amikor a mély hangokban egy dallam és egy ritmusminta úgy forog egymáson, mint két különböző méretű fogaskerék egy svájci órában! A másik a hocket (hoquetus, szó szerint „csuklás”), főleg a Gloria és a Credo végén az „Amen” részeknél, ahol a két felső szólam villámgyorsan, egymás szavába vágva dobálja át egymásnak a hangokat. Mind a hat tételre egyetlen kattintással ugorhatsz, és azonnal összehasonlíthatsz két világhírű francia együttest!',
   comparativeListeningGuide:
-    'Mindkét francia csúcsfelvétel YouTube-fejezetekkel pontosan szinkronizálva követi a hat tételt, ugyanakkor a középkori régizene két alapvetően eltérő előadói filozófiáját mutatja meg (Christina Linklater, 2000; Valérie Nunes-Le Page és Frédéric Billiet, 2022). Az alapértelmezett, beágyazva azonnal lejátszható felvételen Marcel Pérès és az Ensemble Organum 1996-os legendás reimsi interpretációja (54:28) teljes 14. századi liturgikus keretbe ágyazza a misét (a hozzá tartozó gregorián proprium-énekekkel, lassabb, súlyosabb, a mediterrán és keleti kántálási hagyományokat idéző díszítésekkel és mély, nyers férfihangokkal), valódi időutazást kínálva a középkori katedrális szertartásába. A B felvételen Dominique Vellard és az Ensemble Gilles Binchois 1990-es előadása (29:11, külső YouTube + szinkron időmérő módban) ezzel szemben koncentrált, tiszta, áttetsző és feszesen szerkesztett koncert- és stúdióváltozat: csak magára Machaut hat polifon tételére (és rövid intonációira) összpontosít, így kristálytisztán hallhatók az izoritmikus szerkezetek és a kettős vezetőhangos zárlatok.',
+    'Mindkét nagy hatású európai régizenei felvétel hivatalos YouTube-fejezetekkel követi a hat tételt, ugyanakkor a középkori polifónia két rendkívül egyéni, zsigeri előadói műhelyét állítja párba (Christina Linklater, 2000; Valérie Nunes-Le Page és Frédéric Billiet, 2022). Marcel Pérès és az Ensemble Organum 1996-os legendás reimsi interpretációja (54:28) teljes 14. századi liturgikus keretbe ágyazza a misét (a hozzá tartozó gregorián proprium-énekekkel, archaikus díszítésekkel és mély férfihangokkal). A B felvételen Björn Schmelzer antwerpeni együttese, a Graindelavoix 2016-os, teljes liturgikus felépítésű lemeze (73:32, az introitus után 09:24-nél belépő Kyriétől az Ite missa est zárásig) még nyersebb, mediterrán ihletésű vokális feszültséggel és megrázó harmóniai súrlódásokkal kelti életre Machaut gótikus építményét.',
   comparativeListeningGuideLayman:
-    'Ugorj bátran bármelyik tételre a hatból, és hallgasd meg ezt a két egészen elképesztő francia együttest egymás mellett! Az alapértelmezett, azonnal induló felvételen Marcel Pérès és az Ensemble Organum (54:28) szinte megállítja az időt: beillesztik a mise többi középkori gregorián énekét is, a hangjuk pedig mélyebb, nyersebb és ősibb, mintha valóban ott állnál 1364-ben a reimsi katedrális gyertyafényében! A B felvétel (Dominique Vellard és az Ensemble Gilles Binchois, 29:11, külső YouTube-ablakban, szinkron időmérővel) viszont tömörebb, kristálytisztább és könnyebben áttekinthető: tökéletes ahhoz, hogy magát Machaut zenéjét és a csillogó „Amen” csuklás-ritmusokat megfigyeld.',
+    'Ugorj bátran bármelyik tételre a hatból, és hallgasd meg ezt a két egészen elképesztő régizenei együttest egymás mellett! Marcel Pérès és a francia Ensemble Organum (54:28) mély, ősibb, templomi gyertyafényes hangzással varázsol vissza 1364-be, a reimsi katedrálisba. A belga Graindelavoix (Björn Schmelzer vezetésével, 73:32) pedig még merészebb, nyersebb, vibráló díszítésekkel teli középkori szertartássá tágítja ugyanazt a hat tételt!',
   formalSections: [
     {
       id: 'machaut-1-kyrie',
@@ -177,36 +177,36 @@ export const MACHAUT_MESSE_NOSTRE_DAME: MusicalWork = {
         { sectionId: 'machaut-6-ite', startSec: 3172, endSec: 3268 },
       ],
       interpretationCharacter:
-        'Monumentális, teljes liturgikus rekonstrukció (54:28, beágyazva azonnal lejátszható): Marcel Pérès a mise mind a hat polifon tétele közé beilleszti az egykorú gregorián proprium-énekeket, és archaikus, mély tónusú hangképzéssel idézi meg a 14. századi reimsi szertartást.',
+        'Monumentális, teljes liturgikus rekonstrukció (54:28): Marcel Pérès a mise mind a hat polifon tétele közé beilleszti az egykorú gregorián proprium-énekeket, és archaikus, mély tónusú hangképzéssel idézi meg a 14. századi reimsi szertartást.',
       recommendedFor:
-        'Azonnal indítható a Szalonban, pontos 6 tételes fejezet-ugrásokkal: éld át, milyen döbbenetesen ősi, sűrű és hipnotikus Machaut zenéje teljes középkori szertartásba ágyazva!',
+        'Pontos 6 tételes fejezet-ugrásokkal: éld át, milyen döbbenetesen ősi, sűrű és hipnotikus Machaut zenéje teljes középkori szertartásba ágyazva!',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'machaut-messe-vellard',
-      performerIds: ['dominique-vellard'],
-      performerSummary: 'Dominique Vellard · Ensemble Gilles Binchois',
-      ensembleOrInstrument: 'Ensemble Gilles Binchois (négyszólamú férfi vokális együttes)',
-      recordingYear: 1990,
-      labelOrVenue: 'Harmonic Records / Ensemble Gilles Binchois (Dominique Vellard)',
-      youtubeVideoId: 'ZBQxrD3d7MI',
-      totalDurationSec: 1751,
+      id: 'machaut-messe-graindelavoix',
+      performerIds: ['graindelavoix'],
+      performerSummary: 'Björn Schmelzer · Graindelavoix (teljes liturgia, 2016)',
+      ensembleOrInstrument: 'Graindelavoix (antwerpeni vokális együttes, vezényel: Björn Schmelzer)',
+      recordingYear: 2016,
+      labelOrVenue: 'Glossa / Graindelavoix (Björn Schmelzer, 2016)',
+      youtubeVideoId: 'w_2OnhEB-8E',
+      totalDurationSec: 4412,
       timingSource: 'youtube-chapters',
       sectionTimings: [
-        { sectionId: 'machaut-1-kyrie', startSec: 0, endSec: 425 },
-        { sectionId: 'machaut-2-gloria', startSec: 425, endSec: 723 },
-        { sectionId: 'machaut-3-credo', startSec: 723, endSec: 1160 },
-        { sectionId: 'machaut-4-sanctus', startSec: 1160, endSec: 1440 },
-        { sectionId: 'machaut-5-agnus', startSec: 1440, endSec: 1651 },
-        { sectionId: 'machaut-6-ite', startSec: 1651, endSec: 1751 },
+        { sectionId: 'machaut-1-kyrie', startSec: 564, endSec: 1229 },
+        { sectionId: 'machaut-2-gloria', startSec: 1229, endSec: 2556 },
+        { sectionId: 'machaut-3-credo', startSec: 2556, endSec: 3335 },
+        { sectionId: 'machaut-4-sanctus', startSec: 3335, endSec: 3638 },
+        { sectionId: 'machaut-5-agnus', startSec: 3638, endSec: 4321 },
+        { sectionId: 'machaut-6-ite', startSec: 4321, endSec: 4412 },
       ],
       interpretationCharacter:
-        'Kristálytiszta, feszesen szerkesztett, áttetsző referenciakiadás (29:11) pontos tételhatárokkal: Dominique Vellard együttese hibátlan intonációval és átlátható szólamvezetéssel teszi érthetővé az izoritmiát, a hoquetus-játékot és a kettős vezetőhangos zárlatokat.',
+        'Zsigeri, rendkívül intenzív és merészen díszített 2016-os liturgikus előadás (73:32, az introitus után 09:24-nél induló Kyriével): Björn Schmelzer antwerpeni együttese megrázó közvetlenséggel teszi átélhetővé a kettős vezetőhangos zárlatok feszültségét és a hoquetus-játékot.',
       recommendedFor:
-        'Tökéletes A/B összevetés az Ensemble Organum mellé: kiadói beágyazási korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal érhető el!',
-      embedVerified: false,
-      embedRestricted: true,
+        'Izgalmas A/B összevetés Marcel Pérès mellé: hallgasd meg a Kyriét vagy a Gloria Amen-jét mindkét együttes előadásában!',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

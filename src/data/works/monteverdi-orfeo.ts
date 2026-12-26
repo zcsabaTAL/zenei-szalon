@@ -20,9 +20,9 @@ export const MONTEVERDI_ORFEO: MusicalWork = {
   synopsisLayman:
     'Ülj be képzeletben 1607. február 24-én a mantovai hercegi palota termébe: ezen az estén született meg az első igazi, ma is lélegzetelállító opera! A függöny még fel sem megy, amikor máris felrobban a Toccata: öt ragyogó barokk trombita és üstdob harsogja el háromszor a Gonzaga hercegek C-dúr fanfárját, mintha azt mondanák, „Csendet kérünk, csoda kezdődik!” Aztán hirtelen elcsendesedik a pompa, és a sötétebb, varázslatos d-moll zenekari közjáték után színpadra lép maga a Zene (La Musica), egyetlen ragyogó szopránhang! Ahelyett, hogy sokszólamú kórus énekelne, itt egyetlen énekes beszél hozzád közvetlenül, szívhez szóló, természetes dallamívekkel, miközben alatta a lant, a hárfa és a csembaló finoman követi minden szavát. La Musica bemutatkozik, elmeséli, hogy a zene képes megszelídíteni még a legvadabb szíveket is, majd egyetlen intéssel elindítja Orfeusz történetét!',
   comparativeListeningGuide:
-    'Három remek, egymást tökéletesen kiegészítő előadás világítja meg a Prológus és a Toccata eltérő rétegeit (Kristen Duerhammer, 2011). Az alapértelmezett, beágyazva azonnal lejátszható A felvételen a Garsington Opera 2022-es színpadi videója (5:20) színházi közelségből mutatja meg La Musica Prológusának élő gesztusait, ritornellóit és dramaturgiai varázsát. A B felvételen Rinaldo Alessandrini és a Concerto Italiano 2009-es, a milánói Scalában rögzített előadása (1:49, szintén beágyazva lejátszható) kifejezetten a nyitó Toccata elképesztő olasz rézfúvós- és ütőhangszeres energiájára fókuszál. A C felvételen Natalie Dessay, Emmanuelle Haïm és a Le Concert d\'Astrée 2004-es stúdiófelvétele (7:23, külső YouTube + szinkron időmérő módban) a teljes ívet, a szikrázó Toccatát és La Musica mind az öt versszakát egyesíti páratlan francia-olasz érzékiséggel és ragyogó basso continuo-színekkel.',
+    'Három remek, egymást tökéletesen kiegészítő előadás világítja meg a Prológus és a Toccata eltérő rétegeit (Kristen Duerhammer, 2011). A Garsington Opera 2022-es színpadi videója (5:20) színházi közelségből mutatja meg La Musica Prológusának élő gesztusait, ritornellóit és dramaturgiai varázsát. Rinaldo Alessandrini és a Concerto Italiano 2009-es, a milánói Scalában rögzített előadása (1:49) kifejezetten a nyitó Toccata elképesztő olasz rézfúvós- és ütőhangszeres energiájára fókuszál. A C felvételen Natalie Dessay, Emmanuelle Haïm és a Le Concert d\'Astrée 2004-es stúdiófelvétele (7:23) a teljes ívet, a szikrázó Toccatát és La Musica mind az öt versszakát egyesíti páratlan francia-olasz érzékiséggel és ragyogó basso continuo-színekkel.',
   comparativeListeningGuideLayman:
-    'Három különleges felvételt válogattunk össze, hogy minden oldaláról megismerd az opera születését! Az alapértelmezett, azonnal induló A felvételen a Garsington Opera 2022-es előadása (5:20) színpadi kosztümben, élő színészi játékkal varázsolja eléd magát a Prológust! A B felvételen (szintén azonnal lejátszható) Rinaldo Alessandrini milánói Scala-felvétele (1:49) rövid, de kirobbanóan energikus: kifejezetten a nyitó Toccata őrült trombitapompáját mutatja meg! A C felvétel (Natalie Dessay és Emmanuelle Haïm, 7:23, külső YouTube-ablakban, szinkron időmérővel) pedig a teljes csomag: a harsogó trombitafanfár és La Musica teljes Prológusa egyben!',
+    'Három különleges felvételt válogattunk össze, hogy minden oldaláról megismerd az opera születését! A Garsington Opera 2022-es előadása (5:20) színpadi kosztümben, élő színészi játékkal varázsolja eléd magát a Prológust. Rinaldo Alessandrini milánói Scala-felvétele (1:49) rövid, de kirobbanóan energikus: kifejezetten a nyitó Toccata trombitapompáját mutatja meg. A C felvétel (Natalie Dessay és Emmanuelle Haïm, 7:23, ez a kiadói stúdiólemez csak a YouTube-on játszható le) pedig a teljes csomag: a trombitafanfár és La Musica teljes Prológusa egyben!',
   formalSections: [
     {
       id: 'monteverdi-orfeo-full',
@@ -63,9 +63,9 @@ export const MONTEVERDI_ORFEO: MusicalWork = {
         { sectionId: 'monteverdi-orfeo-full', startSec: 0, endSec: 320 },
       ],
       interpretationCharacter:
-        'Eleven, közvetlen színpadi előadás (5:20, beágyazva azonnal lejátszható), amely a Prológus színházi oldalát mutatja meg: láthatóvá válik, hogyan lép kapcsolatba La Musica a közönséggel, és hogyan támogatja a ritornelló a színpadi jelenlétet.',
+        'Eleven, közvetlen színpadi előadás (5:20), amely a Prológus színházi oldalát mutatja meg: láthatóvá válik, hogyan lép kapcsolatba La Musica a közönséggel, és hogyan támogatja a ritornelló a színpadi jelenlétet.',
       recommendedFor:
-        'Kezdd ezzel közvetlenül a Szalonban, hogy lásd is, milyen magával ragadó élő színház Monteverdi Prológusa több mint négyszáz év után is!',
+        'Kezdd ezzel, hogy lásd is, milyen magával ragadó élő színház Monteverdi Prológusa több mint négyszáz év után is!',
       embedVerified: true,
       embedRestricted: false,
     },
@@ -84,7 +84,7 @@ export const MONTEVERDI_ORFEO: MusicalWork = {
         { sectionId: 'monteverdi-orfeo-full', startSec: 0, endSec: 109 },
       ],
       interpretationCharacter:
-        'Elektromos energiájú, ragyogó olasz rézfúvós- és ütőhangszeres Toccata (1:49, beágyazva azonnal lejátszható) a milánói Scalából: Alessandrini tüzes tempóval és autentikus natúrtrombita-fénnyel indítja el a mantovai ünnepséget.',
+        'Elektromos energiájú, ragyogó olasz rézfúvós- és ütőhangszeres Toccata (1:49) a milánói Scalából: Alessandrini tüzes tempóval és autentikus natúrtrombita-fénnyel indítja el a mantovai ünnepséget.',
       recommendedFor:
         'Ha gyorsan, két perc alatt át akarod érezni a híres Gonzaga-trombitafanfár nyers, történelmi erejét egy világhírű olasz régizenei együttestől!',
       embedVerified: true,
@@ -108,7 +108,7 @@ export const MONTEVERDI_ORFEO: MusicalWork = {
       interpretationCharacter:
         'Teljes, ragyogóan színgazdag stúdiófelvétel (7:23): a szikrázó, feszes Toccata után Natalie Dessay légies, drámaian árnyalt szopránja és Emmanuelle Haïm pazarul hangszerelt basso continuo-csoportja kelti életre La Musica minden versszakát.',
       recommendedFor:
-        'Pazar teljes Toccata + Prológus összevetés: kiadói beágyazási korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal érhető el!',
+        'Pazar teljes Toccata + Prológus stúdiófelvétel Natalie Dessay és Emmanuelle Haïm előadásában.',
       embedVerified: false,
       embedRestricted: true,
     },

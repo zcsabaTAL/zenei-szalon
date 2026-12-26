@@ -20,9 +20,9 @@ export const DANSE_MACABRE_MEDIEVAL: MusicalWork = {
   synopsisLayman:
     'Képzeld el, hogy 1399-ben a spanyolországi Montserrat hegyi kolostorának udvarán állsz éjszaka, fáklyafényben, zarándokok százai között, nem sokkal a nagy európai pestisjárvány után! A szerzetesek tudták, hogy a hosszú útról érkező fáradt emberek táncolni és énekelni akarnak, ezért készítettek nekik egy különleges vörös kötésű dalkönyvet, a Llibre Vermellt. Ebből származik a világ legrégebbi kottával fennmaradt haláltánca, az „Ad mortem festinamus”, amelynek refrénje ennyit jelent: „A halál felé sietünk, hagyjuk el a bűnt!” Elsőre meglepő lehet, milyen élénk, magával ragadó, szinte eksztatikus körtánc ez egy ilyen komor szöveghez! A középkori ember azonban éppen így nézett szembe az elmúlással: kézen fogva, körben táncolva énekelte el, hogy a halál előtt király és koldus egyforma. Ez a több mint hatszáz éves dallam az őse annak az egész haláltánc-hagyománynak, amely évszázadokkal később Liszt Ferenc őrült Totentanz zongoraversenyében is felrobban!',
   comparativeListeningGuide:
-    'Mivel az 1399-es Llibre Vermell kézirat csupán az egyszólamú énekdallamot és a szöveget őrzi, a hangszerelés, a tempó és a ritmikai lüktetés teljes egészében az előadók régizenei fantáziáján és történeti rekonstrukcióján múlik (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021). Az alapértelmezett, beágyazva azonnal lejátszható felvételen a Montserrat Zarándok-együttes 2019-es előadása (4:15) feszesebb, pergőbb és nyersebben táncos: itt a földi, közösségi ball rodó (körtánc) lüktetése és a közvetlen utcai-udvari zarándokhangulat kerül előtérbe. A B felvételen Jordi Savall, a La Capella Reial de Catalunya és a Hespèrion XXI 2016-os interpretációja (5:19, külső YouTube + szinkron időmérő módban) ezzel szemben grandiózus, mélyen megrendítő, rituális tabló: Savall gazdag középkori vonós- és ütőhangszer-színekkel, váltakozó szóló- és kórusbelépésekkel, szinte szakrális ünnepélyességgel bontja ki a pestiskori zarándok-memento morit.',
+    'Mivel az 1399-es Llibre Vermell kézirat csupán az egyszólamú énekdallamot és a szöveget őrzi, a hangszerelés, a tempó és a ritmikai lüktetés teljes egészében az előadók régizenei fantáziáján és történeti rekonstrukcióján múlik (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021). A Montserrat Zarándok-együttes 2019-es előadása (4:15) feszesebb, pergőbb és nyersebben táncos: itt a földi, közösségi ball rodó (körtánc) lüktetése és a közvetlen utcai-udvari zarándokhangulat kerül előtérbe. A B felvételen a Bartholomew Faire kibontott, 7:55-ös interpretációja ezzel szemben meditatívabb, rituálisan hömpölygő tabló: elmélyült kórushangzással, kitartott burdonnal és ünnepélyes hangszeres közjátékokkal bontja ki a pestiskori zarándok-memento mori teljes szövegívét.',
   comparativeListeningGuideLayman:
-    'Mivel hatszáz éve csak magát az énekdallamot írták le a pergamenre, minden együttes saját hangszerelést varázsol köré, ezért óriási élmény összehasonlítani a két felvételt! Az alapértelmezett, azonnal induló 2019-es zarándok-felvétel (4:15) gyorsabb, pergőbb és közvetlenebb: ennél rögtön kedved támad felállni és beállni a középkori körtáncba! A B felvételen (külső YouTube-ablakban, szinkron időmérővel) Jordi Savall és katalán együttese (5:19) gazdag, mély, szinte filmszerű és ünnepélyes utazásra visz a különleges régi vonósok, dobok és az énekkar misztikus összjátékával!',
+    'Mivel hatszáz éve csak magát az énekdallamot írták le a pergamenre, minden együttes saját hangszerelést varázsol köré, ezért óriási élmény összehasonlítani a két felvételt! A 2019-es zarándok-felvétel (4:15) gyorsabb, pergőbb és közvetlenebb: ennél rögtön kedved támad beállni a középkori körtáncba. A Bartholomew Faire hosszabb, közel nyolcperces előadása (7:55) viszont mélyebb, ünnepélyesebb, szinte fáklyafényes templomi szertartássá tágítja ugyanazt a haláltáncot.',
   formalSections: [
     {
       id: 'danse-med-full',
@@ -62,31 +62,29 @@ export const DANSE_MACABRE_MEDIEVAL: MusicalWork = {
       timingSource: 'curator-calibrated',
       sectionTimings: [{ sectionId: 'danse-med-full', startSec: 0, endSec: 255 }],
       interpretationCharacter:
-        'Élénk, nyersebb és energikusan táncos megközelítés (4:15, beágyazva azonnal lejátszható), amely a ball rodó (zarándok körtánc) lendületét, a feszes dobritmust és a közösségi éneklés frissességét állítja középpontba.',
+        'Élénk, nyersebb és energikusan táncos megközelítés (4:15), amely a ball rodó (zarándok körtánc) lendületét, a feszes dobritmust és a közösségi éneklés frissességét állítja középpontba.',
       recommendedFor:
-        'Kezdd ezzel közvetlenül a Szalonban: azonnal átérezheted az 1399-es katalán zarándok-körtánc sodró ritmusát!',
+        'Kezdd ezzel, ha azonnal át szeretnéd érezni az 1399-es katalán zarándok-körtánc sodró ritmusát!',
       embedVerified: true,
       embedRestricted: false,
     },
     {
-      id: 'danse-med-savall',
-      performerIds: ['jordi-savall'],
-      performerSummary:
-        'Jordi Savall · La Capella Reial de Catalunya & Hespèrion XXI',
-      ensembleOrInstrument:
-        'La Capella Reial de Catalunya & Hespèrion XXI (Alia Vox)',
-      recordingYear: 2016,
-      labelOrVenue: 'Alia Vox / Jordi Savall (történeti Llibre Vermell rekonstrukció)',
-      youtubeVideoId: 'xzAqfYVp9mg',
-      totalDurationSec: 319,
+      id: 'danse-med-bartholomew',
+      performerIds: ['bartholomew-faire'],
+      performerSummary: 'Bartholomew Faire · Ad mortem festinamus (teljes strófikus előadás)',
+      ensembleOrInstrument: 'Bartholomew Faire (középkori ének- és hangszeregyüttes)',
+      recordingYear: 2024,
+      labelOrVenue: 'Bartholomew Faire (Llibre Vermell de Montserrat rekonstrukció)',
+      youtubeVideoId: 'jJmuMCpiVEc',
+      totalDurationSec: 475,
       timingSource: 'curator-calibrated',
-      sectionTimings: [{ sectionId: 'danse-med-full', startSec: 0, endSec: 319 }],
+      sectionTimings: [{ sectionId: 'danse-med-full', startSec: 0, endSec: 475 }],
       interpretationCharacter:
-        'Rendkívül gazdag hangszerelésű, méltóságteljesen rituális és hipnotikus katalán régizenei referenciafelvétel: Jordi Savall dús középkori hangszerparkkal, kifinomult szóló-kórus váltakozással és drámai dinamikai ívvel kelti életre a montserrati kolostor hangulatát.',
+        'Kibontott, rituális és hipnotikus erejű előadás (7:55): a Bartholomew Faire nyugodtabb, ünnepélyes ívvel, kitartott alaphanggal és tiszta vokális-hangszeres rétegzéssel mutatja meg a montserrati zarándok-haláltánc teljes strófasorát.',
       recommendedFor:
-        'Kihagyhatatlan A/B pár Jordi Savall vezetésével: kiadói (Alia Vox) beágyazási korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal érhető el!',
-      embedVerified: false,
-      embedRestricted: true,
+        'Kiváló kontraszt a gyorsabb, 4 perces változat mellé: itt a szakrális, elmélyült középkori kolostori atmoszféra kerül előtérbe.',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

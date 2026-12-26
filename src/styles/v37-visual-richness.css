@@ -329,3 +329,53 @@
     height: 36px;
   }
 }
+
+/* --- Wave 38 (v38): Clean "Csak YouTube-on" restriction badges (exceptions only) --- */
+.player-quick-ab__yt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-brass-soft);
+  border: 1px solid var(--brass-hairline);
+  color: var(--accent-brass);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.recording-card__restricted-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-brass-soft);
+  border: 1px solid var(--brass-hairline);
+  color: var(--accent-brass);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.recording-card__restricted-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: var(--space-2) 0 0;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--accent-brass-soft);
+  border: 1px solid var(--brass-hairline);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.recording-card__restricted-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent-brass);
+}

@@ -6,6 +6,7 @@ import {
   Circle,
   Clock,
   Disc3,
+  ExternalLink,
   ShieldCheck,
   Sliders,
   Star,
@@ -174,6 +175,15 @@ export function InterpretationLab({
                       <span>Kedvenc alapértelmezett</span>
                     </span>
                   )}
+                  {recording.embedRestricted && (
+                    <span
+                      data-testid="recording-youtube-only-badge"
+                      className="recording-card__restricted-badge"
+                    >
+                      <ExternalLink size={12} aria-hidden="true" />
+                      <span>Csak YouTube-on</span>
+                    </span>
+                  )}
                 </div>
 
                 <span className="recording-card__duration tabular-nums">
@@ -204,6 +214,19 @@ export function InterpretationLab({
               <p className="recording-card__recommended">
                 <strong>Ajánlás:</strong> {recording.recommendedFor}
               </p>
+
+              {recording.embedRestricted && (
+                <p
+                  data-testid="recording-youtube-only-note"
+                  className="recording-card__restricted-note"
+                >
+                  <ExternalLink size={14} aria-hidden="true" />
+                  <span>
+                    Ez a felvétel kiadói korlátozás miatt nem játszható le az
+                    alkalmazáson belül, csak közvetlenül a YouTube felületén.
+                  </span>
+                </p>
+              )}
 
               <div className="recording-card__actions">
                 <button

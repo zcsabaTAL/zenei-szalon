@@ -20,9 +20,9 @@ export const CARMINA_BURANA_MEDIEVAL: MusicalWork = {
   synopsisLayman:
     'A Carmina Burana cím hallatán szinte mindenkinek Carl Orff híres, dübörgő 1936-os kórusműve („O Fortuna!”) jut eszébe. De tudtad, hogy Orff csak a 13. századi verseket vette kölcsön egy régi bajor kolostorban talált kódexből, a zenét viszont ő maga találta ki több mint 700 évvel később? Itt most a valódi, eredeti középkori Carmina Buranába hallgathatsz bele! Ezeket a szellemes, pajkos, néha lázadó dalokat a 13. század vándorló egyetemistái, a vágánsok (goliárdok) énekelték a tavaszról, a szerelemről és a borról. Igazi zenei detektívmunka volt visszahozni őket: a kódexben ugyanis vonal nélküli kottajelek (neumák) álltak a szöveg fölött, ezért a kutatók más, pontosabb középkori kéziratok segítségével fejtették meg az eredeti dallamokat. Hallgasd meg a vidám bordalt (Bache, bene venies) és a sziporkázó szerelmes tavaszi dalt (Tempus est iocundum, amely Orffnál a 22. tétel!), és azonnal meglátod, mennyire emberi, játékos és életigenlő volt a valódi középkor!',
   comparativeListeningGuide:
-    'A két felvétel a Codex Buranus két legemblematikusabb műfaját, a goliárd bordalt és a tavaszi szerelmi refréndalt állítja izgalmas párhuzamba (Tuomas M. S. Lehtonen, 1996; Mercedes Brea López, 2004). Az olasz Ensemble Micrologus 2010-es előadása (5:57) a „Bache, bene venies” (CB 200) című fergeteges bordalt kelti életre pazar, hiteles 13. századi hangszerparkkal, karakteres olasz-mediterrán ritmikai energiával és gazdag hangszeres közjátékokkal. Az Eric Boulanger Consort 2018-as felvétele (3:14) pedig a „Tempus est iocundum” (CB 179 - „Örömteli az idő, ó, leányok!”) eredeti középkori dallamát mutatja meg friss, könnyed, táncos lendülettel, amely közvetlenül összevethető Carl Orff azonos szövegű, híres 22. tételével!',
+    'A két felvétel a Codex Buranus két legismertebb vágáns dalát, a goliárd bordalt és a szatirikus kocsmai krónikát állítja izgalmas párhuzamba (Tuomas M. S. Lehtonen, 1996; Mercedes Brea López, 2004). Az olasz Ensemble Micrologus 2010-es előadása (5:57) a „Bache, bene venies” (CB 200) című fergeteges bordalt kelti életre pazar, hiteles 13. századi hangszerparkkal, karakteres olasz-mediterrán ritmikai energiával és gazdag hangszeres közjátékokkal. Arany Zoltán magyar régizenei előadó 2018-as felvétele (3:02) pedig a világhírű „In taberna quando sumus” (CB 196 - „Amikor a kocsmában vagyunk”) goliárd dalt szólaltatja meg korhű középkori hangszereken, közvetlen összehasonlítási alapot adva Carl Orff 1936-os híres 14. tételéhez.',
   comparativeListeningGuideLayman:
-    'Két teljesen más hangulatú középkori diáknóta ugyanabból a 800 éves kódexből! Az Ensemble Micrologus felvétele (5:57) egy fergeteges, ízes, hangszeres közjátékokkal teli bordal (Bache, bene venies), szinte hallod mögötte a középkori fogadó jókedvű moraját. A második felvétel (3:14) a Tempus est iocundum című tavaszi szerelmi dal: ha ismered Carl Orff híres Carmina Buranájából a vidám „Tempus est iocundum, o virgines!” tételt, itt most meghallhatod, milyen friss, könnyed és bájos volt ennek a versnek a valódi 13. századi dallama!',
+    'Két fergeteges középkori diáknóta ugyanabból a 800 éves kódexből! Az Ensemble Micrologus felvétele (5:57) a „Bache, bene venies” bordal pazar, hangszeres közjátékokkal teli változata, amelyben szinte hallod a középkori fogadó jókedvű moraját. A második felvételen (3:02) a magyar Arany Zoltán szólaltatja meg az „In taberna quando sumus” („Amikor a kocsmában vagyunk”) híres vágáns dalát: ha ismered Carl Orff Carmina Buranájából a vad férfikari kocsmadalt, itt most meghallhatod, milyen pergő és közvetlen a középkori régizenei hagyomány!',
   formalSections: [
     {
       id: 'carmina-med-full',
@@ -69,24 +69,24 @@ export const CARMINA_BURANA_MEDIEVAL: MusicalWork = {
       embedRestricted: false,
     },
     {
-      id: 'carmina-med-boulanger',
-      performerIds: ['eric-boulanger-consort'],
-      performerSummary: 'Eric Boulanger Consort · CB 179: Tempus est iocundum (2018)',
-      ensembleOrInstrument: 'Középkori vokális és hangszeres együttes (ének, vonósok, pengetősök, ütőhangszerek)',
+      id: 'carmina-med-arany',
+      performerIds: ['arany-zoltan'],
+      performerSummary: 'Arany Zoltán · CB 196: In taberna quando sumus (2018)',
+      ensembleOrInstrument: 'Ének és korhű középkori hangszerek (Arany Zoltán)',
       recordingYear: 2018,
-      labelOrVenue: 'Középkori Carmina Burana rekonstrukciós felvétel (CB 179)',
-      youtubeVideoId: 'TDYVmKzU9RU',
-      totalDurationSec: 194,
+      labelOrVenue: 'Stúdiófelvétel (Arany Zoltán középkori régizenei sorozata, 2018)',
+      youtubeVideoId: 'ZlipG4F3WeE',
+      totalDurationSec: 182,
       timingSource: 'curator-calibrated',
       sectionTimings: [
-        { sectionId: 'carmina-med-full', startSec: 0, endSec: 194 },
+        { sectionId: 'carmina-med-full', startSec: 0, endSec: 182 },
       ],
       interpretationCharacter:
-        'Friss, táncos, könnyed középkori rekonstrukció (3:14) a híres „Tempus est iocundum” (CB 179) vers eredeti 13. századi dallamából, amely éles és tanulságos zenei kontrasztot alkot Carl Orff 1936-os 22. tételével.',
+        'Pergő, szatirikus és magával ragadó vágáns-interpretáció (3:02) a híres „In taberna quando sumus” (CB 196) szövegére: Arany Zoltán feszes ütős-pengetős kísérettel és markáns énekmondással idézi meg a 13. századi egyetemi kocsmadalok világát.',
       recommendedFor:
-        'Ha ismered Carl Orff Carmina Buranáját, feltétlenül kattints erre a felvételre: elképesztő élmény hallani a „Tempus est iocundum” versének valódi, 800 éves tavaszi dallamát! (Kiadói korlátozás miatt külső YouTube-ablakban + kézi szinkronnal hallgatható.)',
-      embedVerified: false,
-      embedRestricted: true,
+        'Ha ismered Carl Orff Carmina Buranájának fergeteges „In taberna” férfikari tételét, feltétlenül vesd össze ezzel a középkori hangszeres változattal!',
+      embedVerified: true,
+      embedRestricted: false,
     },
   ],
   knowledgeNodeIds: [

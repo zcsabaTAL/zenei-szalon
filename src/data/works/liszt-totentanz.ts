@@ -20,9 +20,9 @@ export const LISZT_TOTENTANZ: MusicalWork = {
   synopsisLayman:
     'Képzeld el, hogy 1838-ban Liszt Ferenc belép a pisai temető csarnokába, megáll egy hatalmas, rémisztő középkori falfestmény, „A Halál diadala” előtt, és éveken át nem tud szabadulni a látványtól! Ebből a döbbenetből, Hans Holbein haláltánc-metszeteiből és a híres középkori „Dies irae” (A harag napja) gyászdallamból született meg 1849-ben a zenetörténet egyik legvadabb, legdémonibb zongoraversenye, a Totentanz! Már az első fél percben leesik az állad: a zongora nem finoman énekel, hanem nyers, dobszerű, sötét akkordütésekkel dörömböl, mintha máris Bartók vagy a 20. századi filmzene világában járnál! Aztán Liszt elindít egy lélegzetelállító variáció-hullámvasutat: ugyanaz a régi, sötét templomi dallam hol csontvázak csörgő táncává, hol fagyos, félelmetes glissandóvá, hol meglepően gyönyörű, békés templomi fúgává és imává változik, végül pedig egy elszabadult, őrült zongora-tűzijátékban robban célba!',
   comparativeListeningGuide:
-    'Két különleges élő koncertfelvétel mutatja meg a Totentanz két végletesen eltérő, mégis egyaránt lenyűgöző arcát (Alan Walker, 1989; Erin Brooks, 2003). Bertrand Chamayou, Jérémie Rhorer és a frankfurti hr-Sinfonieorchester 2020-as előadása (18:00, koncertkerettel együtt) kifinomult, gótikusan színezett és pszichológiailag borzongató: Chamayou rendkívüli artikulációval emeli ki a suttogó kísérteties variációkat, a szakrális középső fúgát és a zongora harang- és csontzörgés-színeit. Ezzel szemben Denis Matsuev és Kocsis Zoltán 2011-es, EuroArts által rögzített közös előadása (14:35) kirobbanó, vulkánszerű erőpróba: Kocsis Zoltán borotvaéles magyar karmesteri ritmikája és Matsuev orkánerejű orosz virtuozitása szinte lángra lobbantja a partitúrát!',
+    'Három különleges élő koncertfelvétel mutatja meg a Totentanz egymástól markánsan eltérő arcait (Alan Walker, 1989; Erin Brooks, 2003). Bertrand Chamayou, Jérémie Rhorer és a frankfurti hr-Sinfonieorchester 2020-as előadása (18:00, koncertkerettel együtt) kifinomult, gótikusan színezett és pszichológiailag borzongató: Chamayou rendkívüli artikulációval emeli ki a suttogó kísérteties variációkat és a szakrális középső fúgát. Boris Berezovsky, Constantin Trinks és az Orchestre Philharmonique de Radio France 2018-as párizsi élő koncertje (21:20, tapsokkal és koncertkerettel) monumentális orosz zongoravirtuozitással, széles dinamikai kontrasztokkal és tüzes fináléval állít mellé páratlan A/B kontrasztot. Kiegészítő magyar történelmi különlegességként Denis Matsuev és Kocsis Zoltán 2011-es EuroArts-felvétele (14:35) a leggyorsabb, vulkánszerűen feszes tempóval koronázza meg a hármas összevetést.',
   comparativeListeningGuideLayman:
-    'Két egészen eltérő, fantasztikus élő koncertet hasonlíthatsz össze, és mindkettő garantáltan a székedhez szögez! Bertrand Chamayou frankfurti előadása (18:00) olyan, mint egy borzongató, kifinomult gótikus művészfilm: elképesztően finom a kontraszt a suttogó, szellemszerű részek, a szent templomi fúga és a kitörések között. Denis Matsuev és a legendás magyar karmester, Kocsis Zoltán 2011-es közös felvétele (14:35) viszont tiszta, megállíthatatlan vulkánkitörés: feszesebb, gyorsabb, és olyan vad, magával ragadó energiával robban, hogy a végén biztosan elakad a lélegzeted!',
+    'Három fantasztikus élő koncertet hasonlíthatsz össze, és mindegyik garantáltan a székedhez szögez! Bertrand Chamayou frankfurti előadása (18:00) olyan, mint egy borzongató, kifinomult gótikus művészfilm. Boris Berezovsky 2018-as párizsi élő koncertje (21:20) hatalmas orosz zongoraerővel, parázsló energiával és elképesztő technikával visz végig a variációkon. Harmadik, bónusz opcióként pedig Denis Matsuev és a legendás magyar karmester, Kocsis Zoltán 2011-es közös felvétele (14:35) is elérhető (ez a felvétel kiadói korlátozás miatt csak a YouTube-on játszható le).',
   formalSections: [
     {
       id: 'liszt-totentanz-full',
@@ -73,6 +73,28 @@ export const LISZT_TOTENTANZ: MusicalWork = {
       embedRestricted: false,
     },
     {
+      id: 'liszt-totentanz-berezovsky',
+      performerIds: ['boris-berezovsky'],
+      performerSummary:
+        'Boris Berezovsky · Constantin Trinks · Orchestre Philharmonique de Radio France (Párizs, 2018)',
+      ensembleOrInstrument:
+        'Boris Berezovsky (zongora), Orchestre Philharmonique de Radio France (vezényel: Constantin Trinks)',
+      recordingYear: 2018,
+      labelOrVenue: 'Auditorium de la Maison de la Radio, Párizs / France Musique (2018)',
+      youtubeVideoId: 'VXtS9eOOuuY',
+      totalDurationSec: 1280,
+      timingSource: 'curator-calibrated',
+      sectionTimings: [
+        { sectionId: 'liszt-totentanz-full', startSec: 0, endSec: 1280 },
+      ],
+      interpretationCharacter:
+        'Hatalmas volumenű, kirobbanó párizsi élő koncertfelvétel (21:20, koncertkerettel együtt): Boris Berezovsky acélos, orkánerejű oktávtechnikája és Constantin Trinks feszes zenekari vezetése ellenállhatatlan drámát ad a Dies irae variációinak.',
+      recommendedFor:
+        'Remek A/B pár Chamayou mellé: vesd össze a francia kifinomultságot Berezovsky elsöprő orosz zongoravirtuozitásával!',
+      embedVerified: true,
+      embedRestricted: false,
+    },
+    {
       id: 'liszt-totentanz-matsuev-kocsis',
       performerIds: ['denis-matsuev', 'kocsis-zoltan'],
       performerSummary:
@@ -88,9 +110,9 @@ export const LISZT_TOTENTANZ: MusicalWork = {
         { sectionId: 'liszt-totentanz-full', startSec: 0, endSec: 875 },
       ],
       interpretationCharacter:
-        'Kirobbanó, elektromos feszültségű előadás (14:35): Kocsis Zoltán legendás magyar Liszt-ismerete és borotvaéles ritmikai fegyelme tökéletes egyensúlyba hozza Denis Matsuev orkánerejű, félelmetes zongoravirtuozitását.',
+        'Kirobbanó, elektromos feszültségű előadás (14:35): Kocsis Zoltán legendás magyar Liszt-ismerete és borotvaéles ritmikai fegyelme tökéletes egyensúlyba hozza Denis Matsuev orkánerejű zongoravirtuozitását.',
       recommendedFor:
-        'Magyar szempontból is kötelező A/B pár: Kocsis Zoltán vezényletével és Matsuev kirobbanó erejével ez a Totentanz igazi adrenalinbomba! (Kiadói korlátozás miatt 1 kattintással külső YouTube-ablakban + kézi szinkronnal érhető el.)',
+        'Magyar szempontból kihagyhatatlan bónusz előadás: Kocsis Zoltán vezényletével és Matsuev kirobbanó erejével ez a Totentanz igazi adrenalinbomba.',
       embedVerified: false,
       embedRestricted: true,
     },
