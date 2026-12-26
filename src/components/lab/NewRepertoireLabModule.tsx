@@ -844,7 +844,7 @@ export function NewRepertoireLabModule({
                 >
                   <Headphones size={16} aria-hidden="true" />
                   <span>
-                    Hallgasd meg a Tavaszi jóslatok robbanását (03:28)!
+                    Hallgasd meg a Tavaszi jóslatok robbanását (03:12)!
                   </span>
                 </button>
               </div>

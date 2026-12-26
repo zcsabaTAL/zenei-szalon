@@ -1159,13 +1159,13 @@ describe('Wave 7-32: 5. Hanglabor (Alapozó + 7 mestermodul, 22 kísérlet, 8 je
       await user.click(screen.getByTestId('special-world-stop-btn'));
 
       // --- Exact Chapter-Level Bridge Jumps ---
-      // 1. Stravinsky Tavaszi áldozat -> Tavaszi jóslatok (03:28)
+      // 1. Stravinsky Tavaszi áldozat -> Tavaszi jóslatok (Măcelaru 2022, 03:12)
       await user.click(screen.getByTestId('lab-bridge-sacre'));
       expect(screen.getByTestId('player-view')).toHaveTextContent(
         'Tavaszi áldozat',
       );
       expect(screen.getByTestId('player-current-time')).toHaveTextContent(
-        '03:28',
+        '03:12',
       );
       expect(screen.getByTestId('active-section-title')).toHaveTextContent(
         'Tavaszi jóslatok',

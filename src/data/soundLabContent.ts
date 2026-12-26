@@ -882,8 +882,8 @@ export const SACRE_RHYTHM_PRESETS: readonly SacreRhythmPresetDef[] = [
 
 export const SACRE_BRIDGE_TARGET = {
   workId: 'stravinsky-sacre',
-  recordingId: 'stravinsky-sacre-bernstein',
-  seekSec: 208,
+  recordingId: 'stravinsky-sacre-macelaru',
+  seekSec: 192,
 } as const;
 
 export const RAVEL_GALLERY_STATIONS: readonly RavelGalleryStationDef[] = [

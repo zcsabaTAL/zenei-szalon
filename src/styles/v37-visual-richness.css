@@ -151,7 +151,7 @@
 .video-thumb-btn:hover .video-thumb-btn__play {
   background: var(--accent-burgundy);
   border-color: var(--accent-burgundy);
-  color: #fff8ee;
+  color: var(--cover-pill-text);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -161,9 +161,9 @@
   bottom: 10px;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background: rgba(14, 11, 9, 0.86);
-  border: 1px solid rgba(220, 168, 71, 0.45);
-  color: #f6efe0;
+  background: var(--cover-pill-bg);
+  border: 1px solid var(--cover-pill-border);
+  color: var(--cover-pill-text);
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -176,8 +176,9 @@
   max-width: calc(100% - 92px);
   padding: 2px 9px;
   border-radius: var(--radius-pill);
-  background: rgba(14, 11, 9, 0.78);
-  color: #efe5d3;
+  background: var(--cover-pill-bg);
+  border: 1px solid var(--cover-pill-border);
+  color: var(--cover-pill-text);
   font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;

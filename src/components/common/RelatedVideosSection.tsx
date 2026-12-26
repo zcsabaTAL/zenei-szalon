@@ -44,6 +44,7 @@ export function RelatedVideosSection({
   const videoSignature = videos.map((video) => video.id).join('|');
   useEffect(() => {
     setActiveEmbedId(null);
+    setFailedThumbIds({});
   }, [videoSignature]);
 
   useEffect(() => {

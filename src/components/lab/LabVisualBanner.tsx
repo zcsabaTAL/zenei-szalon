@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getComposerById } from '../../data/salonCatalog';
 import { getWorkVisualMedia } from '../../data/visualMedia';
 import { PortraitAvatar } from '../common/PortraitAvatar';
@@ -21,6 +21,9 @@ export function LabVisualBanner({
   isCollapsed = false,
 }: LabVisualBannerProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  useEffect(() => {
+    setImgFailed(false);
+  }, [coverWorkId]);
   const media = getWorkVisualMedia(coverWorkId);
   const composers = composerIds
     .map((id) => getComposerById(id))

@@ -7,6 +7,8 @@ import {
   getConceptDiagramId,
 } from '../knowledge/ConceptDiagram';
 import { getWorkById } from '../../data/salonCatalog';
+import { KNOWLEDGE_NODES } from '../../data/salonKnowledgeGraph';
+import { SACRE_BRIDGE_TARGET } from '../../data/soundLabContent';
 import {
   createDefaultListenerState,
   saveListenerState,
@@ -94,7 +96,11 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     expect(labBanners).toHaveLength(8);
   });
 
-  it('V4: a ConceptDiagram 14 egyedi SVG ábrát (köztük a 6 új Wave 37 ábrát) renderel', async () => {
+  it('V4: a ConceptDiagram 14 egyedi SVG ábrát (köztük a 6 új Wave 37 ábrát) renderel, és minden kulcs létező KNOWLEDGE_NODES azonosító', async () => {
+    const validNodeIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
+    for (const conceptId of Object.keys(CONCEPT_DIAGRAM_MAP)) {
+      expect(validNodeIds.has(conceptId)).toBe(true);
+    }
     const uniqueDiagrams = new Set(Object.values(CONCEPT_DIAGRAM_MAP));
     expect(uniqueDiagrams.size).toBe(14);
     expect(getConceptDiagramId('node-cuneiform-diatonic-tuning')).toBe(
@@ -104,6 +110,9 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
       'notre-dame-organum-layers',
     );
     expect(getConceptDiagramId('node-baroque-ritornello-program-music')).toBe(
+      'baroque-ritornello-map',
+    );
+    expect(getConceptDiagramId('node-clarino-baroque-trumpet-telemann')).toBe(
       'baroque-ritornello-map',
     );
     expect(getConceptDiagramId('node-chromaticism-enharmony-tritone')).toBe(
@@ -189,5 +198,7 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     expect(sacre.recordings[1]?.embedRestricted).toBe(true);
     expect(sacre.recordings[2]?.id).toBe('stravinsky-sacre-stravinsky');
     expect(sacre.recordings[2]?.embedRestricted).toBe(true);
+    expect(SACRE_BRIDGE_TARGET.recordingId).toBe('stravinsky-sacre-macelaru');
+    expect(SACRE_BRIDGE_TARGET.seekSec).toBe(192);
   });
 });

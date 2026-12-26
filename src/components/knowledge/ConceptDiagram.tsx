@@ -73,7 +73,7 @@ export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
 
   // 11. Wave 37: Baroque ritornello vs. modulating solo episodes
   'node-baroque-ritornello-program-music': 'baroque-ritornello-map',
-  'node-baroque-trumpet-concerto-telemann': 'baroque-ritornello-map',
+  'node-clarino-baroque-trumpet-telemann': 'baroque-ritornello-map',
 
   // 12. Wave 37: Tritone symmetry (6 semitones), Bartok polar axis & diabolus in musica
   'node-chromaticism-enharmony-tritone': 'tritone-axis-symmetry',
@@ -3558,7 +3558,7 @@ function renderTritoneAxisDiagram(): ReactElement {
 }
 
 function renderSacreAdditiveRhythmDiagram(): ReactElement {
-  const accents = new Set([0, 3, 5, 8, 10, 15]);
+  const accents = new Set([0, 3, 5, 8, 10]);
   const groups = [
     { start: 0, len: 3, label: '3' },
     { start: 3, len: 2, label: '2' },
@@ -3586,13 +3586,13 @@ function renderSacreAdditiveRhythmDiagram(): ReactElement {
         className="concept-svg-badge-text"
         fill="var(--accent-brass)"
       >
-        Aszimmetrikus csoportosítás (3 + 2 + 3 + 2 + 5) állandó nyolcad-rács felett
+        Aszimmetrikus csoportosítás (3 + 2 + 3 + 2 + 5 = 15) állandó nyolcad-rács felett
       </text>
 
       {/* Top grouping brackets */}
       {groups.map((g) => {
-        const x = 36 + g.start * 36;
-        const w = g.len * 36 - 6;
+        const x = 44 + g.start * 37;
+        const w = g.len * 37 - 7;
         return (
           <g key={`${g.start}-${g.len}`}>
             <rect
@@ -3618,16 +3618,16 @@ function renderSacreAdditiveRhythmDiagram(): ReactElement {
         );
       })}
 
-      {/* 16 constant eighth/sixteenth division pulses */}
-      {Array.from({ length: 16 }, (_, i) => {
-        const x = 36 + i * 36;
+      {/* 15 constant eighth/sixteenth division pulses matching 3 + 2 + 3 + 2 + 5 */}
+      {Array.from({ length: 15 }, (_, i) => {
+        const x = 44 + i * 37;
         const isAccent = accents.has(i);
         return (
           <g key={i}>
             <rect
               x={x}
               y={isAccent ? 94 : 112}
-              width="28"
+              width="30"
               height={isAccent ? 56 : 38}
               rx="5"
               fill={isAccent ? 'var(--accent-brass-soft)' : 'var(--lab-teal-soft)'}
@@ -3635,7 +3635,7 @@ function renderSacreAdditiveRhythmDiagram(): ReactElement {
               strokeWidth={isAccent ? '1.8' : '1.2'}
             />
             <text
-              x={x + 14}
+              x={x + 15}
               y="136"
               textAnchor="middle"
               className="concept-svg-micro"
@@ -3670,11 +3670,13 @@ function renderSacreAdditiveRhythmDiagram(): ReactElement {
 }
 
 function renderDiesIraeLineageDiagram(): ReactElement {
+  // 4-line medieval staff lines at y=64, 84, 104, 124 (20px spacing = 10px per diatonic step):
+  // F (space 74) -> E (line 84) -> F (space 74) -> D (space 94)
   const motif = [
-    { x: 90, y: 78, note: 'F' },
-    { x: 158, y: 98, note: 'E' },
-    { x: 226, y: 78, note: 'F' },
-    { x: 294, y: 120, note: 'D' },
+    { x: 90, y: 74, note: 'F' },
+    { x: 158, y: 84, note: 'E' },
+    { x: 226, y: 74, note: 'F' },
+    { x: 294, y: 94, note: 'D' },
   ];
   const stations = [
     { x: 356, y: 42, year: '13. sz. / 1399', title: 'Gregorián szekvencia & Danse Macabre' },
@@ -3707,7 +3709,7 @@ function renderDiesIraeLineageDiagram(): ReactElement {
         />
       ))}
       <polyline
-        points="90,78 158,98 226,78 294,120"
+        points="90,74 158,84 226,74 294,94"
         fill="none"
         stroke="var(--accent-burgundy)"
         strokeWidth="2.4"

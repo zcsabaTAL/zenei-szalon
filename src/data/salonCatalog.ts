@@ -1959,9 +1959,9 @@ export const PERFORMERS: readonly PerformerProfile[] = [
     role: 'karmester',
     activeTradition: 'Kortárs európai szimfonikus hagyomány (WDR Sinfonieorchester Köln)',
     artisticProfile:
-      'Grammy-díjas román-amerikai karmester, a kölni WDR Sinfonieorchester vezető karmestere, akinek 2022-es Carmina Burana koncertje borotvaéles ritmikai precizitással és nagyszabású kórus-egyensúllyal ragyog.',
+      'Grammy-díjas román-amerikai karmester, a kölni WDR Sinfonieorchester vezető karmestere, akinek 2022-es kölni Carmina Burana és Tavaszi áldozat koncertjei borotvaéles ritmikai precizitással és nagyszabású zenekari-kórus egyensúllyal ragyognak.',
     laymanProfile:
-      'Grammy-díjas sztárkarmester, aki hatalmas kölni koncertfelvételén elképesztő fegyelemmel és kirobbanó tűzzel vezényli végig Carl Orff teljes Carmina Buranáját.',
+      'Grammy-díjas sztárkarmester, aki hatalmas kölni koncertfelvételein elképesztő fegyelemmel és kirobbanó tűzzel vezényli végig Carl Orff Carmina Buranáját és Sztravinszkij Tavaszi áldozatát is.',
     ...PERFORMER_BIOGRAPHIES['cristian-macelaru']!,
   },
   {
