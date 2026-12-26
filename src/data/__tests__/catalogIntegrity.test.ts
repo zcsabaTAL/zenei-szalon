@@ -967,17 +967,25 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         ).length;
         expect(playableInWork).toBeGreaterThanOrEqual(2);
       }
-      // v38 editorial hygiene: never leak "beágyazva azonnal lejátszható" into user prose
-      expect(work.comparativeListeningGuide).not.toMatch(/beágyazva|beágyazott/i);
+      // v38 editorial hygiene: never leak "beágyazva azonnal lejátszható" or "külső YouTube" into user prose
+      const technicalLeakPattern = /beágyazva|beágyazott|külső YouTube/i;
+      expect(work.comparativeListeningGuide).not.toMatch(technicalLeakPattern);
       expect(work.comparativeListeningGuideLayman).not.toMatch(
-        /beágyazva|beágyazott/i,
+        technicalLeakPattern,
       );
+      for (const section of work.formalSections) {
+        expect(section.musicologicalAnalysis).not.toMatch(technicalLeakPattern);
+        expect(section.laymanGuide).not.toMatch(technicalLeakPattern);
+        for (const focusItem of section.listeningFocus) {
+          expect(focusItem).not.toMatch(technicalLeakPattern);
+        }
+      }
       for (const recording of work.recordings) {
-        expect(recording.performerSummary).not.toMatch(/beágyazva|beágyazott/i);
+        expect(recording.performerSummary).not.toMatch(technicalLeakPattern);
         expect(recording.interpretationCharacter).not.toMatch(
-          /beágyazva|beágyazott/i,
+          technicalLeakPattern,
         );
-        expect(recording.recommendedFor).not.toMatch(/beágyazva|beágyazott/i);
+        expect(recording.recommendedFor).not.toMatch(technicalLeakPattern);
         expect(seenRecordingIds.has(recording.id)).toBe(false);
         seenRecordingIds.add(recording.id);
 
