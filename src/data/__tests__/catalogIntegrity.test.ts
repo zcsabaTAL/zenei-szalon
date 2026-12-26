@@ -251,7 +251,7 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
     expect(getWorkById('orff-carmina-burana')!.formalSections).toHaveLength(6);
   });
 
-  it('validates all 113 verified YouTube recordings (98 embeddable + 15 embedRestricted, 50/50 embeddable default Recording A) and exact section timings', () => {
+  it('validates all 114 verified YouTube recordings (97 embeddable + 17 embedRestricted, 50/50 embeddable default Recording A) and exact section timings', () => {
     const expectedRecordings: Record<
       string,
       {
@@ -411,16 +411,22 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
         embedRestricted: false,
         timingSource: 'youtube-chapters',
       },
+      'stravinsky-sacre-macelaru': {
+        videoId: '5iP3jjNDb4o',
+        durationSec: 2147,
+        embedRestricted: false,
+        timingSource: 'youtube-chapters',
+      },
       'stravinsky-sacre-bernstein': {
         videoId: 'rP42C-4zL3w',
         durationSec: 2078,
-        embedRestricted: false,
+        embedRestricted: true,
         timingSource: 'youtube-chapters',
       },
       'stravinsky-sacre-stravinsky': {
         videoId: 'oVjftpDZTf8',
         durationSec: 1895,
-        embedRestricted: false,
+        embedRestricted: true,
         timingSource: 'youtube-chapters',
       },
       'mussorgsky-pictures-solti': {
@@ -981,9 +987,9 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       }
     }
 
-    expect(seenRecordingIds.size).toBe(113);
-    expect(embeddableCount).toBe(98);
-    expect(restrictedCount).toBe(15);
+    expect(seenRecordingIds.size).toBe(114);
+    expect(embeddableCount).toBe(97);
+    expect(restrictedCount).toBe(17);
   });
 
   it('maintains 100% referential integrity across the 4-pillar knowledge graph and 98 bibliography citations', () => {

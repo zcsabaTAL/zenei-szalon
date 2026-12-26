@@ -321,7 +321,9 @@ export function SalonStateProvider({
     ) {
       return null;
     }
-    return parseSalonHash(window.location.hash);
+    return parseSalonHash(window.location.hash, {
+      favoriteRecordingIds: getActiveProfile(state).favoriteRecordingIds,
+    });
   });
 
   const [activeView, setActiveView] = useState<SalonViewId>(() =>
@@ -336,8 +338,14 @@ export function SalonStateProvider({
     () => {
       if (initialHashRoute?.view === 'player') {
         const work = getWorkById(initialHashRoute.workId);
+        const favRec = work
+          ? getActiveProfile(state).favoriteRecordingIds.find((recId) =>
+              work.recordings.some((rec) => rec.id === recId),
+            )
+          : undefined;
         return (
           initialHashRoute.recordingId ??
+          favRec ??
           work?.recordings[0]?.id ??
           fallbackRecordingId
         );
@@ -442,12 +450,27 @@ export function SalonStateProvider({
 
   const applyParsedRoute = useCallback(
     (route: SalonRoute) => {
+      let resolvedPlayerRecordingId: string | null = null;
+      if (route.view === 'player') {
+        const resolvedWork = getWorkById(route.workId) ?? SALON_WORKS[0];
+        if (resolvedWork) {
+          const favRec = getActiveProfile(
+            stateRef.current,
+          ).favoriteRecordingIds.find((recId) =>
+            resolvedWork.recordings.some((rec) => rec.id === recId),
+          );
+          resolvedPlayerRecordingId =
+            route.recordingId ?? favRec ?? resolvedWork.recordings[0]?.id ?? null;
+        }
+      }
       const canonicalSyncedRoute: SalonRoute =
         route.view === 'player'
           ? {
               view: 'player',
               workId: route.workId,
-              ...(route.recordingId ? { recordingId: route.recordingId } : {}),
+              ...(resolvedPlayerRecordingId
+                ? { recordingId: resolvedPlayerRecordingId }
+                : {}),
             }
           : route;
       lastAppliedUrlHashRef.current = formatSalonHash(canonicalSyncedRoute);
@@ -462,9 +485,7 @@ export function SalonStateProvider({
           const resolvedWork = getWorkById(route.workId) ?? SALON_WORKS[0];
           if (resolvedWork) {
             setSelectedWorkId(resolvedWork.id);
-            setSelectedRecordingId(
-              route.recordingId ?? resolvedWork.recordings[0]?.id ?? null,
-            );
+            setSelectedRecordingId(resolvedPlayerRecordingId);
           }
           setPendingSeekSec(
             route.seekSec !== undefined ? route.seekSec : null,
@@ -497,7 +518,11 @@ export function SalonStateProvider({
       return;
     }
     const handleLocationChange = () => {
-      const parsed = parseSalonHash(window.location.hash) ?? {
+      const parsed =
+        parseSalonHash(window.location.hash, {
+          favoriteRecordingIds: getActiveProfile(stateRef.current)
+            .favoriteRecordingIds,
+        }) ?? {
         view: 'catalog',
       };
       const targetHash = formatSalonHash(parsed);

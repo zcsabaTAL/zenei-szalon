@@ -8,7 +8,13 @@ export type ConceptDiagramId =
   | 'meter-grouping'
   | 'modal-mixture-chords'
   | 'goldberg-canon-matrix'
-  | 'antiphonal-stage';
+  | 'antiphonal-stage'
+  | 'ancient-diatonic-lyre'
+  | 'notre-dame-organum-layers'
+  | 'baroque-ritornello-map'
+  | 'tritone-axis-symmetry'
+  | 'sacre-additive-rhythm'
+  | 'dies-irae-lineage-motif';
 
 export interface ConceptDiagramMeta {
   readonly id: ConceptDiagramId;
@@ -41,11 +47,9 @@ export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
 
   // 5. Meter matrix + Hemiola
   'node-hemiola-polyrhythm': 'meter-grouping',
-  'node-polyrhythm-ostinato-sacre': 'meter-grouping',
 
   // 6. Modal mixture + altered subdominants
   'node-neapolitan-picardy': 'modal-mixture-chords',
-  'node-chromaticism-enharmony-tritone': 'modal-mixture-chords',
   'node-modal-scales-phrygian-acoustic': 'modal-mixture-chords',
   'node-third-relations-pedal': 'modal-mixture-chords',
 
@@ -57,6 +61,34 @@ export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
   'node-antiphonal-spatial-orchestra': 'antiphonal-stage',
   'node-timbral-blend-stratification': 'antiphonal-stage',
   'node-concerto-grosso-pastorale': 'antiphonal-stage',
+
+  // 9. Wave 37: Ancient Mesopotamian 7-string diatonic lyre tuning
+  'node-cuneiform-diatonic-tuning': 'ancient-diatonic-lyre',
+  'node-ancient-modal-notation': 'ancient-diatonic-lyre',
+
+  // 10. Wave 37: 4-voice Notre-Dame organum & rhythmic modes
+  'node-notre-dame-organum': 'notre-dame-organum-layers',
+  'node-ars-nova-isorhythm': 'notre-dame-organum-layers',
+  'node-hildegard-visionary-monophony': 'notre-dame-organum-layers',
+
+  // 11. Wave 37: Baroque ritornello vs. modulating solo episodes
+  'node-baroque-ritornello-program-music': 'baroque-ritornello-map',
+  'node-baroque-trumpet-concerto-telemann': 'baroque-ritornello-map',
+
+  // 12. Wave 37: Tritone symmetry (6 semitones), Bartok polar axis & diabolus in musica
+  'node-chromaticism-enharmony-tritone': 'tritone-axis-symmetry',
+  'node-axis-system-chromatic-diatonic': 'tritone-axis-symmetry',
+  'node-tristan-chord-chromaticism': 'tritone-axis-symmetry',
+
+  // 13. Wave 37: Constant division grid vs. shifted asymmetrical grouping (Stravinsky -> Metal)
+  'node-polyrhythm-ostinato-sacre': 'sacre-additive-rhythm',
+  'node-orff-elemental-ostinato': 'sacre-additive-rhythm',
+  'node-bolero-ostinato-crescendo': 'sacre-additive-rhythm',
+
+  // 14. Wave 37: 700-year Dies irae 4-note contour lineage
+  'node-danse-macabre-dies-irae': 'dies-irae-lineage-motif',
+  'node-goliard-carmina-burana': 'dies-irae-lineage-motif',
+  'node-russian-bell-prelude-rachmaninoff': 'dies-irae-lineage-motif',
 };
 
 const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
@@ -131,6 +163,60 @@ const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
       'Koncertszínpad felülnézeti alaprajza: bal oldalon az I. vonóskar, jobb oldalon a II. vonóskar szemben áll egymással, középen az üstdob, ütőhangszerek, zongora, hárfa és cseleszta tengelye felett kétirányú akusztikai párbeszédívekkel.',
     caption:
       'A két egymással szembe fordított vonóskar (Bal és Jobb) közvetlen térbeli párbeszédet folytat a középtengelyben elhelyezett ütőhangszerek, zongora, hárfa és cseleszta hangszínei felett.',
+  },
+  'ancient-diatonic-lyre': {
+    id: 'ancient-diatonic-lyre',
+    kicker: 'Ókori hangolás (Kr. e. 1400)',
+    title: 'Mezopotámiai hétfokú diatonikus lírahangolás és kvint-kvart lánc',
+    ariaLabel:
+      'Hét húrból álló ókori babilóniai-hurrita lírahangolási ábra: a tiszta kvintek (3:2) és kvartok váltakozó lánca hét diatonikus fokot és két félhang-lépést alakít ki.',
+    caption:
+      'Az ugariti h.6 tábla akkád húrnevei tiszta kvint- és kvartlépések láncával már Kr. e. 1400 körül létrehozták a hétfokú diatonikus hangrendszert.',
+  },
+  'notre-dame-organum-layers': {
+    id: 'notre-dame-organum-layers',
+    kicker: 'Középkori katedrális-polifónia',
+    title: 'Notre-Dame organum (1198): kitartott tenor-pillér és 3 ritmikus szólam',
+    ariaLabel:
+      'Négyszólamú Notre-Dame organum metszeti ábrája: legalul egyetlen elnyújtott gregorián tenor-orgonapont, felette a Duplum, Triplum és Quadruplum gyors, hármas ritmikus móduszú szólamai.',
+    caption:
+      'Pérotin négyszólamú művében a mély gregorián tenor hatalmas kőpillérként tartja az alapot, miközben felette három fürge szólam fonódik össze a székesegyház utózengésében.',
+  },
+  'baroque-ritornello-map': {
+    id: 'baroque-ritornello-map',
+    kicker: 'Barokk versenymű-szerkezet',
+    title: 'Ritornell-forma: visszatérő zenekari tutti és moduláló szólóepizódok',
+    ariaLabel:
+      'Barokk ritornell-forma folyamatábrája: R1 Tutti (I), S1 Szóló (I -> V), R2 Tutti (V), S2 Szóló (V -> vi), R3 Tutti (vi), S3 Szóló (vi -> I) és R4 Záró Tutti (I).',
+    caption:
+      'A karakteres zenekari refrén (Ritornell) különböző hangnemekben tér vissza (I -> V -> vi -> I), miközben a virtuóz szólóepizódok hidat vernek az egyes hangnemi pillérek között.',
+  },
+  'tritone-axis-symmetry': {
+    id: 'tritone-axis-symmetry',
+    kicker: 'Szimmetria és feszültség',
+    title: 'A tritonusz (6 félhang) mint az oktáv felezője: tengelyrendszer és diabolus in musica',
+    ariaLabel:
+      'Tizenkét fokú kromatikus körábra: a 12 félhangos kör pontos átmérőjén szemben álló A - Esz és C - Fisz tritonusz-tengelyek, amelyek Bartók poláris rendszerét és a rock/metál feszültségét is hordozzák.',
+    caption:
+      'A tritonusz pontosan kettévágja a 12 félhangos oktávot (6 + 6): ebből nő ki Bartók A-Esz poláris tengelyrendszere, Liszt és Wagner kromatikája, valamint a heavy metal baljós riffvilága.',
+  },
+  'sacre-additive-rhythm': {
+    id: 'sacre-additive-rhythm',
+    kicker: '20-21. századi ritmusmotor',
+    title: 'Állandó nyolcad-osztás feletti aszimmetrikus hangsúlyok (Sztravinszkij -> Metál)',
+    ariaLabel:
+      'Kétsoros ritmusábra: alul egyenletes, folyamatosan zakatoló nyolcad-osztásréteg (down-bow / downpicking), felül szabálytalanul eltolt 3 + 2 + 3 + 2 + 5 hangsúlycsoportok.',
+    caption:
+      'A gyors osztásréteg (lefelé vonózott vonósok vagy tenyértompított lefelé pengetés) gépiesen egyenletes marad, miközben a hangsúlyok aszimmetrikus blokkokban ugrálnak felette.',
+  },
+  'dies-irae-lineage-motif': {
+    id: 'dies-irae-lineage-motif',
+    kicker: '700 éves motívum-ív',
+    title: 'A Dies irae 4 hangos magja (F - E - F - D): középkortól a romantikáig',
+    ariaLabel:
+      'Négyhangos gregorián Dies irae dallamkontúr (F - E - F - D) idővonallal: 13. századi szekvencia és 1399-es haláltánc, 1849 Liszt Totentanz variációk, 1892 Rahmanyinov harang-prelűd.',
+    caption:
+      'Egyetlen ereszkedő négyhangos középkori gyászmotívum hét évszázadon át kísért: a pestiskor haláltáncától Liszt démoni zongoraversenyéig és Rahmanyinov komor harangjaiig.',
   },
 };
 
@@ -3065,6 +3151,633 @@ function renderAntiphonalStageDiagram(): ReactElement {
   );
 }
 
+function renderAncientLyreDiagram(): ReactElement {
+  const strings = [
+    { x: 96, h: 126, name: '1. Qidmu', note: 'C' },
+    { x: 168, h: 116, name: '2. Šamūš', note: 'D' },
+    { x: 240, h: 108, name: '3. Šalšu', note: 'E' },
+    { x: 312, h: 100, name: '4. Rebū', note: 'F' },
+    { x: 384, h: 92, name: '5. Ḫamšu', note: 'G' },
+    { x: 456, h: 84, name: '6. Šeššu', note: 'A' },
+    { x: 528, h: 76, name: '7. Sebū', note: 'H' },
+  ];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="320"
+        y="30"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Tiszta kvintek (3:2) lánca -&gt; 7 diatonikus fok (Kr. e. 1400, Ugarit h.6)
+      </text>
+      <path
+        d="M 96 72 Q 240 34 384 72"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.6"
+        strokeDasharray="5 3"
+      />
+      <path
+        d="M 168 76 Q 312 42 456 76"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <rect
+        x="62"
+        y="174"
+        width="516"
+        height="16"
+        rx="8"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.3"
+      />
+      {strings.map((s, idx) => (
+        <g key={s.name}>
+          <line
+            x1={s.x}
+            y1={174 - s.h}
+            x2={s.x}
+            y2="174"
+            stroke={idx === 0 || idx === 4 ? 'var(--accent-brass)' : 'var(--lab-teal)'}
+            strokeWidth={idx === 0 || idx === 4 ? '2.6' : '1.9'}
+          />
+          <circle
+            cx={s.x}
+            cy={174 - s.h}
+            r="13"
+            fill="var(--bg-surface-elevated)"
+            stroke={idx === 0 || idx === 4 ? 'var(--accent-brass)' : 'var(--border-strong)'}
+            strokeWidth="1.4"
+          />
+          <text
+            x={s.x}
+            y={178 - s.h}
+            textAnchor="middle"
+            className="concept-svg-code"
+            fill="var(--text-primary)"
+          >
+            {s.note}
+          </text>
+          <text
+            x={s.x}
+            y="206"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-secondary)"
+          >
+            {s.name}
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+function renderNotreDameOrganumDiagram(): ReactElement {
+  const upperVoices = [
+    { label: 'Quadruplum (4.)', y: 46, color: 'var(--accent-brass)', soft: 'var(--accent-brass-soft)' },
+    { label: 'Triplum (3.)', y: 84, color: 'var(--lab-teal)', soft: 'var(--lab-teal-soft)' },
+    { label: 'Duplum (2.)', y: 122, color: 'var(--accent-burgundy)', soft: 'var(--accent-burgundy-soft)' },
+  ];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="320"
+        y="28"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Notre-Dame de Paris · 4 szólamú organum (Pérotin: Viderunt omnes)
+      </text>
+      {upperVoices.map((v, vIdx) => (
+        <g key={v.label}>
+          <text x="24" y={v.y + 18} className="concept-svg-micro" fill={v.color}>
+            {v.label}
+          </text>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((beat) => (
+            <rect
+              key={`${v.label}-${beat}`}
+              x={142 + beat * 58 + (vIdx % 2) * 8}
+              y={v.y + 4}
+              width={beat % 2 === 0 ? 34 : 18}
+              height="18"
+              rx="5"
+              fill={v.soft}
+              stroke={v.color}
+              strokeWidth="1.2"
+            />
+          ))}
+        </g>
+      ))}
+      <text x="24" y="182" className="concept-svg-micro" fill="var(--text-primary)">
+        Tenor (gregorián)
+      </text>
+      <rect
+        x="142"
+        y="162"
+        width="464"
+        height="28"
+        rx="7"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.8"
+      />
+      <text
+        x="374"
+        y="180"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--accent-brass)"
+      >
+        Hosszan kitartott gregorián dallampillér (orgonapont a kőboltozat alatt)
+      </text>
+      <text
+        x="320"
+        y="210"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Hármas ritmikus módusz (hosszú - rövid - hosszú) a mozdulatlan mély alap felett
+      </text>
+    </>
+  );
+}
+
+function renderBaroqueRitornelloDiagram(): ReactElement {
+  const blocks = [
+    { x: 22, w: 72, kind: 'tutti', code: 'R1', sub: 'Tutti (I)' },
+    { x: 102, w: 74, kind: 'solo', code: 'S1', sub: 'Szóló (I->V)' },
+    { x: 184, w: 72, kind: 'tutti', code: 'R2', sub: 'Tutti (V)' },
+    { x: 264, w: 78, kind: 'solo', code: 'S2', sub: 'Szóló (V->vi)' },
+    { x: 350, w: 72, kind: 'tutti', code: 'R3', sub: 'Tutti (vi)' },
+    { x: 430, w: 80, kind: 'solo', code: 'S3', sub: 'Szóló (vi->I)' },
+    { x: 518, w: 98, kind: 'tutti', code: 'R4', sub: 'Záró Tutti (I)' },
+  ];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="320"
+        y="32"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Barokk ritornell-forma (Vivaldi · Bach · Telemann)
+      </text>
+      <path
+        d="M 58 64 Q 312 24 567 64"
+        fill="none"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.5"
+        strokeDasharray="5 3"
+      />
+      {blocks.map((b) => {
+        const isTutti = b.kind === 'tutti';
+        return (
+          <g key={b.code}>
+            <rect
+              x={b.x}
+              y={isTutti ? 68 : 96}
+              width={b.w}
+              height={isTutti ? 92 : 64}
+              rx="7"
+              fill={isTutti ? 'var(--accent-burgundy-soft)' : 'var(--lab-teal-soft)'}
+              stroke={isTutti ? 'var(--accent-burgundy)' : 'var(--lab-teal)'}
+              strokeWidth="1.4"
+            />
+            <text
+              x={b.x + b.w / 2}
+              y={isTutti ? 106 : 124}
+              textAnchor="middle"
+              className="concept-svg-code"
+              fill={isTutti ? 'var(--accent-burgundy)' : 'var(--lab-teal)'}
+            >
+              {b.code}
+            </text>
+            <text
+              x={b.x + b.w / 2}
+              y={isTutti ? 132 : 144}
+              textAnchor="middle"
+              className="concept-svg-micro"
+              fill="var(--text-primary)"
+            >
+              {b.sub}
+            </text>
+          </g>
+        );
+      })}
+      <text
+        x="320"
+        y="196"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Stabil zenekari refrének (R1 - R4) és virtuóz, hangnemváltó szólóepizódok (S1 - S3) váltakozása
+      </text>
+    </>
+  );
+}
+
+function renderTritoneAxisDiagram(): ReactElement {
+  const cx = 190;
+  const cy = 118;
+  const r = 74;
+  const notes = ['C', 'Cisz', 'D', 'Esz', 'E', 'F', 'Fisz', 'G', 'Gisz', 'A', 'B', 'H'];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={r}
+        fill="var(--bg-surface)"
+        stroke="var(--border-strong)"
+        strokeWidth="1.4"
+      />
+      {/* C - Fisz tritone axis */}
+      <line
+        x1={cx}
+        y1={cy - r}
+        x2={cx}
+        y2={cy + r}
+        stroke="var(--accent-burgundy)"
+        strokeWidth="2.2"
+      />
+      {/* A - Esz tritone axis (Bartok Sz. 106) */}
+      <line
+        x1={cx - r}
+        y1={cy}
+        x2={cx + r}
+        y2={cy}
+        stroke="var(--accent-brass)"
+        strokeWidth="2.2"
+      />
+      {notes.map((n, i) => {
+        const angle = ((i * 30 - 90) * Math.PI) / 180;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        const isPrimaryAxis = i === 0 || i === 6 || i === 3 || i === 9;
+        return (
+          <g key={n}>
+            <circle
+              cx={x}
+              cy={y}
+              r={isPrimaryAxis ? 13 : 9}
+              fill={
+                i === 3 || i === 9
+                  ? 'var(--accent-brass-soft)'
+                  : i === 0 || i === 6
+                    ? 'var(--accent-burgundy-soft)'
+                    : 'var(--bg-surface-elevated)'
+              }
+              stroke={
+                i === 3 || i === 9
+                  ? 'var(--accent-brass)'
+                  : i === 0 || i === 6
+                    ? 'var(--accent-burgundy)'
+                    : 'var(--border-subtle)'
+              }
+              strokeWidth="1.3"
+            />
+            <text
+              x={x}
+              y={y + 3.5}
+              textAnchor="middle"
+              className="concept-svg-micro"
+              fill="var(--text-primary)"
+            >
+              {n}
+            </text>
+          </g>
+        );
+      })}
+      {/* Right-hand explanatory cards */}
+      <rect
+        x="320"
+        y="34"
+        width="290"
+        height="48"
+        rx="8"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.3"
+      />
+      <text x="336" y="54" className="concept-svg-sub" fill="var(--accent-brass)">
+        A &lt;-&gt; Esz (6 félhang): Bartók tengely
+      </text>
+      <text x="336" y="72" className="concept-svg-micro" fill="var(--text-secondary)">
+        Az Sz. 106 I. tételének pontos poláris csúcspontja
+      </text>
+
+      <rect
+        x="320"
+        y="94"
+        width="290"
+        height="48"
+        rx="8"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.3"
+      />
+      <text x="336" y="114" className="concept-svg-sub" fill="var(--accent-burgundy)">
+        C &lt;-&gt; Fisz (6 félhang): Diabolus in musica
+      </text>
+      <text x="336" y="132" className="concept-svg-micro" fill="var(--text-secondary)">
+        Liszt, Wagner kromatikájától a Black Sabbath riffjéig
+      </text>
+
+      <rect
+        x="320"
+        y="154"
+        width="290"
+        height="44"
+        rx="8"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1.1"
+      />
+      <text x="336" y="174" className="concept-svg-micro" fill="var(--text-primary)">
+        Szimmetria: 6 + 6 = 12 félhang (fordítva is önmaga!)
+      </text>
+      <text x="336" y="190" className="concept-svg-micro" fill="var(--text-muted)">
+        Két irányban egyformán feszül -&gt; azonnali drámai erő
+      </text>
+    </>
+  );
+}
+
+function renderSacreAdditiveRhythmDiagram(): ReactElement {
+  const accents = new Set([0, 3, 5, 8, 10, 15]);
+  const groups = [
+    { start: 0, len: 3, label: '3' },
+    { start: 3, len: 2, label: '2' },
+    { start: 5, len: 3, label: '3' },
+    { start: 8, len: 2, label: '2' },
+    { start: 10, len: 5, label: '5' },
+  ];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="320"
+        y="30"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        Aszimmetrikus csoportosítás (3 + 2 + 3 + 2 + 5) állandó nyolcad-rács felett
+      </text>
+
+      {/* Top grouping brackets */}
+      {groups.map((g) => {
+        const x = 36 + g.start * 36;
+        const w = g.len * 36 - 6;
+        return (
+          <g key={`${g.start}-${g.len}`}>
+            <rect
+              x={x}
+              y="48"
+              width={w}
+              height="30"
+              rx="6"
+              fill="var(--accent-burgundy-soft)"
+              stroke="var(--accent-burgundy)"
+              strokeWidth="1.3"
+            />
+            <text
+              x={x + w / 2}
+              y="67"
+              textAnchor="middle"
+              className="concept-svg-code"
+              fill="var(--accent-burgundy)"
+            >
+              {g.label} ütés
+            </text>
+          </g>
+        );
+      })}
+
+      {/* 16 constant eighth/sixteenth division pulses */}
+      {Array.from({ length: 16 }, (_, i) => {
+        const x = 36 + i * 36;
+        const isAccent = accents.has(i);
+        return (
+          <g key={i}>
+            <rect
+              x={x}
+              y={isAccent ? 94 : 112}
+              width="28"
+              height={isAccent ? 56 : 38}
+              rx="5"
+              fill={isAccent ? 'var(--accent-brass-soft)' : 'var(--lab-teal-soft)'}
+              stroke={isAccent ? 'var(--accent-brass)' : 'var(--lab-teal)'}
+              strokeWidth={isAccent ? '1.8' : '1.2'}
+            />
+            <text
+              x={x + 14}
+              y="136"
+              textAnchor="middle"
+              className="concept-svg-micro"
+              fill={isAccent ? 'var(--accent-brass)' : 'var(--text-primary)'}
+            >
+              {isAccent ? '>' : '·'}
+            </text>
+          </g>
+        );
+      })}
+
+      <text
+        x="320"
+        y="180"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--text-primary)"
+      >
+        Egyenletes osztásréteg: lefelé vonózott vonósok (Sztravinszkij) / lefelé pengetett gitár (Metallica)
+      </text>
+      <text
+        x="320"
+        y="202"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        A kis pulzus nem inog meg, a váratlan hangsúlyok (&gt;) mégis szétfeszítik az ütemhatárt
+      </text>
+    </>
+  );
+}
+
+function renderDiesIraeLineageDiagram(): ReactElement {
+  const motif = [
+    { x: 90, y: 78, note: 'F' },
+    { x: 158, y: 98, note: 'E' },
+    { x: 226, y: 78, note: 'F' },
+    { x: 294, y: 120, note: 'D' },
+  ];
+  const stations = [
+    { x: 356, y: 42, year: '13. sz. / 1399', title: 'Gregorián szekvencia & Danse Macabre' },
+    { x: 356, y: 100, year: '1849', title: 'Liszt Ferenc: Totentanz (S. 126)' },
+    { x: 356, y: 158, year: '1892 - 1936', title: 'Rahmanyinov harangjai & modern recepció' },
+  ];
+
+  return (
+    <>
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      {/* 4-line medieval staff on left */}
+      {[64, 84, 104, 124].map((lineY) => (
+        <line
+          key={lineY}
+          x1="44"
+          y1={lineY}
+          x2="326"
+          y2={lineY}
+          stroke="var(--border-strong)"
+          strokeWidth="1"
+        />
+      ))}
+      <polyline
+        points="90,78 158,98 226,78 294,120"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="2.4"
+      />
+      {motif.map((pt, i) => (
+        <g key={`${pt.note}-${i}`}>
+          <rect
+            x={pt.x - 13}
+            y={pt.y - 11}
+            width="26"
+            height="22"
+            rx="4"
+            fill="var(--accent-burgundy-soft)"
+            stroke="var(--accent-burgundy)"
+            strokeWidth="1.6"
+          />
+          <text
+            x={pt.x}
+            y={pt.y + 4}
+            textAnchor="middle"
+            className="concept-svg-code"
+            fill="var(--accent-burgundy)"
+          >
+            {pt.note}
+          </text>
+        </g>
+      ))}
+      <text
+        x="185"
+        y="162"
+        textAnchor="middle"
+        className="concept-svg-sub"
+        fill="var(--accent-brass)"
+      >
+        Dies irae 4 hangos magja (F - E - F - D)
+      </text>
+      <text
+        x="185"
+        y="182"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        Kis szekund + kis terc ereszkedő kontúr
+      </text>
+
+      {stations.map((st) => (
+        <g key={st.year}>
+          <rect
+            x={st.x}
+            y={st.y}
+            width="256"
+            height="46"
+            rx="7"
+            fill="var(--bg-surface-elevated)"
+            stroke="var(--brass-hairline)"
+            strokeWidth="1.2"
+          />
+          <text x={st.x + 12} y={st.y + 18} className="concept-svg-micro" fill="var(--accent-brass)">
+            {st.year}
+          </text>
+          <text x={st.x + 12} y={st.y + 35} className="concept-svg-micro" fill="var(--text-primary)">
+            {st.title}
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+
 const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> =
   {
     'sonata-architecture': renderSonataDiagram,
@@ -3075,6 +3788,12 @@ const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> 
     'modal-mixture-chords': renderModalMixtureDiagram,
     'goldberg-canon-matrix': renderGoldbergMatrixDiagram,
     'antiphonal-stage': renderAntiphonalStageDiagram,
+    'ancient-diatonic-lyre': renderAncientLyreDiagram,
+    'notre-dame-organum-layers': renderNotreDameOrganumDiagram,
+    'baroque-ritornello-map': renderBaroqueRitornelloDiagram,
+    'tritone-axis-symmetry': renderTritoneAxisDiagram,
+    'sacre-additive-rhythm': renderSacreAdditiveRhythmDiagram,
+    'dies-irae-lineage-motif': renderDiesIraeLineageDiagram,
   };
 
 export interface ConceptDiagramProps {

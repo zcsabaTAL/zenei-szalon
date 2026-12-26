@@ -1,0 +1,330 @@
+/* Wave 37 (v37): Visual richness pass
+ * - V1: 3-painting museum triptych headers on Home "Esti Zenei Ösvények" cards
+ * - V2: Clickable 16:9 YouTube video preview thumbnails + gold Play button
+ * - V3a: Mini-player album cover artwork
+ * - V3b: 5. Hanglabor 8 module visual artwork & composer medallion headers
+ */
+
+/* --- V1: Home Lineage Card Mini-Triptych --- */
+.catalog-lineage-card--with-triptych {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.catalog-lineage-card__triptych {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  height: 64px;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.catalog-lineage-card__triptych-cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--bg-surface-elevated),
+    var(--accent-brass-soft)
+  );
+}
+
+.catalog-lineage-card__triptych-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms ease;
+}
+
+.catalog-lineage-card:hover .catalog-lineage-card__triptych-img {
+  transform: scale(1.06);
+}
+
+.catalog-lineage-card__triptych-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 12, 10, 0.08) 0%,
+    rgba(16, 12, 10, 0.52) 100%
+  );
+}
+
+.catalog-lineage-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex: 1;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* --- V2: Clickable 16:9 YouTube Video Preview Thumbnails --- */
+.video-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(
+    circle at center,
+    var(--bg-surface-elevated) 0%,
+    var(--bg-surface) 100%
+  );
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.video-thumb-btn:hover {
+  border-color: var(--accent-brass);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.video-thumb-btn:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.video-thumb-btn__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.video-thumb-btn:hover .video-thumb-btn__img {
+  transform: scale(1.03);
+}
+
+.video-thumb-btn__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 9, 8, 0.72) 0%,
+    rgba(12, 9, 8, 0.16) 48%,
+    rgba(12, 9, 8, 0.32) 100%
+  );
+  pointer-events: none;
+}
+
+.video-thumb-btn__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(20, 15, 13, 0.86);
+  border: 2px solid var(--accent-brass);
+  color: var(--accent-brass);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.video-thumb-btn:hover .video-thumb-btn__play {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+  color: #fff8ee;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-thumb-btn__duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 11, 9, 0.86);
+  border: 1px solid rgba(220, 168, 71, 0.45);
+  color: #f6efe0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.video-thumb-btn__channel {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 92px);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 11, 9, 0.78);
+  color: #efe5d3;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.library-video-thumb-wrap {
+  margin-top: var(--space-2);
+}
+
+/* --- V3a: Mini-Player Album Cover Artwork --- */
+.mini-player-dock__cover {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--brass-hairline);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* --- V3b: Sound Lab 8 Module Visual Headers --- */
+.lab-module-visual-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.lab-module-visual-shell > .lab-module-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: none;
+}
+
+.lab-visual-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 76px;
+  padding: var(--space-3) var(--space-5);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--brass-hairline);
+  overflow: hidden;
+  background-color: var(--bg-surface-elevated);
+}
+
+.lab-visual-banner--collapsed {
+  min-height: 46px;
+  padding: var(--space-2) var(--space-4);
+}
+
+.lab-visual-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: saturate(0.95);
+  pointer-events: none;
+}
+
+[data-theme='parchment'] .lab-visual-banner__bg {
+  opacity: 0.28;
+}
+
+.lab-visual-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(18, 14, 12, 0.88) 0%,
+    rgba(18, 14, 12, 0.62) 55%,
+    rgba(18, 14, 12, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme='parchment'] .lab-visual-banner__scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(249, 244, 234, 0.92) 0%,
+    rgba(249, 244, 234, 0.72) 55%,
+    rgba(249, 244, 234, 0.86) 100%
+  );
+}
+
+.lab-visual-banner__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lab-visual-banner__kicker {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+}
+
+.lab-visual-banner__caption {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.lab-visual-banner--collapsed .lab-visual-banner__caption {
+  font-size: var(--text-sm);
+}
+
+.lab-visual-banner__portraits {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .catalog-lineage-card__triptych {
+    height: 56px;
+  }
+
+  .lab-visual-banner {
+    min-height: 62px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .lab-visual-banner__portraits {
+    gap: 4px;
+  }
+
+  .mini-player-dock__cover {
+    width: 36px;
+    height: 36px;
+  }
+}

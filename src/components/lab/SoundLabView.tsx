@@ -16,6 +16,7 @@ import { BartokMirrorModule } from './BartokMirrorModule';
 import { FoundationsModule } from './FoundationsModule';
 import { LabHud } from './LabHud';
 import { LabMasteryQuiz } from './LabMasteryQuiz';
+import { LabVisualBanner } from './LabVisualBanner';
 import { MelodyModalModule } from './MelodyModalModule';
 import { MythBusterCards } from './MythBusterCards';
 import { RhythmTempoModule } from './RhythmTempoModule';
@@ -246,80 +247,160 @@ export function SoundLabView() {
       </div>
 
       <div className="lab-modules-stack">
-        <FoundationsModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          isCollapsed={collapsedSections.has('lab-module-foundations')}
-          onToggleCollapse={() =>
-            toggleSectionCollapse('lab-module-foundations')
-          }
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-foundations"
+            kicker="0. Alapozó műhely"
+            caption="Kotta, skálák, hangközök és akkordok hallásból"
+            coverWorkId="mozart-ave-verum"
+            composerIds={['bach', 'mozart', 'beethoven']}
+            isCollapsed={collapsedSections.has('lab-module-foundations')}
+          />
+          <FoundationsModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            isCollapsed={collapsedSections.has('lab-module-foundations')}
+            onToggleCollapse={() =>
+              toggleSectionCollapse('lab-module-foundations')
+            }
+          />
+        </div>
 
-        <BachCathedralModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenWork={handleOpenWork}
-          isCollapsed={collapsedSections.has('lab-module-bach')}
-          onToggleCollapse={() => toggleSectionCollapse('lab-module-bach')}
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-bach"
+            kicker="1. Barokk orgonaműhely"
+            caption="Weimari katedrális: regiszterek, basszus-ostinato és Picardiai zárlat"
+            coverWorkId="bach-bwv582"
+            composerIds={['bach']}
+            isCollapsed={collapsedSections.has('lab-module-bach')}
+          />
+          <BachCathedralModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenWork={handleOpenWork}
+            isCollapsed={collapsedSections.has('lab-module-bach')}
+            onToggleCollapse={() => toggleSectionCollapse('lab-module-bach')}
+          />
+        </div>
 
-        <RhythmTempoModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenMahlerAdagietto={handleOpenMahlerAdagietto}
-          isCollapsed={collapsedSections.has('lab-module-rhythm')}
-          onToggleCollapse={() => toggleSectionCollapse('lab-module-rhythm')}
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-rhythm"
+            kicker="2. Idő, tempó és hemiola"
+            caption="Karmesteri tempóérzék és 3:2 keresztritmus Mahler és Brahms műveiben"
+            coverWorkId="mahler-sym5"
+            composerIds={['mahler', 'brahms']}
+            isCollapsed={collapsedSections.has('lab-module-rhythm')}
+          />
+          <RhythmTempoModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenMahlerAdagietto={handleOpenMahlerAdagietto}
+            isCollapsed={collapsedSections.has('lab-module-rhythm')}
+            onToggleCollapse={() => toggleSectionCollapse('lab-module-rhythm')}
+          />
+        </div>
 
-        <MelodyModalModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenWork={handleOpenWork}
-          isCollapsed={collapsedSections.has('lab-module-melody')}
-          onToggleCollapse={() => toggleSectionCollapse('lab-module-melody')}
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-melody"
+            kicker="3. Tématranszformáció és móduszok"
+            caption="Egyetlen dallammag száz arca: Liszt weimari műhelye és Brahms e-fríg színe"
+            coverWorkId="liszt-sonata-bminor"
+            composerIds={['liszt', 'brahms']}
+            isCollapsed={collapsedSections.has('lab-module-melody')}
+          />
+          <MelodyModalModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenWork={handleOpenWork}
+            isCollapsed={collapsedSections.has('lab-module-melody')}
+            onToggleCollapse={() => toggleSectionCollapse('lab-module-melody')}
+          />
+        </div>
 
-        <BartokMirrorModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenWork={handleOpenWork}
-          isCollapsed={collapsedSections.has('lab-module-bartok')}
-          onToggleCollapse={() => toggleSectionCollapse('lab-module-bartok')}
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-bartok"
+            kicker="4. Tükör, Fibonacci és térhangzás"
+            caption="Bartók Béla bázeli mesterműve: palindrom, inverzió és két szembenálló vonóskar"
+            coverWorkId="bartok-sz106"
+            composerIds={['bartok']}
+            isCollapsed={collapsedSections.has('lab-module-bartok')}
+          />
+          <BartokMirrorModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenWork={handleOpenWork}
+            isCollapsed={collapsedSections.has('lab-module-bartok')}
+            onToggleCollapse={() => toggleSectionCollapse('lab-module-bartok')}
+          />
+        </div>
 
-        <StageAndFestiveModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenWorkAt={handleOpenWorkAt}
-          isCollapsed={collapsedSections.has('lab-module-stage')}
-          onToggleCollapse={() => toggleSectionCollapse('lab-module-stage')}
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-stage"
+            kicker="5. Ünnep, vihar és operaszínpad"
+            caption="Haydn üstdob-humora, Vivaldi viharai, Puccini verizmusa és karácsonyi pastorale"
+            coverWorkId="vivaldi-four-seasons"
+            composerIds={['haydn', 'vivaldi', 'corelli', 'puccini']}
+            isCollapsed={collapsedSections.has('lab-module-stage')}
+          />
+          <StageAndFestiveModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenWorkAt={handleOpenWorkAt}
+            isCollapsed={collapsedSections.has('lab-module-stage')}
+            onToggleCollapse={() => toggleSectionCollapse('lab-module-stage')}
+          />
+        </div>
 
-        <NewRepertoireLabModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenWorkAt={handleOpenWorkAt}
-          isCollapsed={collapsedSections.has('lab-module-repertoire')}
-          onToggleCollapse={() =>
-            toggleSectionCollapse('lab-module-repertoire')
-          }
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-repertoire"
+            kicker="6. Mesterlabor: ritmusgép és hangszínek"
+            caption="Sztravinszkij Tavaszi áldozata, Ravel hangszerelése, Telemann és Kodály cimbalma"
+            coverWorkId="stravinsky-sacre"
+            composerIds={['stravinsky', 'ravel', 'telemann', 'kodaly']}
+            isCollapsed={collapsedSections.has('lab-module-repertoire')}
+          />
+          <NewRepertoireLabModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenWorkAt={handleOpenWorkAt}
+            isCollapsed={collapsedSections.has('lab-module-repertoire')}
+            onToggleCollapse={() =>
+              toggleSectionCollapse('lab-module-repertoire')
+            }
+          />
+        </div>
 
-        <SpectrumCosmosLabModule
-          completedExperiments={completedExperiments}
-          onCompleteExperiment={handleCompleteExperiment}
-          onBeforePlaySound={handleBeforePlaySound}
-          onOpenWorkAt={handleOpenWorkAt}
-          isCollapsed={collapsedSections.has('lab-module-spectrum')}
-          onToggleCollapse={() => toggleSectionCollapse('lab-module-spectrum')}
-        />
+        <div className="lab-module-visual-shell">
+          <LabVisualBanner
+            moduleId="lab-module-spectrum"
+            kicker="7. Mesterlabor: spektrum, vágy és kozmosz"
+            caption="Boléro-felhangok, Trisztán-akkord, Zarathustra napkeltéje, Interstellar és harangok"
+            coverWorkId="strauss-zarathustra"
+            composerIds={['wagner', 'richard-strauss', 'hans-zimmer', 'rachmaninoff']}
+            isCollapsed={collapsedSections.has('lab-module-spectrum')}
+          />
+          <SpectrumCosmosLabModule
+            completedExperiments={completedExperiments}
+            onCompleteExperiment={handleCompleteExperiment}
+            onBeforePlaySound={handleBeforePlaySound}
+            onOpenWorkAt={handleOpenWorkAt}
+            isCollapsed={collapsedSections.has('lab-module-spectrum')}
+            onToggleCollapse={() => toggleSectionCollapse('lab-module-spectrum')}
+          />
+        </div>
 
         <MythBusterCards
           isCollapsed={collapsedSections.has('lab-myths')}

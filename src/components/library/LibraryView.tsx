@@ -264,6 +264,9 @@ export function LibraryView() {
   const [failedCardVisualIds, setFailedCardVisualIds] = useState<
     Readonly<Record<string, boolean>>
   >({});
+  const [failedVideoThumbIds, setFailedVideoThumbIds] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
   const [isSearchExpanded, setIsSearchExpanded] = useState(true);
   const [visibleCount, setVisibleCount] = useState<number>(LIBRARY_PAGE_SIZE);
   const previousFocusIdRef = useRef<string | null>(libraryFocusId);
@@ -758,24 +761,74 @@ export function LibraryView() {
                   </div>
                 )}
 
-                {isVideoEmbedActive && item.youtubeVideoId && (
-                  <div
-                    data-testid="library-video-embed"
-                    className="related-video-card__embed-wrap"
-                  >
-                    <iframe
-                      data-testid="library-video-iframe"
-                      className="related-video-card__iframe"
-                      src={buildYoutubeEmbedUrl(item.youtubeVideoId, {
-                        autoplay: true,
-                        enableJsApi: false,
-                      })}
-                      title={item.title}
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
+                {item.shelf === 'videos' && item.youtubeVideoId && (
+                  isVideoEmbedActive ? (
+                    <div
+                      data-testid="library-video-embed"
+                      className="related-video-card__embed-wrap"
+                    >
+                      <iframe
+                        data-testid="library-video-iframe"
+                        className="related-video-card__iframe"
+                        src={buildYoutubeEmbedUrl(item.youtubeVideoId, {
+                          autoplay: true,
+                          enableJsApi: false,
+                        })}
+                        title={item.title}
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : (
+                    <div className="library-video-thumb-wrap">
+                      <button
+                        type="button"
+                        data-testid="library-video-thumb-btn"
+                        data-library-id={item.id}
+                        className="video-thumb-btn"
+                        aria-label={`Videó lejátszása itt: ${item.title}`}
+                        onClick={() => {
+                          requestPauseBackgroundPlayer();
+                          setActiveVideoEmbedId(item.id);
+                        }}
+                      >
+                        {!failedVideoThumbIds[item.id] && (
+                          <img
+                            src={`https://i.ytimg.com/vi/${item.youtubeVideoId}/hqdefault.jpg`}
+                            alt={`${item.title} videó előnézeti kép`}
+                            loading="lazy"
+                            className="video-thumb-btn__img"
+                            onError={() =>
+                              setFailedVideoThumbIds((prev) =>
+                                prev[item.id]
+                                  ? prev
+                                  : { ...prev, [item.id]: true },
+                              )
+                            }
+                          />
+                        )}
+                        <span
+                          className="video-thumb-btn__scrim"
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="video-thumb-btn__play"
+                          aria-hidden="true"
+                        >
+                          <Play size={22} />
+                        </span>
+                        <span className="video-thumb-btn__channel">
+                          {item.subtitle}
+                        </span>
+                        {item.yearLabel && (
+                          <span className="video-thumb-btn__duration tabular-nums">
+                            {item.yearLabel}
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                  )
                 )}
 
                 <div className="library-card__external-actions">

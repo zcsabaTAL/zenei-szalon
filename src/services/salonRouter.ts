@@ -95,7 +95,14 @@ function parsePlayerTab(raw: string | null): PlayerTabId | undefined {
   return undefined;
 }
 
-export function parseSalonHash(rawHash: string): SalonRoute | null {
+export interface ParseSalonHashOptions {
+  readonly favoriteRecordingIds?: readonly string[];
+}
+
+export function parseSalonHash(
+  rawHash: string,
+  options?: ParseSalonHashOptions,
+): SalonRoute | null {
   const trimmed = rawHash.trim();
   if (trimmed === '' || trimmed === '#' || trimmed === '#/') {
     return null;
@@ -141,7 +148,14 @@ export function parseSalonHash(rawHash: string): SalonRoute | null {
       const matchedRecording = rawRecordingId
         ? work.recordings.find((rec) => rec.id === rawRecordingId)
         : undefined;
-      const recording = matchedRecording ?? work.recordings[0];
+      const favoriteRecording =
+        !matchedRecording && options?.favoriteRecordingIds?.length
+          ? work.recordings.find((rec) =>
+              options.favoriteRecordingIds!.includes(rec.id),
+            )
+          : undefined;
+      const recording =
+        matchedRecording ?? favoriteRecording ?? work.recordings[0];
 
       let seekSec: number | undefined;
       const rawTime = params.get('t')?.trim() ?? '';

@@ -81,6 +81,9 @@ export function CatalogView() {
     useState<boolean>(readGuideDismissed);
   const [detailWorkId, setDetailWorkId] = useState<string | null>(null);
   const [resumeCoverFailed, setResumeCoverFailed] = useState(false);
+  const [failedLineageCovers, setFailedLineageCovers] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
   const detailTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const eraWorkCounts = useMemo(() => countWorksByEra(SALON_WORKS), []);
@@ -394,33 +397,92 @@ export function CatalogView() {
         </div>
 
         <div className="catalog-lineage-strip__grid">
-          {featuredLineages.map((thread) => (
-            <button
-              key={thread.id}
-              type="button"
-              data-testid="catalog-lineage-card"
-              data-lineage-id={thread.id}
-              className="catalog-lineage-card"
-              onClick={() =>
-                openKnowledgeGraph({
-                  pillarTab: 'lineage',
-                  entityId: thread.id,
-                })
+          {featuredLineages.map((thread) => {
+            const seenStepWorks = new Set<string>();
+            const triptychCovers: Array<{
+              readonly workId: string;
+              readonly coverPath: string;
+              readonly objectPosition: string;
+            }> = [];
+            for (const step of thread.steps) {
+              if (triptychCovers.length >= 3) break;
+              if (!step.workId || seenStepWorks.has(step.workId)) continue;
+              const media = getWorkVisualMedia(step.workId);
+              if (media) {
+                seenStepWorks.add(step.workId);
+                triptychCovers.push({
+                  workId: step.workId,
+                  coverPath: media.coverPath,
+                  objectPosition: media.coverObjectPosition ?? 'center',
+                });
               }
-            >
-              <span className="catalog-lineage-card__meta-row tabular-nums">
-                <span>{thread.eraSpan}</span>
-                <span>{thread.steps.length} állomás</span>
-              </span>
-              <span className="catalog-lineage-card__title">
-                {thread.title}
-              </span>
-              <span className="catalog-lineage-card__cta">
-                <span>Ösvény megnyitása</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </span>
-            </button>
-          ))}
+            }
+
+            return (
+              <button
+                key={thread.id}
+                type="button"
+                data-testid="catalog-lineage-card"
+                data-lineage-id={thread.id}
+                className={`catalog-lineage-card${triptychCovers.length > 0 ? ' catalog-lineage-card--with-triptych' : ''}`}
+                onClick={() =>
+                  openKnowledgeGraph({
+                    pillarTab: 'lineage',
+                    entityId: thread.id,
+                  })
+                }
+              >
+                {triptychCovers.length > 0 && (
+                  <span
+                    data-testid="catalog-lineage-triptych"
+                    className="catalog-lineage-card__triptych"
+                    aria-hidden="true"
+                  >
+                    {triptychCovers.map((item) => {
+                      const coverKey = `${thread.id}:${item.workId}`;
+                      return (
+                        <span
+                          key={coverKey}
+                          className="catalog-lineage-card__triptych-cell"
+                        >
+                          {!failedLineageCovers[coverKey] && (
+                            <img
+                              src={item.coverPath}
+                              alt=""
+                              loading="lazy"
+                              className="catalog-lineage-card__triptych-img"
+                              style={{ objectPosition: item.objectPosition }}
+                              onError={() =>
+                                setFailedLineageCovers((prev) =>
+                                  prev[coverKey]
+                                    ? prev
+                                    : { ...prev, [coverKey]: true },
+                                )
+                              }
+                            />
+                          )}
+                        </span>
+                      );
+                    })}
+                    <span className="catalog-lineage-card__triptych-vignette" />
+                  </span>
+                )}
+                <span className="catalog-lineage-card__body">
+                  <span className="catalog-lineage-card__meta-row tabular-nums">
+                    <span>{thread.eraSpan}</span>
+                    <span>{thread.steps.length} állomás</span>
+                  </span>
+                  <span className="catalog-lineage-card__title">
+                    {thread.title}
+                  </span>
+                  <span className="catalog-lineage-card__cta">
+                    <span>Ösvény megnyitása</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import './styles/player.css';
 import './styles/knowledge.css';
 import './styles/lab.css';
 import './styles/v35-favorites-and-perf.css';
+import './styles/v37-visual-richness.css';
 
 const KnowledgeGraphView = lazy(() =>
   import('./components/knowledge/KnowledgeGraphView').then((module) => ({

@@ -36,6 +36,9 @@ export function RelatedVideosSection({
 }: RelatedVideosSectionProps) {
   const { requestPauseBackgroundPlayer, openLibrary } = useSalonState();
   const [activeEmbedId, setActiveEmbedId] = useState<string | null>(null);
+  const [failedThumbIds, setFailedThumbIds] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
   const headingId = useId();
 
   const videoSignature = videos.map((video) => video.id).join('|');
@@ -128,7 +131,7 @@ export function RelatedVideosSection({
                 </div>
               )}
 
-              {isPlayingHere && (
+              {isPlayingHere ? (
                 <div
                   data-testid="related-video-embed"
                   className="related-video-card__embed-wrap"
@@ -146,6 +149,39 @@ export function RelatedVideosSection({
                     allowFullScreen
                   />
                 </div>
+              ) : (
+                <button
+                  type="button"
+                  data-testid="related-video-thumb-btn"
+                  data-video-id={video.id}
+                  className="video-thumb-btn"
+                  aria-label={`Videó lejátszása itt: ${video.title}`}
+                  onClick={() => handleToggleEmbed(video.id)}
+                >
+                  {!failedThumbIds[video.id] && (
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.youtubeVideoId}/hqdefault.jpg`}
+                      alt={`${video.title} videó előnézeti kép`}
+                      loading="lazy"
+                      className="video-thumb-btn__img"
+                      onError={() =>
+                        setFailedThumbIds((prev) =>
+                          prev[video.id] ? prev : { ...prev, [video.id]: true },
+                        )
+                      }
+                    />
+                  )}
+                  <span className="video-thumb-btn__scrim" aria-hidden="true" />
+                  <span className="video-thumb-btn__play" aria-hidden="true">
+                    <Play size={22} />
+                  </span>
+                  <span className="video-thumb-btn__channel">
+                    {video.channel}
+                  </span>
+                  <span className="video-thumb-btn__duration tabular-nums">
+                    {video.durationLabel}
+                  </span>
+                </button>
               )}
 
               <div className="related-video-card__actions">

@@ -20,9 +20,9 @@ export const STRAVINSKY_SACRE: MusicalWork = {
   synopsisLayman:
     'Képzeld el 1913 májusát Párizsban: a közönség elegáns balettre ült be, ehelyett egy feszült, földöntúli magasságban síró fagottszóló, majd olyan elemi erejű, kiszámíthatatlan dobütések és rézfúvós-robbanások fogadták, hogy a nézőtéren kitört a zenetörténet leghíresebb botránya. A Tavaszi áldozat két nagy felvonásban egy ősi pogány tavaszünnep rituáléját meséli el: az első részben a természet felébredését, a törzsek vad játékait és a Föld csókját hallod, a másodikban pedig az éjszakai misztériumot és a kiválasztott lány mindent elsöprő, halálig tartó áldozati táncát. A ritmusa azért hat olyan letaglózóan, mert az apró, sebes alaplüktetés (a nyolcadok és tizenhatodok) végig tűpontosan fut alatta, de Sztravinszkij szétveri a megszokott kettes-hármas-négyes csoportosítást, és az ütemvonalakon átnyúló hangsúlyokkal mindig ott csap le, ahol a legkevésbé számítasz rá!',
   comparativeListeningGuide:
-    'Leonard Bernstein 1958-as New York-i felvétele (szinkronizált zenekari partitúrával) elemi színházi drámaisággal, szélesebb dinamikai kontrasztokkal és izzó, expresszionista intenzitással közelít a műhöz, különösen a II. rész lassú, misztikus bevezetésében (34:38 összidő). Ezzel szemben maga Igor Sztravinszkij 1960-as Columbia Symphony Orchestra felvétele (31:35) három perccel feszesebb, szárazabb, kristálytiszta artikulációjú és szigorúan objektív ritmikai fegyelmet követ, bemutatva a szerző érett, neoklasszikus visszatekintő szemléletét saját forradalmi remekművére.',
+    'Három markánsan eltérő korszak és vezénylési iskola találkozik a Tavaszi áldozatban: Cristian Măcelaru és a WDR Sinfonieorchester 2022-es kölni HD koncertfelvétele (35:47, közvetlenül beágyazható ARD Klassik adás) kristálytiszta modern hangzással és látható zenekari ütő- és vonósmunkával mutatja be a mű minden rétegét. Mellette két történelmi referenciafelvétel (külső YouTube + szinkron időmérővel) áll: Leonard Bernstein 1958-as New York-i felvétele (szinkronizált zenekari partitúrával, 34:38) izzó, expresszionista drámaisággal, míg maga Igor Sztravinszkij 1960-as Columbia Symphony Orchestra felvétele (31:35) négy perccel feszesebb, szárazabb és szigorúan objektív ritmikai fegyelemmel tükrözi a szerző érett, neoklasszikus szemléletét.',
   comparativeListeningGuideLayman:
-    'Ritka kincs a Szalonban: ugyanazt a forradalmi művet hallgathatod meg a karizmatikus karmesterzseni Leonard Bernstein tüzes, filmszerű előadásában (ráadásul a videón futó partitúrával!), majd egyetlen kattintással átválthatsz magára Igor Sztravinszkijra, aki 1960-ban saját maga vezényelte lemezre a művét. Figyeld meg, mennyivel gyorsabb, szikárabb és szinte gépiesen pontos a szerző saját tempója Bernstein drámaibb, súlyosabb hangvételéhez képest!',
+    'Most már három teljesen különböző előadás között válthatsz: alapból Cristian Măcelaru és a WDR Sinfonieorchester 2022-es, élőben itt a Szalonban induló HD kölni koncertje szól, ahol közelről láthatod a vonósok, kürtök és ütősök fergeteges játékát! Mellette egyetlen kattintással összevetheted Leonard Bernstein tüzes, partitúrás 1958-as felvételével és magával Igor Sztravinszkij 1960-as, szikár és villámgyors saját vezényletével is.',
   formalSections: [
     {
       id: 'sacre-p1-intro',
@@ -306,6 +306,39 @@ export const STRAVINSKY_SACRE: MusicalWork = {
   ],
   recordings: [
     {
+      id: 'stravinsky-sacre-macelaru',
+      performerIds: ['cristian-macelaru'],
+      performerSummary:
+        'Cristian Măcelaru · WDR Sinfonieorchester (2022, Köln, HD)',
+      ensembleOrInstrument: 'WDR Sinfonieorchester (élő koncert, ARD Klassik)',
+      recordingYear: 2022,
+      labelOrVenue: 'Kölner Philharmonie / ARD Klassik (2022. június 11.)',
+      youtubeVideoId: '5iP3jjNDb4o',
+      totalDurationSec: 2147,
+      timingSource: 'youtube-chapters',
+      sectionTimings: [
+        { sectionId: 'sacre-p1-intro', startSec: 0, endSec: 192 },
+        { sectionId: 'sacre-p1-augurs', startSec: 192, endSec: 403 },
+        { sectionId: 'sacre-p1-abduction', startSec: 403, endSec: 477 },
+        { sectionId: 'sacre-p1-rounds', startSec: 477, endSec: 711 },
+        { sectionId: 'sacre-p1-tribes', startSec: 711, endSec: 801 },
+        { sectionId: 'sacre-p1-sage', startSec: 801, endSec: 889 },
+        { sectionId: 'sacre-p1-earth', startSec: 889, endSec: 982 },
+        { sectionId: 'sacre-p2-intro', startSec: 982, endSec: 1284 },
+        { sectionId: 'sacre-p2-circles', startSec: 1284, endSec: 1494 },
+        { sectionId: 'sacre-p2-glorification', startSec: 1494, endSec: 1589 },
+        { sectionId: 'sacre-p2-evocation', startSec: 1589, endSec: 1639 },
+        { sectionId: 'sacre-p2-ancestors', startSec: 1639, endSec: 1864 },
+        { sectionId: 'sacre-p2-sacrificial', startSec: 1864, endSec: 2147 },
+      ],
+      interpretationCharacter:
+        'Korszerű, kristálytiszta 2022-es kölni HD koncertfelvétel precíz ritmikai kontúrokkal, látható vonós- és ütőhangszeres artikulációval és hivatalos másodpercpontos fejezetbontással.',
+      recommendedFor:
+        'Azonnali, hibamentes beágyazott lejátszáshoz és élő koncertélményhez: láthatod közelről a nyolcad-lüktetést kalapáló vonóskart és a Danse sacrale ütőhangszeres katarzisát.',
+      embedVerified: true,
+      embedRestricted: false,
+    },
+    {
       id: 'stravinsky-sacre-bernstein',
       performerIds: ['bernstein'],
       performerSummary: 'Leonard Bernstein · New York Philharmonic (1958, partitúrával)',
@@ -333,9 +366,9 @@ export const STRAVINSKY_SACRE: MusicalWork = {
       interpretationCharacter:
         'Izzó színházi drámaiság, hatalmas dinamikai feszültség és hipnotikus éjszakai atmoszféra; a felvételhez maga Igor Sztravinszkij is legendás elismeréssel („Wow!”) fűzött megjegyzést.',
       recommendedFor:
-        'Első felfedezéshez és partitúra-olvasáshoz: a videón futó zenekari kottával szemmel is követheted a híres Sacre-akkordot, a politonális rétegeket és a Danse sacrale őrült ütemváltásait.',
-      embedVerified: true,
-      embedRestricted: false,
+        'Partitúra-olvasáshoz (külső YouTube + szinkron időmérő): a videón futó zenekari kottával szemmel is követheted a híres Sacre-akkordot, a politonális rétegeket és a Danse sacrale őrült ütemváltásait.',
+      embedVerified: false,
+      embedRestricted: true,
     },
     {
       id: 'stravinsky-sacre-stravinsky',
@@ -363,11 +396,11 @@ export const STRAVINSKY_SACRE: MusicalWork = {
         { sectionId: 'sacre-p2-sacrificial', startSec: 1616, endSec: 1895 },
       ],
       interpretationCharacter:
-        'A zeneszerző saját, 1960-as sztereó referenciafelvétele: három perccel feszesebb, szárazabb, kristálytisztán artikulált és szigorúan objektív ritmikai feszességgel vezényelt olvasat.',
+        'A zeneszerző saját, 1960-as sztereó referenciafelvétele: négy perccel feszesebb, szárazabb, kristálytisztán artikulált és szigorúan objektív ritmikai feszességgel vezényelt olvasat.',
       recommendedFor:
-        'A/B összehasonlításhoz Bernstein romantikusabb intenzitása mellé: közvetlenül hallhatod, milyen szikár, precíz tempóban képzelte el saját remekművét maga a szerző (az Adoration-pillanat 13:05-nél külön is megfigyelhető).',
-      embedVerified: true,
-      embedRestricted: false,
+        'A/B/C összehasonlításhoz (külső YouTube + szinkron időmérő): közvetlenül hallhatod, milyen szikár, precíz tempóban képzelte el saját remekművét maga a szerző (az Adoration-pillanat 13:05-nél külön is megfigyelhető).',
+      embedVerified: false,
+      embedRestricted: true,
     },
   ],
   knowledgeNodeIds: [

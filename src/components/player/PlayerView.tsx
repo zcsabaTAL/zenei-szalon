@@ -257,7 +257,12 @@ export function PlayerView({
   const [activeTab, setActiveTab] = useState<PlayerTabId>(
     () => requestedPlayerTab ?? getDefaultPlayerTab(work),
   );
+  const [miniCoverFailed, setMiniCoverFailed] = useState(false);
   const previousWorkIdRef = useRef<string>(work.id);
+
+  useEffect(() => {
+    setMiniCoverFailed(false);
+  }, [work.id]);
 
   useEffect(() => {
     if (requestedPlayerTab) {
@@ -1017,13 +1022,27 @@ export function PlayerView({
               onClick={handleReturnFromMiniPlayer}
               aria-label={`Vissza a Hallgatóterembe: ${miniPlayerTitle}`}
             >
-              {composer && (
-                <PortraitAvatar
-                  name={composer.fullName}
-                  portrait={composer.portrait}
-                  size="sm"
-                  className="mini-player-dock__avatar"
+              {visualMedia && !miniCoverFailed ? (
+                <img
+                  src={visualMedia.coverPath}
+                  alt={visualMedia.coverAlt}
+                  data-testid="mini-player-cover"
+                  className="mini-player-dock__cover"
+                  style={{
+                    objectPosition:
+                      visualMedia.coverObjectPosition ?? 'center',
+                  }}
+                  onError={() => setMiniCoverFailed(true)}
                 />
+              ) : (
+                composer && (
+                  <PortraitAvatar
+                    name={composer.fullName}
+                    portrait={composer.portrait}
+                    size="sm"
+                    className="mini-player-dock__avatar"
+                  />
+                )
               )}
               <span className="mini-player-dock__meta">
                 <span className="mini-player-dock__title-row">
