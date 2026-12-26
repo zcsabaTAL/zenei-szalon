@@ -26,7 +26,8 @@ export default defineConfig({
           if (
             id.includes('/src/data/works/') ||
             id.includes('/src/data/salonCatalog.ts') ||
-            id.includes('/src/data/composerBiographies.ts')
+            id.includes('/src/data/composerBiographies.ts') ||
+            id.includes('/src/data/recordingDossiers')
           ) {
             return 'data-works';
           }

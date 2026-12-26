@@ -168,6 +168,81 @@ describe('salonRouter: Wave 19 hash-based SPA deeplink parser and formatter', ()
     });
   });
 
+  it('parses and formats #/hataslanc Előadás mód deep links (?eloadas=1 and ?eloadas=1&dia=<n>) while keeping standard routes unchanged', () => {
+    const plain = parseSalonHash('#/hataslanc/lineage-master-pupil');
+    expect(plain).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: 'lineage-master-pupil',
+    });
+    expect(plain && 'presentationSlide' in plain).toBe(false);
+    expect(formatSalonHash(plain!)).toBe('#/hataslanc/lineage-master-pupil');
+
+    const slideOne = parseSalonHash(
+      '#/hataslanc/lineage-master-pupil?eloadas=1',
+    );
+    expect(slideOne).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: 'lineage-master-pupil',
+      presentationSlide: 1,
+    });
+    expect(formatSalonHash(slideOne!)).toBe(
+      '#/hataslanc/lineage-master-pupil?eloadas=1',
+    );
+
+    const slideThree = parseSalonHash(
+      '#/hataslanc/lineage-master-pupil?eloadas=1&dia=3',
+    );
+    expect(slideThree).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: 'lineage-master-pupil',
+      presentationSlide: 3,
+    });
+    expect(formatSalonHash(slideThree!)).toBe(
+      '#/hataslanc/lineage-master-pupil?eloadas=1&dia=3',
+    );
+
+    // Invalid or non-positive dia falls back to slide 1 when eloadas=1
+    expect(
+      parseSalonHash('#/hataslanc/lineage-hungarian-arc?eloadas=1&dia=0'),
+    ).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: 'lineage-hungarian-arc',
+      presentationSlide: 1,
+    });
+    expect(
+      parseSalonHash('#/hataslanc/lineage-hungarian-arc?eloadas=1&dia=abc'),
+    ).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: 'lineage-hungarian-arc',
+      presentationSlide: 1,
+    });
+
+    // Without eloadas=1, dia alone does not activate presentation mode
+    expect(
+      parseSalonHash('#/hataslanc/lineage-hungarian-arc?dia=3'),
+    ).toEqual({
+      view: 'knowledge-graph',
+      pillarTab: 'lineage',
+      entityId: 'lineage-hungarian-arc',
+    });
+
+    expect(
+      formatSalonDocumentTitle({
+        view: 'knowledge-graph',
+        pillarTab: 'lineage',
+        entityId: 'lineage-hungarian-arc',
+        presentationSlide: 2,
+      }),
+    ).toBe(
+      'A magyar zenetörténeti ív és a Zeneakadémia öröksége - Előadás mód | Zenei Szalon',
+    );
+  });
+
   it('parses, formats, and sanitizes library routes (shelf, item, 120-char query cap)', () => {
     expect(parseSalonHash('#/konyvtar')).toEqual({
       view: 'library',

@@ -4,6 +4,8 @@ import {
   ArrowLeftRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Circle,
   ExternalLink,
   FileMusic,
@@ -19,6 +21,10 @@ import {
 } from 'lucide-react';
 import { getHungarianConnectionForWork } from '../../data/hungarianConnections';
 import { getWorkExternalSources } from '../../data/librarySources';
+import {
+  RECORDING_DOSSIER_KIND_LABELS,
+  getRecordingDossier,
+} from '../../data/recordingDossiers';
 import { getRelatedVideosForWork } from '../../data/relatedVideos';
 import {
   ERA_LABELS,
@@ -258,10 +264,12 @@ export function PlayerView({
     () => requestedPlayerTab ?? getDefaultPlayerTab(work),
   );
   const [miniCoverFailed, setMiniCoverFailed] = useState(false);
+  const [isActiveDossierOpen, setIsActiveDossierOpen] = useState(false);
   const previousWorkIdRef = useRef<string>(work.id);
 
   useEffect(() => {
     setMiniCoverFailed(false);
+    setIsActiveDossierOpen(false);
   }, [work.id]);
 
   useEffect(() => {
@@ -390,6 +398,7 @@ export function PlayerView({
   const visualMedia = getWorkVisualMedia(work.id);
   const hungarianConnection = getHungarianConnectionForWork(work.id);
   const sourceCriticism = getSourceCriticismForWork(work.id);
+  const activeRecordingDossier = getRecordingDossier(activeRecording.id);
   const miniPlayerTitle = work.shortTitle || work.title;
   const miniPlayerSectionTitle =
     sectionSync.activeSection?.title ??
@@ -759,7 +768,7 @@ export function PlayerView({
               role="tabpanel"
               aria-labelledby="player-tab-structure"
               data-testid="player-tabpanel-structure"
-              className="player-tabs-dock__panel"
+              className="player-tabs-dock__panel player-structure-panel"
             >
               <FormMapTimeline
                 formalSections={work.formalSections}
@@ -767,6 +776,102 @@ export function PlayerView({
                 sectionSync={sectionSync}
                 onSeekToSection={seekToSection}
               />
+
+              {activeRecordingDossier && (
+                <article
+                  data-testid="active-recording-dossier-card"
+                  data-recording-id={activeRecording.id}
+                  data-expanded={String(isActiveDossierOpen)}
+                  className="active-recording-dossier-card"
+                  aria-label="Az aktuális előadás háttere és fogadtatása"
+                >
+                  <button
+                    type="button"
+                    data-testid="active-recording-dossier-toggle"
+                    className="active-recording-dossier-card__toggle"
+                    aria-expanded={isActiveDossierOpen}
+                    aria-controls="active-recording-dossier-panel"
+                    onClick={() =>
+                      setIsActiveDossierOpen((prev) => !prev)
+                    }
+                  >
+                    <span className="active-recording-dossier-card__header-main">
+                      <span className="active-recording-dossier-card__kicker-row">
+                        <span className="salon-kicker">
+                          Előadás-dosszié
+                        </span>
+                        <span
+                          className={`recording-dossier__kind-badge recording-dossier__kind-badge--${activeRecordingDossier.recordingKind}`}
+                        >
+                          {
+                            RECORDING_DOSSIER_KIND_LABELS[
+                              activeRecordingDossier.recordingKind
+                            ]
+                          }
+                        </span>
+                      </span>
+                      <span className="active-recording-dossier-card__title">
+                        Az aktuális előadás háttere és fogadtatása
+                      </span>
+                      <span className="active-recording-dossier-card__meta">
+                        <span className="active-recording-dossier-card__performer">
+                          {activeRecording.performerSummary} (
+                          {activeRecording.recordingYear})
+                        </span>
+                        <span className="recording-dossier__source-pill">
+                          {activeRecordingDossier.sourceLabel}
+                        </span>
+                      </span>
+                    </span>
+                    <span
+                      className="active-recording-dossier-card__chevron"
+                      aria-hidden="true"
+                    >
+                      {isActiveDossierOpen ? (
+                        <ChevronUp size={18} />
+                      ) : (
+                        <ChevronDown size={18} />
+                      )}
+                    </span>
+                  </button>
+
+                  {isActiveDossierOpen && (
+                    <div
+                      id="active-recording-dossier-panel"
+                      data-testid="active-recording-dossier-body"
+                      className="active-recording-dossier-card__body"
+                    >
+                      <div className="recording-dossier__section">
+                        <h4 className="recording-dossier__heading">
+                          Alkalom és háttér
+                        </h4>
+                        <p className="recording-dossier__text">
+                          {activeRecordingDossier.occasionAndContext}
+                        </p>
+                      </div>
+
+                      <div className="recording-dossier__section">
+                        <h4 className="recording-dossier__heading">
+                          Fogadtatás és értékelés
+                        </h4>
+                        <p className="recording-dossier__text">
+                          {activeRecordingDossier.receptionAndImpact}
+                        </p>
+                      </div>
+
+                      <div className="recording-dossier__spotlight">
+                        <h4 className="recording-dossier__spotlight-heading">
+                          <Headphones size={14} aria-hidden="true" />
+                          <span>Mire figyelj?</span>
+                        </h4>
+                        <p className="recording-dossier__spotlight-text">
+                          {activeRecordingDossier.listeningSpotlight}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              )}
             </div>
           )}
 

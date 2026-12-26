@@ -129,6 +129,20 @@ export interface SectionTiming {
   readonly endSec: number;
 }
 
+export type RecordingDossierKind =
+  | 'landmark-studio'
+  | 'historical-archive'
+  | 'live-broadcast';
+
+export interface RecordingDossier {
+  readonly recordingId: string;
+  readonly recordingKind: RecordingDossierKind;
+  readonly occasionAndContext: string;
+  readonly receptionAndImpact: string;
+  readonly listeningSpotlight: string;
+  readonly sourceLabel: string;
+}
+
 export interface Recording {
   readonly id: string;
   readonly performerIds: readonly string[];

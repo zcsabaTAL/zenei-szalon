@@ -440,7 +440,7 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     expect(screen.getByTestId('player-view')).toHaveTextContent(
       'V. (cisz-moll) szimfónia',
     );
-  }, 15000);
+  });
 
   it('W12-01 regresszió: korábbi Könyvtár keresőszűrő után a GlobalSearchBar ugrása tiszta szűrővel mutatja a célkártyát', async () => {
     const user = userEvent.setup();

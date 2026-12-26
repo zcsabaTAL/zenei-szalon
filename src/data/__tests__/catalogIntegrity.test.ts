@@ -71,6 +71,11 @@ import {
   getWorkVisualMedia,
 } from '../visualMedia';
 import { WORK_SOURCE_CRITICISM } from '../sourceCriticism';
+import {
+  RECORDING_DOSSIERS,
+  RECORDING_DOSSIER_KIND_LABELS,
+  getRecordingDossier,
+} from '../recordingDossiers';
 import { validateSectionTimingsForWork } from '../../services/structureSync';
 import {
   formatMinutesHu,
@@ -2003,8 +2008,49 @@ describe('Salon catalog and 4-pillar knowledge graph integrity', () => {
       SPECTRUM_COSMOS_BRIDGES,
       WORK_VISUAL_MEDIA,
       WORK_SOURCE_CRITICISM,
+      RECORDING_DOSSIERS,
+      RECORDING_DOSSIER_KIND_LABELS,
     });
     expect(FORBIDDEN_DASH_PATTERN.test(serializedData)).toBe(false);
+  });
+
+  it('validates 100% RecordingDossier coverage across all 137 recordings with zero orphan keys, zero em/en-dashes, and zero technical embed prose leaks', () => {
+    const validKinds = new Set(Object.keys(RECORDING_DOSSIER_KIND_LABELS));
+    const forbiddenEmbedProsePattern = /beágyazva|beágyazott|külső YouTube/i;
+    const allRecordings = SALON_WORKS.flatMap((work) => work.recordings);
+
+    expect(allRecordings).toHaveLength(137);
+    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(allRecordings.length);
+
+    for (const recording of allRecordings) {
+      const dossier = getRecordingDossier(recording.id);
+      expect(dossier).toBeDefined();
+      expect(dossier!.recordingId).toBe(recording.id);
+      expect(validKinds.has(dossier!.recordingKind)).toBe(true);
+      expect(dossier!.occasionAndContext.trim().length).toBeGreaterThanOrEqual(
+        60,
+      );
+      expect(dossier!.receptionAndImpact.trim().length).toBeGreaterThanOrEqual(
+        60,
+      );
+      expect(dossier!.listeningSpotlight.trim().length).toBeGreaterThanOrEqual(
+        40,
+      );
+      expect(dossier!.sourceLabel.trim().length).toBeGreaterThanOrEqual(5);
+
+      const fields = [
+        dossier!.recordingId,
+        dossier!.recordingKind,
+        dossier!.occasionAndContext,
+        dossier!.receptionAndImpact,
+        dossier!.listeningSpotlight,
+        dossier!.sourceLabel,
+      ];
+      for (const field of fields) {
+        expect(FORBIDDEN_DASH_PATTERN.test(field)).toBe(false);
+        expect(forbiddenEmbedProsePattern.test(field)).toBe(false);
+      }
+    }
   });
 
   it('validates Wave 32 Sound Lab integrity (22 experiments, 8 badges, 15 myth cards, 15 quiz questions, verified jump targets)', () => {
@@ -2182,5 +2228,17 @@ describe('Time formatting and YouTube link utilities', () => {
     expect(
       buildYoutubeEmbedUrl('zzBXZ__LN_M', { startSec: 7, autoplay: true }),
     ).toContain('https://www.youtube.com/embed/zzBXZ__LN_M?');
+  });
+});
+
+describe('v40 CSS token hygiene', () => {
+  it('ensures v40-lineage-and-dossiers.css uses only semantic CSS custom properties with zero hardcoded hex or rgb/rgba literals', () => {
+    const cssPath = path.resolve(
+      process.cwd(),
+      'src/styles/v40-lineage-and-dossiers.css',
+    );
+    const css = fs.readFileSync(cssPath, 'utf8');
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(css).not.toMatch(/\brgba?\s*\(/i);
   });
 });

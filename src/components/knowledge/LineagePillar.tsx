@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -8,6 +8,7 @@ import {
   Headphones,
   Library,
   Network,
+  Presentation,
   User,
   Users,
 } from 'lucide-react';
@@ -33,36 +34,98 @@ import {
 } from '../../data/salonKnowledgeGraph';
 import { getWorkVisualMedia, type WorkVisualMedia } from '../../data/visualMedia';
 import { buildAbsoluteSalonUrl } from '../../services/salonRouter';
+import {
+  useSalonState,
+  type OpenWorkInPlayerOptions,
+} from '../../state/SalonStateContext';
 import { PortraitAvatar } from '../common/PortraitAvatar';
 import { RelatedVideosSection } from '../common/RelatedVideosSection';
 import { ScrollableRibbon } from '../common/ScrollableRibbon';
 import { ShareLinkButton } from '../common/ShareLinkButton';
+import {
+  LineageStepPlayer,
+  type LineageInlineActivation,
+} from './LineageStepPlayer';
 import '../../styles/v29-visual-illustrations.css';
+
+const LineagePresentationOverlay = lazy(() =>
+  import('./LineagePresentationOverlay').then((module) => ({
+    default: module.LineagePresentationOverlay,
+  })),
+);
 
 export interface LineagePillarProps {
   readonly activeThreadId: string;
+  readonly presentationSlide?: number | null;
   readonly showLaymanLayer: boolean;
   readonly onSelectThread: (threadId: string) => void;
+  readonly onSetPresentationSlide: (
+    slide: number | null,
+    threadId?: string,
+  ) => void;
   readonly onOpenComposer: (id: string) => void;
   readonly onOpenPerformer: (id: string) => void;
-  readonly onOpenWork: (id: string) => void;
+  readonly onOpenWork: (id: string, options?: OpenWorkInPlayerOptions) => void;
   readonly onOpenConcept: (id: string) => void;
   readonly onOpenCitation: (id: string) => void;
 }
 
 export function LineagePillar({
   activeThreadId,
+  presentationSlide = null,
   showLaymanLayer,
   onSelectThread,
+  onSetPresentationSlide,
   onOpenComposer,
   onOpenPerformer,
   onOpenWork,
   onOpenConcept,
   onOpenCitation,
 }: LineagePillarProps) {
+  const { requestPauseBackgroundPlayer } = useSalonState();
   const [failedTriptychWorkIds, setFailedTriptychWorkIds] = useState<
     Readonly<Record<string, boolean>>
   >({});
+  const [activeInlinePlayer, setActiveInlinePlayer] =
+    useState<LineageInlineActivation | null>(null);
+  const primaryPresentationBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastPresentationTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const isPresentationOpen =
+    typeof presentationSlide === 'number' && presentationSlide >= 1;
+
+  useEffect(() => {
+    setActiveInlinePlayer(null);
+    setFailedTriptychWorkIds({});
+  }, [activeThreadId]);
+
+  useEffect(() => {
+    if (isPresentationOpen) {
+      setActiveInlinePlayer(null);
+    }
+  }, [isPresentationOpen]);
+
+  const handleOpenPresentation = (triggerButton: HTMLButtonElement | null) => {
+    lastPresentationTriggerRef.current =
+      triggerButton ?? primaryPresentationBtnRef.current;
+    setActiveInlinePlayer(null);
+    onSetPresentationSlide(1);
+  };
+
+  const handleClosePresentation = () => {
+    onSetPresentationSlide(null);
+    requestAnimationFrame(() => {
+      const target =
+        lastPresentationTriggerRef.current ??
+        primaryPresentationBtnRef.current;
+      target?.focus();
+    });
+  };
+
+  const handleActivateInlinePlayer = (activation: LineageInlineActivation) => {
+    requestPauseBackgroundPlayer();
+    setActiveInlinePlayer(activation);
+  };
 
   const activeThread =
     getLineageThreadById(activeThreadId) ?? LINEAGE_THREADS[0];
@@ -226,11 +289,23 @@ export function LineagePillar({
               Élő zenei hagyományok és átadási láncok
             </h3>
           </div>
-          <ShareLinkButton
-            url={shareUrl}
-            testId="lineage-share-link-btn"
-            ariaLabel={`Hatáslánc linkjének másolása: ${activeThread.title}`}
-          />
+          <div className="lineage-threads-section__actions">
+            <button
+              ref={primaryPresentationBtnRef}
+              type="button"
+              data-testid="lineage-presentation-open-btn"
+              className="salon-btn salon-btn--primary lineage-presentation-trigger"
+              onClick={(event) => handleOpenPresentation(event.currentTarget)}
+            >
+              <Presentation size={16} aria-hidden="true" />
+              <span>Előadás mód</span>
+            </button>
+            <ShareLinkButton
+              url={shareUrl}
+              testId="lineage-share-link-btn"
+              ariaLabel={`Hatáslánc linkjének másolása: ${activeThread.title}`}
+            />
+          </div>
         </div>
 
         <div
@@ -274,17 +349,28 @@ export function LineagePillar({
           aria-labelledby="lineage-active-thread-heading"
         >
           <header className="lineage-thread-detail__header">
-            <div className="lineage-thread-detail__badges">
-              <span className="salon-badge salon-badge--era">
-                <GitBranch size={14} aria-hidden="true" />
-                <span>{activeThread.kicker}</span>
-              </span>
-              <span className="salon-badge salon-badge--genre tabular-nums">
-                {activeThread.eraSpan}
-              </span>
-              <span className="salon-badge salon-badge--genre tabular-nums">
-                {activeThread.steps.length} állomás
-              </span>
+            <div className="lineage-thread-detail__top-row">
+              <div className="lineage-thread-detail__badges">
+                <span className="salon-badge salon-badge--era">
+                  <GitBranch size={14} aria-hidden="true" />
+                  <span>{activeThread.kicker}</span>
+                </span>
+                <span className="salon-badge salon-badge--genre tabular-nums">
+                  {activeThread.eraSpan}
+                </span>
+                <span className="salon-badge salon-badge--genre tabular-nums">
+                  {activeThread.steps.length} állomás
+                </span>
+              </div>
+              <button
+                type="button"
+                data-testid="lineage-detail-presentation-open-btn"
+                className="salon-btn salon-btn--primary lineage-presentation-trigger"
+                onClick={(event) => handleOpenPresentation(event.currentTarget)}
+              >
+                <Presentation size={16} aria-hidden="true" />
+                <span>Előadás mód</span>
+              </button>
             </div>
             <h4
               id="lineage-active-thread-heading"
@@ -449,6 +535,29 @@ export function LineagePillar({
                           {step.laymanNote}
                         </p>
                       </div>
+                    )}
+
+                    {work && (
+                      <LineageStepPlayer
+                        stepId={step.id}
+                        work={work}
+                        isActive={activeInlinePlayer?.stepId === step.id}
+                        activeRecordingId={
+                          activeInlinePlayer?.stepId === step.id
+                            ? activeInlinePlayer.recordingId
+                            : null
+                        }
+                        activeSectionId={
+                          activeInlinePlayer?.stepId === step.id
+                            ? activeInlinePlayer.sectionId
+                            : null
+                        }
+                        onActivate={handleActivateInlinePlayer}
+                        onClose={() => setActiveInlinePlayer(null)}
+                        onOpenInHallgatoterem={(workId, options) =>
+                          onOpenWork(workId, options)
+                        }
+                      />
                     )}
 
                     <div className="lineage-step-card__actions">
@@ -634,6 +743,37 @@ export function LineagePillar({
             )}
         </article>
       </section>
+
+      {isPresentationOpen && (
+        <Suspense
+          fallback={
+            <div
+              data-testid="lineage-presentation-loading"
+              className="lineage-presentation-overlay lineage-presentation-overlay--loading"
+              role="status"
+              aria-live="polite"
+            >
+              <span>Előadás mód betöltése...</span>
+            </div>
+          }
+        >
+          <LineagePresentationOverlay
+            thread={activeThread}
+            slideNumber={presentationSlide}
+            showLaymanLayer={showLaymanLayer}
+            onSlideChange={(nextSlide) => onSetPresentationSlide(nextSlide)}
+            onSelectNextThread={(nextThreadId) =>
+              onSetPresentationSlide(1, nextThreadId)
+            }
+            onClose={handleClosePresentation}
+            onOpenComposer={onOpenComposer}
+            onOpenPerformer={onOpenPerformer}
+            onOpenWork={onOpenWork}
+            onOpenConcept={onOpenConcept}
+            onOpenCitation={onOpenCitation}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

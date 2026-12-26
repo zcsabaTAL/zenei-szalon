@@ -31,6 +31,7 @@ export type SalonRoute =
       readonly view: 'knowledge-graph';
       readonly pillarTab: KnowledgePillarTab;
       readonly entityId?: string | null;
+      readonly presentationSlide?: number | null;
     }
   | {
       readonly view: 'library';
@@ -249,10 +250,26 @@ export function parseSalonHash(
         second && LINEAGE_THREADS.some((thread) => thread.id === second)
           ? second
           : null;
+
+      const rawEloadas = params.get('eloadas')?.trim().toLowerCase() ?? '';
+      const isPresentationMode =
+        rawEloadas === '1' || rawEloadas === 'true' || rawEloadas === 'igen';
+
+      let presentationSlide: number | undefined;
+      if (isPresentationMode) {
+        const rawDia = params.get('dia')?.trim() ?? '';
+        const parsedDia = rawDia.length > 0 ? Number(rawDia) : Number.NaN;
+        presentationSlide =
+          Number.isFinite(parsedDia) && Math.floor(parsedDia) >= 1
+            ? Math.floor(parsedDia)
+            : 1;
+      }
+
       return {
         view: 'knowledge-graph',
         pillarTab: 'lineage',
         entityId: validId,
+        ...(presentationSlide !== undefined ? { presentationSlide } : {}),
       };
     }
 
@@ -320,9 +337,22 @@ export function formatSalonHash(route: SalonRoute): string {
     case 'knowledge-graph': {
       const prefix = PILLAR_SEGMENT_BY_TAB[route.pillarTab];
       const entityId = route.entityId?.trim() ?? '';
-      return entityId.length > 0
-        ? `#/${prefix}/${encodeURIComponent(entityId)}`
-        : `#/${prefix}`;
+      const base =
+        entityId.length > 0
+          ? `#/${prefix}/${encodeURIComponent(entityId)}`
+          : `#/${prefix}`;
+      if (
+        route.pillarTab === 'lineage' &&
+        typeof route.presentationSlide === 'number' &&
+        Number.isFinite(route.presentationSlide) &&
+        Math.floor(route.presentationSlide) >= 1
+      ) {
+        const slideNum = Math.floor(route.presentationSlide);
+        return slideNum === 1
+          ? `${base}?eloadas=1`
+          : `${base}?eloadas=1&dia=${slideNum}`;
+      }
+      return base;
     }
 
     case 'library': {
@@ -411,7 +441,10 @@ export function formatSalonDocumentTitle(route: SalonRoute): string {
         } else if (route.pillarTab === 'lineage') {
           const thread = getLineageThreadById(entityId);
           if (thread) {
-            return `${thread.title} | Zenei Szalon`;
+            return typeof route.presentationSlide === 'number' &&
+              route.presentationSlide >= 1
+              ? `${thread.title} - Előadás mód | Zenei Szalon`
+              : `${thread.title} | Zenei Szalon`;
           }
         }
       }

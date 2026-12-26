@@ -398,11 +398,19 @@ export function KnowledgeGraphView() {
         {activeTab === 'lineage' && (
           <LineagePillar
             activeThreadId={resolvedLineageId}
+            presentationSlide={knowledgeFocus.presentationSlide ?? null}
             showLaymanLayer={state.showLaymanLayer}
             onSelectThread={(threadId) =>
               openKnowledgeGraph({
                 pillarTab: 'lineage',
                 entityId: threadId,
+              })
+            }
+            onSetPresentationSlide={(slide, threadId) =>
+              openKnowledgeGraph({
+                pillarTab: 'lineage',
+                entityId: threadId ?? resolvedLineageId,
+                presentationSlide: slide,
               })
             }
             onOpenComposer={(composerId) =>
@@ -417,7 +425,7 @@ export function KnowledgeGraphView() {
                 entityId: performerId,
               })
             }
-            onOpenWork={(workId) => openWorkInPlayer(workId)}
+            onOpenWork={(workId, options) => openWorkInPlayer(workId, options)}
             onOpenConcept={(conceptId) =>
               openKnowledgeGraph({
                 pillarTab: 'concepts',

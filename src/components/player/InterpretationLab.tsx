@@ -1,17 +1,26 @@
+import { useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Circle,
   Clock,
   Disc3,
   ExternalLink,
+  Headphones,
+  Landmark,
   ShieldCheck,
   Sliders,
   Star,
   User,
 } from 'lucide-react';
+import {
+  RECORDING_DOSSIER_KIND_LABELS,
+  getRecordingDossier,
+} from '../../data/recordingDossiers';
 import { TIMING_SOURCE_LABELS } from '../../data/salonCatalog';
 import type { ResolvedRecording } from '../../services/structureSync';
 import { useSalonState } from '../../state/SalonStateContext';
@@ -54,6 +63,23 @@ export function InterpretationLab({
   onOpenPerformer,
 }: InterpretationLabProps) {
   const { openKnowledgeGraph } = useSalonState();
+  const [dossierOverrides, setDossierOverrides] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
+
+  useEffect(() => {
+    setDossierOverrides({});
+  }, [work.id]);
+
+  const handleToggleDossier = (recordingId: string, isActive: boolean) => {
+    setDossierOverrides((prev) => {
+      const currentExpanded = prev[recordingId] ?? isActive;
+      return {
+        ...prev,
+        [recordingId]: !currentExpanded,
+      };
+    });
+  };
 
   const handleOpenPerformer = (performerId: string) => {
     if (onOpenPerformer) {
@@ -130,6 +156,9 @@ export function InterpretationLab({
           const isVerifiedSource =
             recording.timingSource === 'youtube-chapters' ||
             recording.timingSource === 'score-verified';
+          const dossier = getRecordingDossier(recording.id);
+          const isDossierExpanded = dossierOverrides[recording.id] ?? isActive;
+          const dossierPanelId = `recording-dossier-panel-${recording.id}`;
 
           return (
             <article
@@ -214,6 +243,94 @@ export function InterpretationLab({
               <p className="recording-card__recommended">
                 <strong>Ajánlás:</strong> {recording.recommendedFor}
               </p>
+
+              {dossier && (
+                <section
+                  data-testid="recording-dossier-box"
+                  data-recording-id={recording.id}
+                  data-expanded={String(isDossierExpanded)}
+                  className="recording-dossier"
+                  aria-label={`Előadás-dosszié: ${recording.performerSummary}`}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    data-testid="recording-dossier-toggle"
+                    data-recording-id={recording.id}
+                    className="recording-dossier__toggle"
+                    aria-expanded={isDossierExpanded}
+                    aria-controls={dossierPanelId}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleToggleDossier(recording.id, isActive);
+                    }}
+                  >
+                    <span className="recording-dossier__toggle-main">
+                      <span className="recording-dossier__toggle-title">
+                        <Landmark size={15} aria-hidden="true" />
+                        <span>Az előadás története és fogadtatása</span>
+                      </span>
+                      <span
+                        className={`recording-dossier__kind-badge recording-dossier__kind-badge--${dossier.recordingKind}`}
+                      >
+                        {RECORDING_DOSSIER_KIND_LABELS[dossier.recordingKind]}
+                      </span>
+                    </span>
+                    <span
+                      className="recording-dossier__chevron"
+                      aria-hidden="true"
+                    >
+                      {isDossierExpanded ? (
+                        <ChevronUp size={16} />
+                      ) : (
+                        <ChevronDown size={16} />
+                      )}
+                    </span>
+                  </button>
+
+                  {isDossierExpanded && (
+                    <div
+                      id={dossierPanelId}
+                      data-testid="recording-dossier-body"
+                      className="recording-dossier__body"
+                    >
+                      <div className="recording-dossier__meta-row">
+                        <span className="recording-dossier__source-pill">
+                          {dossier.sourceLabel}
+                        </span>
+                      </div>
+
+                      <div className="recording-dossier__section">
+                        <h5 className="recording-dossier__heading">
+                          Alkalom és háttér
+                        </h5>
+                        <p className="recording-dossier__text">
+                          {dossier.occasionAndContext}
+                        </p>
+                      </div>
+
+                      <div className="recording-dossier__section">
+                        <h5 className="recording-dossier__heading">
+                          Fogadtatás és értékelés
+                        </h5>
+                        <p className="recording-dossier__text">
+                          {dossier.receptionAndImpact}
+                        </p>
+                      </div>
+
+                      <div className="recording-dossier__spotlight">
+                        <h5 className="recording-dossier__spotlight-heading">
+                          <Headphones size={14} aria-hidden="true" />
+                          <span>Mire figyelj?</span>
+                        </h5>
+                        <p className="recording-dossier__spotlight-text">
+                          {dossier.listeningSpotlight}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </section>
+              )}
 
               {recording.embedRestricted && (
                 <p

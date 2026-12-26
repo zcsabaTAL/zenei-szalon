@@ -92,6 +92,7 @@ export type KnowledgePillarTab =
 export interface KnowledgeFocus {
   readonly pillarTab: KnowledgePillarTab;
   readonly entityId?: string | null;
+  readonly presentationSlide?: number | null;
 }
 
 export interface OpenWorkInPlayerOptions {
@@ -103,6 +104,7 @@ export interface OpenWorkInPlayerOptions {
 export interface OpenKnowledgeGraphOptions {
   readonly pillarTab?: KnowledgePillarTab;
   readonly entityId?: string;
+  readonly presentationSlide?: number | null;
 }
 
 export interface OpenLibraryOptions {
@@ -370,6 +372,15 @@ export function SalonStateProvider({
       ? {
           pillarTab: initialHashRoute.pillarTab,
           entityId: initialHashRoute.entityId ?? null,
+          ...(initialHashRoute.pillarTab === 'lineage' &&
+          typeof initialHashRoute.presentationSlide === 'number' &&
+          initialHashRoute.presentationSlide >= 1
+            ? {
+                presentationSlide: Math.floor(
+                  initialHashRoute.presentationSlide,
+                ),
+              }
+            : {}),
         }
       : {
           pillarTab: 'composers',
@@ -398,11 +409,17 @@ export function SalonStateProvider({
     libraryShelf: LibraryShelfId;
     libraryFocusId: string | null;
     libraryQuery: string;
+    knowledgePillarTab: KnowledgePillarTab;
+    knowledgeEntityId: string | null;
+    presentationSlide: number | null;
   }>({
     view: activeView,
     libraryShelf,
     libraryFocusId,
     libraryQuery,
+    knowledgePillarTab: knowledgeFocus.pillarTab,
+    knowledgeEntityId: knowledgeFocus.entityId ?? null,
+    presentationSlide: knowledgeFocus.presentationSlide ?? null,
   });
 
   const currentRoute = useMemo<SalonRoute>(() => {
@@ -415,12 +432,23 @@ export function SalonStateProvider({
           workId: selectedWorkId,
           ...(selectedRecordingId ? { recordingId: selectedRecordingId } : {}),
         };
-      case 'knowledge-graph':
+      case 'knowledge-graph': {
+        const normalizedSlide =
+          knowledgeFocus.pillarTab === 'lineage' &&
+          typeof knowledgeFocus.presentationSlide === 'number' &&
+          Number.isFinite(knowledgeFocus.presentationSlide) &&
+          Math.floor(knowledgeFocus.presentationSlide) >= 1
+            ? Math.floor(knowledgeFocus.presentationSlide)
+            : undefined;
         return {
           view: 'knowledge-graph',
           pillarTab: knowledgeFocus.pillarTab,
           entityId: knowledgeFocus.entityId ?? null,
+          ...(normalizedSlide !== undefined
+            ? { presentationSlide: normalizedSlide }
+            : {}),
         };
+      }
       case 'library':
         return {
           view: 'library',
@@ -439,6 +467,7 @@ export function SalonStateProvider({
     selectedRecordingId,
     knowledgeFocus.pillarTab,
     knowledgeFocus.entityId,
+    knowledgeFocus.presentationSlide,
     libraryShelf,
     libraryFocusId,
     libraryQuery,
@@ -498,6 +527,11 @@ export function SalonStateProvider({
           setKnowledgeFocus({
             pillarTab: route.pillarTab,
             entityId: route.entityId ?? null,
+            ...(route.pillarTab === 'lineage' &&
+            typeof route.presentationSlide === 'number' &&
+            route.presentationSlide >= 1
+              ? { presentationSlide: Math.floor(route.presentationSlide) }
+              : {}),
           });
           setActiveView('knowledge-graph');
           break;
@@ -554,11 +588,21 @@ export function SalonStateProvider({
 
     const targetHash = formatSalonHash(currentRoute);
     const prevMeta = previousRouteMetaRef.current;
+    const currentSlide =
+      currentRoute.view === 'knowledge-graph' &&
+      currentRoute.pillarTab === 'lineage' &&
+      typeof currentRoute.presentationSlide === 'number' &&
+      currentRoute.presentationSlide >= 1
+        ? currentRoute.presentationSlide
+        : null;
     previousRouteMetaRef.current = {
       view: activeView,
       libraryShelf,
       libraryFocusId,
       libraryQuery,
+      knowledgePillarTab: knowledgeFocus.pillarTab,
+      knowledgeEntityId: knowledgeFocus.entityId ?? null,
+      presentationSlide: currentSlide,
     };
 
     if (lastAppliedUrlHashRef.current === targetHash) {
@@ -598,8 +642,17 @@ export function SalonStateProvider({
       prevMeta.libraryFocusId === libraryFocusId &&
       prevMeta.libraryQuery !== libraryQuery;
 
+    const isSamePresentationSlideTurn =
+      prevMeta.view === 'knowledge-graph' &&
+      activeView === 'knowledge-graph' &&
+      prevMeta.knowledgePillarTab === 'lineage' &&
+      knowledgeFocus.pillarTab === 'lineage' &&
+      prevMeta.knowledgeEntityId === (knowledgeFocus.entityId ?? null) &&
+      Boolean(prevMeta.presentationSlide) &&
+      Boolean(currentSlide);
+
     try {
-      if (isLibraryQueryOnlyChange) {
+      if (isLibraryQueryOnlyChange || isSamePresentationSlideTurn) {
         window.history.replaceState(null, '', targetHash);
       } else {
         window.history.pushState(null, '', targetHash);
@@ -613,6 +666,8 @@ export function SalonStateProvider({
     libraryShelf,
     libraryFocusId,
     libraryQuery,
+    knowledgeFocus.pillarTab,
+    knowledgeFocus.entityId,
   ]);
 
   useEffect(() => {
@@ -643,7 +698,20 @@ export function SalonStateProvider({
       currentRoute.view === 'player' &&
       prevRoute.workId === currentRoute.workId;
 
-    if (isLibraryQueryOnly || isSameWorkRecordingSwitch) {
+    const isSamePresentationSlideTurn =
+      prevRoute.view === 'knowledge-graph' &&
+      currentRoute.view === 'knowledge-graph' &&
+      prevRoute.pillarTab === 'lineage' &&
+      currentRoute.pillarTab === 'lineage' &&
+      (prevRoute.entityId ?? null) === (currentRoute.entityId ?? null) &&
+      Boolean(prevRoute.presentationSlide) &&
+      Boolean(currentRoute.presentationSlide);
+
+    if (
+      isLibraryQueryOnly ||
+      isSameWorkRecordingSwitch ||
+      isSamePresentationSlideTurn
+    ) {
       return;
     }
 
@@ -1267,14 +1335,33 @@ export function SalonStateProvider({
 
   const openKnowledgeGraph = useCallback(
     (options?: OpenKnowledgeGraphOptions) => {
-      if (options?.pillarTab || options?.entityId !== undefined) {
-        setKnowledgeFocus((prev) => ({
-          pillarTab: options.pillarTab ?? prev.pillarTab,
-          entityId:
+      if (
+        options?.pillarTab ||
+        options?.entityId !== undefined ||
+        options?.presentationSlide !== undefined
+      ) {
+        setKnowledgeFocus((prev) => {
+          const nextPillarTab = options.pillarTab ?? prev.pillarTab;
+          const nextEntityId =
             options.entityId !== undefined
               ? options.entityId || null
-              : prev.entityId,
-        }));
+              : prev.entityId;
+          const nextSlide =
+            nextPillarTab === 'lineage' &&
+            typeof options.presentationSlide === 'number' &&
+            Number.isFinite(options.presentationSlide) &&
+            Math.floor(options.presentationSlide) >= 1
+              ? Math.floor(options.presentationSlide)
+              : undefined;
+
+          return {
+            pillarTab: nextPillarTab,
+            entityId: nextEntityId,
+            ...(nextSlide !== undefined
+              ? { presentationSlide: nextSlide }
+              : {}),
+          };
+        });
       }
       setActiveView('knowledge-graph');
     },
@@ -1313,7 +1400,9 @@ export function SalonStateProvider({
       case 'player':
         return 'Vissza a Hallgatóterembe';
       case 'knowledge-graph':
-        return 'Vissza: Portrék és Fogalmak';
+        return previous.pillarTab === 'lineage' && previous.presentationSlide
+          ? 'Vissza a Hatáslánc előadáshoz'
+          : 'Vissza: Portrék és Fogalmak';
       case 'library':
         return 'Vissza a Könyvtárba';
       case 'lab':

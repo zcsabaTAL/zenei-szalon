@@ -1421,7 +1421,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 90;
+  z-index: 140;
   border-top: 2px solid var(--accent-burgundy);
   background-color: var(--bg-surface-elevated);
   color: var(--text-primary);
