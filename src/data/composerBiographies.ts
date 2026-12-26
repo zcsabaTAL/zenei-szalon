@@ -3588,6 +3588,102 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  verdi: {
+    portrait: {
+      fileName: 'verdi.jpg',
+      altText:
+        'Giuseppe Verdi pasztellportréja cilinderben és fehér sálban (Giovanni Boldini, 1886)',
+      caption: 'Giovanni Boldini pasztellportréja (1886, Róma)',
+      creator: 'Giovanni Boldini',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Boldini_-_Ritratto_di_Giuseppe_Verdi_(1886)_Google_Art_Project.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace:
+      '1813. október 9. vagy 10., Le Roncole (Busseto mellett, Olaszország)',
+    deathDateAndPlace: '1901. január 27., Milánó',
+    nationalityOrOrigin: 'Olasz (Emilia-Romagna / Milánó)',
+    majorCenters: ['Busseto', 'Milánó', 'Sant\'Agata', 'Velence', 'Párizs', 'Kairó'],
+    biographyNarrative:
+      'Giuseppe Fortunino Francesco Verdi a 19. századi olasz opera legnagyobb mestere és az olasz nemzeti egyesülés (Risorgimento) szellemi jelképe volt. A Párma melletti Le Roncoléban született egyszerű fogadós családban, tehetségét azonban korán felismerte a bussetói kereskedő és mecénás Antonio Barezzi, akinek támogatásával Milánóban Vincenzo Lavignánál tanult. Bár a Milánói Konzervatórium korhatárra hivatkozva elutasította felvételét, első sikerei után az 1842-es Nabucco és annak „Va, pensiero” kórusa egész Itáliában egy csapásra nemzeti hőssé emelte.\n\nAz úgynevezett „gályarabság évei” (1842 - 1850) megfeszített operatermelése után született meg középső korszakának halhatatlan népszerű trilógiája: a Rigoletto (1851), A trubadúr (1853) és a Traviata (1853), amelyeket a francia nagyopera (grand opéra) monumentális formáival párbeszédben álló Don Carlos (1867) és az 1871-es kairói megrendelésre írt Aida követett. Az Aidában Verdi a grandiózus egyiptomi színpadi tablókat kamarazenei érzékenységű hangszereléssel és megrázó emberi lélektannal egyesítette.\n\nUtolsó évtizedeiben, visszavonulva Sant\'Agata-i birtokáról, előbb Alessandro Manzoni emlékére megírta a monumentális Requiemet (1874), majd Arrigo Boito librettistával összefogva, Shakespeare szellemében megalkotta két végigkomponált kései csúcsművét, az Otellót (1887) és a vígoperai összegzést, a Falstaffot (1893). Idős korában Milánóban megalapította a nyugdíjas zenészek otthonát (Casa di Riposo per Musicisti), 1901-es temetésén pedig hatalmas tömeg énekelte a Nabucco szabadságkórusát.',
+    biographyTimeline: [
+      {
+        period: '1813 - 1839',
+        place: 'Le Roncole, Busseto és Milánó',
+        title: 'Gyermekkor, Barezzi pártfogása és első operája (Oberto)',
+        detail:
+          'Bussetói tanulmányai és milánói zeneszerzés-képzése után 1839-ben a Teatro alla Scalában mutatták be első operáját, az Obertót.',
+      },
+      {
+        period: '1842 - 1850',
+        place: 'Milánó, Velence és Róma',
+        title: 'A Nabucco áttörése és a Risorgimento hangja',
+        detail:
+          'A Nabucco (1842) „Va, pensiero” kórusa az olasz szabadságmozgalom himnuszává vált; e viharos években született az Ernani és a Macbeth is.',
+      },
+      {
+        period: '1851 - 1853',
+        place: 'Velence és Róma',
+        title: 'A nagy népszerű trilógia: Rigoletto, A trubadúr, Traviata',
+        detail:
+          'Három egymást követő évben megalkotta a világ operaszínpadainak három legtöbbet játszott, lélektanilag forradalmi remekművét.',
+      },
+      {
+        period: '1867 - 1874',
+        place: 'Párizs, Kairó és Milánó',
+        title: 'A Don Carlos, az Aida (1871) és a Messa da Requiem',
+        detail:
+          'Az 1871-es kairói Khedivial Opera House számára írt Aida (benne a „Ritorna vincitor!” és „Numi, pietà” nagyjelenettel) és az 1874-es Requiem érett stílusának csúcspontjai.',
+        highlightsSalonWorkId: 'verdi-aida',
+      },
+      {
+        period: '1887 - 1901',
+        place: 'Milánó (Teatro alla Scala) és Sant\'Agata',
+        title: 'Shakespeare-i összegzés: Otello és Falstaff',
+        detail:
+          'Arrigo Boitóval közösen megírta a végigkomponált Otellót (1887) és a nyolcvanéves kori remekművet, a Falstaffot (1893); 1901-ben Milánóban hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'A bel canto olasz operahagyomány (Gioachino Rossini, Vincenzo Bellini és Gaetano Donizetti)',
+      'William Shakespeare, Friedrich Schiller és Victor Hugo romantikus történelmi drámái',
+      'A párizsi grand opéra (Giacomo Meyerbeer) nagyformai és hangszerelési tabló-dramaturgiája',
+    ],
+    historicalLegacy:
+      'Verdi az emberi énekhang kifejezőerejét és a shakespeare-i karakterábrázolást a zenedráma csúcsára emelte: az Aida, a Traviata, a Rigoletto, az Otello és a Requiem nélkül elképzelhetetlen a modern operaszínház, hatása pedig Puccinin és a verizmuson át a 20. századi zenés színpadig nyúlik.',
+    keyWorks: [
+      {
+        title: 'Nabucco',
+        catalogOrYear: '1842 (Milánó, Teatro alla Scala)',
+        significance:
+          'A „Va, pensiero” kórussal az olasz nemzeti ébredés és Verdi világhírének meghatározó nyitánya.',
+      },
+      {
+        title: 'Rigoletto, A trubadúr és Traviata',
+        catalogOrYear: '1851 - 1853',
+        significance:
+          'A romantikus olasz opera középső korszakának halhatatlan, lélektanilag mély remekmű-trilógiája.',
+      },
+      {
+        title: 'Aida és Messa da Requiem',
+        catalogOrYear: '1871 / 1874',
+        significance:
+          'A monumentális színpadi-zenekari tabló és az intim emberi dráma tökéletes érett szintézise.',
+      },
+      {
+        title: 'Otello és Falstaff',
+        catalogOrYear: '1887 / 1893',
+        significance:
+          'Shakespeare ihlette, végigkomponált kései mesterművek, az olasz zenedráma és vígopera betetőzései.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Giuseppe_Verdi',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Giuseppe_Verdi',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -5510,5 +5606,304 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'A Royal Albert Hall 9999 sípos Henry Willis nagyorgonáján előadott élő Hans Zimmer Interstellar-koncertjei milliók számára hozták közel a sípos orgona akusztikai varázsát.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Anna_Lapwood',
+  },
+
+  'sumegi-eszter': {
+    portrait: {
+      fileName: 'sumegi-eszter.jpg',
+      altText: 'Sümegi Eszter Kossuth-díjas magyar opera-énekesnő portréja',
+      caption: 'Sümegi Eszter portréja (Ádám Tünde)',
+      creator: 'Ádám Tünde',
+      license: 'CC BY-SA 3.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Sumegi_Eszter.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1965,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Mohács / Budapest)',
+    careerHighlights: [
+      '1965-ben született Kossuth-díjas, Érdemes és Kiváló Művész, a Magyar Állami Operaház Kamaraénekese és Mesterművésze.',
+      '1993-ban megnyerte a philadelphiai Luciano Pavarotti Nemzetközi Énekversenyt, majd a világ vezető operaházaiban (Bécs, Frankfurt, Toronto, Tokió) aratott sikert Verdi, Puccini és Wagner szopránszerepeiben.',
+      'Aida, Tosca, Leonora, Erzsébet és Sieglinde szerepeiben a magyar drámai szopránhagyomány egyik legnagyobb hatású kortárs képviselője.',
+    ],
+    wikipediaUrl: 'https://hu.wikipedia.org/wiki/S%C3%BCmegi_Eszter',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/S%C3%BCmegi_Eszter',
+  },
+
+  'maria-jose-siri': {
+    portrait: undefined,
+    birthYear: 1976,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Uruguay (Tala / Olaszország)',
+    careerHighlights: [
+      '1976-ban Uruguayban született világhírű spinto-drámai szoprán, a milánói Teatro alla Scala, a Bécsi Állami Operaház, a Veronai Aréna és a tokiói koncerttermek ünnepelt Verdi- és Puccini-szólistája.',
+      'Riccardo Muti, Zubin Mehta és Riccardo Chailly vezényletével Aida, Madama Butterfly, Tosca és Manon Lescaut szerepeiben az olasz drámai szopránhagyomány élvonalát képviseli.',
+      '2024-es tokiói Aida-koncertfelvételén Riccardo Muti oldalán ragyogó frazírozással és hiteles itáliai kantilénával szólaltatja meg a „Ritorna vincitor!” nagyjelenetet.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Mar%C3%ADa_Jos%C3%A9_Siri',
+  },
+
+  'sonya-yoncheva': {
+    portrait: {
+      fileName: 'sonya-yoncheva.jpg',
+      altText: 'Sonya Yoncheva bolgár szoprán opera-énekesnő portréja (2019)',
+      caption: 'Sonya Yoncheva 2019-ben (Lohengrin222)',
+      creator: 'Lohengrin222',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:SonyaYoncheva2019.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1981,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Bulgária (Plovdiv / Genf)',
+    careerHighlights: [
+      '1981-ben Plovdivban született bolgár szoprán, a 2010-es Operalia Énekverseny győztese, a New York-i Metropolitan Opera, a milánói Scala és a londoni Covent Garden egyik legünnepeltebb sztárszólistája.',
+      'Bársonyosan sötét hangszínével és mély drámai kifejezőerejével Verdi (Aida, Otello, La traviata), Puccini (Tosca, Bohémélet) és Bellini hősnőinek emblematikus 21. századi megformálója.',
+      'A Metropolitan Opera 2021-es Met Stars Live in Concert sorozatában Julien Quentin zongorakíséretével, különleges kamarazenei intimitással adta elő Aida nagyjelenetét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sonya_Yoncheva',
+  },
+
+  'dorati-antal': {
+    portrait: {
+      fileName: 'dorati-antal.jpg',
+      altText: 'Doráti Antal karmester portréja 1959-ből (Collezione Tino Barindelli)',
+      caption: 'Doráti Antal 1959-ben (Collezione Tino Barindelli)',
+      creator: 'Collezione Tino Barindelli (1959)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Antal_Dorati_foto_1,_1959_-_collezione_Tino_Barindelli.tif',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1906,
+    deathYear: 1988,
+    nationalityOrOrigin: 'Magyar-amerikai (Budapest / London / Washington)',
+    careerHighlights: [
+      '1906-ban Budapesten született, Bartók Béla, Kodály Zoltán és Weiner Leó tanítványaként végzett a budapesti Zeneakadémián; 18 évesen már a Magyar Állami Operaház korrepetitora és karmestere volt.',
+      'Több mint hatszáz hanglemezt készített (többek között a Mercury Living Presence legendás sorozatában a London Symphony Orchestrával és a Philharmonia Hungaricával, amellyel elsőként vette fel Haydn mind a 104 szimfóniáját).',
+      'Brahms Magyar táncainak, Bartók és Kodály műveinek vérbő, autentikus ritmikájú magyar tolmácsolójaként vált a 20. századi hanglemeztörténet klasszikusává.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Antal_Dor%C3%A1ti',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Dor%C3%A1ti_Antal',
+  },
+
+  'kurt-masur': {
+    portrait: {
+      fileName: 'kurt-masur.jpg',
+      altText: 'Kurt Masur karmester portréja 2012-ből (Martin Morgenstern)',
+      caption: 'Kurt Masur 2012-ben Drezdában (Martin Morgenstern)',
+      creator: 'Martin Morgenstern',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Masur-Dresdner-Philharmonie-Albertinum-2012_(cropped).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1927,
+    deathYear: 2015,
+    nationalityOrOrigin: 'Német (Brieg / Lipcse / New York)',
+    careerHighlights: [
+      '1927-ben született német karmester, 1970 és 1996 között a lipcsei Gewandhausorchester legendás karmestere (Gewandhauskapellmeister), majd 1991 és 2002 között a New York Philharmonic zeneigazgatója.',
+      '1989 októberében Lipcsében döntő, békéltető történelmi szerepet játszott a békés német forradalom során, megelőzve az erőszakos beavatkozást.',
+      'Beethoven, Mendelssohn, Brahms és Bruckner mélyen humanista, nemes arányú és hiteles közép-európai tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Kurt_Masur',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Kurt_Masur',
+  },
+
+  'colin-davis': {
+    portrait: {
+      fileName: 'colin-davis.jpg',
+      altText: 'Sir Colin Davis brit karmester 1967-es portréja (Ron Kroon / Anefo)',
+      caption: 'Sir Colin Davis 1967-ben (Ron Kroon / Anefo)',
+      creator: 'Ron Kroon (Anefo)',
+      license: 'CC BY-SA 3.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Colin_Davis_(1967).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1927,
+    deathYear: 2013,
+    nationalityOrOrigin: 'Egyesült Királyság (Weybridge / London)',
+    careerHighlights: [
+      '1927-ben született brit karmester, a londoni Royal Opera House (Covent Garden) egykori zeneigazgatója, a Bajor Rádió Szimfonikus Zenekarának vezető karmestere (1983 - 1992) és a London Symphony Orchestra főzeneigazgatója (1995 - 2006).',
+      'Mozart, Berlioz, Sibelius és Britten világszerte elismert, Grammy-díjas tolmácsolója, akinek Mozart-felvételeit természetes éneklés, elegancia és meleg vonóshangzás jellemzi.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Colin_Davis',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Colin_Davis_(karmester)',
+  },
+
+  'miklosa-erika': {
+    portrait: {
+      fileName: 'miklosa-erika.jpg',
+      altText: 'Miklósa Erika Kossuth-díjas magyar koloratúrszoprán portréja',
+      caption: 'Miklósa Erika portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA 2.5',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Miklosa_Erika.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1970,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország (Kiskunhalas / Budapest)',
+    careerHighlights: [
+      '1970-ben Kiskunhalason született Kossuth- és Liszt Ferenc-díjas magyar koloratúrszoprán, a Magyar Szent István-rend kitüntetettje.',
+      'Mozart A varázsfuvola című operájában az Éj királynője szerepét több mint ötszáz alkalommal énekelte a világ vezető operaszínpadain (New York Metropolitan Opera, Bécs, London, Párizs, München, Budapest).',
+      'Kristálytiszta, ezüstös fókuszú staccato-technikájával és biztos háromvonalas f3 magasságaival korunk egyik leghitelesebb Éj királynője-alakítását teremtette meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Erika_Mikl%C3%B3sa',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Mikl%C3%B3sa_Erika',
+  },
+
+  'diana-damrau': {
+    portrait: {
+      fileName: 'diana-damrau.jpg',
+      altText: 'Diana Damrau német koloratúrszoprán portréja (Franz Johann Morgenbesser)',
+      caption: 'Diana Damrau (Franz Johann Morgenbesser)',
+      creator: 'Franz Johann Morgenbesser',
+      license: 'CC BY-SA 2.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Diana_Damra,_Sopran_(17162764382)_(cropped).jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1971,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Günzburg / München)',
+    careerHighlights: [
+      '1971-ben Günzburgban született bajor kamarai énekesnő (Kammersängerin), a 21. század egyik legünnepeltebb koloratúr- és lírai szopránja.',
+      'A londoni Royal Opera House (Covent Garden), a New York-i Metropolitan Opera, a milánói Scala és a Salzburgi Ünnepi Játékok legendás Éj királynője, aki a szerepet páratlan színészi intenzitással töltötte meg.',
+      'Mozart mellett Richard Strauss, Donizetti, Bellini és Verdi főszerepeiben is világszerte ünnepelt sztárszólista.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Diana_Damrau',
+  },
+
+  'benjamin-zander': {
+    portrait: {
+      fileName: 'benjamin-zander.jpg',
+      altText: 'Benjamin Zander karmester portréja 2009-ből (Veni Markovski)',
+      caption: 'Benjamin Zander 2009-ben (Veni Markovski)',
+      creator: 'Veni Markovski',
+      license: 'CC BY 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Benjamin_Zander_2009.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1939,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Brit-amerikai (Gerrards Cross / Boston)',
+    careerHighlights: [
+      '1939-ben Angliában született karmester, csellista és zenepedagógus, 1979 óta a Boston Philharmonic Orchestra alapító karmestere és a Boston Philharmonic Youth Orchestra vezetője.',
+      'Mahler, Beethoven és Mozart elkötelezett előadója és világhírű ismeretterjesztője (a New England Conservatory nagy hatású oktatója és TED-előadója).',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Benjamin_Zander',
+  },
+
+  'brahms-fourhands-duo': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2015,
+    nationalityOrOrigin: 'Nemzetközi kamarazenei együttes',
+    careerHighlights: [
+      'Brahms 21 Magyar táncának (WoO 1) eredeti 1869-es és 1880-as négykezes zongorakiadását megszólaltató stúdióformáció.',
+      'Felvételük kristálytiszta fejezet-időbélyegekkel teszi hozzáférhetővé a teljes négykezes sorozatot, kiemelve az 1. (g-moll) és az 5. (eredeti fisz-moll) tánc szalonzenei átláthatóságát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hungarian_Dances_(Brahms)',
+  },
+
+  'piano-ensemble-yus': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2015,
+    nationalityOrOrigin: 'Dél-Korea (Szöul)',
+    careerHighlights: [
+      'Park Jin-hyung és Kang Hye-ri dél-koreai zongoraművészek kamarazenei négykezes duója, amely a 2015-ös YAGI Music Festival élő koncertjén adott elő válogatást Brahms Magyar táncaiból.',
+      'Élő előadásukban jól követhető a négykezes zongorairodalom játékos kézkeresztezése, közvetlen színpadi kommunikációja és spontán csárdás-rubatója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Piano_four_hands',
+  },
+
+  'akademie-fuer-alte-musik-berlin': {
+    portrait: {
+      fileName: 'akademie-fuer-alte-musik-berlin.jpg',
+      altText: 'Az Akademie für Alte Musik Berlin (Akamus) barokk együttes koncertfotója (Amadalvarez)',
+      caption: 'Akademie für Alte Musik Berlin koncerten (Amadalvarez)',
+      creator: 'Amadalvarez',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Akademie_f%C3%BCr_Alte_Musik_Berlin_3617.JPG',
+      objectPosition: 'center 25%',
+    },
+    birthYear: undefined,
+    foundingYear: 1982,
+    nationalityOrOrigin: 'Németország (Berlin)',
+    careerHighlights: [
+      '1982-ben Kelet-Berlinben alapított, világszerte ünnepelt korabeli hangszeres kamarazenekar (Akamus), a historikus régizenei mozgalom egyik legnagyobb hatású európai műhelye.',
+      'Több mint egymillió eladott hanglemezzel, Grammy-díjjal és Gramophone-díjakkal övezett repertoárja Bach, Händel, Telemann és Mozart főműveit állítja középpontba.',
+      'Georg Kallweit koncertmesteri vezetésével 2016-ban az amszterdami Concertgebouw nagytermében rögzítette Händel teljes Vízizenéjét (HWV 348 - 350).',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Akademie_f%C3%BCr_Alte_Musik_Berlin',
+  },
+
+  'gewandhaus-quartet': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1808,
+    nationalityOrOrigin: 'Németország (Lipcse)',
+    careerHighlights: [
+      '1808-ban Lipcsében alapított, a világ legrégebbi folyamatosan működő vonósnégyese, amelynek tagjai hagyományosan a Gewandhausorchester koncertmesterei és szólamvezetői közül kerülnek ki.',
+      'Felix Mendelssohn, Robert Schumann és Johannes Brahms számos kamarazenei remekművének ősbemutatója fűződik a nevéhez, több mint két évszázada őrizve a lipcsei kamarazenei hangzáskultúrát.',
+      'Mozart Kis éji zenéjét (K. 525) eredeti öttagú (vonósnégyes + nagybőgő) kamarazenei összeállításban, áttetsző eleganciával szólaltatja meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Gewandhaus_Quartet',
+  },
+
+  'tarmo-peltokoski': {
+    portrait: undefined,
+    birthYear: 2000,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Finnország (Vaasa / Helsinki)',
+    careerHighlights: [
+      '2000-ben született finn karmester és zongoraművész, a legendás Jorma Panula és Sakari Oramo tanítványa, a fiatal európai karmesternemzedék egyik legnagyobb felfedezettje.',
+      'A Lett Nemzeti Szimfonikus Zenekar és a Toulouse-i Orchestre National du Capitole zeneigazgatója, a Deutsche Kammerphilharmonie Bremen vezető vendégkarmestere és a Hong Kong Philharmonic kijelölt zeneigazgatója.',
+      'A frankfurti hr-Sinfonieorchester élén szikrázó, feszes ritmikával és kivételes klasszikus stílusérzékkel vezényli Mozart műveit.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Tarmo_Peltokoski',
+  },
+
+  'finnish-baroque-orchestra': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 1989,
+    nationalityOrOrigin: 'Finnország (Helsinki)',
+    careerHighlights: [
+      '1989-ben Helsinkiben (eredetileg Sixth Floor Orchestra néven) alapított, korabeli hangszereken játszó vezető észak-európai barokk együttes (FiBO).',
+      'Kreatív koncertprogramjaival és bélhúros, natúrkürtös-barokk trombitás előadásaival (köztük Händel Vízizenéjének 2017-es helsinki koncertjével) a historikus régizenei mozgalom élvonalába tartozik.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Water_Music',
+  },
+
+  'sebastian-weigle': {
+    portrait: undefined,
+    birthYear: 1961,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Berlin / Frankfurt am Main)',
+    careerHighlights: [
+      '1961-ben Berlinben született német karmester, eredetileg a berlini Staatskapelle első kürtöse, majd 2008 és 2023 között a Frankfurti Operaház főzeneigazgatója és 2019 óta a tokiói Yomiuri Nippon Symphony Orchestra vezető karmestere.',
+      'Wagner és Richard Strauss operáinak és szimfonikus költeményeinek (különösen a Bayreuthi Ünnepi Játékokon és Frankfurtban vezényelt Till Eulenspiegelnek) avatott, kürtös-múltjából fakadóan rendkívül színérzékeny mestere.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sebastian_Weigle',
+  },
+
+  'bremer-barockorchester': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2015,
+    nationalityOrOrigin: 'Németország (Bréma)',
+    careerHighlights: [
+      '2015-ben Brémában alapított nemzetközi, korabeli barokk hangszereken játszó régizenei együttes, amely az olasz és német késő barokk concerto grosso repertoárra specializálódott.',
+      'A brémai Unser Lieben Frauen Kirche akusztikájában rögzített 2023-as Corelli op. 6 Nr. 4 koncertjük energikus, ragyogó és beszédszerű barokk artikulációval tűnik ki.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Historically_informed_performance',
   },
 };

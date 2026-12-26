@@ -130,7 +130,15 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Alapvető elemzés a klasszikus szonátaelv drámai polaritásáról, valamint Beethoven terc-rokonságú hangnemi terveiről és ritmikai aránykiterjesztéséről.',
     laymanSummary:
       'Világhírű, magyarul is olvasható könyv arról, miért hat olyan drámainak és színházszerűnek Haydn, Mozart és Beethoven zenéje.',
-    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94', 'mozart-ave-verum'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'haydn-sym94',
+      'mozart-ave-verum',
+      'beethoven-sym5',
+      'beethoven-egmont',
+      'mozart-eine-kleine',
+      'mozart-zauberflote-queen',
+    ],
     relatedConceptIds: [
       'node-sonata-slow-intro',
       'node-passacaglia-ostinato',
@@ -172,6 +180,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'telemann-hirten',
       'bach-bwv243',
       'bach-bwv140',
+      'handel-water-music',
+      'corelli-op6-4',
     ],
     relatedConceptIds: [
       'node-neapolitan-picardy',
@@ -347,7 +357,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A Brahms-szimfóniák modern standard elemzése: pontosan tárja fel a IV. (e-moll) szimfónia terc-láncos fejlesztő variálását, a II. tétel fríg modalitását és a záró passacaglia Bach BWV 150-es kantátájához fűződő szerkezeti viszonyát.',
     laymanSummary:
       'Szakszerű, mégis jól követhető útmutató Brahms négy szimfóniájához, amely megmutatja, hogyan köt össze a IV. szimfónia modern romantikus érzelmeket Bach barokk variációs rendjével.',
-    relatedWorkIds: ['brahms-sym4'],
+    relatedWorkIds: ['brahms-sym4', 'brahms-hungarian-dances'],
     relatedConceptIds: [
       'node-symphonic-passacaglia-variation',
       'node-passacaglia-ostinato',
@@ -520,7 +530,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Alapvető forráskritikai és stílustörténeti monográfia Corelli római működéséről, hegedűiskolájáról és az op. 6-os concerto grosso kötet, köztük a Karácsonyi concerto formai arányairól.',
     laymanSummary:
       'Megismertet Corelli római palotakoncertjeinek világával és azzal, miért vált a Karácsonyi concerto a barokk vonószene örök mintaképévé.',
-    relatedWorkIds: ['corelli-op6-8'],
+    relatedWorkIds: ['corelli-op6-8', 'corelli-op6-4'],
     relatedConceptIds: [
       'node-concerto-grosso-pastorale',
       'node-string-techniques',
@@ -1263,7 +1273,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'Karl Braunschweig (2023): Embedded Dissonance in Eighteenth- and Nineteenth-Century Harmonic Theory and Practice. Music Theory Online (MTO, nyílt hozzáférés).',
     relevanceSummary:
-      'A 18. és 19. századi harmóniaelmélet és zeneszerzői gyakorlat beágyazott disszonanciáit (szuszpenzió-láncok, szeptim-szekvenciák és több szintű előkék) vizsgálja, rávilágítva az itáliai barokk vonós kontrapunkt (Corelli concerto grosso és Vivaldi ritornell-technikája) harmóniai feszültségkezelésére.',
+      'A 18. és 19. századi harmóniaelmélet és zeneszerzői gyakorlat egymásba ágyazott disszonanciáit (szuszpenzió-láncok, szeptim-szekvenciák és több szintű előkék) vizsgálja, rávilágítva az itáliai barokk vonós kontrapunkt (Corelli concerto grosso és Vivaldi ritornell-technikája) harmóniai feszültségkezelésére.',
     laymanSummary:
       'Ebből az online szabadon olvasható tanulmányból megtudhatod, hogyan adnak a lágyan egymásba fonódó, késleltetett feloldású disszonanciák ellenállhatatlan sodrást és érzelmi mélységet Corelli és Vivaldi barokk vonószenéjének.',
     relatedWorkIds: ['corelli-op6-8', 'vivaldi-four-seasons'],
@@ -1440,7 +1450,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A barokk metrikus tágítás és az egymást átfedő hemiolák (3:2 arányú ritmikai átcsoportosítások) működését elemzi Georg Friedrich Händel vokális és hangszeres műveiben, segítve a Messiás I. részének pasztorális-prófétikus tételeiben és a Halleluja kórus zárlataiban rejlő ünnepélyes kadencia-fékezések felismerését.',
     laymanSummary:
       'Ez az ingyenesen elolvasható online cikk elárulja neked Händel egyik kedvenc ritmikai trükkjét, az egymásba csúszó hemiolát, amelytől a Messiás nagy kórusainak befejezései olyan méltóságteljesen szélesednek ki.',
-    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
+    relatedWorkIds: [
+      'handel-messiah',
+      'handel-messiah-part1',
+      'handel-water-music',
+    ],
     relatedConceptIds: [
       'node-baroque-oratorio-chorus-handel',
       'node-messiah-part1-prophecy-pastorale',
@@ -1566,7 +1580,16 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Öt feldolgozott egyetemi fejezetben (bevezetés, expozíciótípusok, szerkezeti érkezési pontok, tematikus modulok és keretmodulok) mutatja be a modern szonátaelméletet: elkülöníti a formai modult a formai funkciótól, felvázolja a kétrészes expozíció P-TR-MC-S-EEC-C rotációját és a folyamatos expozíció Fortspinnung-láncolatát, pontosan definiálja a mediális cezúra (MC), az alapvető expozíciós zárlat (EEC) és az alapvető szonátazárlat (ESC) érkezési pontjait, az alapértelmezések (defaults) és tudatos deformációk párbeszédét, valamint a keretmodulok (bevezetés és az ESC utáni valódi kóda vs. puszta kodetta) szerepét Haydn 94., Beethoven VII. szimfóniája és Liszt h-moll szonátája megértéséhez.',
     laymanSummary:
       'Ez az online ingyen olvasható egyetemi tananyag öt összefüggő fejezeten át ad világos térképet a kezedbe a szonátaformához: megmutatja a fő- és melléktéma közötti „lélegzetvételt” (MC), az igazi hangnemi érkezési pontokat (EEC és ESC), a lassú bevezetés és a valódi kóda szerepét, és azt is, hogyan játszik el Haydn, Beethoven és Liszt a hallgatói elvárásokkal.',
-    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94', 'liszt-sonata-bminor'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'haydn-sym94',
+      'liszt-sonata-bminor',
+      'beethoven-sym5',
+      'beethoven-egmont',
+      'mozart-eine-kleine',
+      'mozart-zauberflote-overture',
+      'strauss-till-eulenspiegel',
+    ],
     relatedConceptIds: [
       'node-sonata-form-architecture',
       'node-double-function-sonata',
@@ -1593,6 +1616,9 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'adam-o-holy-night',
       'wagner-tristan',
       'rachmaninoff-op3-2',
+      'verdi-aida',
+      'mozart-zauberflote-queen',
+      'strauss-till-eulenspiegel',
     ],
     relatedConceptIds: [
       'node-english-pastoral-modality',
@@ -1619,6 +1645,8 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'vivaldi-four-seasons',
       'richter-recomposed',
       'handel-messiah-part1',
+      'brahms-hungarian-dances',
+      'handel-water-music',
     ],
     relatedConceptIds: [
       'node-hemiola-polyrhythm',
@@ -2091,6 +2119,193 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-hemiola-polyrhythm',
     ],
   },
+  {
+    id: 'blaszkiewicz-2022',
+    author: 'Jacek Blaszkiewicz',
+    year: 2022,
+    title: 'Verdi, Auber and the Aida-type',
+    publisher:
+      'Cambridge Opera Journal, 34(2) (Cambridge University Press, Open Access)',
+    city: 'Cambridge',
+    formattedCitation:
+      'Jacek Blaszkiewicz (2022): Verdi, Auber and the Aida-type. Cambridge Opera Journal, 34(2) (Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű operatörténeti tanulmány Giuseppe Verdi Aida (1871) című művének francia grand opéra gyökereiről, a monumentális tablók és a bensőséges egyéni lélektani áriák („Ritorna vincitor!”) kontrasztjáról, valamint az egzotikus zenekari színvilágról.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, hogyan ötvözte Verdi az Aidában a monumentális egyiptomi látványoperát a legfinomabb, szívbemarkoló egyéni drámával.',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'rothstein-2008',
+    author: 'William Rothstein',
+    year: 2008,
+    title: 'Common-tone Tonality in Italian Romantic Opera',
+    publisher:
+      'Music Theory Online, 14(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'William Rothstein (2008): Common-tone Tonality in Italian Romantic Opera. Music Theory Online, 14(1).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneelméleti elemzés a 19. századi olasz romantikus opera (különösen Verdi) közös hangon alapuló hangnemváltásairól, kromatikus tercrokonságairól és drámai tonalitás-dramaturgiájáról.',
+    laymanSummary:
+      'Ingyenesen olvasható egyetemi tanulmány arról a zseniális olasz operai trükkről, amellyel Verdi egyetlen közös hangon át képes pillanatok alatt teljesen új, borzongató érzelmi térbe fordítani egy áriát.',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: [
+      'node-chromaticism-enharmony-tritone',
+      'node-verismo-aria-dramaturgy',
+    ],
+  },
+  {
+    id: 'platt-2012',
+    author: 'Heather Platt',
+    year: 2012,
+    title: 'Brahms in the New Century',
+    publisher:
+      'Music Theory Online, 18(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Heather Platt (2012): Brahms in the New Century. Music Theory Online, 18(2).',
+    relevanceSummary:
+      'Nyílt hozzáférésű kutatási áttekintés a 21. századi Brahms-elemzés új irányairól, a magyaros (style hongrois) ritmikai-agogikai gesztusok, a metrikus játék és a népi-műzenei kölcsönhatás vizsgálatáról.',
+    laymanSummary:
+      'Szabadon olvasható modern áttekintés arról, hogyan látja a mai zenetudomány Brahms műhelyét, ritmusjátékait és a magyar tánczene termékeny hatását a műveire.',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-ethnomusicology-folk-research',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'kolkowski-2015',
+    author: 'Aleks Kolkowski és Duncan Miller',
+    year: 2015,
+    title:
+      "The Art and Science of Acoustic Recording: Re-enacting Arthur Nikisch and the Berlin Philharmonic Orchestra's landmark 1913 recording of Beethoven's Fifth Symphony",
+    publisher: 'Science Museum Group Journal, Issue 03 (Open Access)',
+    city: 'London',
+    formattedCitation:
+      "Aleks Kolkowski és Duncan Miller (2015): The Art and Science of Acoustic Recording: Re-enacting Arthur Nikisch and the Berlin Philharmonic Orchestra's landmark 1913 recording of Beethoven's Fifth Symphony. Science Museum Group Journal, 03.",
+    relevanceSummary:
+      'Nyílt hozzáférésű hangtörténeti és akusztikai tanulmány a zenetörténet első teljes szimfónia-lemezfelvételéről (Arthur Nikisch és a Berlini Filharmonikusok, 1913), megvilágítva Beethoven V. szimfóniájának korai tempó-, rubato- és zenekari balansz-hagyományait.',
+    laymanSummary:
+      'Látványos, ingyen olvasható tudományos cikk arról, hogyan vették fel 1913-ban hatalmas réztölcsérekkel a világ legelső teljes szimfónialemezét, éppen Beethoven V. szimfóniájából!',
+    relatedWorkIds: ['beethoven-sym5'],
+    relatedConceptIds: [
+      'node-symphonic-tempo-dramaturgy',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'comen-2018',
+    author: 'Craig Comen',
+    year: 2018,
+    title:
+      'Review of Daniel Chua, Beethoven & Freedom (Oxford University Press, 2017) and Naomi Waltham-Smith, Music and Belonging Between Revolution and Restoration (Oxford University Press, 2017)',
+    publisher:
+      'Music Theory Online, 24(3) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Craig Comen (2018): Review of Daniel Chua, Beethoven & Freedom and Naomi Waltham-Smith, Music and Belonging Between Revolution and Restoration. Music Theory Online, 24(3).',
+    relevanceSummary:
+      'Nyílt hozzáférésű kritikai tanulmány Beethoven szabadság-dramaturgiájáról, a sötétből a fénybe (per aspera ad astra) ívelő szonáta- és nyitányformáról az Egmont-nyitány (op. 84) és az V. szimfónia (op. 67) esztétikai kontextusában.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, hogyan vált Beethoven zenéje a szabadság, a belső küzdelem és a felemelkedés egyetemes hangjává az V. szimfóniában és az Egmont-nyitányban.',
+    relatedWorkIds: ['beethoven-egmont', 'beethoven-sym5'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-sonata-slow-intro',
+      'node-third-relations-pedal',
+    ],
+  },
+  {
+    id: 'bakulina-2017',
+    author: 'Ellen Bakulina',
+    year: 2017,
+    title: 'Canons as Hypermetrical Transitions in Mozart',
+    publisher:
+      'Music Theory Online, 23(4) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Ellen Bakulina (2017): Canons as Hypermetrical Transitions in Mozart. Music Theory Online, 23(4).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű elemzés Mozart kánon- és fúgatechnikájának hipermetrikus átmenetképző szerepéről: megmutatja, hogyan teremtenek a kontrapunktikus szakaszok könnyed, mégis szigorú formai lendületet a kései bécsi kamarazenében (K. 525) és A varázsfuvola nyitányában (K. 620).',
+    laymanSummary:
+      'Ingyenesen olvasható zeneelméleti cikk arról, hogyan szövi bele Mozart észrevétlenül a játékos kánonokat és fúgarészleteket a legnépszerűbb dallamaiba, hogy a zene egyszerre legyen fülbemászó és mesteri.',
+    relatedWorkIds: ['mozart-eine-kleine', 'mozart-zauberflote-overture'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-fugue-architecture',
+      'node-classical-surprise-variation',
+    ],
+  },
+  {
+    id: 'durand-2017',
+    author: 'Manuel Durand-Barthez',
+    year: 2017,
+    title: 'Die Zauberflöte : tradition et reflets',
+    publisher:
+      "Cahiers d'études germaniques, 72 (OpenEdition Journals, Open Access)",
+    city: 'Aix-en-Provence',
+    formattedCitation:
+      "Manuel Durand-Barthez (2017): Die Zauberflöte : tradition et reflets. Cahiers d'études germaniques, 72 (OpenEdition, Open Access).",
+    relevanceSummary:
+      'Nyílt hozzáférésű kultúr- és operatörténeti tanulmány Mozart és Schikaneder A varázsfuvola (K. 620) című művének felvilágosodás kori, szabadkőműves és bécsi népszínházi gyökereiről, a nyitány hármas szimbolikájától az Éj királynője sötétség-világosság drámájáig.',
+    laymanSummary:
+      'Szabadon olvasható kultúrtörténeti cikk A varázsfuvola rejtett jelképeiről: hogyan találkozik benne a vidám bécsi tündérmese, a szabadkőműves hármas szám szimbolikája és az Éj királynője drámai alakja.',
+    relatedWorkIds: ['mozart-zauberflote-overture', 'mozart-zauberflote-queen'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-sonata-slow-intro',
+    ],
+  },
+  {
+    id: 'macneil-2010',
+    author: 'Patrick Mac Neil',
+    year: 2010,
+    title:
+      "Diatonicism and Chromaticism in Richard Strauss' Tone-Poem Till Eulenspiegels lustige Streiche",
+    publisher: 'University of British Columbia (cIRcle Open Access Repository)',
+    city: 'Vancouver',
+    formattedCitation:
+      "Patrick Mac Neil (2010): Diatonicism and Chromaticism in Richard Strauss' Tone-Poem Till Eulenspiegels lustige Streiche. University of British Columbia (cIRcle, Open Access).",
+    relevanceSummary:
+      'Teljes szöveggel elérhető nyílt hozzáférésű analitikus tanulmány Richard Strauss Till Eulenspiegel (op. 28) című szimfonikus költeményének szonátarondó-architektúrájáról, a két Till-motívum tematikus átváltozásáról és a diatonikus-kromatikus humor feszültségéről.',
+    laymanSummary:
+      'Online szabadon olvasható elemzés arról, hogyan meséli el Richard Strauss szavak nélkül, csupán két pimasz dallammag és rafinált akkordváltások segítségével a csínytevő Till Eulenspiegel összes kalandját.',
+    relatedWorkIds: ['strauss-till-eulenspiegel'],
+    relatedConceptIds: [
+      'node-thematic-transformation',
+      'node-tone-poem-bitonality-zarathustra',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'grebneva-2018',
+    author: 'Iryna Grebneva',
+    year: 2018,
+    title:
+      'The Image of the Violin in the Creative Work of A. Corelli (on the Example of the Concerto Grosso Genre)',
+    publisher:
+      'Problems of Interaction Between Arts, Pedagogy and the Theory and Practice of Education, 49 (Open Access)',
+    city: 'Harkiv',
+    formattedCitation:
+      'Iryna Grebneva (2018): The Image of the Violin in the Creative Work of A. Corelli (on the Example of the Concerto Grosso Genre). Problems of Interaction Between Arts, Pedagogy and the Theory and Practice of Education, 49 (Open Access).',
+    relevanceSummary:
+      'Nyílt hozzáférésű vonóstörténeti és stílustani tanulmány Arcangelo Corelli op. 6-os concerto grosso kötetéről: elemzi a két szólóhegedű (concertino) és a ripieno zenekar akusztikai párbeszédét, a barokk vonókezelést és a templomi concerto ünnepélyes formai egyensúlyát.',
+    laymanSummary:
+      'Ingyenesen letölthető tanulmány arról, hogyan tette Arcangelo Corelli a hegedűt a barokk zenekar csillogó főszereplőjévé az op. 6-os concerti grossi sorozatában.',
+    relatedWorkIds: ['corelli-op6-4'],
+    relatedConceptIds: [
+      'node-concerto-grosso-pastorale',
+      'node-string-techniques',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -2160,8 +2375,18 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A modern szonátaelmélet (Open Music Theory, Shaffer - Hughes - Moseley, 2014) a lassú bevezetést és a kódát keretmodulként (framing modules) írja le, amelyek a szonáta tulajdonképpeni expozíció-kidolgozás-repríz szerkezetén kívül helyezkednek el. A bevezetés megelőzi a főtémát (P), az expozíció ismétlési jelén (||:) kívül áll, ezért sem az expozíció ismétlésekor, sem a reprízben nem tér vissza szabványos modulként; hosszabb változataiban élénk kontrasztot képez a gyors P témával, gyakran érinti a névrokon mollt, majd félzárlattal vagy elhúzódó domináns-megállással (standing on the dominant) fokozza a várakozást. A másik keretmodul, a valódi kóda a repríz tematikus ciklusának és alapvető szonátazárlatának (I:PAC, ESC) lezárulta után lép be: szemben a puszta kodettával (amely csak a zárókadenciát hosszabbítja meg utóhangként), a valódi kóda jelentős új harmóniai kitérőt (például ♭VI hangnemi kirándulást), új dallamot vagy a P téma és a kidolgozás újraértelmezését hozza. Beethoven a VII. szimfónia élén 62 ütemesre tágítja a Poco sostenuto bevezetést, amelyben a C-dúr és F-dúr kitérők előrevetítik a későbbi tételek hangnemeit, a kitartott domináns e hang ismétlései pedig magát a 6/8-os Vivace mozgásenergiáját szülik meg.',
     laymanExplanation:
       'Képzeld el a lassú bevezetést és a kódát úgy, mint egy impozáns könyv előszavát és utószavát: kívül állnak a fő történet ismétlődő cselekményén, mégis keretbe foglalják az egész művet. A lassú bevezetés az expozíció ismétlési jelén kívül várakozást feszít a domináns hangon, míg a darab végén a valódi kóda nem csak lecsengeti a zárlatot (az csupán kodetta), hanem még egy utolsó nagy hangnemi vagy dallami fordulattal teszi felejthetetlenné az utazásodat Beethoven VII. vagy Haydn 94. szimfóniájában.',
-    relatedWorkIds: ['beethoven-sym7', 'haydn-sym94'],
-    relatedSectionIds: ['sym7-mvt1', 'haydn94-mvt1'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'haydn-sym94',
+      'beethoven-egmont',
+      'mozart-zauberflote-overture',
+    ],
+    relatedSectionIds: [
+      'sym7-mvt1',
+      'haydn94-mvt1',
+      'egmont-overture-full',
+      'zauberflote-overture-full',
+    ],
     citationIds: [
       'rosen-1977',
       'repp-1990',
@@ -2169,6 +2394,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'proksch-2009',
       'caplin-2010',
       'omt-sonata-theory',
+      'comen-2018',
+      'durand-2017',
     ],
   },
   {
@@ -2244,19 +2471,29 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Charles Rosen (1977) elemzései mutattak rá, hogy Beethoven a klasszikus kvintviszonyok mellé egyenrangú formateremtő erőként emelte a terc-rokonságokat: az A-dúr szimfóniában a C-dúr és F-dúr távlatok merész színváltást hoznak. Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) modális keverésről és keretmodulokról szóló fejezetei rámutatnak, hogy a dúr alaphangnemben a névrokon mollból kölcsönzött leszállított 6. fokra (le) épülő ♭VI dúr akkord (le-do-me, funkcionális basszusjelöléssel [Tx-6]) és a ♭III térség a terc-rokonságú hangnemi kitérők és a nagyszabású szonátakódák kedvelt színesítő eszköze (mint Beethoven C-dúr szonátája, op. 2 Nr. 3 kódájának Asz-dúr, ♭VI kirándulása vagy a VII. szimfónia F-dúr és C-dúr kitérői). Ezt a harmóniai távlatot erősítik fel a hatalmas orgonapontok, különösen Beethoven III. tételének magasan kitartott a hangja és a IV. tétel kódájának mélyben őrlődő e-disz basszus-hullámzása, valamint Brahms IV. szimfóniájának tercláncolatai.',
     laymanExplanation:
       'A megszokott, biztonságos lépések helyett a zeneszerző néha egy merész oldalugrással (terc-rokonsággal), például a névrokon mollból kölcsönzött mély, meleg ♭VI dúr akkorddal vagy hangnemmel nyit teljesen új fényt a zenében, különösen a nagy szonátakódákban. Amikor emellé még egyetlen mély vagy magas hang (orgonapont) is mozdulatlanul zúg a háttérben, miközben felette torlódnak az akkordok, szinte tapinthatóan érzed a közeledő kitörés feszültségét.',
-    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'brahms-sym4',
+      'beethoven-sym5',
+      'beethoven-egmont',
+    ],
     relatedSectionIds: [
       'sym7-mvt1',
       'sym7-mvt3',
       'sym7-mvt4',
       'brahms4-mvt1',
       'brahms4-mvt2',
+      'sym5-mvt1',
+      'sym5-mvt2',
+      'sym5-mvt3',
+      'egmont-overture-full',
     ],
     citationIds: [
       'rosen-1977',
       'frisch-2003',
       'petersen-2013',
       'omt-modal-mixture',
+      'comen-2018',
     ],
   },
   {
@@ -2322,6 +2559,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'prokofiev-romeo-juliet',
       'strauss-zarathustra',
       'orff-carmina-burana',
+      'beethoven-sym5',
+      'beethoven-egmont',
+      'mozart-zauberflote-queen',
+      'strauss-till-eulenspiegel',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -2338,6 +2579,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'pictures-prom1',
       'pictures-kiev',
       'orff-1-fortuna',
+      'sym5-mvt1',
+      'sym5-mvt2',
+      'sym5-mvt3',
+      'sym5-mvt4',
+      'egmont-overture-full',
+      'zauberflote-queen-full',
+      'till-eulenspiegel-full',
     ],
     citationIds: [
       'harnoncourt-1989',
@@ -2350,6 +2598,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mcadams-2022',
       'weir-2013',
       'baileyshea-2012',
+      'kolkowski-2015',
     ],
   },
   {
@@ -2476,6 +2725,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'liszt-sonata-bminor',
       'brahms-sym4',
       'haydn-sym94',
+      'beethoven-sym5',
+      'beethoven-egmont',
+      'mozart-eine-kleine',
+      'mozart-zauberflote-overture',
     ],
     relatedSectionIds: [
       'sym7-mvt1',
@@ -2485,6 +2738,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms4-mvt1',
       'haydn94-mvt1',
       'haydn94-mvt4',
+      'sym5-mvt1',
+      'sym5-mvt4',
+      'egmont-overture-full',
+      'k525-mvt1',
+      'k525-mvt4',
+      'zauberflote-overture-full',
     ],
     citationIds: [
       'rosen-1977',
@@ -2496,6 +2755,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'caplin-2010',
       'mastic-2015',
       'omt-sonata-theory',
+      'kolkowski-2015',
+      'comen-2018',
+      'bakulina-2017',
     ],
   },
   {
@@ -2522,6 +2784,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'perotin-viderunt-omnes',
       'josquin-ave-maria',
       'palestrina-missa-papae-marcelli',
+      'mozart-zauberflote-overture',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2541,6 +2804,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'perotin-viderunt-full',
       'josquin-ave-maria-full',
       'palestrina-1-kyrie',
+      'zauberflote-overture-full',
     ],
     citationIds: [
       'williams-2003',
@@ -2551,6 +2815,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'williams-2001',
       'burrows-1991',
       'marlowe-2020',
+      'bakulina-2017',
     ],
   },
   {
@@ -2588,8 +2853,21 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Beethoven az udvari menüettet robbanékony, gyors hármas lüktetésű scherzóvá (olaszul tréfa) alakította, amelynek középső, kontrasztáló szakasza a trió (Charles Rosen, 1977). A VII. szimfóniában a hagyományos ABA rendet ötrészes ABABA ívvé tágítja, majd a kódában tréfásan harmadszor is felvillantja a D-dúr triót. Brahms a IV. szimfóniában tudatosan eltér a trió-sémától, és feszes 2/4-es C-dúr szonáta-scherzót ír kontrafagottal, pikolóval és háromszöggel (Walter Frisch, 2003). Mahler az V. szimfóniában önálló második résszé növeszti a Scherzót: itt az osztrák-bajor népi tánc, a nehézkesen lépdelő Ländler találkozik a bécsi keringővel, az obligát szólókürt álomszerű trióival és sűrű kontrapunkttal (Theodor W. Adorno, 1960).',
     laymanExplanation:
       'A szimfóniák harmadik tétele eredetileg táncos pihenő volt, de Beethoven óta igazi energiabomba lett belőle: a fürge főrész (scherzo) és a nyugodtabb középrész (trió) egymást ugratva váltakozik. Mahler kezében ehhez az osztrák falusi tánc, a Ländler karaktere is társul, néhol jókedvűen, néhol álomszerű nosztalgiával.',
-    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5'],
-    relatedSectionIds: ['sym7-mvt3', 'brahms4-mvt3', 'mahler5-mvt3'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'brahms-sym4',
+      'mahler-sym5',
+      'beethoven-sym5',
+      'mozart-eine-kleine',
+    ],
+    relatedSectionIds: [
+      'sym7-mvt3',
+      'brahms4-mvt3',
+      'mahler5-mvt3',
+      'sym5-mvt3',
+      'sym5-mvt4',
+      'k525-mvt3',
+    ],
     citationIds: ['rosen-1977', 'frisch-2003', 'adorno-1960'],
   },
   {
@@ -2650,6 +2928,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'rachmaninoff-op3-2',
       'monteverdi-orfeo',
       'liszt-totentanz',
+      'verdi-aida',
+      'mozart-zauberflote-queen',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2663,6 +2943,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mozart-ave-verum-full',
       'monteverdi-orfeo-full',
       'liszt-totentanz-full',
+      'aida-ritorna-full',
+      'zauberflote-queen-full',
     ],
     citationIds: [
       'williams-2003',
@@ -2674,6 +2956,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'einstein-1945',
       'baragwanath-2008',
       'suurpaa-2024',
+      'rothstein-2008',
     ],
   },
   {
@@ -2692,6 +2975,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bartok-sz106',
       'corelli-op6-8',
       'stravinsky-sacre',
+      'brahms-hungarian-dances',
+      'handel-water-music',
+      'corelli-op6-4',
     ],
     relatedSectionIds: [
       'sym7-mvt4',
@@ -2703,6 +2989,11 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli-6',
       'sacre-p1-augurs',
       'sacre-p2-sacrificial',
+      'brahms-hd-no1',
+      'water-suite1-f',
+      'water-suite2-d',
+      'water-suite3-g',
+      'corelli4-mvt3',
     ],
     citationIds: [
       'rosen-1977',
@@ -2737,6 +3028,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'adam-o-holy-night',
       'wagner-tristan',
       'rachmaninoff-op3-2',
+      'verdi-aida',
+      'brahms-hungarian-dances',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -2745,6 +3038,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'tosca-elucevan-full',
       'dubrovay-fellini-full',
       'adam-ohn-full',
+      'aida-ritorna-full',
+      'brahms-hd-no1',
+      'brahms-hd-no5',
     ],
     citationIds: [
       'repp-1990',
@@ -2753,6 +3049,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'budden-2002',
       'wells-2017',
       'lebel-1996',
+      'platt-2012',
     ],
   },
   {
@@ -2771,6 +3068,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'vivaldi-four-seasons',
       'corelli-op6-8',
       'richter-recomposed',
+      'mozart-eine-kleine',
+      'corelli-op6-4',
     ],
     relatedSectionIds: [
       'mahler5-mvt1',
@@ -2790,6 +3089,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'richter-summer-3',
       'richter-winter-2',
       'richter-winter-3',
+      'k525-mvt1',
+      'k525-mvt2',
+      'k525-mvt3',
+      'k525-mvt4',
+      'corelli4-mvt1',
+      'corelli4-mvt2',
+      'corelli4-mvt4',
     ],
     citationIds: [
       'zychowicz-2011',
@@ -2798,6 +3104,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'talbot-2000',
       'allsop-1999',
       'van-boer-2017',
+      'grebneva-2018',
     ],
   },
   {
@@ -2831,6 +3138,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'leontovych-carol',
       'kodaly-galanta',
       'kodaly-hary-janos',
+      'brahms-hungarian-dances',
     ],
     relatedSectionIds: [
       'sz106-mvt2',
@@ -2841,6 +3149,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kodaly-galanta-full',
       'hary-3-song',
       'hary-5-intermezzo',
+      'brahms-hd-no5',
     ],
     citationIds: [
       'kroo-1980',
@@ -2850,6 +3159,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'eosze-1977',
       'peresunko-2019',
       'pavai-2022',
+      'platt-2012',
     ],
   },
   {
@@ -2862,9 +3172,19 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 19. század végének olasz verista operaáramlata (Mascagni, Leoncavallo, és sajátos, kifinomult szintézissel Giacomo Puccini, Julian Budden, 2002) a mitológiai hősiesség helyett hús-vér szereplők szélsőséges lélektani pillanatait vitte színpadra. A Tosca III. felvonásában, Cavaradossi „E lucevan le stelle” áriájában a hagyományos zárt áriaforma teljesen átalakul: a zenekar szólóklarinétja idézi fel a szerelmi emlékmotívumot, miközben az énekes megtört parlando-deklamációval beszél fölötte, és csak a belső gát átszakadásakor („O dolci baci”) veszi át a fődallamot, amely a „Muoio disperato!” kétségbeesett csúcspontjában teljesedik ki.',
     laymanExplanation:
       'A verizmus az „igazság” operája: nem távoli hősökről, hanem valódi emberi félelemről, szerelemről és fájdalomról szól. Puccini ezért nem díszes, régimódi dalbetétet ír Cavaradossinak, hanem szinte filmszerűen követi a gondolatait a halk visszaemlékezéstől a szívbemarkoló kiáltásig.',
-    relatedWorkIds: ['puccini-tosca'],
-    relatedSectionIds: ['tosca-elucevan-full'],
-    citationIds: ['budden-2002', 'baragwanath-2008'],
+    relatedWorkIds: ['puccini-tosca', 'verdi-aida', 'mozart-zauberflote-queen'],
+    relatedSectionIds: [
+      'tosca-elucevan-full',
+      'aida-ritorna-full',
+      'zauberflote-queen-full',
+    ],
+    citationIds: [
+      'budden-2002',
+      'baragwanath-2008',
+      'blaszkiewicz-2022',
+      'rothstein-2008',
+      'durand-2017',
+    ],
   },
   {
     id: 'node-baroque-ritornello-program-music',
@@ -2883,6 +3203,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'telemann-trumpet-d',
       'bach-bwv243',
       'bach-bwv140',
+      'handel-water-music',
+      'corelli-op6-4',
     ],
     relatedSectionIds: [
       'vivaldi-spring-1',
@@ -2903,6 +3225,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv243-12',
       'bwv140-3',
       'bwv140-6',
+      'water-suite1-f',
+      'water-suite2-d',
+      'corelli4-mvt1',
+      'corelli4-mvt4',
     ],
     citationIds: [
       'talbot-2000',
@@ -2913,6 +3239,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'braunschweig-2023',
       'izergina-2020',
       'omt-meter-rhythm',
+      'grebneva-2018',
     ],
   },
   {
@@ -2933,6 +3260,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'telemann-trumpet-d',
       'telemann-hirten',
       'adam-o-holy-night',
+      'corelli-op6-4',
     ],
     relatedSectionIds: [
       'corelli-1',
@@ -2949,6 +3277,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'telemann-hirten-2',
       'telemann-hirten-3',
       'adam-ohn-full',
+      'corelli4-mvt1',
+      'corelli4-mvt2',
+      'corelli4-mvt3',
+      'corelli4-mvt4',
     ],
     citationIds: [
       'allsop-1999',
@@ -2961,6 +3293,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'braunschweig-2023',
       'pakozdi-2013',
       'boyle-2017',
+      'grebneva-2018',
     ],
   },
   {
@@ -3019,8 +3352,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A bécsi klasszikus szimfóniában (Charles Rosen, 1977; H. C. Robbins Landon, 1976) a zenei humor nem külső geg, hanem formai intelligencia: pontosan azért működik, mert a hallgató világos klasszikus periódus- és dinamikai elvárásait fordítja ki. Haydn 94. szimfóniájának C-dúr Andante tétele az egyszerű, kétszer halkan elhangzó dallamot egyetlen fortissimo üstdobütéssel billenti ki, majd négy kontrasztos karaktervariációval (csipkefinom hegedű-ellenpont, viharos c-moll dráma, oboás díszítés, ünnepélyes rézfúvós apoteózis) bontja ki, míg a III. tétel szélsebes Allegro molto menüettje már a beethoveni scherzo közvetlen elődje.',
     laymanExplanation:
       'Haydn úgy játszik a hallgató fülével, mint egy zseniális történetmesélő: elaltatja a figyelmedet egy ártatlan, halk dallammal, majd rácsap az üstdobra, és utána négyszer is egészen új ruhába öltözteti ugyanazt a témát, a gyengéd suttogástól a viharos drámáig.',
-    relatedWorkIds: ['haydn-sym94'],
-    relatedSectionIds: ['haydn94-mvt2', 'haydn94-mvt3'],
+    relatedWorkIds: ['haydn-sym94', 'mozart-eine-kleine'],
+    relatedSectionIds: ['haydn94-mvt2', 'haydn94-mvt3', 'k525-mvt2', 'k525-mvt4'],
     citationIds: [
       'landon-1976',
       'rosen-1977',
@@ -3028,6 +3361,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'friedman-2025',
       'proksch-2009',
       'mastic-2015',
+      'bakulina-2017',
     ],
   },
   {
@@ -3157,6 +3491,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'tchaikovsky-nutcracker',
       'ravel-bolero',
       'strauss-zarathustra',
+      'verdi-aida',
+      'strauss-till-eulenspiegel',
     ],
     relatedSectionIds: [
       'pictures-prom1',
@@ -3170,6 +3506,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'nutcracker-3-sugarplum',
       'nutcracker-6-chinese',
       'nutcracker-8-flowers',
+      'aida-ritorna-full',
+      'till-eulenspiegel-full',
     ],
     citationIds: [
       'mcadams-2022',
@@ -3178,6 +3516,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'wiley-1985',
       'grabocz-2006',
       'beavers-2021',
+      'blaszkiewicz-2022',
+      'macneil-2010',
     ],
   },
   {
@@ -3190,7 +3530,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A Goldberg-variációk (BWV 988) belső dramaturgiáját három pillér tartja tökéletes egyensúlyban (Peter Williams, 2001; Christoph Wolff, 2000; Nikolaus Harnoncourt, 1989). A kilenc kánon a 3. variáció prímjétől a 27. variáció nónájáig minden harmadik tételben egy hanggal táguló belépési távolságot jár be (a 12. és 15. ráadásul tükörfordításban, a 27. pedig kísérő basszus nélkül, tiszta kétszólamúságban). A ciklus pontos felezőpontján a 16. variáció ünnepélyes, élesen pontozott ritmusú Francia nyitánya (Lully-stílusú lassú bevezetés és 3/8-os fugato) nyitja meg a második félidőt. A 30. variációban a várt tizedik kánon helyett Bach humoros, emberi melegséggel teli Quodlibetben fűz össze két korabeli német népdalt az Ária 32 ütemes basszusvázára, megmutatva, hogyan találkozik a legmagasabb bachi kontrapunkt (amely már a weimari BWV 582 fúgájában is ragyogott) a derűs életörömmel.',
     laymanExplanation:
       'Bach a Goldberg-variációkba három olyan zenei meglepetést épített, amitől egy órán át sem lankad a figyelmed: minden harmadik darab egy egyre táguló kánon (egymást kergető dallampár), pontosan félúton egy királyi Francia nyitány húzza fel újra a függönyt, a harmincadik variációban pedig egy újabb szigorú kánon helyett vidám népdal-egyveleggel (Quodlibettel) mosolyog ránk a mester!',
-    relatedWorkIds: ['bach-bwv988', 'bach-bwv582'],
+    relatedWorkIds: ['bach-bwv988', 'bach-bwv582', 'handel-water-music'],
     relatedSectionIds: [
       'bwv988-var3',
       'bwv988-var15',
@@ -3198,6 +3538,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bwv988-var27',
       'bwv988-var30',
       'bwv582-fuga',
+      'water-suite1-f',
+      'water-suite3-g',
     ],
     citationIds: ['williams-2001', 'wolff-2000', 'harnoncourt-1989', 'rector-2021'],
   },
@@ -3263,15 +3605,21 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A verbunkos (a német Werbung, toborzás szóból) a 18-19. századi magyar hangszeres nemzeti zene alaprétege: jellegzetessége a lassú (rapszodikus, bővített szekundokkal és éles bokázó pontozással díszített) és a fokozatosan gyorsuló friss (tüzes 2/4-es) táncpár (Eősze László, 1977). Kodály Zoltán két ikonikus műben emelte egyetemes szimfonikus szintre ezt a hagyományt: a Galántai táncokban (1933) egy 1800 körüli bécsi verbunkos-gyűjteményből és gyermekkori emlékeiből épített rondószerű egytételes nagyformát tárogatót idéző klarinét-kadenciával, míg a Háry János-szvitben (1927) a Budapesten Schunda Vencel József által tökéletesített koncertcimbalmot emelte nagyzenekari szólóhangszerré a Dal és az Intermezzo tételekben.',
     laymanExplanation:
       'A verbunkos az a büszke, pattogó, élesen pontozott magyar tánczene, amely lassú, méltóságteljes kezdésből egyre tüzesebb, fergeteges gyors táncba csap át! Kodály Zoltán a Galántai táncokban és a Háry János cimbalmos Intermezzójában az egész világ hangversenytermeibe elvitte ezt a magyar kincset.',
-    relatedWorkIds: ['kodaly-galanta', 'kodaly-hary-janos'],
+    relatedWorkIds: [
+      'kodaly-galanta',
+      'kodaly-hary-janos',
+      'brahms-hungarian-dances',
+    ],
     relatedSectionIds: [
       'kodaly-galanta-full',
       'hary-1-prelude',
       'hary-3-song',
       'hary-5-intermezzo',
       'hary-6-emperor',
+      'brahms-hd-no1',
+      'brahms-hd-no5',
     ],
-    citationIds: ['eosze-1977', 'pavai-2022'],
+    citationIds: ['eosze-1977', 'pavai-2022', 'platt-2012'],
   },
   {
     id: 'node-baroque-oratorio-chorus-handel',
@@ -3372,13 +3720,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 18. századi barokk natúrtrombitán nem voltak szelepek: a zenész kizárólag az ajakfeszesség és a levegősebesség szabályozásával tudta megszólaltatni a cső természetes felhangsorát (Nikolaus Harnoncourt, 1989; Steven Zohn, 2008). Mivel a hangok csak a nyolcadik felhang fölött, az úgynevezett clarino-regiszterben rendeződnek összefüggő diatonikus skálává, Telemann D-dúr trombitaversenye (TWV 51:D7) és a Die Hirten (TWV 1:797) zárókórusa is ebben a ragyogó, királyi magasságban szárnyal, míg a versenymű III. (h-moll Grave) tételében a trombita tudatosan hallgat (tacet), teret adva a vonósok szuszpenziós ellenpontjának és a szólista pihenőjének.',
     laymanExplanation:
       'A régi barokk trombitán egyetlen billentyű vagy szelep sem volt! A trombitásnak olyan ügyesen kellett formálnia a levegőt és az ajkát, hogy a cső legmagasabb, csillogó „clarino” hangjain éneklő dallamokat és gyors futamokat játsszon, a sötétebb moll lassú tételben pedig megpihenjen.',
-    relatedWorkIds: ['telemann-trumpet-d', 'telemann-hirten'],
+    relatedWorkIds: ['telemann-trumpet-d', 'telemann-hirten', 'handel-water-music'],
     relatedSectionIds: [
       'telemann-td-1',
       'telemann-td-2',
       'telemann-td-3',
       'telemann-td-4',
       'telemann-hirten-12',
+      'water-suite2-d',
     ],
     citationIds: ['zohn-2008', 'harnoncourt-1989', 'horez-2020'],
   },
@@ -3476,12 +3825,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Richard Strauss 1896-os Imígyen szóla Zarathustra (op. 30) című szimfonikus költeménye kilenc egybefüggő szakaszban bontja ki Friedrich Nietzsche gondolati ívét (Bianca Teodora Băilă, 2024). A teljes nagyforma egyetlen hatalmas hangnemi kettősségre épül: a nyitó Napkelte (Sonnenaufgang) őserejű, mély C orgonaponton és a trombiták C - G - C felhangsoros fanfárján keresztül a természetet és a kozmoszt jelképezi, míg a H-dúr / h-moll pólus az emberi keresés és transzcendencia tere. A záró Éjszakai vándor dala tételben a két hangnem nem olvad össze: a magas vonósok éteri H-dúr akkordja és a mélybőgők három tompa C pizzicatója között nyitva marad a filozófiai kérdőjel, előrevetítve Mahler és a 20. század nagyformai tonalitáskezelését.',
     laymanExplanation:
       'A Zarathustra híres, űrfilmekből is ismert nyitó fanfárja a természet tiszta alaphangjaiból (C-dúr) nő ki, mint maga a napfelkelte. A mű végén viszont elképesztő csavar vár rád: miközben a magas vonósok békés H-dúrban lebegnek az ég felé, a mélybőgők még háromszor megpendítik a sötét C hangot, így a két világ kérdőjellel búcsúzik egymástól.',
-    relatedWorkIds: ['strauss-zarathustra'],
+    relatedWorkIds: ['strauss-zarathustra', 'strauss-till-eulenspiegel'],
     relatedSectionIds: [
       'zarathustra-1-sunrise',
       'zarathustra-9-nightwanderer',
+      'till-eulenspiegel-full',
     ],
-    citationIds: ['baila-2024'],
+    citationIds: ['baila-2024', 'macneil-2010'],
   },
   {
     id: 'node-film-organ-minimalism-zimmer',
@@ -3745,9 +4095,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A weimari években (1848 - 1861) Liszt Ferenc a variáció és a szonáta elvét egyesítve tökéletesítette a tematikus transzformáció módszerét (Alan Walker, 1989). A Totentanz (S. 126) zongoraversenyben a 13. századi Dies irae nyolcsoros dallama ritmusának, tempójának, artikulációjának és harmóniai környezetének radikális átalakításával jár be szélsőséges karaktervilágokat a nyers, klaszterszerű ütőhangszeres nyitánytól és a szatirikus glissando-variációktól a meditatív IV. kánon-fúgáig és a diadalmasan démoni fináléig (Erin Brooks, 2003).',
     laymanExplanation:
       'A tematikus transzformáció olyan, mint egy zenei kaméleon: Liszt ugyanazt a régi, sötét „Dies irae” dallamot hol rémisztő csontváz-tánccá, hol meghatóan szép templomi imává változtatja át a füled hallatára!',
-    relatedWorkIds: ['liszt-totentanz'],
-    relatedSectionIds: ['liszt-totentanz-full'],
-    citationIds: ['walker-1989', 'brooks-2003'],
+    relatedWorkIds: ['liszt-totentanz', 'strauss-till-eulenspiegel'],
+    relatedSectionIds: ['liszt-totentanz-full', 'till-eulenspiegel-full'],
+    citationIds: ['walker-1989', 'brooks-2003', 'macneil-2010'],
   },
 ];
 
@@ -4322,6 +4672,106 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: '20. századi ostinato-erőterek: Ravel Bolérójától az O Fortunáig',
     explanation:
       'Mind Ravel 1928-as Bolérója, mind Carl Orff 1936-os Carmina Buranájának nyitó O Fortuna kórusa a hagyományos kidolgozás helyett mániákusan ismétlődő ritmikai ostinatóból és hatalmas dinamikai fokozásból teremt elemi katarzist.',
+  },
+  {
+    id: 'edge-verdi-aida-puccini-tosca',
+    sourceWorkId: 'verdi-aida',
+    targetWorkId: 'puccini-tosca',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-verismo-aria-dramaturgy',
+    label: 'Az olasz zenedráma aranyhídja: Verdi Aidájától Puccini Toscájáig',
+    explanation:
+      'Giuseppe Verdi 1871-es Aida-áriájának („Ritorna vincitor!”) áttört, pszichológiailag szakaszolt drámai íve és kromatikus harmóniavilága közvetlenül előkészítette Giacomo Puccini harminc évvel későbbi verista ária-dramaturgiáját a Toscában.',
+  },
+  {
+    id: 'edge-brahms-hd-kodaly-galanta',
+    sourceWorkId: 'brahms-hungarian-dances',
+    targetWorkId: 'kodaly-galanta',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-verbunkos-cimbalom-kodaly',
+    label: 'Verbunkos és csárdás két nemzedék tükrében: Brahms és Kodály',
+    explanation:
+      'Míg Brahms 1869-es Magyar táncai a 19. századi városi csárdást és Reményi Ede verbunkos tüzét emelték a világszínpadra, Kodály Zoltán 1933-as Galántai táncai ugyanebből a történeti verbunkos hagyományból építettek modern szimfonikus nagyformát.',
+  },
+  {
+    id: 'edge-beethoven-sym5-sym7',
+    sourceWorkId: 'beethoven-sym5',
+    targetWorkId: 'beethoven-sym7',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-sonata-form-architecture',
+    label: 'Ritmikai magból épülő szimfóniák: Beethoven V. és VII. szimfóniája',
+    explanation:
+      'A c-moll V. szimfóniában a négyhangos sorsmotívum, a négy évvel későbbi A-dúr VII. szimfóniában pedig az állandó táncritmus szervez össze négy tételt egyetlen szünetmentes drámai erőterévé.',
+  },
+  {
+    id: 'edge-beethoven-egmont-sym5',
+    sourceWorkId: 'beethoven-egmont',
+    targetWorkId: 'beethoven-sym5',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-third-relations-pedal',
+    label: 'Sötétből a fénybe: az Egmont-nyitány és az V. szimfónia szabadság-íve',
+    explanation:
+      'Mind a c-moll -> C-dúr V. szimfónia (1808), mind az f-moll -> F-dúr Egmont-nyitány (1810) Beethoven emblematikus per aspera ad astra (küzdelmen át a fénybe) hangnemi katarzisára épül, amely 1941-ben és 1956-ban történelmi szabadságjelképpé vált.',
+  },
+  {
+    id: 'edge-mozart-k525-haydn-sym94',
+    sourceWorkId: 'mozart-eine-kleine',
+    targetWorkId: 'haydn-sym94',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-classical-surprise-variation',
+    label: 'Bécsi klasszikus szellem és arány: Mozart K. 525 és Haydn 94. szimfóniája',
+    explanation:
+      'Mozart 1787-es Kis éji zenéje és barátja, Haydn 1791-es Üstdobütés szimfóniája a bécsi klasszika közös beszédszerű humorát, tiszta periódusépítését és variációs szellemességét testesíti meg.',
+  },
+  {
+    id: 'edge-mozart-zauberflote-bach-bwv582',
+    sourceWorkId: 'mozart-zauberflote-overture',
+    targetWorkId: 'bach-bwv582',
+    relationType: 'kontrapunktikus-rokonsag',
+    bridgeNodeId: 'node-fugue-architecture',
+    label: 'Barokk fúga a bécsi operaszínpadon: Bach és A varázsfuvola nyitánya',
+    explanation:
+      'Mozart 1782-től báró van Swieten körében mélyedt el Bach ellenpontjában, és 1791-ben A varázsfuvola nyitányában a szigorú fúga-architektúrát a klasszikus szonátaforma könnyed színházi lendületével olvasztotta egybe.',
+  },
+  {
+    id: 'edge-mozart-queen-verdi-aida',
+    sourceWorkId: 'mozart-zauberflote-queen',
+    targetWorkId: 'verdi-aida',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-verismo-aria-dramaturgy',
+    label: 'Két operai szoprán-csúcspont: az Éj királynőjétől Aidáig',
+    explanation:
+      'Mozart 1791-es d-moll koloratúr-bosszúáriája és Verdi 1871-es spinto-drámai „Ritorna vincitor!” jelenete az operairodalom két emblematikus szoprán-próbaköve, amelyeket a magyar operaiskola (Miklósa Erika és Sümegi Eszter) világszínvonalon képvisel.',
+  },
+  {
+    id: 'edge-handel-water-telemann-trumpet',
+    sourceWorkId: 'handel-water-music',
+    targetWorkId: 'telemann-trumpet-d',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-clarino-baroque-trumpet-telemann',
+    label: 'Barokk rézfúvós ünnep: Händel Vízizenéje és Telemann D-dúr trombitaversenye',
+    explanation:
+      'A két jó barát, Händel (1717, London) és Telemann (1714 körül, Frankfurt am Main) egyaránt a szelep nélküli barokk D-dúr clarino-trombita felhangsorának ragyogására építette legünnepélyesebb zenekari műveit.',
+  },
+  {
+    id: 'edge-strauss-till-zarathustra',
+    sourceWorkId: 'strauss-till-eulenspiegel',
+    targetWorkId: 'strauss-zarathustra',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-tone-poem-bitonality-zarathustra',
+    label: 'Richard Strauss két arca (1895 - 1896): a csínytevő Till és a kozmikus Zarathustra',
+    explanation:
+      'Alig egy év különbséggel komponálta Strauss a két szimfonikus költeményt: míg a Zarathustra filozófiai monumentalitással, addig a Till Eulenspiegel sziporkázó humorral és villámgyors tematikus átváltozással használja ugyanazt a nagyzenekari apparátust.',
+  },
+  {
+    id: 'edge-corelli-op6-4-op6-8',
+    sourceWorkId: 'corelli-op6-4',
+    targetWorkId: 'corelli-op6-8',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-concerto-grosso-pastorale',
+    label: 'Corelli op. 6 két arca: a ragyogó D-dúr Nr. 4 és a g-moll Karácsonyi concerto',
+    explanation:
+      'Ugyanannak az 1714-es amszterdami Opera Sesta kötetnek két testvérműve: a D-dúr Nr. 4 ünnepi vonósfanfárjai és a g-moll Nr. 8 bensőséges Pastorale-zárása együtt rajzolják ki Corelli római concerto grosso eszményét.',
   },
 ];
 

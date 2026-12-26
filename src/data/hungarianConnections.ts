@@ -1587,6 +1587,341 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'verdi-aida': {
+    workId: 'verdi-aida',
+    headline:
+      'Sümegi Eszter Kossuth-díjas Aida-alakításai, Erkel Ferenc pesti Verdi-hagyománya és a budapesti Operaház',
+    triviaBullets: [
+      'A magyar operaélet egyik nemzetközi csúcsteljesítménye Sümegi Eszter Kossuth-díjas szoprán Aida-megformálása: a Magyar Állami Operaház és a St. Margarethen-i kőfejtő operafesztivál hatalmas színpadán is drámai intenzitással és olaszos kantilénával keltette életre a „Ritorna vincitor!” belső vívódását.',
+      'Giuseppe Verdi zenéje már a 19. század közepétől mélyen összefonódott a magyar nemzeti operakultúrával: Erkel Ferenc a pesti Nemzeti Színház élén az elsők között mutatta be Verdi remekműveit, az Aida pedig 1875-ben, alig négy évvel a kairói ősbemutató után megérkezett Budapestre.',
+      'A 20. századi budapesti Aida-hagyományt Nádasdy Kálmán szuggesztív rendezései és Oláh Gusztáv monumentális díszlettervei emelték legendás rangra a Magyar Állami Operaházban.',
+    ],
+    historicalAnalysis:
+      'Verdi operaművészete Magyarországon több volt itáliai importnál: a 19. századi magyar nemzeti opera megteremtője, Erkel Ferenc az olasz drámai dallamosságot és a magyar verbunkost ötvözte, a budapesti Operaház pedig 1884-es megnyitása óta a közép-európai Verdi-játszás egyik bástyája maradt. Nádasdy Kálmán és Oláh Gusztáv klasszikus színházi műhelyétől egészen Sümegi Eszter 21. századi, lélektanilag izzó Aida-alakításáig az opera máig a magyar közönség egyik legjobban szeretett csúcsdarabja.',
+    laymanSummary:
+      'Az Aida Budapesten már 1875 óta hatalmas kedvenc, és a Szalonban María José Siri (Riccardo Muti vezényletével) és Sonya Yoncheva felvételei mellett Sümegi Eszter Kossuth-díjas magyar szoprán elsöprő budapesti koncertfelvételét is összevetheted!',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Oláh Gusztáv',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'brahms-hungarian-dances': {
+    workId: 'brahms-hungarian-dances',
+    headline:
+      'Reményi Ede 1853-as turnéja, Kéler Béla Bártfai emlék csárdása, Joachim József és Doráti Antal',
+    triviaBullets: [
+      'A húszéves Johannes Brahms 1853 tavaszán a magyar hegedűvirtuóz, az 1848-as szabadságharc egykori menekültje, Reményi Ede zongorakísérőjeként indult észak-németországi koncertturnéra: itt szeretett bele egy életre a magyar verbunkos és csárdás lüktetésébe, amelyből később a 21 Magyar tánc született.',
+      'A sorozat leghíresebb darabja, az 5. magyar tánc valójában nem ismeretlen népdalra épül, hanem a bártfai születésű magyar zeneszerző, Kéler Béla 1858-as „Bártfai emlék” című csárdásának dallamát dolgozza fel (Brahms őszintén népi eredetűnek hitte, ezért írta a címlapra: „feldolgozta”, nem pedig „komponálta”).',
+      'Reményi Ede mutatta be Brahmsot a magyar születésű hegedűóriásnak, Joachim Józsefnek is (aki Brahms legfontosabb barátja és hegedűtanácsadója lett), a 20. században pedig Doráti Antal legendás London Symphony Orchestra-lemezfelvétele adta vissza a zenekari Magyar táncoknak az autentikus magyar tempóváltásokat és rubato tüzét.',
+    ],
+    historicalAnalysis:
+      'Brahms Magyar táncai (WoO 1) a 19. századi német-magyar zenetörténeti találkozás legnépszerűbb emlékei. A gyűjtemény a korabeli magyar városi cigányzenekarok és műzenei csárdásszerzők (Kéler Béla, Rizner Ferenc, Windt Mór) repertoárját, a lassú-friss kontrasztot és a verbunkos bokázó ritmikát emelte be a nemzetközi hangversenytermekbe, évtizedekkel Bartók és Kodály parasztzenei gyűjtései előtt. Brahms tudatos becsületességgel jelölte meg kiadásain, hogy feldolgozóként dolgozott, és a művek világsikere egész Európában a magyar zene névjegyévé vált.',
+    laymanSummary:
+      'Brahms 20 évesen a magyar hegedűs, Reményi Ede zongorakísérőjeként turnézott, és ott zúgott bele a magyar csárdásba! A leghíresebb 5. magyar tánc dallamát pedig egy magyar szerző, Kéler Béla írta meg eredetileg „Bártfai emlék” címmel. A Szalonban Brahms eredeti 1869-es négykezes zongoraváltozatát (A és B felvétel) és Doráti Antal tüzes magyar nagyzenekari vezényletét (C felvétel) is meghallgathatod.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Reményi Ede',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12878.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Joachim József',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Doráti Antal',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'beethoven-sym5': {
+    workId: 'beethoven-sym5',
+    headline:
+      'Őszinte történelmi tisztázás (BBC Morse-V vs. 1956 Egmont) és a magyar Beethoven-karmesteriskola',
+    triviaBullets: [
+      'Fontos történelmi tisztázás: Beethoven V. szimfóniájának nyitó motívuma (ti-ti-ti-tá, vagyis „... -”) a II. világháborúban a BBC európai adásainak híres Morse-„V” (Victory, Győzelem) szabadságjele lett; az 1956-os magyar forradalom igazi, rádióból szóló szabadsághimnusza azonban NEM az V. szimfónia, hanem Beethoven Egmont-nyitánya volt!',
+      'Ugyanakkor az V. szimfónia mélyen kapcsolódik a 20. századi magyar zenetörténethez: az 1956-os forradalom után menekült magyar muzsikusokból alakult Philharmonia Hungarica (Doráti Antal tiszteletbeli elnökségével) és a magyar Beethoven-karmesteriskola (Ferencsik János, Solti György, Doráti Antal, Fischer Iván) világhírűvé tette a magyar Beethoven-tolmácsolást.',
+      'Beethoven magyarországi baráti köre (a martonvásári Brunszvik család, különösen Brunszvik Teréz és Jozefin, valamint Budán tartott hangversenyei) már a zeneszerző életében szoros személyes hidat vert Bécs és Magyarország között.',
+    ],
+    historicalAnalysis:
+      'A zenei emlékezetben gyakran összemosódik a két Beethoven-jelkép, ezért a Zenei Szalon tudatosan különválasztja őket: a c-moll szimfónia kopogó főmotívuma az 1941-től sugárzott BBC „V for Victory” adásokkal vált a II. világháborús ellenállás jelképévé, míg 1956 október-novemberében a magyar rádióhallgatók fülében az Egmont-nyitány égett be a forradalom himnuszaként. Az V. szimfónia hazai előadástörténetét mégis óriási magyar névsor fémjelzi: Ferencsik János nemes arányú Zeneakadémia-koncertjeitől Solti György drámai Chicago-felvételein és Doráti Antal munkásságán át Fischer Iván áttetsző, retorikus amszterdami Concertgebouw-interpretációjáig.',
+    laymanSummary:
+      'Egy fontos és izgalmas történelmi pontosság: az V. szimfónia híres „ti-ti-ti-tá” nyitása a II. világháborús BBC-rádió Morse-„V” (Győzelem) jele volt, míg 1956 igazi magyar forradalmi himnusza az Egmont-nyitány! A magyar karmesterek (Ferencsik, Solti, Doráti és a Szalonban hallható Fischer Iván) viszont a világ élvonalába emelték az V. szimfónia előadását.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Doráti Antal',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Brunszvik Teréz',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'beethoven-egmont': {
+    workId: 'beethoven-egmont',
+    headline:
+      'Az 1956-os magyar forradalom hiteles szabadsághimnusza: a parlamenti rádióstúdió és Ferencsik János emlékkoncertje',
+    triviaBullets: [
+      '1956 őszén, a magyar forradalom és szabadságharc napjaiban a Magyar Rádió parlamenti ideiglenes stúdiójának (a Szabad Kossuth Rádió) adásaiban újra és újra felhangzott Beethoven f-moll Egmont-nyitánya: a sötét elnyomásból az F-dúr „Győzelmi szimfóniába” kirobbanó 9 perces zene a magyar szabadságvágy kitörölhetetlen jelképévé vált.',
+      'A forradalom leverése után, 1956. december 31-én Ferencsik János az Állami Hangversenyzenekar élén a budapesti Zeneakadémián tartott megrendítő év végi emlékkoncerten szólaltatta meg az Egmont-nyitányt, néma méltósággal tisztelegve a forradalom áldozatai előtt.',
+      'A mű azóta minden október 23-án szerves része a magyar nemzeti emlékezetnek, és mély szellemi rokonságban áll a berlini fal 1989-es leomlását kísérő lipcsei Gewandhaus-hagyománnyal (Kurt Masur) is.',
+    ],
+    historicalAnalysis:
+      'Goethe Egmont-drámájának 1810-es Beethoven-nyitánya a zsarnoksággal szembeszálló, halálában is erkölcsi győzelmet arató hős zenei portréja. Magyarországon ez a drámai ív 1956. október-novemberében történelmi valósággá vált: a Bródy Sándor utcai rádióostrom után az Országházban berendezett ideiglenes stúdió szünetjeleként és zenei kiáltványaként az Egmont-nyitány kísérte a sorsdöntő napokat, majd Ferencsik János 1956 szilveszterén a Zeneakadémián adta meg a mű örök magyar emlékhangját.',
+    laymanSummary:
+      'Ha a nagyszüleid vagy szüleid 1956 zenéjéről mesélnek, szinte biztosan az Egmont-nyitányra emlékeznek! 1956 őszén a parlamenti rádióstúdióból újra és újra ez a mű szólt, december 31-én pedig Ferencsik János a Zeneakadémián ezzel a nyitánnyal hajtott fejet a forradalom áldozatai előtt.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Brunszvik Teréz',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'mozart-eine-kleine': {
+    workId: 'mozart-eine-kleine',
+    headline:
+      'A magyar kamarazenei iskola, Dohnányi Ernő és Szabolcsi Bence Mozart-öröksége',
+    triviaBullets: [
+      'A Kis éji zene (K. 525) a 19. század végétől a magyar kamarazenei és vonószenekari képzés egyik alapköve: a budapesti Zeneakadémián Joachim József közép-európai vonósnégyes-eszménye, majd Dohnányi Ernő és Weiner Leó kamarazenei osztálya formálta a kristálytiszta, beszédszerű magyar Mozart-stílust.',
+      'Szabolcsi Bence klasszikus magyar zenetörténeti írásai generációknak mutatták meg, hogy a K. 525 látszólag könnyed nyári szerenádja mögött a Don Giovanni évének tökéletes formai tömörsége és arányérzéke rejlik.',
+      'A Liszt Ferenc Kamarazenekar, a Budapesti Fesztiválzenekar kamaracsoportjai és a hazai vonósnégyesek (a Léner és a Tátrai Vonósnégyestől a Takács és a Keller Kvartettig) világszerte elismerték és továbbadták a budapesti Mozart-iskola eleganciáját.',
+    ],
+    historicalAnalysis:
+      'Bár Mozart 1787-es G-dúr szerenádja a világ egyik leggyakrabban játszott darabja, a magyar kamarazenei iskola különleges gonddal óvta meg a „háttérzenei” elcsépeléstől. Dohnányi Ernő zeneakadémiai munkássága, a budapesti vonósnégyes-dinasztiák artikulációs fegyelme és Szabolcsi Bence stíluskritikai szemlélete egyaránt azt hangsúlyozta, hogy az Eine kleine Nachtmusik valódi kamarazene: öt szólóvonós párbeszéde, ahol minden hangnak színházi élénksége van.',
+    laymanSummary:
+      'A Kis éji zenét mindenki ismeri az első hangtól, de a magyar zeneakadémiai iskola (Dohnányi Ernőtől a híres magyar vonósnégyesekig) pontosan arra tanította meg a világot, hogy ne „szalon-háttérzeneként”, hanem szellemes, pergő kamarazenei párbeszédként játsszák!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Joachim József',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'mozart-zauberflote-overture': {
+    workId: 'mozart-zauberflote-overture',
+    headline:
+      'A varázsfuvola magyarországi bemutatói, a budapesti Operaház és Ferencsik János Mozart-öröksége',
+    triviaBullets: [
+      'A varázsfuvola villámgyorsan meghódította a magyarországi színpadokat: már az 1791-es bécsi ősbemutatót követő években bemutatták Pozsonyban, Budán és Pesten, a pesti magyar nyelvű színjátszás hőskorában pedig az egyik legelső nagy sikerű nemzeti nyelvű operaelőadás lett.',
+      'A Magyar Állami Operaház történetében Nádasdy Kálmán rendezései és Ferencsik János világos szerkezetű, nemes tempójú Mozart-vezénylete teremtette meg a 20. századi magyar Varázsfuvola-stílust.',
+      'A nyitány híres hármas szabadkőműves akkordjai és játékos fúga-szonátaformája a budapesti koncerttermek egyik leggyakoribb nyitószáma, és a Zeneakadémián a klasszikus ellenpont-tanítás mintadarabja.',
+    ],
+    historicalAnalysis:
+      'Mozart utolsó német daljátéka, A varázsfuvola a 18. század végétől közvetlenül kapcsolódott a magyar felvilágosodás és a születő magyar nyelvű színházkultúra eszményeihez. A budapesti Operaházban az 1884-es megnyitás óta folyamatosan műsoron lévő darab nyitánya generációk karmestereinek (Gustav Mahlertől Ferencsik Jánoson át Fischer Ivánig) volt a klasszikus arányérzék és a fúgatechnika legfőbb próbaköve.',
+    laymanSummary:
+      'A varázsfuvola már néhány évvel a bécsi ősbemutató után megérkezett Budára és Pestre, és az egyik legelső magyar nyelven is imádott opera lett! A nyitány ünnepélyes hármas akkordjai és vidám fúgája azóta is a budapesti Operaház és a Zeneakadémia egyik alapköve.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'mozart-zauberflote-queen': {
+    workId: 'mozart-zauberflote-queen',
+    headline:
+      'Miklósa Erika világhírű Éj királynője a Metben és Budapesten, valamint A varázsfuvola magyar fordításai',
+    triviaBullets: [
+      'A magyar operaművészet egyik legnagyobb 21. századi világsikere Miklósa Erika Kossuth-díjas koloratúrszoprán Éj királynője-alakítása: több mint ötszázszor énekelte a világ vezető színpadain, köztük a New York-i Metropolitan Operában (Julie Taymor rendezésében), a bécsi Staatsoperben, a londoni Covent Gardenben és a budapesti Magyar Állami Operaházban.',
+      'A bosszúária („Der Hölle Rache”, magyarul Harsányi Zsolt klasszikus fordításában „A bosszú lángja ég a szívemben”) generációk magyar koloratúrszopránjainak (Sándor Judittól Kalmár Magdán át Rost Andreáig és Miklósa Erikáig) volt a legrettegettebb és legünnepeltebb vizsgadarabja a Magyar Állami Operaházban.',
+      'Nádasdy Kálmán és Oláh Gusztáv legendás budapesti Varázsfuvola-produkciói a csillagos égbolt és a sötétség-világosság kontrasztját magyar színpadi hagyománnyá formálták.',
+    ],
+    historicalAnalysis:
+      'Az Éj királynője második áriája a d-moll drámai színház és a háromvonalas F6 csúcshangok miatt a világirodalom legnehezebb koloratúrfeladatai közé tartozik. A magyar énekiskola kiemelkedő szerepet játszott a szerep modern nemzetközi értelmezésében: Miklósa Erika Marc Minkowskival és Claudio Abbadóval is lemezre és színpadra vitte a szerepet, bizonyítva, hogy a staccato tűzijáték nem pusztán akrobatika, hanem izzó zenedrámai szenvedély.',
+    laymanSummary:
+      'A világ egyik leghíresebb Éj királynője magyar! Miklósa Erika több mint ötszázszor énekelte ezt a félelmetesen magas bosszúáriát a New York-i Metropolitan Operától Budapestig, és a Szalonban közvetlenül összehasonlíthatod az ő kristálytiszta alakítását Diana Damrau londoni felvételével!',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Oláh Gusztáv',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'handel-water-music': {
+    workId: 'handel-water-music',
+    headline:
+      '18. századi főúri kastélyzenekarok, Szabolcsi Bence barokk-képzete és a magyar régizenei Vízizene-hagyomány',
+    triviaBullets: [
+      'A 18. századi magyarországi főúri udvarok (különösen az Esterházy-hercegek kismartoni és eszterházai zenekara) szabadtéri ünnepségein és vízi-kerti mulatságain ugyanaz az európai barokk szvit- és fúvóskultúra élt, amelynek csúcsát Händel 1717-es londoni Vízizenéje jelenti.',
+      'A magyar zenetudományban Szabolcsi Bence mutatta be szemléletesen Händel monumentális, szabadtéri akusztikára tervezett zenekari művészetét, amely egyszerre szólította meg az udvart és a széles polgári közönséget.',
+      'Magyarországon a Liszt Ferenc Kamarazenekar, a szombathelyi Capella Savaria és a budapesti Orfeo Zenekar tette a Vízizenét a nyári kastélykoncertek (Fertőd, Gödöllő, Budai Vár) és a korhű barokk fúvósjáték ünnepi kedvencévé.',
+    ],
+    historicalAnalysis:
+      'Händel három zenekari szvitből álló Vízizenéje (HWV 348 - 350) a 18. századi ünnepi szabadtéri zenélés mintaképe. Bár közvetlen magyarországi bemutatója későbbi, a kürtökre, trombitákra és oboákra épülő barokk szvitművészet közvetlen rokonai ott szóltak a kismartoni és eszterházai Esterházy-udvarban is, a 20. század végén pedig a magyar historikus régizenei mozgalom (natúrkürtök, barokk trombiták és oboák) tette itthon is újra ragyogóvá a D-dúr Alla Hornpipe és társai eredeti hangszínét.',
+    laymanSummary:
+      'Händel 1717-ben szabadtéri folyami partira írta a Vízizenét, és pontosan ez a díszes, kürtös-trombitás ünnepi hangulat élt a korabeli magyar főúri kastélyok (például Eszterháza) kerti ünnepein is! Ma a magyar barokk együttesek nyári kastélykoncertjeinek egyik legnagyobb közönségkedvence.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'strauss-till-eulenspiegel': {
+    workId: 'strauss-till-eulenspiegel',
+    headline:
+      'Richard Strauss budapesti sikerei, a századfordulós pesti szimfonikus élet, Dohnányi Ernő és Solti György',
+    triviaBullets: [
+      'A századfordulós Budapest (amelynek operaházi és koncertéletét Gustav Mahler, majd Dohnányi Ernő és a Budapesti Filharmóniai Társaság Zenekara formálta) rendkívüli lelkesedéssel fogadta Richard Strauss új szimfonikus költeményeit; maga Strauss is többször vendégszerepelt és vezényelt Budapesten.',
+      'A fiatal Bartók Bélát az 1902-es budapesti Zarathustra- és Strauss-élmények rántották ki alkotói válságából, és a Till Eulenspiegel sziporkázó hangszerelési humora, éles kürt- és D-klarinét- (ma gyakran Esz-klarinéton játszva) karakterei a magyar zenekari humorra (Kodály Háry Jánosára is!) élénk hatást gyakoroltak.',
+      'A 20. században Solti György és a magyar származású nemzetközi karmesterek (Reiner Frigyes, Széll György, Doráti Antal) világszerte etalonnak számító Till Eulenspiegel-felvételekkel írták be magukat a Strauss-diszkográfiába.',
+    ],
+    historicalAnalysis:
+      'A Till Eulenspiegel vidám csínyjei (op. 28, 1895) a bécsi-budapesti századfordulós zenekultúra közös élő öröksége: a Budapesti Filharmóniai Társaság Zenekara és a Zeneakadémia fúvósiskolája már a korai 1900-as évektől a legmagasabb szintű zenekari próbajáték-darabként kezelte a nyitó szólókürt-témát és a D-klarinét (ma gyakran Esz-klarinéton játszva) kárörvendő csínyjeit. Solti György, Széll György és Reiner Frigyes nemzetközi Strauss-felvételei pedig a magyar karmesteriskola precizitását és színházi szellemét bizonyították világszerte.',
+    laymanSummary:
+      'Richard Strauss szimfonikus költeményei hatalmas port kavartak a századfordulós Budapesten: még a fiatal Bartók Bélát is felrázták, a nyitó kürtszóló pedig azóta is a világ egyik legrettegettebb zenekari próbajáték-feladata! Ráadásul a magyar karmesterek (Solti, Széll, Reiner) készítették a mű legnagyobb hatású világhírű felvételeit.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Mahler, Gustav',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/82.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'corelli-op6-4': {
+    workId: 'corelli-op6-4',
+    headline:
+      'Corelli barokk vonóseszménye az Esterházy-udvartól a magyar kamarazenekarokig és Szabolcsi Bence írásaiig',
+    triviaBullets: [
+      'Arcangelo Corelli 1714-ben megjelent op. 6-os concerti grossi sorozata (benne a ragyogó, nyitó Adagio - Allegro tételpárral indító D-dúr Nr. 4 concerto) az egész 18. századi Közép-Európa, így a magyarországi főúri zenekarok (köztük az Esterházy-udvar) és székesegyházi kottatárak alapkészletéhez tartozott.',
+      'Szabolcsi Bence zenetörténeti munkái kiemelt helyet adtak Corellinek mint a modern vonószenekari hangzás és a klasszikus tonalitás „római törvényhozójának”, akinek arányérzéke közvetlenül készítette elő Haydnt és Mozartot.',
+      'Magyarországon a Liszt Ferenc Kamarazenekar, a Capella Savaria és a Zeneakadémia régizenei műhelye generációk vonósaival szerettette meg Corelli D-dúr concerto grossójának tiszta concertino-ripieno párbeszédét.',
+    ],
+    historicalAnalysis:
+      'Corelli op. 6 Nr. 4-es D-dúr concerto grossója (a gyűjtemény egyik legfényesebb, trombitaszerű vonósfanfárokkal teli templomi koncertje) megmutatja, hogyan vált az olasz barokk vonóstechnika a 18. századi magyarországi kastélyok és templomok közös zenei anyanyelvévé. A két szólóhegedűből és csellóból álló concertino és a teljes zenekar (ripieno) kiegyensúlyozott párbeszéde máig a magyar vonósképzés és a hazai korhű régizenei együttesek egyik alapiskolája.',
+    laymanSummary:
+      'Corelli 1714-es op. 6-os concertói a barokk kor „tankönyvei” és legnagyobb slágerei voltak, amelyek a magyar főúri kastélyok (így az Esterházy-udvar) kottatáraiba is eljutottak! Ez a ragyogó D-dúr darab ma is a magyar kamarazenekarok és régizenei műhelyek egyik legderűsebb alapdarabja.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Esterházy Miklós József, herceg',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

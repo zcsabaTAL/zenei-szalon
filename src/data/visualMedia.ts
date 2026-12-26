@@ -1094,6 +1094,226 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 38%',
     },
   },
+  'verdi-aida': {
+    coverPath: './covers/verdi-aida.jpg',
+    coverAlt:
+      'A luxori ókori egyiptomi templom monumentális oszlopcsarnoka és obeliszkje, Giuseppe Verdi Aida című operájának történelmi környezete',
+    coverCaption:
+      'A luxori ókori egyiptomi templom (Théba): Verdi 1871-es Aida című operájának monumentális színhelye és ihletforrása',
+    coverCredit: 'CC BY-SA 4.0 · Holger Uwe Schmitt · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:1550_bis_1070_v._Chr._ca._wurde_der_Tempel_von_Luxor_erbaut._01.jpg',
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/khedivial-opera-cairo.jpg',
+      alt: 'A kairói Khedivial Operaház korabeli épülete, Giuseppe Verdi Aida című operája 1871-es ősbemutatójának helyszíne',
+      title: 'Kairói Khedivial Operaház (1871)',
+      caption:
+        'A kairói Khedivial Operaház, amely az 1869-es Szuezi-csatorna-ünnepségekre épült (és 1869-ben Verdi Rigolettójával nyílt meg), majd két évvel később, 1871. december 24-én itt tartották az Aida ősbemutatóját',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:ModernEgypt,_Khedivial_Opera_House,_BAP_25178.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'brahms-hungarian-dances': {
+    coverPath: './covers/brahms-hungarian-dances.jpg',
+    coverAlt:
+      'Strelisky Lipót 19. századi Csárdás című képe, a magyar verbunkos és csárdás hagyomány megidézése Johannes Brahms Magyar táncaihoz',
+    coverCaption:
+      'Strelisky Lipót: Csárdás. A 19. századi magyar népi-városi tánczene és a verbunkos-csárdás világ, amely Brahmsot 1853-tól elbűvölte',
+    coverCredit: 'Közkincs (Public Domain) · Strelisky Lipót · Wikimedia Commons',
+    coverSourceUrl: 'https://commons.wikimedia.org/wiki/File:Cs%C3%A1rd%C3%A1s.tif',
+    coverObjectPosition: 'center 32%',
+    galleryItem: {
+      path: './media/keler-bela-portrait.jpg',
+      alt: 'Kéler Béla (1820 - 1882) magyar zeneszerző és karmester 19. századi portréja',
+      title: 'Kéler Béla (1820 - 1882)',
+      caption:
+        'Kéler Béla magyar zeneszerző, akinek Bártfai emlék című csárdása adta a közvetlen dallami alapot Brahms világhírű 5. magyar táncához',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:K%C3%A9ler_B%C3%A9la_(1820%E2%80%931882).jpg',
+      objectPosition: 'center 26%',
+    },
+  },
+  'beethoven-sym5': {
+    coverPath: './covers/beethoven-sym5.jpg',
+    coverAlt:
+      'Ludwig van Beethoven V. (c-moll) szimfóniájának 1809-es lipcsei Breitkopf & Härtel első nyomtatott kiadású címlapja',
+    coverCaption:
+      'Beethoven V. szimfóniájának (op. 67) 1809-es Breitkopf & Härtel első kiadású címlapja, Lobkowitz hercegnek és Razumovszkij grófnak ajánlva',
+    coverCredit: 'CC BY-SA 3.0 · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Beethoven-Deckblatt.png',
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/theater-an-der-wien.jpg',
+      alt: 'A bécsi Theater an der Wien történelmi színházépülete a Linke Wienzeilén',
+      title: 'Theater an der Wien, Bécs',
+      caption:
+        'A bécsi Theater an der Wien, ahol 1808. december 22-én a legendás négyórás Beethoven-akadémián az V. és a VI. szimfónia egyszerre hangzott el',
+      credit: 'CC BY-SA 4.0 · Rosso Robot · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:2020-05-23_Theater_an_der_Wien_Linke_Wienzeile.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'beethoven-egmont': {
+    coverPath: './covers/beethoven-egmont.jpg',
+    coverAlt:
+      'Az 1956-os budapesti magyar forradalom lyukas nemzeti zászlaja, Beethoven Egmont-nyitányának magyar szabadságtörténeti szimbóluma',
+    coverCaption:
+      '1956-os lyukas magyar zászló Budapesten: Beethoven Egmont-nyitánya a forradalom rádióadásainak és emlékezetének hiteles zenei jelképe lett',
+    coverCredit:
+      'Attribution · American Hungarian Federation · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Hole_in_flag_-_Budapest_1956.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/egmont-parliament-budapest.jpg',
+      alt: 'A budapesti Országház látképe a Duna túlpartjáról, az 1956-os parlamenti rádióstúdió történelmi helyszíne',
+      title: 'A budapesti Országház',
+      caption:
+        'A budapesti Országház, ahol 1956 őszén az ideiglenes rádióstúdió adásaiban újra és újra felhangzott az Egmont-nyitány',
+      credit: 'CC BY 4.0 · Kilyann Le Hen · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'mozart-eine-kleine': {
+    coverPath: './covers/mozart-eine-kleine.jpg',
+    coverAlt:
+      'Wolfgang Amadeus Mozart Kis éji zene (K. 525) eredeti autográf kéziratának első kottalapja 1787-ből',
+    coverCaption:
+      'Mozart saját kezű 1787-es autográf kéziratlapja a G-dúr szerenád (Eine kleine Nachtmusik, K. 525) nyitó ütemeivel',
+    coverCredit: 'Közkincs (Public Domain) · W. A. Mozart · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_K.525_autograph.png',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/mozarthaus-vienna.jpg',
+      alt: 'A bécsi Mozarthaus (Domgasse 5.) történelmi lakóépületének homlokzata',
+      title: 'Mozarthaus Vienna (Domgasse 5.)',
+      caption:
+        'Mozart bécsi évei és kamaramuzsikájának világát őrző történelmi belvárosi lakóház a Szent István-székesegyház közelében',
+      credit: 'CC BY 2.5 · Georges Jansoone · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Wien.Mozarthouse02.jpg',
+      objectPosition: 'center 36%',
+    },
+  },
+  'mozart-zauberflote-overture': {
+    coverPath: './covers/mozart-zauberflote-overture.jpg',
+    coverAlt:
+      'Wolfgang Amadeus Mozart A varázsfuvola című operája 1791. szeptember 30-i bécsi ősbemutatójának eredeti színlapja',
+    coverCaption:
+      'A varázsfuvola 1791. szeptember 30-i ősbemutatójának eredeti bécsi színlapja a Theater auf der Wiedenből',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Mozart_magic_flute.jpg',
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/zauberflote-papageno.jpg',
+      alt: 'Emanuel Schikaneder Papageno jelmezében Ignaz Alberti 1791-es rézmetszetén, A varázsfuvola szövegírója és első főszereplője',
+      title: 'Emanuel Schikaneder mint Papageno (1791)',
+      caption:
+        'Ignaz Alberti 1791-es metszete Emanuel Schikanederről, A varázsfuvola librettistájáról, színházigazgatójáról és első Papagenójáról',
+      credit: 'Közkincs (Public Domain) · Ignaz Alberti · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Papageno.jpg',
+      objectPosition: 'center 26%',
+    },
+  },
+  'mozart-zauberflote-queen': {
+    coverPath: './covers/mozart-zauberflote-queen.jpg',
+    coverAlt:
+      'Karl Friedrich Schinkel 1815-ös csillagos égbolt díszletterve Mozart A varázsfuvola című operájához, az Éj királynője birodalma',
+    coverCaption:
+      'Karl Friedrich Schinkel legendás 1815-ös berlini csillagcsarnok-díszletterve az Éj királynője megjelenéséhez',
+    coverCredit:
+      'Közkincs (Public Domain) · Karl Friedrich Schinkel · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Karl_Friedrich_Schinkel_-_Stage_set_for_Mozart%27s_Magic_Flute_-_WGA21001.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/zauberflote-queen-stage.jpg',
+      alt: 'Az Éj királynője drámai modern színpadi megjelenése Mozart A varázsfuvola című operájának előadásán',
+      title: 'Az Éj királynője a modern operaszínpadon',
+      caption:
+        'A bosszúária („Der Hölle Rache”) drámai fény-árnyék és színpadi színházművészete modern operaprodukcióban',
+      credit: 'CC BY 2.0 · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:15031-Magic_Flute_Production-0394_(16425045306).jpg',
+      objectPosition: 'center 32%',
+    },
+  },
+  'handel-water-music': {
+    coverPath: './covers/handel-water-music.jpg',
+    coverAlt:
+      'Edouard Hamman festménye I. György brit királyról és Georg Friedrich Händelről a Temze királyi uszályán 1717-ben',
+    coverCaption:
+      'Edouard Hamman: I. György király és Händel a Temzén. Az 1717. július 17-i vízi ünnepély romantikus képzőművészeti megidézése',
+    coverCredit: 'Közkincs (Public Domain) · Edouard Hamman · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:GeorgIvonGro%C3%9FbritannienGeorgFriedrichHaendelHamman.jpg',
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/canaletto-thames-1747.jpg',
+      alt: 'Canaletto 1746 - 1747-es festménye a londoni Temzéről és a Westminster hídról ünnepi bárkákkal',
+      title: 'Canaletto: A londoni Temze ünnepi bárkákkal (1746 - 1747)',
+      caption:
+        'Canaletto korabeli londoni városképe: pont ilyen díszes folyami felvonulások és vízi zenekarok kísérték a 18. századi Temze ünnepeit',
+      credit: 'Közkincs (Public Domain) · Canaletto · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Canaletto,_Westminster_Bridge_from_the_North_on_Lord_Mayor%27s_Day,_1746-47,_detail.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
+  'strauss-till-eulenspiegel': {
+    coverPath: './covers/strauss-till-eulenspiegel.jpg',
+    coverAlt:
+      'Till Eulenspiegel 1515-ös strasbourgi népkönyvének eredeti reneszánsz fametszete bagollyal és tükörrel',
+    coverCaption:
+      'Till Eulenspiegel 1515-ös strasbourgi népkönyvének fametszete: a bagoly (Eule) és a tükör (Spiegel) adja a csínytevő csavargó nevét',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Dyl_Ulenspiegel.jpg',
+    coverObjectPosition: 'center 34%',
+    galleryItem: {
+      path: './media/strauss-till-1895-receipt.jpg',
+      alt: 'Richard Strauss saját kezű 1895. október 17-i kiadói átvételi elismervénye a Till Eulenspiegel partitúrájáról',
+      title: 'Richard Strauss 1895-ös kiadói nyugtája (Till Eulenspiegel)',
+      caption:
+        'Richard Strauss kézírásos 1895. október 17-i kiadói dokumentuma, amely közvetlenül a novemberi kölni ősbemutató előtt született',
+      credit: 'Közkincs (Public Domain) · Richard Strauss · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Richard_Strauss_Verlagsschein_Till_Eulenspiegel_1895-10-17.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'corelli-op6-4': {
+    coverPath: './covers/corelli-op6-4.jpg',
+    coverAlt:
+      'Arcangelo Corelli 1714-es amszterdami Opera Sesta (op. 6) concerti grossi első kiadásának eredeti címlapja (Estienne Roger)',
+    coverCaption:
+      'Arcangelo Corelli op. 6-os concerti grossi gyűjteményének 1714-es amszterdami első kiadása (Estienne Roger nyomdája)',
+    coverCredit: 'Közkincs (Public Domain) · Estienne Roger · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Arcangelo_Corelli_-_Opera_Sesta.jpg',
+    coverObjectPosition: 'center 36%',
+    galleryItem: {
+      path: './media/corelli-op6-frontispiece.jpg',
+      alt: 'Arcangelo Corelli op. 6 Concerti Grossi rézmetszetű díszcímlapja allegorikus alakokkal és hangszerekkel',
+      title: 'Corelli op. 6 rézmetszetű frontiszpísz',
+      caption:
+        'Az 1714-es posztumusz op. 6 kiadás barokk rézmetszete, amely egész Európa vonószenekari szabványává emelte Corelli concerto grosso műfaját',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Arcangelo_Corelli_-_concerti_grossi.jpg',
+      objectPosition: 'center 36%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

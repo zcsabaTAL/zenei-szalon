@@ -127,20 +127,20 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'Wikipédia-szócikkek és az IMSLP közkincs partitúrák',
     );
 
-    // Wave 35-36: 24-card incremental initial render out of 411 total sources
+    // Wave 35-39: 24-card incremental initial render out of 468 total sources
     expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '411 / 411 forrás',
+      '468 / 468 forrás',
     );
     await user.click(screen.getByTestId('library-show-all-btn'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(411);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(468);
 
-    // Shelf: Szakfolyóirat-cikkek (66) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / Pressto / DOI / EBSCO / WorldCat links
+    // Shelf: Szakfolyóirat-cikkek (75) with verified OA / DOAJ / MTO / ZGMTH / Studia Musicologica / MTA REAL / Pressto / DOI / EBSCO / WorldCat links
     await user.click(screen.getByTestId('library-shelf-filter-journals'));
     expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     await user.click(screen.getByTestId('library-show-all-btn'));
     const journalCards = screen.getAllByTestId('library-card');
-    expect(journalCards).toHaveLength(66);
+    expect(journalCards).toHaveLength(75);
 
     const peachCard = journalCards.find(
       (c) => c.getAttribute('data-library-id') === 'peach-2015',
@@ -266,11 +266,11 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://openmusictheory.github.io/sonataFramingModules.html',
     );
 
-    // Shelf: Wikipédia EN/HU (198)
+    // Shelf: Wikipédia EN/HU (226)
     await user.click(screen.getByTestId('library-shelf-filter-wikipedia'));
     await user.click(screen.getByTestId('library-show-all-btn'));
     const wikiCards = screen.getAllByTestId('library-card');
-    expect(wikiCards).toHaveLength(198);
+    expect(wikiCards).toHaveLength(226);
 
     const reinerWikiCard = wikiCards.find(
       (c) => c.getAttribute('data-library-id') === 'wiki-performer-fritz-reiner',
@@ -305,11 +305,11 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
       'https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta',
     );
 
-    // Shelf: MEK OSZK (50 curated Hungarian verified sources)
+    // Shelf: MEK OSZK (60 curated Hungarian verified sources)
     await user.click(screen.getByTestId('library-shelf-filter-mek'));
     await user.click(screen.getByTestId('library-show-all-btn'));
     const mekCards = screen.getAllByTestId('library-card');
-    expect(mekCards).toHaveLength(50);
+    expect(mekCards).toHaveLength(60);
     const nadasdyMekCard = mekCards.find(
       (c) => c.getAttribute('data-library-id') === 'mek-nadasdy-olah-puccini',
     )!;
@@ -377,11 +377,11 @@ describe('Wave 6: Globális kereső (GlobalSearchBar) és 4. Könyvtár (Library
     await user.click(collapseBtn);
     expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
 
-    // Shelf: IMSLP Partitúrák (39; EU copyright guard: ZERO IMSLP for Hans Zimmer and Carl Orff!)
+    // Shelf: IMSLP Partitúrák (49; EU copyright guard: ZERO IMSLP for Hans Zimmer and Carl Orff!)
     await user.click(screen.getByTestId('library-shelf-filter-scores'));
     await user.click(screen.getByTestId('library-show-all-btn'));
     const scoreCards = screen.getAllByTestId('library-card');
-    expect(scoreCards).toHaveLength(39);
+    expect(scoreCards).toHaveLength(49);
     expect(
       scoreCards.find(
         (c) => c.getAttribute('data-library-id') === 'imslp-zimmer-interstellar',

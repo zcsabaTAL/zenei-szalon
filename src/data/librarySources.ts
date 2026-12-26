@@ -121,6 +121,16 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   // Wave 36: 2 live-verified Music Theory Online Open Access articles (Stravinsky/Bartok -> Prog Rock & Metal)
   'mccandless-2013',
   'lucas-2018',
+  // Wave 39: 9 live-verified Open Access scholarly articles (10 canonical works)
+  'blaszkiewicz-2022',
+  'rothstein-2008',
+  'platt-2012',
+  'kolkowski-2015',
+  'comen-2018',
+  'bakulina-2017',
+  'durand-2017',
+  'macneil-2010',
+  'grebneva-2018',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -901,6 +911,110 @@ export const CITATION_SOURCE_LINKS: Readonly<
       kind: 'archive',
     },
   ],
+  // Wave 39: 9 live-verified Open Access scholarly articles
+  'blaszkiewicz-2022': [
+    {
+      label: 'Teljes cikk (Cambridge Opera Journal OA)',
+      url: 'https://www.cambridge.org/core/journals/cambridge-opera-journal/article/verdi-auber-and-the-aidatype/D6BFD05EB942EA991598947B5DD497CF',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.1017/S0954586722000118',
+      kind: 'doi',
+    },
+  ],
+  'rothstein-2008': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.08.14.1/mto.08.14.1.rothstein.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.14.1.3',
+      kind: 'doi',
+    },
+  ],
+  'platt-2012': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.12.18.2/mto.12.18.2.platt.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.18.2.9',
+      kind: 'doi',
+    },
+  ],
+  'kolkowski-2015': [
+    {
+      label: 'Teljes cikk (Science Museum Group Journal OA)',
+      url: 'https://journal.sciencemuseum.ac.uk/article/acoustic-recording/',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.15180/150302',
+      kind: 'doi',
+    },
+  ],
+  'comen-2018': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.18.24.3/mto.18.24.3.comen.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.24.3.12',
+      kind: 'doi',
+    },
+  ],
+  'bakulina-2017': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://mtosmt.org/issues/mto.17.23.4/mto.17.23.4.bakulina.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.23.4.2',
+      kind: 'doi',
+    },
+  ],
+  'durand-2017': [
+    {
+      label: 'Teljes cikk (OpenEdition / Cahiers d\'études germaniques OA)',
+      url: 'https://journals.openedition.org/ceg/431',
+      kind: 'archive',
+    },
+  ],
+  'macneil-2010': [
+    {
+      label: 'Teljes tanulmány (UBC cIRcle OA)',
+      url: 'https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0095178',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.14288/1.0095178',
+      kind: 'doi',
+    },
+  ],
+  'grebneva-2018': [
+    {
+      label: 'Teljes PDF (Intermusic Kharkiv OA)',
+      url: 'https://intermusic.kh.ua/vypusk49/Vip_49_8_Grebneva.pdf',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.34064/khnum1-49.08',
+      kind: 'doi',
+    },
+  ],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -999,7 +1113,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'beethoven',
-    relatedWorkIds: ['beethoven-sym7'],
+    relatedWorkIds: ['beethoven-sym7', 'beethoven-sym5', 'beethoven-egmont'],
     relatedConceptIds: [
       'node-sonata-form-architecture',
       'node-vienna-1812-apotheosis',
@@ -1055,7 +1169,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'brahms',
-    relatedWorkIds: ['brahms-sym4'],
+    relatedWorkIds: ['brahms-sym4', 'brahms-hungarian-dances'],
     relatedConceptIds: [
       'node-symphonic-passacaglia-variation',
       'node-war-of-romantics',
@@ -1497,7 +1611,13 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedPerformerId: 'andres-orozco-estrada',
-    relatedWorkIds: ['beethoven-sym7', 'brahms-sym4', 'mahler-sym5'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'brahms-sym4',
+      'mahler-sym5',
+      'beethoven-sym5',
+      'beethoven-egmont',
+    ],
     relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
   },
   {
@@ -1663,7 +1783,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'corelli',
-    relatedWorkIds: ['corelli-op6-8'],
+    relatedWorkIds: ['corelli-op6-8', 'corelli-op6-4'],
     relatedConceptIds: ['node-concerto-grosso-pastorale'],
   },
   {
@@ -2018,7 +2138,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedPerformerId: 'voices-of-music',
-    relatedWorkIds: ['vivaldi-four-seasons', 'corelli-op6-8'],
+    relatedWorkIds: ['vivaldi-four-seasons', 'corelli-op6-8', 'corelli-op6-4'],
     relatedConceptIds: ['node-concerto-grosso-pastorale', 'node-baroque-ritornello-program-music'],
   },
   {
@@ -2409,7 +2529,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedPerformerId: 'bychkov',
-    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedWorkIds: ['mussorgsky-pictures', 'strauss-till-eulenspiegel'],
     relatedConceptIds: ['node-orchestration-promenade-pictures'],
   },
   {
@@ -2503,7 +2623,12 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'mozart',
-    relatedWorkIds: ['mozart-ave-verum'],
+    relatedWorkIds: [
+      'mozart-ave-verum',
+      'mozart-eine-kleine',
+      'mozart-zauberflote-overture',
+      'mozart-zauberflote-queen',
+    ],
     relatedConceptIds: [
       'node-classical-motet-sotto-voce',
       'node-chromaticism-enharmony-tritone',
@@ -2927,7 +3052,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'handel',
-    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
+    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1', 'handel-water-music'],
     relatedConceptIds: [
       'node-baroque-oratorio-chorus-handel',
       'node-oratorio-parody-chorale',
@@ -3198,7 +3323,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedPerformerId: 'ivan-fischer',
-    relatedWorkIds: ['kodaly-galanta'],
+    relatedWorkIds: ['kodaly-galanta', 'beethoven-sym5'],
     relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
   },
   {
@@ -3932,7 +4057,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'richard-strauss',
-    relatedWorkIds: ['strauss-zarathustra'],
+    relatedWorkIds: ['strauss-zarathustra', 'strauss-till-eulenspiegel'],
     relatedConceptIds: ['node-tone-poem-bitonality-zarathustra'],
   },
   {
@@ -5621,6 +5746,660 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['orff-carmina-burana'],
     relatedConceptIds: ['node-orff-elemental-ostinato'],
   },
+  // Wave 39: +1 Composer (Verdi), +10 Canonical Works, +17 Performers
+  {
+    id: 'wiki-composer-verdi',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Giuseppe Verdi (1813 - 1901)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1813 - 1901',
+    summary:
+      'Az olasz romantikus opera legnagyobb mesterének pályája a Nabuccótól és a Rigolettótól az Aidáig, az Otellóig és a Falstaffig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Giuseppe_Verdi',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Giuseppe_Verdi',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'wiki-work-verdi-aida',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Giuseppe Verdi: Aida (1871)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1871',
+    summary:
+      'Az 1871-es kairói és 1872-es milánói Scala-ősbemutató, a négyfelvonásos egyiptomi dráma cselekménye és a „Ritorna vincitor!” jelenet dramaturgiája.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Aida_(opera)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Aida',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'wiki-work-brahms-hungarian-dances',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Johannes Brahms: 21 Magyar tánc, WoO 1 (1869)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1869',
+    summary:
+      'A 21 Magyar tánc keletkezése Reményi Ede hatására, a négykezes Simrock-kiadás, Kéler Béla Bártfai emlék csárdása és a zenekari hangszerelések története.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hungarian_Dances_(Brahms)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'brahms',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-rubato-agogics',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-work-beethoven-sym5',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Ludwig van Beethoven: V. (c-moll) szimfónia, op. 67 (1808)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1808',
+    summary:
+      'A c-moll -> C-dúr szimfónia 1808-as ősbemutatója, a négyhangos sorsmotívum ciklikus architektúrája és a II. világháborús BBC-hagyomány.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/5._szimf%C3%B3nia_(Beethoven)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym5'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-third-relations-pedal',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'wiki-work-beethoven-egmont',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Ludwig van Beethoven: Egmont-nyitány, op. 84 (1810)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1810',
+    summary:
+      'Goethe Egmont-tragédiájának 1810-es bécsi kísérőzenéje, az f-moll -> F-dúr szabadság-nyitány és az 1956-os magyar forradalmi hagyomány.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Egmont_(Beethoven)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-egmont'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-sonata-form-architecture',
+      'node-third-relations-pedal',
+    ],
+  },
+  {
+    id: 'wiki-work-mozart-eine-kleine',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'W. A. Mozart: Kis éji zene (Eine kleine Nachtmusik), K. 525 (1787)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1787',
+    summary:
+      'Az 1787-es G-dúr vonósszerenád négy tétele, az elveszett első menüett története és az 1827-es posztumusz kiadás háttere.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Kis_%C3%A9ji_zene',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Eine_kleine_Nachtmusik',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-eine-kleine'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-string-techniques',
+      'node-classical-surprise-variation',
+    ],
+  },
+  {
+    id: 'wiki-work-mozart-zauberflote-overture',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'W. A. Mozart: A varázsfuvola, K. 620 - Nyitány (1791)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1791',
+    summary:
+      'A varázsfuvola 1791-es bécsi ősbemutatója, a nyitány szabadkőműves hármas akkordjai és a fúga-szonátaforma felépítése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_var%C3%A1zsfuvola_(opera)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Magic_Flute',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-zauberflote-overture'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-sonata-form-architecture',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'wiki-work-mozart-zauberflote-queen',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'W. A. Mozart: Az Éj királynőjének áriája („Der Hölle Rache”), K. 620',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1791',
+    summary:
+      'A II. felvonás d-moll bosszúáriájának vokális követelményei (F6 csúcshangok), Josepha Hofer ősbemutatója és modern színpadi értelmezései.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Queen_of_the_Night_aria',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-zauberflote-queen'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'wiki-work-handel-water-music',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'G. F. Händel: Vízizene (Water Music), HWV 348 - 350 (1717)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1717',
+    summary:
+      'Az 1717. július 17-i temzei királyi vízi ünnepély, a három zenekari szvit hangszerelése és a D-dúr Alla Hornpipe története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/V%C3%ADzizene',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Water_Music',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-water-music'],
+    relatedConceptIds: [
+      'node-canon-quodlibet-french-overture',
+      'node-clarino-baroque-trumpet-telemann',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
+  {
+    id: 'wiki-work-strauss-till-eulenspiegel',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Richard Strauss: Till Eulenspiegel vidám csínyjei, op. 28 (1895)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1895',
+    summary:
+      'A szimfonikus költemény 1895-ös kölni ősbemutatója, szonátarondó-szerkezete, a szólókürt és a D-klarinét (ma gyakran Esz-klarinéton játszva) karaktermotívumai és Till csínyeinek programja.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Till_Eulenspiegel%27s_Merry_Pranks',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-till-eulenspiegel'],
+    relatedConceptIds: [
+      'node-thematic-transformation',
+      'node-tone-poem-bitonality-zarathustra',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'wiki-work-corelli-op6-4',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Arcangelo Corelli: 12 Concerto grosso, op. 6 (Nr. 4, D-dúr, 1714)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1714',
+    summary:
+      'Corelli 1714-es amszterdami op. 6-os sorozatának története, a templomi és kamarai concertók felépítése és a D-dúr Nr. 4 ünnepi karaktere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Twelve_concerti_grossi,_Op._6_(Corelli)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'corelli',
+    relatedWorkIds: ['corelli-op6-4'],
+    relatedConceptIds: [
+      'node-concerto-grosso-pastorale',
+      'node-string-techniques',
+      'node-baroque-ritornello-program-music',
+    ],
+  },
+  // +17 Performers (Wave 39)
+  {
+    id: 'wiki-performer-sumegi-eszter',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán énekművész',
+    title: 'Sümegi Eszter (szül. 1965)',
+    subtitle: 'Magyar enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1965',
+    summary:
+      'A Kossuth-díjas és Kiváló művész magyar szoprán pályafutása a Magyar Állami Operaházban és nemzetközi Verdi-, Puccini- és Wagner-szerepeiben.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/S%C3%BCmegi_Eszter',
+        kind: 'wikipedia-hu',
+      },
+    ],
+    relatedPerformerId: 'sumegi-eszter',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-maria-jose-siri',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán énekművész',
+    title: 'María José Siri (szül. 1976)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1976',
+    summary:
+      'Az uruguayi spinto-drámai szoprán nemzetközi pályafutása a milánói Teatro alla Scalában, a Veronai Arénában és Verdi Aida-előadásaiban.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Mar%C3%ADa_Jos%C3%A9_Siri',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'maria-jose-siri',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-sonya-yoncheva',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán énekművész',
+    title: 'Sonya Yoncheva (szül. 1981)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1981',
+    summary:
+      'A bolgár szoprán nemzetközi operapályája a Metropolitan Operától a milánói Scaláig, Verdi és Puccini vezető hősnőiben.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Sonya_Yoncheva',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'sonya-yoncheva',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-dorati-antal',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Doráti Antal (1906 - 1988)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1906 - 1988',
+    summary:
+      'Bartók és Kodály tanítványa, a London Symphony Orchestra, a Philharmonia Hungarica és a Mercury Living Presence felvételek világhírű magyar-amerikai karmestere.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Dor%C3%A1ti_Antal',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Antal_Dor%C3%A1ti',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'dorati-antal',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'wiki-performer-kurt-masur',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Kurt Masur (1927 - 2015)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1927 - 2015',
+    summary:
+      'A lipcsei Gewandhausorchester és a New York-i Filharmonikusok legendás karmestere, az 1989-es békés lipcsei rendszerváltás meghatározó erkölcsi alakja.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Kurt_Masur',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Kurt_Masur',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'kurt-masur',
+    relatedWorkIds: ['beethoven-egmont'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-colin-davis',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Sir Colin Davis (1927 - 2013)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1927 - 2013',
+    summary:
+      'A London Symphony Orchestra, a Covent Garden és a Bajor Rádió Szimfonikus Zenekara nagy hatású brit karmestere, kiváló Mozart- és Berlioz-tolmácsoló.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Colin_Davis_(karmester)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Colin_Davis',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'colin-davis',
+    relatedWorkIds: ['mozart-eine-kleine'],
+    relatedConceptIds: ['node-sonata-form-architecture'],
+  },
+  {
+    id: 'wiki-performer-miklosa-erika',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán énekművész',
+    title: 'Miklósa Erika (szül. 1970)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1970',
+    summary:
+      'A Kossuth- és Liszt Ferenc-díjas magyar koloratúrszoprán, az Éj királynője szerepének világhírű tolmácsolója a Metropolitan Operától Budapestig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Mikl%C3%B3sa_Erika',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Erika_Mikl%C3%B3sa',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'miklosa-erika',
+    relatedWorkIds: ['mozart-zauberflote-queen'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-diana-damrau',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Szoprán énekművész',
+    title: 'Diana Damrau (szül. 1971)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1971',
+    summary:
+      'A német koloratúrszoprán nemzetközi karrierje, legendás Covent Garden-i és Met-beli Éj királynője-alakításai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Diana_Damrau',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'diana-damrau',
+    relatedWorkIds: ['mozart-zauberflote-queen'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'wiki-performer-benjamin-zander',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Benjamin Zander (szül. 1939)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1939',
+    summary:
+      'A Boston Philharmonic Orchestra alapító karmestere és világhírű zenepedagógus, aki Beethoven-, Mahler- és Mozart-elemzéseivel vált ismertté.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Benjamin_Zander',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'benjamin-zander',
+    relatedWorkIds: ['mozart-zauberflote-overture'],
+    relatedConceptIds: ['node-sonata-form-architecture'],
+  },
+  {
+    id: 'wiki-performer-brahms-fourhands-duo',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Négykezes zongoraduó',
+    title: 'Négykezes zongoraduó (WoO 1) · Brahms Magyar táncai',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2015',
+    summary:
+      'Brahms 21 Magyar táncának eredeti 1869-es és 1880-as négykezes zongorakiadása és forrástörténete.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Hungarian Dances (Brahms)',
+        url: 'https://en.wikipedia.org/wiki/Hungarian_Dances_(Brahms)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'brahms-fourhands-duo',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'wiki-performer-piano-ensemble-yus',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Kamarazenei együttes',
+    title: 'Piano Ensemble Y us · Négykezes zongorajáték',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2015',
+    summary:
+      'A dél-koreai négykezes zongoraduó koncert-előadásához kapcsolódó négykezes (piano four hands) szalonzenei hagyomány.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Piano four hands',
+        url: 'https://en.wikipedia.org/wiki/Piano_four_hands',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'piano-ensemble-yus',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: ['node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-performer-akademie-fuer-alte-musik-berlin',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Barokk együttes',
+    title: 'Akademie für Alte Musik Berlin (Akamus)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1982',
+    summary:
+      'Az 1982-ben alapított berlini korabeli hangszeres barokk zenekar nemzetközi pályája, Grammy-díjas lemezei és Händel-interpretációi.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Akademie_f%C3%BCr_Alte_Musik_Berlin',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'akademie-fuer-alte-musik-berlin',
+    relatedWorkIds: ['handel-water-music'],
+    relatedConceptIds: ['node-baroque-ritornello-program-music'],
+  },
+  {
+    id: 'wiki-performer-gewandhaus-quartet',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Kamarazenei együttes',
+    title: 'Gewandhaus-Quartett (alapítva: 1808)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1808',
+    summary:
+      'A világ legrégebbi, 1808 óta megszakítás nélkül működő lipcsei vonósnégyesének több mint kétszáz éves kamarazenei hagyománya.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Gewandhaus_Quartet',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'gewandhaus-quartet',
+    relatedWorkIds: ['mozart-eine-kleine'],
+    relatedConceptIds: ['node-string-techniques'],
+  },
+  {
+    id: 'wiki-performer-tarmo-peltokoski',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Tarmo Peltokoski (szül. 2000)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 2000',
+    summary:
+      'A fiatal finn karmestergeneráció üstököse, a Deutsche Kammerphilharmonie Bremen és a Toulouse-i Nemzeti Zenekar ünnepelt dirigense.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Tarmo_Peltokoski',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'tarmo-peltokoski',
+    relatedWorkIds: ['mozart-zauberflote-overture'],
+    relatedConceptIds: ['node-sonata-form-architecture'],
+  },
+  {
+    id: 'wiki-performer-finnish-baroque-orchestra',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Barokk együttes',
+    title: 'Finnish Baroque Orchestra (FiBO) · Vízizene-hagyomány',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 1989',
+    summary:
+      'A helsinki korhű barokk zenekar és Händel 1717-es Vízizenéjének historikus előadói kontextusa.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Water Music',
+        url: 'https://en.wikipedia.org/wiki/Water_Music',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'finnish-baroque-orchestra',
+    relatedWorkIds: ['handel-water-music'],
+    relatedConceptIds: ['node-clarino-baroque-trumpet-telemann'],
+  },
+  {
+    id: 'wiki-performer-sebastian-weigle',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Sebastian Weigle (szül. 1961)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1961',
+    summary:
+      'A Frankfurti Opera egykori főzeneigazgatója és a Yomiuri Nippon Szimfonikus Zenekar karmestere, elismert Richard Strauss- és Wagner-specialista.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Sebastian_Weigle',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'sebastian-weigle',
+    relatedWorkIds: ['strauss-till-eulenspiegel'],
+    relatedConceptIds: ['node-timbral-blend-stratification'],
+  },
+  {
+    id: 'wiki-performer-bremer-barockorchester',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Barokk együttes',
+    title: 'Bremer Barockorchester · Historikus előadópraxis',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'alapítva: 2015',
+    summary:
+      'A brémai korhű barokk zenekar műhelye és a historikus előadóművészet (HIP) elvei Corelli op. 6-os concertóinak tolmácsolásában.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Historically informed performance',
+        url: 'https://en.wikipedia.org/wiki/Historically_informed_performance',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bremer-barockorchester',
+    relatedWorkIds: ['corelli-op6-4'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -6469,6 +7248,237 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-danse-macabre-dies-irae',
       'node-thematic-transformation',
+    ],
+  },
+  // Wave 39: +10 EU public-domain works (all 7 composers died <= 1949)
+  {
+    id: 'imslp-verdi-aida',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Giuseppe Verdi: Aida (teljes partitúra és „Ritorna vincitor!” zongorakivonat)',
+    subtitle: 'Petrucci Music Library (IMSLP / Ricordi 1872 közkincs kiadások)',
+    yearLabel: '1871',
+    summary:
+      'Az Aida teljes zenekari partitúrája és Ricordi zongorakivonata az I. felvonás „Ritorna vincitor!” és „Numi, pietà” jelenetének tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Aida_(Verdi,_Giuseppe)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'imslp-brahms-hungarian-dances',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Johannes Brahms: 21 Magyar tánc, WoO 1 (négykezes és zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Simrock közkincs kiadások)',
+    yearLabel: '1869',
+    summary:
+      'A 21 Magyar tánc eredeti négykezes zongorakottája, Brahms saját 1. tánc-partitúrája és az 5. magyar tánc zenekari kiadásai.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/21_Hungarian_Dances,_WoO_1_(Brahms,_Johannes)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'brahms',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: [
+      'node-verbunkos-cimbalom-kodaly',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'imslp-beethoven-sym5',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'L. van Beethoven: V. (c-moll) szimfónia, op. 67 (zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Breitkopf & Härtel összkiadás)',
+    yearLabel: '1808',
+    summary:
+      'Az V. szimfónia teljes zenekari partitúrája és első kiadásai a c-moll sorsmotívum, a Scherzo-átmenet és a C-dúr finálé követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Symphony_No.5,_Op.67_(Beethoven,_Ludwig_van)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym5'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-third-relations-pedal',
+    ],
+  },
+  {
+    id: 'imslp-beethoven-egmont',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'L. van Beethoven: Egmont-nyitány, op. 84 (zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Breitkopf & Härtel összkiadás)',
+    yearLabel: '1810',
+    summary:
+      'Az Egmont-kísérőzene és a nyitány teljes partitúrája az f-moll sarabande bevezetéstől az F-dúr Győzelmi szimfóniáig.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Egmont,_Op.84_(Beethoven,_Ludwig_van)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-egmont'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'imslp-mozart-eine-kleine',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'W. A. Mozart: Kis éji zene (Eine kleine Nachtmusik), K. 525 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Neue Mozart-Ausgabe és első kiadások)',
+    yearLabel: '1787',
+    summary:
+      'A G-dúr vonósszerenád (K. 525) négy tételének teljes partitúrája és szólamai kamarazenei és vonószenekari követéshez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Eine_kleine_Nachtmusik,_K.525_(Mozart,_Wolfgang_Amadeus)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-eine-kleine'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'imslp-mozart-zauberflote-overture',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'W. A. Mozart: A varázsfuvola, K. 620 - Nyitány (zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Neue Mozart-Ausgabe és Simrock)',
+    yearLabel: '1791',
+    summary:
+      'A varázsfuvola teljes operapartitúrája az Esz-dúr nyitány hármas akkordjainak és fúga-szonátaformájának elemzéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Die_Zauberfl%C3%B6te,_K.620_(Mozart,_Wolfgang_Amadeus)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-zauberflote-overture'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-fugue-architecture',
+    ],
+  },
+  {
+    id: 'imslp-mozart-zauberflote-queen',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'W. A. Mozart: A varázsfuvola, K. 620 - Éj királynője ária (Nr. 14 partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Neue Mozart-Ausgabe és zongorakivonat)',
+    yearLabel: '1791',
+    summary:
+      'A II. felvonás d-moll bosszúáriájának („Der Hölle Rache”) eredeti zenekari és énekszólam-kottája a magas F6 koloratúrák követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Die_Zauberfl%C3%B6te,_K.620_(Mozart,_Wolfgang_Amadeus)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-zauberflote-queen'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'imslp-handel-water-music',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'G. F. Händel: Vízizene (Water Music), HWV 348 - 350 (zenekari partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Chrysander és historikus kiadások)',
+    yearLabel: '1717',
+    summary:
+      'A három zenekari szvit (F-dúr, D-dúr Alla Hornpipe, G-dúr) teljes partitúrája kürt-, clarino-trombita- és fafúvós szólamokkal.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Water_Music,_HWV_348-350_(Handel,_George_Frideric)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-water-music'],
+    relatedConceptIds: [
+      'node-canon-quodlibet-french-overture',
+      'node-clarino-baroque-trumpet-telemann',
+    ],
+  },
+  {
+    id: 'imslp-strauss-till-eulenspiegel',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Richard Strauss: Till Eulenspiegel vidám csínyjei, op. 28 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Joseph Aibl 1895 első kiadás)',
+    yearLabel: '1895',
+    summary:
+      'Az 1895-ös szimfonikus költemény nagyzenekari partitúrája a híres F-dúr szólókürt-téma és a D-klarinét (ma gyakran Esz-klarinéton játszva) csínyeinek kottából követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Till_Eulenspiegels_lustige_Streiche,_Op.28_(Strauss,_Richard)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-till-eulenspiegel'],
+    relatedConceptIds: [
+      'node-thematic-transformation',
+      'node-tone-poem-bitonality-zarathustra',
+    ],
+  },
+  {
+    id: 'imslp-corelli-op6-4',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Arcangelo Corelli: D-dúr concerto grosso, op. 6 Nr. 4 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / 1714 Estienne Roger és Chrysander)',
+    yearLabel: '1714',
+    summary:
+      'Corelli op. 6-os sorozatának (benne a D-dúr Nr. 4 concerto grosso) eredeti amszterdami kiadása és modern vonóspartitúrája.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/12_Concerti_Grossi,_Op.6_(Corelli,_Arcangelo)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'corelli',
+    relatedWorkIds: ['corelli-op6-4'],
+    relatedConceptIds: [
+      'node-concerto-grosso-pastorale',
+      'node-string-techniques',
     ],
   },
 ];
@@ -7913,6 +8923,332 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       'node-orff-elemental-ostinato',
     ],
   },
+  // Wave 39: +10 MEK OSZK Hungarian connection items (50 -> 60)
+  {
+    id: 'mek-verdi-aida',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Verdi Aida budapesti hagyománya, Erkel Ferenc, Nádasdy Kálmán és Oláh Gusztáv',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar források az Aida 1875-ös pesti bemutatójáról, a Magyar Állami Operaház legendás produkcióiról és a hazai Verdi-hagyományról.',
+    laymanSummary:
+      'Az Aida Budapesten már 1875 óta a közönség kedvence: itt olvashatsz Erkel Ferenc, Nádasdy Kálmán, Oláh Gusztáv és az Operaház Verdi-örökségéről.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Erkel Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Oláh Gusztáv (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-aida'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'mek-brahms-hungarian-dances',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Brahms Magyar táncai: Reményi Ede, Joachim József és Doráti Antal',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Hiteles magyar lexikonforrások Brahms 1853-as magyar turnépartnereiről (Reményi Ede, Joachim József) és Doráti Antal világhírű tolmácsolásairól.',
+    laymanSummary:
+      'Itt megismerheted azt a két magyar hegedűvirtuózt (Reményi Edét és Joachim Józsefet), akik megszerettették Brahmsszal a magyar csárdást.',
+    externalLinks: [
+      {
+        label: 'Reményi Ede (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12878.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Joachim József (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Doráti Antal (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'brahms',
+    relatedWorkIds: ['brahms-hungarian-dances'],
+    relatedConceptIds: ['node-verbunkos-cimbalom-kodaly'],
+  },
+  {
+    id: 'mek-beethoven-sym5',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A magyar Beethoven-karmesteriskola: Ferencsik, Solti, Doráti és Brunszvik Teréz',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Források Beethoven magyar baráti köréről és a 20. századi magyar karmesteróriások (Ferencsik János, Solti György, Doráti Antal) Beethoven-hagyományáról.',
+    laymanSummary:
+      'Olvass tovább Beethoven magyar kapcsolatairól és azokról a magyar karmesterekről, akik a világ élvonalába emelték az V. szimfónia tolmácsolását!',
+    externalLinks: [
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Doráti Antal (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Brunszvik Teréz (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym5'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'mek-beethoven-egmont',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Az Egmont-nyitány 1956-os magyar emlékezete és Ferencsik János',
+    subtitle: 'Magyar Színházművészeti Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Történeti háttér az 1956-os magyar zeneéletről, Ferencsik János 1956. december 31-i zeneakadémiai emlékkoncertjéről és Beethoven magyar kötődéséről.',
+    laymanSummary:
+      'Tudd meg többet 1956 igazi zenei himnuszáról és Ferencsik János felejthetetlen szilveszteri zeneakadémiai emlékkoncertjéről.',
+    externalLinks: [
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Brunszvik Teréz (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-egmont'],
+    relatedConceptIds: ['node-sonata-slow-intro'],
+  },
+  {
+    id: 'mek-mozart-eine-kleine',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A magyar Mozart-kamaraiskola: Dohnányi Ernő, Szabolcsi Bence és Joachim József',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a budapesti Zeneakadémia kamarazenei Mozart-hagyományáról és Szabolcsi Bence klasszikus Mozart-stíluselemzéseiről.',
+    laymanSummary:
+      'Ismerd meg, hogyan tették a magyar kamarazenészek és zenetörténészek élő, szellemes párbeszéddé a Kis éji zenét.',
+    externalLinks: [
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Joachim József (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-eine-kleine'],
+    relatedConceptIds: ['node-string-techniques'],
+  },
+  {
+    id: 'mek-mozart-zauberflote-overture',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A varázsfuvola magyar operatörténete: Operaház, Nádasdy Kálmán és Ferencsik János',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források A varázsfuvola hazai színpadi hagyományáról, a budapesti Operaház rendezéseiről és Ferencsik János Mozart-örökségéről.',
+    laymanSummary:
+      'Olvass a magyar nyelvű Varázsfuvola-előadások történetéről és a budapesti Operaház legendás Mozart-mestereiről!',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-zauberflote-overture'],
+    relatedConceptIds: ['node-fugue-architecture'],
+  },
+  {
+    id: 'mek-mozart-zauberflote-queen',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Az Éj királynője a magyar operaszínpadon és Miklósa Erika nemzetközi hagyománya',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a budapesti Operaház Mozart-koloratúrhagyományáról, Nádasdy Kálmán és Oláh Gusztáv legendás Varázsfuvola-látványvilágáról.',
+    laymanSummary:
+      'Innen tovább olvashatsz a budapesti Operaház Varázsfuvola-hagyományáról, amelyből Miklósa Erika világhírű Éj királynője is kinőtt.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Oláh Gusztáv (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-zauberflote-queen'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'mek-handel-water-music',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Händel Vízizenéje, a 18. századi Esterházy-udvar és a magyar barokk régizene',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Források a 18. századi magyar főúri kastélyzenekarokról, Szabolcsi Bence barokk írásairól és a hazai historikus barokk együttesekről.',
+    laymanSummary:
+      'Nézd meg, hogyan élt ugyanaz az ünnepi szabadtéri barokk hangzás a 18. századi magyar főúri kastélyokban és a mai hazai barokk koncerteken!',
+    externalLinks: [
+      {
+        label: 'Esterházy Miklós József, herceg (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'handel',
+    relatedWorkIds: ['handel-water-music'],
+    relatedConceptIds: ['node-baroque-ritornello-program-music'],
+  },
+  {
+    id: 'mek-strauss-till-eulenspiegel',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Richard Strauss és a századfordulós Budapest: Mahler, Dohnányi és Solti György',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források a századfordulós budapesti koncertéletről, Strauss hazai hatásáról és a magyar karmesteriskola Strauss-hagyományáról.',
+    laymanSummary:
+      'Fedezd fel a századfordulós Budapest pezsgő szimfonikus világát, ahol Richard Strauss művei még a fiatal Bartókot is fellelkesítették.',
+    externalLinks: [
+      {
+        label: 'A századforduló zenéje (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Gustav Mahler (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/82.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'richard-strauss',
+    relatedWorkIds: ['strauss-till-eulenspiegel'],
+    relatedConceptIds: ['node-thematic-transformation'],
+  },
+  {
+    id: 'mek-corelli-op6-4',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Corelli op. 6 a 18. századi magyar kastélyoktól a hazai kamarazenekarokig',
+    subtitle: 'Magyar Életrajzi Lexikon és XX. századi kézikönyv · MEK OSZK',
+    summary:
+      'Magyar források Corelli barokk vonóseszményének hazai jelenlétéről az Esterházy-udvartól Szabolcsi Bence írásain át a mai korhű barokk együttesekig.',
+    laymanSummary:
+      'Tudd meg, hogyan lett Corelli római barokk vonószenekara a 18. századi magyar kastélyok és a mai hazai kamarazenekarok kedvence.',
+    externalLinks: [
+      {
+        label: 'Esterházy Miklós József, herceg (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03957.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'corelli',
+    relatedWorkIds: ['corelli-op6-4'],
+    relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
 ];
 
 export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -7998,7 +9334,7 @@ export const PORTAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     title: 'Open Music Theory (nyílt egyetemi zeneelmélet-tankönyv)',
     subtitle: 'Interaktív egyetemi zeneelmélet és formatan · 1. és 2. kiadás',
     summary:
-      'Nyílt forráskódú, egyetemi szintű online zeneelméleti és formatani tankönyv interaktív kottapéldákkal, hanganyagokkal és beágyazott videókkal a harmóniától az ellenponton át a formai elemzésig.',
+      'Nyílt forráskódú, egyetemi szintű online zeneelméleti és formatani tankönyv interaktív kottapéldákkal, hanganyagokkal és integrált videókkal a harmóniától az ellenponton át a formai elemzésig.',
     laymanSummary:
       'Ingyenes online zeneelmélet-tankönyv rengeteg meghallgatható kottapéldával, amely a kottaolvasástól a harmóniáig és a zenei formákig vezet.',
     externalLinks: [

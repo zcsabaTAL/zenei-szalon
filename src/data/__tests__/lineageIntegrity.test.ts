@@ -20,8 +20,8 @@ import {
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
 describe('WP21-B / WP22-B / WP33 / Wave 36: Zenetörténeti idővonal és 12 kurátori hatáslánc integritása', () => {
-  it('CHRONOLOGICAL_COMPOSERS mind a 42 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Kr. e. 1400 -> Max Richter 1966)', () => {
-    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(42);
+  it('CHRONOLOGICAL_COMPOSERS mind a 43 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Kr. e. 1400 -> Max Richter 1966)', () => {
+    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(43);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.id).toBe('hurrian-scribe');
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.birthYear).toBe(-1400);

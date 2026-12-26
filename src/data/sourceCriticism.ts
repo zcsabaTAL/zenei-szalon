@@ -1678,6 +1678,348 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'Sokan hiszik azt, hogy az O Fortuna dallama valódi középkori ének, pedig ez egyáltalán nem igaz! Carl Orff 1936-ban csak a 700 éves verseket vette át egy kotta nélküli könyvből, a híres, elsöprő zenét viszont az első hangtól az utolsóig ő maga találta ki a 20. században.',
     citationIds: ['kertz-welzel-2023', 'lehtonen-1996'],
   },
+
+  'verdi-aida': {
+    workId: 'verdi-aida',
+    headline:
+      'A milánói Ricordi-autográf, a kairói (1871) és Scala-beli (1872) ősbemutatók, valamint az Aida-trombiták forráskritikája',
+    autographAndPrimarySource:
+      'Giuseppe Verdi teljes, 1870 - 1871-ben Sant\'Agatában megírt autográf partitúráját a milánói Archivio Storico Ricordi őrzi. Az Aida szövegkönyve Auguste Mariette francia egyiptológus vázlatából, Camille du Locle francia prózáján át Antonio Ghislanzoni olasz verseivel, Verdi szinte soronkénti dramaturgiai beleszólásával készült el.',
+    editionMilestones: [
+      {
+        yearOrEra: '1871. dec. 24.',
+        label: 'Kairói ősbemutató a Khedivial Operaházban',
+        detail:
+          'Giovanni Bottesini vezényelte az egyiptomi bemutatót (a porosz-francia háború miatt Párizsban rekedt díszletek miatt közel egy év késéssel), miközben Verdi Milánóban maradt a saját felügyeletével készülő olasz premierre.',
+      },
+      {
+        yearOrEra: '1872. febr. 8.',
+        label: 'Milánói Teatro alla Scala bemutató és az új „O patria mia” románc',
+        detail:
+          'A Scala-premierre Verdi személyesen irányította a próbákat, és Teresa Stolz számára megírta a III. felvonás új, szívbemarkoló románcát; az első nyomtatott zongorakivonatokat és partitúrát a milánói Casa Ricordi adta ki.',
+      },
+      {
+        yearOrEra: '1871 - 1872',
+        label: 'Az egyenes „Aida-trombiták” (trombe egiziane) megrendelése',
+        detail:
+          'Verdi kifejezetten a II. felvonás Diadalindulójához terveztetett Giuseppe Pelitti milánói hangszerkészítővel hosszú, egyenes, egyetlen szeleppel ellátott Asz- és H-hangolású trombitákat.',
+      },
+      {
+        yearOrEra: '2016',
+        label: 'The Works of Giuseppe Verdi kritikai összkiadás (Chicago / Ricordi)',
+        detail:
+          'A modern forráskritikai kiadás pontosította Verdi eredeti dinamikai jeleit (különösen a „Ritorna vincitor!” végén a „Numi, pietà” fohász halványuló pianissimo előírásait) a későbbi operaházi túlzásokkal szemben.',
+      },
+    ],
+    interpretiveCrux:
+      'A „Ritorna vincitor!” jelenet legfontosabb előadói próbája a két szélső végpont hiteles összekapcsolása egyetlen hétperces ívben: az elején a drámai spinto-szoprán szinte kiáltásszerű, zaklatott kitörése („L\'insana parola o Numi sperdete!”), a lezárásban viszont a f-moll „Numi, pietà” imádság szinte kamarazenei, áttetsző mezza voce lírája, amelyet Verdi szigorú piano- és portamento-jelzései tesznek lélektani remekművé.',
+    laymanTakeaway:
+      'Verdi annyira kényes volt az Aida legapróbb részleteire is, hogy külön hosszú, egyenes trombitákat gyártatott a Diadalindulóhoz, az első felvonás nagy áriájában pedig pontosan bejelölte, hol kell félelmetes erővel kitörni, és hol kell szinte suttogó imádságra halkulni!',
+    citationIds: ['blaszkiewicz-2022', 'rothstein-2008'],
+  },
+
+  'brahms-hungarian-dances': {
+    workId: 'brahms-hungarian-dances',
+    headline:
+      'A négykezes 1869-es Simrock-kiadás, Brahms saját zenekari hangszerelése (Nr. 1, 3, 10) és Martin Schmeling 5. tánca',
+    autographAndPrimarySource:
+      'Johannes Brahms eredetileg négykezes zongorára írta le a 21 Magyar táncot (WoO 1), négy füzetben (1 - 10. szám: 1869; 11 - 21. szám: 1880), amelyeket a berlini N. Simrock kiadó jelentetett meg. A sorozat példátlan anyagi és közönségsikert aratott, és a kéziratos tisztázatok egy része a bécsi Gesellschaft der Musikfreunde archívumában maradt fenn.',
+    editionMilestones: [
+      {
+        yearOrEra: '1869',
+        label: 'I. és II. füzet (Nr. 1 - 10) négykezes zongorára (N. Simrock)',
+        detail:
+          'Brahms tudatosan „feldolgozta” (gesetzt) megjelöléssel publikálta a sorozatot, jelezve, hogy 19. századi magyar népi és városi dallamokra (köztük az 5. tánc esetében Kéler Béla Bártfai emlék csárdására) támaszkodott.',
+      },
+      {
+        yearOrEra: '1873 - 1874',
+        label: 'Brahms saját zenekari hangszerelése az 1., 3. és 10. magyar tánchoz',
+        detail:
+          'A szerző mindössze három táncot hangszerelt meg saját kezűleg nagyzenekarra (köztük a Szalonban hallható g-moll 1. táncot), páratlan színgazdagsággal és áttetsző fafúvós-vonós egyensúllyal.',
+      },
+      {
+        yearOrEra: '1880 - 1881',
+        label: 'Dvořák, Albert Parlow és Martin Schmeling zenekari hangszerelései',
+        detail:
+          'A többi táncot Brahms jóváhagyásával kortársai hangszerelték: Antonín Dvořák a 17 - 21. számokat, a világhírű 5. (eredetileg fisz-moll, zenekaron g-moll) táncot pedig Albert Parlow (1876) és legnépszerűbb koncertverziójában Martin Schmeling (1880-as évek) ültette át nagyzenekarra.',
+      },
+    ],
+    interpretiveCrux:
+      'Kevesen tudják, hogy a koncerttermekben leggyakrabban játszott 5. magyar tánc zenekari partitúrája nem Brahms saját hangszerelése, hanem Martin Schmeling (vagy Albert Parlow) fél hanggal feljebb, fisz-mollból g-mollba transzponált átirata! Emellett a kottában sűrűn váltakozó Poco sostenuto, Vivace és In tempo feliratok csak élő magyaros rubatóval és hirtelen tempóváltásokkal kelnek igazán életre.',
+    laymanTakeaway:
+      'Brahms eredetileg két zongoristának, négykezesre írta meg a Magyar táncokat, és csak hármat (köztük az 1. táncot) hangszerelt meg ő maga zenekarra! A mindenki által ismert 5. magyar tánc zenekari változata valójában egy későbbi átirat, fél hanggal magasabb hangnemben, de pont ez tette a koncerttermek egyik legnagyobb slágerévé.',
+    citationIds: ['platt-2012', 'frisch-2003'],
+  },
+
+  'beethoven-sym5': {
+    workId: 'beethoven-sym5',
+    headline:
+      'A berlini autográf, az 1808-as négyórás ősbemutató, a Scherzo-ismétlés vitája és Nikisch 1913-as első teljes lemeze',
+    autographAndPrimarySource:
+      'Ludwig van Beethoven V. (c-moll) szimfóniájának (op. 67) autográf partitúráját a berlini Staatsbibliothek (Preußischer Kulturbesitz, Mus. ms. autogr. Beethoven Mendelssohn 8) őrzi, az első nyomtatott szólamkiadás pedig 1809 áprilisában jelent meg a lipcsei Breitkopf & Härtel kiadónál. A művön Beethoven 1804 és 1808 között, számos vázlatfüzeten át dolgozott.',
+    editionMilestones: [
+      {
+        yearOrEra: '1808. dec. 22.',
+        label: 'A legendás bécsi akadémia a Theater an der Wienben',
+        detail:
+          'Egyetlen fűtetlen, négyórás esten hangzott el először az V. és a VI. (Pastorale) szimfónia, a IV. zongoraverseny és a Karfantázia; az V. szimfónia ekkor még „Nr. 6” sorszámmal szerepelt a műsoron.',
+      },
+      {
+        yearOrEra: '1809 / 1826',
+        label: 'Breitkopf & Härtel szólamkiadás (1809) és első teljes partitúra (1826)',
+        detail:
+          'A nyomtatott partitúrába két extra, a Scherzo megismétlésekor keletkezett „felesleges” ütem került, amelyekről Beethoven 1810-ben levélben kérte a kiadót, hogy töröljék őket, ám a korrekció csak 1846-ban, Felix Mendelssohn fellépésére vált általánossá.',
+      },
+      {
+        yearOrEra: '1913. nov.',
+        label: 'Arthur Nikisch és a Berlini Filharmonikusok történelmi lemezfelvétele',
+        detail:
+          'Az V. szimfónia lett a zenetörténet legelső olyan teljes szimfóniája, amelyet akusztikus tölcsérrel hangfelvételre (HMV 78-as lemezekre) rögzítettek.',
+      },
+      {
+        yearOrEra: '1999',
+        label: 'Jonathan Del Mar kritikai Bärenreiter-urtext kiadása',
+        detail:
+          'A modern forráskritika megtisztította a partitúrát a 19. századi hangszerelési beavatkozásoktól (például a fagott kontra kürt kérdése az I. tétel visszatérésében) és hitelesítette Beethoven saját, gyors metronómszámait.',
+      },
+    ],
+    interpretiveCrux:
+      'Az V. szimfónia két leghíresebb forráskritikai kérdése Beethoven 1817-ben közölt rendkívül gyors metronómszámainak (I. tétel: fél = 108!) követése, valamint az I. tétel visszatérésében a melléktéma bevezető kürtszólamának hangszerelése (a kéziratban még fagott játszotta a korabeli natúrkürt korlátai miatt, ma sok karmester visszatér az eredeti fagotthoz vagy kürtre cseréli). A III. tétel nagy ABABA ismétlésének kérdése szintén izgalmas karmesteri döntés.',
+    laymanTakeaway:
+      'Az V. szimfónia ősbemutatóján egy dermesztően hideg bécsi színházban négy órán át hallgatta a közönség Beethoven vadonatúj remekműveit! A kottában ráadásul egy nyomdahiba miatt két felesleges ütem évtizedekig benne maradt a harmadik tételben, amíg Mendelssohn ki nem gyomlálta.',
+    citationIds: ['kolkowski-2015', 'comen-2018', 'rosen-1977'],
+  },
+
+  'beethoven-egmont': {
+    workId: 'beethoven-egmont',
+    headline:
+      'Az 1810-es bécsi Burgtheater-kísérőzene, a berlini autográf és a Győzelmi szimfónia (Siegessymphonie) kettős élete',
+    autographAndPrimarySource:
+      'Beethoven Egmont-kísérőzenéjének (op. 84) tíz tételéből az autográf nyitánykéziratot a berlini Staatsbibliothek őrzi (1809 - 1810). A művet a bécsi Hoftheater (Burgtheater) igazgatósága rendelte meg Johann Wolfgang von Goethe 1788-as tragédiájának felújításához, az első nyomtatott szólamkiadást pedig a lipcsei Breitkopf & Härtel adta ki 1810 végén (a teljes partitúra 1831-ben jelent meg).',
+    editionMilestones: [
+      {
+        yearOrEra: '1810. jún. 15.',
+        label: 'Ősbemutató a bécsi Burgtheaterben',
+        detail:
+          'Beethoven Goethéhez írt levelében őszinte lelkesedéssel vallotta, hogy „pusztán az Ön művei iránti szeretetből” vállalta a kísérőzene megírását; a bemutatón a nyitány azonnal elhomályosította a többi számot.',
+      },
+      {
+        yearOrEra: '1810 - 1812',
+        label: 'Breitkopf & Härtel első kiadás (nyitány és zongorakivonat)',
+        detail:
+          'A nyitány önálló koncertdarabként villámgyorsan bekerült Európa zenekarainak repertoárjába, miközben a teljes, szopránszólós és narrátoros kísérőzene ritkábban hangzott el.',
+      },
+      {
+        yearOrEra: '1956. okt. - dec.',
+        label: 'Történelmi utóélet: az 1956-os magyar forradalom szimbóluma',
+        detail:
+          'A nyitány F-dúr „Győzelmi szimfónia” kódája (amely a dráma végén, Egmont kivégzése után önálló 10. tételként is visszatér) 1956 őszén Magyarországon történelmi szabadságjelképpé emelkedett.',
+      },
+    ],
+    interpretiveCrux:
+      'A nyitány kulcspillanatát a 279 - 286. ütemek halálcsendje jelenti: a tragikus f-moll lefejezés-akkordok után két fájdalmas fafúvós sóhaj hallatszik, majd a semmiből (pianissimo) indul meg a fokozódó crescendo az F-dúr Siegessymphonie (piccolo- és rézfúvós-robbanás) felé. A nagy karmesterek (Kurt Masur, Andrés Orozco-Estrada, Ferencsik János) éppen ennek a csendnek a lélektani feszültségével döntenek a mű erejéről.',
+    laymanTakeaway:
+      'Beethoven eredetileg egy teljes tízrészes színházi kísérőzenét írt Goethe Egmont-drámájához, de a 9 perces nyitány egyetlen sűrített drámába foglalja az egész történetet: a nyitó spanyol udvari tánc súlyát, a hős küzdelmét, a halál csendjét és a végén kirobbanó szabadság-diadalt!',
+    citationIds: ['comen-2018', 'rosen-1977'],
+  },
+
+  'mozart-eine-kleine': {
+    workId: 'mozart-eine-kleine',
+    headline:
+      'Mozart 1787-es Werkverzeichnis-bejegyzése, az eltűnt második menüett rejtélye és az 1827-es posztumusz őskiadás',
+    autographAndPrimarySource:
+      'Wolfgang Amadeus Mozart 1787. augusztus 10-én, a Don Giovanni komponálása közben jegyezte be saját műjegyzékébe (Verzeichnüss aller meiner Werke) az „Eine kleine Nachtmusik” című G-dúr szerenádot (K. 525), két hegedűre, brácsára és basszusra (cselló és nagybőgő). Az autográf kézirat sokáig magánkézben lappangott, ma egy németországi magángyűjtemény (illetve a 1955-ös Bärenreiter fakszimile) révén ismert a kutatás számára.',
+    editionMilestones: [
+      {
+        yearOrEra: '1787. aug. 10.',
+        label: 'Mozart saját műjegyzéke: eredetileg ÖT tétel!',
+        detail:
+          'Mozart bejegyzése öt tételt sorol fel: „Allegro - Menuett und Trio - Romance - Menuett und Trio, und Finale”. Az autográf kéziratból azonban az első Menüettet tartalmazó lapokat később valaki kitépte.',
+      },
+      {
+        yearOrEra: '1827',
+        label: 'Posztumusz első nyomtatott kiadás (Johann André, Offenbach)',
+        detail:
+          'Mozart özvegye, Constanze 1799-ben eladta a kéziratokat Johann André kiadónak; a K. 525 csak 36 évvel Mozart halála után, 1827-ben jelent meg nyomtatásban, immár a ma ismert négytételes alakjában.',
+      },
+      {
+        yearOrEra: '1964',
+        label: 'Neue Mozart-Ausgabe (NMA IV/12/6) kritikai kiadás',
+        detail:
+          'A salzburgi összkiadás tisztázta a „Bassi” szólam kettős (vonósötös kontra kamara-vonószenekar) előadhatóságát és visszaállította Mozart pontos artikulációs íveit.',
+      },
+    ],
+    interpretiveCrux:
+      'A K. 525 két nagy előadói dilemmája a kéziratos „Bassi” feliratból és a műfajból fakad: kamarazeneként öt szólistával (vonósnégyes + nagybőgő, mint a Gewandhaus-Quartett felvételén) vagy kisebb vonószenekarral (mint Sir Colin Davisnél) szólaljon-e meg, illetve megpróbáljuk-e pótolni a kitépett első menüettet (a K. 498a zongoraszonátából való próbálkozásokat a modern kutatás vitatja).',
+    laymanTakeaway:
+      'A világhírű Kis éji zene eredetileg öt tételből állt, de a kéziratból valaki kitépte a második tétel (az első Menüett) kottalapjait! Ráadásul Mozart életében talán soha nem is nyomtatták ki: csak 36 évvel a halála után jelent meg először kottában.',
+    citationIds: ['bakulina-2017', 'rosen-1977'],
+  },
+
+  'mozart-zauberflote-overture': {
+    workId: 'mozart-zauberflote-overture',
+    headline:
+      'A berlini autográf utolsó kottalapjai (1791. szept. 28.) és a Clementi-téma fúga-szonátaformája',
+    autographAndPrimarySource:
+      'A varázsfuvola (Die Zauberflöte, K. 620) teljes autográf partitúráját a berlini Staatsbibliothek őrzi. Mozart saját műjegyzéke szerint a nyitányt és a Papok indulóját írta meg legutoljára, mindössze két nappal az ősbemutató előtt, 1791. szeptember 28-án; a korai kiadások között Nikolaus Simrock bonni teljes partitúrája (1814) játszott kulcsszerepet.',
+    editionMilestones: [
+      {
+        yearOrEra: '1791. szept. 28. - 30.',
+        label: 'A nyitány befejezése és a bécsi ősbemutató (Theater auf der Wieden)',
+        detail:
+          'Mozart két nappal a premier előtt fejezte be a nyitányt, majd 1791. szeptember 30-án személyesen a csembaló mellől vezényelte az előadást Emanuel Schikaneder külvárosi színházában.',
+      },
+      {
+        yearOrEra: '1781 - 1791',
+        label: 'Muzio Clementi B-dúr szonátájának (op. 24 Nr. 2) motívumrokonsága',
+        detail:
+          'A nyitány Allegro fúgatémája feltűnően hasonlít Clementi 1781-es B-dúr zongoraszonátájának témájára, amelyet Clementi Mozarttal közös bécsi zongoraversenyén is játszott; Clementi később büszkén rá is nyomtatta saját kiadására a párhuzamot.',
+      },
+      {
+        yearOrEra: '1970',
+        label: 'Neue Mozart-Ausgabe (NMA II/5/19, szerk. Gernot Gruber és Alfred Orel)',
+        detail:
+          'A kritikai kiadás hitelesen helyreállította a nyitány Esz-dúr hármas akkordjainak pontos dinamikai és ritmikai arányait, valamint a pozanok (harsonák) eredeti szakrális szerepét.',
+      },
+    ],
+    interpretiveCrux:
+      'A nyitány középpontjában az Adagio ünnepélyes, szabadkőműves hármas akkordjainak (először egyedül, majd középen háromszor hármas fúvós-kórusként) és a szikrázóan könnyed, fugato-indítású Allegro szonátaformának az aránya áll: a karmesternek (mint Tarmo Peltokoski fürge, vagy Benjamin Zander tágasabb olvasatában) egyszerre kell megőriznie a templomi fenséget és a vígjátéki szellemességet.',
+    laymanTakeaway:
+      'Mozart mindössze két nappal A varázsfuvola bemutatója előtt fejezte be a nyitányt! A gyors fúgatémája ráadásul kísértetiesen hasonlít vetélytársa, Clementi egyik zongoradarabjára, amit Mozart valószínűleg egy tíz évvel korábbi közös bécsi „zongorapárbajukról” őrzött meg zseniális memóriájában.',
+    citationIds: ['bakulina-2017', 'durand-2017'],
+  },
+
+  'mozart-zauberflote-queen': {
+    workId: 'mozart-zauberflote-queen',
+    headline:
+      'Josepha Hofer hangjára szabott F6-os csúcshangok, a berlini autográf és a „Der Hölle Rache” artikulációs forráskritikája',
+    autographAndPrimarySource:
+      'Az Éj királynője II. felvonásbeli bosszúáriája (Nr. 14, „Der Hölle Rache kocht in meinem Herzen”) Mozart 1791-es berlini autográf partitúrájában maradt fenn. Mozart a szólamot pontosan sógornője, Josepha Hofer (szül. Weber) kivételesen magas, könnyed koloratúrszopránjára szabta, aki 1791. szeptember 30-án az ősbemutatón énekelte el először a szerepet.',
+    editionMilestones: [
+      {
+        yearOrEra: '1791. szept. 30.',
+        label: 'Josepha Hofer ősbemutatója Bécsben',
+        detail:
+          'Mozart sógornője könnyedén ugrotta meg a négy darab háromvonalas F6 csúcshangot, és a szerep az opera első pillanatától szenzációt keltett Bécsben.',
+      },
+      {
+        yearOrEra: '1791 - 1814',
+        label: 'Korai bécsi zongorakivonatok és a Simrock-partitúra',
+        detail:
+          'A 19. század eleji kiadásokban és operaházi hagyományban elterjedt a koloratúrák túlzott, cirkuszi lassítása és díszítése; a modern forráskritika visszahozta Mozart eredeti, szélsebes „Allegro assai” drámaiságát.',
+      },
+      {
+        yearOrEra: '1970',
+        label: 'Neue Mozart-Ausgabe (NMA II/5/19) staccato- és ékjeleinek tisztázása',
+        detail:
+          'Az urtext kiadás pontosan megkülönbözteti a kézirat éles staccato pontjait a kötött (legato) skálafutamoktól, amelyek együtt adják a bosszúária szikrázó, szinte hisztérikus kifejezőerejét.',
+      },
+    ],
+    interpretiveCrux:
+      'A bosszúária igazi forráskritikai és énekesi kihívása, hogy Mozart „Allegro assai” tempót írt elő d-mollban: nem hideg ékszerdoboz-akrobatikáról van szó, hanem egy anya hatalomféltő dühkitöréséről. A nagy Éj királynői (köztük Miklósa Erika és Diana Damrau) úgy tartják tűpontosnak a magas F6-os staccatókat, hogy közben minden szótagban hallható marad a színpadi düh és a drámai fenyegetés.',
+    laymanTakeaway:
+      'Mozart ezt a félelmetesen magas áriát kifejezetten a saját sógornője, Josepha Hofer elképesztő hangterjedelmére írta 1791-ben! A kotta azt mutatja, hogy Mozart nem öncélú „magashang-versenyt”, hanem egy villámgyors, lobogó haragú drámai kitörést képzelt el.',
+    citationIds: ['durand-2017', 'rosen-1977'],
+  },
+
+  'handel-water-music': {
+    workId: 'handel-water-music',
+    headline:
+      'Elveszett autográf, az 1717-es Daily Courant beszámoló, Walsh 1733-as nyomata és a három szvit (HWV 348 - 350) sorrendje',
+    autographAndPrimarySource:
+      'Georg Friedrich Händel Vízizenéjének (Water Music, HWV 348 - 350) autográf kézirata elveszett. A mű leghitelesebb forrásai az 1717. július 19-i londoni Daily Courant korabeli újságbeszámolója, Friedrich Bonet porosz követ jelentése, a korai 18. századi kéziratos másolatok (köztük a Newman Flower-gyűjtemény), valamint John Walsh 1733-as első nyomtatott zenekari kiadása.',
+    editionMilestones: [
+      {
+        yearOrEra: '1717. júl. 17.',
+        label: 'A temzei királyi vízi ünnepély (I. György király)',
+        detail:
+          'A korabeli sajtó szerint mintegy 50 zenész játszott egy külön uszályon a királyi bárka mellett Whitehalltól Chelsea-ig; a király annyira elragadtatva hallgatta a zenét, hogy vacsora előtt és után is háromszor megismételtette.',
+      },
+      {
+        yearOrEra: '1733 / 1743',
+        label: 'John Walsh londoni szólam- és billentyűs kiadásai',
+        detail:
+          'Walsh 1733-as kiadása vegyes sorrendben közölte a tételeket, ami évszázadokra vitát indított arról, hogyan tagolódott a zene az eredeti esti és éjszakai folyami út alatt.',
+      },
+      {
+        yearOrEra: '1922 / 1962',
+        label: 'Hamilton Harty modern szvitje kontra a Hallische Händel-Ausgabe (HWV 348 - 350)',
+        detail:
+          'Míg a 20. század elején Hamilton Harty romantikus nagyzenekari átirata uralta a koncerttermeket, a Hallische Händel-Ausgabe (Hans Ferdinand Redlich, 1962) és a historikus régizene visszaállította a hangnem és hangszerelés szerinti három szvitet (F-dúr kürtökkel, D-dúr trombitákkal, G-dúr fuvolákkal).',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel az eredeti 1717-es tételsorrend nem maradt fenn, a mai előadók (mint a korabeli hangszereken játszó Finnish Baroque Orchestra és az Akademie für Alte Musik Berlin) a modern háromszvites hangnemi rendet (F-dúr - D-dúr - G-dúr) követik, vagy a D-dúr trombitás és G-dúr fuvolás tételeket váltogatva idézik meg a szabadtéri folyami hangzás és a vacsora közbeni bensőségesebb kamarazene kontrasztját.',
+    laymanTakeaway:
+      'Händel eredeti kézirata sajnos elveszett, de a korabeli londoni újság pontosan megírta: I. György királynak annyira tetszett az ötvenfős uszályzenekar játéka a Temzén, hogy vacsora előtt és után háromszor is eljátszatta velük az egészet! A zenetudósok a hangszerek és hangnemek alapján rakták rendbe a ma ismert három szvitet.',
+    citationIds: ['willner-1996', 'harnoncourt-1989'],
+  },
+
+  'strauss-till-eulenspiegel': {
+    workId: 'strauss-till-eulenspiegel',
+    headline:
+      'Az 1895-ös autográf, a „rondóformában” alcím, a kiadói nyugta és Strauss titkos ceruzás programjegyzetének felfedezése',
+    autographAndPrimarySource:
+      'Richard Strauss Till Eulenspiegel vidám csínyjei (op. 28) szimfonikus költeményének autográf partitúráját 1895. május 6-án fejezte be Münchenben (a kézirat a párizsi Bibliothèque nationale de France gyűjteményébe került). Az első nyomtatott partitúrát a müncheni Joseph Aibl Verlag adta ki még 1895 őszén, közvetlenül Franz Wüllner 1895. november 5-i kölni ősbemutatója előtt.',
+    editionMilestones: [
+      {
+        yearOrEra: '1895. máj. 6. / nov. 5.',
+        label: 'A partitúra befejezése és a kölni ősbemutató (Franz Wüllner)',
+        detail:
+          'Strauss a bemutató karmesterének híresen megtagadta a részletes program leírását: „Hadd törjék maguk a fejüket azon, milyen csínyeket követett el a csavargó!”',
+      },
+      {
+        yearOrEra: '1895. okt. 17.',
+        label: 'Joseph Aibl Verlag első kiadása („Régi csavargó-módra, rondóformában”)',
+        detail:
+          'A nyomtatott partitúra csak a rejtélyes alcímet és két zenei karaktert említ, miközben a karmesteri bejegyzések nélküli forma maga is zseniálisan szigorú szonátarondó.',
+      },
+      {
+        yearOrEra: '1903 - 1909',
+        label: 'Wilhelm Mauke és Strauss saját ceruzás partitúrajegyzetei',
+        detail:
+          'Egy példányba Strauss évekkel később mégis beírta ceruzával a 23 apró történet-címkét („Egyszer volt...”, „Piacon szétugratja a kofákat”, „Papi csuhában”, „Bíróság”, „Akasztófa”, „Epilógus”), amelyek ma a koncertkalauzok hiteles forrásai.',
+      },
+    ],
+    interpretiveCrux:
+      'A mű előadástörténetének kettős kulcsa a kottahű virtuozitás és a színházi humor egyensúlya: a nyitó F-dúr szólókürt-téma ritmikailag aszimmetrikus, eltolt súlyú frázisa (6/8-ban háromszor elcsúszó hangsúlyokkal!) és a D-klarinét (ma gyakran Esz-klarinéton játszva) sikolya a bírósági ítéletnél csak akkor működik igazán, ha a zenekar borotvaéles pontossággal, mégis csibészes szabadsággal játszik.',
+    laymanTakeaway:
+      'Richard Strauss eleinte szándékosan titkolta, melyik zenekari pillanat pontosan melyik csínyt ábrázolja, mondván: „találja ki a közönség!” Évekkel később azonban egy kottapéldányba mégis beírta ceruzával a kis történetcímkéket a piaci felfordulástól az akasztófáig, így ma pontosan követhetjük Till minden kalandját!',
+    citationIds: ['macneil-2010', 'omt-sonata-theory'],
+  },
+
+  'corelli-op6-4': {
+    workId: 'corelli-op6-4',
+    headline:
+      'Az 1714-es amszterdami Estienne Roger őskiadás és a római 1680-as évekbeli előadási gyakorlat forráskritikája',
+    autographAndPrimarySource:
+      'Arcangelo Corelli 12 Concerto grossójának (op. 6, benne a D-dúr Nr. 4) autográf kézirata nem maradt fenn; az első és legfőbb hiteles forrás az 1714-ben, egy évvel Corelli halála után Amszterdamban, Estienne Roger nyomdájában megjelent posztumusz első kiadás (Concerti Grossi con duoi Violini e Violoncello di Concertino obligati e duoi altri Violini, Viola e Basso di Concerto Grosso ad arbitrio).',
+    editionMilestones: [
+      {
+        yearOrEra: '1682 - 1712',
+        label: 'A római paloták (Pamphili, Ottoboni, Krisztina királynő) koncertgyakorlata',
+        detail:
+          'Georg Muffat 1682-es római beszámolója igazolja, hogy Corelli már évtizedekkel a nyomtatás előtt hatalmas római vonószenekarokkal játszotta és tökéletesítette concerto grossóit.',
+      },
+      {
+        yearOrEra: '1714',
+        label: 'Estienne Roger amszterdami első kiadása (Opera Sesta)',
+        detail:
+          'Corelli élete utolsó éveiben saját maga rendezte sajtó alá a 12 darabot (az első nyolc templomi, a 9 - 12. kamarai concerto); a D-dúr Nr. 4 az egész sorozat egyik legünnepibb, nyitó Adagio - Allegro tételpárral indító darabja.',
+      },
+      {
+        yearOrEra: '1891 / 1978',
+        label: 'Joachim József és Friedrich Chrysander kiadása, majd a historikus kritikai összkiadás',
+        detail:
+          'A 19. századi romantikus vonóshangzástól a 20. század végi Rudolf Bossard-féle kritikai kiadásig (Historisch-kritische Gesamtausgabe) és a korabeli bélhúros együttesekig tisztult le újra Corelli áttetsző római hangképe.',
+      },
+    ],
+    interpretiveCrux:
+      'Az 1714-es címlap „ad arbitrio” (tetszés szerint) megjelölése elárulja Corelli zseniális rugalmasságát: a két hegedűből és csellóból álló concertino magától is teljes, a ripieno zenekar pedig a pár fős kamaracsoporttól a több tucat vonóst és teorba-csembaló continuót felvonultató római dísztermi együttesig szabadon skálázható. A lassú Adagio tételekben az előadóktól elvárt korabeli improvizált díszítés adja meg az egyes felvételek egyéni varázsát.',
+    laymanTakeaway:
+      'Corelli évtizedeken át csiszolgatta és játszotta a római palotákban az op. 6-os concertóit, mielőtt halála előtt sajtó alá rendezte volna őket! A kotta címlapjára ráadásul azt írta, hogy a kísérőzenekar mérete szabadon alakítható: kis szobában néhány vonóssal, ünnepi palotában hatalmas zenekarral is tökéletesen működik.',
+    citationIds: ['grebneva-2018', 'allsop-1999', 'harnoncourt-1989'],
+  },
 };
 
 export function getSourceCriticismForWork(

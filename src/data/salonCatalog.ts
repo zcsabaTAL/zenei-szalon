@@ -16,9 +16,13 @@ import { BACH_BWV582 } from './works/bach-bwv582';
 import { BACH_BWV988 } from './works/bach-bwv988';
 import { BAKFARK_FANTASIA } from './works/bakfark-fantasia';
 import { BARTOK_SZ106 } from './works/bartok-sz106';
+import { BEETHOVEN_EGMONT } from './works/beethoven-egmont';
+import { BEETHOVEN_SYM5 } from './works/beethoven-sym5';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
+import { BRAHMS_HUNGARIAN_DANCES } from './works/brahms-hungarian-dances';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
 import { CARMINA_BURANA_MEDIEVAL } from './works/carmina-burana-medieval';
+import { CORELLI_OP6_4 } from './works/corelli-op6-4';
 import { CORELLI_OP6_8 } from './works/corelli-op6-8';
 import { DANSE_MACABRE_MEDIEVAL } from './works/danse-macabre-medieval';
 import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
@@ -26,6 +30,7 @@ import { GRECO_ROMAN_SEIKILOS_MESOMEDES } from './works/greco-roman-seikilos-mes
 import { GRUBER_SILENT_NIGHT } from './works/gruber-silent-night';
 import { HANDEL_MESSIAH } from './works/handel-messiah';
 import { HANDEL_MESSIAH_PART1 } from './works/handel-messiah-part1';
+import { HANDEL_WATER_MUSIC } from './works/handel-water-music';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
 import { HILDEGARD_O_IGNIS } from './works/hildegard-o-ignis';
 import { HURRIAN_HYMN_H6 } from './works/hurrian-hymn-h6';
@@ -39,6 +44,9 @@ import { MACHAUT_MESSE_NOSTRE_DAME } from './works/machaut-messe-nostre-dame';
 import { MAHLER_SYM5 } from './works/mahler-sym5';
 import { MONTEVERDI_ORFEO } from './works/monteverdi-orfeo';
 import { MOZART_AVE_VERUM } from './works/mozart-ave-verum';
+import { MOZART_EINE_KLEINE } from './works/mozart-eine-kleine';
+import { MOZART_ZAUBERFLOTE_OVERTURE } from './works/mozart-zauberflote-overture';
+import { MOZART_ZAUBERFLOTE_QUEEN } from './works/mozart-zauberflote-queen';
 import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
 import { ORFF_CARMINA_BURANA } from './works/orff-carmina-burana';
 import { PALESTRINA_MISSA_PAPAE_MARCELLI } from './works/palestrina-missa-papae-marcelli';
@@ -48,12 +56,14 @@ import { PUCCINI_TOSCA } from './works/puccini-tosca';
 import { RACHMANINOFF_OP3_2 } from './works/rachmaninoff-op3-2';
 import { RAVEL_BOLERO } from './works/ravel-bolero';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
+import { STRAUSS_TILL_EULENSPIEGEL } from './works/strauss-till-eulenspiegel';
 import { STRAUSS_ZARATHUSTRA } from './works/strauss-zarathustra';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
 import { TCHAIKOVSKY_NUTCRACKER } from './works/tchaikovsky-nutcracker';
 import { TELEMANN_HIRTEN } from './works/telemann-hirten';
 import { TELEMANN_TRUMPET_D } from './works/telemann-trumpet-d';
 import { VAUGHAN_WILLIAMS_LARK } from './works/vaughan-williams-lark';
+import { VERDI_AIDA } from './works/verdi-aida';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import { WAGNER_TRISTAN } from './works/wagner-tristan';
 import { ZIMMER_INTERSTELLAR } from './works/zimmer-interstellar';
@@ -849,6 +859,24 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Középkori goliard szövegek 20. századi szcenikus-rituális újjáteremtése',
     ],
     ...COMPOSER_BIOGRAPHIES['carl-orff']!,
+  },
+  {
+    id: 'verdi',
+    fullName: 'Giuseppe Verdi',
+    shortName: 'Verdi',
+    birthYear: 1813,
+    deathYear: 1901,
+    era: 'romantika',
+    portraitSummary:
+      'A 19. századi olasz opera legnagyobb zenedrámai mestere és az olasz nemzeti egyesülés (Risorgimento) szellemi hangja, aki a bel canto dallamosságot shakespeare-i lélektannal, végigkomponált nagyjelenetekkel és ragyogó szimfonikus hangszereléssel egyesítette (Jacek Blaszkiewicz, 2022; William Rothstein, 2008).',
+    laymanSummary:
+      'Az olasz opera halhatatlan királya, a Nabucco, a Traviata, a Rigoletto és az Aida szerzője: olyan elsöprő erejű dallamokat és szívbemarkoló drámai jeleneteket írt, hogy szereplői fájdalma, szerelme és szabadságvágya több mint százötven éve lázba hozza a világot.',
+    stylisticHallmarks: [
+      'Végigkomponált lélektani nagyjelenetek (scena ed aria) és énekközpontú zenedráma',
+      'A monumentális grand opéra tabló és az intim kamarazenei hangszerelés szintézise',
+      'Drámai dúr-moll modális váltások (modal mixture) és sodró, karakteres olasz ritmika',
+    ],
+    ...COMPOSER_BIOGRAPHIES.verdi!,
   },
 ];
 
@@ -2063,6 +2091,193 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'A londoni Royal Albert Hall világhírű fiatal orgonaművésze, aki egy 9999 sípos óriásorgonán, élőben rengeti meg a teret Hans Zimmer Interstellarjával.',
     ...PERFORMER_BIOGRAPHIES['anna-lapwood']!,
   },
+  {
+    id: 'sumegi-eszter',
+    name: 'Sümegi Eszter',
+    role: 'szoprán',
+    activeTradition: 'Magyar Állami Operaház drámai szopránhagyománya',
+    artisticProfile:
+      'Kossuth-díjas magyar opera-énekesnő, a Pavarotti Énekverseny győztese, aki gazdag, telt középregiszterrel és szuggesztív színpadi drámaisággal formálja meg Verdi Aidáját.',
+    laymanProfile:
+      'Kossuth-díjas magyar opera-énekesnő, a Magyar Állami Operaház egyik legnagyobb csillaga, aki átütő szenvedéllyel és telt hanggal kelti életre Aida nagyjelenetét.',
+    ...PERFORMER_BIOGRAPHIES['sumegi-eszter']!,
+  },
+  {
+    id: 'maria-jose-siri',
+    name: 'María José Siri',
+    role: 'szoprán',
+    activeTradition: 'Olasz drámai-spinto Verdi- és Puccini-hagyomány (Teatro alla Scala / Riccardo Muti)',
+    artisticProfile:
+      'Uruguayi spinto-drámai szoprán, a milánói Scala és nemzetközi operaszínpadok ünnepelt Verdi-énekese, aki Riccardo Muti vezényletével izzó, nemes kantilénával formálja Aida nagyjelenetét.',
+    laymanProfile:
+      'Világhírű uruguayi opera-énekesnő, aki Riccardo Muti legendás pálcája alatt elsöprő olasz tűzzel és ragyogó hanggal kelti életre Verdi Aidáját.',
+    ...PERFORMER_BIOGRAPHIES['maria-jose-siri']!,
+  },
+  {
+    id: 'sonya-yoncheva',
+    name: 'Sonya Yoncheva',
+    role: 'szoprán',
+    activeTradition: 'Nemzetközi drámai-lírai szopránhagyomány (Metropolitan Opera / Teatro alla Scala)',
+    artisticProfile:
+      'Bársonyosan sötét hangszínéről, érzékeny szövegformálásáról és finoman lebegő pianóiról ismert bolgár sztárszoprán, aki zongorakíséretes áriaesten is megrendítő közelségbe hozza Aida belső vívódását.',
+    laymanProfile:
+      'A Metropolitan Opera és a Scala ünnepelt bolgár csillaga: bársonyos, mélyen érzelmes hangja és suttogó imazárása egyetlen zongora mellett is libabőrös élmény.',
+    ...PERFORMER_BIOGRAPHIES['sonya-yoncheva']!,
+  },
+  {
+    id: 'dorati-antal',
+    name: 'Doráti Antal',
+    role: 'karmester',
+    activeTradition: 'Budapesti Zeneakadémia (Bartók-Kodály iskola) és londoni-amerikai szimfonikus tradíció',
+    artisticProfile:
+      'Bartók és Kodály tanítványa, a 20. századi hanglemeztörténet egyik legtermékenyebb magyar karmestere, akinek 1957-es londoni Brahms Magyar táncok felvétele autentikus ritmikai tűzzel ragyog.',
+    laymanProfile:
+      'Világhírű magyar karmesteróriás, Bartók és Kodály növendéke: nála Brahms Magyar táncai ízig-vérig magyaros lendülettel, vérbő csárdástűzzel szólalnak meg.',
+    ...PERFORMER_BIOGRAPHIES['dorati-antal']!,
+  },
+  {
+    id: 'kurt-masur',
+    name: 'Kurt Masur',
+    role: 'karmester',
+    activeTradition: 'Lipcsei Gewandhausorchester és közép-európai szimfonikus hagyomány',
+    artisticProfile:
+      'A lipcsei Gewandhausorchester és a New York Philharmonic legendás karmestere, aki a lipcsei Nikolaikirchében mélyen humanista, ünnepélyes történelmi súllyal vezényli Beethoven Egmont-nyitányát.',
+    laymanProfile:
+      'Legendás német karmester, aki 1989-ben Lipcse békés forradalmában is történelmet írt: az Egmont-nyitányt megrendítő nemességgel és felemelő erővel vezényli.',
+    ...PERFORMER_BIOGRAPHIES['kurt-masur']!,
+  },
+  {
+    id: 'colin-davis',
+    name: 'Sir Colin Davis',
+    role: 'karmester',
+    activeTradition: 'Brit és bajor rádiózenekari klasszikus Mozart-hagyomány',
+    artisticProfile:
+      'A Covent Garden, a Bajor Rádió Szimfonikus Zenekara és a London Symphony Orchestra Grammy-díjas karmesterlegendája, akinek Mozart-előadásait meleg vonóshangzás és természetes dallaméneklés jellemzi.',
+    laymanProfile:
+      'Világhírű brit karmester, Mozart zenéjének rajongott mestere: bársonyos, derűs és selymes hangzással vezényli a Kis éji zenét.',
+    ...PERFORMER_BIOGRAPHIES['colin-davis']!,
+  },
+  {
+    id: 'miklosa-erika',
+    name: 'Miklósa Erika',
+    role: 'szoprán',
+    activeTradition: 'Magyar és nemzetközi drámai koloratúrszoprán iskola',
+    artisticProfile:
+      'Kossuth-díjas magyar koloratúrszoprán, aki több mint ötszáz nemzetközi előadáson (köztük a Metropolitan Operában) tette világhírűvé az Éj királynője szerepének kristálytiszta f3 staccatóit.',
+    laymanProfile:
+      'Kossuth-díjas magyar világsztár, aki több mint ötszázszor énekelte el a világ legnagyobb színpadain az Éj királynőjét: ezüstösen tiszta, villámgyors magasságai elképesztőek.',
+    ...PERFORMER_BIOGRAPHIES['miklosa-erika']!,
+  },
+  {
+    id: 'diana-damrau',
+    name: 'Diana Damrau',
+    role: 'szoprán',
+    activeTradition: 'Bajor-német és londoni operaszínpadi koloratúrhagyomány',
+    artisticProfile:
+      'Korunk egyik legünnepeltebb koloratúrszopránja, aki a londoni Royal Opera House színpadán sötét, metsző vokális éllel és elementáris színészi erővel kelti életre az Éj királynőjét.',
+    laymanProfile:
+      'Bajor világsztár szoprán, akinek londoni Éj királynője-alakítása a YouTube egyik leghíresebb operavideója: nemcsak elénekli a lehetetlen magas hangokat, hanem félelmetesen el is játssza a szerepet!',
+    ...PERFORMER_BIOGRAPHIES['diana-damrau']!,
+  },
+  {
+    id: 'benjamin-zander',
+    name: 'Benjamin Zander',
+    role: 'karmester',
+    activeTradition: 'Brit-amerikai koncerttermi szimfonikus és pedagógiai hagyomány (Boston Philharmonic)',
+    artisticProfile:
+      'A Boston Philharmonic Orchestra alapító karmestere és világhírű zenei előadó, aki ünnepélyes arányérzékkel és gazdag színházi részletességgel vezényli A varázsfuvola nyitányát.',
+    laymanProfile:
+      'Karizmatikus brit-amerikai karmester és lelkes zenei mesélő, aki Bostoni Filharmonikusai élén különösen ünnepélyes, fennkölt fénnyel vezényli Mozart nyitányát.',
+    ...PERFORMER_BIOGRAPHIES['benjamin-zander']!,
+  },
+  {
+    id: 'brahms-fourhands-duo',
+    name: 'Négykezes zongoraduó (WoO 1)',
+    role: 'együttes',
+    activeTradition: '19. századi bécsi szalonzenei négykezes zongorahagyomány',
+    artisticProfile:
+      'Brahms teljes 21 Magyar táncát (WoO 1) az eredeti 1869-es négykezes zongorakiadásban megszólaltató stúdióformáció, kristálytiszta ritmikával és hiteles fisz-moll 5. tánccal.',
+    laymanProfile:
+      'Két zongorista egyetlen hangszeren, pontosan úgy, ahogy Brahms 1869-ben megírta a Magyar táncokat: tiszta, feszes és magával ragadó stúdiófelvétel mind a 21 tánccal.',
+    ...PERFORMER_BIOGRAPHIES['brahms-fourhands-duo']!,
+  },
+  {
+    id: 'piano-ensemble-yus',
+    name: 'Piano Ensemble Y us',
+    role: 'együttes',
+    activeTradition: 'Kortárs dél-koreai koncerttermi négykezes zongoraiskola',
+    artisticProfile:
+      'Park Jin-hyung és Kang Hye-ri zongoraduója, amely élő fesztiválkoncerten sziporkázó dinamikával, rugalmas csárdás-rubatóval és látványos összjátékkal játssza Brahms Magyar táncait.',
+    laymanProfile:
+      'Két fiatal dél-koreai zongoraművész (Park Jin-hyung és Kang Hye-ri), akik élő koncerten elképesztő tűzzel, mosollyal és villámgyors kézváltásokkal keltik életre Brahms csárdásait.',
+    ...PERFORMER_BIOGRAPHIES['piano-ensemble-yus']!,
+  },
+  {
+    id: 'akademie-fuer-alte-musik-berlin',
+    name: 'Akademie für Alte Musik Berlin (Akamus)',
+    role: 'együttes',
+    activeTradition: 'Német historikus régizenei kamarazenekari iskola (Berlin, 1982 óta)',
+    artisticProfile:
+      'A világ egyik vezető korabeli hangszeres barokk zenekara, amely Georg Kallweit koncertmesteri vezetésével gazdag díszítésművészettel és aranyló hangzással adja elő Händel Vízizenéjét.',
+    laymanProfile:
+      'Világhírű berlini régizenei zenekar, amely korabeli barokk hangszereken, varázslatos nagytermi hangszínekkel és ünnepi eleganciával kelti életre Händel Vízizenéjét Amszterdamban.',
+    ...PERFORMER_BIOGRAPHIES['akademie-fuer-alte-musik-berlin']!,
+  },
+  {
+    id: 'gewandhaus-quartet',
+    name: 'Gewandhaus-Quartett',
+    role: 'együttes',
+    activeTradition: 'Lipcsei klasszikus kamarazenei hagyomány (1808 óta)',
+    artisticProfile:
+      'A világ legrégebbi, 1808 óta folyamatosan működő vonósnégyese, amely Stefan Adelmann nagybőgőssel Mozart eredeti öt szólóhangszeres felállásában, áttetsző eleganciával játssza a Kis éji zenét.',
+    laymanProfile:
+      'Több mint kétszáz éves lipcsei vonósnégyes: egyetlen nagybőgőssel kiegészülve pontosan úgy, öten szólaltatják meg a Kis éji zenét, ahogy Mozart 1787-ben megírta.',
+    ...PERFORMER_BIOGRAPHIES['gewandhaus-quartet']!,
+  },
+  {
+    id: 'tarmo-peltokoski',
+    name: 'Tarmo Peltokoski',
+    role: 'karmester',
+    activeTradition: 'Finn karmesteriskola (Jorma Panula tradíciója) és kortárs európai zenekari kultúra',
+    artisticProfile:
+      'A fiatal finn karmesternemzedék üstököse, aki a frankfurti hr-Sinfonieorchester élén szikrázó, feszes tempóval és borotvaéles polifonikus tisztasággal vezényli A varázsfuvola nyitányát.',
+    laymanProfile:
+      'Fiatal finn csodakarmester, aki elképesztő frissességgel, villamos energiával és sziporkázó lendülettel irányítja Mozart Varázsfuvola-nyitányát Frankfurtban.',
+    ...PERFORMER_BIOGRAPHIES['tarmo-peltokoski']!,
+  },
+  {
+    id: 'finnish-baroque-orchestra',
+    name: 'Finnish Baroque Orchestra (FiBO)',
+    role: 'együttes',
+    activeTradition: 'Észak-európai historikus régizenei előadási gyakorlat (korabeli hangszerek)',
+    artisticProfile:
+      '1989-ben alapított helsinki korabeli hangszeres barokk zenekar, amely natúrkürtökkel, barokk trombitákkal és bélhúros vonósokkal friss, táncos lendületben kelti életre Händel Vízizenéjét.',
+    laymanProfile:
+      'Lendületes finn régizenei zenekar, amely háromszáz éves típusú barokk kürtökön, trombitákon és vonósokon adja vissza Händel temzei vízi ünnepségének friss, élő csillogását.',
+    ...PERFORMER_BIOGRAPHIES['finnish-baroque-orchestra']!,
+  },
+  {
+    id: 'sebastian-weigle',
+    name: 'Sebastian Weigle',
+    role: 'karmester',
+    activeTradition: 'Német késő romantikus operai és szimfonikus hagyomány (Frankfurt / Bayreuth)',
+    artisticProfile:
+      'Egykori berlini első kürtös és a Frankfurti Operaház volt főzeneigazgatója, aki parádés rézfúvós- és fafúvós-egyensúllyal, szellemes mesélőkedvvel vezényli Richard Strauss Till Eulenspiegeljét.',
+    laymanProfile:
+      'Német sztárkarmester (eredetileg maga is első kürtös!), aki a frankfurti zenekarral elképesztő humorral és briliáns hangszerszólókkal meséli el Till Eulenspiegel csínyjeit.',
+    ...PERFORMER_BIOGRAPHIES['sebastian-weigle']!,
+  },
+  {
+    id: 'bremer-barockorchester',
+    name: 'Bremer Barockorchester',
+    role: 'együttes',
+    activeTradition: 'Német-nemzetközi historikus barokk régizenei műhely (Bréma)',
+    artisticProfile:
+      '2015-ben alapított brémai korabeli hangszeres együttes, amely gazdag templomi akusztikában, energikus ripieno-kontrasztokkal és beszédes barokk artikulációval játssza Corelli D-dúr concerto grossóját.',
+    laymanProfile:
+      'Fiatalos, tüzes német barokk együttes, amely egy gyönyörű brémai templomban, korabeli hangszereken ragyogtatja fel Corelli D-dúr concerto grossójának napsütéses energiáját.',
+    ...PERFORMER_BIOGRAPHIES['bremer-barockorchester']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -2116,6 +2331,16 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   MONTEVERDI_ORFEO,
   LISZT_TOTENTANZ,
   ORFF_CARMINA_BURANA,
+  VERDI_AIDA,
+  BRAHMS_HUNGARIAN_DANCES,
+  BEETHOVEN_SYM5,
+  BEETHOVEN_EGMONT,
+  MOZART_EINE_KLEINE,
+  MOZART_ZAUBERFLOTE_OVERTURE,
+  MOZART_ZAUBERFLOTE_QUEEN,
+  HANDEL_WATER_MUSIC,
+  STRAUSS_TILL_EULENSPIEGEL,
+  CORELLI_OP6_4,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {
