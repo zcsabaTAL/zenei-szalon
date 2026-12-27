@@ -187,7 +187,11 @@ export function LineageStepPlayer({
             <span>{work.shortTitle}</span>
           </span>
           <span className="lineage-step-player__rec-meta tabular-nums">
-            {activeRec.performerSummary} ({activeRec.recordingYear})
+            {activeRec.performerSummary.includes(
+              String(activeRec.recordingYear),
+            )
+              ? activeRec.performerSummary
+              : `${activeRec.performerSummary} (${activeRec.recordingYear})`}
           </span>
         </div>
 
@@ -322,9 +326,13 @@ export function LineageStepPlayer({
                       <span className="lineage-recording-pill__name">
                         {rec.performerSummary}
                       </span>
-                      <span className="lineage-recording-pill__year tabular-nums">
-                        {rec.recordingYear}
-                      </span>
+                      {!rec.performerSummary.includes(
+                        String(rec.recordingYear),
+                      ) && (
+                        <span className="lineage-recording-pill__year tabular-nums">
+                          {rec.recordingYear}
+                        </span>
+                      )}
                       {isFav && (
                         <span
                           className="lineage-recording-pill__star"

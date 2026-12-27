@@ -42,6 +42,7 @@ describe('catalogFilter service', () => {
         (w) => w.id,
       ),
     ).toEqual([
+      'purcell-dido-lament',
       'bach-bwv582',
       'corelli-op6-4',
       'telemann-trumpet-d',
@@ -92,7 +93,9 @@ describe('catalogFilter service', () => {
         (w) => w.id,
       ),
     ).toEqual([
+      'rossini-barber-overture',
       'gruber-silent-night',
+      'verdi-nabucco-va-pensiero',
       'adam-o-holy-night',
       'liszt-totentanz',
       'liszt-sonata-bminor',
@@ -100,6 +103,7 @@ describe('catalogFilter service', () => {
       'brahms-hungarian-dances',
       'verdi-aida',
       'mussorgsky-pictures',
+      'bizet-carmen-overture-habanera',
       'brahms-sym4',
       'tchaikovsky-nutcracker',
       'rachmaninoff-op3-2',
@@ -139,8 +143,10 @@ describe('catalogFilter service', () => {
       'haydn-sym94',
       'beethoven-sym5',
       'beethoven-sym7',
+      'beethoven-sym9',
       'brahms-sym4',
       'mahler-sym5',
+      'shostakovich-sym5',
     ]);
 
     expect(
@@ -157,10 +163,14 @@ describe('catalogFilter service', () => {
       ),
     ).toEqual([
       'monteverdi-orfeo',
+      'purcell-dido-lament',
       'mozart-zauberflote-overture',
       'mozart-zauberflote-queen',
+      'rossini-barber-overture',
+      'verdi-nabucco-va-pensiero',
       'wagner-tristan',
       'verdi-aida',
+      'bizet-carmen-overture-habanera',
       'puccini-tosca',
     ]);
 
@@ -216,6 +226,7 @@ describe('catalogFilter service', () => {
       'josquin-ave-maria',
       'bakfark-fantasia',
       'monteverdi-orfeo',
+      'purcell-dido-lament',
       'bach-bwv582',
       'corelli-op6-4',
       'telemann-trumpet-d',
@@ -226,12 +237,15 @@ describe('catalogFilter service', () => {
       'mozart-zauberflote-queen',
       'mozart-ave-verum',
       'beethoven-egmont',
+      'rossini-barber-overture',
       'gruber-silent-night',
+      'verdi-nabucco-va-pensiero',
       'adam-o-holy-night',
       'liszt-totentanz',
       'wagner-tristan',
       'brahms-hungarian-dances',
       'verdi-aida',
+      'bizet-carmen-overture-habanera',
       'rachmaninoff-op3-2',
       'strauss-till-eulenspiegel',
       'puccini-tosca',
@@ -316,7 +330,12 @@ describe('catalogFilter service', () => {
         },
         COMPOSERS,
       ).map((w) => w.id),
-    ).toEqual(['beethoven-sym7', 'brahms-sym4', 'leontovych-carol']);
+    ).toEqual([
+      'purcell-dido-lament',
+      'beethoven-sym7',
+      'brahms-sym4',
+      'leontovych-carol',
+    ]);
 
     expect(
       filterCatalogWorks(
@@ -329,6 +348,7 @@ describe('catalogFilter service', () => {
         COMPOSERS,
       ).map((w) => w.id),
     ).toEqual([
+      'purcell-dido-lament',
       'bach-bwv582',
       'beethoven-sym7',
       'brahms-sym4',
@@ -346,8 +366,10 @@ describe('catalogFilter service', () => {
     ).toEqual([
       'bach-bwv988',
       'mahler-sym5',
+      'beethoven-sym9',
       'orff-carmina-burana',
       'handel-messiah-part1',
+      'shostakovich-sym5',
       'handel-water-music',
       'richter-recomposed',
       'brahms-sym4',
@@ -385,6 +407,7 @@ describe('catalogFilter service', () => {
       'telemann-trumpet-d',
       'monteverdi-orfeo',
       'mozart-zauberflote-overture',
+      'rossini-barber-overture',
       'verdi-aida',
       'hildegard-o-ignis',
       'josquin-ave-maria',
@@ -392,7 +415,10 @@ describe('catalogFilter service', () => {
       'hurrian-hymn-h6',
       'carmina-burana-medieval',
       'danse-macabre-medieval',
+      'purcell-dido-lament',
+      'verdi-nabucco-va-pensiero',
       'adam-o-holy-night',
+      'bizet-carmen-overture-habanera',
       'prokofiev-romeo-juliet',
       'alfonso-cantigas',
       'handel-messiah',
@@ -426,13 +452,17 @@ describe('catalogFilter service', () => {
       'hurrian-hymn-h6',
       'carmina-burana-medieval',
       'danse-macabre-medieval',
+      'purcell-dido-lament',
+      'verdi-nabucco-va-pensiero',
       'adam-o-holy-night',
+      'bizet-carmen-overture-habanera',
       'prokofiev-romeo-juliet',
       'hildegard-o-ignis',
       'josquin-ave-maria',
       'brahms-hungarian-dances',
       'monteverdi-orfeo',
       'mozart-zauberflote-overture',
+      'rossini-barber-overture',
       'verdi-aida',
       'telemann-trumpet-d',
       'beethoven-egmont',
@@ -469,8 +499,10 @@ describe('catalogFilter service', () => {
       'brahms-sym4',
       'richter-recomposed',
       'handel-water-music',
+      'shostakovich-sym5',
       'handel-messiah-part1',
       'orff-carmina-burana',
+      'beethoven-sym9',
       'mahler-sym5',
       'bach-bwv988',
     ]);
@@ -479,10 +511,10 @@ describe('catalogFilter service', () => {
   it('computes accurate era, genre, and composer facets', () => {
     const facets = getAvailableFilterFacets(SALON_WORKS, COMPOSERS);
     expect(facets.eras).toEqual([
-      { id: 'barokk', count: 13 },
-      { id: 'klasszika', count: 8 },
-      { id: 'romantika', count: 15 },
-      { id: 'huszadik-szazad', count: 12 },
+      { id: 'barokk', count: 14 },
+      { id: 'klasszika', count: 9 },
+      { id: 'romantika', count: 18 },
+      { id: 'huszadik-szazad', count: 13 },
       { id: 'okor', count: 2 },
       { id: 'kozepkor', count: 6 },
       { id: 'reneszansz', count: 4 },
@@ -531,6 +563,10 @@ describe('catalogFilter service', () => {
       'monteverdi',
       'carl-orff',
       'verdi',
+      'purcell',
+      'rossini',
+      'bizet',
+      'shostakovich',
     ]);
     expect(facets.composers.find((c) => c.id === 'liszt')?.count).toBe(2);
     expect(facets.composers.find((c) => c.id === 'ravel')?.count).toBe(2);

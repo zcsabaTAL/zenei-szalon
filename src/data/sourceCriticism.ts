@@ -2020,6 +2020,204 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'Corelli évtizedeken át csiszolgatta és játszotta a római palotákban az op. 6-os concertóit, mielőtt halála előtt sajtó alá rendezte volna őket! A kotta címlapjára ráadásul azt írta, hogy a kísérőzenekar mérete szabadon alakítható: kis szobában néhány vonóssal, ünnepi palotában hatalmas zenekarral is tökéletesen működik.',
     citationIds: ['grebneva-2018', 'allsop-1999', 'harnoncourt-1989'],
   },
+
+  'purcell-dido-lament': {
+    workId: 'purcell-dido-lament',
+    headline:
+      'Elveszett autográf, az 1689-es Chelsea-szövegkönyv, a 18. századi Tenbury-kézirat és a continuo-realizáció szabadsága',
+    autographAndPrimarySource:
+      'Henry Purcell Dido és Aeneas (Z. 626) című operájának saját kezű autográf partitúrája nem maradt fenn. Az 1689 körüli londoni (Chelsea, Josias Priest lánynevelő intézete) előadásról nyomtatott librettó maradt fenn, míg a legfontosabb fennmaradt zenekari kottamásolat (a híres Tenbury-kézirat, ma az oxfordi Bodleian Library gyűjteményében) közel nyolcvan évvel később, 1775 körül készült.',
+    editionMilestones: [
+      {
+        yearOrEra: '1689 körül',
+        label: 'Chelsea-i szövegkönyv (Nahum Tate librettója)',
+        detail:
+          'A Josias Priest chelsea-i leányiskolájának bemutatójára nyomtatott szövegkönyv megőrizte a teljes prológust és a II. felvonás zárókórusát, amelyek zenéje elveszett, míg Dido III. felvonásbeli siráma hiánytalanul fennmaradt a másolatokban.',
+      },
+      {
+        yearOrEra: '1775 - 1785 körül',
+        label: 'A Tenbury- (Bodleian) és a Tatton Park-kéziratok',
+        detail:
+          'A két fő 18. századi másolat apró ritmikai és díszítési eltérésekkel őrizte meg a „Thy hand, Belinda” recitatívót és a „When I am laid in earth” passacagliát, számozatlan basso continuo vonallal.',
+      },
+      {
+        yearOrEra: '1889 / 1979',
+        label: 'Purcell Society összkiadás és Margaret Laurie kritikai revíziója (Novello)',
+        detail:
+          'A modern forráskritika megtisztította a partitúrát a 19. századi szimfonikus romantikus betoldásoktól, visszaadva a négyes barokk vonóskar és a rugalmas continuo-hangszerek áttetsző eredetijét.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel sem autográf, sem 17. századi nyomtatott partitúra nem maradt fenn, az előadók élő művészi döntése a basso continuo hangszerezése (csembaló, teorb, barokk gitár, viola da gamba), a recitativo szabad deklamációs ritmikája, valamint az ária két nagy szövegszakaszának barokk díszítése. Kate Lindsey és William Christie sötétebb, színpadias drámája, illetve Anna Dennis és a Voices of Music áttetsző kamarazenei olvasata egyaránt hiteles választ ad erre a nyitott forráshelyzetre.',
+    laymanTakeaway:
+      'Purcell eredeti kézirata sajnos elveszett, így Dido sirámát egy közel száz évvel később lemásolt kottából ismerjük! Mivel a kíséretet csak egyetlen mély vonal jelöli, minden barokk együttes szabadon döntheti el, mennyi lanttal, csembalóval és finom díszítéssel kíséri Dido utolsó búcsúját.',
+    citationIds: ['ockelford-2009', 'shea-2020', 'harnoncourt-1989'],
+  },
+
+  'rossini-barber-overture': {
+    workId: 'rossini-barber-overture',
+    headline:
+      'A bolognai autográf, két korábbi komoly opera újrahasznosított nyitánya és a Zedda-féle kritikai urtext',
+    autographAndPrimarySource:
+      'Gioachino Rossini A sevillai borbély (1816) című operájának autográf partitúrája a bolognai Museo internazionale e biblioteca della musica gyűjteményében őrződik, ám az eredeti kéziratból hiányzik maga a nyitány: Rossini az 1816. február 20-i római ősbemutató szűk határideje miatt először más nyitányt, majd röviddel később saját korábbi komoly operáinak (Aureliano in Palmira, 1813; Elisabetta, regina d\'Inghilterra, 1815) E-dúr nyitányát kapcsolta végleg az operához.',
+    editionMilestones: [
+      {
+        yearOrEra: '1813 / 1815',
+        label: 'A nyitány előélete: Aureliano in Palmira és Elisabetta',
+        detail:
+          'Az eredetileg Esz-dúrban (Aureliano), majd E-dúrban (Elisabetta, a nápolyi San Carlo zenekarára áthangszerelve) bemutatott nyitány tökéletesen működött a vígoperai kontextusban is.',
+      },
+      {
+        yearOrEra: '1816',
+        label: 'Római ősbemutató (Teatro Argentina) és korai olasz kéziratos szólamok',
+        detail:
+          'A nyitány gyorsan elválaszthatatlanná vált A sevillai borbélytól, de a 19. századi kereskedelmi kiadások (Ricordi, Breitkopf) súlyosbították a rézfúvós- és ütőhangszeres apparátust.',
+      },
+      {
+        yearOrEra: '1969 / 2008',
+        label: 'Alberto Zedda (Ricordi) és a Fondazione Rossini kritikai kiadásai',
+        detail:
+          'Alberto Zedda forráskritikai munkája megtisztította a partitúrát a 19. századi hozzáadott harsonáktól és nehézkes dinamikáktól, visszaadva Rossini karcsú, csípős, fürge fafúvós- és vonóshangzását.',
+      },
+    ],
+    interpretiveCrux:
+      'A kritikai kiadás megmutatta, hogy Rossini eredeti zenekara sokkal karcsúbb, fürgébb és kamarazeneibb volt, mint a késő 19. századi nagyoperai hagyomány. Diego Fasolis és az I Barocchisti korhű 1816-os hangszeres előadása, valamint Alessandro Bonato és az Arena di Verona modern nagyzenekari olvasata pontosan ezt a két évszázados előadástörténeti ívet állítja párhuzamba.',
+    laymanTakeaway:
+      'Rossini olyan gyorsan írt operát, hogy A sevillai borbély világhírű nyitányát valójában két korábbi, komoly operájából mentette át! A modern kottakutatók ráadásul megtisztították a partitúrát a későbbi túl harsány kiegészítésektől, így ma újra hallhatjuk az 1816-os, sziporkázóan könnyed eredetit.',
+    citationIds: ['rothstein-2008', 'milella-2022', 'pipas-2025'],
+  },
+
+  'bizet-carmen-overture-habanera': {
+    workId: 'bizet-carmen-overture-habanera',
+    headline:
+      'A párizsi BnF-autográf, a 13-szor átírt belépőária, Sebastián Iradier „El Arreglito” forrása és az Oeser- vs. Choudens-kiadás',
+    autographAndPrimarySource:
+      'Georges Bizet 1874 - 1875-ös autográf partitúrája és a párizsi Opéra-Comique ősbemutatójának eredeti próbakönyvei a párizsi Bibliothèque nationale de France (BnF) gyűjteményében maradtak fenn. A korabeli források tanúsága szerint Bizet a primadonna, Célestine Galli-Marié kérésére több mint tucatszor írta újra Carmen belépőjét, mielőtt a kubai ritmusú Habanera megszületett.',
+    editionMilestones: [
+      {
+        yearOrEra: '1863 körül / 1875',
+        label: 'Sebastián Iradier „El Arreglito” és a Habanera megszületése',
+        detail:
+          'Bizet kezdetben népdalnak hitte a baszk zeneszerző, Sebastián Iradier Párizsban kiadott habanera-dalát; amikor megtudta a szerző nevét, becsületesen megjegyzést illesztett a kottába, miközben harmóniailag és drámailag teljesen újjáalkotta a dallamot.',
+      },
+      {
+        yearOrEra: '1875. márc. 3. / jún.',
+        label: 'Az Opéra-Comique bemutatója és a korai Choudens-zongorakivonat',
+        detail:
+          'Bizet még maga ellenőrizte az 1875-ös Choudens-zongorakivonatot, de korai halála (1875. június 3.) miatt a teljes zenekari partitúra nyomtatását már nem élte meg; Ernest Guiraud 1875 őszén a bécsi bemutatóra énekelt recitatívókkal váltotta fel az eredeti prózai dialógusokat.',
+      },
+      {
+        yearOrEra: '1964 / 2013',
+        label: 'Fritz Oeser (Bärenreiter) és Richard Langham Smith / Paul Prévost kritikai kiadásai',
+        detail:
+          'A modern Carmen-filológia gondosan elválasztja Bizet saját 1875-ös párizsi próbajavításait Guiraud posztumusz változtatásaitól, pontosítva a Habanera agogikai, pizzicato- és kórusbelépési részleteit.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel Bizet mindössze három hónappal az ősbemutató után meghalt, a Carmen a 19. századi operairodalom egyik legbonyolultabb kiadástörténetű műve (prózai dialógusok vs. Guiraud-recitatívók). Maga a Habanera azonban Bizet saját kezű, véglegesített remekműve, amelyben az énekesnő szabad rubatója, a d-moll és D-dúr modális fényváltás és a cselló-ostinato feszes pulzusa közötti egyensúly dönti el a karakter varázsát.',
+    laymanTakeaway:
+      'Bizet a legenda szerint tizenháromszor írta újra Carmen belépőjét, mert a főszereplő énekesnőnek egyik sem tetszett, míg végül egy kubai táncdalból megszületett a Habanera! Amikor Bizet megtudta, hogy az alaptéma nem népdal, hanem Sebastián Iradier szerzeménye, becsületesen beleíratta a kottába a nevét.',
+    citationIds: ['robin-2020', 'blaszkiewicz-2022', 'omt-modal-mixture'],
+  },
+
+  'beethoven-sym9': {
+    workId: 'beethoven-sym9',
+    headline:
+      'A berlini autográf (UNESCO Világemlékezet), az 1826-os Schott-elsőkiadás és Beethoven vitatott metronómszámai',
+    autographAndPrimarySource:
+      'Ludwig van Beethoven IX. szimfóniájának (op. 125, 1822 - 1824) autográf partitúrája főként a berlini Staatsbibliothek zu Berlin gyűjteményében (kisebb részei a bonni Beethoven-Hausban és a párizsi BnF-ben) maradt fenn, és 2001-ben a világ első zeneműveként felkerült az UNESCO Világemlékezet (Memory of the World) listájára.',
+    editionMilestones: [
+      {
+        yearOrEra: '1824. máj. 7.',
+        label: 'Bécsi ősbemutató (Kärntnertortheater) és másolati bemutatópartitúra',
+        detail:
+          'A már teljesen süket Beethoven személyes jelenlétében, Michael Umlauf gyakorlati irányításával hangzott el először a mű; a másolati szólamok és a londoni Filharmóniai Társaságnak küldött példány fontos eltéréseket is rögzít.',
+      },
+      {
+        yearOrEra: '1826',
+        label: 'B. Schott\'s Söhne első nyomtatott partitúrája (Mainz) és Beethoven metronómjelzései',
+        detail:
+          'A mainzi Schott kiadó 1826 augusztusában jelentette meg az első teljes partitúrát, röviddel később pedig Beethoven unokaöccsével, Karllal közösen véglegesítette a szimfónia híres, élénk metronómszámait.',
+      },
+      {
+        yearOrEra: '1996 / 2005',
+        label: 'Jonathan Del Mar (Bärenreiter) és a Beethoven-Haus kritikai urtext kiadásai',
+        detail:
+          'Jonathan Del Mar több száz elírást, dinamikai és artikulációs eltérést javított ki a 19. századi Breitkopf-kiadáshoz képest, többek között a kontrafagott, a harsonák és a finálé tempóváltásainak pontos szövegét.',
+      },
+    ],
+    interpretiveCrux:
+      'A IX. szimfónia legnagyobb forráskritikai vitája máig Beethoven 1826-os metronómszámai körül zajlik (Marten Noorduin, 2020): különösen a III. tétel Adagio molto e cantabile (negyed = 60) és a IV. tétel Alla Marcia (pontozott negyed = 84) tűnt a késő romantikus hagyományban túl gyorsnak, sőt sokan egykor elírásnak vagy hibás metronómnak vélték. A modern kutatás azonban igazolta, hogy a korhű hangszeres együttesekkel (mint Jordi Savall) ezek a tempók természetesen és drámai erővel működnek.',
+    laymanTakeaway:
+      'Beethoven IX. szimfóniájának kézirata volt a történelem legelső zeneműve, amely felkerült az UNESCO Világemlékezet listájára! A karmesterek máig szenvedélyesen vitatkoznak a 1826-ban megadott metronómszámokon, és a Szalonban Orozco-Estrada és Jordi Savall felvételén a saját füleddel hallhatod a különbséget.',
+    citationIds: ['noorduin-2020', 'stayer-1995', 'rosen-1977', 'caplin-2010'],
+  },
+
+  'verdi-nabucco-va-pensiero': {
+    workId: 'verdi-nabucco-va-pensiero',
+    headline:
+      'A milánói Ricordi-autográf, Roger Parker 1988-as kritikai kiadása és a Risorgimento-legenda forráskritikája',
+    autographAndPrimarySource:
+      'Giuseppe Verdi 1841 őszén befejezett Nabucco-autográfja a milánói Archivio Storico Ricordi gyűjteményében maradt fenn. A kézirat tanúsága szerint Verdi rendkívül pontos dinamikai íveket („sotto voce”, „con dolore”, a „O mia patria” hirtelen forte kitörése és az elhaló Fisz-dúr zárlat) írt elő a III. felvonásbeli rabszolgakórushoz.',
+    editionMilestones: [
+      {
+        yearOrEra: '1842. márc. 9.',
+        label: 'Milánói Scala ősbemutató és Giovanni Ricordi első zongorakivonata',
+        detail:
+          'A Nabucco átütő sikert aratott a Scalában, de Roger Parker (2012) levéltári sajtókutatása igazolta, hogy az 1842-es beszámolók még nem a „Va, pensierót” emelték ki forradalmi jelszóként, hanem az opera több nagy számát, köztük a záró „Immenso Jehova” kórust.',
+      },
+      {
+        yearOrEra: '1851 / 1901',
+        label: 'Korai nyomtatott partitúrák és Verdi 1901-es milánói temetése',
+        detail:
+          'Az 1861-es olasz egyesülés utáni évtizedekben, majd végleg Verdi 1901-es milánói gyászmenetén (ahol Arturo Toscanini 820 fős kórussal és zenekarral vezényelte) forrt össze végérvényesen a „Va, pensiero” az olasz nemzeti emlékezettel.',
+      },
+      {
+        yearOrEra: '1988',
+        label: 'Roger Parker kritikai összkiadása (University of Chicago Press / Ricordi)',
+        detail:
+          'A The Works of Giuseppe Verdi sorozat kritikai kiadása (WGV I/3) visszaállította Verdi eredeti 1842-es artikulációját, dinamikai finomságait és a korai olasz zenekar cimbasso- és rézfúvós-egyensúlyát.',
+      },
+    ],
+    interpretiveCrux:
+      'A „Va, pensiero” kettős forráskritikai tanulságot hordoz. Egyfelől történészi szinten el kell választanunk az 1842-es milánói operaházi sikert a későbbi Risorgimento-mitológiától (Roger Parker, 2012). Másfelől zenei szinten Verdi kézirata nem harsány, katonás indulót, hanem sotto voce, törékeny, bensőséges honvágy-imát ír elő, amelyben éppen a halk, összezáró unisono teszi megrendítővé az „O mia patria” négyszólamú kitörését.',
+    laymanTakeaway:
+      'A kotta és a régi milánói újságok izgalmas titkot árulnak el: a „Va, pensiero” nem rögtön 1842-ben, az ősbemutatón vált politikai lázadás himnuszává, hanem évtizedekkel később! És ha megnézed Verdi eredeti kéziratát, nem harsány kiabálást, hanem finom, fájdalmas, suttogva induló közös imát kért a kórustól.',
+    citationIds: ['bonomi-2013', 'parker-2012', 'rothstein-2008'],
+  },
+
+  'shostakovich-sym5': {
+    workId: 'shostakovich-sym5',
+    headline:
+      'Az 1937-es moszkvai autográf, a finálé metronóm-eltérése (negyed = 188 vs. nyolcad = 188) és a Testimony-vita forráskritikája',
+    autographAndPrimarySource:
+      'Dmitrij Sosztakovics V. szimfóniájának (op. 47, 1937. április - július) autográf partitúrája a moszkvai Glinka Zenemúzeum (Orosz Nemzeti Zenei Múzeum) gyűjteményében őrződik. A mű 1937. november 21-i leningrádi ősbemutatóját Jevgenyij Mravinszkij vezényelte, szoros műhelyegyüttműködésben a zeneszerzővel.',
+    editionMilestones: [
+      {
+        yearOrEra: '1937. nov. 21. / 1939',
+        label: 'Leningrádi ősbemutató (Mravinszkij) és első Muzgiz partitúrakiadás',
+        detail:
+          'A leningrádi bemutató elsöprő közönségsikere után az 1939-es első nyomtatott szovjet kiadás (Muzgiz) rögzítette a partitúrát, ám több későbbi nyugati és szovjet utánnyomásban kritikus metronómszám-eltérés keletkezett a IV. tétel zárókódájánál.',
+      },
+      {
+        yearOrEra: '1959 / 1979',
+        label: 'Bernstein New York-i lemeze és a Szolomon Volkov-féle „Tanúvallomás” vita',
+        detail:
+          'Leonard Bernstein 1959-es felvétele az egyik (gyorsabb) kottahagyományt terjesztette el Nyugaton, majd 1979-ben Szolomon Volkov Testimony című, forráskritikailag erősen vitatott kötete világszerte éles tudományos vitát indított a finálé „kényszerített öröméről”.',
+      },
+      {
+        yearOrEra: '1980 / 2004',
+        label: 'Összkiadás és DSCH New Collected Works (Vol. 5, Moszkva)',
+        detail:
+          'A modern DSCH kritikai összkiadás (amely EU-ban 2046-ig szerzői jogi védelem alatt áll!) összevetette az 1937-es autográfot és a korai leningrádi szólamokat, megerősítve a kódában a súlyos, lassú nyolcad = 188 (negyed = 94) lüktetés autentikus gyökereit.',
+      },
+    ],
+    interpretiveCrux:
+      'A 20. századi zenetudomány egyik leghíresebb kottahiba- és tempóvitája a IV. tétel 131. próbaszámnál kezdődő D-dúr kódájához kötődik: a régi nyugati kiadásokban szereplő negyed = 188 felirat szinte eszelősen gyors, míg a nyolcad = 188 (negyed = 94) súlyos, nehézkes, kényszerített menetelést eredményez. A modern forráskritika (Pauline Fairclough, 2018) hangsúlyozza, hogy a vitatott 1979-es Volkov-idézetek nélkül is maga az 1937-es történelmi helyzet és a partitúra belső szerkezete (a 252 ütésnyi görcsös A-hang, a Puskin-idézet és a Largo gyásza) hitelesen hordozza a mű kétértelmű drámáját.',
+    laymanTakeaway:
+      'Elképesztő kottatörténeti rejtély áll az V. szimfónia híres befejezése mögött! Egyetlen kottabeli tempójelzés-eltérés miatt egyes karmesterek kétszer gyorsabban, mámoros diadalként, mások pedig fojtogatóan lassú, fogcsikorgató menetelésként vezénylik a záró D-dúr akkordokat. Hallgasd össze David Afkham és Semyon Bychkov felvételét a Szalonban!',
+    citationIds: ['hussey-2003', 'brown-2009', 'fairclough-2018'],
+  },
 };
 
 export function getSourceCriticismForWork(

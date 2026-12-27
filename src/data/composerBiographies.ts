@@ -183,6 +183,7 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
         title: 'Kései alkotói korszak: IX. szimfónia és kései vonósnégyesek',
         detail:
           'A Hammerklavier-szonáta, a Diabelli-variációk, a Missa solemnis, a IX. szimfónia (1824) és a kései vonósnégyesek (köztük a Große Fuge) a kontrapunktikus és formai szabadság új korszakát nyitották meg.',
+        highlightsSalonWorkId: 'beethoven-sym9',
       },
     ],
     historicalInfluences: [
@@ -3619,9 +3620,10 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
       {
         period: '1842 - 1850',
         place: 'Milánó, Velence és Róma',
-        title: 'A Nabucco áttörése és a Risorgimento hangja',
+        title: 'A Nabucco áttörése és a korai operák évei',
         detail:
-          'A Nabucco (1842) „Va, pensiero” kórusa az olasz szabadságmozgalom himnuszává vált; e viharos években született az Ernani és a Macbeth is.',
+          'A Nabucco (1842) milánói sikere egy csapásra elindította Verdi pályáját; híres „Va, pensiero” kórusa a modern forráskritika (Roger Parker, 2012) szerint nem azonnal 1842-ben vált forradalmi indulóvá, hanem az 1848 - 1861-es egyesítési évtizedek emlékezetében és az 1901-es gyászmeneten forrt össze az olasz szabadságvággyal. Ebben a korszakban született az Ernani és a Macbeth is.',
+        highlightsSalonWorkId: 'verdi-nabucco-va-pensiero',
       },
       {
         period: '1851 - 1853',
@@ -3681,6 +3683,363 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Giuseppe_Verdi',
     wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Giuseppe_Verdi',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  purcell: {
+    portrait: {
+      fileName: 'purcell.jpg',
+      altText:
+        'Henry Purcell portréja (John Closterman műhelye, 1695 körül, National Portrait Gallery, London)',
+      caption: 'John Closterman festménye (1695 körül)',
+      creator: 'John Closterman',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Henry_Purcell_by_John_Closterman.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1659. szeptember 10. (körül), Westminster, London',
+    deathDateAndPlace: '1695. november 21., Westminster, London',
+    nationalityOrOrigin: 'Angol (London / Westminster)',
+    majorCenters: ['London (Westminster Abbey, Chapel Royal, Chelsea)'],
+    biographyNarrative:
+      'Henry Purcell az angol barokk zene legnagyobb mestere és a restaurációs London zenei életének központi alakja volt, aki mindössze 36 éves életében páratlan gazdagságú egyházi, udvari, hangszeres és színpadi életművet hagyott hátra. A londoni Westminsterben nőtt fel zenészcsaládban: fiúkóristaként a királyi kápolnában (Chapel Royal) nevelkedett, majd 1679-ben, mindössze húszéves korában John Blow utódjaként a Westminster Abbey orgonistája lett, 1682-től pedig a Chapel Royal orgonistai tisztségét is betöltötte.\n\nHárom angol uralkodó (II. Károly, II. Jakab, majd III. Vilmos és II. Mária) udvarának szolgált orgonistaként, királyi hangszerfelügyelőként és zeneszerzőként. Művészetében a régi angol polifonikus hagyományt (William Byrd és Orlando Gibbons örökségét) olasz dallamossággal, harmóniai merészséggel és francia táncritmusokkal egyesítette, miközben az angol nyelv lejtését páratlan természetes beszédszerűséggel ültette át énekszólamokba.\n\n1689 körül Josias Priest chelsea-i lánynevelő intézete számára alkotta meg egyetlen teljesen végigénekelt operáját, a Dido és Aeneast (Z. 626), amelynek III. felvonásbeli búcsújelenete („When I am laid in earth”) a barokk lamento-irodalom egyik legnagyobb remekműve lett. Később sorra írta nagyszabású angol félig-operáit (King Arthur, The Fairy-Queen, Dioclesian) és Mária királynő 1695-ös temetési zenéjét; alig néhány hónappal később maga is elhunyt, és a Westminster Abbey-ben, orgonája közelében helyezték örök nyugalomra.',
+    biographyTimeline: [
+      {
+        period: '1659 - 1678',
+        place: 'Westminster, London',
+        title: 'Fiúkórista a Chapel Royalban és korai udvari szolgálat',
+        detail:
+          'Zenészcsaládból indulva a királyi kápolna énekkarában tanult, majd hangszergondnokként és a királyi vonószenekar zeneszerzőjeként kezdte pályáját.',
+      },
+      {
+        period: '1679 - 1685',
+        place: 'London (Westminster Abbey és Chapel Royal)',
+        title: 'A Westminster Abbey orgonistája és kamarazenei remekek',
+        detail:
+          'Húszévesen átvette a Westminster Abbey orgonistai székét John Blow-tól; ekkor születtek híres vonós fantáziái, triószonátái és II. Jakab koronázási himnuszai.',
+      },
+      {
+        period: '1689',
+        place: 'Chelsea, London',
+        title: 'Dido és Aeneas (Z. 626) és a halhatatlan Dido-sirám',
+        detail:
+          'Josias Priest chelsea-i lányiskolája számára megkomponálta a Dido és Aeneas kamaraoperát, amelynek öttütemes kromatikus basszusra épülő siráma az angol barokk örök csúcspontja lett.',
+        highlightsSalonWorkId: 'purcell-dido-lament',
+      },
+      {
+        period: '1690 - 1695',
+        place: 'London',
+        title: 'Nagy félig-operák, királynői gyászzene és korai halál',
+        detail:
+          'A londoni színházak számára megalkotta a King Arthur és a The Fairy-Queen zenéjét, valamint Mária királynő temetési muzsikáját; 1695 novemberében, 36 évesen hunyt el, és a Westminster Abbey-ben nyugszik.',
+      },
+    ],
+    historicalInfluences: [
+      'Angol reneszánsz és kora barokk polifónia (William Byrd, Matthew Locke, John Blow)',
+      'Itáliai barokk monódia, lamento-basszus és triószonáta (Monteverdi, Carissimi, Corelli)',
+      'Francia udvari nyitány- és táncstílus (Jean-Baptiste Lully)',
+    ],
+    historicalLegacy:
+      'Az „Orpheus Britannicus” néven tisztelt Purcell megteremtette az angol nyelvű barokk drámai énekművészet etalonját: közvetlenül hatott Georg Friedrich Händel londoni stílusára, a 20. században pedig Benjamin Britten és az angol zenei reneszánsz mesterei merítettek belőle életre szóló ihletet.',
+    keyWorks: [
+      {
+        title: 'Dido és Aeneas',
+        catalogOrYear: 'Z. 626 (1689 körül)',
+        significance:
+          'Az angol barokk opera első remekműve, benne Dido kromatikus ground bass sirámával.',
+      },
+      {
+        title: 'King Arthur és The Fairy-Queen',
+        catalogOrYear: 'Z. 628 (1691) / Z. 629 (1692)',
+        significance:
+          'A restaurációs londoni zenés színház (semi-opera) színgazdag, fantáziadús csúcsalkotásai.',
+      },
+      {
+        title: 'Music for the Funeral of Queen Mary',
+        catalogOrYear: 'Z. 860 (1695)',
+        significance:
+          'Komor rézfúvós- és kórusremekmű, amely hónapokkal később maga Purcell temetésén is felcsendült.',
+      },
+      {
+        title: 'Fantáziák viola da gambákra és triószonáták',
+        catalogOrYear: '1680 - 1683',
+        significance:
+          'A kontrapunktikus angol konszort-hagyomány és az olasz barokk szonáta merész szintézise.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Henry_Purcell',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Henry_Purcell',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  rossini: {
+    portrait: {
+      fileName: 'rossini.jpg',
+      altText:
+        'Gioachino Rossini portréfotója Párizsban (Étienne Carjat, 1865)',
+      caption: 'Étienne Carjat párizsi portréfotója (1865)',
+      creator: 'Étienne Carjat',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Composer_Rossini_G_1865_by_Carjat.jpg',
+      objectPosition: 'center 22%',
+    },
+    birthDateAndPlace: '1792. február 29., Pesaro (Pápai Állam)',
+    deathDateAndPlace: '1868. november 13., Passy (Párizs)',
+    nationalityOrOrigin: 'Olasz (Pesaro / Bologna / Nápoly / Párizs)',
+    majorCenters: ['Bologna', 'Velence', 'Milánó', 'Róma', 'Nápoly', 'Párizs'],
+    biographyNarrative:
+      'Gioachino Antonio Rossini a 19. század első felének legünnepeltebb olasz operakomponistája, a bel canto vígopera (opera buffa) és a komoly opera (opera seria) megújítója volt, akit kortársai a „pesarói hattyú” néven emlegettek. Kürtös édesapja és énekesnő édesanyja révén gyermekkorától színházak között nőtt fel, majd a bolognai Liceo Musicalében tanult, ahol Haydn és Mozart partitúráiért rajongva „il Tedeschino” (a kis német) becenevet kapott.\n\n1810 és 1829 között elképesztő tempóban harminckilenc operát komponált Európa vezető színpadaira: Velencében (Tancredi, Olasz nő Algírban), Milánóban, Nápolyban (ahol a San Carlo Színház zeneigazgatójaként működött), valamint Rómában, ahol 1816. február 20-án bemutatták minden idők leghíresebb vígoperáját, A sevillai borbélyt. Stílusát sziporkázó ritmikai szellemesség, kristálytiszta énekkoloratúra és az elhíresült „Rossini-crescendo” tette utánozhatatlanná.\n\n1824-ben Párizsban telepedett le, és az 1829-es Tell Vilmos monumentális francia grand opérája után, mindössze 37 éves korában visszavonult az operaszerzéstől. Hátralévő csaknem négy évtizedében ünnepelt szalonházigazdaként, ínyencként élt Bolognában és Párizsban, miközben két nagy egyházi művet (Stabat Mater, Petite messe solennelle) és szellemes kamaradarabok sorát („Öregkori bűnök” - Péchés de vieillesse) alkotta meg.',
+    biographyTimeline: [
+      {
+        period: '1792 - 1810',
+        place: 'Pesaro, Lugo és Bologna',
+        title: 'Zenészcsaládi gyökerek és bolognai tanulmányok',
+        detail:
+          'Szökőnapon született Pesaróban; Bolognában Stanislao Mattei tanítványaként tanulmányozta Mozart és Haydn szimfonikus formáit, és 18 évesen bemutatta első egyfelvonásos operáját Velencében.',
+      },
+      {
+        period: '1813 - 1817',
+        place: 'Velence, Róma és Nápoly',
+        title: 'Európai hírnév és A sevillai borbély (1816)',
+        detail:
+          'A Tancredi és az Olasz nő Algírban sikere után 1816-ban Rómában bemutatta A sevillai borbélyt, amelynek pezsgő nyitánya és kettős crescendója az egész világot meghódította.',
+        highlightsSalonWorkId: 'rossini-barber-overture',
+      },
+      {
+        period: '1815 - 1829',
+        place: 'Nápoly és Párizs',
+        title: 'A San Carlo évei és a Tell Vilmos csúcspontja',
+        detail:
+          'Nápolyban megújította az olasz opera seriát, majd Párizsban az 1829-es Tell Vilmossal megteremtette a francia grand opéra egyik sarokkövét, ezután visszavonult az operaszínpadtól.',
+      },
+      {
+        period: '1830 - 1868',
+        place: 'Bologna és Párizs (Passy)',
+        title: 'Stabat Mater, párizsi szalon és kései egyházi remekek',
+        detail:
+          'Megkomponálta a Stabat Matert (1841), a Petite messe solennelle-t (1863) és a Péchés de vieillesse darabjait; 1868-ban Passyban hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Wolfgang Amadeus Mozart és Joseph Haydn klasszikus szimfonikus és operai formái',
+      'Domenico Cimarosa és Giovanni Paisiello 18. századi olasz opera buffa hagyománya',
+      'Az olasz bel canto énekiskola és a párizsi nagyopera színpadi dramaturgiája',
+    ],
+    historicalLegacy:
+      'Rossini nyitányai, formai „kódja” és crescendói alapvetően meghatározták az egész 19. századi olasz és francia operát: Bellini, Donizetti és a fiatal Verdi közvetlenül az ő zenei architektúrájából nőtt ki, humoros szimfonikus lendülete pedig máig a koncerttermek kedvence.',
+    keyWorks: [
+      {
+        title: 'A sevillai borbély (Il barbiere di Siviglia)',
+        catalogOrYear: '1816 (Róma, Teatro Argentina)',
+        significance:
+          'Az olasz opera buffa halhatatlan csúcspontja és a Rossini-crescendo legismertebb példája.',
+      },
+      {
+        title: 'Hamupipőke (La Cenerentola)',
+        catalogOrYear: '1817 (Róma)',
+        significance:
+          'A bel canto koloratúrművészet és az együttes-komikum emberközeli mesterműve.',
+      },
+      {
+        title: 'Tell Vilmos (Guillaume Tell)',
+        catalogOrYear: '1829 (Párizs)',
+        significance:
+          'Utolsó, monumentális operája, amelynek négyrészes nyitánya világhírű szimfonikus tabló.',
+      },
+      {
+        title: 'Stabat Mater és Petite messe solennelle',
+        catalogOrYear: '1841 / 1863',
+        significance:
+          'A visszavonulás évtizedeinek két elmélyült, drámai és szellemes egyházzenei főműve.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Gioachino_Rossini',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Gioachino_Rossini',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  bizet: {
+    portrait: {
+      fileName: 'bizet.jpg',
+      altText:
+        'Georges Bizet portréfotója Párizsban (Étienne Carjat, 1875)',
+      caption: 'Étienne Carjat párizsi portréfotója (1875)',
+      creator: 'Étienne Carjat',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Georges_bizet.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1838. október 25., Párizs',
+    deathDateAndPlace: '1875. június 3., Bougival (Párizs mellett)',
+    nationalityOrOrigin: 'Francia (Párizs)',
+    majorCenters: ['Párizs', 'Róma (Villa Medici)'],
+    biographyNarrative:
+      'Georges Bizet (született Alexandre César Léopold Bizet) a 19. századi francia romantika rendkívüli hangszerelő- és színpadi géniusza volt, akinek rövid, mindössze 36 éves életútja az operatörténet egyik legnagyobb mérföldkövével, a Carmennel zárult. Kilencéves korában felvették a párizsi Conservatoire-ra, ahol Fromental Halévy zeneszerzés-növendékeként és briliáns zongoristaként tanult (maga Liszt Ferenc is elragadtatással méltatta lapról olvasási virtuozitását), 1857-ben pedig elnyerte a rangos Római Díjat (Prix de Rome).\n\nHárom évig élt a római Villa Mediciben, ahol a mediterrán fény, a friss színpadi karakterek és az olasz operavilág mély nyomot hagyott stílusán. Párizsba visszatérve megírta a Gyöngyhalászokat (Les pêcheurs de perles, 1863), a csillogó L\'Arlésienne (Az arles-i lány, 1872) kísérőzenét és a fiatalkori C-dúr szimfóniát (amelyet csak 1935-ben fedeztek fel újra), miközben gyakran anyagi nehézségekkel és a konzervatív operaházi közönség értetlenségével küzdött.\n\nUtolsó műve, az 1875. március 3-án a párizsi Opéra-Comique-ban bemutatott Carmen radikális realizmusával, spanyol-kubai táncritmusaival (Habanera, Seguidilla) és könyörtelen lélektani igazságával először megdöbbentette a korabeli kritikát. Bizet pontosan három hónappal a bemutató után, szívrohamban hunyt el, így már nem érhette meg, hogy néhány hónappal később Bécsben, majd az egész világon a Carmen az operairodalom egyik legtöbbet játszott, Nietzsche és Csajkovszkij által is csodált remekművévé váljon.',
+    biographyTimeline: [
+      {
+        period: '1838 - 1857',
+        place: 'Párizs (Conservatoire)',
+        title: 'Csodagyermek-évek, C-dúr szimfónia és Római Díj',
+        detail:
+          'Kilencévesen a párizsi Conservatoire növendéke lett, 17 évesen megírta ragyogó C-dúr szimfóniáját, 1857-ben pedig elnyerte a Prix de Rome ösztöndíjat.',
+      },
+      {
+        period: '1857 - 1860',
+        place: 'Róma (Villa Medici)',
+        title: 'Itáliai ösztöndíjas évek',
+        detail:
+          'Rómában és Dél-Itáliában elmélyült a színpadi dramaturgiában és a világos, napfényes hangszerelési színekben.',
+      },
+      {
+        period: '1863 - 1872',
+        place: 'Párizs',
+        title: 'Gyöngyhalászok és Az arles-i lány (L\'Arlésienne)',
+        detail:
+          'Megalkotta a Gyöngyhalászok operát, a Jeux d\'enfants négykezes ciklust és az 1872-es L\'Arlésienne szimfonikus kísérőzenét.',
+      },
+      {
+        period: '1875',
+        place: 'Párizs (Opéra-Comique) és Bougival',
+        title: 'A Carmen ősbemutatója és tragikusan korai halála',
+        detail:
+          '1875. március 3-án bemutatták a Carment a párizsi Salle Favart-ban; Bizet három hónappal később, 1875. június 3-án, 36 évesen hunyt el, mielőtt a mű világhódító útjára indult volna.',
+        highlightsSalonWorkId: 'bizet-carmen-overture-habanera',
+      },
+    ],
+    historicalInfluences: [
+      'Charles Gounod és Fromental Halévy francia operahagyománya',
+      'Wolfgang Amadeus Mozart és Gioachino Rossini tiszta hangszerelési arányai',
+      'Spanyol és kubai népi-szaloni táncritmusok (habanera, seguidilla, Sebastián Iradier)',
+    ],
+    historicalLegacy:
+      'A Carmen realizmusával, egzotikus-modális hangszínkezelésével és a tragikus sorsmotívum kezelésével közvetlen utat nyitott az olasz verizmus (Mascagni, Leoncavallo, Puccini) és a 20. századi modern zenés színház felé.',
+    keyWorks: [
+      {
+        title: 'Carmen',
+        catalogOrYear: '1875 (Párizs, Opéra-Comique)',
+        significance:
+          'A francia romantikus opera és a színpadi realizmus egyik legnagyobb hatású mesterműve.',
+      },
+      {
+        title: 'L\'Arlésienne (Az arles-i lány) - szvitek',
+        catalogOrYear: '1872',
+        significance:
+          'Provence-i hangulatokat idéző kísérőzene, a szaxofon egyik legelső ikonikus szimfonikus alkalmazásával.',
+      },
+      {
+        title: 'Gyöngyhalászok (Les pêcheurs de perles)',
+        catalogOrYear: '1863',
+        significance:
+          'A korai érettség egzotikus dallamvilágú operája, a világhírű tenor-bariton barátságduettel.',
+      },
+      {
+        title: 'C-dúr szimfónia',
+        catalogOrYear: '1855 (újrafelfedezés: 1935)',
+        significance:
+          'Tizenhét évesen írt, mozarti-mendelssohni frissességű szimfonikus remekmű.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Georges_Bizet',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Georges_Bizet',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  shostakovich: {
+    portrait: {
+      fileName: 'shostakovich.jpg',
+      altText: 'Dmitrij Sosztakovics archív portréfotója',
+      caption: 'Dmitrij Sosztakovics archív portréfotója (Wikimedia Commons)',
+      creator: 'Ismeretlen szovjet fényképész (archív portré)',
+      license: 'Közkincs / archív forrás (Wikimedia Commons)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87_%D0%A8%D0%BE%D1%81%D1%82%D0%B0%D0%BA%D0%BE%D0%B2%D0%B8%D1%87.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1906. szeptember 25., Szentpétervár (Orosz Birodalom)',
+    deathDateAndPlace: '1975. augusztus 9., Moszkva (Szovjetunió)',
+    nationalityOrOrigin: 'Orosz / szovjet (Szentpétervár - Leningrád / Moszkva)',
+    majorCenters: ['Szentpétervár / Leningrád', 'Moszkva', 'Kujbisev (Szamara)'],
+    biographyNarrative:
+      'Dmitrij Dmitrijevics Sosztakovics a 20. század egyik legjelentősebb szimfonikus és kamarazenei zeneszerzője volt, akinek életművét tizenöt szimfónia, tizenöt vonósnégyes, versenyművek, operák, balettek, prelúdiumok és fúgák, valamint jelentős filmzenék fémjelzik. 1919 és 1925 között a Petrográdi (Leningrádi) Konzervatóriumban Makszimilian Stejnbergnél és Alekszandr Glazunovnál tanult, és mindössze tizenkilenc éves korában diplomamunkájával, az I. szimfóniával (1926) nemzetközi hírnevet szerzett.\n\nPályáját mélyen meghatározta a szovjet diktatúrával való folyamatos, gyakran életveszélyes feszültség. Miután 1934-es Kisvárosi Lady Macbeth című operáját 1936 januárjában a Pravda „Káosz a zene helyett” című névtelen vezércikke brutálisan elítélte, a zeneszerző visszavonta merész IV. szimfóniáját, majd az 1937-es sztálini nagy terror idején megírta az V. (d-moll) szimfóniát (op. 47). A mű 1937. november 21-i leningrádi bemutatója Jevgenyij Mravinszkij vezényletével megmentette pályáját és életét, miközben a felszíni klasszikus keret alatt mély, máig vitatott tragikus kétértelműséget hordoz.\n\nA második világháború alatt a blokád alá zárt város emlékére írt VII. („Leningrádi”) szimfónia világszerte a fasizmus elleni ellenállás jelképévé vált, ám 1948-ban a Zsdanov-féle formalizmusellenes kampány ismét megtörte hivatalos pozícióját. Sztálin 1953-as halála után született a X. szimfónia (saját D-Esz-C-H zenei monogramjával), a két csellóverseny, a 8. (c-moll) vonósnégyes, a XIII. („Babij Jar”) és a XIV. szimfónia, amelyekben egyre szikárabb, elmélyültebb kamarazenei és erkölcsi tanúságtétellé sűrítette hangját. 1975-ben hunyt el Moszkvában; művei szerzői jogi védelem alatt állnak Európában a halálát követő hetven évig.',
+    biographyTimeline: [
+      {
+        period: '1906 - 1926',
+        place: 'Szentpétervár / Leningrád',
+        title: 'Konzervatóriumi évek és az I. szimfónia világsikere',
+        detail:
+          '1906-ban született Szentpéterváron; a Leningrádi Konzervatóriumban zongorát és zeneszerzést tanult, majd 1926-ban az I. szimfónia bemutatójával már 19 évesen nemzetközi figyelmet keltett.',
+      },
+      {
+        period: '1927 - 1936',
+        place: 'Leningrád és Moszkva',
+        title: 'Avantgárd operák és az 1936-os Pravda-támadás',
+        detail:
+          'Az orr és a Kisvárosi Lady Macbeth sikere után 1936 januárjában a Pravda „Káosz a zene helyett” című cikke formalistaként bélyegezte meg, a IV. szimfónia bemutatóját pedig a nagy terror kezdetén visszavonták.',
+      },
+      {
+        period: '1937',
+        place: 'Leningrád (Filharmónia Nagyterme)',
+        title: 'Az V. (d-moll) szimfónia (op. 47) életmentő ősbemutatója',
+        detail:
+          '1937. november 21-én Jevgenyij Mravinszkij vezényletével elsöprő sikerrel mutatták be az V. szimfóniát, amelynek fájdalmas Largója és kétértelmű D-dúr fináléja a 20. századi szimfonizmus alapkövévé vált.',
+        highlightsSalonWorkId: 'shostakovich-sym5',
+      },
+      {
+        period: '1941 - 1953',
+        place: 'Leningrád, Kujbisev, Moszkva',
+        title: 'Háborús szimfóniák, 1948-as meghurcoltatás és a X. szimfónia',
+        detail:
+          'Megalkotta a VII. („Leningrádi”) és VIII. szimfóniát, túlélte az 1948-as Zsdanov-rendeletet, majd 1953-ban a X. szimfóniával és a 24 prelúdium és fúgával nyitott új alkotói korszakot.',
+      },
+      {
+        period: '1954 - 1975',
+        place: 'Moszkva',
+        title: 'Kései vonósnégyesek, versenyművek és búcsú-szimfóniák',
+        detail:
+          'A 8. vonósnégyes, az I. csellóverseny, a XIII. („Babij Jar”), XIV. és XV. szimfónia az önéletrajzi és filozófiai sűrítés csúcsára emelte életművét; 1975. augusztus 9-én hunyt el Moszkvában.',
+      },
+    ],
+    historicalInfluences: [
+      'Gustav Mahler tragikus-ironikus szimfonikus világa és kontrapunktja',
+      'Ludwig van Beethoven és J. S. Bach formai és fúga-építészete',
+      'Modeszt Muszorgszkij nyers orosz realizmusa és beszédszerű dallamossága',
+    ],
+    historicalLegacy:
+      'A 20. századi szimfónia és vonósnégyes megkerülhetetlen klasszikusa, aki bebizonyította, hogy a nagyzenekari és kamarazenei forma a totalitárius cenzúra szorításában is képes maradandó, többértelmű emberi és művészi igazságot hordozni.',
+    keyWorks: [
+      {
+        title: 'V. (d-moll) szimfónia',
+        catalogOrYear: 'Op. 47 (1937)',
+        significance:
+          'A nagy terror árnyékában született, tragikus Largójáról és kétértelmű D-dúr fináléjáról híres szimfonikus főmű.',
+      },
+      {
+        title: 'VII. („Leningrádi”) és X. (e-moll) szimfónia',
+        catalogOrYear: 'Op. 60 (1941) / Op. 93 (1953)',
+        significance:
+          'A háborús ellenállás és a sztálini korszak utáni számvetés monumentális szimfonikus tablói.',
+      },
+      {
+        title: '8. (c-moll) vonósnégyes',
+        catalogOrYear: 'Op. 110 (1960)',
+        significance:
+          'A D-Esz-C-H monogramra épülő, önéletrajzi idézetekkel átszőtt, a háború és fasizmus áldozatainak ajánlott kamararemek.',
+      },
+      {
+        title: 'Kisvárosi Lady Macbeth',
+        catalogOrYear: 'Op. 29 (1934)',
+        significance:
+          'Elsöprő erejű 20. századi orosz opera, amely az 1936-os Pravda-támadás központi célpontja lett.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dmitri_Shostakovich',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Dmitrij_Dmitrijevics_Sosztakovics',
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
@@ -5905,5 +6264,134 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl:
       'https://en.wikipedia.org/wiki/Historically_informed_performance',
+  },
+
+  'william-christie': {
+    portrait: undefined,
+    birthYear: 1944,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Amerikai-francia (Buffalo / Párizs)',
+    careerHighlights: [
+      '1944-ben született amerikai-francia csembalista, karmester és zenetudós, a Les Arts Florissants barokk együttes 1979-es alapítója.',
+      'A francia és angol barokk opera (Lully, Charpentier, Rameau, Purcell, Händel) modern újrafelfedezésének egyik legnagyobb hatású úttörője, a párizsi Conservatoire és a Juilliard School professzora.',
+      'A Les Arts Florissants élén több évtizede világszerte meghatározó Purcell Dido és Aeneas produkciókat vezényel, köztük a 2023-as barcelonai Gran Teatre del Liceu koncertet.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/William_Christie_(musician)',
+  },
+
+  'kate-lindsey': {
+    portrait: undefined,
+    birthYear: 1980,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Amerikai Egyesült Államok (Richmond, Virginia)',
+    careerHighlights: [
+      'Amerikai mezzoszoprán, aki a New York-i Metropolitan Opera, a Bécsi Állami Operaház, a londoni Royal Opera House, a Glyndebourne-i Fesztivál és a Salzburgi Ünnepi Játékok rendszeres sztárszólistája.',
+      'Különösen a barokk (Purcell, Monteverdi, Händel) és Mozart drámai mezzoszoprán- és nadrágszerepeiben ünnepelt előadó, sötéten ragyogó hangszínnel és erős színpadi jelenléttel.',
+      'William Christie és a Les Arts Florissants partnereként a 2023-as barcelonai Gran Teatre del Liceu koncerten keltette életre Purcell Dido királynőjét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Kate_Lindsey',
+  },
+
+  'anna-dennis': {
+    portrait: undefined,
+    birthYear: undefined,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság',
+    careerHighlights: [
+      'Brit szoprán, aki a historikus régizenei és barokk repertoár (Purcell, Monteverdi, Händel, Bach) elismert előadója Európa és Észak-Amerika vezető korhű együtteseivel.',
+      'A San Franciscó-i Voices of Music barokk együttessel készített 2015-ös Dido-siráma áttetsző intonációjával és finom retorikus díszítéseivel nemzetközi szinten is nagy népszerűségre tett szert.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Voices_of_Music',
+  },
+
+  'diego-fasolis': {
+    portrait: undefined,
+    birthYear: 1958,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Svájc (Lugano)',
+    careerHighlights: [
+      '1958-ban Luganóban született svájci karmester, orgonista és csembalista, az I Barocchisti korabeli hangszeres együttes és a Coro della Radiotelevisione svizzera vezetője.',
+      'A barokk és a koraromantikus olasz repertoár (Vivaldi, Pergolesi, Händel, Rossini, Bellini) historikus előadásának kiemelkedő alakja, Cecilia Bartoli és a milánói Scala rendszeres karmesterpartnere.',
+      'Az I Barocchisti élén a luganói LAC Arte e Cultura hangversenytermében korhű 19. század eleji hangszereken szólaltatta meg Rossini A sevillai borbély nyitányát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Diego_Fasolis',
+  },
+
+  'alessandro-bonato': {
+    portrait: undefined,
+    birthYear: 1995,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Olaszország (Verona)',
+    careerHighlights: [
+      '1995-ben Veronában született olasz karmester, a 2018-as Nicolai Malko Nemzetközi Karmesterverseny harmadik helyezettje és a marchéi Orchestra Filarmonica Marchigiana vezető karmestere.',
+      'Fiatal kora ellenére rendszeresen vezényel vezető olasz operaházakban és fesztiválokon, köztük szülővárosa legendás nyári helyszínén, az Arena di Veronában.',
+      'A 100. Veronai Operafesztiválon (2023) lendületes, feszes olasz nagyoperai tűzzel vezényelte Rossini A sevillai borbély nyitányát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Arena_di_Verona_Festival',
+  },
+
+  'elina-garanca': {
+    portrait: undefined,
+    birthYear: 1976,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Lettország (Riga)',
+    careerHighlights: [
+      '1976-ban Rigában született lett mezzoszoprán, korunk egyik legünnepeltebb opera-énekesnője, a bécsi Kammersängerin cím birtokosa.',
+      'A New York-i Metropolitan Opera, a Bécsi Állami Operaház, a milánói Teatro alla Scala és a londoni Royal Opera House vezető szólistája Mozart, Rossini, Bizet, Verdi és Wagner szerepeiben.',
+      'A 2010-es Metropolitan Opera Carmen-produkció (vez. Yannick Nézet-Séguin) címszerepében nyújtott alakítása a 21. századi Carmen-előadástörténet egyik legismertebb etalonja.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/El%C4%ABna_Garan%C4%8Da',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/El%C4%ABna_Garan%C4%8Da',
+  },
+
+  'danielle-de-niese': {
+    portrait: undefined,
+    birthYear: 1979,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Ausztrália / Egyesült Királyság (Melbourne / London)',
+    careerHighlights: [
+      '1979-ben Melbourne-ben született ausztrál-brit lírai szoprán, aki a Glyndebourne-i Operafesztivál, a New York-i Metropolitan Opera és a londoni Royal Opera House színpadain szerzett világhírnevet.',
+      'Kivételes színpadi kisugárzásával és sokoldalú repertoárjával Händel és Mozart operáitól a francia romantikus áriákig (köztük a Royal Albert Hallban előadott Carmen Habaneráig) világszerte elbűvöli a közönséget.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Danielle_de_Niese',
+  },
+
+  'myung-whun-chung': {
+    portrait: undefined,
+    birthYear: 1953,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Dél-Korea (Szöul / Párizs / Milánó)',
+    careerHighlights: [
+      '1953-ban Szöulban született dél-koreai karmester és zongoraművész, az 1974-es Nemzetközi Csajkovszkij Verseny zongora második díjasa.',
+      'A párizsi Opéra Bastille (1989 - 1994), a Radio France Filharmonikus Zenekara (2000 - 2015) és a Szöuli Filharmonikusok egykori zeneigazgatója, valamint a milánói Teatro alla Scala kijelölt zeneigazgatója.',
+      'A velencei Teatro La Fenice állandó vendégkarmestereként és az Újévi koncertek (köztük a 2020-as Nabucco „Va, pensiero” előadás) karmestereként az olasz operarepertoár egyik legelismertebb tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Myung-whun_Chung',
+  },
+
+  'james-conlon': {
+    portrait: undefined,
+    birthYear: 1950,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Amerikai Egyesült Államok (New York)',
+    careerHighlights: [
+      '1950-ben New Yorkban született amerikai karmester, a Juilliard School növendéke, aki 1976 óta több száz alkalommal vezényelt a Metropolitan Operában.',
+      'A Los Angeles Opera zeneigazgatója (2006 - 2026), a torinói Orchestra Sinfonica Nazionale della RAI volt vezető karmestere, korábban a Párizsi Nemzeti Opera (1995 - 2004) és a kölni Gürzenich Zenekar főzeneigazgatója.',
+      'Az olasz romantikus opera (Verdi, Puccini) mellett a 20. század elfeledett és üldözött zeneszerzőinek („Recovered Voices”) elkötelezett felkutatója; 2016-ban a velencei Teatro La Fenice élén vezényelte a Nabucco rabszolgakórusát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/James_Conlon',
+  },
+
+  'david-afkham': {
+    portrait: undefined,
+    birthYear: 1983,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Freiburg im Breisgau / Madrid)',
+    careerHighlights: [
+      '1983-ban Freiburgban született német karmester, a 2008-as londoni Donatella Flick Karmesterverseny győztese, a London Symphony Orchestra korábbi asszisztens karmestere.',
+      '2014 óta a madridi Orquesta y Coro Nacionales de España (OCNE) vezető karmestere, majd főzeneigazgatója, valamint vezető európai rádiózenekarok rendszeres vendégdirigense.',
+      'A frankfurti hr-Sinfonieorchester élén az Alte Oper nagytermében rögzített 2017-es Sosztakovics V. szimfónia előadása mély drámai súlyával és áttetsző zenekari egyensúlyával tűnik ki.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/David_Afkham',
   },
 };

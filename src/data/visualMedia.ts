@@ -1314,6 +1314,142 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 36%',
     },
   },
+  'purcell-dido-lament': {
+    coverPath: './covers/purcell-dido-lament.jpg',
+    coverAlt:
+      'J. M. W. Turner: Dido felépíti Karthágót (1815, National Gallery, London), Henry Purcell Dido és Aeneas operájának antik látképe',
+    coverCaption:
+      'J. M. W. Turner: Dido felépíti Karthágót (1815, National Gallery, London)',
+    coverCredit: 'Közkincs (Public Domain) · J. M. W. Turner · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Dido_building_Carthage_-_JMW_Turner.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/purcell-dido-westminster.jpg',
+      alt: 'A londoni Westminster Abbey gótikus nyugati homlokzata, ahol Henry Purcell orgonista volt és nyugszik',
+      title: 'Westminster Abbey, London',
+      caption:
+        'A londoni Westminster Abbey, ahol Henry Purcell 1679-től haláláig orgonistaként szolgált, és ahol 1695 óta örök nyugalomra lelt',
+      credit: 'CC BY-SA 4.0 · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Westminster_Abbey,_Westminster.jpg',
+      objectPosition: 'center 38%',
+    },
+  },
+  'rossini-barber-overture': {
+    coverPath: './covers/rossini-barber-overture.jpg',
+    coverAlt:
+      'Alexandre Fragonard: A vihar jelenete A sevillai borbélyból (Le Barbier de Séville), színpadi festmény Rossini vígoperájához',
+    coverCaption:
+      'Alexandre Fragonard: Jelenet A sevillai borbélyból (Scène de L\'orage)',
+    coverCredit:
+      'Közkincs (Public Domain) · Alexandre Fragonard · Wikimedia Commons',
+    coverSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Alexandre_Fragonard_-_Sc%C3%A8ne_de_L'orage_(Barbier_de_S%C3%A9ville).jpg",
+    coverObjectPosition: 'center 32%',
+    galleryItem: {
+      path: './media/rossini-barber-beaumarchais.jpg',
+      alt: 'Jean-Marc Nattier portréfestménye Pierre-Augustin Caron de Beaumarchais francia drámaíróról, A sevillai borbély eredeti vígjátékának szerzőjéről',
+      title: 'Beaumarchais arcképe (Jean-Marc Nattier)',
+      caption:
+        'Pierre-Augustin Caron de Beaumarchais francia író, akinek szellemes és társadalomkritikus 1775-ös vígjátékából Rossini A sevillai borbélyt komponálta',
+      credit:
+        'Közkincs (Public Domain) · Jean-Marc Nattier · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Pierre-Augustin_Caron_de_Beaumarchais_par_Jean-Marc_Nattier.jpg',
+      objectPosition: 'center 22%',
+    },
+  },
+  'bizet-carmen-overture-habanera': {
+    coverPath: './covers/bizet-carmen-overture-habanera.jpg',
+    coverAlt:
+      'Prudent-Louis Leray eredeti 1875-ös párizsi bemutatóplakátja Georges Bizet Carmen című operájához (Opéra-Comique)',
+    coverCaption:
+      'Prudent-Louis Leray eredeti 1875-ös plakátja a Carmen párizsi ősbemutatójához (Opéra-Comique)',
+    coverCredit:
+      'Közkincs (Public Domain) · Prudent-Louis Leray · Wikimedia Commons',
+    coverSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Prudent-Louis_Leray_-_Poster_for_the_premi%C3%A8re_of_Georges_Bizet's_Carmen.jpg",
+    coverObjectPosition: 'center 26%',
+    galleryItem: {
+      path: './media/bizet-carmen-opera-comique.jpg',
+      alt: 'A párizsi Opéra-Comique (Salle Favart) történelmi nézőtere és színpada, a Carmen 1875-ös ősbemutatójának színháza',
+      title: 'Opéra-Comique (Salle Favart), Párizs',
+      caption:
+        'A párizsi Opéra-Comique (Salle Favart), amelynek színpadán 1875. március 3-án először csendült fel a Carmen és a Habanera',
+      credit: 'CC BY-SA 4.0 · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Salle_Favart_proscenium.jpg',
+      objectPosition: 'center 38%',
+    },
+  },
+  'beethoven-sym9': {
+    coverPath: './covers/beethoven-sym9.jpg',
+    coverAlt:
+      'Ludwig van Beethoven IX. szimfóniája 1824. május 7-i bécsi ősbemutatójának historikus ábrázolása',
+    coverCaption:
+      'A IX. szimfónia 1824-es bécsi ősbemutatójának historikus ábrázolása',
+    coverCredit: 'Közkincs (Public Domain) · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:The_Premiere_of_Symphony_No._9.jpg',
+    coverObjectPosition: 'center 34%',
+    galleryItem: {
+      path: './media/beethoven-sym9-schiller.jpg',
+      alt: 'Friedrich Schiller An die Freude (Örömóda) című költeményének kézirata',
+      title: 'Friedrich Schiller: An die Freude kézirata',
+      caption:
+        'Friedrich Schiller „An die Freude” (Örömóda) című versének kézirata, amelynek válogatott strófáira Beethoven a IX. szimfónia kórusfináléját írta',
+      credit: 'Közkincs (Public Domain) · Friedrich Schiller · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Schiller_an_die_freude_manuskript_2.jpg',
+      objectPosition: 'center 32%',
+    },
+  },
+  'verdi-nabucco-va-pensiero': {
+    coverPath: './covers/verdi-nabucco-va-pensiero.jpg',
+    coverAlt:
+      'A milánói Teatro alla Scala neoklasszicista főhomlokzata, Verdi Nabucco operája 1842-es ősbemutatójának színhelye',
+    coverCaption:
+      'A milánói Teatro alla Scala homlokzata, a Nabucco 1842-es ősbemutatójának színhelye',
+    coverCredit: 'CC BY-SA 4.0 · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/verdi-nabucco-cinque-giornate.jpg',
+      alt: 'Baldassare Verazzi festménye az 1848-as milánói Öt Nap (Cinque giornate) felkelésről',
+      title: 'Baldassare Verazzi: Az 1848-as milánói Öt Nap (Cinque giornate)',
+      caption:
+        'Baldassare Verazzi történelmi festménye az 1848-as milánói felkelésről: a Risorgimento emlékezete szőtte össze a „Va, pensiero” kórust az olasz szabadságvággyal',
+      credit:
+        'Közkincs (Public Domain) · Baldassare Verazzi · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Episodio_delle_cinque_giornate_(Baldassare_Verazzi).jpg',
+      objectPosition: 'center 36%',
+    },
+  },
+  'shostakovich-sym5': {
+    coverPath: './covers/shostakovich-sym5.jpg',
+    coverAlt:
+      'A szentpétervári (korábban leningrádi) Filharmónia Nagytermének klasszicista oszlopcsarnoka és homlokzata, az 1937-es ősbemutató helyszíne',
+    coverCaption:
+      'A leningrádi / szentpétervári Filharmónia Nagyterme, az 1937. november 21-i ősbemutató színhelye',
+    coverCredit: 'CC BY-SA 3.0 · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Philharmonics_Hall_SPB.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/shostakovich-sym5-leningrad-hall.jpg',
+      alt: 'A szentpétervári Filharmónia Nagytermének belső tere a fehér korinthoszi oszlopsorral, kristálycsillárokkal, orgonával és a koncertszínpaddal',
+      title: 'A szentpétervári Filharmónia Nagyterme (belső tér)',
+      caption:
+        'A szentpétervári (egykori leningrádi) Filharmónia Nagytermének ikonikus fehér korinthoszi oszlopos, kristálycsilláros és orgonás hangversenyterme, ahol Jevgenyij Mravinszkij 1937. november 21-én bemutatta Sosztakovics V. szimfóniáját',
+      credit: 'CC BY-SA 3.0 · Ingvar-fed · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Saint_Petersburg_Philharmonia_(the_Grand_Hall).JPG',
+      objectPosition: 'center 42%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

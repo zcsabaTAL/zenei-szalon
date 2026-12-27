@@ -131,6 +131,17 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'durand-2017',
   'macneil-2010',
   'grebneva-2018',
+  // Wave 41: 10 live-verified Open Access scholarly articles
+  'ockelford-2009',
+  'shea-2020',
+  'milella-2022',
+  'pipas-2025',
+  'robin-2020',
+  'noorduin-2020',
+  'stayer-1995',
+  'bonomi-2013',
+  'hussey-2003',
+  'brown-2009',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -155,6 +166,8 @@ const JOURNAL_CITATION_IDS = new Set<string>([
   'mcadams-2022',
   'weir-2013',
   'jarvinen-2013',
+  'parker-2012',
+  'fairclough-2018',
   ...OPEN_ACCESS_JOURNAL_IDS,
 ]);
 
@@ -1015,6 +1028,131 @@ export const CITATION_SOURCE_LINKS: Readonly<
       kind: 'doi',
     },
   ],
+  // Wave 41: 12 verified scholarly citations (10 Open Access + 2 DOI journal articles)
+  'ockelford-2009': [
+    {
+      label: 'Teljes cikk (ZGMTH OA)',
+      url: 'https://www.gmth.de/zeitschrift/artikel/400.aspx',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.31751/400',
+      kind: 'doi',
+    },
+  ],
+  'shea-2020': [
+    {
+      label: 'Teljes cikk (Empirical Musicology Review OA)',
+      url: 'https://emusicology.org/article/id/4537/',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.18061/emr.v14i3-4.6790',
+      kind: 'doi',
+    },
+  ],
+  'milella-2022': [
+    {
+      label: 'Teljes cikk (Cambridge Opera Journal OA / DOI)',
+      url: 'https://doi.org/10.1017/S0954586722000295',
+      kind: 'doi',
+    },
+  ],
+  'pipas-2025': [
+    {
+      label: 'Teljes cikk (Transilvania University of Braşov OA)',
+      url: 'https://webbut.unitbv.ro/index.php/Series_VIII/article/view/8788',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.31926/but.pa.2024.17.66.2.12',
+      kind: 'doi',
+    },
+  ],
+  'robin-2020': [
+    {
+      label: 'Teljes cikk (Anales de Filología Francesa OA)',
+      url: 'https://revistas.um.es/analesff/article/view/401511',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.6018/analesff.401511',
+      kind: 'doi',
+    },
+  ],
+  'noorduin-2020': [
+    {
+      label: 'Teljes cikk (Oxford University Research Archive OA)',
+      url: 'https://ora.ox.ac.uk/objects/uuid:a8aac0f6-2063-4cd7-8842-e2f8a9a48bd9',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.1017/S1479409820000026',
+      kind: 'doi',
+    },
+  ],
+  'stayer-1995': [
+    {
+      label: 'Teljes cikk (Loyola University Chicago eCommons OA)',
+      url: 'https://ecommons.luc.edu/english_facpubs/110/',
+      kind: 'archive',
+    },
+  ],
+  'bonomi-2013': [
+    {
+      label: 'Teljes cikk (Istituto Lombardo OA)',
+      url: 'https://www.ilasl.org/index.php/Incontri/article/view/122',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.4081/incontri.2013.122',
+      kind: 'doi',
+    },
+  ],
+  'parker-2012': [
+    {
+      label: 'Eredeti cikk (Journal of Modern Italian Studies / DOI)',
+      url: 'https://doi.org/10.1080/1354571X.2012.702581',
+      kind: 'doi',
+    },
+  ],
+  'hussey-2003': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://www.mtosmt.org/issues/mto.03.9.1/mto.03.9.1.hussey.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.9.1.2',
+      kind: 'doi',
+    },
+  ],
+  'brown-2009': [
+    {
+      label: 'Teljes cikk (Music Theory Online)',
+      url: 'https://www.mtosmt.org/issues/mto.09.15.2/mto.09.15.2.brown.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.15.2.2',
+      kind: 'doi',
+    },
+  ],
+  'fairclough-2018': [
+    {
+      label: 'Eredeti cikk (Journal of Musicology / DOI)',
+      url: 'https://doi.org/10.1525/jm.2018.35.3.336',
+      kind: 'doi',
+    },
+  ],
 };
 
 export const JOURNAL_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -1113,7 +1251,12 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'beethoven',
-    relatedWorkIds: ['beethoven-sym7', 'beethoven-sym5', 'beethoven-egmont'],
+    relatedWorkIds: [
+      'beethoven-sym7',
+      'beethoven-sym5',
+      'beethoven-egmont',
+      'beethoven-sym9',
+    ],
     relatedConceptIds: [
       'node-sonata-form-architecture',
       'node-vienna-1812-apotheosis',
@@ -5769,7 +5912,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'verdi',
-    relatedWorkIds: ['verdi-aida'],
+    relatedWorkIds: ['verdi-aida', 'verdi-nabucco-va-pensiero'],
     relatedConceptIds: [
       'node-verismo-aria-dramaturgy',
       'node-chromaticism-enharmony-tritone',
@@ -6399,6 +6542,288 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedPerformerId: 'bremer-barockorchester',
     relatedWorkIds: ['corelli-op6-4'],
     relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  // Wave 41: 4 new composers + 6 new works (Wikipedia EN/HU)
+  {
+    id: 'wiki-composer-purcell',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Henry Purcell (1659 - 1695)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1659 - 1695',
+    summary:
+      'Az angol barokk „Orpheus Britannicusának” pályája a Westminster Abbey orgonájától a Dido és Aeneasig és a királyi színházi zenékig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Henry_Purcell',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Henry_Purcell',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'purcell',
+    relatedWorkIds: ['purcell-dido-lament'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-seconda-pratica-early-opera',
+    ],
+  },
+  {
+    id: 'wiki-composer-rossini',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Gioachino Rossini (1792 - 1868)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1792 - 1868',
+    summary:
+      'Az olasz bel canto és az opera buffa nagymesterének életútja A sevillai borbélytól a Tell Vilmosig és a párizsi szalonévekig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Gioachino_Rossini',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Gioachino_Rossini',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'rossini',
+    relatedWorkIds: ['rossini-barber-overture'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-bolero-ostinato-crescendo',
+    ],
+  },
+  {
+    id: 'wiki-composer-bizet',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Georges Bizet (1838 - 1875)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1838 - 1875',
+    summary:
+      'A francia romantikus opera és szimfonikus színgazdagság rövid életű zsenijének pályája a C-dúr szimfóniától a Gyöngyhalászokon át a Carmenig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Georges_Bizet',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Georges_Bizet',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bizet',
+    relatedWorkIds: ['bizet-carmen-overture-habanera'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'wiki-composer-shostakovich',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Dmitrij Sosztakovics (1906 - 1975)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1906 - 1975',
+    summary:
+      'A 20. század egyik legnagyobb szimfonikusának és vonósnégyes-mesterének életműve az 1936-os Pravda-támadástól az V. és VII. szimfónián át a kései kamarazenei vallomásokig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Dmitrij_Dmitrijevics_Sosztakovics',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Dmitri_Shostakovich',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'shostakovich',
+    relatedWorkIds: ['shostakovich-sym5'],
+    relatedConceptIds: [
+      'node-chromaticism-enharmony-tritone',
+      'node-axis-system-chromatic-diatonic',
+    ],
+  },
+  {
+    id: 'wiki-work-purcell-dido-lament',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Henry Purcell: Dido és Aeneas (Z. 626, 1689)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1689',
+    summary:
+      'Az 1689-es chelsea-i leányiskolai bemutató története, Nahum Tate librettója és Dido III. felvonásbeli kromatikus passacaglia-sirámának elemzése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Dido_%C3%A9s_Aeneas',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Dido_and_Aeneas',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'purcell',
+    relatedWorkIds: ['purcell-dido-lament'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-chaconne-vs-passacaglia',
+      'node-seconda-pratica-early-opera',
+    ],
+  },
+  {
+    id: 'wiki-work-rossini-barber-overture',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Gioachino Rossini: A sevillai borbély (1816)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1816',
+    summary:
+      'Az 1816-os római Teatro Argentina-ősbemutató, Beaumarchais vígjátéka és a két korábbi komoly operából átmentett világhírű nyitány keletkezéstörténete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_sevillai_borb%C3%A9ly_(Rossini)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Barber_of_Seville',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'rossini',
+    relatedWorkIds: ['rossini-barber-overture'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-sonata-form-architecture',
+      'node-bolero-ostinato-crescendo',
+    ],
+  },
+  {
+    id: 'wiki-work-bizet-carmen-overture-habanera',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Georges Bizet: Carmen (1875)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1875',
+    summary:
+      'Az 1875-ös párizsi Opéra-Comique ősbemutató botránya, Prosper Mérimée novellája és a kubai ritmusra épülő Habanera („L\'amour est un oiseau rebelle”) története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Carmen_(opera)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Carmen',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'bizet',
+    relatedWorkIds: ['bizet-carmen-overture-habanera'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'wiki-work-beethoven-sym9',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Ludwig van Beethoven: IX. (d-moll) szimfónia, op. 125 (1824)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1824',
+    summary:
+      'Az 1824-es bécsi ősbemutató, Schiller „Örömódájának” kórusfináléja, az UNESCO Világemlékezet-kézirat és az európai himnusszá válás története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/9._szimf%C3%B3nia_(Beethoven)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym9'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-symphonic-tempo-dramaturgy',
+      'node-symphonic-passacaglia-variation',
+    ],
+  },
+  {
+    id: 'wiki-work-verdi-nabucco-va-pensiero',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Giuseppe Verdi: Nabucco (1842)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1842',
+    summary:
+      'Verdi 1842-es milánói Scala-áttörése, Temistocle Solera szövegkönyve és a III. felvonásbeli rabszolgakórus („Va, pensiero”) zenetörténeti utóélete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Nabucco',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Nabucco',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-nabucco-va-pensiero'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-baroque-oratorio-chorus-handel',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'wiki-work-shostakovich-sym5',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Dmitrij Sosztakovics: V. (d-moll) szimfónia, op. 47 (1937)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1937',
+    summary:
+      'Az 1937-es leningrádi ősbemutató, az 1936-os Pravda-támadás utáni politikai háttér, a négytételes architektúra és a kétértelmű D-dúr finálé vitája.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Symphony_No._5_(Shostakovich)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'shostakovich',
+    relatedWorkIds: ['shostakovich-sym5'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-symphonic-tempo-dramaturgy',
+      'node-axis-system-chromatic-diatonic',
+    ],
   },
 ];
 
@@ -7479,6 +7904,122 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-concerto-grosso-pastorale',
       'node-string-techniques',
+    ],
+  },
+  // Wave 41: 5 EU public-domain IMSLP scores (STRICTLY ZERO for Shostakovich, protected in EU until 2046!)
+  {
+    id: 'imslp-purcell-dido-lament',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Henry Purcell: Dido és Aeneas, Z. 626 (partitúra és zongorakivonat)',
+    subtitle: 'Petrucci Music Library (IMSLP / Purcell Society és korai kiadások)',
+    yearLabel: '1689',
+    summary:
+      'Purcell kamaraoperájának teljes közkincs partitúrája, benne a III. felvonás „Thy hand, Belinda” recitatívójával és a „When I am laid in earth” kromatikus passacaglia-sirámmal.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Dido_and_Aeneas,_Z.626_(Purcell,_Henry)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'purcell',
+    relatedWorkIds: ['purcell-dido-lament'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-seconda-pratica-early-opera',
+    ],
+  },
+  {
+    id: 'imslp-rossini-barber-overture',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Gioachino Rossini: A sevillai borbély - Nyitány (operapartitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Ricordi és korai olasz kiadások)',
+    yearLabel: '1816',
+    summary:
+      'Rossini Il barbiere di Siviglia operájának és E-dúr nyitányának közkincs zenekari partitúrája a kettős Rossini-crescendo kottából követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Il_barbiere_di_Siviglia_(Rossini,_Gioacchino)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'rossini',
+    relatedWorkIds: ['rossini-barber-overture'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-bolero-ostinato-crescendo',
+    ],
+  },
+  {
+    id: 'imslp-bizet-carmen-overture-habanera',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Georges Bizet: Carmen - I. felvonás, Habanera (operapartitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Choudens és Peters partitúrák)',
+    yearLabel: '1875',
+    summary:
+      'A Carmen teljes operapartitúrája és zongorakivonata az I. felvonás 5. számának (Habanera: cselló-ostinato, kromatikus d-moll dallam és D-dúr refrén) tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Carmen_(Bizet,_Georges)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'bizet',
+    relatedWorkIds: ['bizet-carmen-overture-habanera'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'imslp-beethoven-sym9',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Ludwig van Beethoven: IX. (d-moll) szimfónia, op. 125 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Schott 1826 és Breitkopf összkiadás)',
+    yearLabel: '1824',
+    summary:
+      'A IX. szimfónia teljes nagyzenekari és kóruspartitúrája mind a négy tétellel és az „Örömóda” finálé énekszólamainak, fúgáinak kottájával.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym9'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
+  {
+    id: 'imslp-verdi-nabucco-va-pensiero',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Giuseppe Verdi: Nabucco - „Va, pensiero” (partitúra és kóruskotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Ricordi partitúra és zongorakivonat)',
+    yearLabel: '1842',
+    summary:
+      'A Nabucco teljes operapartitúrája és zongorakivonata a III. felvonásbeli Fisz-dúr rabszolgakórus unisono és négyszólamú csúcspontjának követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Nabucco_(Verdi,_Giuseppe)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-nabucco-va-pensiero'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-baroque-oratorio-chorus-handel',
     ],
   },
 ];
@@ -9248,6 +9789,223 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedComposerId: 'corelli',
     relatedWorkIds: ['corelli-op6-4'],
     relatedConceptIds: ['node-concerto-grosso-pastorale'],
+  },
+  // Wave 41: 6 verified MEK OSZK entries for the 6 new works
+  {
+    id: 'mek-purcell-dido-lament',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Purcell Dido és Aeneasa: a budapesti Operaház és a magyar régizenei műhely',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Hitelesített magyar források a Magyar Állami Operaház régizenei törekvéseiről, Ferencsik János és Nádasdy Kálmán műhelyéről és a II. világháború utáni hazai régizenei reneszánszról.',
+    laymanSummary:
+      'Olvasd el a magyar nemzeti könyvtár forrásaiban, hogyan nőtt ki itthon a barokk opera szeretete és a budapesti Purcell Kórus világa.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'purcell',
+    relatedWorkIds: ['purcell-dido-lament'],
+    relatedConceptIds: ['node-passacaglia-ostinato'],
+  },
+  {
+    id: 'mek-rossini-barber-overture',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Rossini A sevillai borbélya Pesten: Erkel Ferenc, Nádasdy Kálmán és Oláh Gusztáv',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar színház- és zenetörténeti források a reformkori pesti Nemzeti Színház Rossini-hagyományáról, Erkel Ferenc korszakáról és az Operaház 20. századi előadásairól.',
+    laymanSummary:
+      'Fedezd fel, hogyan vált Figaro pesti története Erkel Ferenc korától Nádasdy Kálmán rendezéseiig a budapesti Operaház örök kedvencévé.',
+    externalLinks: [
+      {
+        label: 'Erkel Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Oláh Gusztáv (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'rossini',
+    relatedWorkIds: ['rossini-barber-overture'],
+    relatedConceptIds: ['node-sonata-slow-intro'],
+  },
+  {
+    id: 'mek-bizet-carmen-overture-habanera',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Bizet Carmenje Budapesten: 1876-os pesti siker, Oláh Gusztáv, Nádasdy Kálmán és Solti György',
+    subtitle: 'Magyar Színházművészeti és Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források a Carmen korai budapesti diadaláról, a századfordulós pesti operakultúráról és a magyar rendezői-karmesteri Carmen-hagyományról.',
+    laymanSummary:
+      'Nézd meg a nemzeti könyvtár forrásaiban, miért rajongott Budapest már 1876-ban a Carmenért, és kik formálták a legendás magyar előadásait.',
+    externalLinks: [
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Oláh Gusztáv (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Nádasdy Kálmán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'A századforduló zenéje (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'bizet',
+    relatedWorkIds: ['bizet-carmen-overture-habanera'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'mek-beethoven-sym9',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Beethoven IX. szimfóniája Magyarországon: Brunszvik Teréz, Ferencsik János, Solti és Doráti',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar források Beethoven martonvásári Brunszvik-kapcsolatáról, Ferencsik János legendás budapesti IX. szimfóniáiról, valamint Solti György és Doráti Antal Beethoven-örökségéről.',
+    laymanSummary:
+      'Ismerd meg a magyar Beethoven-hagyományt Martonvásártól Ferencsik János ünnepi pesti koncertjein át Solti György és Doráti Antal világhírű felvételeiig.',
+    externalLinks: [
+      {
+        label: 'Brunszvik Teréz (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Doráti Antal (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'beethoven',
+    relatedWorkIds: ['beethoven-sym9'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'mek-verdi-nabucco-va-pensiero',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Verdi Nabuccója a reformkori Pesten: Erkel Ferenc 1847-es bemutatója és a magyar Verdi-kultusz',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források Erkel Ferenc 1847-es pesti Nabucco-premierjéről, az 1848-as szabadságharc szellemi párhuzamairól és az Operaház Verdi-hagyományáról.',
+    laymanSummary:
+      'Olvass utána, hogyan találkozott Verdi Nabuccója Erkel Ferenc reformkori pesti színházával közvetlenül 1848 előestéjén.',
+    externalLinks: [
+      {
+        label: 'Erkel Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'verdi',
+    relatedWorkIds: ['verdi-nabucco-va-pensiero'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy'],
+  },
+  {
+    id: 'mek-shostakovich-sym5',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Sosztakovics V. szimfóniája a II. világháború utáni magyar szimfonikus életben',
+    subtitle: 'Magyarország a XX. században és Magyar Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a II. világháború utáni hazai szimfonikus repertoárról, a kultúrpolitikai párhuzamokról, valamint Ferencsik János, Solti György és Doráti Antal Sosztakovics-hagyományáról.',
+    laymanSummary:
+      'Tudd meg, miért értette olyan mélyen a magyar közönség Sosztakovics V. szimfóniájának feszültségét, és kik voltak a legjelentősebb magyar karmesterei.',
+    externalLinks: [
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Doráti Antal (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'shostakovich',
+    relatedWorkIds: ['shostakovich-sym5'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
   },
 ];
 

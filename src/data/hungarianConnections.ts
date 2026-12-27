@@ -1922,6 +1922,223 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'purcell-dido-lament': {
+    workId: 'purcell-dido-lament',
+    headline:
+      'A Magyar Állami Operaház régizenei reneszánsza, Ferencsik János műhelye és a budapesti Purcell Kórus',
+    triviaBullets: [
+      'A budapesti Magyar Állami Operaház a 20. század második felében nyitott tudatosan a 17. századi barokk opera (Monteverdi, Purcell) felé: Ferencsik János és a korabeli magyar karmester- és énekesműhely megteremtette azt az igényes kamarazenei szemléletet, amelyre a későbbi hazai Dido és Aeneas-előadások épülhettek.',
+      'A II. világháború utáni magyar régizenei mozgalom (többek között a szombathelyi Capella Savaria, a budapesti Orfeo Zenekar és a Purcell Kórus, amely nevét is egyenesen Henry Purcelltől kapta!) hazai alappillérré emelte Dido sirámát.',
+      'A Zeneakadémia ének- és régizene-tanszakán a „When I am laid in earth” generációk óta az angol barokk retorika és a kromatikus passacaglia egyik legfontosabb vizsga- és koncertdarabja.',
+    ],
+    historicalAnalysis:
+      'Henry Purcell 1689-es kamaraoperája a 20. századi nemzetközi régizenei újjászületéssel együtt érkezett meg a magyar színpadokra és hangversenytermekbe. A Magyar Állami Operaház kamaraprodukciói, Ferencsik János előadói kultúrája, majd a II. világháború után kibontakozó magyar historikus együttesek (köztük a Vashegyi György alapította Purcell Kórus és Orfeo Zenekar) élő, korhű hagyományt teremtettek az angol barokk mester zenéjének Magyarországon.',
+    laymanSummary:
+      'Tudtad, hogy Magyarország egyik leghíresebb régizenei énekkara, a budapesti Purcell Kórus egyenesen Henry Purcellről kapta a nevét? Az Operaház nagy elődei és a mai magyar barokk együttesek együtt tették Dido sirámát itthon is az egyik legkedveltebb, szívhez szóló barokk búcsúáriává.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'rossini-barber-overture': {
+    workId: 'rossini-barber-overture',
+    headline:
+      'Erkel Ferenc pesti Nemzeti Színházától Nádasdy Kálmán legendás budapesti Sevillai borbély-rendezéseiig',
+    triviaBullets: [
+      'A sevillai borbély már az 1820-as évektől óriási közönségsiker volt Magyarországon, a pesti Nemzeti Színház 1837-es megnyitása után pedig Erkel Ferenc karnagysága alatt a magyar nyelvű operarepertoár egyik legjátszottabb alappillérévé vált.',
+      'Erkel Ferenc saját magyar nemzeti operáiban (a Hunyadi László és a Bánk bán bel canto dallamosságában és finálé-építkezésében) is sokat merített az itáliai Rossini-Donizetti-Bellini iskola színházi lendületéből.',
+      'A 20. században a Magyar Állami Operaházban Nádasdy Kálmán rendezései és Oláh Gusztáv színpadképei generációk számára tették felejthetetlen, sziporkázó vígjátékká Figaro pesti kalandjait.',
+    ],
+    historicalAnalysis:
+      'Rossini A sevillai borbélya közel kétszáz éve töretlenül jelen van a magyar zenés színházban. A reformkori Pest-Budán Erkel Ferenc vezényletével a Nemzeti Színház operatársulata, majd 1884-től a Magyar Állami Operaház emelte törzsdarabbá, a 20. században pedig Nádasdy Kálmán, Oláh Gusztáv és Ferencsik János műhelye csiszolta tovább a budapesti Rossini-stílus szellemes, ruganyos frázisformálását.',
+    laymanSummary:
+      'Figaro már csaknem kétszáz éve otthon van Pesten! A reformkorban Erkel Ferenc vezényelte a pesti Nemzeti Színházban, a 20. században pedig Nádasdy Kálmán és Oláh Gusztáv budapesti Operaházi rendezései szerettették meg magyar nézők generációival Rossini pezsgő humorát.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Oláh Gusztáv',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'bizet-carmen-overture-habanera': {
+    workId: 'bizet-carmen-overture-habanera',
+    headline:
+      'Az 1876-os budapesti Carmen-diadal, a századfordulós pesti operakultúra, Oláh Gusztáv és Nádasdy Kálmán',
+    triviaBullets: [
+      'Alig másfél évvel az 1875-ös párizsi botrányos ősbemutató után, már 1876. október 28-án bemutatták a Carment Budapesten (a Nemzeti Színházban, Erkel Sándor vezényletével), ahol azonnal átütő közönségsikert aratott!',
+      'A Magyar Királyi Operaház 1884-es megnyitása után a Carmen a századfordulós Budapest egyik legtöbbet játszott külföldi operája lett, és a 20. században Oláh Gusztáv látványvilága, valamint Nádasdy Kálmán és Ferencsik János előadásai emelték hazai legendává.',
+      'Solti György 1963-as és 1975-ös nemzetközi Carmen-felvételei (a Londoni Filharmonikusokkal) a budapesti Zeneakadémia és Operaház műhelyéből induló magyar karmesteriskola világsikerét is fémjelzik.',
+    ],
+    historicalAnalysis:
+      'Budapest a világ egyik legelső fővárosa volt, amely felismerte Bizet Carmenjének zsenialitását: az 1876-os pesti bemutató közvetlenül követte a bécsi premier sikerét, és a mű hamarosan a Magyar Állami Operaház történetének egyik leggyakrabban játszott, sok száz előadást megélt törzsdarabjává vált. A századfordulós pesti zenei élet, majd Oláh Gusztáv és Nádasdy Kálmán rendezői műhelye generációk magyar énekeseit és közönségét nevelte Bizet szókimondó realizmusán.',
+    laymanSummary:
+      'Miközben Párizsban 1875-ben még sokan felháborodtak a Carmen szókimondásán, Budapest már a következő évben, 1876-ban lelkesen ünnepelte! Azóta a budapesti Operaház egyik legnagyobb közönségkedvence, amelyet Oláh Gusztáv és Nádasdy Kálmán legendás színpadi munkái, nemzetközi téren pedig Solti György híres felvételei kötnek Magyarországhoz.',
+    sources: [
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Oláh Gusztáv',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC11371/11403.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Nádasdy Kálmán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC10888/10906.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'beethoven-sym9': {
+    workId: 'beethoven-sym9',
+    headline:
+      'Martonvásár és a Brunszvik-barátság, Ferencsik János pesti IX. szimfóniái és a magyar karmesteriskola (Solti, Doráti)',
+    triviaBullets: [
+      'Beethoven magyarországi barátságai (Brunszvik Teréz, Jozefin és Ferenc martonvásári kastélya) már a 19. század elején mély magyar Beethoven-kultuszt teremtettek, amelyet Erkel Ferenc Budapesti Filharmóniai Társasága vitt tovább a pesti hangversenytermekben.',
+      'A 20. századi Magyarországon Ferencsik János és a Magyar Állami Hangversenyzenekar budapesti IX. szimfónia-előadásai (különösen az ünnepi és szilveszteri koncertek) nemzeti zenei szertartássá emelték az Örömódát.',
+      'A budapesti Zeneakadémián nevelkedett világhírű magyar karmesterek, köztük Solti György (Chicagói Szimfonikus Zenekar, Grammy-díjas Beethoven-ciklus) és Doráti Antal (Royal Philharmonic Orchestra) nemzetközi mérföldkőnek számító IX. szimfónia-lemezeket hagytak az utókorra.',
+    ],
+    historicalAnalysis:
+      'A IX. szimfónia hazai befogadása szorosan összefonódott a martonvásári Brunszvik-hagyománnyal és a budapesti szimfonikus élet fejlődésével. Erkel Ferenc 19. századi filharmóniai koncertjei után a 20. században Ferencsik János letisztult, ünnepélyes pesti előadásai tették a művet minden magyar koncertlátogató közös élményévé, miközben Solti György és Doráti Antal révén a magyar karmesteriskola a nemzetközi Beethoven-diszkográfia élvonalába emelkedett.',
+    laymanSummary:
+      'Beethoven Martonvásáron, a Brunszvik családnál szerezte legszebb magyarországi barátságait, a IX. szimfónia pedig nálunk is igazi ünnepi szertartássá vált! Itthon Ferencsik János pesti koncertjei, a nagyvilágban pedig két budapesti karmesteróriás, Solti György és Doráti Antal lemezei őrzik a magyar Beethoven-hagyományt.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Brunszvik Teréz',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00523/02357.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Doráti Antal',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'verdi-nabucco-va-pensiero': {
+    workId: 'verdi-nabucco-va-pensiero',
+    headline:
+      'Erkel Ferenc 1847-es pesti Nabucco-bemutatója és az 1848-as magyar szabadságharc párhuzamai',
+    triviaBullets: [
+      'A Nabuccót már 1847. január 2-án bemutatták magyar nyelven a pesti Nemzeti Színházban, Erkel Ferenc vezényletével, alig egy évvel az 1848-as magyar forradalom és szabadságharc kitörése előtt!',
+      'Akárcsak az olasz Risorgimento korában, a reformkori Pesten is villámgyorsan közös érzelmi visszhangra talált Verdi hazaszerető kórusvilága: Erkel Ferenc saját nemzeti operáinak (Hunyadi László, Bánk bán) kórustablói szoros szellemi rokonságban állnak Verdi korai szabadság-kórusaival.',
+      'A budapesti Magyar Állami Operaház kórusa generációk óta a „Va, pensiero” egyik legünnepeltebb hazai megszólaltatója, a darab pedig Erkel Ferenc és Ferencsik János korától napjainkig a magyar Verdi-hagyomány alappillére.',
+    ],
+    historicalAnalysis:
+      'Giuseppe Verdi 1842-es milánói áttörése villámgyorsan eljutott a reformkori Magyarországra: Erkel Ferenc 1847-es pesti Nabucco-bemutatója közvetlenül az 1848-as európai és magyar szabadságmozgalmak előestéjén kapcsolta össze az olasz és a magyar nemzeti operakultúrát. Bár Roger Parker (2012) forráskritikája pontosította az 1842-es milánói legenda keletkezését, a 19. század második felében mind Itáliában, mind Magyarországon a közös történelmi sors és a kórusművészet ereje avatta a „Va, pensierót” a szabadságvágy időtlen jelképévé.',
+    laymanSummary:
+      'Tudtad, hogy Erkel Ferenc már 1847 januárjában, alig egy évvel az 1848-as magyar forradalom előtt bemutatta Pesten a Nabuccót? A szabadságukért küzdő magyarok és olaszok ugyanabban a korszakban, ugyanazzal a szívvel hallgatták a „Va, pensiero” honvágyó rabszolgakórusát!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'shostakovich-sym5': {
+    workId: 'shostakovich-sym5',
+    headline:
+      'A II. világháború utáni magyar szimfonikus repertoár, Ferencsik János, Doráti Antal és a diktatúrák alatti zenekultúra párhuzamai',
+    triviaBullets: [
+      'A II. világháború utáni Magyarországon a kultúrpolitikai cenzúra és a „szocialista realizmus” kényszere fájdalmasan ismerős közeget teremtett: a magyar közönség és zenészek különösen élesen értették Sosztakovics V. szimfóniájának belső fájdalmát és a finálé kétértelmű feszültségét.',
+      'Ferencsik János és a Magyar Állami Hangversenyzenekar, valamint a Magyar Rádió Szimfonikus Zenekara a 20. század második felében a budapesti Zeneakadémia és az Erkel Színház pódiumain a hazai szimfonikus repertoár meghatározó oszlopává tette Sosztakovics szimfóniáit.',
+      'A magyar karmesteriskola emigráns óriásai, köztük Doráti Antal és Solti György nemzetközi zenekarokkal (Chicago Symphony Orchestra, Concertgebouw) adtak meghatározó erejű Sosztakovics-interpretációkat a világnak.',
+    ],
+    historicalAnalysis:
+      'Sosztakovics 1937-es V. szimfóniája a II. világháború utáni magyar zenei életben kettős jelentést hordozott: a hivatalos szovjet repertoár kiemelt darabjaként rendszeresen megszólalhatott a budapesti hangversenytermekben, miközben a magyar hallgatóság (az 1950-es évek kultúrpolitikai korlátai és 1956 emlékezetének árnyékában) mélyen átérezte a III. tétel gyászát és a IV. finálé kényszerített diadalának tragikus iróniáját. Ferencsik János hazai előadásai, valamint Solti György és Doráti Antal nemzetközi pályája egyaránt összeköti Sosztakovics műhelyét a magyar karmesteri hagyománnyal.',
+    laymanSummary:
+      'Magyarországon a II. világháború utáni évtizedekben a hallgatók különösen jól értették, miről szól Sosztakovics V. szimfóniája: a hivatalos elvárások és a kimondhatatlan belső fájdalom feszültségét itthon Ferencsik János budapesti koncertjei, a nagyvilágban pedig Solti György és Doráti Antal előadásai tették felejthetetlenné.',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Doráti Antal',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

@@ -740,4 +740,136 @@ export const RECORDING_DOSSIERS_PART2: Readonly<
       'Vesd össze a brémai templomtér telt, zengő tutti-válaszait a Voices of Music intim szobai áttetszőségével, különösen a táncos III. és IV. tétel lendületében!',
     sourceLabel: 'Unser Lieben Frauen Kirche, Bréma / Bremer Barockorchester (2023)',
   },
+  'purcell-dido-christie': {
+    recordingId: 'purcell-dido-christie',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Kate Lindsey mezzoszoprán, William Christie és a Les Arts Florissants 2023-as élő hangversenyfelvétele a barcelonai Gran Teatre del Liceu színpadáról. A francia-angol historikus előadói hagyomány egyik legpatinásabb műhelye korabeli barokk vonósokkal és continuo-hangszerekkel szólaltatja meg Dido III. felvonásbeli recitatívóját és sirámát.',
+    receptionAndImpact:
+      'Élő koncertközvetítésként nem önálló nyomtatott stúdiólemez-recenzió tárgyaként jelent meg, hanem a Les Arts Florissants és a Gran Teatre del Liceu digitális dokumentációjaként vált széles körben ismertté. A hallgatók Kate Lindsey bársonyosan sötét hangszínét és William Christie lélegző, beszédszerű continuo-kíséretét értékelik benne a leginkább.',
+    listeningSpotlight:
+      'Figyeld a nyitó „Thy hand, Belinda” fáradt, suttogó sóhajait, majd hallgasd, hogyan feszül ki Kate Lindsey hangja a második „Remember me!” kiáltásnál a mély vonósok kérlelhetetlen basszusa fölött!',
+    sourceLabel: 'Gran Teatre del Liceu, Barcelona / Les Arts Florissants (2023)',
+  },
+  'purcell-dido-dennis': {
+    recordingId: 'purcell-dido-dennis',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Anna Dennis szoprán és a San Franciscó-i Voices of Music régizenei együttes 2015-ös, korhű bélhúros barokk vonósokkal, csembalóval és teorbbal rögzített kamarafelvétele. A közeli, átlátható felvétel minden egyes continuo-pengetést és szólam-súrlódást kristálytisztán hallhatóvá tesz.',
+    receptionAndImpact:
+      'A Voices of Music szabadon elérhető online régizenei sorozatának darabjaként nem tartozik hozzá nyomtatott diszkográfiai kritika, ugyanakkor a digitális barokk zenehallgató közösség egyik legkedveltebb Dido-előadása lett. Kate Lindsey barcelonai mezzoszopránja mellé állítva ragyogóan megmutatja a kamarazenei szoprán-interpretáció áttetsző fényét.',
+    listeningSpotlight:
+      'Kövesd füllel és szemmel a szólócselló és a teorb öttütemes, félhangonként ereszkedő basszuskörét, és halld meg Anna Dennis finom, korhű díszítéseit az ismétlődő sorokban!',
+    sourceLabel: 'Voices of Music, San Francisco (2015)',
+  },
+  'rossini-barber-fasolis': {
+    recordingId: 'rossini-barber-fasolis',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Diego Fasolis és az I Barocchisti 2018-as élő hangversenyfelvétele a luganói LAC Arte e Cultura nagyterméből. Az együttes korhű, 19. század eleji típusú hangszereken szólaltatja meg Rossini 1816-os nyitányát, visszahozva a római Teatro Argentina korabeli, könnyedebb és áttetszőbb zenekari egyensúlyát.',
+    receptionAndImpact:
+      'Élő koncertfelvételként nem önálló nyomtatott lemezkritika tárgyaként jelent meg, hanem a svájci-olasz historikus műhely sziporkázó digitális bemutatójaként. A hallgatók a fafúvós-szólók csípős humorát, a bélhúros vonósok fürge staccatóját és a két Rossini-crescendo tiszta belső építkezését dicsérik benne.',
+    listeningSpotlight:
+      'Fülelj a szólóoboa játékos, kacsintó G-dúr dallamára, majd figyeld, hogyan lépnek be lépcsőzetesen a korabeli fúvósok és ütőhangszerek az első és a második Rossini-crescendóban!',
+    sourceLabel: 'LAC Arte e Cultura, Lugano / I Barocchisti (2018)',
+  },
+  'rossini-barber-bonato': {
+    recordingId: 'rossini-barber-bonato',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Alessandro Bonato és az Orchestra della Fondazione Arena di Verona 2023-as élő előadása a 100. Veronai Operafesztivál ünnepi szezonjából. A legendás római amfiteátrum szabadtéri operahagyományához illeszkedve a modern szimfonikus operazenekar lendületes, 7 perc 1 másodperces tempóban, nagyívű energiával kelti életre a nyitányt.',
+    receptionAndImpact:
+      'Online fesztiválközvetítésként nem tartozik hozzá külön nyomtatott stúdiólemez-bírálat, értékét a jubileumi 100. Veronai Operafesztivál hiteles, nagy szabású olasz színpadi hangulata adja. Diego Fasolis korhű luganói felvétele mellé állítva látványos összehasonlítást nyújt a historikus és a modern nagyoperai Rossini-hangzás között.',
+    listeningSpotlight:
+      'Vesd össze a két Rossini-crescendo és a felgyorsuló Più mosso zárókóda sodró erejét Fasolis felvételével: halld meg, milyen ünnepi tűzzel robban ki a veronai zenekar a nyitány legvégén!',
+    sourceLabel: 'Arena di Verona, 100. Operafesztivál (2023)',
+  },
+  'bizet-carmen-garanca': {
+    recordingId: 'bizet-carmen-garanca',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Elīna Garanča mezzoszoprán és a New York-i Metropolitan Opera Zenekara és Énekkara (vez. Yannick Nézet-Séguin) 2010-es élő színpadi előadásának részlete Richard Eyre híres Carmen-produkciójából. A teljes jelmezes, kórussal és színpadi mozgással rögzített operaházi közvetítés a Habanerát eredeti színházi drámai közegében mutatja meg.',
+    receptionAndImpact:
+      'A Metropolitan Opera Live in HD mozis és digitális archívumának egyik legismertebb és legtöbbet idézett operafelvétele. A nemzetközi operaközönség és a szakmai fogadtatás egyaránt Elīna Garanča bársonyos hangszínét, pontos francia szövegformálását és hűvösen magabiztos színpadi jelenlétét emeli ki benne.',
+    listeningSpotlight:
+      'Figyeld a sötét d-moll verze finom, ugrató rubatóit és a „L\'amour! L\'amour!” D-dúr refrénnél a kórus válaszát, majd a legutolsó „Prends garde à toi!” suttogó-villanó figyelmeztetését!',
+    sourceLabel: 'Metropolitan Opera, New York / Live in HD (2010)',
+  },
+  'bizet-carmen-deniese': {
+    recordingId: 'bizet-carmen-deniese',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Danielle de Niese szoprán 2015-ös élő koncertelőadása a londoni Royal Albert Hall színpadáról, a Classic FM Live nagyszabású szimfonikus gálaestjén. Kórus és operaházi díszlet nélkül, szimfonikus zenekari kísérettel és közvetlen, színházi közönségkapcsolattal szólaltatja meg Bizet Habaneráját.',
+    receptionAndImpact:
+      'Online rádiós-koncerttermi közvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, hanem a Classic FM Live sorozat egyik legnépszerűbb digitális operafelvételeként vált ismertté. Elīna Garanča jelmezes Met-előadása mellé állítva remekül megmutatja, hogyan alakul át a Habanera egy világosabb szopránhang és egy nagytermi koncertgála dinamikájában.',
+    listeningSpotlight:
+      'Hallgasd össze a cselló-ostinato indulását és a kromatikus lefelé csúszó dallam játékos, színházias gesztusait Garanča sötétebb mezzoszoprán-olvasatával!',
+    sourceLabel: 'Royal Albert Hall, London / Classic FM Live (2015)',
+  },
+  'beethoven-sym9-orozco': {
+    recordingId: 'beethoven-sym9-orozco',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Andrés Orozco-Estrada, a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony), az MDR Rundfunkchor és a szólistakvartett 2016-os élő koncertfelvétele a frankfurti Alte Oper nagyterméből. A Hessischer Rundfunk teljes, fejezetekre tagolt közvetítése modern szimfonikus nagyzenekari apparátussal, közeli hangszer- és kórusképekkel mutatja be Beethoven utolsó szimfóniáját.',
+    receptionAndImpact:
+      'Online rádiózenekari koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, hanem a hr-Sinfonieorchester digitális koncertarchívumának egyik legszélesebb közönséget elérő Beethoven-előadásaként vált ismertté. A hallgatók a telt vonós- és rézfúvóshangzást, az áhítatos Adagio ívét és az MDR Rundfunkchor erőteljes finálébelépését értékelik benne.',
+    listeningSpotlight:
+      'Nézd közelről a II. tétel üstdob-szólóit, majd ugorj a IV. tétel elejére (41:05-nél), és kövesd a csellók-nagybőgők beszédszerű recitatívóját az Örömóda suttogó megjelenéséig!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester (2016)',
+  },
+  'beethoven-sym9-savall': {
+    recordingId: 'beethoven-sym9-savall',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Jordi Savall, a korhű 1824-es hangszereken játszó Le Concert des Nations és a La Capella Nacional de Catalunya 2021-es élő hangversenyfelvétele (DW Classical Music közvetítés). Savall historikus Beethoven-ciklusának csúcspontjaként bélhúros vonósokkal, szelepek nélküli fúvósokkal, faütős üstdobokkal és Beethoven eredeti metronómjelzéseit komolyan vevő tempókkal szólaltatja meg a művet.',
+    receptionAndImpact:
+      'Digitális koncertközvetítésként nem önálló nyomtatott lemezkritika tárgyaként jelent meg ebben a formában, viszont a historikus Beethoven-előadás egyik legizgalmasabb kortárs koncertdokumentuma lett. Orozco-Estrada modern nagyzenekari felvétele mellé állítva kristálytisztán hallhatóvá teszi a korabeli hangszerek nyersebb színvilágát és a lényegesen élénkebb Adagio- és finálétempó hatását.',
+    listeningSpotlight:
+      'Hallgasd össze a III. tétel (Adagio) negyedik kürtszólóját és a IV. tétel „török indulóját” Orozco-Estrada felvételével: azonnal érezni fogod a korhű 1824-es hangszerek karcos, villamos energiáját!',
+    sourceLabel: 'DW Classical Music / Le Concert des Nations (2021)',
+  },
+  'verdi-nabucco-chung': {
+    recordingId: 'verdi-nabucco-chung',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Myung-Whun Chung és a velencei Teatro La Fenice Zenekara és Énekkara (karigazgató: Claudio Marino Moretti) 2020-as élő előadása a híres velencei Újévi koncertről. A történelmi olasz operaház aranyló termében a „Va, pensiero” hagyományosan az est legünnepélyesebb, közösségi csúcspontjaként csendül fel.',
+    receptionAndImpact:
+      'Élő televíziós és online koncertközvetítésként nem önálló nyomtatott lemezrecenzió tárgya volt, hanem a Teatro La Fenice újévi sorozatának egyik legkedveltebb digitális koncertfelvétele. A hallgatók a tágas, selymes zenekari kíséretet, a kórus összezáró Fisz-dúr pianissimóját és a meleg, emelkedett légkört értékelik benne.',
+    listeningSpotlight:
+      'Figyeld a kórus egyöntetű, suttogó unisono belépését, majd hallgasd, milyen tágas lélegzettel nyitja ki Myung-Whun Chung az „O mia patria sì bella e perduta!” négyszólamú csúcspontját!',
+    sourceLabel: 'Teatro La Fenice, Velence / Újévi koncert (2020)',
+  },
+  'verdi-nabucco-conlon': {
+    recordingId: 'verdi-nabucco-conlon',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'James Conlon és a Teatro La Fenice Zenekara és Énekkara (karigazgató: Claudio Marino Moretti) 2016-os élő koncertfelvétele Velencéből. Különleges összehasonlítási lehetőség, hogy pontosan ugyanabban a teremben és ugyanazzal az énekkarral hallható, mint Myung-Whun Chung négy évvel későbbi olvasata.',
+    receptionAndImpact:
+      'Online megjelent operaházi élő koncertként nem önálló nyomtatott lemezkritikákban szerepelt, értékét a hiteles velencei operaházi hagyomány és a Chung-féle felvétellel való közvetlen összevethetőség adja. A hallgatók a kissé feszesebb, drámaibb hangsúlyokat és a „con dolore” zárórész éles, szívszorító halkítását emelik ki benne.',
+    listeningSpotlight:
+      'Vesd össze a két velencei felvételt pontosan a középső „O mia patria” fordulatnál és a legutolsó akkord elhalásánál: halld meg, hogyan formál másképp ugyanaz a kórus két nagy karmester keze alatt!',
+    sourceLabel: 'Teatro La Fenice, Velence (2016)',
+  },
+  'shostakovich-sym5-afkham': {
+    recordingId: 'shostakovich-sym5-afkham',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'David Afkham és a frankfurti hr-Sinfonieorchester 2017-es élő hangversenyfelvétele az Alte Oper Frankfurt nagyterméből, teljes négytételes fejezetbontással. A Hessischer Rundfunk közvetítése 55 perces, tágas tragikus ívben és részletgazdag közeli hangszerképekkel mutatja be Sosztakovics 1937-es szimfóniáját.',
+    receptionAndImpact:
+      'Online rádiózenekari koncertközvetítésként nem kapott külön nyomtatott stúdiólemez-kritikát, viszont a hr-Sinfonieorchester YouTube-archívumának egyik nagyra becsült 20. századi szimfonikus felvétele lett. A hallgatók a III. tétel rézfúvós nélküli vonóspolifóniájának feszült csendjeit és a IV. tétel súlyosan elnehezülő D-dúr zárókódáját emelik ki benne.',
+    listeningSpotlight:
+      'Figyeld az I. tétel végén a magányos cseleszta jeges csengését, majd a IV. tétel legutolsó perceiben a lassan, nyomasztó erővel döngölő D-dúr üstdobokat és a makacsul ismételt magas A-hangot!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester (2017)',
+  },
+  'shostakovich-sym5-bychkov': {
+    recordingId: 'shostakovich-sym5-bychkov',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Semyon Bychkov és a kölni WDR Sinfonieorchester 2020-as élő hangversenyfelvétele a Kölner Philharmonie hangversenyterméből (ARD Klassik közvetítés). A leningrádi születésű karmester csaknem tíz perccel feszesebb, 45 perc 55 másodperces ívben, acélos ritmikai fegyelemmel és metsző kontrasztokkal vezeti végig a szimfóniát.',
+    receptionAndImpact:
+      'A Westdeutscher Rundfunk és az ARD Klassik digitális koncertközvetítéseként nem önálló nyomtatott lemezrecenzió tárgya volt, ugyanakkor kivételesen erős kortárs A/B párja David Afkham tágasabb frankfurti előadásának. A hallgatók a II. tétel csípős groteszk iróniáját és a IV. finálé borotvaéles, mindössze tizenegy és fél perces hajtóerejét tartják emlékezetesnek.',
+    listeningSpotlight:
+      'Ugorj a IV. tétel kezdetére mindkét felvételen: Bychkov acélosan feszes tempójában egészen más, feszülten sürgető drámai élt kap a szimfónia kétértelmű D-dúr zárása!',
+    sourceLabel: 'Kölner Philharmonie / WDR Sinfonieorchester (2020)',
+  },
 };

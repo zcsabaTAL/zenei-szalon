@@ -138,6 +138,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'beethoven-egmont',
       'mozart-eine-kleine',
       'mozart-zauberflote-queen',
+      'beethoven-sym9',
     ],
     relatedConceptIds: [
       'node-sonata-slow-intro',
@@ -182,6 +183,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'bach-bwv140',
       'handel-water-music',
       'corelli-op6-4',
+      'purcell-dido-lament',
     ],
     relatedConceptIds: [
       'node-neapolitan-picardy',
@@ -1109,7 +1111,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'A modern klasszikus formatan (formai funkciók elmélete) egyik meghatározó vitacikke, amely Beethoven „Vihar” zongoraszonátája (op. 31 Nr. 2) expozícióján keresztül vizsgálja a formai funkciók folyamatjellegű átalakulását („becoming”), árnyalt elemzési szempontokat adva a VII. szimfónia monumentális Poco sostenuto bevezetése és a Vivace főtéma összekapcsolásához is.',
     laymanSummary:
       'Ebben a neten teljesen ingyen elolvasható cikkben bepillanthatsz a klasszikus szonátaformáról szóló egyik leghíresebb zenetudományi vitába, és könnyebben megértheted, hogyan alakul át Beethoven zenéjében a lassú bevezetés lendületes főtémává.',
-    relatedWorkIds: ['beethoven-sym7'],
+    relatedWorkIds: ['beethoven-sym7', 'beethoven-sym9'],
     relatedConceptIds: [
       'node-sonata-form-architecture',
       'node-sonata-slow-intro',
@@ -1619,6 +1621,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'verdi-aida',
       'mozart-zauberflote-queen',
       'strauss-till-eulenspiegel',
+      'bizet-carmen-overture-habanera',
     ],
     relatedConceptIds: [
       'node-english-pastoral-modality',
@@ -2133,7 +2136,7 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Nyílt hozzáférésű operatörténeti tanulmány Giuseppe Verdi Aida (1871) című művének francia grand opéra gyökereiről, a monumentális tablók és a bensőséges egyéni lélektani áriák („Ritorna vincitor!”) kontrasztjáról, valamint az egzotikus zenekari színvilágról.',
     laymanSummary:
       'Szabadon olvasható szakcikk arról, hogyan ötvözte Verdi az Aidában a monumentális egyiptomi látványoperát a legfinomabb, szívbemarkoló egyéni drámával.',
-    relatedWorkIds: ['verdi-aida'],
+    relatedWorkIds: ['verdi-aida', 'bizet-carmen-overture-habanera'],
     relatedConceptIds: [
       'node-verismo-aria-dramaturgy',
       'node-timbral-blend-stratification',
@@ -2150,10 +2153,14 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
     formattedCitation:
       'William Rothstein (2008): Common-tone Tonality in Italian Romantic Opera. Music Theory Online, 14(1).',
     relevanceSummary:
-      'Lektorált, nyílt hozzáférésű zeneelméleti elemzés a 19. századi olasz romantikus opera (különösen Verdi) közös hangon alapuló hangnemváltásairól, kromatikus tercrokonságairól és drámai tonalitás-dramaturgiájáról.',
+      'Lektorált, nyílt hozzáférésű zeneelméleti elemzés a 19. századi olasz romantikus opera (különösen Rossini és Verdi) közös hangon alapuló hangnemváltásairól, nemzeti frázisritmikájáról és drámai tonalitás-dramaturgiájáról.',
     laymanSummary:
-      'Ingyenesen olvasható egyetemi tanulmány arról a zseniális olasz operai trükkről, amellyel Verdi egyetlen közös hangon át képes pillanatok alatt teljesen új, borzongató érzelmi térbe fordítani egy áriát.',
-    relatedWorkIds: ['verdi-aida'],
+      'Ingyenesen olvasható egyetemi tanulmány arról a zseniális olasz operai trükkről, amellyel Rossini és Verdi egyetlen közös hangon és feszes frázisritmuson át képes pillanatok alatt új érzelmi térbe fordítani egy nyitányt vagy áriát.',
+    relatedWorkIds: [
+      'verdi-aida',
+      'rossini-barber-overture',
+      'verdi-nabucco-va-pensiero',
+    ],
     relatedConceptIds: [
       'node-chromaticism-enharmony-tritone',
       'node-verismo-aria-dramaturgy',
@@ -2306,6 +2313,238 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-baroque-ritornello-program-music',
     ],
   },
+  {
+    id: 'ockelford-2009',
+    author: 'Adam Ockelford',
+    year: 2009,
+    title: 'Zygonic Theory: Introduction, Scope, and Prospects',
+    publisher:
+      'Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH, Open Access)',
+    city: 'Berlin',
+    formattedCitation:
+      'Adam Ockelford (2009): Zygonic Theory: Introduction, Scope, and Prospects. Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH), doi:10.31751/400.',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti tanulmány a zigónikus (imitációs és ismétlési kapcsolatokra épülő) elemzési modellről, amely többek között Henry Purcell Dido-sirámának (Z. 626) öttütemes kromatikus ground bass szerkezetét és aszimmetrikus vokális fráziseltolódásait világítja meg.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, hogyan teremt Purcell elképesztő drámai feszültséget azzal, hogy Dido énekszólamának ívei újra és újra elcsúsznak a mélyben megállíthatatlanul ismétlődő basszusdallamhoz képest.',
+    relatedWorkIds: ['purcell-dido-lament'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-seconda-pratica-early-opera',
+    ],
+  },
+  {
+    id: 'shea-2020',
+    author: 'Nicholas Shea',
+    year: 2020,
+    title: 'Descending Bass Schemata and Negative Emotion in Western Song',
+    publisher: 'Empirical Musicology Review (Open Access)',
+    city: 'Columbus, OH',
+    formattedCitation:
+      'Nicholas Shea (2020): Descending Bass Schemata and Negative Emotion in Western Song. Empirical Musicology Review, 14(3-4), doi:10.18061/emr.v14i3-4.6790.',
+    relevanceSummary:
+      'Empirikus, nyílt hozzáférésű zenetudományi vizsgálat az ereszkedő lamento-basszus sémák és a gyász, illetve negatív érzelmi töltet kapcsolatáról a nyugati vokális zenében, kiemelve Purcell Dido-sirámának kromatikus passacaglia-modelljét.',
+    laymanSummary:
+      'Ingyen olvasható kutatás arról, miért érezzük évszázadok óta azonnal fájdalmasnak és megrendítőnek a félhangonként lefelé lépdelő basszusdallamot (lamento-basszust), amelynek egyik legtisztább csúcsa Purcell Dido-siráma.',
+    relatedWorkIds: ['purcell-dido-lament'],
+    relatedConceptIds: [
+      'node-passacaglia-ostinato',
+      'node-chaconne-vs-passacaglia',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'milella-2022',
+    author: 'Francesco Milella',
+    year: 2022,
+    title:
+      'A Mexican Semiramide: García and Rossini in Postcolonial Latin America',
+    publisher: 'Cambridge Opera Journal (Cambridge University Press, Open Access)',
+    city: 'Cambridge',
+    formattedCitation:
+      'Francesco Milella (2022): A Mexican Semiramide: García and Rossini in Postcolonial Latin America. Cambridge Opera Journal, doi:10.1017/S0954586722000295.',
+    relevanceSummary:
+      'Nyílt hozzáférésű operatörténeti tanulmány Gioachino Rossini nemzetközi recepciójáról és az olasz bel canto operanyitány- és formavilág (köztük A sevillai borbély) 19. századi globális diadalútjáról.',
+    laymanSummary:
+      'Szabadon olvasható operatörténeti cikk arról, hogyan hódította meg Rossini sziporkázó bel canto stílusa Rómától egészen Latin-Amerikáig a 19. század világát.',
+    relatedWorkIds: ['rossini-barber-overture'],
+    relatedConceptIds: [
+      'node-sonata-slow-intro',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'pipas-2025',
+    author: 'Francisc-Adrian Pipas',
+    year: 2025,
+    title:
+      'The Violin Solo from the opera „Ciro in Babilonia” by Gioachino Rossini. Stylistic and interpretative analysis',
+    publisher:
+      'Bulletin of the Transilvania University of Braşov. Series VIII: Performing Arts (Open Access)',
+    city: 'Brassó',
+    formattedCitation:
+      'Francisc-Adrian Pipas (2025): The Violin Solo from the opera „Ciro in Babilonia” by Gioachino Rossini. Stylistic and interpretative analysis. Bulletin of the Transilvania University of Braşov, Series VIII, doi:10.31926/but.pa.2024.17.66.2.12.',
+    relevanceSummary:
+      'Nyílt hozzáférésű stílus- és előadáselemzés Rossini zenekari hangszereléséről, az operai crescendo felépítéséről és a korai 19. századi olasz hangszeres retorikáról.',
+    laymanSummary:
+      'Online ingyen olvasható elemzés Rossini hangszerelési műhelytitkairól: hogyan rétegzi egymásra a zenekari színeket és hogyan építi fel védjegyszerű, ellenállhatatlan crescendóit.',
+    relatedWorkIds: ['rossini-barber-overture'],
+    relatedConceptIds: [
+      'node-bolero-ostinato-crescendo',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'robin-2020',
+    author: 'Mathilde Robin',
+    year: 2020,
+    title:
+      'Approche narratologique à la transmodalisation de „Carmen”: du récit littéraire à l\'opéra',
+    publisher: 'Anales de Filología Francesa (Universidad de Murcia, Open Access)',
+    city: 'Murcia',
+    formattedCitation:
+      'Mathilde Robin (2020): Approche narratologique à la transmodalisation de „Carmen”: du récit littéraire à l\'opéra. Anales de Filología Francesa, doi:10.6018/analesff.401511.',
+    relevanceSummary:
+      'Nyílt hozzáférésű narratológiai elemzés arról, hogyan válik Prosper Mérimée 1845-ös novellája Bizet, Meilhac és Halévy 1875-ös Carmen operájában merész, közvetlen színpadi realizmussá és ikonikus karakterportrévá a Habanera segítségével.',
+    laymanSummary:
+      'Szabadon olvasható tanulmány arról, hogyan alakult át Mérimée könyvéből Bizet forradalmi operája, és miért lett Carmen belépő Habanerája az operatörténet egyik legerősebb női portréja.',
+    relatedWorkIds: ['bizet-carmen-overture-habanera'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy', 'node-rubato-agogics'],
+  },
+  {
+    id: 'noorduin-2020',
+    author: 'Marten Noorduin',
+    year: 2020,
+    title:
+      'Why Do We Need Another Recording of Beethoven\'s Ninth Symphony? Review of Benjamin Zander\'s Recording and Discussion',
+    publisher:
+      'Nineteenth-Century Music Review (Oxford University Research Archive OA)',
+    city: 'Oxford',
+    formattedCitation:
+      'Marten Noorduin (2020): Why Do We Need Another Recording of Beethoven\'s Ninth Symphony? Review of Benjamin Zander\'s Recording and Discussion. Nineteenth-Century Music Review (ORA OA), doi:10.1017/S1479409820000026.',
+    relevanceSummary:
+      'Nyílt hozzáférésű forráskritikai és előadástörténeti tanulmány Beethoven IX. szimfóniájának (op. 125) eredeti metronómjelzéseiről, a Scherzo, az Adagio és az Alla Marcia vitatott tempóarányairól, valamint a modern és historikus lemezfelvételek összevetéséről.',
+    laymanSummary:
+      'Ingyen letölthető oxfordi tanulmány a IX. szimfónia legnagyobb karmesteri vitájáról: tényleg olyan gyorsan képzelte el Beethoven az Örömóda és a lassú tétel tempóját, ahogyan a saját metronómszámai mutatják?',
+    relatedWorkIds: ['beethoven-sym9'],
+    relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
+  },
+  {
+    id: 'stayer-1995',
+    author: 'Jayme Stayer',
+    year: 1995,
+    title:
+      'Bringing Bakhtin to Beethoven: The Ninth Symphony and the Limits of Formalisms',
+    publisher: 'Loyola University Chicago eCommons (Open Access)',
+    city: 'Chicago, IL',
+    formattedCitation:
+      'Jayme Stayer (1995): Bringing Bakhtin to Beethoven: The Ninth Symphony and the Limits of Formalisms. Loyola University Chicago eCommons.',
+    relevanceSummary:
+      'Nyílt hozzáférésű esztétikai és formatani elemzés Beethoven IX. szimfóniájának többszólamú (dialogikus) szerkezetéről, Friedrich Schiller „An die Freude” költeményének operai-kantátaszerű beépítéséről és a finálé műfaji határátlépéséről.',
+    laymanSummary:
+      'Szabadon olvasható esszé arról, miért robbantotta szét Beethoven IX. szimfóniája a hagyományos szimfonikus szabályokat, amikor emberi hangot és Schiller örömódáját emelte a fináléba.',
+    relatedWorkIds: ['beethoven-sym9'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-symphonic-passacaglia-variation',
+    ],
+  },
+  {
+    id: 'bonomi-2013',
+    author: 'Ilaria Bonomi',
+    year: 2013,
+    title: 'Lingua e drammaturgia nei libretti verdiani',
+    publisher:
+      'Istituto Lombardo - Accademia di Scienze e Lettere - Incontri di Studio (Open Access)',
+    city: 'Milánó',
+    formattedCitation:
+      'Ilaria Bonomi (2013): Lingua e drammaturgia nei libretti verdiani. Istituto Lombardo - Incontri di Studio, doi:10.4081/incontri.2013.122.',
+    relevanceSummary:
+      'Nyílt hozzáférésű nyelv- és zenetudományi elemzés Verdi operalibrettóinak verstani és dramaturgiai működéséről, köztük Temistocle Solera Nabucco-szövegének és a „Va, pensiero” dekaszillabusos ritmikájának zenei megformálásáról.',
+    laymanSummary:
+      'Szabadon olvasható olasz tanulmány arról, hogyan olvad össze Verdi zenéjében a költői versritmus és a szívhez szóló dallam, például a Nabucco híres rabszolgakórusában.',
+    relatedWorkIds: ['verdi-nabucco-va-pensiero'],
+    relatedConceptIds: ['node-verismo-aria-dramaturgy', 'node-rubato-agogics'],
+  },
+  {
+    id: 'parker-2012',
+    author: 'Roger Parker',
+    year: 2012,
+    title: 'Verdi politico: A Wounded Cliché Regroups',
+    publisher: 'Journal of Modern Italian Studies (Taylor & Francis)',
+    city: 'London',
+    formattedCitation:
+      'Roger Parker (2012): Verdi politico: A Wounded Cliché Regroups. Journal of Modern Italian Studies, 17(4), doi:10.1080/1354571X.2012.702581.',
+    relevanceSummary:
+      'Mérvadó forráskritikai tanulmány Verdi és az olasz Risorgimento viszonyáról: levéltári sajtóforrások alapján pontosítja, hogyan vált a Nabucco „Va, pensiero” kórusa az 1842-es milánói operaházi sikertől eltávolodva csak a későbbi évtizedek emlékezetpolitikájában nemzeti szabadsághimnusszá.',
+    laymanSummary:
+      'Izgalmas történészi nyomozás arról, mi igaz a „Va, pensiero” legendájából: kiderül, hogyan nőtt egy gyönyörű 1842-es operakórus évtizedek alatt egész Olaszország nem hivatalos szabadságdalává.',
+    relatedWorkIds: ['verdi-nabucco-va-pensiero'],
+    relatedConceptIds: [
+      'node-verismo-aria-dramaturgy',
+      'node-baroque-oratorio-chorus-handel',
+    ],
+  },
+  {
+    id: 'hussey-2003',
+    author: 'William Hussey',
+    year: 2003,
+    title:
+      'Triadic Post-Tonality and Linear Chromaticism in the Music of Dmitri Shostakovich',
+    publisher: 'Music Theory Online, 9(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'William Hussey (2003): Triadic Post-Tonality and Linear Chromaticism in the Music of Dmitri Shostakovich. Music Theory Online, 9(1), doi:10.30535/mto.9.1.2.',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti elemzés Dmitrij Sosztakovics poszttonális hármashangzat-kezeléséről, lineáris kromatikájáról és az V. szimfónia (op. 47) harmóniai-formai feszültségíveiről.',
+    laymanSummary:
+      'Ingyen olvasható elemzés arról, hogyan használ Sosztakovics látszólag ismerős dúr-moll akkordokat mégis borzongatóan modern, feszült és kétértelmű módon az V. szimfóniában.',
+    relatedWorkIds: ['shostakovich-sym5'],
+    relatedConceptIds: [
+      'node-chromaticism-enharmony-tritone',
+      'node-axis-system-chromatic-diatonic',
+    ],
+  },
+  {
+    id: 'brown-2009',
+    author: 'Stephen C. Brown',
+    year: 2009,
+    title: 'Axis Tonality and Submediant in the Music of Shostakovich',
+    publisher:
+      'Music Theory Online, 15(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Stephen C. Brown (2009): Axis Tonality and Submediant in the Music of Shostakovich. Music Theory Online, 15(2), doi:10.30535/mto.15.2.2.',
+    relevanceSummary:
+      'Nyílt hozzáférésű analitikus tanulmány Sosztakovics jellegzetes tengelytonalitásáról, a félhangos (ic1) és kvintes (ic5) sűrítésről, valamint a leszállított modális fokok dramaturgiai szerepéről az V. szimfónia tételeiben.',
+    laymanSummary:
+      'Szabadon olvasható zeneelméleti cikk Sosztakovics titkos harmóniai ujjlenyomatáról: a szűk félhang-súrlódások és az éles kvintek kettőséről, amelytől az V. szimfónia minden tétele szikrázik a feszültségtől.',
+    relatedWorkIds: ['shostakovich-sym5'],
+    relatedConceptIds: [
+      'node-chromaticism-enharmony-tritone',
+      'node-axis-system-chromatic-diatonic',
+    ],
+  },
+  {
+    id: 'fairclough-2018',
+    author: 'Pauline Fairclough',
+    year: 2018,
+    title:
+      'Was Soviet Music Middlebrow? Shostakovich\'s Fifth Symphony, Socialist Realism, and the Mass Listener in the 1930s',
+    publisher: 'Journal of Musicology (University of California Press)',
+    city: 'Berkeley, CA',
+    formattedCitation:
+      'Pauline Fairclough (2018): Was Soviet Music Middlebrow? Shostakovich\'s Fifth Symphony, Socialist Realism, and the Mass Listener in the 1930s. Journal of Musicology, 35(3), doi:10.1525/jm.2018.35.3.336.',
+    relevanceSummary:
+      'Mérvadó történeti-forráskritikai tanulmány Sosztakovics 1937-es V. szimfóniájának leningrádi keletkezéstörténetéről, a szocialista realizmus követelményei és a közönség megrendült fogadtatása közötti feszültségről, valamint a finálé értelmezési vitáiról.',
+    laymanSummary:
+      'Hiteles történészi háttérkép 1937 Leningrádjáról: megmutatja, hogyan tudta Sosztakovics az V. szimfóniával egyszerre megmenteni saját életét a diktatúra árnyékában és mélyen megrendíteni a koncertterem közönségét.',
+    relatedWorkIds: ['shostakovich-sym5'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-symphonic-tempo-dramaturgy',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -2324,12 +2563,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'beethoven-sym7',
       'brahms-sym4',
       'leontovych-carol',
+      'purcell-dido-lament',
     ],
     relatedSectionIds: [
       'bwv582-passacaglia',
       'sym7-mvt2',
       'brahms4-mvt4',
       'leontovych-carol-full',
+      'purcell-dido-lament-full',
     ],
     citationIds: [
       'williams-2003',
@@ -2337,6 +2578,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'rosen-1977',
       'frisch-2003',
       'peach-2015',
+      'ockelford-2009',
+      'shea-2020',
     ],
   },
   {
@@ -2380,12 +2623,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'haydn-sym94',
       'beethoven-egmont',
       'mozart-zauberflote-overture',
+      'rossini-barber-overture',
     ],
     relatedSectionIds: [
       'sym7-mvt1',
       'haydn94-mvt1',
       'egmont-overture-full',
       'zauberflote-overture-full',
+      'rossini-barber-overture-full',
     ],
     citationIds: [
       'rosen-1977',
@@ -2396,6 +2641,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'omt-sonata-theory',
       'comen-2018',
       'durand-2017',
+      'milella-2022',
     ],
   },
   {
@@ -2506,9 +2752,21 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Brahms IV. (e-moll) szimfóniájában két nagy történelmi elv találkozik (Walter Frisch, 2003; Natasha Loges, 2012). Az I. tételben a fejlesztő variálás (developing variation) módszere néhány ereszkedő és fordított terclépésből (h-g-e-c-a-fisz-disz-h) generál teljes szimfonikus témahálót, miközben Brahms 1700 előtti régi zene, egyházi énekek (Kirchenlieder) és moll-modális hangnemek iránti mély vonzódása a II. tétel e-fríg nyitányában is saját alkotói nyelvének szerves részévé válik. A IV. tételben pedig Brahms Bach 150. kantátájának nyolcütemes chaconne-témáját kromatikus aisz emeléssel feszíti meg, és 30 megszakítás nélküli variáción át úgy szervezi szimfonikus ívvé, hogy közben egy lassú középrészt (fuvolaszóló, harsonakorál) és tragikus reprízt is beépít a szigorú ostinato-rendbe.',
     laymanExplanation:
       'Brahms egyszerre tekint hátra Bach barokk rendjére és előre a modern zenére: az első tételben egyetlen sóhajszerű kéthangos lépésből növeszt ki egész drámát, a zárótételben pedig harminc változatot épít ugyanarra a nyolc fúvósakkordra.',
-    relatedWorkIds: ['brahms-sym4', 'bach-bwv582'],
-    relatedSectionIds: ['brahms4-mvt1', 'brahms4-mvt4', 'bwv582-passacaglia'],
-    citationIds: ['frisch-2003', 'williams-2003', 'loges-2012', 'petersen-2013'],
+    relatedWorkIds: ['brahms-sym4', 'bach-bwv582', 'beethoven-sym9'],
+    relatedSectionIds: [
+      'brahms4-mvt1',
+      'brahms4-mvt4',
+      'bwv582-passacaglia',
+      'beethoven-sym9-mvt3',
+      'beethoven-sym9-mvt4',
+    ],
+    citationIds: [
+      'frisch-2003',
+      'williams-2003',
+      'loges-2012',
+      'petersen-2013',
+      'stayer-1995',
+    ],
   },
   {
     id: 'node-axis-system-chromatic-diatonic',
@@ -2520,9 +2778,16 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Bartók Sz. 106-os művében a tonalitás nem hagyományos dúr-moll előjegyzéssel, hanem szimmetrikus hangközpontokkal működik: az a alaphang legtávolabbi ellenpólusa a tritónuszra fekvő esz, pontosan ott, ahol az első tétel fúgája eléri csúcspontját. Ugyanilyen jelentőségű a hangközök dramaturgiája: az első tétel kvintbe zárt, félhangonként kúszó témája a fináléban tág, egészhangú és kvartlépéses népdalszerű dallammá szabadul fel.',
     laymanExplanation:
       'A mű elején a dallam szűk, zárt térben, apró félhanglépésekkel mozog, a zárótételre viszont ugyanez a dallam kitárja szárnyait, és tág, szabad, éneklő lépésekkel szólal meg.',
-    relatedWorkIds: ['bartok-sz106'],
-    relatedSectionIds: ['sz106-mvt1', 'sz106-mvt2', 'sz106-mvt4'],
-    citationIds: ['lendvai-1955', 'kroo-1980'],
+    relatedWorkIds: ['bartok-sz106', 'shostakovich-sym5'],
+    relatedSectionIds: [
+      'sz106-mvt1',
+      'sz106-mvt2',
+      'sz106-mvt4',
+      'shostakovich-sym5-mvt1',
+      'shostakovich-sym5-mvt3',
+      'shostakovich-sym5-mvt4',
+    ],
+    citationIds: ['lendvai-1955', 'kroo-1980', 'hussey-2003', 'brown-2009'],
   },
   {
     id: 'node-historic-organ-registration',
@@ -2563,6 +2828,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'beethoven-egmont',
       'mozart-zauberflote-queen',
       'strauss-till-eulenspiegel',
+      'beethoven-sym9',
+      'shostakovich-sym5',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -2586,6 +2853,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'egmont-overture-full',
       'zauberflote-queen-full',
       'till-eulenspiegel-full',
+      'beethoven-sym9-mvt1',
+      'beethoven-sym9-mvt2',
+      'beethoven-sym9-mvt3',
+      'beethoven-sym9-mvt4',
+      'shostakovich-sym5-mvt2',
+      'shostakovich-sym5-mvt3',
+      'shostakovich-sym5-mvt4',
     ],
     citationIds: [
       'harnoncourt-1989',
@@ -2599,6 +2873,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'weir-2013',
       'baileyshea-2012',
       'kolkowski-2015',
+      'noorduin-2020',
+      'fairclough-2018',
     ],
   },
   {
@@ -2729,6 +3005,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'beethoven-egmont',
       'mozart-eine-kleine',
       'mozart-zauberflote-overture',
+      'rossini-barber-overture',
+      'beethoven-sym9',
+      'shostakovich-sym5',
     ],
     relatedSectionIds: [
       'sym7-mvt1',
@@ -2744,6 +3023,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'k525-mvt1',
       'k525-mvt4',
       'zauberflote-overture-full',
+      'rossini-barber-overture-full',
+      'beethoven-sym9-mvt1',
+      'beethoven-sym9-mvt2',
+      'beethoven-sym9-mvt4',
+      'shostakovich-sym5-mvt1',
+      'shostakovich-sym5-mvt4',
     ],
     citationIds: [
       'rosen-1977',
@@ -2758,6 +3043,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kolkowski-2015',
       'comen-2018',
       'bakulina-2017',
+      'milella-2022',
+      'stayer-1995',
+      'fairclough-2018',
     ],
   },
   {
@@ -2828,12 +3116,18 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 17-18. századi gyakorlatban a passacaglia és a chaconne határai gyakran összemosódtak, de a zenetudomány hasznos különbséget tesz: a passacaglia jellemzően karakteres, önállóan is felismerhető basszusdallamra (basso ostinato) épül, míg a chaconne inkább ismétlődő, hármas lüktetésű harmóniai menetre (akkordvázra) fűzi variációit. Bach BWV 582-es orgonaműve a francia és északnémet passacaglia-hagyomány monumentális összegzése (Peter Williams, 2003; George B. Stauffer, 2024), míg Brahms IV. szimfóniájának zárótétele Bach 150. kantátájának chaconne-témáját emeli be a szimfonikus zenekarba: az első nyolc ütemben a dallam legfelül, a fúvósok akkordos plénumában szólal meg, és csak később költözik le a basszusba, egyesítve a chaconne harmonikus és a passacaglia melodikus elvét (Walter Frisch, 2003).',
     laymanExplanation:
       'A passacaglia és a chaconne olyanok, mint két testvér: mindkettőben ugyanaz a rövid alapismétlődés fut végig megállás nélkül, csak a passacagliában egy markáns mély dallamot hallasz újra és újra, a chaconne-ban pedig inkább ugyanaz az akkordsor ismétlődik. Bach orgonaművében és Brahms negyedik szimfóniájának zárótételében gyönyörűen összehasonlíthatod ezt a két rokon világot.',
-    relatedWorkIds: ['bach-bwv582', 'brahms-sym4', 'bach-bwv988'],
+    relatedWorkIds: [
+      'bach-bwv582',
+      'brahms-sym4',
+      'bach-bwv988',
+      'purcell-dido-lament',
+    ],
     relatedSectionIds: [
       'bwv582-passacaglia',
       'brahms4-mvt4',
       'bwv988-aria',
       'bwv988-var25',
+      'purcell-dido-lament-full',
     ],
     citationIds: [
       'williams-2003',
@@ -2841,6 +3135,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'frisch-2003',
       'williams-2001',
       'peach-2015',
+      'shea-2020',
     ],
   },
   {
@@ -2930,6 +3225,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'liszt-totentanz',
       'verdi-aida',
       'mozart-zauberflote-queen',
+      'purcell-dido-lament',
+      'bizet-carmen-overture-habanera',
+      'verdi-nabucco-va-pensiero',
+      'shostakovich-sym5',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -2945,6 +3244,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'liszt-totentanz-full',
       'aida-ritorna-full',
       'zauberflote-queen-full',
+      'purcell-dido-lament-full',
+      'bizet-carmen-habanera-full',
+      'verdi-nabucco-va-pensiero-full',
+      'shostakovich-sym5-mvt1',
+      'shostakovich-sym5-mvt2',
+      'shostakovich-sym5-mvt3',
+      'shostakovich-sym5-mvt4',
     ],
     citationIds: [
       'williams-2003',
@@ -2957,6 +3263,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'baragwanath-2008',
       'suurpaa-2024',
       'rothstein-2008',
+      'shea-2020',
+      'hussey-2003',
+      'brown-2009',
     ],
   },
   {
@@ -3030,6 +3339,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'rachmaninoff-op3-2',
       'verdi-aida',
       'brahms-hungarian-dances',
+      'bizet-carmen-overture-habanera',
+      'verdi-nabucco-va-pensiero',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -3041,6 +3352,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'aida-ritorna-full',
       'brahms-hd-no1',
       'brahms-hd-no5',
+      'bizet-carmen-habanera-full',
+      'verdi-nabucco-va-pensiero-full',
     ],
     citationIds: [
       'repp-1990',
@@ -3050,6 +3363,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'wells-2017',
       'lebel-1996',
       'platt-2012',
+      'robin-2020',
+      'bonomi-2013',
     ],
   },
   {
@@ -3172,11 +3487,19 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 19. század végének olasz verista operaáramlata (Mascagni, Leoncavallo, és sajátos, kifinomult szintézissel Giacomo Puccini, Julian Budden, 2002) a mitológiai hősiesség helyett hús-vér szereplők szélsőséges lélektani pillanatait vitte színpadra. A Tosca III. felvonásában, Cavaradossi „E lucevan le stelle” áriájában a hagyományos zárt áriaforma teljesen átalakul: a zenekar szólóklarinétja idézi fel a szerelmi emlékmotívumot, miközben az énekes megtört parlando-deklamációval beszél fölötte, és csak a belső gát átszakadásakor („O dolci baci”) veszi át a fődallamot, amely a „Muoio disperato!” kétségbeesett csúcspontjában teljesedik ki.',
     laymanExplanation:
       'A verizmus az „igazság” operája: nem távoli hősökről, hanem valódi emberi félelemről, szerelemről és fájdalomról szól. Puccini ezért nem díszes, régimódi dalbetétet ír Cavaradossinak, hanem szinte filmszerűen követi a gondolatait a halk visszaemlékezéstől a szívbemarkoló kiáltásig.',
-    relatedWorkIds: ['puccini-tosca', 'verdi-aida', 'mozart-zauberflote-queen'],
+    relatedWorkIds: [
+      'puccini-tosca',
+      'verdi-aida',
+      'mozart-zauberflote-queen',
+      'bizet-carmen-overture-habanera',
+      'verdi-nabucco-va-pensiero',
+    ],
     relatedSectionIds: [
       'tosca-elucevan-full',
       'aida-ritorna-full',
       'zauberflote-queen-full',
+      'bizet-carmen-habanera-full',
+      'verdi-nabucco-va-pensiero-full',
     ],
     citationIds: [
       'budden-2002',
@@ -3184,6 +3507,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'blaszkiewicz-2022',
       'rothstein-2008',
       'durand-2017',
+      'robin-2020',
+      'bonomi-2013',
+      'parker-2012',
     ],
   },
   {
@@ -3493,6 +3819,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'strauss-zarathustra',
       'verdi-aida',
       'strauss-till-eulenspiegel',
+      'rossini-barber-overture',
+      'bizet-carmen-overture-habanera',
+      'beethoven-sym9',
     ],
     relatedSectionIds: [
       'pictures-prom1',
@@ -3508,6 +3837,12 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'nutcracker-8-flowers',
       'aida-ritorna-full',
       'till-eulenspiegel-full',
+      'rossini-barber-overture-full',
+      'bizet-carmen-habanera-full',
+      'beethoven-sym9-mvt1',
+      'beethoven-sym9-mvt2',
+      'beethoven-sym9-mvt3',
+      'beethoven-sym9-mvt4',
     ],
     citationIds: [
       'mcadams-2022',
@@ -3518,6 +3853,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'beavers-2021',
       'blaszkiewicz-2022',
       'macneil-2010',
+      'pipas-2025',
     ],
   },
   {
@@ -3631,15 +3967,25 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Georg Friedrich Händel az angol oratórium műfajában a kórust emelte a zenedráma főszereplőjévé (Donald Burrows, 1991; Nikolaus Harnoncourt, 1989). A Messiás (HWV 56, 1741) II. részét lezáró Halleluja kórusban mindössze 94 ütem alatt négy nagy barokk textúratípus fonódik egymásba: pattogó homofon akklamáció („Hallelujah”), monumentális egyszólamú kórus-unisono („For the Lord God omnipotent reigneth”), áhítatos korálszerű nyugvópont („The kingdom of this world”), végül a basszusból induló, trombitákkal megtámogatott barokk fúga („And He shall reign for ever and ever”), amelyet a felfelé lépcsőző „King of Kings” kiáltások és egy drámai generálpauza koronáz meg.',
     laymanExplanation:
       'Azért annyira hatásos Händel Halleluja kórusa, mert egy percig sem marad egyhangú: hol mindenki együtt kiált ujjongó akkordokat, hol egyetlen óriási közös hangon énekel az egész kórus, hol halkan megnyugszik, hol pedig fúgában kergetik egymást a szólamok a trombiták felett!',
-    relatedWorkIds: ['handel-messiah', 'handel-messiah-part1'],
+    relatedWorkIds: [
+      'handel-messiah',
+      'handel-messiah-part1',
+      'verdi-nabucco-va-pensiero',
+    ],
     relatedSectionIds: [
       'handel-messiah-hallelujah',
       'messiah1-3',
       'messiah1-5',
       'messiah1-8',
       'messiah1-9',
+      'verdi-nabucco-va-pensiero-full',
     ],
-    citationIds: ['burrows-1991', 'harnoncourt-1989', 'willner-1996'],
+    citationIds: [
+      'burrows-1991',
+      'harnoncourt-1989',
+      'willner-1996',
+      'parker-2012',
+    ],
   },
   {
     id: 'node-ballet-suite-celesta-tchaikovsky',
@@ -3783,9 +4129,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A Boléro (1928) radikális formai kísérlet: nincs benne hagyományos tematikus kidolgozás, a C-dúr hangnem csak a 326. ütemben billen át drámai E-dúrba, mielőtt visszazuhan C-dúrba (Gurminder Kaur Bhogal, 2020). A teljes forma motorja a 169-szer megismételt 3/4-es pergődob-ostinato és a 18 szakaszra tagolt hangszín-crescendo. A 8. visszatérésben Ravel a kürt, két pikoló és a cseleszta párhuzamos szólamaival mesterségesen megépíti a természetes felhangsort (oktáv, duodecima, kettős oktáv, terc), halláspszichológiai „orgonaregiszter-összeolvadást” (blend) hozva létre (Stephen McAdams, Meghan Goodchild és Kit Soden, 2022), hasonló kumulatív ostinato-logikával, mint Bach BWV 582 passacagliájában.',
     laymanExplanation:
       'Ravel Bolérója olyan, mint egy végtelenül fegyelmezett, mégis eksztatikus menet: a kisdob negyedórán át pontosan ugyanazt a spanyol ritmust dobolja, a dallam sem változik, csak mindig újabb és újabb hangszerek csatlakoznak hozzá, míg végül az egész nagyzenekar vulkánként tör ki az utolsó percek hangnemváltásánál!',
-    relatedWorkIds: ['ravel-bolero'],
-    relatedSectionIds: ['bolero-full'],
-    citationIds: ['bhogal-2020', 'mcadams-2022'],
+    relatedWorkIds: ['ravel-bolero', 'rossini-barber-overture'],
+    relatedSectionIds: ['bolero-full', 'rossini-barber-overture-full'],
+    citationIds: ['bhogal-2020', 'mcadams-2022', 'pipas-2025'],
   },
   {
     id: 'node-prokofiev-ballet-leitmotif',
@@ -4063,9 +4409,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 16 - 17. század fordulóján kirobbant Artusi - Monteverdi vitában Claudio Monteverdi a régi, ellenpontot mindenek fölé helyező prima pratica (Josquin, Palestrina, Roger Wibberley, 1996) mellé odaállította a seconda pratica elvét: „a beszéd legyen a harmónia ura, ne a szolgája”. 1607-es L\'Orfeo című operájában a beszédszerű recitativo (stile rappresentativo), a szereplőkhöz rendelt hangszeres színek és a merész, előkészítetlen érzelmi disszonanciák megteremtették a modern nyugati operaszínházat (Kristen Duerhammer, 2011).',
     laymanExplanation:
       'Monteverdi 1607-es Orfeusza a modern opera születésnapja: itt fordult meg először a világ, és a zene minden szabálya alárendelődött annak, hogy a szereplők örömét, döbbenetét és gyászát átélhetővé tegye!',
-    relatedWorkIds: ['monteverdi-orfeo'],
-    relatedSectionIds: ['monteverdi-orfeo-full'],
-    citationIds: ['duerhammer-2011', 'wibberley-1996'],
+    relatedWorkIds: ['monteverdi-orfeo', 'purcell-dido-lament'],
+    relatedSectionIds: ['monteverdi-orfeo-full', 'purcell-dido-lament-full'],
+    citationIds: ['duerhammer-2011', 'wibberley-1996', 'ockelford-2009'],
   },
   {
     id: 'node-orff-elemental-ostinato',
@@ -4772,6 +5118,67 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Corelli op. 6 két arca: a ragyogó D-dúr Nr. 4 és a g-moll Karácsonyi concerto',
     explanation:
       'Ugyanannak az 1714-es amszterdami Opera Sesta kötetnek két testvérműve: a D-dúr Nr. 4 ünnepi vonósfanfárjai és a g-moll Nr. 8 bensőséges Pastorale-zárása együtt rajzolják ki Corelli római concerto grosso eszményét.',
+  },
+  // Wave 41: 6 new works knowledge edges
+  {
+    id: 'edge-purcell-dido-monteverdi-orfeo',
+    sourceWorkId: 'purcell-dido-lament',
+    targetWorkId: 'monteverdi-orfeo',
+    relationType: 'ostinato-rokonsag',
+    bridgeNodeId: 'node-seconda-pratica-early-opera',
+    label: 'A kora barokk recitatívótól Dido kromatikus passacaglia-sirámáig',
+    explanation:
+      'Monteverdi 1607-es mantovai seconda pratica beszédszerű recitatívója nyolcvan évvel később Londonban, Purcell Dido és Aeneasának búcsújelenetében az 5 ütemes kromatikus lamento-basszus tökéletes tragédiájává sűrűsödik.',
+  },
+  {
+    id: 'edge-rossini-barber-ravel-bolero-crescendo',
+    sourceWorkId: 'rossini-barber-overture',
+    targetWorkId: 'ravel-bolero',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-bolero-ostinato-crescendo',
+    label: 'Hangszerelési crescendo: a Rossini-crescendótól Ravel Bolérójáig',
+    explanation:
+      'Mind Rossini 1816-os A sevillai borbély-nyitányának kettős ostinato-crescendója, mind Ravel 1928-as Bolérója egyetlen ismételt zenei panel lépcsőzetes hangszerelési és dinamikai rétegzéséből épít elsöprő színházi fokozást.',
+  },
+  {
+    id: 'edge-bizet-carmen-puccini-tosca-realism',
+    sourceWorkId: 'bizet-carmen-overture-habanera',
+    targetWorkId: 'puccini-tosca',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-verismo-aria-dramaturgy',
+    label: 'Párizsi realizmustól az olasz verizmusig: a Carmen és a Tosca',
+    explanation:
+      'Bizet 1875-ös Carmenje a hétköznapi munkásnők és katonák szókimondó szenvedélyével nyitotta meg az utat az olasz verista operaszínház és Puccini 1900-as Toscájának filmszerű lélektani realizmusa felé.',
+  },
+  {
+    id: 'edge-beethoven-sym9-sym5-freedom',
+    sourceWorkId: 'beethoven-sym9',
+    targetWorkId: 'beethoven-sym5',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-sonata-form-architecture',
+    label: 'Sötétségből a fénybe: Beethoven V. és IX. szimfóniájának ciklikus íve',
+    explanation:
+      'A c-moll -> C-dúr V. szimfónia (1808) hangszeres küzdelmét Beethoven tizenhat évvel később a d-moll -> D-dúr IX. szimfóniában (1824) Schiller „Örömódájával” és emberi hanggal tágította egyetemes szabadsághimnusszá.',
+  },
+  {
+    id: 'edge-verdi-nabucco-aida-chorus',
+    sourceWorkId: 'verdi-nabucco-va-pensiero',
+    targetWorkId: 'verdi-aida',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-verismo-aria-dramaturgy',
+    label: 'Verdi harminc éve (1842 - 1871): a Nabucco unisono kórusától az Aidáig',
+    explanation:
+      'Az 1842-es Nabucco megrendítő „Va, pensiero” közösségi kórusától az 1871-es Aida lélektani nagyoperájáig követhető végig Verdi olasz zenedrámai nyelvének érlelődése és közös hangos harmóniai mestersége.',
+  },
+  {
+    id: 'edge-shostakovich-sym5-mahler-sym5',
+    sourceWorkId: 'shostakovich-sym5',
+    targetWorkId: 'mahler-sym5',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-symphonic-tempo-dramaturgy',
+    label: 'Két V. szimfónia, két D-dúr finálé: Mahler (1902) és Sosztakovics (1937)',
+    explanation:
+      'Sosztakovics mélyen tanulmányozta Mahler V. szimfóniájának groteszk scherzóját és gyász-diadal ívét, ám 1937 Leningrádjában a sztálini terror közepette tragikus, 252 ütésnyi sikító A-hanggal megkérdőjelezett D-dúr finálévá fordította át a beethoveni-mahleri örökséget.',
   },
 ];
 

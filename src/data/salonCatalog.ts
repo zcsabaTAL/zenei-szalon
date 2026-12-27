@@ -19,6 +19,8 @@ import { BARTOK_SZ106 } from './works/bartok-sz106';
 import { BEETHOVEN_EGMONT } from './works/beethoven-egmont';
 import { BEETHOVEN_SYM5 } from './works/beethoven-sym5';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
+import { BEETHOVEN_SYM9 } from './works/beethoven-sym9';
+import { BIZET_CARMEN_OVERTURE_HABANERA } from './works/bizet-carmen-overture-habanera';
 import { BRAHMS_HUNGARIAN_DANCES } from './works/brahms-hungarian-dances';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
 import { CARMINA_BURANA_MEDIEVAL } from './works/carmina-burana-medieval';
@@ -53,9 +55,12 @@ import { PALESTRINA_MISSA_PAPAE_MARCELLI } from './works/palestrina-missa-papae-
 import { PEROTIN_VIDERUNT_OMNES } from './works/perotin-viderunt-omnes';
 import { PROKOFIEV_ROMEO_JULIET } from './works/prokofiev-romeo-juliet';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
+import { PURCELL_DIDO_LAMENT } from './works/purcell-dido-lament';
 import { RACHMANINOFF_OP3_2 } from './works/rachmaninoff-op3-2';
 import { RAVEL_BOLERO } from './works/ravel-bolero';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
+import { ROSSINI_BARBER_OVERTURE } from './works/rossini-barber-overture';
+import { SHOSTAKOVICH_SYM5 } from './works/shostakovich-sym5';
 import { STRAUSS_TILL_EULENSPIEGEL } from './works/strauss-till-eulenspiegel';
 import { STRAUSS_ZARATHUSTRA } from './works/strauss-zarathustra';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
@@ -64,6 +69,7 @@ import { TELEMANN_HIRTEN } from './works/telemann-hirten';
 import { TELEMANN_TRUMPET_D } from './works/telemann-trumpet-d';
 import { VAUGHAN_WILLIAMS_LARK } from './works/vaughan-williams-lark';
 import { VERDI_AIDA } from './works/verdi-aida';
+import { VERDI_NABUCCO_VA_PENSIERO } from './works/verdi-nabucco-va-pensiero';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import { WAGNER_TRISTAN } from './works/wagner-tristan';
 import { ZIMMER_INTERSTELLAR } from './works/zimmer-interstellar';
@@ -877,6 +883,78 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Drámai dúr-moll modális váltások (modal mixture) és sodró, karakteres olasz ritmika',
     ],
     ...COMPOSER_BIOGRAPHIES.verdi!,
+  },
+  {
+    id: 'purcell',
+    fullName: 'Henry Purcell',
+    shortName: 'Purcell',
+    birthYear: 1659,
+    deathYear: 1695,
+    era: 'barokk',
+    portraitSummary:
+      'Az angol barokk zene legnagyobb mestere („Orpheus Britannicus”), aki a Westminster Abbey orgonistájaként és udvari zeneszerzőjeként az angol nyelvű recitatívót, a merész kromatikus disszonanciákat és a lamento-ostinato (ground bass) formát egyedülálló lélektani drámává nemesítette (Adam Ockelford, 2009; Nikolaus Harnoncourt, 1989).',
+    laymanSummary:
+      'Az angol barokk zene halhatatlan mestere, aki mindössze 36 évet élt, mégis megírta a zenetörténet egyik legmeghatóbb operai búcsúját, Dido királynő sirámát: egyetlen lefelé lépdelő basszus fölött képes öt perc alatt könnyekig meghatni!',
+    stylisticHallmarks: [
+      'Kromatikus ground bass (passacaglia / lamento-basszus) és aszimmetrikus vokális frázisív',
+      'Beszédszerű angol nyelvű barokk recitativo és éles, kifejező disszonanciák',
+      'Angol polifónia, olasz dallamosság és francia táncritmika szintézise',
+    ],
+    ...COMPOSER_BIOGRAPHIES.purcell!,
+  },
+  {
+    id: 'rossini',
+    fullName: 'Gioachino Rossini',
+    shortName: 'Rossini',
+    birthYear: 1792,
+    deathYear: 1868,
+    era: 'romantika',
+    portraitSummary:
+      'A 19. század első felének legünnepeltebb olasz operakomponistája, a bel canto vígopera és a komoly opera megújítója, akinek szellemes frázisritmikája, kidolgozás nélküli operanyitány-modellje és védjegyszerű Rossini-crescendója két nemzedékre meghatározta az európai zenés színházat (William Rothstein, 2008; Francesco Milella, 2022; Francisc-Adrian Pipas, 2025).',
+    laymanSummary:
+      'A zenei pezsgőbontás és a szellemes olasz vígopera királya: A sevillai borbély nyitányával és híres, egyre hangosodó „Rossini-crescendójával” több mint kétszáz éve mosolyt csal minden hallgató arcára!',
+    stylisticHallmarks: [
+      'Rossini-crescendo: ismételt frázisok lépcsőzetes hangszerelési és dinamikai fokozása',
+      'Lassú bevezetéssel induló, kidolgozás nélküli szikrázó olasz operanyitány',
+      'Pattogó bel canto dallamosság és szellemes fafúvós-karakterfestés',
+    ],
+    ...COMPOSER_BIOGRAPHIES.rossini!,
+  },
+  {
+    id: 'bizet',
+    fullName: 'Georges Bizet',
+    shortName: 'Bizet',
+    birthYear: 1838,
+    deathYear: 1875,
+    era: 'romantika',
+    portraitSummary:
+      'A 19. századi francia romantikus opera és hangszerelés rendkívüli mestere, aki az 1875-ös Carmennel áttörte a párizsi Opéra-Comique polgári konvencióit, spanyol-kubai táncritmusokkal (habanera), kromatikus dallamvezetéssel és modális fény-árnyék váltásokkal megnyitva az utat a színpadi realizmus és a verizmus felé (Mathilde Robin, 2020; Jacek Blaszkiewicz, 2022).',
+    laymanSummary:
+      'A világhírű Carmen francia zeneszerzője, aki tragikusan korán, 36 évesen hunyt el, mégis a világ egyik legismertebb, forró spanyol ritmusokkal és ellenállhatatlan szabadságvággyal izzó operáját ajándékozta az emberiségnek.',
+    stylisticHallmarks: [
+      'Színpadi realizmus és éles, pszichológiai karakterportrék (Carmen)',
+      'Spanyol és kubai táncostinatók (habanera, seguidilla) szimfonikus nemesítése',
+      'Kromatikus dallamívek és névrokon dúr-moll fényváltások (modal mixture)',
+    ],
+    ...COMPOSER_BIOGRAPHIES.bizet!,
+  },
+  {
+    id: 'shostakovich',
+    fullName: 'Dmitrij Dmitrijevics Sosztakovics',
+    shortName: 'Sosztakovics',
+    birthYear: 1906,
+    deathYear: 1975,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi szimfónia és vonósnégyes egyik legnagyobb drámai mestere, aki Beethoven és Mahler szimfonikus örökségét éles groteszk iróniával, sűrű félhang-kvint (ic1/ic5) harmóniai feszültséggel és mély történelmi-erkölcsi kétértelműséggel forrasztotta egybe a szovjet korszak legsúlyosabb évtizedeiben (Stephen C. Brown, 2009; Pauline Fairclough, 2018).',
+    laymanSummary:
+      'A 20. századi szimfónia tragikus és szellemes óriása, aki a sztálini diktatúra árnyékában írt megrendítően emberi, egyszerre fájó és metszően ironikus remekműveket: V. szimfóniájának kétértelmű fináléja máig a zenetörténet egyik legizgalmasabb kérdőjele.',
+    stylisticHallmarks: [
+      'Tragikus-groteszk szimfonikus dramaturgia és mahleri irónia',
+      'Kromatikus félhang-súrlódások és modálisan leszállított skálafokok',
+      'Kétértelmű diadalkódák, néma gyász-Largók és ciklikus önidézetek',
+    ],
+    ...COMPOSER_BIOGRAPHIES.shostakovich!,
   },
 ];
 
@@ -2278,6 +2356,116 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Fiatalos, tüzes német barokk együttes, amely egy gyönyörű brémai templomban, korabeli hangszereken ragyogtatja fel Corelli D-dúr concerto grossójának napsütéses energiáját.',
     ...PERFORMER_BIOGRAPHIES['bremer-barockorchester']!,
   },
+  {
+    id: 'william-christie',
+    name: 'William Christie',
+    role: 'karmester',
+    activeTradition: 'Francia-angol historikus barokk operahagyomány (Les Arts Florissants)',
+    artisticProfile:
+      'A Les Arts Florissants alapítója, csembalista és karmester, aki a francia és angol barokk opera retorikai beszédszerűségének, köztük Purcell Dido és Aeneasának egyik legnagyobb élő mestere.',
+    laymanProfile:
+      'A barokk zene élő legendája: a Les Arts Florissants élén csembalóról irányítva úgy kelti életre Purcell zenéjét, mintha minden egyes hang élő színházi suttogás vagy kiáltás volna.',
+    ...PERFORMER_BIOGRAPHIES['william-christie']!,
+  },
+  {
+    id: 'kate-lindsey',
+    name: 'Kate Lindsey',
+    role: 'szoprán',
+    activeTradition: 'Nemzetközi barokk és Mozart mezzoszoprán-hagyomány (Metropolitan Opera / Les Arts Florissants)',
+    artisticProfile:
+      'Sötéten bársonyos, rendkívül kifejező amerikai mezzoszoprán, aki William Christie és a Les Arts Florissants partnereként mély tragikus erővel és finom szövegformálással kelti életre Dido búcsúját.',
+    laymanProfile:
+      'Világhírű amerikai mezzoszoprán: bársonyos, sötéten izzó hangja és mélyen átélt színpadi játéka felejthetetlenné teszi Dido királynő utolsó imáját.',
+    ...PERFORMER_BIOGRAPHIES['kate-lindsey']!,
+  },
+  {
+    id: 'anna-dennis',
+    name: 'Anna Dennis',
+    role: 'szoprán',
+    activeTradition: 'Brit historikus barokk vokális iskola (Voices of Music)',
+    artisticProfile:
+      'Ezüstösen tiszta, áttetsző intonációjú brit barokk szoprán, aki a San Franciscó-i Voices of Music együttessel kamarazenei intimitással és hiteles 17. századi díszítésművészettel énekli Dido sirámát.',
+    laymanProfile:
+      'Kristálytiszta hangú brit régizenei szoprán, aki közvetlen, szívhez szóló barokk éneklésével egészen közel hozza Purcell megható búcsúdallamát.',
+    ...PERFORMER_BIOGRAPHIES['anna-dennis']!,
+  },
+  {
+    id: 'diego-fasolis',
+    name: 'Diego Fasolis',
+    role: 'karmester',
+    activeTradition: 'Svájci-olasz historikus barokk és bel canto műhely (I Barocchisti, Lugano)',
+    artisticProfile:
+      'Az I Barocchisti alapító karmestere, aki korhű 19. század eleji hangszereken borotvaéles ritmikával, sziporkázó fafúvós-színekkel és hiteles olasz humorral vezényli Rossini nyitányát.',
+    laymanProfile:
+      'Sziporkázó energiájú svájci-olasz karmester, aki korabeli hangszereken, csípős humorral és ropogós könnyedséggel kelti életre Rossini A sevillai borbély-nyitányát.',
+    ...PERFORMER_BIOGRAPHIES['diego-fasolis']!,
+  },
+  {
+    id: 'alessandro-bonato',
+    name: 'Alessandro Bonato',
+    role: 'karmester',
+    activeTradition: 'Fiatal olasz nagyoperai és szimfonikus hagyomány (Arena di Verona)',
+    artisticProfile:
+      'Veronai születésű olasz karmester, aki a 100. Veronai Operafesztiválon sodró lendülettel, feszes tempóval és ünnepi olasz nagyzenekari tűzzel vezényelte Rossini nyitányát.',
+    laymanProfile:
+      'Fiatal, lendületes olasz karmester, aki saját szülővárosa világhírű ókori amfiteátrumában, az Arena di Veronában elsöprő tűzzel vezényli Rossini crescendóit.',
+    ...PERFORMER_BIOGRAPHIES['alessandro-bonato']!,
+  },
+  {
+    id: 'elina-garanca',
+    name: 'Elīna Garanča',
+    role: 'szoprán',
+    activeTradition: 'Nemzetközi romantikus és francia mezzoszoprán-hagyomány (Metropolitan Opera / Bécsi Állami Operaház)',
+    artisticProfile:
+      'Napjaink egyik legnagyobb mezzoszopránja, akinek 2010-es Metropolitan Opera-beli Carmenje bársonyos hangszínével, elegáns rubatójával és hűvösen mágneses kisugárzásával a szerep 21. századi etalonja.',
+    laymanProfile:
+      'Világsztár lett mezzoszoprán, akinek New York-i Metropolitan Opera-beli Carmenjét milliók tartják a szerep tökéletes megtestesítőjének: bársonyos hang, csábító nyugalom és lehengerlő erő!',
+    ...PERFORMER_BIOGRAPHIES['elina-garanca']!,
+  },
+  {
+    id: 'danielle-de-niese',
+    name: 'Danielle de Niese',
+    role: 'szoprán',
+    activeTradition: 'Brit-ausztrál lírai operaszínpadi és koncert-hagyomány (Glyndebourne / Royal Albert Hall)',
+    artisticProfile:
+      'Ragyogó színpadi kisugárzású ausztrál-brit szoprán, aki a londoni Royal Albert Hall színpadán közvetlen színházi humorral, szikrázó hangszínekkel és felszabadult táncos lendülettel adja elő Bizet Habaneráját.',
+    laymanProfile:
+      'Lebilincselő, mosolygós ausztrál-brit operasztár, aki a londoni Royal Albert Hall hatalmas termét pillanatok alatt meghódítja sziporkázó, játékos Carmen Habanerájával.',
+    ...PERFORMER_BIOGRAPHIES['danielle-de-niese']!,
+  },
+  {
+    id: 'myung-whun-chung',
+    name: 'Myung-Whun Chung',
+    role: 'karmester',
+    activeTradition: 'Nemzetközi olasz-francia operai és szimfonikus hagyomány (Teatro La Fenice / Opéra Bastille / Teatro alla Scala)',
+    artisticProfile:
+      'Világhírű dél-koreai karmester és zongoraművész, a velencei Teatro La Fenice és a milánói Scala ünnepelt Verdi-tolmácsolója, aki meleg vokális lélegzéssel, tágas rubatóval és nemes pianissimókkal formálja a Nabucco rabszolgakórusát.',
+    laymanProfile:
+      'Világsztár dél-koreai karmester, a velencei és milánói operaházak állandó kedvence: selymes, meghitten lélegző kórushangzással varázsolja el a közönséget Verdi „Va, pensiero” kórusában.',
+    ...PERFORMER_BIOGRAPHIES['myung-whun-chung']!,
+  },
+  {
+    id: 'james-conlon',
+    name: 'James Conlon',
+    role: 'karmester',
+    activeTradition: 'Amerikai-európai operaházi és szimfonikus hagyomány (LA Opera / RAI Torino / Teatro La Fenice)',
+    artisticProfile:
+      'Több évtizede a nemzetközi operaszínpadok (Metropolitan Opera, Párizsi Opera, Los Angeles Opera, RAI Torino) meghatározó amerikai karmestere, aki pontos szövegartikulációval és markáns drámai kontrasztokkal vezényli Verdi Nabuccóját Velencében.',
+    laymanProfile:
+      'Tapasztalt, nagy formátumú amerikai operakarmester, aki a velencei Teatro La Fenice énekkarát feszes, drámai hangsúlyokkal és szívhez szóló elcsendesedésekkel irányítja Verdi rabszolgakórusában.',
+    ...PERFORMER_BIOGRAPHIES['james-conlon']!,
+  },
+  {
+    id: 'david-afkham',
+    name: 'David Afkham',
+    role: 'karmester',
+    activeTradition: 'Kortárs német-európai szimfonikus hagyomány (Orquesta Nacional de España / hr-Sinfonieorchester)',
+    artisticProfile:
+      'A Spanyol Nemzeti Zenekar (OCNE) főzeneigazgatója és a vezető európai rádiózenekarok keresett német dirigense, aki Frankfurtban tágas tragikus léptékkel és súlyosan nyomasztó finálékódával világítja meg Sosztakovics V. szimfóniájának kétértelműségét.',
+    laymanProfile:
+      'Kiváló német sztárkarmester, aki a frankfurti zenekarral rendkívül mély, megrendítő csendekkel és félelmetesen súlyos záróindulóval bontja ki Sosztakovics V. szimfóniájának drámáját.',
+    ...PERFORMER_BIOGRAPHIES['david-afkham']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -2341,6 +2529,12 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   HANDEL_WATER_MUSIC,
   STRAUSS_TILL_EULENSPIEGEL,
   CORELLI_OP6_4,
+  PURCELL_DIDO_LAMENT,
+  ROSSINI_BARBER_OVERTURE,
+  BIZET_CARMEN_OVERTURE_HABANERA,
+  BEETHOVEN_SYM9,
+  VERDI_NABUCCO_VA_PENSIERO,
+  SHOSTAKOVICH_SYM5,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

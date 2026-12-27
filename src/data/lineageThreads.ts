@@ -49,6 +49,17 @@ export interface LineageThread {
   readonly relatedVideoIds?: readonly string[];
 }
 
+export interface UpcomingLineagePreview {
+  readonly id: string;
+  readonly kicker: string;
+  readonly title: string;
+  readonly eraSpan: string;
+  readonly description: string;
+  readonly laymanDescription: string;
+  readonly existingWorkIds: readonly string[];
+  readonly arrivingHighlights: readonly string[];
+}
+
 export interface ChronologicalComposerEntry {
   readonly composer: ComposerProfile;
   readonly spanLabel: string;
@@ -1749,6 +1760,516 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
       'vid-black-sabbath-war-pigs',
       'vid-king-crimson-larks-tongues',
       'vid-metallica-master-of-puppets-analysis',
+    ],
+  },
+  {
+    id: 'lineage-opera-300-years',
+    kicker: '13. Zenedrámai ív',
+    title:
+      'Az opera 300 éve: a firenzei udvartól a bel cantón át a verizmóig',
+    eraSpan: '1607 - 1900',
+    thesis:
+      'Három évszázad társadalom- és zenedráma-története egyetlen íven: hogyan lépett ki az opera a mantovai hercegi udvarból és a chelsea-i leányiskolából a felvilágosodás bécsi népszínházába, a Restauráció olasz bel cantójába, Wagner végtelen dallamának szimfonikus forradalmába, Verdi nagyoperai pszichodrámájába, Bizet szókimondó realizmusába és Puccini verista filmszerűségébe.',
+    laymanGuide:
+      'Ha szeretnéd egyetlen lendületes sétán végighallgatni, hogyan vált az opera a reneszánsz királyi paloták szertartásából vérbő, filmszerű emberi drámává, itt a legjobb helyed! Minden állomáson egy-egy felejthetetlen operai fordulópontot hallgathatsz meg helyben, a korabeli történelmi háttérrel együtt.',
+    steps: [
+      {
+        id: 'op300-monteverdi-orfeo',
+        order: 1,
+        yearOrPeriod: '1607',
+        title: 'Claudio Monteverdi: L\'Orfeo (Mantova, Gonzaga hercegi udvar)',
+        roleBadge: 'Az opera születése',
+        scholarlyNote:
+          'A firenzei Camerata antik drámaeszményéből kiindulva Claudio Monteverdi 1607-ben, a mantovai hercegi palotában teremtette meg az első teljes értékű operaremekművet. A seconda pratica elve („a szó legyen a harmónia ura, ne a szolgája”) szakított a reneszánsz egyenletes ellenponttal: a beszédszerű recitativo (stile rappresentativo), a szereplőkhöz rendelt hangszeres színek és az előkészítetlen érzelmi disszonanciák (Kristen Duerhammer, 2011) lerakták a teljes nyugati zenés színház alapjait.',
+        laymanNote:
+          'Itt születik meg maga az opera! 1607-ben Mantovában Monteverdi bebizonyította, hogy a zene nemcsak szép templomi díszlet, hanem élő emberi beszéd, amely a rézfúvós fanfártól a megtört gyászig minden érzelmet közvetlenül a színpadra tud festeni.',
+        composerId: 'monteverdi',
+        workId: 'monteverdi-orfeo',
+        conceptId: 'node-seconda-pratica-early-opera',
+        citationId: 'duerhammer-2011',
+        connectionToNext: {
+          relationBadge: 'Itáliai udvar -> angol restaurációs kamaraopera',
+          bridgeFact:
+            'Nyolcvan évvel később az angol restauráció Londonjában Henry Purcell az itáliai recitatívót az angol nyelv tömörségével és a barokk kromatikus passacagliával egyesítette.',
+        },
+      },
+      {
+        id: 'op300-purcell-dido',
+        order: 2,
+        yearOrPeriod: '1689',
+        title: 'Henry Purcell: Dido és Aeneas - Dido siráma (London, Chelsea)',
+        roleBadge: 'Barokk lamento-passacaglia',
+        scholarlyNote:
+          'Az angol restauráció és az 1688-1689-es Dicsőséges Forradalom viharos londoni közegében, Josias Priest chelsea-i leányiskolájának bemutatójára született Dido és Aeneas zárójelenete az angol nyelvű opera első csúcsa. Purcell a „Thy hand, Belinda” hanyatló recitatívóját öttütemes, félhangonként ereszkedő kromatikus lamento-basszusra (ground bass) épülő búcsúáriával köti össze, ahol az énekszólam aszimmetrikus fráziseltolódásai (Adam Ockelford, 2009; Nicholas Shea, 2020) mindössze öt percben teljes tragédiát sűrítenek.',
+        laymanNote:
+          'Képzeld el, hogy egy 1689-es londoni lányiskola növendékeinek írt kamaraopera zárásában születik meg a világ egyik legfájdalmasabb búcsúdala: a mély vonósok megállíthatatlanul lépdelnek lefelé, Dido pedig szívszorító erővel kéri: „Remember me!”',
+        composerId: 'purcell',
+        performerId: 'william-christie',
+        workId: 'purcell-dido-lament',
+        conceptId: 'node-passacaglia-ostinato',
+        citationId: 'ockelford-2009',
+        connectionToNext: {
+          relationBadge: 'Barokk kamaraszínház -> felvilágosodás kori bécsi népszínház',
+          bridgeFact:
+            'Száz évvel később a felvilágosodás Bécsében az opera már kilép az arisztokrata palotákból a külvárosi polgári közönség elé, ahol Mozart a német daljátékot (Singspiel) itáliai koloratúrdrámával feszíti össze.',
+        },
+      },
+      {
+        id: 'op300-mozart-zauberflote',
+        order: 3,
+        yearOrPeriod: '1791',
+        title:
+          'W. A. Mozart: A varázsfuvola - Az Éj királynője áriája (Bécs, Theater auf der Wieden)',
+        roleBadge: 'Felvilágosodás és koloratúrdráma',
+        scholarlyNote:
+          'II. József reformjai és a francia forradalom visszhangja közepette Mozart 1791-ben, halála évében Emanuel Schikaneder külvárosi bécsi népszínházának írta A varázsfuvolát. A szabadkőműves szimbolika és a tündérmese kettősségében (Manuel Durand-Barthez, 2017) a II. felvonás d-moll bosszúáriája („Der Hölle Rache”) a barokk koloratúrtechnikát izzó klasszikus zenedrámává alakítja: a háromvonalas F6-os staccatók nem üres ékszerdoboz-díszek, hanem egy hatalomféltő anya féktelen haragjának zenei robbanása.',
+        laymanNote:
+          'Bécs külvárosában, egyszerű népszínházi közönség előtt szólalt meg 1791-ben az operatörténet egyik legfélelmetesebb bosszúáriája! Mozart a saját sógornője hangjára szabta a csillagokig szökő F6-os csúcshangokat, amelyekben a düh és a varázslat egyszerre szikrázik.',
+        composerId: 'mozart',
+        workId: 'mozart-zauberflote-queen',
+        conceptId: 'node-verismo-aria-dramaturgy',
+        citationId: 'durand-2017',
+        connectionToNext: {
+          relationBadge: 'Bécsi klasszika -> a Restauráció olasz bel canto pezsgése',
+          bridgeFact:
+            'A napóleoni háborúk lezárása után, 1816 Rómájában Gioachino Rossini Mozart vígoperai szellemét és Beaumarchais társadalomkritikáját fergeteges itáliai bel canto lendületté olvasztotta.',
+        },
+      },
+      {
+        id: 'op300-rossini-barber',
+        order: 4,
+        yearOrPeriod: '1816',
+        title:
+          'Gioachino Rossini: A sevillai borbély - Nyitány (Róma, Teatro Argentina)',
+        roleBadge: 'Bel canto és Rossini-crescendo',
+        scholarlyNote:
+          'A napóleoni háborúkat követő Restauráció Rómájában Rossini Pierre-Augustin Caron de Beaumarchais szellemes, arisztokráciát kigúnyoló vígjátékából alkotta meg az opera buffa örök mintaképét. A kidolgozás nélküli, feszes periódusú olasz szonátanyitány (William Rothstein, 2008; Francesco Milella, 2022) és a két fokozatosan sűrűsödő Rossini-crescendo (Francisc-Adrian Pipas, 2025) egész Európában és Latin-Amerikában is diadalra vitte a bel canto szikrázó hangszínpalettáját.',
+        laymanNote:
+          'A napóleoni háborúk fáradtsága után Rossini zenéje olyan volt Európának, mint egy frissen felbontott pezsgő! A cseles borbély, Figaro világát megnyitó híres Rossini-crescendo máig a zenetörténet legmosolyogtatóbb fokozása.',
+        composerId: 'rossini',
+        performerId: 'diego-fasolis',
+        workId: 'rossini-barber-overture',
+        conceptId: 'node-sonata-slow-intro',
+        citationId: 'milella-2022',
+        connectionToNext: {
+          relationBadge: 'Zárt számok operája -> szimfonikus zenedráma és végtelen dallam',
+          bridgeFact:
+            'A 19. század közepén Richard Wagner radikálisan szétfeszítette a zárt áriák és recitatívók régi rendjét: a zenekart tette meg a lélek fő narrátorává, a harmóniát pedig a tonalitás határáig feszítette.',
+        },
+      },
+      {
+        id: 'op300-wagner-tristan',
+        order: 5,
+        yearOrPeriod: '1859',
+        title:
+          'Richard Wagner: Trisztán és Izolda - Előjáték és Szerelmi halál (Zürich / Velence)',
+        roleBadge: 'Végtelen dallam és Trisztán-akkord',
+        scholarlyNote:
+          'Az 1859-ben befejezett Trisztán és Izolda (WWV 90) a romantikus opera legnagyobb harmóniai fordulópontja. A nyitó ütemek feloldatlan Trisztán-akkordja (f - h - disz - gisz; John Rothgeb, 1995), a folyamatosan csúszó kromatikus szólamvezetés és a zárt számokat feloldó „végtelen dallam” (unendliche Melodie) közel négy órán át halogatja a megnyugtató H-dúr zárlatot, közvetlen utat nyitva a 20. századi modernizmus felé.',
+        laymanNote:
+          'Wagner itt végleg eltörölte a „dal - taps - következő dal” régi operai sémáját: egyetlen hatalmas, hullámzó szerelmi és lelki áradattá olvasztotta össze a zenekart és az éneket, amely órákon át csak sóvárog, míg a Szerelmi halál végén megérkezik a megbékélés.',
+        composerId: 'wagner',
+        workId: 'wagner-tristan',
+        conceptId: 'node-tristan-chord-chromaticism',
+        citationId: 'rothgeb-1995',
+        connectionToNext: {
+          relationBadge: 'Német zenedráma -> olasz nagyopera és lélektani kamaradráma',
+          bridgeFact:
+            'Ugyanebben a korban az egységesülő Olaszországban Giuseppe Verdi megtalálta a maga itáliai szintézisét: megtartotta az emberi hang szuverenitását, de wagneri sűrűségű zenekari színekkel és belső lélektani drámával töltötte meg.',
+        },
+      },
+      {
+        id: 'op300-verdi-aida',
+        order: 6,
+        yearOrPeriod: '1871',
+        title:
+          'Giuseppe Verdi: Aida - „Ritorna vincitor!” (Kairó / Milánó, az egységesülő Olaszország)',
+        roleBadge: 'Nagyoperai tabló és belső dráma',
+        scholarlyNote:
+          'A kairói Khedivial Operaház számára komponált, 1871-ben bemutatott Aida a párizsi grand opéra monumentális díszleteit (Jacek Blaszkiewicz, 2022) ötvözi a legfinomabb olasz lélektani kamaradrámával. Aida „Ritorna vincitor!” jelenetében Verdi közös hangos harmóniai váltásokkal (William Rothstein, 2008) és a kíséret árnyalt hangszerelésével mutatja meg, ahogyan a hősnő hazaszeretete és szerelme kettészakad benne, előkészítve a késő 19. századi olasz operai realizmust.',
+        laymanNote:
+          'Sokan csak a hatalmas egyiptomi bevonulási indulót ismerik az Aidából, pedig a mű igazi lelke egyetlen szívszorító emberi döntés: Aida egyszerre drukkol szerelmének és a saját apjának, akik ellenségként indulnak csatába.',
+        composerId: 'verdi',
+        workId: 'verdi-aida',
+        conceptId: 'node-verismo-aria-dramaturgy',
+        citationId: 'blaszkiewicz-2022',
+        connectionToNext: {
+          relationBadge: 'Királyi és antik hősök -> dohánygyári munkásnők és nyers realizmus',
+          bridgeFact:
+            'Négy évvel az Aida után Párizsban Georges Bizet radikálisan új főszereplőket léptetett a színpadra: királyok és istenek helyett katonák, csempészek és egy szabad szellemű dohánygyári munkásnő hódították meg az operaszínpadot.',
+        },
+      },
+      {
+        id: 'op300-bizet-carmen',
+        order: 7,
+        yearOrPeriod: '1875',
+        title:
+          'Georges Bizet: Carmen - Habanera (Párizs, Opéra-Comique, III. Köztársaság)',
+        roleBadge: 'Francia realizmus és botrány',
+        scholarlyNote:
+          'A francia III. Köztársaság polgári illemtanába 1875. március 3-án robbant be Bizet Carmenje az Opéra-Comique családi színpadán. Prosper Mérimée novellájának színpadi transzmodalizációja (Mathilde Robin, 2020) és a kubai ritmusra épülő, félhangonként lefelé sikló Habanera (amely Purcell lamento-kromatikáját lázadó szabadsággá fordítja át, Jacek Blaszkiewicz, 2022) közvetlenül nyitotta meg az utat az olasz verizmus hétköznapi, hús-vér hősei előtt.',
+        laymanNote:
+          'Az 1875-ös párizsi bemutatón a polgári közönség megdöbbent, amikor egy mezítlábas, cigarettázó dohánygyári lány énekelte a főszerepet: Bizet azonban ezzel megnyitotta a modern, kíméletlenül őszinte színház kapuját!',
+        composerId: 'bizet',
+        performerId: 'elina-garanca',
+        workId: 'bizet-carmen-overture-habanera',
+        conceptId: 'node-chromaticism-enharmony-tritone',
+        citationId: 'robin-2020',
+        connectionToNext: {
+          relationBadge: 'Francia realizmus -> olasz verizmus és filmszerű időzítés',
+          bridgeFact:
+            'A századforduló Rómájában Giacomo Puccini betetőzte a 300 éves ívet: történelmi valós időt, politikai terrort és filmszerűen időzített, megtört emberi parlando-monológot egyesített a Toscában.',
+        },
+      },
+      {
+        id: 'op300-puccini-tosca',
+        order: 8,
+        yearOrPeriod: '1900',
+        title:
+          'Giacomo Puccini: Tosca - „E lucevan le stelle” (Róma, Teatro Costanzi)',
+        roleBadge: 'Az olasz verizmus csúcsa',
+        scholarlyNote:
+          'Az új évszázad nyitányán, 1900. január 14-én Rómában bemutatott Tosca pontosan száz évvel korábbra, az 1800-as marengói csata 24 órájába helyezi cselekményét, valódi római helyszínekkel és az Angyalvár harangjainak hiteles hangmagasságaival (Julian Budden, 2002). Cavaradossi „E lucevan le stelle” áriájában a klarinét idézi fel a szerelmi emléket, miközben a tenor beszédszerű parlandóból tör ki kétségbeesett kiáltásba: Monteverdi 1607-es beszédszerű színháza háromszáz évvel később modern, filmszerű lélektani realizmusként teljesedik be.',
+        laymanNote:
+          'Háromszáz év után bezárul a kör: a Tosca már szinte modern thriller, ahol valódi római helyszíneken, valós időben zajlik a dráma, Cavaradossi utolsó búcsúáriájában pedig a klarinét és az énekhang filmszerű pontossággal tépi fel az emlékeket.',
+        composerId: 'puccini',
+        performerId: 'luciano-pavarotti',
+        workId: 'puccini-tosca',
+        conceptId: 'node-verismo-aria-dramaturgy',
+        citationId: 'budden-2002',
+      },
+    ],
+    comparisonTableTitle:
+      'Három évszázad operai fordulópontjai (1607 - 1900)',
+    comparisonConnectionColumnLabel: 'Zenedrámai újítás és korabeli közeg',
+    comparisonTable: [
+      {
+        artist: 'Claudio Monteverdi',
+        workOrAlbum: 'L\'Orfeo (SV 318)',
+        year: '1607',
+        connection:
+          'Mantovai hercegi udvar: seconda pratica, beszédszerű recitativo és karakterhez rendelt hangszínek',
+        genre: 'Kora barokk opera',
+      },
+      {
+        artist: 'Henry Purcell',
+        workOrAlbum: 'Dido és Aeneas (Z. 626)',
+        year: '1689',
+        connection:
+          'Angol restauráció, Chelsea: 5 ütemes kromatikus lamento-basszus fölötti aszimmetrikus vokális tragédia',
+        genre: 'Angol barokk kamaraopera',
+      },
+      {
+        artist: 'Wolfgang Amadeus Mozart',
+        workOrAlbum: 'A varázsfuvola (K. 620)',
+        year: '1791',
+        connection:
+          'Felvilágosodás kori bécsi népszínház: német Singspiel, szabadkőműves jelképek és drámai F6 koloratúr',
+        genre: 'Bécsi klasszikus daljáték / opera',
+      },
+      {
+        artist: 'Gioachino Rossini',
+        workOrAlbum: 'A sevillai borbély (Nyitány)',
+        year: '1816',
+        connection:
+          'Restauráció kori Róma, Beaumarchais: feszes olasz frázisritmika és kettős Rossini-crescendo',
+        genre: 'Bel canto opera buffa',
+      },
+      {
+        artist: 'Richard Wagner',
+        workOrAlbum: 'Trisztán és Izolda (WWV 90)',
+        year: '1859',
+        connection:
+          'Német romantika: Trisztán-akkord, végtelen dallam és a szimfonikus zenekar mint fő lélektani elbeszélő',
+        genre: 'Romantikus zenedráma',
+      },
+      {
+        artist: 'Giuseppe Verdi',
+        workOrAlbum: 'Aida („Ritorna vincitor!”)',
+        year: '1871',
+        connection:
+          'Egységesülő Olaszország és Kairó: grand opéra tabló és bensőséges lélektani kamaradráma szintézise',
+        genre: 'Olasz romantikus nagyopera',
+      },
+      {
+        artist: 'Georges Bizet',
+        workOrAlbum: 'Carmen (Habanera)',
+        year: '1875',
+        connection:
+          'Párizsi III. Köztársaság, Opéra-Comique-botrány: hétköznapi hősök, kubai táncritmus és nyers realizmus',
+        genre: 'Francia realista opéra-comique',
+      },
+      {
+        artist: 'Giacomo Puccini',
+        workOrAlbum: 'Tosca („E lucevan le stelle”)',
+        year: '1900',
+        connection:
+          'Századfordulós Róma (1800-as marengói háttér): verista parlando, emlék-vezérmotívum és filmszerű időzítés',
+        genre: 'Olasz verizmus',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Két kromatikus félhang-ereszkedés, 186 év különbséggel: Purcell 1689-es Dido-sirámában a félhangonként lefelé lépdelő lamento-basszus (Nicholas Shea, 2020) a halál és az elkerülhetetlen végzet jelképe, míg Bizet 1875-ös Carmenjének Habanerájában a félhangonként lefelé sikló énekdallam merész szemantikai fordulattal a lázadó, csábító szabadság hangjává alakul át.',
+      '2. Társadalmi terek átalakulása: Az opera 300 éve egyúttal a közönség története is: a mantovai hercegi palota zárt arisztokrata termétől (1607) és a chelsea-i leányiskolától (1689) a külvárosi bécsi polgári népszínházon (1791) és a párizsi Opéra-Comique-on (1875) át a 20. század tömeges operaházi kultúrájáig.',
+      '3. Zárt számoktól a folyamatos zenedrámáig: A recitativo és ária kettőssége Monteverditől Mozartig és Rossiniig strukturálta az operát, Wagner áttörte a határokat a végtelen dallammal, Verdi és Puccini pedig e két világ olasz szintézisét teremtette meg.',
+    ],
+  },
+  {
+    id: 'lineage-fate-freedom-history',
+    kicker: '14. Történelem és szimfónia',
+    title:
+      'A Sors, a szabadság és a történelem szimfóniái: sötétségtől a fényig és a 20. századi kérdőjelig',
+    eraSpan: '1808 - 1937',
+    thesis:
+      'Hogyan vált a nagyzenekari szimfónia és kórustabló a 19. - 20. századi európai történelem erkölcsi és politikai tükörévé: Beethoven sötétségből a fénybe (per aspera ad astra) ívelő szabadság-modelljétől az 1956-os pesti Egmont-emlékezeten, az 1989-es Örömódán, Verdi Risorgimento-kórusán és Mahler századfordulós vívódásán át Sosztakovics 1937-es, diktatúra árnyékában született kétértelmű kérdőjeléig.',
+    laymanGuide:
+      'Tudtad, hogy sok híres szimfónia nemcsak a koncerttermekben, hanem a világtörténelem sorsdöntő pillanataiban is főszerepet játszott? Ebben a láncban a napóleoni Bécstől az 1956-os budapesti rádióadásig, az 1989-es berlini fal leomlásáig, az olasz szabadságvágyig és 1937 Leningrádjáig követheted végig a sors és szabadság nagy zenei történetét!',
+    steps: [
+      {
+        id: 'ffh-beethoven-sym5',
+        order: 1,
+        yearOrPeriod: '1808 -> 1941',
+        title:
+          'Ludwig van Beethoven: V. (c-moll) szimfónia (Napóleoni Bécs -> BBC Morse-„V”)',
+        roleBadge: 'Per aspera ad astra',
+        scholarlyNote:
+          'A napóleoni háborúk és Beethoven növekvő süketségének árnyékában, 1808. december 22-én Bécsben bemutatott V. szimfónia (op. 67) megteremtette a 19. század meghatározó ciklikus dramaturgiáját: a sötét c-moll küzdelemből a Scherzo fojtott átvezetésén át diadalmas C-dúr fináléba torkolló „sötétségtől a fényig” (per aspera ad astra) ívet (Craig Comen, 2018; Aleks Kolkowski és Duncan Miller, 2015). A nyitó négyhangos ritmus (három rövid + egy hosszú) a II. világháborúban a BBC „V for Victory” adásainak Morse-jelképévé („... -”) vált.',
+        laymanNote:
+          'A négy híres kopogással induló V. szimfónia a küzdelemből születő remény ősmintája: Beethoven süketsége közepette írta meg a diadalmas C-dúr finálét, 133 évvel később pedig a II. világháborúban a BBC rádió a „V” (Győzelem) Morse-jeleként sugározta Európába!',
+        composerId: 'beethoven',
+        workId: 'beethoven-sym5',
+        conceptId: 'node-sonata-form-architecture',
+        citationId: 'kolkowski-2015',
+        connectionToNext: {
+          relationBadge: 'Személyes sorsküzdelem -> forradalmi szabadságharc és 1956',
+          bridgeFact:
+            'Két évvel később Beethoven Goethe szabadságdrámájához komponálta az Egmont-nyitányt, amely 146 évvel később az 1956-os magyar forradalom felejthetetlen zenei jelképévé vált Budapesten.',
+        },
+      },
+      {
+        id: 'ffh-beethoven-egmont',
+        order: 2,
+        yearOrPeriod: '1810 -> 1956',
+        title:
+          'Ludwig van Beethoven: Egmont-nyitány (Goethe szabadságharca -> Budapest, 1956)',
+        roleBadge: 'A szabadság himnusza',
+        scholarlyNote:
+          'Johann Wolfgang von Goethe 16. századi németalföldi szabadsághőséről szóló tragédiájához írt f-moll -> F-dúr Egmont-nyitány (op. 84, 1810) tíz percbe sűríti az elnyomás spanyol sarabande-ját, a szabadságküzdelmet, Egmont gróf kivégzésének megrendítő csendjét és a Győzelmi szimfónia (Siegessymphonie) felszabaduló F-dúr katarzisát (Craig Comen, 2018). 1956. október-novemberében Budapesten a Magyar Rádió adásaiból és a forradalom emlékezetéből a mű a magyar szabadságharc örök zenei szimbólumává emelkedett (amelyet Ferencsik János már 1956 szilveszterén a Zeneakadémián vezényelt).',
+        laymanNote:
+          'Ha magyar hallgatóként elindul a sötét, nehézkes f-moll nyitány, majd a néma gyászszünet után felrobban a ragyogó F-dúr Győzelmi szimfónia, 1956 októberének és novemberének egész magyar történelmét hallod benne lüktetni!',
+        composerId: 'beethoven',
+        workId: 'beethoven-egmont',
+        conceptId: 'node-sonata-slow-intro',
+        citationId: 'comen-2018',
+        connectionToNext: {
+          relationBadge: 'Hangszeres diadal -> egyetemes emberi kórus és Európa himnusza',
+          bridgeFact:
+            'Beethoven utolsó nagy szimfóniájában már magát az emberi hangot és Schiller „Örömódáját” hívta segítségül, hogy a szabadság gondolatát egyetemes testvériség-vízióvá tágítsa.',
+        },
+      },
+      {
+        id: 'ffh-beethoven-sym9',
+        order: 3,
+        yearOrPeriod: '1824 -> 1989',
+        title:
+          'Ludwig van Beethoven: IX. szimfónia (Metternich Bécse -> 1989, Berlini fal és Európa himnusza)',
+        roleBadge: 'Egyetemes testvériség',
+        scholarlyNote:
+          'A Metternich-korszak szigorú rendőrállami cenzúrája idején, 1824 májusában bemutatott IX. szimfónia (op. 125) merészen felrobbantotta a hangszeres szimfónia határait (Jayme Stayer, 1995; Marten Noorduin, 2020): a d-moll kozmikus káosztól a Schreckensfanfarén és a csellók emberi beszédű recitatívóján át jut el Schiller „An die Freude” kórusfináléjáig. 1972-ben az Európa Tanács, 1985-ben az Európai Unió hivatalos himnusza lett, 1989 karácsonyán pedig Leonard Bernstein a leomlott berlini falnál „Freiheit” (Szabadság) szöveggel vezényelte.',
+        laymanNote:
+          'A már teljesen süket Beethoven 1824-ben, a szigorú bécsi cenzúra közepette írta meg az emberiség legnagyobb szabadság- és összetartozás-himnuszát: 1989-ben a berlini fal leomlásakor is ezzel ünnepelt egész Európa!',
+        composerId: 'beethoven',
+        performerId: 'jordi-savall',
+        workId: 'beethoven-sym9',
+        conceptId: 'node-symphonic-tempo-dramaturgy',
+        citationId: 'noorduin-2020',
+        connectionToNext: {
+          relationBadge: 'Egyetemes himnusz -> elnyomott népek közös honvágy-kórusa',
+          bridgeFact:
+            'Tizennyolc évvel Beethoven IX. szimfóniája után a Habsburg-uralom alatt álló Milánóban a fiatal Giuseppe Verdi az operaszínpadra emelte egy száműzött nép közös, unisono énekét.',
+        },
+      },
+      {
+        id: 'ffh-verdi-nabucco',
+        order: 4,
+        yearOrPeriod: '1842 -> 1901',
+        title:
+          'Giuseppe Verdi: Nabucco - „Va, pensiero” (Milánó -> Risorgimento és az 1901-es gyászmenet)',
+        roleBadge: 'Közösségi emlékezet',
+        scholarlyNote:
+          'A Habsburg-kori Milánóban 1842-ben bemutatott Nabucco rabszolgakórusa („Va, pensiero”) Temistocle Solera bibliai ihletésű olasz verseit (Ilaria Bonomi, 2013) egyetlen közösségi unisonóba olvasztja Fisz-dúrban, mielőtt az „O mia patria sì bella e perduta!” sornál négyszólamú fájdalomkiáltássá nyílik. Roger Parker (2012) fontos forráskritikai korrekciója szerint a kórus nem rögtön 1842-ben, hanem az 1848 - 1861 közötti olasz egyesítési mozgalom emlékezetében, majd Verdi 1901-es milánói temetésén vált Olaszország nem hivatalos szabadságdalává (Pesten pedig már 1847-ben Erkel Ferenc vezényelte).',
+        laymanNote:
+          'Bár a történészek kimutatták, hogy a „Va, pensiero” csak az 1842-es bemutató utáni évtizedekben nőtt valódi nemzeti jelképpé, az olaszok (és Erkel 1847-es pesti bemutatója óta a magyarok is!) máig a szabadságvágy legszebb közös imájaként éneklik.',
+        composerId: 'verdi',
+        performerId: 'myung-whun-chung',
+        workId: 'verdi-nabucco-va-pensiero',
+        conceptId: 'node-baroque-oratorio-chorus-handel',
+        citationId: 'parker-2012',
+        connectionToNext: {
+          relationBadge: '19. századi nemzeti remény -> századfordulós belső válság',
+          bridgeFact:
+            'A 20. század küszöbén az Osztrák-Magyar Monarchia belső feszültségei között Gustav Mahler már nem egyenes vonalú diadalként, hanem iróniával, gyászindulóval és törékeny szerelmi vallomással átszőtt regényként írta újra a sötétségből a fénybe vezető utat.',
+        },
+      },
+      {
+        id: 'ffh-mahler-sym5',
+        order: 5,
+        yearOrPeriod: '1902',
+        title:
+          'Gustav Mahler: V. (cisz-moll -> D-dúr) szimfónia (A századfordulós Monarchia világa)',
+        roleBadge: 'Gyászindulótól az életigenlésig',
+        scholarlyNote:
+          'Gustav Mahler 1901 - 1902-es V. szimfóniája a századfordulós Osztrák-Magyar Monarchia szellemi feszültségeit fordítja le öttételes szimfonikus drámává (Theodor W. Adorno, 1960; James L. Zychowicz, 2011). A nyitó szólótrombita Beethoven V. szimfóniájának ritmusát idéző gyászindulójából, a II. tétel kétségbeesett viharán, a népi-ironikus Ländler-Scherzón és az Alma Mahlernek szóló F-dúr Adagietto vallomásán át küzd meg a ragyogó D-dúr Rondo-Finale életigenléséért, előrevetítve a 20. századi ember belső töréseit.',
+        laymanNote:
+          'Hallgasd meg Mahler V. szimfóniájának legelső másodperceit: a magányos trombita mintha egyenesen Beethoven V. szimfóniájának sorsmotívumát fordítaná át sötét gyászindulóba, hogy öt hatalmas tételen át, könnyeken és szerelmen keresztül érjen el a napfényes befejezésig!',
+        composerId: 'mahler',
+        workId: 'mahler-sym5',
+        conceptId: 'node-late-romantic-polyphony-adagietto',
+        citationId: 'adorno-1960',
+        connectionToNext: {
+          relationBadge: 'Századfordulós katarzis -> 20. századi diktatúra és kétértelmű finálé',
+          bridgeFact:
+            'Harmincöt évvel Mahler után, 1937 Leningrádjában a sztálini terror közepette Dmitrij Sosztakovics nagy, fájdalmas kérdőjelet rajzolt a beethoveni „sötétségből a fénybe” hagyomány végére.',
+        },
+      },
+      {
+        id: 'ffh-shostakovich-sym5',
+        order: 6,
+        yearOrPeriod: '1937',
+        title:
+          'Dmitrij Sosztakovics: V. (d-moll -> D-dúr) szimfónia (Leningrád, a sztálini nagy terror éve)',
+        roleBadge: 'A 20. századi kérdőjel',
+        scholarlyNote:
+          'Az 1936-os Pravda-támadás és az 1937-es sztálini nagy terror életveszélyes közegében Sosztakovics külsőleg visszatért a beethoveni-mahleri négytételes, d-mollból D-dúrba forduló nagyformához (Pauline Fairclough, 2018; Stephen C. Brown, 2009). A III. tétel rézfúvósok nélküli Largo gyászán az 1937-es leningrádi közönség nyíltan sírva fakadt, a IV. tétel D-dúr zárókódája pedig a 252 nyolcadon át görcsösen ismételt magas A-hanggal és elnehezülő üstdob-ütésekkel (William Hussey, 2003) máig a zenetörténet leghíresebb kétértelmű, „kényszerített” győzelme maradt.',
+        laymanNote:
+          'Itt ér össze a 130 éves történet legmegrendítőbb csavarja: Sosztakovics 1937-ben, a sztálini terror árnyékában látszólag megírja a beethoveni ragyogó D-dúr befejezést, de ha figyelsz a 252-szer sikító magas A-hangra a hegedűkben, azonnal megérzed a kényszerített mosoly mögötti 20. századi tragédiát!',
+        composerId: 'shostakovich',
+        performerId: 'david-afkham',
+        workId: 'shostakovich-sym5',
+        conceptId: 'node-axis-system-chromatic-diatonic',
+        citationId: 'fairclough-2018',
+      },
+    ],
+    comparisonTableTitle:
+      'Sors, szabadság és történelem a szimfonikus és kórusi irodalomban (1808 - 1937)',
+    comparisonConnectionColumnLabel: 'Történelmi kontextus és zenei dramaturgia',
+    comparisonTable: [
+      {
+        artist: 'Ludwig van Beethoven',
+        workOrAlbum: 'V. (c-moll) szimfónia, op. 67',
+        year: '1808',
+        connection:
+          'Napóleoni Bécs -> II. világháborús BBC Morse-„V” jelkép: a c-moll -> C-dúr per aspera ad astra ősmintája',
+        genre: 'Klasszikus-romantikus szimfónia',
+      },
+      {
+        artist: 'Ludwig van Beethoven',
+        workOrAlbum: 'Egmont-nyitány, op. 84',
+        year: '1810',
+        connection:
+          'Goethe németalföldi szabadságharca -> 1956. október-november, Budapest: f-moll elnyomás, néma kivégzés, F-dúr felszabadulás',
+        genre: 'Színpadi nyitány',
+      },
+      {
+        artist: 'Ludwig van Beethoven',
+        workOrAlbum: 'IX. (d-moll) szimfónia, op. 125',
+        year: '1824',
+        connection:
+          'Metternich-korszak -> 1989 berlini fal („Freiheit”) és EU-himnusz: emberi hang és Schiller Örömódája a szimfóniában',
+        genre: 'Kórusszimfónia',
+      },
+      {
+        artist: 'Giuseppe Verdi',
+        workOrAlbum: 'Nabucco: „Va, pensiero”',
+        year: '1842',
+        connection:
+          'Habsburg-kori Milánó -> Risorgimento emlékezete és 1901-es temetés (1847-ben Pesten Erkel Ferenc vezényelte)',
+        genre: 'Romantikus operakórus',
+      },
+      {
+        artist: 'Gustav Mahler',
+        workOrAlbum: 'V. (cisz-moll -> D-dúr) szimfónia',
+        year: '1902',
+        connection:
+          'Századfordulós Osztrák-Magyar Monarchia: beethoveni gyászindulótól az Adagietto vallomásán át az életigenlő fináléig',
+        genre: 'Késő romantikus szimfónia',
+      },
+      {
+        artist: 'Dmitrij Sosztakovics',
+        workOrAlbum: 'V. (d-moll -> D-dúr) szimfónia, op. 47',
+        year: '1937',
+        connection:
+          'Leningrád, 1936-os Pravda-támadás és 1937-es nagy terror: Largo-gyász és kétértelmű, 252 ütésnyi A-hanggal feszített D-dúr finálé',
+        genre: '20. századi szimfónia',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Történeti pontosság Beethoven V. szimfóniája és az Egmont-nyitány között: A II. világháborúban a BBC a V. szimfónia nyitóritmusát („... -”) használta a „V for Victory” adások hívójeleként, míg 1956 őszén Budapesten a Magyar Rádióban és a forradalom kulturális emlékezetében az Egmont-nyitány vált a szabadságharc zenei szimbólumává.',
+      '2. Verdi „Va, pensiero” forráskritikája: Roger Parker (2012) levéltári kutatásai bizonyították, hogy az 1842-es milánói premieren még nem politikai lázadás himnuszaként ráadásoztatták a kórust; a Risorgimento-szimbólum az 1848 utáni évtizedekben és Verdi 1901-es temetésén szilárdult meg.',
+      '3. Sosztakovics V. szimfóniája és a Testimony-vita: Pauline Fairclough (2018) hangsúlyozza, hogy Szolomon Volkov 1979-es emlékiratának (Testimony) hitelessége vitatott, a finálé tragikus kétértelműsége azonban vitatott utólagos idézetek nélkül is egyértelműen kiolvasható az 1937-es leningrádi valóságból és a partitúra belső szerkezetéből (William Hussey, 2003; Stephen C. Brown, 2009).',
+    ],
+  },
+];
+
+export const UPCOMING_LINEAGE_PREVIEWS: readonly UpcomingLineagePreview[] = [
+  {
+    id: 'upcoming-concerto-soloist',
+    kicker: '15. Készülő hatáslánc',
+    title: 'A versenymű és a szólista születése',
+    eraSpan: '1690 - 1914',
+    description:
+      'A római barokk concerto grosso csoportos concertino-ripieno párbeszédétől (Corelli) a szólóhangszer (Telemann, Vivaldi) kiemelkedésén át a romantikus zongora- és vonósvirtuózok születéséig.',
+    laymanDescription:
+      'Hogyan lépett ki a zenekar soraiból egyetlen magányos szólista, aki ma a koncerttermek sztárja? Hat remekművet már most meghallgathatsz ehhez a készülő történethez!',
+    existingWorkIds: [
+      'corelli-op6-4',
+      'telemann-trumpet-d',
+      'handel-water-music',
+      'vivaldi-four-seasons',
+      'liszt-sonata-bminor',
+      'vaughan-williams-lark',
+    ],
+    arrivingHighlights: [
+      'Mozart: Zongoraverseny (K. 466 / K. 467)',
+      'Dvořák: h-moll csellóverseny vagy Rahmanyinov: II. zongoraverseny',
+    ],
+  },
+  {
+    id: 'upcoming-symphonic-storytelling',
+    kicker: '16. Készülő hatáslánc',
+    title: 'Szimfonikus mesemondás: programzenétől a filmzenéig',
+    eraSpan: '1725 - 2014',
+    description:
+      'Hogyan mesél történeteket, festményeket, filozófiai víziókat és kozmikus utazásokat a nagyzenekar szavak nélkül: Vivaldi szonettes évszakaitól Muszorgszkij-Ravel és Richard Strauss szimfonikus költeményein át Hans Zimmer filmzenéjéig.',
+    laymanDescription:
+      'Mozi a füledben, vászon nélkül! Nézd meg, hogyan festett képeket és egész filmjeleneteket a zenekar már háromszáz éve is: öt klasszikus már most itt vár rád a Szalonban.',
+    existingWorkIds: [
+      'vivaldi-four-seasons',
+      'mussorgsky-pictures',
+      'strauss-till-eulenspiegel',
+      'strauss-zarathustra',
+      'zimmer-interstellar',
+    ],
+    arrivingHighlights: [
+      'Berlioz: Fantasztikus szimfónia',
+      'Smetana: Moldva',
+      'Holst: A bolygók',
+    ],
+  },
+  {
+    id: 'upcoming-night-nature-timbre',
+    kicker: '17. Készülő hatáslánc',
+    title: 'Éjszaka, természet és hangszín-költészet',
+    eraSpan: '1787 - 1914',
+    description:
+      'A bécsi esti szerenádtól és a romantikus dal- és noktürnköltészettől az impresszionista víz-, fény- és madárdal-hangszínekig, ahol a harmónia már önálló természeti színként lélegzik.',
+    laymanDescription:
+      'Esti fények, holdfényes kertek, hajnali madárdal és lebegő hangszínek: ez a készülő lánc a zene legintimebb, legköltőibb arcát gyűjti össze Mozarttól Debussyig.',
+    existingWorkIds: ['mozart-eine-kleine', 'vaughan-williams-lark'],
+    arrivingHighlights: [
+      'Schubert: A rémkirály / Téli utazás',
+      'Chopin: Noktürnök',
+      'Debussy: A tenger / Clair de lune',
     ],
   },
 ];
