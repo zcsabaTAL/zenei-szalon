@@ -20,8 +20,8 @@ import {
 
 const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 
-describe('Wave 22 / Wave 36 / Wave 42 / Wave 43: RELATED_VIDEOS integrity (24 live-verified YouTube videos)', () => {
-  it('contains the exact 24 verified YouTube video IDs, channels, and durations', () => {
+describe('Wave 22 / Wave 36 / Wave 42 / Wave 43 / Wave 44: RELATED_VIDEOS integrity (30 live-verified YouTube videos)', () => {
+  it('contains the exact 30 verified YouTube video IDs, channels, and durations', () => {
     const expected: Record<
       string,
       {
@@ -175,9 +175,45 @@ describe('Wave 22 / Wave 36 / Wave 42 / Wave 43: RELATED_VIDEOS integrity (24 li
         durationLabel: '05:06',
         categoryBadge: 'Élő játékzenei koncert',
       },
+      'vid-eno-ambient-interview': {
+        youtubeVideoId: 'ykJg-vE3k-E',
+        channel: 'nathanidiothend',
+        durationLabel: '03:09',
+        categoryBadge: 'Archív interjú (EN)',
+      },
+      'vid-richter-tiny-desk': {
+        youtubeVideoId: 'oNLDJp83YAQ',
+        channel: 'NPR Music',
+        durationLabel: '17:29',
+        categoryBadge: 'Élő kamarafelvétel',
+      },
+      'vid-hisaishi-mononoke-vienna': {
+        youtubeVideoId: 'KEZmnPQions',
+        channel: 'Deutsche Grammophon - DG',
+        durationLabel: '05:18',
+        categoryBadge: 'Élő szimfonikus koncert',
+      },
+      'vid-c418-minecraft-sweden-live': {
+        youtubeVideoId: 'ybHv6PEvVl0',
+        channel: 'Game Music Collective',
+        durationLabel: '03:29',
+        categoryBadge: 'Élő játékzenei koncert',
+      },
+      'vid-schafer-listen-soundscape': {
+        youtubeVideoId: 'rOlxuXHWfHw',
+        channel: 'NFB',
+        durationLabel: '06:23',
+        categoryBadge: 'Dokumentumfilm (EN)',
+      },
+      'vid-messiaen-catalogue-oiseaux': {
+        youtubeVideoId: 'n7yRQbTZ7MM',
+        channel: 'ADGO',
+        durationLabel: '2:29:13',
+        categoryBadge: 'Élő koncert (1994)',
+      },
     };
 
-    expect(RELATED_VIDEOS).toHaveLength(24);
+    expect(RELATED_VIDEOS).toHaveLength(30);
 
     const seenIds = new Set<string>();
     const seenYoutubeIds = new Set<string>();
@@ -225,7 +261,7 @@ describe('Wave 22 / Wave 36 / Wave 42 / Wave 43: RELATED_VIDEOS integrity (24 li
       }
     }
 
-    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(24);
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(30);
     for (const video of RELATED_VIDEOS) {
       const libItem = VIDEO_LIBRARY_ITEMS.find((item) => item.id === video.id);
       expect(libItem).toBeDefined();
@@ -254,6 +290,8 @@ describe('Wave 22 / Wave 36 / Wave 42 / Wave 43: RELATED_VIDEOS integrity (24 li
       'vid-bartok-opera-cafe',
       'vid-bartok-elete',
       'vid-king-crimson-larks-tongues',
+      'vid-schafer-listen-soundscape',
+      'vid-messiaen-catalogue-oiseaux',
     ]);
     expect(
       getRelatedVideosForWork('stravinsky-sacre').map((v) => v.id),

@@ -1048,4 +1048,158 @@ export const RECORDING_DOSSIERS_PART2: Readonly<
       'Hallgasd össze a nyitó Main Title trombitafanfárját és a záró Throne Room & End Title rézfúvós-csúcspontját a palermói Teatro Massimo előadásával!',
     sourceLabel: 'Auditorium de Radio France, Párizs / ARTE Concert (2025)',
   },
+  'schubert-erlkonig-goerne-haefliger': {
+    recordingId: 'schubert-erlkonig-goerne-haefliger',
+    recordingKind: 'landmark-studio',
+    occasionAndContext:
+      'Matthias Goerne bariton és Andreas Haefliger zongoraművész stúdiófelvétele a harmonia mundi kiadó tizenkét kötetes, nagyszabású „The Goerne / Schubert Edition” dalösszkiadásából. A 3 perc 46 másodperces olvasat rendkívüli tempófegyelemmel és kamarazenei feszültséggel sűríti egyetlen lélegzetvételbe Goethe és Schubert éjszakai balladáját.',
+    receptionAndImpact:
+      'A harmonia mundi Schubert-összkiadását a nemzetközi zenei szakirodalom és a dalbarátok közössége a 21. század eleji Lieder-diszkográfia egyik legátfogóbb, megkerülhetetlen vállalkozásaként tartja számon. Ebben a felvételben különösen Goerne sötét, bársonyos hangszínét és Haefliger könyörtelenül egyenletes oktávtrioláit emelik ki viszonyítási pontként.',
+    listeningSpotlight:
+      'Figyeld, hogyan változtat hangszínt Goerne egyetlen másodperc alatt a nyugtató Apa és a rémülten felkiáltó Fiú között, miközben Haefliger jobb keze megállás nélkül hajtja a vágtát!',
+    sourceLabel: 'harmonia mundi / The Goerne - Schubert Edition',
+  },
+  'schubert-erlkonig-krimmel-bushakevitz': {
+    recordingId: 'schubert-erlkonig-krimmel-bushakevitz',
+    recordingKind: 'landmark-studio',
+    occasionAndContext:
+      'Konstantin Krimmel bariton és Ammiel Bushakevitz zongoraművész 2024-es stúdiófelvétele az Alpha Classics kiadó „Mythos” című, Schubert és Carl Loewe balladáinak szentelt albumáról. A 4 perc 10 másodperces interpretáció a fiatalabb generáció színházi aprólékosságát és Dietrich Fischer-Dieskau műhelyének szövegközpontú örökségét egyesíti.',
+    receptionAndImpact:
+      'Az Alpha Classics kiadó nemzetközi stúdióalbuma széles körű figyelmet keltett a daléneklés új nemzedékének bemutatkozásaként, és Matthias Goerne feszesebb olvasata mellé állítva remekül mutatja meg a lassabb, részletezőbb karakterformálás erejét. A hallgatók főként Krimmel suttogó, kísérteties Rémkirály-hangszínét és a záró csend súlyát méltatják benne.',
+    listeningSpotlight:
+      'Vesd össze a Rémkirály mézesmázos B-dúr suttogását és a legutolsó, kíséret nélküli „war tot” sort Goerne felvételével: halld meg, mennyi extra feszültséget teremt a huszonnégy másodpercnyi többletidő!',
+    sourceLabel: 'Alpha Classics / Mythos stúdióalbum (2024)',
+  },
+  'schubert-winterreise-quasthoff-barenboim': {
+    recordingId: 'schubert-winterreise-quasthoff-barenboim',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Thomas Quasthoff basszbariton és Daniel Barenboim zongoraművész 2005. március 22-i teljes, 24 dalos élő hangversenyfelvétele, pontosan felosztva az egyes dalokra. A több mint 82 perces koncert két nagy formátumú muzsikus mélyen elmélyült, tágas légzésű és rendkívül személyes találkozását dokumentálja.',
+    receptionAndImpact:
+      'Élő hangverseny-dokumentumként nem önálló, ehhez a konkrét estéhez rendelt nyomtatott lemezrecenziós ciklusban szerepelt, ugyanakkor a YouTube egyik legbecsesebb, teljes fejezetbontású 21. századi Winterreise-közvetítése lett. A hallgatók Quasthoff sötét, megrendítő emberi közvetlenségét, a dalok közötti feszült koncerttermi csendeket és Barenboim érzékeny hangszínjátékát emelik ki benne.',
+    listeningSpotlight:
+      'Ugorj a 20. dalhoz („Der Wegweiser”) és a 24. záródalhoz („Der Leiermann”): hallgasd a koncertterem lélegzetvisszafojtott csendjét Barenboim üres A-E tekerőlant-kvintjei alatt!',
+    sourceLabel: 'Élő hangversenyfelvétel (2005. március 22.)',
+  },
+  'schubert-winterreise-fischer-dieskau-moore': {
+    recordingId: 'schubert-winterreise-fischer-dieskau-moore',
+    recordingKind: 'landmark-studio',
+    occasionAndContext:
+      'Dietrich Fischer-Dieskau bariton (mindössze 29 évesen) és Gerald Moore zongoraművész 1955-ös berlini stúdiófelvétele az EMI / His Master\'s Voice kiadó számára. Ez volt a legendás páros első teljes stúdió-Winterreise-lemeze, amely 70 perc 57 másodperces, feszes és drámai ívben rögzítette mind a huszonnégy dalt.',
+    receptionAndImpact:
+      'A 20. századi hanglemeztörténet egyik alapvető Lieder-referenciafelvétele, amely évtizedekre meghatározta a német műdal szövegérthetőségének, dinamikai árnyaltságának és a zongorakísérő egyenrangú kamarazenei szerepének mércéjét. Quasthoff és Barenboim ötven évvel későbbi élő koncertje mellé állítva ragyogóan kirajzolja a feszes stúdió-dráma és a tágasabb élő meditáció közötti ívet.',
+    listeningSpotlight:
+      'Hallgasd össze a 11. dal („Frühlingstraum”) hirtelen felriadását és az 5. dal („Der Lindenbaum”) e-moll viharát Quasthoff felvételével: Fischer-Dieskau minden mássalhangzója szinte szikrázik!',
+    sourceLabel: 'EMI / HMV stúdiófelvétel (Berlin, 1955)',
+  },
+  'chopin-op9-niemczuk': {
+    recordingId: 'chopin-op9-niemczuk',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Grzegorz Niemczuk lengyel zongoraművész élő varsói hangversenyfelvétele, amely megszakítás nélkül, pontos tételfejezetekkel mutatja be Chopin teljes Három noktürn (op. 9) sorozatát. A 2010-es varsói Országos Chopin Verseny győztese saját hazája hagyományából merítve, tágas, 17 perc 21 másodperces ciklusívben formálja meg a három éjszakai darabot.',
+    receptionAndImpact:
+      'Online közzétett élő koncertfelvételként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, viszont Niemczuk Chopin-sorozatának egyik legkedveltebb digitális hangversenydokumentuma lett. A hallgatók a természetes, éneklő bel canto rubatót, az I. noktürn tágas, majdnem hétperces elmélyülését és a finom varsói pedálkultúrát dicsérik benne.',
+    listeningSpotlight:
+      'Figyeld az I. (b-moll) noktürn poliritmikus jobbkezes futamainak nyugodt, szabad lebegését és a II. (Esz-dúr) noktürn záró trillájának áttetsző elhalását!',
+    sourceLabel: 'Grzegorz Niemczuk élő varsói koncertfelvétele',
+  },
+  'chopin-op9-gurevich-higuchi-prati': {
+    recordingId: 'chopin-op9-gurevich-higuchi-prati',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Három koncertzongorista - Olga Gurevich (op. 9 Nr. 1 b-moll), Aya Higuchi (op. 9 Nr. 2 Esz-dúr) és Patrizia Prati (op. 9 Nr. 3 H-dúr) - előadásait egyetlen teljes, 16 perc 57 másodperces, fejezetelt op. 9 összeállításban bemutató online klasszikus felvétel.',
+    receptionAndImpact:
+      'Digitális összeállításként nem külön nyomtatott lemezkritika tárgya volt, értékét éppen az adja, hogy Grzegorz Niemczuk egységes szólóestje mellé állítva három különböző zongoraművészi billentést és tempóérzéket enged közvetlenül megfigyelni ugyanabban a három darabban. A hallgatók különösen az I. noktürn áramlóbb lendületét és a III. noktürn viharos középrészének energiáját emelik ki.',
+    listeningSpotlight:
+      'Válts oda-vissza Niemczuk és e felvétel között az I. és a II. noktürnben: azonnal hallod, mennyire más arcot ad Chopin ugyanazon hangjainak az áramlóbb, illetve a ráérősebb rubato!',
+    sourceLabel: 'Classical Music Channel (teljes op. 9 összeállítás)',
+  },
+  'dvorak-sym9-orozco-estrada': {
+    recordingId: 'dvorak-sym9-orozco-estrada',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Andrés Orozco-Estrada karmester és a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony Orchestra) élő szimfonikus hangversenyfelvétele a frankfurti Alte Oper nagyterméből, hivatalos tételfejezetekkel. Az ötvenperces előadás különlegessége, hogy Orozco-Estrada megtartja az I. tétel ritkábban játszott expozíció-ismétlését is.',
+    receptionAndImpact:
+      'Rádiózenekari digitális koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, viszont a hr-Sinfonieorchester YouTube-csatornájának egyik legnézettebb szimfonikus felvétele lett. A hallgatók a rendkívül plasztikus rézfúvóshangzást, a II. tétel megható angolkürt-szólóját és a zenekar kirobbanó közös energiáját méltatják benne.',
+    listeningSpotlight:
+      'A II. tételben (13:01-től) nézd és hallgasd közelről az angolkürt szólóját a hét mély rézfúvós-akkord után, majd a IV. tételben figyeld a korábbi tételek diadalmas visszatérését!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester',
+  },
+  'dvorak-sym9-paavo-jarvi': {
+    recordingId: 'dvorak-sym9-paavo-jarvi',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Paavo Järvi főzeneigazgató és a Tonhalle-Orchester Zürich élő hangversenyfelvétele a zürichi Tonhalle nagyterméből, a DW Classical Music közvetítésében, pontos tételfejezetekkel. A közel 44 perces olvasat feszesebb, áttetszőbb arányokkal és kristálytiszta belső szólamvezetéssel állítja párba Dvořák szimfóniáját Orozco-Estrada frankfurti koncertjével.',
+    receptionAndImpact:
+      'Közszolgálati digitális koncertközvetítésként nem önálló nyomtatott lemezrecenzió tárgya volt, de a DW Classical Music és a Tonhalle-Orchester Zürich népszerű nemzetközi közvetítéseként széles közönséget ért el. A hallgatók Järvi pontos ritmikai irányítását, a fafúvósok kamarazenei tisztaságát és a III. tétel (Scherzo) szikrázó lendületét emelik ki benne.',
+    listeningSpotlight:
+      'Vesd össze a III. tétel (Scherzo) pattogó fafúvós-kánonját és a IV. tétel legutolsó, elhalkuló E-dúr záróakkordját a frankfurti koncerttel!',
+    sourceLabel: 'Tonhalle Zürich / DW Classical Music',
+  },
+  'satie-gymnopedies-thurzo': {
+    recordingId: 'satie-gymnopedies-thurzo',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Thurzó Zoltán nagyváradi magyar zongoraművész teljes, szinkronizált kottaképpel ellátott előadása Erik Satie mindhárom Gymnopédie-jéből (11 perc 33 másodperc). A kottaszinkron közvetlenül követhetővé teszi Satie letisztult 3/4-es hangzását, lebegő nagy szeptimakkordjait és a három testvérdarab közötti finom rokonságot.',
+    receptionAndImpact:
+      'Online oktatási- és koncertvideóként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, viszont magyar előadó közvetlen, manírmentes tolmácsolásában és kottával együtt kínál ideális első találkozást Satie 1888-as ciklusával. A hallgatók az egyenletes, éneklő billentést és a partitúra vizuális áttekinthetőségét szeretik benne.',
+    listeningSpotlight:
+      'Kövesd a szemeddel a képernyőn a bal kéz egyszerű, ismétlődő basszus + akkord mintázatát: látni fogod, hogyan teremt Satie mindössze néhány hangból időtlen nyugalmat!',
+    sourceLabel: 'Thurzó Zoltán (teljes ciklus kottaképpel)',
+  },
+  'satie-gymnopedies-de-leeuw': {
+    recordingId: 'satie-gymnopedies-de-leeuw',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Reinbert de Leeuw holland zongoraművész és karmester 1982-es élő hangversenyfelvétele Erik Satie teljes Három Gymnopédie-ciklusáról (13 perc 18 másodperc). De Leeuw az 1970-es és 1980-as években radikálisan lassú, meditatív Satie-interpretációival nemzetközi szinten is új megvilágításba helyezte a francia mester korai zongoraműveit.',
+    receptionAndImpact:
+      'Archív élő koncertfelvételként nem önálló nyomtatott stúdióalbum-kritika tárgya, ugyanakkor hiteles dokumentuma Reinbert de Leeuw nagy hatású, világszerte vitatott és csodált Satie-hagyományának. Thurzó Zoltán természetesebb tempója mellé állítva bámulatosan megmutatja, hogyan alakul át a zene térszerkezete, ha a hallgató a hangok közötti csendet is ugyanolyan intenzitással hallgatja.',
+    listeningSpotlight:
+      'Hagyd lelassulni a figyelmedet már az első két akkordnál: figyeld meg, mennyi ideig engedi de Leeuw lebegni a zongora felhangjait két billentyűleütés között!',
+    sourceLabel: 'Reinbert de Leeuw élő előadása (1982)',
+  },
+  'debussy-bergamasque-lugansky': {
+    recordingId: 'debussy-bergamasque-lugansky',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Nikolai Lugansky orosz zongoraművész teljes, mind a négy tételre pontosan fejezetelt előadása Claude Debussy Suite bergamasque című ciklusából (17 perc 51 másodperc). A felvétel meleg, dús pedálfénnyel és elmélyült, közel hatperces Clair de lune-nal (08:30-tól) bontja ki a szvit éjszakai-szimbolista hangulatát.',
+    receptionAndImpact:
+      'Online elérhető teljes ciklusfelvételként nem külön nyomtatott kiadási recenzióhoz kötődik, ám Lugansky nemzetközileg elismert hangszínkultúrája miatt kedvelt referencia a Debussy-barátok körében. A hallgatók különösen a Clair de lune ezüstös pianissimóit és a Prélude telt, éneklő középhangjait értékelik benne.',
+    listeningSpotlight:
+      'Ugorj a III. tételhez (Clair de lune, 08:30-nál) és figyeld meg, hogyan mossa össze Lugansky finom pedálkezeléssel a 9/8-os szinkópás akkordokat súlytalan holdfénnyé!',
+    sourceLabel: 'Nikolai Lugansky teljes Suite bergamasque előadása',
+  },
+  'debussy-bergamasque-canino': {
+    recordingId: 'debussy-bergamasque-canino',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Bruno Canino olasz zongoraművész teljes, valós idejű kottaképpel szinkronizált előadása Debussy Suite bergamasque című szvitjéből (15 perc 45 másodperc, Partituren). A több mint két perccel feszesebb, kristálytiszta artikulációjú olvasat közvetlenül a kottán mutatja meg a ciklus barokk táncformáit és modális színeit.',
+    receptionAndImpact:
+      'Online kottaszinkronos előadásként nem önálló nyomtatott lemezkritika tárgya volt, értékét a tapasztalt olasz mester röntgenéles billentése és az elemző kottakövetés együttese adja. Nikolai Lugansky lágyabb, költőibb előadása mellé állítva nagyszerűen megmutatja a francia clavecin-örökség és a romantikusabb impresszionizmus közötti különbséget.',
+    listeningSpotlight:
+      'Nézd a kottán a II. tétel (Menuet) játékos díszítéseit és a IV. tétel (Passepied, 12:10-től) megállás nélküli bal kezes staccato-ostinatóját!',
+    sourceLabel: 'Partituren / Bruno Canino kottás előadása',
+  },
+  'debussy-lamer-haitink-rco': {
+    recordingId: 'debussy-lamer-haitink-rco',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Bernard Haitink és a Royal Concertgebouw Orchestra élő amszterdami hangversenyfelvétele a Koninklijk Concertgebouw nagyterméből, a DW Classical Music közvetítésében, mindhárom tételre pontos fejezetekkel. Haitink több évtizedes, ikonikus Concertgebouw-hagyományának egyik legnemesebb Debussy-dokumentuma (27 perc 23 másodperc).',
+    receptionAndImpact:
+      'Televíziós és digitális koncertközvetítésként nem ehhez az egyedi videóhoz rendelt nyomtatott lemezrecenzióban szerepelt, ugyanakkor Haitink és a Concertgebouw Zenekar világszerte legendás Debussy-hangzását (a terem aranyló utózengését és a tökéletesen összeolvadó vonós-fafúvós rétegeket) élőben örökíti meg. A hallgatók főként az I. tétel 16 csellójának melegségét és a III. tétel méltóságteljes erejét dicsérik benne.',
+    listeningSpotlight:
+      'Hallgasd az I. tétel második felében a tizenhat szólamra osztott csellókar selymes tengeri kórusát a Concertgebouw aranyló akusztikájában!',
+    sourceLabel: 'Koninklijk Concertgebouw, Amszterdam / DW Classical Music',
+  },
+  'debussy-lamer-altinoglu-hr': {
+    recordingId: 'debussy-lamer-altinoglu-hr',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Alain Altinoglu francia karmester és a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony Orchestra) élő hangversenyfelvétele a frankfurti Alte Oper nagyterméből, mindhárom tételre pontos fejezetbontással (27 perc 31 másodperc). A közeli kameramunka látványosan megmutatja a két hárfát, a harangjátékot és a rétegzett fafúvós-párbeszédeket.',
+    receptionAndImpact:
+      'Rádiózenekari online koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritika tárgya volt, de Bernard Haitink selymesebb, akvarellszerű amszterdami olvasata mellé állítva izgalmas, francia élű, szikrázóan részletgazdag kontrasztot kínál. A hallgatók különösen a II. tétel (Jeux de vagues) áttetsző fényjátékát és a III. tétel elemi viharerejét emelik ki benne.',
+    listeningSpotlight:
+      'Ugorj a II. tételre (Jeux de vagues, 09:06-nál) és nézd meg közelről, hogyan dobálják egymásnak a hullámszikrákat a fuvolák, a két hárfa és a harangjáték!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester',
+  },
 };

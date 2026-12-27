@@ -25,11 +25,15 @@ import { BIZET_CARMEN_OVERTURE_HABANERA } from './works/bizet-carmen-overture-ha
 import { BRAHMS_HUNGARIAN_DANCES } from './works/brahms-hungarian-dances';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
 import { CARMINA_BURANA_MEDIEVAL } from './works/carmina-burana-medieval';
+import { CHOPIN_NOCTURNES_OP9 } from './works/chopin-nocturnes-op9';
 import { CORELLI_OP6_4 } from './works/corelli-op6-4';
 import { CORELLI_OP6_8 } from './works/corelli-op6-8';
 import { DANSE_MACABRE_MEDIEVAL } from './works/danse-macabre-medieval';
+import { DEBUSSY_LA_MER } from './works/debussy-la-mer';
+import { DEBUSSY_SUITE_BERGAMASQUE } from './works/debussy-suite-bergamasque';
 import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
 import { DVORAK_CELLO_CONCERTO } from './works/dvorak-cello-concerto';
+import { DVORAK_SYM9 } from './works/dvorak-sym9';
 import { GRECO_ROMAN_SEIKILOS_MESOMEDES } from './works/greco-roman-seikilos-mesomedes';
 import { GRUBER_SILENT_NIGHT } from './works/gruber-silent-night';
 import { HANDEL_MESSIAH } from './works/handel-messiah';
@@ -66,6 +70,9 @@ import { RACHMANINOFF_PIANO_CONCERTO_2 } from './works/rachmaninoff-piano-concer
 import { RAVEL_BOLERO } from './works/ravel-bolero';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
 import { ROSSINI_BARBER_OVERTURE } from './works/rossini-barber-overture';
+import { SATIE_GYMNOPEDIES } from './works/satie-gymnopedies';
+import { SCHUBERT_ERLKONIG } from './works/schubert-erlkonig';
+import { SCHUBERT_WINTERREISE } from './works/schubert-winterreise';
 import { SHOSTAKOVICH_SYM5 } from './works/shostakovich-sym5';
 import { SMETANA_MOLDAU } from './works/smetana-moldau';
 import { STRAUSS_TILL_EULENSPIEGEL } from './works/strauss-till-eulenspiegel';
@@ -1071,6 +1078,78 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Ragyogó késő romantikus rézfúvós- és vonóshangszerelés koncertszvit-formában',
     ],
     ...COMPOSER_BIOGRAPHIES['john-williams']!,
+  },
+  {
+    id: 'schubert',
+    fullName: 'Franz Schubert',
+    shortName: 'Schubert',
+    birthYear: 1797,
+    deathYear: 1828,
+    era: 'romantika',
+    portraitSummary:
+      'A romantikus műdal (Kunstlied) és a lélektani dalciklus megteremtője, akinek több mint hatszáz dala (A rémkirály, Téli utazás) egyenrangú kamaradrámai partnerré emelte a zongorát, dúr-moll fénytöréseivel és merész terc-rokonságú modulációival pedig megnyitotta a 19. századi romantika belső világát (Gabriela Coca, 2010; Natasha Loges, 2021).',
+    laymanSummary:
+      'Mindössze 31 évet élt, mégis olyan dallamokat írt, amelyek egyetlen pillanat alatt a szívedig hatolnak: A rémkirállyal négyperces éjszakai thrillert teremtett énekhangra és zongorára, a Téli utazással pedig a zenetörténet legmeghatóbb téli sétáját ajándékozta a világnak.',
+    stylisticHallmarks: [
+      'Átkomponált (durchkomponiert) műdal és drámai, festő erejű zongorakíséret',
+      'Kísérteties dúr-moll fénytörések (modal mixture) és romantikus irónia',
+      'Merész terc-rokonságú modulációk és „mennyei hosszúságú” lírai nagyformák',
+    ],
+    ...COMPOSER_BIOGRAPHIES.schubert!,
+  },
+  {
+    id: 'chopin',
+    fullName: 'Frédéric Chopin',
+    shortName: 'Chopin',
+    birthYear: 1810,
+    deathYear: 1849,
+    era: 'romantika',
+    portraitSummary:
+      'A 19. századi zongoraművészet költője, aki a noktürnökben, prelűdökben, balladáiban és mazurkáiban az olasz bel canto opera énekes díszítésművészetét, a szabad jobbkezes tempo rubatót és a Pleyel-zongorák finom pedálrezonanciáját páratlan harmóniai merészséggel egyesítette (William Rothstein, 2005; Michael Lehner, 2010).',
+    laymanSummary:
+      '„A zongora költője”, aki Lengyelországból Párizsba érkezve megmutatta, hogyan képes egyetlen zongora úgy énekelni a holdfényben, mint a legszebb olasz operaénekes: nyugodtan ringó bal kéz, fölötte szabadon lélegző, csipkés dallam!',
+    stylisticHallmarks: [
+      'Olasz bel canto díszítésművészet (fioritura) és szabad jobbkezes tempo rubato',
+      'Idiomatikus romantikus zongoraletét és árnyalt pedálrezonancia',
+      'Lengyel népi táncritmusok (mazurka, polonéz) és kromatikus harmóniavilág',
+    ],
+    ...COMPOSER_BIOGRAPHIES.chopin!,
+  },
+  {
+    id: 'satie',
+    fullName: 'Erik Satie',
+    shortName: 'Satie',
+    birthYear: 1866,
+    deathYear: 1925,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A párizsi Montmartre különc látnoka, aki már 1888-ban, a Három Gymnopédie megoldatlan nagy szeptimakkordjaival és modális csendjével hátat fordított a késő romantikus pátosznak, 1920-as „bútorzene” (musique d\'ameublement) eszméjével pedig közvetlenül kijelölte a minimalizmus és az ambient zene útját (Peter Dayan, 2009; Marta García Quiñones, 2022).',
+    laymanSummary:
+      'Különc párizsi kávéházi zongorista és zseniális látnok, aki 1888-ban lelassította az időt a Három Gymnopédie lebegő akkordjaival, és több mint száz éve megálmodta a mai nyugodt ambient és háttérzene világát!',
+    stylisticHallmarks: [
+      'Lebegő, nem-funkcionális nagy szeptimakkordok és középkori modalitás',
+      'Szoborszerű mozdulatlanság, csend-esztétika és irónia a romantikus pátosz ellen',
+      '„Bútorzene” (musique d\'ameublement): a 20 - 21. századi ambient és hangtájzene ősképe',
+    ],
+    ...COMPOSER_BIOGRAPHIES.satie!,
+  },
+  {
+    id: 'debussy',
+    fullName: 'Claude Debussy',
+    shortName: 'Debussy',
+    birthYear: 1862,
+    deathYear: 1918,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi modern zene és hangszínköltészet francia megteremtője, aki az 1889-es jávai gamelán-élmény, a szimbolista költészet és a japán fametszetek (Hokusai) ihletésében pentaton, egészhangú és oktatonikus skálákkal, valamint áttetsző „szín-ellenponttal” szabadította fel a harmóniát (Gregory J. Marion, 2007; Mark McFarland, 2009; Jessica E. Stankis, 2015).',
+    laymanSummary:
+      'A zenei fények és színek varázslója: a Clair de lune-ben ezüstös holdfényt festett zongorára, A tengerben pedig tizenhat csellóval, két hárfával és csillogó fafúvósokkal úgy keltette életre a hullámokat és a szelet, mint senki előtte!',
+    stylisticHallmarks: [
+      'Pentaton, egészhangú (whole-tone), oktatonikus és modális skálakollekciók',
+      'Párhuzamos akkordcsúsztatás (planing) és színfoltként kezelt harmóniák',
+      'Áttetsző szimfonikus „szín-ellenpont” (La mer) és költői zongorapedál (Clair de lune)',
+    ],
+    ...COMPOSER_BIOGRAPHIES.debussy!,
   },
 ];
 
@@ -2769,6 +2848,138 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Párizsi karmester, aki a Radio France Filharmonikus Zenekarával ragyogó francia nagyzenekari eleganciával kelti életre a Star Wars legismertebb témáit.',
     ...PERFORMER_BIOGRAPHIES['bastien-stil']!,
   },
+  {
+    id: 'matthias-goerne',
+    name: 'Matthias Goerne',
+    role: 'tenor',
+    activeTradition: 'Német romantikus bariton Lieder-hagyomány (Dietrich Fischer-Dieskau / Elisabeth Schwarzkopf iskola)',
+    artisticProfile:
+      'Korunk egyik legmeghatározóbb német bariton dalénekese, aki a harmonia mundi tizenkét lemezes Schubert-összkiadásában sötét tónusú, szuggesztív drámai erővel kelti életre A rémkirály négy szereplőjét.',
+    laymanProfile:
+      'Világhírű német bariton dalénekes, Fischer-Dieskau egykori tanítványa: mély, sötéten zengő hangjával lélegzetelállító sebességgel és feszültséggel meséli el A rémkirályt.',
+    ...PERFORMER_BIOGRAPHIES['matthias-goerne']!,
+  },
+  {
+    id: 'andreas-haefliger',
+    name: 'Andreas Haefliger',
+    role: 'zongoraművész',
+    activeTradition: 'Svájci-német klasszikus-romantikus zongora- és Lieder-hagyomány (Juilliard)',
+    artisticProfile:
+      'Kivételes ritmikai fegyelmű svájci zongoraművész, aki Matthias Goerne állandó Schubert-partnereként szikár, megállíthatatlan oktávtriolákkal hajtja előre A rémkirály éjszakai vágtáját.',
+    laymanProfile:
+      'Ragyogó svájci zongoraművész, aki Matthias Goerne mellett elképesztő energiával és acélos pontossággal szólaltatja meg A rémkirály vágtató zongorakíséretét.',
+    ...PERFORMER_BIOGRAPHIES['andreas-haefliger']!,
+  },
+  {
+    id: 'konstantin-krimmel',
+    name: 'Konstantin Krimmel',
+    role: 'tenor',
+    activeTradition: 'Kortárs német lírai-drámai bariton Lieder- és operahagyomány (Bajor Állami Operaház)',
+    artisticProfile:
+      'A fiatal európai dalénekes-nemzedék kiemelkedő német-román baritonja, aki az Alpha Classics Mythos albumán rendkívüli színházi hangszínváltásokkal választja el A rémkirály négy figuráját.',
+    laymanProfile:
+      'Fiatal, karizmatikus német-román bariton: úgy játszik el négy különböző szereplőt egyetlen hangon A rémkirályban, mintha filmszínházban ülnél!',
+    ...PERFORMER_BIOGRAPHIES['konstantin-krimmel']!,
+  },
+  {
+    id: 'ammiel-bushakevitz',
+    name: 'Ammiel Bushakevitz',
+    role: 'zongoraművész',
+    activeTradition: 'Nemzetközi Lieder-zongoraművészet (Lipcse / Párizs / Dietrich Fischer-Dieskau műhelye)',
+    artisticProfile:
+      'Dietrich Fischer-Dieskau egyik utolsó magántanítványa és korunk vezető dalzongoristája, aki Konstantin Krimmel partnereként finoman árnyalt fény-árnyék pedáljátékkal festi alá Schubert balladáját.',
+    laymanProfile:
+      'Rendkívül érzékeny dalzongorista, Fischer-Dieskau egykori növendéke: Konstantin Krimmel oldalán minden apró zongoraszínnel felerősíti a történet drámáját.',
+    ...PERFORMER_BIOGRAPHIES['ammiel-bushakevitz']!,
+  },
+  {
+    id: 'thomas-quasthoff',
+    name: 'Thomas Quasthoff',
+    role: 'tenor',
+    activeTradition: 'Német romantikus basszbariton Lieder- és oratóriumhagyomány',
+    artisticProfile:
+      'Háromszoros Grammy-díjas német basszbariton, akinek Daniel Barenboimmal közös 2005-ös élő Winterreise-koncertje mély emberi súlyával, keserű iróniájával és feszült csendjeivel vált korszakos referenciává.',
+    laymanProfile:
+      'Legendás német basszbariton: bársonyos, mélyen megindító hangja és lélegzetelállító élő koncerttermi őszintesége örökre emlékezetessé teszi a Téli utazást.',
+    ...PERFORMER_BIOGRAPHIES['thomas-quasthoff']!,
+  },
+  {
+    id: 'dietrich-fischer-dieskau',
+    name: 'Dietrich Fischer-Dieskau',
+    role: 'tenor',
+    activeTradition: '20. századi német bariton Lieder-előadóművészet (Berlin)',
+    artisticProfile:
+      'A 20. századi műdal-előadás meghatározó német bariton óriása, aki Gerald Moore kíséretével 1955-ben lézerpontos szövegdeklamációval és fiatalos drámai tűzzel rögzítette a Téli utazás klasszikus stúdióetalonját.',
+    laymanProfile:
+      'A 20. század leghíresebb dalénekese: 1955-ös Téli utazás lemezén minden egyes szó és hangsúly olyan tisztán, izzón szólal meg, hogy azóta is ehhez mérik a világ összes előadását.',
+    ...PERFORMER_BIOGRAPHIES['dietrich-fischer-dieskau']!,
+  },
+  {
+    id: 'gerald-moore',
+    name: 'Gerald Moore',
+    role: 'zongoraművész',
+    activeTradition: 'Brit-európai Lieder-kamarazongorázás (EMI / HMV)',
+    artisticProfile:
+      'Az angol dalzongorázás legendás mestere, aki a kíséretet egyenrangú kamarazenei művészetté emelte, és Dietrich Fischer-Dieskau partnereként az 1955-ös Winterreise kristálytiszta zongorai tartópillére volt.',
+    laymanProfile:
+      'A dalkíséret legendás angol nagymestere, aki bebizonyította, hogy Schubert dalaiban a zongorista pontosan olyan fontos főszereplő, mint az énekes.',
+    ...PERFORMER_BIOGRAPHIES['gerald-moore']!,
+  },
+  {
+    id: 'grzegorz-niemczuk',
+    name: 'Grzegorz Niemczuk',
+    role: 'zongoraművész',
+    activeTradition: 'Lengyel romantikus Chopin-zongoraiskola (Katowice / Varsó)',
+    artisticProfile:
+      'A 2010-es varsói Országos Chopin Verseny győztese, aki élő varsói hangversenyén költői bel canto rubatóval, finom pedálfénnyel és egységes ciklusívvel adja elő Chopin Három noktürnjét (op. 9).',
+    laymanProfile:
+      'Lengyel Chopin-specialista zongoraművész, aki élő varsói koncertjén gyönyörű, szabadon lélegző dallamokkal és álmodozó csendekkel varázsol el az op. 9 noktürnökben.',
+    ...PERFORMER_BIOGRAPHIES['grzegorz-niemczuk']!,
+  },
+  {
+    id: 'gurevich-higuchi-prati',
+    name: 'Olga Gurevich, Aya Higuchi, Patrizia Prati',
+    role: 'együttes',
+    activeTradition: 'Nemzetközi romantikus szólózongora-előadói összeállítás',
+    artisticProfile:
+      'Három koncertzongorista - Olga Gurevich (op. 9 Nr. 1), Aya Higuchi (op. 9 Nr. 2) és Patrizia Prati (op. 9 Nr. 3) - teljes op. 9 noktürn-válogatása, amely tételről tételre más-más billentési árnyalatot mutat meg.',
+    laymanProfile:
+      'Három tehetséges zongoraművésznő, akik egymásnak adják át a stafétát Chopin három op. 9-es noktürnjében: izgalmas fülpróba, hogyan változik meg a zongora hangja három különböző kéz alatt!',
+    ...PERFORMER_BIOGRAPHIES['gurevich-higuchi-prati']!,
+  },
+  {
+    id: 'thurzo-zoltan',
+    name: 'Thurzó Zoltán',
+    role: 'zongoraművész',
+    activeTradition: 'Magyar-nagyváradi klasszikus zongoraiskola',
+    artisticProfile:
+      'Nagyváradi születésű magyar zongoraművész, aki Erik Satie teljes Három Gymnopédie-ciklusát tiszta, éneklő billentéssel és szinkronizált kottaképpel teszi átélhetővé.',
+    laymanProfile:
+      'Magyar zongoraművész Nagyváradról, aki áttetsző, nyugodt játékkal és a képernyőn követhető kottával mutatja meg Erik Satie Három Gymnopédie-jét.',
+    ...PERFORMER_BIOGRAPHIES['thurzo-zoltan']!,
+  },
+  {
+    id: 'reinbert-de-leeuw',
+    name: 'Reinbert de Leeuw',
+    role: 'zongoraművész',
+    activeTradition: 'Holland 20. századi modernista és Satie-zongoraiskola (Amszterdam)',
+    artisticProfile:
+      'A holland újzenei élet ikonikus zongoraművésze és karmestere, akinek radikálisan lelassított, hipnotikus 1982-es élő Gymnopédies-előadása világszerte mérföldkőnek számít a Satie-előadástörténetben.',
+    laymanProfile:
+      'Legendás holland zongoraművész: az ő 1982-es élő felvételén Satie zenéje egészen a meditáció határáig lelassul, és minden egyes akkord hosszan úszik a csendben.',
+    ...PERFORMER_BIOGRAPHIES['reinbert-de-leeuw']!,
+  },
+  {
+    id: 'bruno-canino',
+    name: 'Bruno Canino',
+    role: 'zongoraművész',
+    activeTradition: 'Olasz klasszikus és 20. századi zongora- és kamarazenei iskola (Milánó)',
+    artisticProfile:
+      'A milánói Konzervatórium egykori professzora és a 20. századi olasz kamarazene nagymestere, aki Debussy Suite bergamasque-ját kristálytiszta, clavecin-ihletésű artikulációval és követhető kottaszinkronnal szólaltatja meg.',
+    laymanProfile:
+      'Világhírű olasz zongoraművész és kamarazenész: fürge, kristálytiszta játékát a képernyőn futó kottával együtt követheted Debussy Suite bergamasque-jában!',
+    ...PERFORMER_BIOGRAPHIES['bruno-canino']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -2846,6 +3057,13 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   SMETANA_MOLDAU,
   HOLST_PLANETS,
   WILLIAMS_STAR_WARS_SUITE,
+  SCHUBERT_ERLKONIG,
+  SCHUBERT_WINTERREISE,
+  CHOPIN_NOCTURNES_OP9,
+  DVORAK_SYM9,
+  SATIE_GYMNOPEDIES,
+  DEBUSSY_SUITE_BERGAMASQUE,
+  DEBUSSY_LA_MER,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

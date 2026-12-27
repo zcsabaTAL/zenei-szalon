@@ -449,6 +449,29 @@ export function ComposersPillar({
                   </span>
                 </button>
               )}
+              {(activeComposer.id === 'schubert' ||
+                activeComposer.id === 'chopin' ||
+                activeComposer.id === 'satie' ||
+                activeComposer.id === 'debussy' ||
+                activeComposer.id === 'vaughan-williams') && (
+                <button
+                  type="button"
+                  data-testid="composer-night-nature-lineage-btn"
+                  className="salon-btn salon-btn--primary knowledge-legacy-lineage-btn"
+                  onClick={() =>
+                    openKnowledgeGraph({
+                      pillarTab: 'lineage',
+                      entityId: 'lineage-night-nature-timbre',
+                    })
+                  }
+                >
+                  <GitBranch size={16} aria-hidden="true" />
+                  <span>
+                    Éjszaka, természet és hangszín-költészet: a temzei bárkától
+                    a 21. századi csendig (Hatáslánc)
+                  </span>
+                </button>
+              )}
             </section>
           </div>
 

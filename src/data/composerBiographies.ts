@@ -4527,6 +4527,330 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  schubert: {
+    portrait: {
+      fileName: 'schubert.jpg',
+      altText: 'Franz Schubert portréfestménye (Wilhelm August Rieder, 1875)',
+      caption: 'Wilhelm August Rieder festménye Franz Schubertről (1875)',
+      creator: 'Wilhelm August Rieder (1875)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875.jpg',
+      objectPosition: '50% 22%',
+    },
+    birthDateAndPlace: '1797. január 31., Himmelpfortgrund, Bécs (Habsburg Birodalom)',
+    deathDateAndPlace: '1828. november 19., Bécs (Osztrák Császárság)',
+    nationalityOrOrigin: 'Osztrák (Bécs)',
+    majorCenters: ['Bécs', 'Zselíz (Zeliezovce)', 'Steyr', 'Graz'],
+    biographyNarrative:
+      'Franz Peter Schubert a bécsi klasszika és a romantika közötti legnagyobb hídépítő, valamint a romantikus műdal (Kunstlied) megteremtője volt. Mindössze harmincegy évet élt, mégis több mint hatszáz dalt, kilenc szimfóniát, tizenöt vonósnégyest, zongoraszonáták sorát és kamarazenei csúcsműveket hagyott maga után. A bécsi Császári Konviktus kóristájaként Antonio Salierinél tanult zeneszerzést, majd apja iskolájában segédtanítóként dolgozva már tizennyolc éves korában, 1815-ben megkomponálta Goethe versére A rémkirályt (Erlkönig, D. 328), amely egy csapásra drámai kamaraszínházzá emelte a zongorakíséretes dalt (Gabriela Coca, 2010).\n\n1818-ban és 1824-ben a felvidéki Zselízen (a történelmi Magyarország területén) Esterházy János Károly gróf leányainak zenetanáraként töltötte a nyarakat, ahol közvetlenül megismerkedett a magyar verbunkossal és népzenével (ennek gyümölcse többek között a Magyar divertimento, D. 818). Bécsben barátai, költők, festők és énekesek (köztük Johann Michael Vogl és Moritz von Schwind) házikoncerteken, úgynevezett „Schubertiádákon” ünnepelték műveit, miközben a nagy nyilvános koncerttermekben életében alig ismerték el zsenialitását.\n\n1822-től súlyos betegsége árnyékában fordult befelé művészete: ekkor született a „Befejezetlen” (h-moll) szimfónia, a „Nagy” C-dúr szimfónia, a Halál és a lányka vonósnégyes, az utolsó három zongoraszonáta, a C-dúr vonósötös és 1827-ben a huszonnégy dalból álló Téli utazás (Winterreise, D. 911; Natasha Loges, 2021; René Rusch, 2014). 1828. november 19-én, harmincegy évesen hunyt el Bécsben; saját kérésére Beethoven sírja közelében temették el.',
+    biographyTimeline: [
+      {
+        period: '1797 - 1813',
+        place: 'Bécs',
+        title: 'Császári Konviktus és Antonio Salieri tanítványsága',
+        detail:
+          'Iskolamester apja és bátyja mellett hegedülni és zongorázni tanult, majd a bécsi udvari kápolna fiúkórusában Antonio Salierinél sajátította el a zeneszerzés mesterségét.',
+      },
+      {
+        period: '1814 - 1816',
+        place: 'Bécs',
+        title: 'A romantikus Lied születése és A rémkirály (D. 328)',
+        detail:
+          '1814-ben megírta a Gretchen am Spinnradet, 1815-ben pedig 145 dalt komponált egyetlen év alatt, köztük Goethe balladájának lenyűgöző megzenésítését, A rémkirályt.',
+        highlightsSalonWorkId: 'schubert-erlkonig',
+      },
+      {
+        period: '1818 és 1824',
+        place: 'Zselíz (Esterházy-birtok) és Bécs',
+        title: 'Magyarországi nyarak és a bécsi Schubertiádák',
+        detail:
+          'Esterházy János Károly gróf zselízi kastélyában tanított, magába szívta a magyar népzenei és verbunkos színeket, Bécsben pedig baráti házi koncerteken („Schubertiádákon”) szólaltak meg művei.',
+      },
+      {
+        period: '1827 - 1828',
+        place: 'Bécs',
+        title: 'A Téli utazás (Winterreise, D. 911) és az utolsó mesterművek',
+        detail:
+          'Súlyos betegsége árnyékában megalkotta a 24 dalos Téli utazást, a C-dúr vonósötöst és az utolsó három zongoraszonátát; 1828. november 19-én, 31 évesen hunyt el Bécsben.',
+        highlightsSalonWorkId: 'schubert-winterreise',
+      },
+    ],
+    historicalInfluences: [
+      'Ludwig van Beethoven szimfonikus építészete és Wolfgang Amadeus Mozart dallamvilága',
+      'Johann Wolfgang von Goethe, Friedrich Schiller és Wilhelm Müller német romantikus költészete',
+      'A bécsi polgári tánczene (Ländler, keringő) és a zselízi magyar verbunkos-hagyomány',
+    ],
+    historicalLegacy:
+      'A romantikus műdal (Kunstlied) és dalciklus atyja: a dúr-moll fénytörések, a merész terc-rokonságú modulációk és a zongora egyenrangú drámai szerepe közvetlenül vezetett Schumann, Brahms, Liszt, Mahler és a modern kamarazene felé.',
+    keyWorks: [
+      {
+        title: 'A rémkirály (Erlkönig)',
+        catalogOrYear: 'Op. 1, D. 328 (1815)',
+        significance:
+          'A romantikus átkomponált (durchkomponiert) ballada és a drámai zongorakíséret születési pillanata.',
+      },
+      {
+        title: 'Téli utazás (Winterreise)',
+        catalogOrYear: 'Op. 89, D. 911 (1827)',
+        significance:
+          'Huszonnégy dalból álló, lélektanilag páratlan dalciklus a magányról, emlékezésről és csendről.',
+      },
+      {
+        title: 'VIII. (h-moll, „Befejezetlen”) és IX. (C-dúr, „Nagy”) szimfónia, C-dúr vonósötös',
+        catalogOrYear: 'D. 759, D. 944, D. 956 (1822 - 1828)',
+        significance:
+          'A korai romantikus szimfonizmus és kamarazene „mennyei hosszúságú” csúcsművei.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Franz_Schubert',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Franz_Schubert',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  chopin: {
+    portrait: {
+      fileName: 'chopin.jpg',
+      altText: 'Frédéric Chopin 1849-es dagerrotípia-portréfotója (Louis-Auguste Bisson)',
+      caption: 'Louis-Auguste Bisson portréfotója Frédéric Chopinről (1849)',
+      creator: 'Louis-Auguste Bisson (1849)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Frederic_Chopin_photo.jpeg',
+      objectPosition: '50% 15%',
+    },
+    birthDateAndPlace: '1810. március 1., Żelazowa Wola (Varsói Hercegség, Lengyelország)',
+    deathDateAndPlace: '1849. október 17., Párizs (Franciaország)',
+    nationalityOrOrigin: 'Lengyel-francia (Varsó / Párizs)',
+    majorCenters: ['Varsó', 'Bécs', 'Párizs', 'Valldemossa (Mallorca)', 'Nohant'],
+    biographyNarrative:
+      'Frédéric François Chopin (lengyelül Fryderyk Franciszek Chopin) a 19. századi romantikus zongoraművészet legköltőibb mestere, „a zongora költője”. Szinte teljes életművét szólózongorára (és két fiatalkori zongoraversenyre) írta, mégis páratlan gazdagságú harmóniai, dallami és hangszíni forradalmat hajtott végre. Varsóban nőtt fel lengyel édesanya és francia édesapa gyermekeként; már hétéves korától komponált, a Varsói Konzervatóriumban Józef Elsner tanítványa volt, és 1830 novemberében indult el Bécsbe, majd Párizsba - anélkül, hogy valaha visszatérhetett volna az 1830-as felkelés leverése után elnyomott hazájába.\n\nPárizsban hamar a szalonok és a romantikus művészvilág (Liszt Ferenc, Hector Berlioz, Eugène Delacroix, Vincenzo Bellini) ünnepelt alakja lett. 1832 - 1833-ban megjelent Három noktürnje (op. 9) az ír John Field műfaját olasz bel canto operaáriai díszítéssel, szabad jobbkezes rubatóval és a Pleyel-zongorák finom pedálrezonanciájával emelte világszínvonalra (William Rothstein, 2005; Michael Lehner, 2010). Egész életében támogatta hazája szellemi örökségét: több mint ötven mazurkájában és hősi polonézeiben a lengyel népi ritmusokat és modális fordulatokat emelte a magas művészet csúcsára.\n\n1838 és 1847 között George Sand francia írónővel élt, előbb a mallorcai Valldemossa kolostorában (ahol a 24 prelűd, op. 28 nagy része készült), majd Sand nohant-i birtokán, ahol legérettebb balladáit, scherzóit, noktürnjeit és szonátáit írta. Súlyos tüdőbetegsége következtében 1849. október 17-én, harminckilenc évesen hunyt el Párizsban; testét a Père-Lachaise temetőben, szívét pedig kérésére Varsóban, a Szent Kereszt-templom oszlopában helyezték örök nyugalomra.',
+    biographyTimeline: [
+      {
+        period: '1810 - 1830',
+        place: 'Żelazowa Wola és Varsó',
+        title: 'Csodagyerek évek, Varsói Konzervatórium és a két zongoraverseny',
+        detail:
+          'Józef Elsner irányításával klasszikus alapokat (Bach, Mozart) és lengyel népi ritmusokat ötvözött; 1830-ban búcsút mondott Varsónak.',
+      },
+      {
+        period: '1831 - 1833',
+        place: 'Bécs és Párizs',
+        title: 'Párizsi szalonok, Liszt-barátság és a Három noktürn, op. 9',
+        detail:
+          'Párizsban letelepedve megjelentette az op. 9 noktürnöket (Marie Pleyel ajánlásával), amelyek megalapozták nemzetközi hírnevét.',
+        highlightsSalonWorkId: 'chopin-nocturnes-op9',
+      },
+      {
+        period: '1838 - 1846',
+        place: 'Valldemossa (Mallorca) és Nohant',
+        title: 'George Sand, a 24 prelűd és az érett mesterművek',
+        detail:
+          'A mallorcai télen befejezte a 24 prelűdöt (op. 28), majd Nohant nyarain megalkotta a b-moll és h-moll szonátát, a négy balladát és a kései noktürnöket.',
+      },
+      {
+        period: '1847 - 1849',
+        place: 'London, Skócia és Párizs',
+        title: 'Utolsó koncertek és párizsi búcsú',
+        detail:
+          'Romló egészsége ellenére 1848-ban Nagy-Britanniában koncertezett; 1849. október 17-én hunyt el Párizsban, szívét hazavitték Varsóba.',
+      },
+    ],
+    historicalInfluences: [
+      'Johann Sebastian Bach polifóniája (Wohltemperiertes Klavier) és Wolfgang Amadeus Mozart dallamtisztasága',
+      'Vincenzo Bellini és az olasz bel canto opera énekes díszítésművészete',
+      'John Field noktürnjei és a lengyel népzene táncritmusai (mazurka, polonéz)',
+    ],
+    historicalLegacy:
+      'Minden későbbi zongorista-zeneszerző (Liszt, Debussy, Szkrjabin, Rahmanyinov) alapnyelve: a modern pedálkezelés, az idiomatikus kéz-ergonómia, a bel canto rubato és a merész kromatikus harmóniavilág megteremtője.',
+    keyWorks: [
+      {
+        title: 'Három noktürn (b-moll, Esz-dúr, H-dúr)',
+        catalogOrYear: 'Op. 9 (1830 - 1832)',
+        significance:
+          'A romantikus éjszakai zongoraköltészet és a Chopin-féle bel canto rubato világhírű nyitánya.',
+      },
+      {
+        title: '24 prelűd és 24 etűd',
+        catalogOrYear: 'Op. 28 (1839); Op. 10 & Op. 25 (1833 - 1837)',
+        significance:
+          'Bach nyomán mind a 24 hangnemet bejáró költői miniatűrök, illetve koncertdarabbá emelt technikai tanulmányok.',
+      },
+      {
+        title: 'Négy ballada és II. (b-moll, „Gyászinduló”) zongoraszonáta',
+        catalogOrYear: 'Op. 23, 38, 47, 52; Op. 35 (1835 - 1842)',
+        significance:
+          'A romantikus elbeszélő zongorai nagyforma drámai csúcspontjai.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  satie: {
+    portrait: {
+      fileName: 'satie.jpg',
+      altText: 'Erik Satie 1920-as portréfotója (Henri Manuel)',
+      caption: 'Henri Manuel portréfotója Erik Satie-ról (1920)',
+      creator: 'Henri Manuel (1920)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Ericsatie.jpg',
+      objectPosition: '50% 24%',
+    },
+    birthDateAndPlace: '1866. május 17., Honfleur (Normandia, Franciaország)',
+    deathDateAndPlace: '1925. július 1., Párizs (Franciaország)',
+    nationalityOrOrigin: 'Francia (Normandia / Párizs - Arcueil)',
+    majorCenters: ['Honfleur', 'Párizs (Montmartre)', 'Arcueil'],
+    biographyNarrative:
+      'Erik Alfred Leslie Satie a 20. századi modern zene legkülöncebb látnoka, aki szerény montmartre-i kávéházi zongoristaként olyan ötleteket dobott be a zenetörténetbe, amelyek egy egész évszázadot formáltak át. A párizsi Konzervatóriumban „a leglustább növendéknek” minősítették, ő azonban tudatosan elutasította a 19. századi német késő romantika súlyosságát: 1888-ban, mindössze huszonegy évesen megkomponálta a Három Gymnopédie-t (Trois Gymnopédies), amelyek lebegő nagy szeptimakkordjaikkal, modális tisztaságukkal és időtlen csendjükkel megelőlegezték az impresszionizmust és a minimalizmust (Peter Dayan, 2009).\n\n1890-ben barátságot kötött Claude Debussyvel (aki később két Gymnopédie-t zenekarra is hangszerelt), 1898-ban pedig a párizsi külvárosba, Arcueil-be költözött, ahonnan naponta gyalog járt be a városba. Negyvenévesen beiratkozott a Schola Cantorumba, hogy ellenpontot tanuljon, miközben szellemes, szürreális előadási utasításokkal ellátott zongoradarabokat (Gnossiennes, Vexations, Embryons desséchés) írt.\n\n1917-ben Jean Cocteau szövegével és Pablo Picasso kubista díszleteivel mutatta be a Parade című balettet (írógéppel, szirénával és pisztolylövéssel a zenekarban), 1920-ban pedig meghirdette a „bútorzene” (musique d\'ameublement) eszméjét: olyan környezeti hangteret, amely finoman jelen van a szobában, nem követel harsány reflektorfényt. Ez a látnoki gondolat vált később John Cage, a 20. századi minimalizmus és Brian Eno 1978-as ambient-forradalmának közvetlen kiindulópontjává (Marta García Quiñones, 2022).',
+    biographyTimeline: [
+      {
+        period: '1866 - 1887',
+        place: 'Honfleur és Párizs',
+        title: 'Normandiai gyermekkor és lázadás a Konzervatórium ellen',
+        detail:
+          'Skót-francia családban született; a párizsi Konzervatórium akadémizmusát elhagyva a Montmartre művészvilágában és a Chat Noir kabaréban találta meg hangját.',
+      },
+      {
+        period: '1888 - 1893',
+        place: 'Párizs (Montmartre)',
+        title: 'A Három Gymnopédie, a Gnossiennes és Debussy barátsága',
+        detail:
+          '1888-ban megalkotta a Három Gymnopédie-t, majd az ütemvonal nélküli Gnossiennes-sorozatot és a 840-szer ismétlendő Vexations-t.',
+        highlightsSalonWorkId: 'satie-gymnopedies',
+      },
+      {
+        period: '1905 - 1916',
+        place: 'Arcueil és Párizs',
+        title: 'Schola Cantorum és ironikus avantgárd miniatűrök',
+        detail:
+          'Negyvenévesen ellenpont-diplomát szerzett, és szellemes, dadaista humorú zongoraciklusokkal inspirálta a fiatal francia „Hatok” (Les Six) csoportját.',
+      },
+      {
+        period: '1917 - 1925',
+        place: 'Párizs',
+        title: 'Parade (Picassóval), Socrate és a „bútorzene” (1920)',
+        detail:
+          '1917-ben botrányos sikerrel bemutatta a Parade balettet, 1920-ban elindította a „musique d\'ameublement” (ambient-előfutár) koncepciót; 1925-ben hunyt el Párizsban.',
+      },
+    ],
+    historicalInfluences: [
+      'A középkori gregorián ének és az egyházi modalitás (dór, fríg, líd hangsorok)',
+      'A párizsi Montmartre kabarékultúrája (Chat Noir) és a szimbolista költészet',
+      'Tudatos ellenállás Richard Wagner késő romantikus pátoszával szemben',
+    ],
+    historicalLegacy:
+      'A 20. századi avantgárd, a minimalizmus és az ambient zene védőszentje: Debussy, Ravel, a francia Hatok, John Cage, Brian Eno, Max Richter, Joe Hisaishi és a nyugodt modern hangtájzenék (C418) közvetlen szellemi őse.',
+    keyWorks: [
+      {
+        title: 'Három Gymnopédie (Trois Gymnopédies)',
+        catalogOrYear: '1888',
+        significance:
+          'A mozdulatlan, modális zongoraköltészet és a későbbi ambient esztétika legismertebb ősképe.',
+      },
+      {
+        title: 'Gnossiennes (Nr. 1 - 6)',
+        catalogOrYear: '1890 - 1897',
+        significance:
+          'Ütemvonalak nélkül írt, misztikus keleti-modális dallamú, ironikus feliratokkal ellátott zongoradarabok.',
+      },
+      {
+        title: 'Parade (balett) és Musique d\'ameublement („Bútorzene”)',
+        catalogOrYear: '1917; 1920',
+        significance:
+          'A kubista-szürrealista színház és a környezeti hangtáj-gondolkodás úttörő mérföldkövei.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Erik_Satie',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Erik_Satie',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  debussy: {
+    portrait: {
+      fileName: 'debussy.jpg',
+      altText: 'Claude Debussy portréfotója (Atelier Nadar, 1890 - 1910)',
+      caption: 'Atelier Nadar portréfotója Claude Debussyről (restaurálás: Adam Cuerden)',
+      creator: 'Atelier Nadar (restaurálás: Adam Cuerden)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Claude_Debussy_by_Atelier_Nadar.jpg',
+      objectPosition: '50% 22%',
+    },
+    birthDateAndPlace: '1862. augusztus 22., Saint-Germain-en-Laye (Franciaország)',
+    deathDateAndPlace: '1918. március 25., Párizs (Franciaország)',
+    nationalityOrOrigin: 'Francia (Párizs)',
+    majorCenters: ['Párizs', 'Róma (Villa Medici)', 'Eastbourne', 'Budapest (1910-es vendégszereplés)'],
+    biographyNarrative:
+      'Achille-Claude Debussy a 20. századi zenei modernizmus egyik legfontosabb megteremtője, a hangszín, a fénytörés és a szabad harmónia legnagyobb francia mestere volt. Tízéves korában került a párizsi Konzervatóriumba, 1884-ben elnyerte a Római Díjat, sorsfordító élménye azonban az 1889-es párizsi világkiállítás volt, ahol meghallotta a jávai gamelánzenekar lebegő pentaton és rétegzett ütőhangszeres hangzását (Mark McFarland, 2009). Szimbolista költők (Stéphane Mallarmé, Paul Verlaine) és a japán fametszetek (Hokusai) szellemében szakított a merev német funkcionális tonalitással: az akkord nála többé nem csupán feszültség és oldás eszköze, hanem önálló fény- és színfolt.\n\n1894-es Egy faun délutánja (Prélude à l\'après-midi d\'un faune) nyitó szólófuvolája sok zenetörténész szerint a modern zene tényleges kezdete. 1902-ben bemutatta suttogó, sejtelmes operáját, a Pelléas és Mélisande-ot, 1905-ben pedig egyetlen év alatt két világhírű remekművet adott közre: a véglegesített Suite bergamasque zongoraszvitet (benne a Desz-dúr Clair de lune-nel) és a három szimfonikus vázlatból álló A tengert (La mer), amelynek első kiadását Hokusai Nagy hulláma díszítette (Gregory J. Marion, 2007; Jessica E. Stankis, 2015).\n\nDebussy a magyar zenetörténetre is döntő hatást gyakorolt: Kodály Zoltán 1907-ben Párizsból hozta haza partitúráit Bartók Bélának, aki számára Debussy pentaton és modális szabadsága megnyitotta az utat a magyar parasztzene modern feldolgozásához, 1910 decemberében pedig maga Debussy is fellépett Budapesten. Az I. világháború utolsó évében, 1918. március 25-én hunyt el Párizsban, miközben a várost német tüzérség lőtte.',
+    biographyTimeline: [
+      {
+        period: '1862 - 1889',
+        place: 'Saint-Germain-en-Laye, Párizs, Róma',
+        title: 'Konzervatórium, Római Díj és az 1889-es jávai gamelán-élmény',
+        detail:
+          'A Római Díj után az 1889-es párizsi világkiállításon felfedezte a jávai gamelán pentaton és rétegzett hangzásvilágát, amely alapjaiban formálta át stílusát.',
+      },
+      {
+        period: '1890 - 1902',
+        place: 'Párizs',
+        title: 'Egy faun délutánja és a Pelléas és Mélisande opera',
+        detail:
+          'Mallarmé és Maeterlinck szimbolista költészete nyomán megalkotta a modern szimfonikus és operai hangszínköltészet első főműveit.',
+      },
+      {
+        period: '1903 - 1905',
+        place: 'Bourgogne, Párizs és Eastbourne',
+        title: 'A tenger (La mer) és a Suite bergamasque (Clair de lune) 1905-ös kiadása',
+        detail:
+          '1905-ben egyidejűleg adta közre a véglegesített Suite bergamasque-ot (benne a Clair de lune-nel) és háromtételes zenekari csúcsművét, A tengert (La mer).',
+        highlightsSalonWorkId: 'debussy-la-mer',
+      },
+      {
+        period: '1906 - 1918',
+        place: 'Párizs és Budapest (1910)',
+        title: 'Prelűdök, 1910-es budapesti koncert és a kései szonáták',
+        detail:
+          'Megírta a 24 zongoraprelűdöt és a Gyermekkuckót, 1910 decemberében Budapesten vendégszerepelt (döntő hatással Bartókra és Kodályra), majd 1918-ban Párizsban hunyt el.',
+        highlightsSalonWorkId: 'debussy-suite-bergamasque',
+      },
+    ],
+    historicalInfluences: [
+      'A 18. századi francia clavecin-mesterek (Couperin, Rameau) és Chopin zongorai színvilága',
+      'Az 1889-es párizsi világkiállítás jávai gamelánzenekara és a japán fametszetek (Hokusai)',
+      'Paul Verlaine, Stéphane Mallarmé szimbolista költészete, Muszorgszkij és Erik Satie harmóniai szabadsága',
+    ],
+    historicalLegacy:
+      'A 20. századi zene hangszín- és harmóniai felszabadítója: egészhangú, pentaton és modális kollekciói közvetlenül formálták Ravelt, Bartókot, Kodályt, Messiaent, a modern dzsesszt (Bill Evans) és a mai filmzenét (Joe Hisaishi).',
+    keyWorks: [
+      {
+        title: 'Suite bergamasque (benne: III. Clair de lune)',
+        catalogOrYear: 'L. 75, CD 82 (1890 - 1905)',
+        significance:
+          'A francia barokk táncszvit és a holdfényes zongorai hangszínköltészet legkedveltebb szintézise.',
+      },
+      {
+        title: 'A tenger (La mer) - három szimfonikus vázlat',
+        catalogOrYear: 'L. 109, CD 111 (1903 - 1905)',
+        significance:
+          'A 20. századi szimfonikus hangszerelés, a szín-ellenpont és a ciklikus természetfestészet mérföldköve.',
+      },
+      {
+        title: 'Egy faun délutánja és 24 prelűd zongorára',
+        catalogOrYear: 'L. 86 (1894); L. 117 & L. 123 (1910 - 1913)',
+        significance:
+          'A modern zenei időkezelés és a zongorai hangszín-miniatűrök kimeríthetetlen kincsestára.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Claude_Debussy',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Claude_Debussy',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -7214,5 +7538,161 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
     ],
     wikipediaUrl:
       'https://en.wikipedia.org/wiki/Orchestre_Philharmonique_de_Radio_France',
+  },
+
+  'matthias-goerne': {
+    portrait: undefined,
+    birthYear: 1967,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Weimar)',
+    careerHighlights: [
+      '1967-ben Weimarban született német bariton, Hans-Joachim Beyer, Elisabeth Schwarzkopf és Dietrich Fischer-Dieskau növendéke, korunk egyik legelismertebb Lieder-énekese.',
+      'A harmonia mundi kiadónál tizenkét lemezes, nemzetközileg ünnepelt Schubert-dalösszkiadást (The Goerne / Schubert Edition) rögzített vezető zongoraművészekkel.',
+      'A Bécsi Állami Operaház, a Metropolitan Opera, a Salzburgi Ünnepi Játékok és a londoni Wigmore Hall állandó vendégművésze.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Matthias_Goerne',
+  },
+
+  'andreas-haefliger': {
+    portrait: undefined,
+    birthYear: 1962,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Svájc / Németország (Berlin)',
+    careerHighlights: [
+      '1962-ben Berlinben született, a New York-i Juilliard Schoolban végzett svájci zongoraművész (Ernst Haefliger világhírű tenor fia).',
+      'Szólistaként a New York Philharmonic, a Chicago Symphony és a London Symphony Orchestra partnere, kamarazenészként pedig Matthias Goerne gyakori Schubert-dalpartnere.',
+      'A harmonia mundi Schubert-kiadásában kristálytiszta, szikár ritmikájú zongorakísérettel kelti életre A rémkirály vágtáját.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Andreas_Haefliger',
+  },
+
+  'konstantin-krimmel': {
+    portrait: undefined,
+    birthYear: 1993,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország / Románia (Ulm)',
+    careerHighlights: [
+      '1993-ban Ulmban született német-román bariton, a Deutscher Musikwettbewerb és a Nemzetközi Helmut Deutsch Dalverseny győztese.',
+      'A müncheni Bajor Állami Operaház (Bayerische Staatsoper) tagja, valamint a Salzburgi Ünnepi Játékok és a londoni Wigmore Hall keresett dalénekese.',
+      'Az Alpha Classics kiadónál Ammiel Bushakevitzcel közösen rögzítette a Schubert- és Loewe-balladákat bemutató Mythos című albumot (benne A rémkirállyal).',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Konstantin_Krimmel',
+  },
+
+  'ammiel-bushakevitz': {
+    portrait: undefined,
+    birthYear: 1986,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Izrael / Dél-afrikai Köztársaság (Jeruzsálem)',
+    careerHighlights: [
+      '1986-ban Jeruzsálemben született, Dél-Afrikában felnőtt, Lipcsében és a párizsi Konzervatóriumban képzett zongoraművész, korunk egyik vezető dalzongoristája.',
+      'Dietrich Fischer-Dieskau utolsó magántanítványainak és asszisztenseinek egyike, Alfred Brendel és Graham Johnson mentoráltja.',
+      'Konstantin Krimmel, Christian Gerhaher és Thomas Hampson rendszeres kamarapartnere a Carnegie Halltól a londoni Wigmore Hallig.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Ammiel_Bushakevitz',
+  },
+
+  'thomas-quasthoff': {
+    portrait: undefined,
+    birthYear: 1959,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Hildesheim)',
+    careerHighlights: [
+      '1959-ben Hildesheimben született háromszoros Grammy-díjas német basszbariton, a 20 - 21. század egyik legmélyebb kifejezőerejű Lieder- és oratóriuménekese.',
+      'Az 1988-as müncheni ARD-verseny megnyerése után a Berlini Filharmonikusok, a Bécsi Filharmonikusok és a Salzburgi Ünnepi Játékok ünnepelt szólistája lett.',
+      'Daniel Barenboimmal közös 2005-ös élő Winterreise-koncertje bársonyos hangszínével és megrendítő csendjeivel a ciklus korszakos 21. századi dokumentuma.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomas_Quasthoff',
+  },
+
+  'dietrich-fischer-dieskau': {
+    portrait: undefined,
+    birthYear: 1925,
+    deathYear: 2012,
+    nationalityOrOrigin: 'Németország (Berlin)',
+    careerHighlights: [
+      '1925 és 2012 között élt legendás német bariton, a 20. századi német Lieder-előadóművészet legnagyobb hatású alakja és a legtöbbet rögzített klasszikus énekesek egyike.',
+      'Gerald Moore kíséretével 1955-ben készítette el az EMI/HMV számára első nagy stúdió-Winterreise-lemezét, amely évtizedekre meghatározta a dalciklus előadási etalonját.',
+      'Schubert csaknem teljes daltermését lemezre énekelte, tanárként pedig egész énekes- és zongoristanemzedékeket (köztük Matthias Goernét) formált.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dietrich_Fischer-Dieskau',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Dietrich_Fischer-Dieskau',
+  },
+
+  'gerald-moore': {
+    portrait: undefined,
+    birthYear: 1899,
+    deathYear: 1987,
+    nationalityOrOrigin: 'Egyesült Királyság (Watford, Anglia)',
+    careerHighlights: [
+      '1899 és 1987 között élt angol zongoraművész, aki egyedülálló művészettel emelte a dalkísérő szerepét alárendelt kísérőből egyenrangú kamarazenei partnerré.',
+      'Legendás partnere volt Dietrich Fischer-Dieskaunak, Elisabeth Schwarzkopfnak, Victoria de los Ángelesnek és Kathleen Ferrier-nek.',
+      '„Am I Too Loud?” (Túl hangos vagyok?) című önéletrajzával és 1955-ös Winterreise-felvételével a dalzongorázás klasszikus mércéjét teremtette meg.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Gerald_Moore',
+  },
+
+  'grzegorz-niemczuk': {
+    portrait: undefined,
+    birthYear: 1985,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Lengyelország (Tychy)',
+    careerHighlights: [
+      '1985-ben Tychyben született lengyel zongoraművész és Chopin-specialista, a katowicei Karol Szymanowski Zeneakadémia kitüntetéses diplomása.',
+      'A 40. varsói Országos Fryderyk Chopin Zongoraverseny (2010) és a New York-i International Carnegie Hall Concerto Debut Competition (2013) győztese.',
+      'Több száz szólóestet adott világszerte (Carnegie Hall, Varsói Filharmónia), és népszerű oktató-koncertsorozatban mutatja be Chopin teljes zongora-életművét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Nocturnes,_Op._9_(Chopin)',
+  },
+
+  'gurevich-higuchi-prati': {
+    portrait: undefined,
+    birthYear: undefined,
+    foundingYear: 2016,
+    nationalityOrOrigin: 'Nemzetközi szólózongora-válogatás (három zongoraművész)',
+    careerHighlights: [
+      'Három koncertzongorista - Olga Gurevich (op. 9 Nr. 1), Aya Higuchi (op. 9 Nr. 2) és Patrizia Prati (op. 9 Nr. 3) - teljes op. 9 noktürn-összeállítása.',
+      'A három eltérő billentés és rubato-felfogás egyetlen pontosan fejezetelt sorozatban engedi összehasonlítani a három éjszakai karakterdarabot.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Nocturnes,_Op._9_(Chopin)',
+  },
+
+  'thurzo-zoltan': {
+    portrait: undefined,
+    birthYear: 1983,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Magyarország / Románia (Nagyvárad)',
+    careerHighlights: [
+      '1983-ban Nagyváradon született magyar zongoraművész, a nagyváradi zenei örökség (köztük Thurzó Sándor brácsaművész családja) folytatója.',
+      'Többszörös Guinness-rekorder előadóművész, aki nemzetközi szólóestjein és kottával szinkronizált digitális felvételein népszerűsíti a klasszikus zongorarepertoárt.',
+      'Erik Satie teljes Három Gymnopédie-ciklusát letisztult billentéssel és valós időben követhető kottaképpel adja elő.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Gymnop%C3%A9dies',
+  },
+
+  'reinbert-de-leeuw': {
+    portrait: undefined,
+    birthYear: 1938,
+    deathYear: 2020,
+    nationalityOrOrigin: 'Hollandia (Amszterdam)',
+    careerHighlights: [
+      '1938 és 2020 között élt holland zongoraművész, karmester és zeneszerző, a legendás Schönberg Ensemble alapítója és a 20. századi modern zene fáradhatatlan apostola.',
+      'Az 1970-es és 1980-as években készült, radikálisan lassú, meditatív Erik Satie-felvételei (köztük az 1982-es élő Gymnopédies) világszerte újrafelfedezték Satie korai zongoraműveit.',
+      'A holland koncertélet egyik legtekintélyesebb alakjaként Liszt, Satie, Messiaen, Gubajdulina és Kurtág műveinek avatott tolmácsolója volt.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Reinbert_de_Leeuw',
+  },
+
+  'bruno-canino': {
+    portrait: undefined,
+    birthYear: 1935,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Olaszország (Nápoly)',
+    careerHighlights: [
+      '1935-ben Nápolyban született olasz zongoraművész, csembalista és zeneszerző, a milánói Konzervatórium egykori professzora és a Velencei Biennálé volt zenei igazgatója.',
+      'Több évtizedes nemzetközi kamarazenei pályáján Itzhak Perlman, Salvatore Accardo, Viktoria Mullova és Cathy Berberian állandó partnere volt.',
+      'A teljes Debussy-zongorarepertoár és a 20. századi olasz modernizmus (Berio, Donatoni) kristálytiszta artikulációjú, nemzetközileg elismert tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Bruno_Canino',
   },
 };

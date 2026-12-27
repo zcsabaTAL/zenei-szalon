@@ -440,6 +440,117 @@ export const RELATED_VIDEOS: readonly RelatedVideoItem[] = [
     relatedWorkIds: ['williams-star-wars-suite', 'holst-planets'],
     relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
   },
+  // Wave 44: 6 host-verified modern ambient, birdsong, and soundscape ecology videos for Hatáslánc #17
+  {
+    id: 'vid-eno-ambient-interview',
+    youtubeVideoId: 'ykJg-vE3k-E',
+    title: 'Brian Eno: Music for Airports interjú',
+    channel: 'nathanidiothend',
+    durationLabel: '03:09',
+    categoryBadge: 'Archív interjú (EN)',
+    description:
+      'Brian Eno saját szavaival meséli el az 1978-as Ambient 1: Music for Airports születését és híres esztétikai elvét: hogyan válhat a zene Erik Satie bútorzenéjének 20. századi folytatásaként egyszerre figyelmesen hallgatható és nyugodt környezeti térré (Marta García Quiñones, 2022).',
+    laymanHint:
+      'Három percben maga az „ambient” szó megalkotója, Brian Eno magyarázza el, miért írt repülőtéri várótermekbe megnyugtató, lebegő zenét Satie nyomdokain!',
+    relatedComposerIds: ['satie', 'debussy'],
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: [
+      'node-ambient-soundscape-active-listening',
+      'node-impressionist-timbre-whole-tone',
+    ],
+  },
+  {
+    id: 'vid-richter-tiny-desk',
+    youtubeVideoId: 'oNLDJp83YAQ',
+    title: 'Max Richter: NPR Music Tiny Desk Concert',
+    channel: 'NPR Music',
+    durationLabel: '17:29',
+    categoryBadge: 'Élő kamarafelvétel',
+    description:
+      'Max Richter meghitt, élő NPR Tiny Desk kamarazenekari előadása zongorával és vonósokkal: tiszta képet ad a posztminimalista alvás- és csendesztétika (Sleep), valamint Satie és a klasszikus kamarazene 21. századi találkozásáról.',
+    laymanHint:
+      'Ülj le egy bögre teával ehhez a tizenhét perces, egészen közeli élő koncerthez: hallani és látni fogod, hogyan teremtenek a vonósok és a zongora csendes, meditatív 21. századi nyugalmat!',
+    relatedComposerIds: ['max-richter', 'satie'],
+    relatedWorkIds: ['richter-recomposed', 'satie-gymnopedies'],
+    relatedConceptIds: ['node-ambient-soundscape-active-listening'],
+  },
+  {
+    id: 'vid-hisaishi-mononoke-vienna',
+    youtubeVideoId: 'KEZmnPQions',
+    title:
+      'Joe Hisaishi & Wiener Symphoniker: Ashitaka and San (A vadon hercegnője, élő, Bécs / DG)',
+    channel: 'Deutsche Grammophon - DG',
+    durationLabel: '05:18',
+    categoryBadge: 'Élő szimfonikus koncert',
+    description:
+      'Joe Hisaishi és a Bécsi Szimfonikusok (Wiener Symphoniker) Deutsche Grammophon élő koncertfelvétele Mijazaki Hajao A vadon hercegnője című filmjéből: a francia impresszionizmus (Debussy, Satie) modális színei és a kelet-ázsiai pentaton természetlíra modern szimfonikus találkozása.',
+    laymanHint:
+      'Öt perc lélegzetelállító természetköltészet Bécsből! Hallgasd, hogyan fonja össze Joe Hisaishi a japán pentaton dallamvilágot Debussy és Satie áttetsző, békés zongora- és vonósszíneivel!',
+    relatedComposerIds: ['debussy', 'satie'],
+    relatedWorkIds: ['debussy-la-mer', 'satie-gymnopedies'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-ambient-soundscape-active-listening',
+    ],
+  },
+  {
+    id: 'vid-c418-minecraft-sweden-live',
+    youtubeVideoId: 'ybHv6PEvVl0',
+    title:
+      'C418: Minecraft - Sweden (élő szimfonikus zenekar, Game Music Collective)',
+    channel: 'Game Music Collective',
+    durationLabel: '03:29',
+    categoryBadge: 'Élő játékzenei koncert',
+    description:
+      'A Game Music Collective élő szimfonikus előadása Daniel Rosenfeld (C418) világhírű Minecraft - Sweden című darabjából: Erik Satie Három Gymnopédie-jének lassú, lebegő szeptimakkordos nyugalma és Brian Eno ambient tere a 21. századi fiatal nemzedék legismertebb zongora-ambientjében születik újjá.',
+    laymanHint:
+      'Ha a családban bárki játszott a Minecrafttal, ez a három és fél perces élő zenekari változat óriási aha-élmény lesz: hallgasd meg közvetlenül Erik Satie Gymnopédie-je után, és rögtön érzed a 135 éves rokonságot!',
+    relatedComposerIds: ['satie', 'debussy'],
+    relatedWorkIds: ['satie-gymnopedies', 'debussy-suite-bergamasque'],
+    relatedConceptIds: [
+      'node-ambient-soundscape-active-listening',
+      'node-impressionist-timbre-whole-tone',
+    ],
+  },
+  {
+    id: 'vid-schafer-listen-soundscape',
+    youtubeVideoId: 'rOlxuXHWfHw',
+    title:
+      'R. Murray Schafer: Listen (NFB dokumentumfilm a hangtáj-ökológiáról)',
+    channel: 'NFB',
+    durationLabel: '06:23',
+    categoryBadge: 'Dokumentumfilm (EN)',
+    description:
+      'A kanadai National Film Board (NFB) rövid dokumentumfilmje R. Murray Schafer zeneszerzőről, a hangtáj-ökológia (soundscape ecology) és az „akusztikai környezetvédelem” megalkotójáról, aki a városi zajszennyezés közepette az aktív, nyitott fülű hallgatásra tanít (Hollis Taylor, Andrew Wright Hurley, 2015).',
+    laymanHint:
+      'Hatperces fülnyitó kisfilm arról, hogyan halljuk meg újra a világot magunk körül: R. Murray Schafer szerint a csend és a természet hangjai ugyanolyan megőrzendő kincsek, mint a tiszta levegő!',
+    relatedComposerIds: ['bartok', 'vaughan-williams'],
+    relatedWorkIds: ['bartok-sz106', 'vaughan-williams-lark'],
+    relatedConceptIds: [
+      'node-ambient-soundscape-active-listening',
+      'node-basel-1936-night-music',
+    ],
+  },
+  {
+    id: 'vid-messiaen-catalogue-oiseaux',
+    youtubeVideoId: 'n7yRQbTZ7MM',
+    title:
+      'Olivier Messiaen: Catalogue d\'oiseaux (Anatol Ugorski élő, 1994)',
+    channel: 'ADGO',
+    durationLabel: '2:29:13',
+    categoryBadge: 'Élő koncert (1994)',
+    description:
+      'Anatol Ugorski 1994-es teljes élő koncertfelvétele Olivier Messiaen tizenhárom tételes Catalogue d\'oiseaux (Madárkatalógus, 1956 - 1958) című monumentális zongoraciklusából: Messiaen valódi francia tájak madárdalait és napszak-hangszíneit jegyezte le kottapapírra, Debussy hangszín-harmóniáját és Bartók Éjszaka zenéjét a természet filozófiájává tágítva (Jonas Lundblad, 2022).',
+    laymanHint:
+      'Akár egyetlen tételbe belehallgatva (a 13 fejezet mindegyike egy-egy valódi madárfaj portréja!) azonnal hallani fogod, hogyan fordította le Messiaen az erdők és sziklák madárdalát lenyűgözően színes zongorahangokra!',
+    relatedComposerIds: ['debussy', 'bartok', 'vaughan-williams'],
+    relatedWorkIds: ['debussy-la-mer', 'bartok-sz106', 'vaughan-williams-lark'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-ambient-soundscape-active-listening',
+      'node-basel-1936-night-music',
+    ],
+  },
 ];
 
 export function getRelatedVideosForWork(

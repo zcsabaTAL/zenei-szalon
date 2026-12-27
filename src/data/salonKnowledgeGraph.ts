@@ -2800,7 +2800,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Lektorált, nyílt hozzáférésű filozófiai enciklopédia-szócikk a 19. századi romantikus esztétikáról, a művészi képzelet szabadságáról és a hangszeres zene költői küldetéséről (Berlioz és Smetana eszmei háttere).',
     laymanSummary:
       'Szabadon elérhető filozófiai áttekintés arról, hogyan gondolkodtak a 19. századi romantikus művészek a képzeletről, a természetről és arról, miért válhatott a zene a költészet legmagasabb formájává.',
-    relatedWorkIds: ['berlioz-symphonie-fantastique', 'smetana-moldau'],
+    relatedWorkIds: [
+      'berlioz-symphonie-fantastique',
+      'smetana-moldau',
+      'schubert-erlkonig',
+    ],
     relatedConceptIds: [
       'node-program-vs-absolute-music',
       'node-war-of-romantics',
@@ -2978,6 +2982,317 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Ingyen letölthető szakcikk arról a lenyűgöző zenei technikáról, ahogyan a mai videójátékok szimfonikus zenéje valós időben, észrevétlenül alkalmazkodik a játékos minden döntéséhez.',
     relatedWorkIds: ['williams-star-wars-suite'],
     relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
+  // Wave 44: 16 live-verified Open Access scholarly & music-theory citations (Hatáslánc #17)
+  {
+    id: 'coca-2010',
+    author: 'Gabriela Coca',
+    year: 2010,
+    title:
+      'Musical Sensibility of the Balladic in the Lieds of Franz Schubert: Erlkönig, Op. 1',
+    publisher:
+      'Studia Universitatis Babeş-Bolyai Musica (Open Access)',
+    city: 'Cluj-Napoca',
+    formattedCitation:
+      'Gabriela Coca (2010): Musical Sensibility of the Balladic in the Lieds of Franz Schubert: Erlkönig, Op. 1. Studia Universitatis Babeş-Bolyai Musica.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneelméleti elemzés Franz Schubert A rémkirály (op. 1, D. 328) átkomponált (durchkomponiert) balladai dramaturgiájáról, a négy szereplő hangszín- és hangnem-karakterizálásáról, valamint a zongorai ostinato-vágta drámai szerepéről.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, hogyan teremtett a tizennyolc éves Schubert egyetlen énekesből és zongorából négy különböző szereplős, hátborzongató éjszakai zenedrámát Goethe balladájából.',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: [
+      'node-romantic-lied-durchkomponiert',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'loges-2021',
+    author: 'Natasha Loges',
+    year: 2021,
+    title:
+      'Epistemologische Zyklen durchbrechen. Geschichte, Theorie und Aufführung in Schuberts Winterreise',
+    publisher:
+      'Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH, Open Access)',
+    city: 'Berlin',
+    formattedCitation:
+      'Natasha Loges (2021): Epistemologische Zyklen durchbrechen. Geschichte, Theorie und Aufführung in Schuberts Winterreise. Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zenetudományi tanulmány Franz Schubert Téli utazás (D. 911) című dalciklusának előadástörténetéről, elméleti értelmezéseiről és a 19. századi dalciklus-esztétika modern újragondolásáról.',
+    laymanSummary:
+      'Ingyen elérhető tanulmány, amely összeköti Schubert Téli utazásának zenei szerkezetét, romantikus iróniáját és azt, hogyan keltik életre az énekesek ezt a 24 dalos belső téli utazást.',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'rusch-2014',
+    author: 'René Rusch',
+    year: 2014,
+    title:
+      'Review of Lauri Suurpää, Death in Winterreise: Musico-Poetic Associations in Schubert\'s Song Cycle',
+    publisher:
+      'Music Theory Online (MTO), 20(3) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'René Rusch (2014): Review of Lauri Suurpää, Death in Winterreise: Musico-Poetic Associations in Schubert\'s Song Cycle. Music Theory Online, 20(3).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti esszé a szöveg és zene mélyrétegi kapcsolatáról Schubert Téli utazásában: hogyan tükrözik a dúr-moll fénytörések, a kromatikus vándorlépések és a záró kvintburdon az elszigeteltség és elmúlás dramaturgiáját.',
+    laymanSummary:
+      'Könnyen elérhető elemzés arról, hogyan válik Schubert Téli utazásában a jég, a szél és a dúr-moll hangnemváltás a magányos vándor belső lelkiállapotának tükörképévé.',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: [
+      'node-romantic-lied-durchkomponiert',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'rothstein-2005',
+    author: 'William Rothstein',
+    year: 2005,
+    title: 'Like Falling off a Log: Rubato in Chopin\'s Nocturnes?',
+    publisher:
+      'Music Theory Online (MTO), 11(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'William Rothstein (2005): Like Falling off a Log: Rubato in Chopin\'s Nocturnes? Music Theory Online, 11(1).',
+    relevanceSummary:
+      'Klasszikus, lektorált, nyílt hozzáférésű elemzés Frédéric Chopin noktürnjeinek tempo rubato gyakorlatáról, az olasz bel canto operaénekléshez fűződő viszonyáról, valamint a stabil bal kéz és a szabadon lélegző jobb kéz egyensúlyáról.',
+    laymanSummary:
+      'Élvezetes, szabadon olvasható szakcikk Chopin híres rubatójáról: elmagyarázza, hogyan tartja a bal kéz biztosan a tempót, miközben a jobb kéz operaénekesként lélegzik és díszít a noktürnökben.',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto', 'node-rubato-agogics'],
+  },
+  {
+    id: 'lehner-2010',
+    author: 'Michael Lehner',
+    year: 2010,
+    title:
+      '»So fängt nur Chopin an, ... so schließt nur er«. Initial- und Finalgesten in Chopins Klaviermusik',
+    publisher:
+      'Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH, Open Access)',
+    city: 'Berlin',
+    formattedCitation:
+      'Michael Lehner (2010): »So fängt nur Chopin an, ... so schließt nur er«. Initial- und Finalgesten in Chopins Klaviermusik. Zeitschrift der Gesellschaft für Musiktheorie (ZGMTH).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti tanulmány Chopin zongoraműveinek jellegzetes nyitó- és zárógesztusairól (Initial- und Finalgesten), köztük az op. 9 noktürnök Picardiai terces elhalásáról és senza tempo kadencia-zárásairól.',
+    laymanSummary:
+      'Ingyen olvasható elemzés arról, miért ismerhető fel Chopin zongorazenéje már az első két ütemből és a különleges, elhaló vagy csillogó befejezéseiből.',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto'],
+  },
+  {
+    id: 'unlu-dinc-2024',
+    author: 'Levent Ünlü, Ayşegül Dinç',
+    year: 2024,
+    title:
+      'An Analysis of F. Chopin\'s Music Language in Terms of Melody, Harmony and Rhythm',
+    publisher:
+      'Studia Universitatis Babeş-Bolyai Musica (Open Access)',
+    city: 'Cluj-Napoca',
+    formattedCitation:
+      'Levent Ünlü, Ayşegül Dinç (2024): An Analysis of F. Chopin\'s Music Language in Terms of Melody, Harmony and Rhythm. Studia Universitatis Babeş-Bolyai Musica.',
+    relevanceSummary:
+      'Friss, nyílt hozzáférésű zeneelméleti áttekintés Chopin dallamalkotásáról, kromatikus harmóniáiról, poliritmikus díszítéseiről és zongorai frazírozásáról, különös tekintettel a noktürn-műfaj sajátosságaira.',
+    laymanSummary:
+      'Áttekinthető, friss szakcikk arról, miből áll össze Chopin összetéveszthetetlen zongoranyelve a gyöngyöző díszítőfutamoktól a lágy kromatikus akkordokig.',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto'],
+  },
+  {
+    id: 'vejvodova-2019',
+    author: 'Veronika Vejvodová',
+    year: 2019,
+    title:
+      'Antonín Dvořák in the Notes of the Traveller Josef Kořenský and Czech Society in America in 1893',
+    publisher:
+      'Musicalia (National Museum, Prague, Open Access)',
+    city: 'Prága',
+    formattedCitation:
+      'Veronika Vejvodová (2019): Antonín Dvořák in the Notes of the Traveller Josef Kořenský and Czech Society in America in 1893. Musicalia, National Museum Prague.',
+    relevanceSummary:
+      'A prágai Nemzeti Múzeum nyílt hozzáférésű forrástanulmánya Antonín Dvořák 1893-as amerikai tartózkodásáról, a New York-i és spillville-i cseh közösség tapasztalatairól, valamint a IX. („Az Újvilágból”) szimfónia születési közegéről.',
+    laymanSummary:
+      'Hiteles történelmi betekintés Dvořák 1893-as amerikai mindennapjaiba: hogyan találkozott az új kontinens élménye a cseh hazavágyódással az Újvilág-szimfónia keletkezésekor.',
+    relatedWorkIds: ['dvorak-sym9'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-thematic-transformation',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'schick-1994',
+    author: 'Hartmut Schick',
+    year: 1994,
+    title:
+      'What\'s American About Dvořák\'s \'American\' Quartet and Quintet?',
+    publisher:
+      'LMU Open Access (Ludwig-Maximilians-Universität München)',
+    city: 'München',
+    formattedCitation:
+      'Hartmut Schick (1994): What\'s American About Dvořák\'s \'American\' Quartet and Quintet? LMU Open Access, München.',
+    relevanceSummary:
+      'Kritikus forrástanulmány Dvořák 1893-as amerikai korszakának stiláris gyökereiről: megvizsgálja, hol válik el és hol fonódik össze az afroamerikai spirituálék és őslakos énekek pentatóniája Dvořák saját cseh-szláv népzenei nyelvezetével.',
+    laymanSummary:
+      'Izgalmas, kétkedő szakértői írás arról a híres kérdésről, hogy Dvořák amerikai művei (köztük az Újvilág-szimfónia) valójában mennyire „amerikaiak” és mennyire cseh szívűek.',
+    relatedWorkIds: ['dvorak-sym9'],
+    relatedConceptIds: [
+      'node-ethnomusicology-folk-research',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'dayan-2009',
+    author: 'Peter Dayan',
+    year: 2009,
+    title: 'Truth in Art, and Erik Satie\'s Judgement',
+    publisher:
+      'Nineteenth-Century Music Review (Edinburgh Research Explorer OA)',
+    city: 'Edinburgh',
+    formattedCitation:
+      'Peter Dayan (2009): Truth in Art, and Erik Satie\'s Judgement. Nineteenth-Century Music Review (Edinburgh Research Explorer OA).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi és esztétikai tanulmány Erik Satie antiromantikus fordulatáról, a Három Gymnopédie mozdulatlan, szoborszerű időkezeléséről, valamint a későbbi bútorzene (musique d\'ameublement) filozófiai jelentőségéről.',
+    laymanSummary:
+      'Szabadon letölthető tanulmány arról, hogyan fordított hátat a különc Erik Satie a hangos romantikus pátosznak, és miért lett egyszerű zongorazenéje a 20. századi modernizmus egyik legfontosabb kulcsa.',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-ambient-soundscape-active-listening',
+    ],
+  },
+  {
+    id: 'marion-2007',
+    author: 'Gregory J. Marion',
+    year: 2007,
+    title: 'Debussy and Recollection: trois aperçus',
+    publisher:
+      'Music Theory Online (MTO), 13(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Gregory J. Marion (2007): Debussy and Recollection: trois aperçus. Music Theory Online, 13(1).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneelméleti tanulmány Claude Debussy formai emlékezet-kezeléséről, a régi francia clavecin-örökség (Suite bergamasque) és a nagyzenekari szimfonikus építészet (La mer) rejtett motivikus hálójáról.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, hogyan sző Claude Debussy a régi francia táncokból (Clair de lune) és a tengeri hullámzásból (La mer) láthatatlanul összefüggő zenei emlék-hálót.',
+    relatedWorkIds: ['debussy-suite-bergamasque', 'debussy-la-mer'],
+    relatedConceptIds: ['node-impressionist-timbre-whole-tone'],
+  },
+  {
+    id: 'mcfarland-2009',
+    author: 'Mark McFarland',
+    year: 2009,
+    title:
+      'Review of Jeremy Day-O\'Connell, Pentatonicism from the Eighteenth Century to Debussy',
+    publisher:
+      'Music Theory Online (MTO), 15(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Mark McFarland (2009): Review of Jeremy Day-O\'Connell, Pentatonicism from the Eighteenth Century to Debussy. Music Theory Online, 15(2).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneelméleti tanulmány az ötfokú (pentaton) hangkészlet történeti útjáról és szerepéről Claude Debussy műveiben, beleértve az 1889-es párizsi világkiállítás jávai gamelán-élményének hatását.',
+    laymanSummary:
+      'Ingyen olvasható elemzés arról, hogyan szabadította ki Debussy az ötfokú (pentaton) dallamokat és az 1889-es párizsi világkiállításon hallott jávai gamelán hangzását a nyugati zenében.',
+    relatedWorkIds: ['debussy-suite-bergamasque', 'debussy-la-mer'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'stankis-2015',
+    author: 'Jessica E. Stankis',
+    year: 2015,
+    title:
+      'Maurice Ravel\'s „Color Counterpoint” through the Perspective of Japonisme',
+    publisher:
+      'Music Theory Online (MTO), 21(1) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Jessica E. Stankis (2015): Maurice Ravel\'s „Color Counterpoint” through the Perspective of Japonisme. Music Theory Online, 21(1).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű elemzés a századfordulós párizsi japonisme (Hokusai és Hiroshige fametszet-esztétikája) és az áttetsző, többrétegű zenekari „szín-ellenpont” (color counterpoint) kapcsolatáról Debussy és Ravel művészetében.',
+    laymanSummary:
+      'Különleges, ingyen olvasható tanulmány arról, hogyan inspirálták a japán fametszetek (mint Hokusai Nagy hulláma A tenger borítóján) a francia zeneszerzők áttetsző, többrétegű zenekari hangszíneit.',
+    relatedWorkIds: ['debussy-la-mer'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'taylor-hurley-2015',
+    author: 'Hollis Taylor, Andrew Wright Hurley',
+    year: 2015,
+    title: 'Music and Environment: Registering Contemporary Convergences',
+    publisher:
+      'Journal of Music Research Online (JMRO, Open Access)',
+    city: 'Sydney',
+    formattedCitation:
+      'Hollis Taylor, Andrew Wright Hurley (2015): Music and Environment: Registering Contemporary Convergences. Journal of Music Research Online (JMRO).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű tanulmány az ekomuzikológia, R. Murray Schafer hangtáj-ökológiája (soundscape ecology), Olivier Messiaen madárdal-kutatásai és a 21. századi aktív természethallgatás összefonódásáról.',
+    laymanSummary:
+      'Szabadon olvasható bevezető abba, hogyan kutatják a modern zenetudósok a természet hangjait, a madárdalt (Messiaen) és a minket körülvevő hangtáj védelmét (R. Murray Schafer).',
+    relatedWorkIds: [],
+    relatedConceptIds: ['node-ambient-soundscape-active-listening'],
+  },
+  {
+    id: 'garcia-quinones-2022',
+    author: 'Marta García Quiñones',
+    year: 2022,
+    title: 'John T. Lysaker, Brian Eno\'s Ambient 1: Music for Airports',
+    publisher:
+      'Transposition. Musique et sciences sociales (OpenEdition, Open Access)',
+    city: 'Párizs',
+    formattedCitation:
+      'Marta García Quiñones (2022): John T. Lysaker, Brian Eno\'s Ambient 1: Music for Airports. Transposition. Musique et sciences sociales (OpenEdition).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi elemzés Erik Satie bútorzenéje (musique d\'ameublement), Brian Eno 1978-as Ambient 1: Music for Airports kiáltványa és a kortárs figyelem-ökológia (figyelmes hallgatás vs. passzív háttérzene) feszültségéről.',
+    laymanSummary:
+      'Gondolatébresztő, ingyen olvasható írás arról a 21. századi kérdésről, amely Erik Satie-tól Brian Enón át a mai Spotify-lejátszási listákig ível: mikor segít az ambient igazán elmélyülni, és mikor válik puszta háttérzajjá?',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: ['node-ambient-soundscape-active-listening'],
+  },
+  {
+    id: 'lundblad-2022',
+    author: 'Jonas Lundblad',
+    year: 2022,
+    title:
+      'Deleuze reads Messiaen: Durations and birdsong becoming philosophy',
+    publisher:
+      'Svensk tidskrift för musikforskning / Swedish Journal of Music Research (Open Access)',
+    city: 'Stockholm',
+    formattedCitation:
+      'Jonas Lundblad (2022): Deleuze reads Messiaen: Durations and birdsong becoming philosophy. Swedish Journal of Music Research.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zenetudományi-filozófiai tanulmány Olivier Messiaen madárdal-kottázásairól (Catalogue d\'oiseaux), az időtartamok felszabadításáról és a természeti hangszín 20. századi filozófiájáról.',
+    laymanSummary:
+      'Izgalmas, szabadon olvasható cikk arról, hogyan jegyezte le Olivier Messiaen erdőkben-mezőkön a madarak valódi énekét, és hogyan formált belőle merészen modern, természetközeli zongorazenét.',
+    relatedWorkIds: [],
+    relatedConceptIds: [
+      'node-ambient-soundscape-active-listening',
+      'node-impressionist-timbre-whole-tone',
+    ],
+  },
+  {
+    id: 'omt-collections-2021',
+    author: 'Megan Lavengood et al. (Open Music Theory v2)',
+    year: 2021,
+    title:
+      'Collections (Pentatonic, Whole-Tone, Octatonic, Hexatonic) & Diatonic Modes',
+    publisher: 'Open Music Theory v2 (VIVA Pressbooks, Open Access)',
+    city: 'Fairfax, VA',
+    formattedCitation:
+      'Megan Lavengood et al. (2021): Collections (Pentatonic, Whole-Tone, Octatonic, Hexatonic) & Diatonic Modes. Open Music Theory v2 (VIVA Pressbooks).',
+    relevanceSummary:
+      'Nyílt forráskódú egyetemi zeneelméleti tankönyvfejezetek a nem-funkcionális hangkészletekről (pentaton, egészhangú / whole-tone, oktatonikus skálák) és a diatonikus módusokról, közvetlen Claude Debussy és Erik Satie kottapéldákkal.',
+    laymanSummary:
+      'Világos, ingyen elérhető online tankönyvfejezetek hangzó példákkal, amelyekből könnyedén megértheted, hogyan szólnak Debussy álomszerű egészhangú és ötfokú hangsorai.',
+    relatedWorkIds: ['debussy-suite-bergamasque', 'debussy-la-mer'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-modal-scales-phrygian-acoustic',
+    ],
   },
 ];
 
@@ -3449,6 +3764,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mozart-piano-concerto-20',
       'dvorak-cello-concerto',
       'rachmaninoff-piano-concerto-2',
+      'dvorak-sym9',
     ],
     relatedSectionIds: [
       'sym7-mvt1',
@@ -3475,6 +3791,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dvorak-cello-mvt1',
       'rachmaninoff-pc2-mvt1',
       'rachmaninoff-pc2-mvt3',
+      'dvorak-sym9-mvt1',
+      'dvorak-sym9-mvt4',
     ],
     citationIds: [
       'rosen-1977',
@@ -3493,6 +3811,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'stayer-1995',
       'fairclough-2018',
       'maliniak-2025',
+      'vejvodova-2019',
     ],
   },
   {
@@ -3627,6 +3946,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bartok-sz106',
       'mussorgsky-pictures',
       'vaughan-williams-lark',
+      'debussy-suite-bergamasque',
+      'debussy-la-mer',
     ],
     relatedSectionIds: [
       'brahms4-mvt2',
@@ -3635,6 +3956,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'pictures-castle',
       'pictures-catacombs',
       'vaughan-williams-lark-full',
+      'debussy-bergamasque-mvt1',
+      'debussy-bergamasque-mvt2',
+      'debussy-bergamasque-mvt3',
+      'debussy-bergamasque-mvt4',
+      'debussy-lamer-mvt1',
+      'debussy-lamer-mvt2',
+      'debussy-lamer-mvt3',
     ],
     citationIds: [
       'loges-2012',
@@ -3644,6 +3972,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'russ-1992',
       'kennedy-1964',
       'omt-modal-mixture',
+      'mcfarland-2009',
+      'omt-collections-2021',
     ],
   },
   {
@@ -3680,6 +4010,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dvorak-cello-concerto',
       'rachmaninoff-piano-concerto-2',
       'williams-star-wars-suite',
+      'schubert-erlkonig',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -3706,6 +4037,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dvorak-cello-mvt2',
       'rachmaninoff-pc2-mvt2',
       'williams-sw-imperial-march',
+      'erlkonig-full',
     ],
     citationIds: [
       'williams-2003',
@@ -3721,6 +4053,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'shea-2020',
       'hussey-2003',
       'brown-2009',
+      'coca-2010',
     ],
   },
   {
@@ -3799,6 +4132,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mozart-piano-concerto-20',
       'dvorak-cello-concerto',
       'rachmaninoff-piano-concerto-2',
+      'schubert-winterreise',
+      'chopin-nocturnes-op9',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -3817,6 +4152,13 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'dvorak-cello-mvt2',
       'dvorak-cello-mvt3',
       'rachmaninoff-pc2-mvt2',
+      'winterreise-part1',
+      'winterreise-part2',
+      'winterreise-part5',
+      'winterreise-part6',
+      'chopin-op9-no1',
+      'chopin-op9-no2',
+      'chopin-op9-no3',
     ],
     citationIds: [
       'repp-1990',
@@ -3828,6 +4170,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'platt-2012',
       'robin-2020',
       'bonomi-2013',
+      'rusch-2014',
+      'rothstein-2005',
     ],
   },
   {
@@ -3938,6 +4282,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kodaly-hary-janos',
       'brahms-hungarian-dances',
       'smetana-moldau',
+      'dvorak-sym9',
     ],
     relatedSectionIds: [
       'sz106-mvt2',
@@ -3950,6 +4295,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'hary-5-intermezzo',
       'brahms-hd-no5',
       'smetana-moldau-s4',
+      'dvorak-sym9-mvt1',
+      'dvorak-sym9-mvt2',
+      'dvorak-sym9-mvt3',
+      'dvorak-sym9-mvt4',
     ],
     citationIds: [
       'kroo-1980',
@@ -3960,6 +4309,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'peresunko-2019',
       'pavai-2022',
       'platt-2012',
+      'vejvodova-2019',
+      'schick-1994',
     ],
   },
   {
@@ -4314,6 +4665,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'smetana-moldau',
       'holst-planets',
       'williams-star-wars-suite',
+      'debussy-la-mer',
     ],
     relatedSectionIds: [
       'pictures-prom1',
@@ -4348,6 +4700,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'holst-planets-uranus',
       'holst-planets-neptune',
       'williams-sw-throne-room',
+      'debussy-lamer-mvt1',
+      'debussy-lamer-mvt2',
+      'debussy-lamer-mvt3',
     ],
     citationIds: [
       'mcadams-2022',
@@ -4360,6 +4715,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'macneil-2010',
       'pipas-2025',
       'santoso-2023',
+      'stankis-2015',
     ],
   },
   {
@@ -4968,6 +5324,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'berlioz-symphonie-fantastique',
       'smetana-moldau',
       'williams-star-wars-suite',
+      'dvorak-sym9',
     ],
     relatedSectionIds: [
       'liszt-totentanz-full',
@@ -4985,6 +5342,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'williams-sw-main-title',
       'williams-sw-leia',
       'williams-sw-yoda',
+      'dvorak-sym9-mvt1',
+      'dvorak-sym9-mvt2',
+      'dvorak-sym9-mvt3',
+      'dvorak-sym9-mvt4',
     ],
     citationIds: [
       'walker-1989',
@@ -4994,6 +5355,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bian-2017',
       'salmonson-2019',
       'santoso-2023',
+      'vejvodova-2019',
+      'schick-1994',
     ],
   },
   // Wave 42: 2 new concepts (Concerto architecture + Soloist individualism & virtuosity)
@@ -5144,6 +5507,99 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'veenstra-2017',
       'atkinson-2019',
       'medina-gray-2019',
+    ],
+  },
+  // Wave 44: 4 new concepts (Romantic Lied, Chopin Nocturne/Bel Canto, Impressionist Timbre/Whole-Tone, Ambient/Soundscape Ecology)
+  {
+    id: 'node-romantic-lied-durchkomponiert',
+    pillarId: 'form-architecture',
+    title:
+      'A romantikus műdal (Lied), az átkomponált forma és a zongora mint lélektani társ',
+    summary:
+      'Hogyan emelte Franz Schubert az egyszerű strófikus dalt átkomponált (durchkomponiert) zenedrámává és 24 dalos lélektani ciklussá, ahol a zongora a természetet és a kimondatlan belső tudattalant szólaltatja meg?',
+    deepExplanation:
+      'A 18. század végi német dal (Lied) többnyire strófikus volt: ugyanarra a dallamra énekelték a vers összes szakaszát, a zongora pedig szerény akkordikus támaszként kísért. A tizennyolc éves Franz Schubert 1815-ös A rémkirály (Erlkönig, D. 328) balladájával radikális fordulatot hajtott végre: a strófikus ismétlés helyett átkomponált (durchkomponiert) zenedrámát írt, amelyben minden költői fordulat új zenei harmóniát, regisztert és hangszínt kap, a zongora szüntelen oktávtriolái pedig egyenrangú főszereplőként teremtik meg a vágtató éjszakai vihart (Gabriela Coca, 2010). Tizenkét évvel később az 1827-es Téli utazás (Winterreise, D. 911) huszonnégy dalában Schubert még mélyebbre lépett: Wilhelm Müller verseiben a külső téli természet (szélkakas, fagyott patak, hársfa, varjú, kintornás) a magányos vándor belső fagyásának és romantikus iróniájának tükörévé válik, ahol a dúr-moll fénytörések és a záró „Der Leiermann” csupasz kvintburdonja már a modern lélektani dráma nyelvét beszéli (Natasha Loges, 2021; René Rusch, 2014).',
+    laymanExplanation:
+      'A romantikus műdal (Lied) titka, hogy egyetlen énekes és egyetlen zongora együtt teljes mozifilmet teremt a szobádban! Régebben a dalok minden versszakára ugyanazt a dallamot énekelték, de Schubert feltalálta az „átkomponált” dalt: A rémkirályban a zongora száguldó jobb keze maga a ló patadobogása és a lázas szívverés, a Téli utazásban pedig a jég, a hársfa lombja és az öreg kintornás két üres hangja a vándor legtitkosabb gondolatait mondja ki helyette!',
+    relatedWorkIds: ['schubert-erlkonig', 'schubert-winterreise'],
+    relatedSectionIds: [
+      'erlkonig-full',
+      'winterreise-part1',
+      'winterreise-part2',
+      'winterreise-part3',
+      'winterreise-part4',
+      'winterreise-part5',
+      'winterreise-part6',
+    ],
+    citationIds: ['coca-2010', 'loges-2021', 'rusch-2014'],
+  },
+  {
+    id: 'node-nocturne-rubato-belcanto',
+    pillarId: 'performance-practice',
+    title: 'A noktürn, a zongorai bel canto és a chopini tempo rubato',
+    summary:
+      'Hogyan olvasztotta egybe Frédéric Chopin John Field éjszakai zongoradarabját az olasz bel canto operaéneklés csipkés díszítéseivel és a szabadon lélegző tempo rubato művészetével?',
+    deepExplanation:
+      'A noktürn („éjszakai darab”) elnevezést és éneklő-arpeggiós zongorai alapformáját az ír John Field indította útjára, ám Frédéric Chopin az 1830 - 1832-es op. 9-es sorozattól a késői op. 48/1 drámai tragédiájáig a 19. századi költői szubjektivitás csúcsára emelte a műfajt. Chopin a zongorát éneklő emberi hangként kezelte: Vincenzo Bellini és az olasz bel canto opera hosszú lélegzetű dallamíveit, díszített visszatéréseit (fioritura) és szabad kadenciáit ültette át a Pleyel-zongora felhangdús pedálrezonanciájába (William Rothstein, 2005). Ennek legfinomabb előadói kulcsa a chopini tempo rubato („ellopott idő”): míg a bal kéz karmesteri pálcaként stabilan tartja a metrikus lüktetést, a jobb kéz dallama késleltetve, előresietve, poliritmikus (11 és 22 hangos) futamokkal lélegzik fölötte, jellegzetes chopini nyitó- és Picardiai terces vagy senza tempo zárógesztusok között (Michael Lehner, 2010; Levent Ünlü, Ayşegül Dinç, 2024).',
+    laymanExplanation:
+      'A noktürn szó szerint „éjszakai dalt” jelent: Chopin úgy játszott rajta a zongorán, mintha egy olasz operaénekesnő énekelne a holdfényben! A titka a „rubato”: a bal kéz nyugodtan, biztosan ringatja az ütemet, miközben a jobb kéz dallama szabadon lélegzik, picit megtorpan, majd csipkés díszítésekkel utoléri magát. Pont ettől olyan emberi és varázslatos az Esz-dúr noktürn!',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedSectionIds: ['chopin-op9-no1', 'chopin-op9-no2', 'chopin-op9-no3'],
+    citationIds: ['rothstein-2005', 'lehner-2010', 'unlu-dinc-2024'],
+  },
+  {
+    id: 'node-impressionist-timbre-whole-tone',
+    pillarId: 'harmony-tonality',
+    title:
+      'Impresszionista hangszín-harmónia: egészhangú skála, pentatónia, párhuzamos akkordok és a gamelán-hatás',
+    summary:
+      'Hogyan szabadította fel Erik Satie és Claude Debussy az akkordot a klasszikus feszültség-feloldás kényszere alól, hogy az önálló fény-, víz- és hangszínfoltként lebegjen?',
+    deepExplanation:
+      'A 18 - 19. századi klasszikus-romantikus zenét a funkcionális harmónia irányított nyila hajtotta (tonika -> szubdomináns -> domináns szeptim -> tonika). A századforduló Párizsában Erik Satie (Három Gymnopédie, 1888) megoldatlan nagy szeptimakkordjainak ingázásával (Peter Dayan, 2009), majd Claude Debussy (Suite bergamasque / Clair de lune, 1890 - 1905; A tenger / La mer, 1905) radikálisan új hangtérbe lépett (Gregory J. Marion, 2007). Debussy az 1889-es párizsi világkiállításon hallott jávai gamelánzenekar rétegzett rézhangzásából és a kelet-ázsiai művészetből (japonisme, Hokusai Nagy hulláma; Jessica E. Stankis, 2015) merítve ötfokú (pentaton), szimmetrikus egészhangú (whole-tone) és oktatonikus skálakollekciókat (Mark McFarland, 2009; Open Music Theory: Megan Lavengood et al., 2021), valamint vezetőhang nélküli párhuzamos akkordcsúsztatásokat (planing) alkalmazott. A hangszín többé nem puszta díszruha a dallam fölött, hanem maga a zenei szerkezet, amely egyenes utat nyitott Olivier Messiaen madárdal-harmóniái és a 20. századi spektrális gondolkodás felé (Jonas Lundblad, 2022).',
+    laymanExplanation:
+      'A klasszikus zenében az akkordok általában sietnek valahová, mint egy célba tartó nyíl. Satie és Debussy viszont leállította a sietséget! Satie megoldatlan, lágyan hintázó akkordjai, Debussy álomszerű egészhangú és ötfokú skálái (amelyekre az 1889-es párizsi világkiállítás indonéz gamelánzenekara is hatalmas hatással volt) úgy működnek, mint a fénycsillanások a víztükrön: nem rohannak sehová, egyszerűen elvarázsolnak a színükkel!',
+    relatedWorkIds: [
+      'satie-gymnopedies',
+      'debussy-suite-bergamasque',
+      'debussy-la-mer',
+    ],
+    relatedSectionIds: [
+      'satie-gymnopedies-cycle',
+      'debussy-bergamasque-mvt1',
+      'debussy-bergamasque-mvt2',
+      'debussy-bergamasque-mvt3',
+      'debussy-bergamasque-mvt4',
+      'debussy-lamer-mvt1',
+      'debussy-lamer-mvt2',
+      'debussy-lamer-mvt3',
+    ],
+    citationIds: [
+      'dayan-2009',
+      'marion-2007',
+      'mcfarland-2009',
+      'stankis-2015',
+      'lundblad-2022',
+      'omt-collections-2021',
+    ],
+  },
+  {
+    id: 'node-ambient-soundscape-active-listening',
+    pillarId: 'historical-context',
+    title:
+      'Bútorzene, ambient, hangtáj-ökológia és az aktív figyelem 21. századi kérdése',
+    summary:
+      'Erik Satie 1920-as bútorzenéjétől John Cage csendjén, Brian Eno ambient-kiáltványán, R. Murray Schafer hangtáj-ökológiáján és Max Richter Sleep című művén át a Studio Ghibli és a Minecraft csendes hangtereiig.',
+    deepExplanation:
+      'Amikor Erik Satie 1920-ban meghirdette a „bútorzene” (musique d\'ameublement) gondolatát, olyan zenét képzelt el, amely a tér részévé válik, akárcsak a fény vagy egy szék (Peter Dayan, 2009). John Cage 1952-es 4′33″ című csend-kísérlete után Brian Eno 1978-as Ambient 1: Music for Airports albumán megfogalmazta a modern ambient híres kettős paradoxonát: az ambient zenének „ugyanolyan ignorálhatónak kell lennie, mint amennyire érdekesnek” (Marta García Quiñones, 2022). Ezzel párhuzamosan Olivier Messiaen a természet valós madárdalait emelte hangversenytermi filozófiává (Catalogue d\'oiseaux; Jonas Lundblad, 2022), a kanadai zeneszerző R. Murray Schafer pedig megalapította a hangtáj-ökológiát (soundscape ecology), amely a városi zajszennyezés korában az aktív, érzékeny hallgatás visszaszerzéséért küzd (Hollis Taylor, Andrew Wright Hurley, 2015). A 21. században ez az örökség kettős arccal él tovább: egyfelől Max Richter nyolcórás Sleep-projektjében, Joe Hisaishi természetközeli Studio Ghibli-partitúráiban és C418 Minecraft-zongorájában új csendtereket nyit, másfelől éles esztétikai kérdést szegez nekünk a figyelemgazdaságban: elmélyült figyelmet ajándékoz-e a zene, vagy algoritmikus háttértapétává laposodik?',
+    laymanExplanation:
+      'Hallgattál már nyugtató alvós vagy tanulós lejátszási listát? Ennek az egész világnak az eredete meglepő helyre vezet vissza: Erik Satie 1920-ban „bútorzenét” talált ki Párizsban, Brian Eno 1978-ban elnevezte „ambientnek”, R. Murray Schafer pedig arra figyelmeztetett, hogy a hangos városok zajában meg kell tanulnunk újra valóban figyelni a csendre és a természet hangjaira! Ma Max Richter Sleep-zenéje, Joe Hisaishi (Studio Ghibli) és C418 Minecraft-zongorája is ebből a gyökérből táplálkozik.',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedSectionIds: ['satie-gymnopedies-cycle'],
+    citationIds: [
+      'dayan-2009',
+      'garcia-quinones-2022',
+      'taylor-hurley-2015',
+      'lundblad-2022',
     ],
   },
 ];
@@ -6042,6 +6498,107 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Két korszak szimfonikus űrzenéje: Williams vezérmotívumaitól Zimmer orgonájáig',
     explanation:
       'Míg John Williams Star Wars-szvitje a romantikus vezérmotívumos nagyzenekari mesemondás csúcsa, Hans Zimmer Interstellar-szvitje minimalista orgona-ostinatóval és zárlatkerülő modális körökkel nyit új utat a 21. századi filmzenében.',
+  },
+  // Wave 44: 10 new edges for Hatáslánc #17 (Éjszaka, természet és hangszín-költészet)
+  {
+    id: 'edge-handel-mozart-night-serenade',
+    sourceWorkId: 'handel-water-music',
+    targetWorkId: 'mozart-eine-kleine',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-sonata-form-architecture',
+    label: 'Barokk temzei éjszakától a bécsi kerti szerenádig (1717 -> 1787)',
+    explanation:
+      'Händel 1717-es szabadtéri, Temzén felcsendülő Vízizenéje és Mozart 1787-es Kis éji zenéje egyaránt a felvilágosodás társasági, fényben fürdő, megnyugtató esti zenéjét képviseli, mielőtt a romantika betörte volna az éjszakába a félelmet.',
+  },
+  {
+    id: 'edge-mozart-schubert-erlkonig-night',
+    sourceWorkId: 'mozart-eine-kleine',
+    targetWorkId: 'schubert-erlkonig',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-romantic-lied-durchkomponiert',
+    label: 'A felvilágosodás éjszakai rendjétől a démoni romantikus félelemig (1787 -> 1815)',
+    explanation:
+      'Mindössze huszonnyolc év választja el Mozart derűs bécsi Kis éji zenéjét a tizennyolc éves Schubert A rémkirály című balladájától, amelyben az éjszaka hirtelen sötét, viharos, egzisztenciális fenyegetéssé változik.',
+  },
+  {
+    id: 'edge-schubert-erlkonig-winterreise',
+    sourceWorkId: 'schubert-erlkonig',
+    targetWorkId: 'schubert-winterreise',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-romantic-lied-durchkomponiert',
+    label: 'Az átkomponált balladától a 24 dalos belső téli tájig (1815 -> 1827)',
+    explanation:
+      'A rémkirály négyperces, külső viharral tomboló zenedrámájából tizenkét év alatt nőtt ki a Téli utazás 24 dalos belső lélektani ciklusa, amelyben a vihar már a magányos vándor saját lelkében tombol és fagy meg.',
+  },
+  {
+    id: 'edge-schubert-chopin-night-intimacy',
+    sourceWorkId: 'schubert-winterreise',
+    targetWorkId: 'chopin-nocturnes-op9',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-rubato-agogics',
+    label: 'A téli vándortól a magányos gyertyafényes noktürnig (1827 -> 1832)',
+    explanation:
+      'Schubert Téli utazásának meghitt zongora-ének kamaradrámáját Chopin az op. 9 noktürnökben tiszta szólózongorára fordítja le: a dal szövege eltűnik, de a jobb kéz bel canto éneklése és lélegző rubatója tovább mesél az éjszakában.',
+  },
+  {
+    id: 'edge-dvorak-sym9-cello-american',
+    sourceWorkId: 'dvorak-sym9',
+    targetWorkId: 'dvorak-cello-concerto',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-thematic-transformation',
+    label: 'Dvořák amerikai évei: az Újvilág-szimfóniától a h-moll csellóversenyig (1893 -> 1895)',
+    explanation:
+      'Mindkét remekmű Dvořák 1892 - 1895-ös New York-i tartózkodása alatt született: ugyanaz a ciklikus témavezérlés, pentaton-spirituálé dallamérzékenység és mély cseh honvágy fűzi össze a IX. szimfónia Largo-ját és a csellóverseny Adagióját.',
+  },
+  {
+    id: 'edge-dvorak-sym9-smetana-moldau',
+    sourceWorkId: 'dvorak-sym9',
+    targetWorkId: 'smetana-moldau',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-ethnomusicology-folk-research',
+    label: 'A cseh tájtól a „népek hajnaláig”: Smetana és Dvořák népzenei hídja',
+    explanation:
+      'Smetana Moldvájának cseh nemzeti természetlíráját Dvořák IX. szimfóniája kontinenseken átívelő egyetemességgé tágítja: az afroamerikai spirituálék, az őslakos pentatónia és a cseh népzene közös emberi gyökereit keresi.',
+  },
+  {
+    id: 'edge-satie-debussy-bergamasque',
+    sourceWorkId: 'satie-gymnopedies',
+    targetWorkId: 'debussy-suite-bergamasque',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-impressionist-timbre-whole-tone',
+    label: 'Párizsi barátság és modális fordulat: Satie ingájától Debussy Holdfényéig',
+    explanation:
+      'Erik Satie 1888-as Három Gymnopédie-jének megoldatlan nagy szeptimakkordjai közvetlen ihletést adtak közeli barátja, Claude Debussy Clair de lune tételének súlytalanul lebegő, nem-funkcionális harmóniavilágához (Debussy 1896-ban zenekarra is hangszerelte Satie két Gymnopédie-jét).',
+  },
+  {
+    id: 'edge-debussy-bergamasque-lamer',
+    sourceWorkId: 'debussy-suite-bergamasque',
+    targetWorkId: 'debussy-la-mer',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-impressionist-timbre-whole-tone',
+    label: 'Ugyanabban az 1905-ös évben: zongorai holdfénytől a nagyzenekari tengerig',
+    explanation:
+      'Debussy 1905-ben véglegesítette a Suite bergamasque kiadását és fejezte be A tengert (La mer): a Clair de lune zongorai arpeggióiban felfedezett fény- és vízpoétika a La mer 16 csellóján, két hárfáján és egészhangú skáláin teljes szimfonikus freskóvá tágul.',
+  },
+  {
+    id: 'edge-debussy-lamer-vaughan-williams-lark',
+    sourceWorkId: 'debussy-la-mer',
+    targetWorkId: 'vaughan-williams-lark',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-modal-scales-phrygian-acoustic',
+    label: 'A francia tengeri pentatóniától az angol hajnali pacsirtáig (1905 -> 1914)',
+    explanation:
+      'Debussy és Ravel párizsi hangszín- és pentaton forradalma közvetlenül megtermékenyítette Ralph Vaughan Williams 1914-es A pacsirta röpte című művét, ahol a szólóhegedű súlytalan, modális szárnyalása az I. világháború előtti utolsó békés hajnalt őrzi.',
+  },
+  {
+    id: 'edge-debussy-lamer-bartok-night-music',
+    sourceWorkId: 'debussy-la-mer',
+    targetWorkId: 'bartok-sz106',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-timbral-blend-stratification',
+    label: 'Debussy 1905-ös tengerétől Bartók 1936-os „Éjszaka zenéjéig”',
+    explanation:
+      'Kodály Zoltán 1907-es párizsi Debussy-partitúrái döntő lökést adtak Bartók Bélának: A tenger színpompás, természeti hangszín-rétegzéséből nőtt ki harminc évvel később a Zene húros hangszerekre, ütőkre és cselesztára III. tételének xilofonos, üstdob-glissandós, celestás „Éjszaka zenéje”.',
   },
 ];
 

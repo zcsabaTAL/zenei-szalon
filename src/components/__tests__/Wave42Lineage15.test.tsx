@@ -40,23 +40,20 @@ describe('Wave 42 (v42): Hatáslánc #15 (A versenymű, a szólista születése 
     delete document.documentElement.dataset.theme;
   });
 
-  it('igazolja a katalógus- és dosszié-lefedettséget (74 mű, 53/53 portrés zeneszerző, 154 előadó, 165/165 dosszié, 16 aktív + 1 készülő hatáslánc)', () => {
-    expect(SALON_WORKS).toHaveLength(74);
-    expect(COMPOSERS).toHaveLength(53);
+  it('igazolja a katalógus- és dosszié-lefedettséget (81 mű, 57/57 portrés zeneszerző, 166 előadó, 179/179 dosszié, 17/17 befejezett hatáslánc)', () => {
+    expect(SALON_WORKS).toHaveLength(81);
+    expect(COMPOSERS).toHaveLength(57);
     expect(COMPOSERS.every((composer) => Boolean(composer.portrait))).toBe(
       true,
     );
-    expect(PERFORMERS).toHaveLength(154);
+    expect(PERFORMERS).toHaveLength(166);
 
     const allRecordings = SALON_WORKS.flatMap((work) => work.recordings);
-    expect(allRecordings).toHaveLength(165);
-    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(165);
+    expect(allRecordings).toHaveLength(179);
+    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(179);
 
-    expect(LINEAGE_THREADS).toHaveLength(16);
-    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(1);
-    expect(UPCOMING_LINEAGE_PREVIEWS.map((preview) => preview.id)).toEqual([
-      'upcoming-night-nature-timbre',
-    ]);
+    expect(LINEAGE_THREADS).toHaveLength(17);
+    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(0);
 
     const thread15 = getLineageThreadById('lineage-concerto-soloist');
     expect(thread15).toBeDefined();

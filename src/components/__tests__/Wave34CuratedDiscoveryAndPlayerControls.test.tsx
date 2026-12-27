@@ -47,14 +47,14 @@ describe('Wave 34 (v34): Kurátori főoldal és Hallgatóterem gyorsvezérlés',
     await user.click(okorBtn);
     expect(okorBtn).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '2 / 74 mű',
+      '2 / 81 mű',
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(2);
 
-    // Clicking active era toggles back to all 74 works
+    // Clicking active era toggles back to all 81 works
     await user.click(okorBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '74 / 74 mű',
+      '81 / 81 mű',
     );
 
     // Sort selector switches chronological -> duration-asc -> title

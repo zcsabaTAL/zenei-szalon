@@ -2482,6 +2482,243 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'A mozifilmben egy-egy dallam sokszor csak pár másodpercig villan fel a jelenetek alatt, ezért John Williams külön átdolgozta és kerek szimfonikus tételekké bővítette az öt főtémát, hogy a koncerttermekben filmvászon nélkül is teljes élményt adjanak!',
     citationIds: ['lehman-2013', 'lisi-2026', 'atkinson-2019'],
   },
+
+  // Wave 44: 7 new canonical works for Hatáslánc #17 (Éjszaka, természet és hangszín-költészet)
+  'schubert-erlkonig': {
+    workId: 'schubert-erlkonig',
+    headline:
+      'A négy fennmaradt autográf változat (1815 - 1821), a nyolcad- kontra triola-vágta és az op. 1 bécsi első kiadás',
+    autographAndPrimarySource:
+      'Franz Schubert A rémkirály (D. 328) című balladájából négy saját kezű (autográf) kéziratos változat maradt fenn (köztük a berlini Staatsbibliothek zu Berlin és a bécsi gyűjtemények példányai), amelyek látványosan dokumentálják, hogyan finomította a szerző 1815 őszétől az 1821-es nyomtatásig a zongorakíséretet és az énekszólam drámai deklamációját.',
+    editionMilestones: [
+      {
+        yearOrEra: '1815 ősz',
+        label: 'Első bécsi autográf és a Goethe számára küldött tisztázat',
+        detail:
+          'A tizennyolc éves Schubert 1815-ben vetette papírra az első változatot; barátja, Josef von Spaun 1816-ban Weimarba is elküldte a kottát Goethének, aki akkor válasz nélkül visszaküldte a csomagot.',
+      },
+      {
+        yearOrEra: '1821. ápr. 2.',
+        label: 'Cappi und Diabelli első nyomtatott kiadás (op. 1, Bécs)',
+        detail:
+          'Miután Johann Michael Vogl 1821. március 7-én hatalmas sikerrel bemutatta a dalt a Kärntnertortheaterben, Schubert barátai előfizetéssel finanszírozták az első nyomtatást, amely immár a teljes, könyörtelen triolás oktávkísérettel jelent meg (Gabriela Coca, 2010).',
+      },
+      {
+        yearOrEra: '1970 - 2024',
+        label: 'Neue Schubert-Ausgabe (Bärenreiter, IV/1) kritikai összkiadás',
+        detail:
+          'A modern urtext kiadás egymás mellett közli mind a négy fennmaradt változatot, köztük a könnyített, nyolcados kíséretű korai verziót is, amelyet Schubert saját keze számára vagy kevésbé virtuóz zongoristáknak írt.',
+      },
+    ],
+    interpretiveCrux:
+      'A rémkirály egyik leghíresebb forráskritikai kérdése a tempó és a jobb kéz triolás oktávjainak megvalósítása: a negyedik, nyomtatott változat Schnell (gyors) jelzése mellett a későbbi hagyományban sok kiadó irreálisan gyors metronómszámokat adott meg, miközben a négy szereplő (Narrátor, Apa, Fiú, Rémkirály) éles karakterváltása és a Rémkirály suttogó dúr kísérete pontos artikulációs levegőt igényel (Gabriela Coca, 2010).',
+    laymanTakeaway:
+      'A kéziratokból kiderült, hogy Schubert négy különböző változatban is leírta A rémkirályt, sőt egy egyszerűbb, könnyebben eljátszható zongorakíséretet is készített hozzá! Goethe eleinte válasz nélkül visszaküldte a kottát, de 1821-ben ez lett Schubert legelső nyomtatásban megjelent műve (op. 1).',
+    citationIds: ['coca-2010'],
+  },
+
+  'schubert-winterreise': {
+    workId: 'schubert-winterreise',
+    headline:
+      'A New York-i Morgan Könyvtár autográfja, az 1828-as Haslinger-kiadás és a halálos ágyon javított kefelevonatok',
+    autographAndPrimarySource:
+      'Schubert 1827-es Téli utazásának (op. 89, D. 911) fő autográf kéziratát a New York-i The Morgan Library & Museum őrzi (az I. rész munkakézirata bőséges átírásokkal, a II. rész pedig 1827 októberéből származó tisztázatként és vázlatként maradt fenn, kiegészülve a bécsi Gesellschaft der Musikfreunde forrásaival).',
+    editionMilestones: [
+      {
+        yearOrEra: '1827. febr. és okt.',
+        label: 'Kétlépcsős keletkezés: Wilhelm Müller 12 + 12 verse',
+        detail:
+          'Schubert előbb az Urania almanachban megjelent 12 verset zenésítette meg 1827 februárjában, majd csak ősszel fedezte fel Wilhelm Müller teljes 24 verses ciklusát, és komponálta meg a II. részt, helyenként eltérve Müller eredeti verssorrendjétől (Natasha Loges, 2021).',
+      },
+      {
+        yearOrEra: '1828. jan. és dec.',
+        label: 'Tobias Haslinger első kiadásai (Bécs) és a halálos ágyon javított II. rész',
+        detail:
+          'Az I. rész 1828 januárjában jelent meg, a II. rész nyomdai kefelevonatait pedig Schubert még 1828 novemberében, halálos ágyán javította, így a teljes ciklus posztumusz látott napvilágot decemberben.',
+      },
+      {
+        yearOrEra: '1979 / 2014',
+        label: 'Neue Schubert-Ausgabe (Bärenreiter, IV/4) és transzpozíciós urtext kiadások',
+        detail:
+          'A kritikai kiadás feltárta a 22. dal (Mut) és a 24. dal (Der Leiermann) autográf és elsőkiadás közötti hangnemi eltéréseit (Schubert több dalt maga transzponált lejjebb a nyomtatáshoz; René Rusch, 2014).',
+      },
+    ],
+    interpretiveCrux:
+      'A Téli utazás központi forráskritikai kérdése a hangfekvés és a hangnemi terv: Schubert eredetileg magas hangra (tenor) írta a ciklust, ám már maga is módosított egyes hangnemeken a Haslinger-kiadás számára, a 19 - 20. századi gyakorlat pedig mélyebb bariton és basszbariton transzpozíciókban tette világhírűvé (mint Fischer-Dieskau vagy Quasthoff esetében). Emellett a kézirat sűrű javításai azt is megmutatják, hogyan csupaszította le Schubert fokozatosan a Der Leiermann kíséretét az utolsó üres kvintburdonig (Natasha Loges, 2021; René Rusch, 2014).',
+    laymanTakeaway:
+      'Schubert eredetileg azt hitte, hogy a Téli utazás csak 12 dalból áll, és csak hónapokkal később bukkant rá Wilhelm Müller másik 12 versére! A második félidő nyomdai próbanyomatait pedig már súlyos betegen, halálos ágyán javította ki 1828 novemberében.',
+    citationIds: ['loges-2021', 'rusch-2014'],
+  },
+
+  'chopin-nocturnes-op9': {
+    workId: 'chopin-nocturnes-op9',
+    headline:
+      'Három párhuzamos 1832 - 1833-as első kiadás (Lipcse, Párizs, London) és Chopin saját tanítványi díszítései',
+    autographAndPrimarySource:
+      'Az op. 9-es Három noktürn eredeti kiadói autográfjai nem maradtak fenn teljes sorozatban (az op. 9 Nr. 2-ből fennmaradtak korai autográf lapok és vázlatok, köztük a varsói Fryderyk Chopin Intézet archívumában), ezért a szövegkritika alapját a három egymással párhuzamos, szerző által felügyelt első nyomtatás (Kistner, Schlesinger, Wessel) és Chopin tanítványainak kézírásos példányai adják.',
+    editionMilestones: [
+      {
+        yearOrEra: '1832. dec. - 1833. jún.',
+        label: 'Három egyidejű első kiadás: Kistner (Lipcse), Schlesinger (Párizs), Wessel (London)',
+        detail:
+          'A korabeli szerzői jog védelmében Chopin egyszerre három országban adatta ki az op. 9 noktürnöket, ám a francia és német kefelevonatokba eltérő utolsó pillanatbeli pedál-, kötőív- és díszítés-finomításokat írt be (Michael Lehner, 2010).',
+      },
+      {
+        yearOrEra: '1833 - 1848',
+        label: 'Chopin kézírásos variánsai tanítványai (Jane Stirling, Camille Dubois) kottáiban',
+        detail:
+          'Különösen a II. (Esz-dúr) noktürn esetében maradtak fenn Chopin saját ceruzás variációs fioritúrái, amelyeket tanítványai kottájába írt bele, bizonyítva az élő bel canto rögtönzés hagyományát (William Rothstein, 2005).',
+      },
+      {
+        yearOrEra: '1995 - 2010',
+        label: 'Jan Ekier Nemzeti Chopin Kiadása (Wydanie Narodowe, PWM)',
+        detail:
+          'A lengyel nemzeti kritikai összkiadás (és a Henle urtext) aprólékosan összevetette a három első kiadást és a tanítványi kéziratokat, pontosítva a poliritmikus díszítések és a rubato-jelölések eredeti szövegét (Levent Ünlü, Ayşegül Dinç, 2024).',
+      },
+    ],
+    interpretiveCrux:
+      'Chopin noktürnjeinek legizgalmasabb szövegkritikai jelensége, hogy nem létezik egyetlen megkövesedett „végleges” verzió: maga Chopin is változtatott az Esz-dúr noktürn visszatérő díszítésein tanítványai számára, a lipcsei és párizsi első kiadások között pedig finom pedál- és dinamikai különbségek vannak. Az előadónak ezért a leírt hangjegyek mellett a 19. századi Pleyel-zongora áttetsző pedálrezonanciáját és a chopini rubato rugalmas arányait is meg kell értenie (William Rothstein, 2005).',
+    laymanTakeaway:
+      'Mivel Chopin egyszerre három városban (Lipcsében, Párizsban és Londonban) adatta ki a noktürnöket, minden kiadásba tett pár apró új ötletet, a híres Esz-dúr noktürnbe pedig még a tanítványai kottájába is rajzolt extra csipkés díszítéseket ceruzával!',
+    citationIds: ['rothstein-2005', 'lehner-2010', 'unlu-dinc-2024'],
+  },
+
+  'dvorak-sym9': {
+    workId: 'dvorak-sym9',
+    headline:
+      'A prágai autográf címlapjára utólag ráírt „Az Újvilágból” alcím, a Simrock-elsőkiadás és az I. tétel expozíció-ismétlése',
+    autographAndPrimarySource:
+      'Antonín Dvořák 1893 májusában New Yorkban befejezett autográf partitúráját ma a prágai Nemzeti Múzeum Cseh Zenei Múzeuma (České muzeum hudby) őrzi. A címlapon jól látható, hogy a híres „Z Nového světa” (Az Újvilágból) feliratot Dvořák csak a kézirat elkészülte után, az 1893 decemberi Carnegie Hall-premier előtt írta rá tintával.',
+    editionMilestones: [
+      {
+        yearOrEra: '1893. máj. 24.',
+        label: 'A New York-i autográf partitúra és a Carnegie Hall ősbemutató (1893. dec. 16.)',
+        detail:
+          'Anton Seidl vezényletével a New York-i Filharmonikusok hatalmas ováció közepette mutatták be a szimfóniát; Dvořák még a próbákon is módosított néhány hangszerelési és tempórészletet (Veronika Vejvodová, 2019).',
+      },
+      {
+        yearOrEra: '1894',
+        label: 'N. Simrock első nyomtatott partitúra (Berlin) Johannes Brahms korrektúrájával',
+        detail:
+          'Mivel Dvořák ekkor Amerikában tartózkodott, a berlini Simrock-elsőkiadás nyomdai korrektúráját barátja, Johannes Brahms vállalta magára Bécsben, ám néhány apró sajtóhiba így is bekerült a korai nyomtatásba.',
+      },
+      {
+        yearOrEra: '1955 / 2014',
+        label: 'Otakar Šourek kritikai összkiadása és Jonathan Del Mar (Bärenreiter) urtext revíziója',
+        detail:
+          'A prágai autográf és az 1893-as eredeti New York-i zenekari szólamok újbóli összevetése több tucat hibás előjegyzést, dinamikai jelzést és a II. tétel szordínós vonós-utasításait is tisztázta.',
+      },
+    ],
+    interpretiveCrux:
+      'A IX. szimfónia legfontosabb előadás- és forráskritikai kérdése az I. tétel expozíció-ismétlése (amelyet az autográf és a Simrock-kiadás előír, ám maga Dvořák egyes leveleiben elhagyhatónak nevezett; a Szalonban Orozco-Estrada eljátssza, míg Paavo Järvi szorosabb ívvel kezeli), valamint az 1893-as amerikai népdal-vita valós mértéke: a kéziratok és Dvořák nyilatkozatai igazolják, hogy a spirituálék és őslakos dalok szelleméből eredeti, saját témákat alkotott (Hartmut Schick, 1994; Veronika Vejvodová, 2019).',
+    laymanTakeaway:
+      'Két nagyszerű háttértörténet a kottából: Dvořák csak utólag írta rá a kéziratra „Az Újvilágból” címet, és mivel éppen Amerikában volt a berlini nyomtatáskor, régi barátja, Johannes Brahms javította ki helyette a nyomdai hibákat Bécsben!',
+    citationIds: ['vejvodova-2019', 'schick-1994'],
+  },
+
+  'satie-gymnopedies': {
+    workId: 'satie-gymnopedies',
+    headline:
+      'A párizsi BnF autográf kézirata (1888), a külön megjelenő első kiadások és Debussy 1896-os zenekari hangszerelése',
+    autographAndPrimarySource:
+      'Erik Satie 1888 februárja és áprilisa között keletkezett Három Gymnopédie-jének autográf kéziratai (köztük az 1. Gymnopédie 1888-as tisztázata) a párizsi Bibliothèque nationale de France (BnF / Gallica) gyűjteményében találhatók, jellegzetesen kalligrafikus, ütemenként pontosan rajzolt kottaképpel.',
+    editionMilestones: [
+      {
+        yearOrEra: '1888 és 1895',
+        label: 'Külön megjelenő párizsi első kiadások (Alfred Satie / Baudoux)',
+        detail:
+          'Az 1. és a 3. Gymnopédie 1888-ban, Satie édesapja házi kiadásában és a La Musique des familles lapban jelent meg, míg a 2. darab csak 1895-ben látott napvilágot nyomtatásban; mindháromhoz Patrice Contamine de Latour „Les Antiques” verseiből vett mottó tartozott (Peter Dayan, 2009).',
+      },
+      {
+        yearOrEra: '1896 - 1897',
+        label: 'Claude Debussy zenekari átirata az 1. és 3. Gymnopédie-ből',
+        detail:
+          'Barátja elismertetése érdekében Claude Debussy zenekarra hangszerelte a 3. és az 1. darabot (felcserélve a sorszámukat!), és 1897 februárjában Párizsban maga vezényelte a bemutatót.',
+      },
+      {
+        yearOrEra: '1898 / 2016',
+        label: 'Rouart-Lerolle (Salabert) összkiadás és modern Henle / Bärenreiter urtext kiadások',
+        detail:
+          'A modern urtext kiadások megtisztították a kottát a későbbi romantikus pedál- és dinamikai betoldásoktól, visszaadva Satie eredeti, szikár és időtlen előadói instrukcióit (Lent et douloureux, Lent et triste, Lent et grave).',
+      },
+    ],
+    interpretiveCrux:
+      'A Gymnopédies legérdekesebb előadáskritikai kérdése a tempó és a pedálkezelés: Satie nem írt metronómszámot az 1888-as darabokhoz, csupán hangulati jelzéseket („lassan és fájdalmasan”, „lassan és szomorúan”, „lassan és komolyan”). Ezért lehetséges, hogy a tradicionális francia előadások 7 - 8 perc alatt, Thurzó Zoltán 11 és fél perc alatt, míg Reinbert de Leeuw radikálisan meditatív 1982-es olvasata több mint 13 perc alatt játssza el ugyanazt a három rövid darabot (Peter Dayan, 2009; Marta García Quiñones, 2022).',
+    laymanTakeaway:
+      'Satie egyáltalán nem írt sebességszámot a kottába, csak három francia hangulatjelzést, és a három darab még csak nem is egyszerre jelent meg! Legjobb barátja, Claude Debussy annyira rajongott értük, hogy zenekarra hangszerelt kettőt, hogy Párizs végre felfigyeljen Satie-ra.',
+    citationIds: ['dayan-2009', 'garcia-quinones-2022'],
+  },
+
+  'debussy-suite-bergamasque': {
+    workId: 'debussy-suite-bergamasque',
+    headline:
+      'Tizenöt év a fiókban (1890 -> 1905), a „Promenade sentimentale” eredeti címe és a Fromont-elsőkiadás',
+    autographAndPrimarySource:
+      'A Suite bergamasque (L. 75, CD 82) korai, 1890-es kézirata csak töredékesen és kortárs hivatkozásokból ismert (az eredetileg tervezett III. tétel címe még „Promenade sentimentale” volt); az 1905-ös végleges kiadás alapját Debussy saját kezűen átdolgozott kefelevonatai és a párizsi Eugène Fromont kiadó példányai jelentik.',
+    editionMilestones: [
+      {
+        yearOrEra: '1890',
+        label: 'Korai párizsi fogalmazványok a római ösztöndíj után',
+        detail:
+          'A huszonnyolc éves Debussy 1890-ben kezdte el a négytételes szvitet, amelynek két tételét még „Promenade sentimentale” (később Clair de lune) és „Pavane” (később Passepied) címen hirdették meg kiadásra.',
+      },
+      {
+        yearOrEra: '1905. jún.',
+        label: 'Eugène Fromont (később Jean Jobert) első kiadás (Párizs)',
+        detail:
+          'Tizenöt évvel később, éppen a Pelléas et Mélisande és a La mer sikere után, a kiadó nyomására Debussy alaposan átdolgozta és 1905 júniusában közreadta a végleges, érettebb harmóniájú Suite bergamasque-ot (Gregory J. Marion, 2007).',
+      },
+      {
+        yearOrEra: '1999 - 2018',
+        label: 'Œuvres complètes de Claude Debussy (Durand) és Henle urtext kiadás',
+        detail:
+          'A kritikai összkiadás (Roy Howat és munkatársai) összevetette az 1905-ös első nyomtatást az 1905 utáni Jobert-kiadásokkal és Debussy későbbi javításaival, pontosítva a Clair de lune pedál- és arpeggio-jelzéseit.',
+      },
+    ],
+    interpretiveCrux:
+      'Mivel Debussy 1905-ben - már kiforrott érett mesterként - dolgozta át 1890-es ifjúkori vázlatait, a Suite bergamasque kettős stílusidőben él: a Prélude és a Passepied tiszta francia clavecin-öröksége találkozik a Clair de lune és a Menuet 20. századi modális-pentaton szabadságával (Mark McFarland, 2009; Open Music Theory: Megan Lavengood et al., 2021). Az előadók számára külön kérdés, hogy a Clair de lune-t romantikus-álmodozó pedálködben (Lugansky) vagy karcsú, klasszikusabb átlátszósággal (Canino) szólaltassák-e meg.',
+    laymanTakeaway:
+      'A világhírű Holdfény (Clair de lune) majdnem tizenöt évig hevert a fiókban, és eredetileg „Érzelmes séta” lett volna a címe! Debussy 1905-ben, már befutott zeneszerzőként vette elő újra és csiszolta tökéletesre az egész szvitet.',
+    citationIds: ['marion-2007', 'mcfarland-2009', 'omt-collections-2021'],
+  },
+
+  'debussy-la-mer': {
+    workId: 'debussy-la-mer',
+    headline:
+      'A bourgogne-i és eastbourne-i autográfok, az 1905-ös Hokusai-borító és az 1909-es Durand-revízió (a kihúzott kürtfanfár vitája)',
+    autographAndPrimarySource:
+      'Claude Debussy A tenger (La mer, CD 111) című művének ceruzás rövidpartitúrái (particelle) és az 1905. március 5-én Eastbourne-ben befejezett, színes tintákkal és gondos hangszerelési jegyzetekkel írt autográf nagyzenekari partitúrája a párizsi Bibliothèque nationale de France (BnF) és a Sibley Music Library gyűjteményeiben maradtak fenn.',
+    editionMilestones: [
+      {
+        yearOrEra: '1905. okt.',
+        label: 'A. Durand & Fils első kiadás Hokusai „Nagy hullám” borítójával (Párizs)',
+        detail:
+          'Az 1905. október 15-i párizsi ősbemutatóval (Camille Chevillard, Orchestre Lamoureux) párhuzamosan jelent meg az első partitúra, amelynek borítójára Debussy Katsushika Hokusai japán fametszetének részletét választotta (Jessica E. Stankis, 2015).',
+      },
+      {
+        yearOrEra: '1909',
+        label: 'Debussy átdolgozott második Durand-kiadása',
+        detail:
+          'Saját 1908-as londoni és párizsi karmesteri tapasztalatai után Debussy alaposan finomította a hangszerelést, és a III. tétel (Dialogue du vent et de la mer) csúcspontja előtt (237 - 244. ütem) törölt egy harsány kürt- és trombitafanfárt, hogy a vonósok és fafúvósok hullámzása tisztábban szóljon.',
+      },
+      {
+        yearOrEra: '1997 / 2013',
+        label: 'Œuvres complètes de Claude Debussy (Durand, Marie Rolf kritikai kiadása)',
+        detail:
+          'Marie Rolf monumentális kritikai kiadása feldolgozta az 1905-ös első nyomtatást, az 1909-es revíziót és Debussy kézírásos karmesteri példányait, helyreállítva számos apró dinamikai és rézfúvós-részletet (Gregory J. Marion, 2007).',
+      },
+    ],
+    interpretiveCrux:
+      'A tenger leghíresebb forráskritikai vitapontja a III. tétel 1905-ös és 1909-es változata közötti nyolcütemes kürt- és trombitafanfár: bár Debussy 1909-ben kihúzta ezt a rézfúvós-betétet, több nagy 20. századi karmester (Ernest Ansermet, Charles Munch, Claudio Abbado, Simon Rattle) időről időre visszatette az 1905-ös fanfárt a drámai erő fokozására. A másik kulcskérdés a hangszerelési egyensúly: hogyan maradjon áttetsző a 16 szólócselló, a két hárfa és a harangjáték „szín-ellenpontja” a hatalmas rézfúvós-korál mellett (Jessica E. Stankis, 2015; Mark McFarland, 2009).',
+    laymanTakeaway:
+      'A tenger nagy részét Debussy egyáltalán nem tengerparton, hanem a szárazföld belsejében, Bourgogne dombjai között írta meg, a borítójára ő maga választotta Hokusai japán Nagy hullámát, 1909-ben pedig miután maga vezényelte a művet, több helyen áttetszőbbre javította a hatalmas zenekari kottát!',
+    citationIds: [
+      'marion-2007',
+      'mcfarland-2009',
+      'stankis-2015',
+      'omt-collections-2021',
+    ],
+  },
 };
 
 export function getSourceCriticismForWork(

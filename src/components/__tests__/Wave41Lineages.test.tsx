@@ -178,41 +178,16 @@ describe('Wave 41: Hatáslánc #13 (Az opera 300 éve), #14 (Sors, szabadság é
     consoleErrorSpy.mockRestore();
   });
 
-  it('megjeleníti az 1 megmaradó „Hamarosan” készülő hatáslánc kártyát (#17), és meglévő mű gombra kattintva megnyitja a Hallgatótermet', async () => {
-    const user = userEvent.setup();
+  it('v44-ben mind a 17 hatáslánc elkészült, így a „Hamarosan” készülő hatásláncok sávja már tisztán hiányzik a DOM-ból', async () => {
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
-    await user.click(screen.getByTestId('nav-knowledge-graph'));
-    await user.click(await screen.findByTestId('pillar-tab-lineage'));
+    await userEvent.setup().click(screen.getByTestId('nav-knowledge-graph'));
+    await userEvent.setup().click(await screen.findByTestId('pillar-tab-lineage'));
 
-    const upcomingSection = screen.getByTestId('upcoming-lineage-previews');
-    expect(upcomingSection).toHaveTextContent(
-      'Készülőben lévő hatásláncok (Hamarosan)',
-    );
-    const cards = within(upcomingSection).getAllByTestId(
-      'upcoming-lineage-card',
-    );
-    expect(cards).toHaveLength(UPCOMING_LINEAGE_PREVIEWS.length);
-    expect(cards).toHaveLength(1);
-
-    expect(cards[0]).toHaveAttribute(
-      'data-upcoming-id',
-      'upcoming-night-nature-timbre',
-    );
-    expect(cards[0]).toHaveTextContent('Hamarosan');
-
-    // Click an existing work pill ("mozart-eine-kleine") to jump directly to Hallgatóterem
-    const mozartBtn = within(cards[0]!)
-      .getAllByTestId('upcoming-lineage-work-btn')
-      .find(
-        (btn) => btn.getAttribute('data-work-id') === 'mozart-eine-kleine',
-      );
-    expect(mozartBtn).toBeDefined();
-    await user.click(mozartBtn!);
-
-    const playerView = screen.getByTestId('player-view');
-    expect(playerView).toHaveAttribute('data-visible', 'true');
-    expect(playerView).toHaveTextContent('Kis éji zene');
+    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(0);
+    expect(
+      screen.queryByTestId('upcoming-lineage-previews'),
+    ).not.toBeInTheDocument();
   });
 
   it('szigorúan betartja az EU 70 éves szerzői jogi szabályt: Sosztakovicshoz 0 IMSLP bejegyzés van, az 5 közkincs v41 műnek viszont van hiteles IMSLP linkje', () => {

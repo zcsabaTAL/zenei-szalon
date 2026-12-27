@@ -2375,6 +2375,196 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  // Wave 44: 7 new canonical works for Hatáslánc #17 (Éjszaka, természet és hangszín-költészet)
+  'schubert-erlkonig': {
+    workId: 'schubert-erlkonig',
+    headline:
+      'Schubert zselízi magyar nyarai, Arany János balladahagyománya és Weiner Leó magyar kamaraiskolája',
+    triviaBullets: [
+      'Franz Schubert 1818-ban és 1824-ben két teljes nyarat töltött a felvidéki Zselízen (Želiezovce) Esterházy János Károly gróf családjának zongoratanáraként: a magyarországi élmények mély nyomot hagytak romantikus dallamvilágában (például a Divertissement à la hongroise-ban).',
+      'Goethe és Schubert A rémkirály című balladájának tömör, feszült párbeszédes dramaturgiája közvetlen szellemi rokonra talált a 19. századi magyar irodalom csúcsán, Arany János lélektani balladáiban (A walesi bárdok, Ágnes asszony).',
+      'A 20. századi budapesti Zeneakadémián Weiner Leó és a magyar kamarazenei iskola generációkat nevelt Schubert dal- és kamarazenéjének kristálytiszta, szöveghű formálására.',
+    ],
+    historicalAnalysis:
+      'Franz Schubert művészete szorosan kötődik a 19. századi magyar zenetörténethez: két zselízi nyara az Esterházy-birtokon nemcsak életének legderűsebb hónapjai közé tartozott, hanem a magyar hangszeres fordulatokat is beemelte a bécsi romantika nyelvébe. A rémkirály balladai tömörsége itthon Liszt Ferenc híres zongoraátiratán, Arany János balladaművészetének párhuzamain és Weiner Leó zeneakadémiai kamaraiskoláján keresztül vált a magyar koncertélet állandó alapkövévé.',
+    laymanSummary:
+      'Tudtad, hogy Franz Schubert két nyáron át Magyarországon (az akkori Felvidéken, Zselízen) tanította zongorázni az Esterházy grófkisasszonyokat? A rémkirály hátborzongató, tömör balladai feszültsége pedig pontosan olyan erős, mint Arany János leghíresebb magyar balladái!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Arany János',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00003/00412.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Weiner Leó',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC16920/17011.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'schubert-winterreise': {
+    workId: 'schubert-winterreise',
+    headline:
+      'Tóth Aladár Schubert-esztétikája, Dohnányi Ernő zongoraművészete és a magyar dalest-hagyomány',
+    triviaBullets: [
+      'A két világháború közötti magyar zenekritika meghatározó alakja, Tóth Aladár (a Zenei Lexikon társfőszerkesztője és a Nyugat zenekritikusa) érzékeny elemzésekben mutatta be Schubert dalciklusainak és a Téli utazás belső drámájának modernitását.',
+      'Dohnányi Ernő zongoraművészként, karmesterként és a Zeneakadémia vezetőjeként mindvégig kiemelt helyen tartotta Schubert műveit a budapesti hangversenyéletben, megalapozva a magyar Schubert-interpretáció lírai tisztaságát.',
+      'A Téli utazás 24 dala máig a budapesti Zeneakadémia Nagytermének egyik legkedveltebb téli kamarazenei zarándokútja, amelyet világsztár énekesek és magyar dalzongoristák generációi tartanak elevenen.',
+    ],
+    historicalAnalysis:
+      'A Téli utazás magyarországi befogadástörténetében döntő szerepe volt a 20. század első felének budapesti zenekultúrájának: Dohnányi Ernő koncertciklusai és Tóth Aladár zenetudományi írásai segítettek abban, hogy Schubertet itthon ne pusztán biedermeier dallamköltőként, hanem a 19. század egyik legmélyebb, tragikus lélektani gondolkodójaként ismerje meg a közönség.',
+    laymanSummary:
+      'Magyarországon Tóth Aladár zenetudós írásai és Dohnányi Ernő koncertjei mutatták meg igazán, hogy a Téli utazás nem régi, poros nosztalgia, hanem megrendítően modern, őszinte emberi vallomás!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Tóth Aladár',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC15363/15881.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'chopin-nocturnes-op9': {
+    workId: 'chopin-nocturnes-op9',
+    headline:
+      'Liszt Ferenc párizsi barátsága Chopinnel, az 1852-es Chopin-életrajz és a magyar Chopin-zongoraiskola',
+    triviaBullets: [
+      'Liszt Ferenc és Frédéric Chopin az 1830-as évek Párizsának két legnagyobb zongoraművésze és közeli barátja volt: Liszt szomszédként is gyakran hallgatta Chopin op. 9 noktürnjeinek páratlan rubatóját.',
+      'Chopin 1849-es halála után éppen Liszt Ferenc írta meg a zeneszerző legelső könyv terjedelmű életrajzát (Frédéric Chopin, 1852), amely egész Európában megalapozta a „zongora költőjének” tiszteletét.',
+      'A budapesti Zeneakadémián Liszt örökségét Dohnányi Ernő és a 20. századi magyar zongoraművész-iskola vitte tovább, így Chopin noktürnjei a magyar zongoratanítás és hangversenyélet alappillérei maradtak.',
+    ],
+    historicalAnalysis:
+      'Frédéric Chopin és Liszt Ferenc párizsi találkozása a 19. századi európai zenetörténet egyik legtermékenyebb barátsága volt: bár két eltérő művészi alkatot képviseltek (Chopin a bensőséges szalonköltészetet, Liszt a szimfonikus pódium-virtuozitást), egymás harmóniai és zongoratechnikai világát kölcsönösen gazdagították. Liszt 1852-es monográfiája és Dohnányi Ernő budapesti zongorapedagógiája szorosan összekapcsolta Chopin művészetét a magyar zenei hagyománnyal.',
+    laymanSummary:
+      'Tudtad, hogy Chopin legjobb párizsi zenészbarátja maga Liszt Ferenc volt, és Chopin halála után éppen Liszt írta meg róla a világ első életrajzi könyvét? A noktürnök költői játékmódját itthon Liszt és Dohnányi Ernő iskolája adta tovább nemzedékről nemzedékre!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'dvorak-sym9': {
+    workId: 'dvorak-sym9',
+    headline:
+      'A győri születésű Richter János Dvořák-pártfogása, Hubay Jenő és a közép-európai szimfonikus barátság',
+    triviaBullets: [
+      'A győri születésű világhírű karmester, Richter János (Hans Richter) Dvořák egyik legfontosabb nemzetközi támogatója volt: bécsi és londoni bemutatóival (köztük a VI. szimfónia ajánlásával) nyitott utat Dvořák világhíre és későbbi amerikai meghívása előtt.',
+      'Dvořák szoros szakmai és baráti kapcsolatot ápolt a pesti zenei élettel és a magyar vonósiskola mestereivel (köztük Hubay Jenő körével), Budapesten többször is vezényelte saját műveit nagy sikerrel.',
+      'Az Újvilág-szimfónia népzenei és egyetemes szimfonikus szintézise közvetlen előképe volt annak a közép-európai útnak, amelyet nem sokkal később Bartók Béla és Kodály Zoltán járt be Magyarországon.',
+    ],
+    historicalAnalysis:
+      'Antonín Dvořák nemzetközi diadalútjában kulcsszerepet játszott a győri születésű karmesteróriás, Richter János, aki Brahms mellett Dvořák műveinek első számú bécsi és angliai szószólója volt. A budapesti koncertéletben Hubay Jenő és a Budapesti Filharmóniai Társaság gyorsan befogadta az 1893-as IX. szimfóniát, amelynek nemzeti gyökerű, mégis egyetemes emberi hangja mély rokonságot mutat a századfordulós magyar zenekultúra törekvéseivel.',
+    laymanSummary:
+      'Egy győri születésű sztárkarmester, Richter János segítette el Dvořákot a világhír felé Bécsben és Londonban! Az Újvilág-szimfónia pedig hamar a magyar közönség egyik kedvence lett, mert népzenei szíve nagyon közel áll Bartók és Kodály szellemiségéhez.',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Richter János',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/13015.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Hubay Jenő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC05727/06627.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'satie-gymnopedies': {
+    workId: 'satie-gymnopedies',
+    headline:
+      'Lajtha László párizsi hídja, a magyar újzenei stúdió és Thurzó Zoltán Satie-tolmácsolása',
+    triviaBullets: [
+      'A két világháború között Lajtha László volt a magyar zeneművészet legfontosabb párizsi nagykövete, aki közvetlen élő kapcsolatot tartott a francia modernizmussal és az Erik Satie nyomdokain járó párizsi körökkel.',
+      'A II. világháború után a magyar kortárs és kísérleti zenei műhelyek (az Új Zenei Stúdió, Vidovszky László, Sáry László, Jeney Zoltán köre) Erik Satie antiromantikus letisztultságából és John Cage örökségéből is merítve teremtettek új magyar minimalista hangzásvilágot.',
+      'A Szalon A felvételén Thurzó Zoltán nagyváradi születésű magyar zongoraművész kottaszinkronos előadásában hallhatod a teljes Három Gymnopédie-ciklust.',
+    ],
+    historicalAnalysis:
+      'Bár Erik Satie személyesen nem járt Magyarországon, a francia antiromantikus egyszerűség és a mozdulatlan akkordidő mélyen hatott a 20. századi magyar zenére: előbb Lajtha László párizsi orientációjú kamarazenéjén, majd az 1970-es évektől a budapesti Új Zenei Stúdió repetitív és meditatív irányzatain keresztül. A mai magyar koncertéletben Satie Gymnopédie-jei a meditatív zongorarepertoár megkerülhetetlen darabjai.',
+    laymanSummary:
+      'Satie csendes párizsi forradalma Lajtha Lászlón és a II. világháború utáni magyar kísérleti zeneszerzőkön keresztül itthon is mély gyökeret vert, a Szalonban pedig a magyar zongoraművész, Thurzó Zoltán felvételén kottával együtt követheted mindhárom Gymnopédie-t!',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Lajtha László',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09075.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'debussy-suite-bergamasque': {
+    workId: 'debussy-suite-bergamasque',
+    headline:
+      'Kosztolányi Dezső Verlaine-fordításai, a Nyugat szimbolizmusa és a magyar Debussy-zongoraiskola',
+    triviaBullets: [
+      'A Clair de lune-t ihlető Paul Verlaine költészetét a magyar irodalom legnagyobb századfordulós mesterei, mindenekelőtt Kosztolányi Dezső és a Nyugat nemzedéke ültette át csodálatos magyar verszenére.',
+      'A századfordulós Budapesten a szimbolista-impresszionista irodalom (Ady, Kosztolányi, Tóth Árpád) és Debussy új hangszínharmóniája kéz a kézben formálta át a magyar művészeti ízlést.',
+      'A 20. század második felében Kocsis Zoltán nemzetközi hírű Philips-lemezsorozata (benne a Suite bergamasque etalon-értékű tolmácsolásával) világszerte elismertté tette a magyar Debussy-zongorajátékot.',
+    ],
+    historicalAnalysis:
+      'Debussy Suite bergamasque-jának magyarországi hatása egyszerre zenei és irodalmi: Paul Verlaine „Clair de lune” versének szimbolista zeneisége Kosztolányi Dezső és a Nyugat költőinek műfordításaiban vált a magyar kultúra részévé, miközben a századforduló budapesti zenéje Debussy akkordvilágán keresztül lépett ki a német késő romantika árnyékából. A 20. század végén Kocsis Zoltán kristálytiszta, színgazdag Debussy-interpretációi világszinten is etalonná váltak.',
+    laymanSummary:
+      'A Holdfény (Clair de lune) mögött álló francia verset nálunk Kosztolányi Dezső és a Nyugat költői tették halhatatlanná, a magyar zongoraművészetben pedig Kocsis Zoltán világhírű Debussy-felvételei emelték világszínvonalra ezt az ezüstös zongoravilágot!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kosztolányi Dezső',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08480.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'debussy-la-mer': {
+    workId: 'debussy-la-mer',
+    headline:
+      'Kodály Zoltán 1907-es párizsi Debussy-felfedezése, Bartók pentatóniája és Debussy 1910-es budapesti koncertje',
+    triviaBullets: [
+      'Kodály Zoltán 1907-es párizsi tanulmányútjáról friss Debussy-partitúrákkal tért haza Budapestre, és megmutatta őket Bartók Bélának: mindkettőjüket villámcsapásként érte a felismerés, hogy Debussy pentaton fordulatai mély rokonságban állnak az általuk éppen akkor gyűjtött régi magyar népdalokkal!',
+      'Maga Claude Debussy 1910 decemberében személyesen is Budapesten koncertezett (a Vigadóban és a Zeneakadémián), találkozva a magyar zenei élet képviselőivel és elismeréssel szólva Bartók és Kodály törekvéseiről.',
+      'A tenger (La mer) színgazdag, természeti hangszín-rétegzése közvetlen ösztönzést adott Bartók érett zenekari világának és az 1936-os „Éjszaka zenéje” hangszerelési nyelvének.',
+    ],
+    historicalAnalysis:
+      'Kevés olyan sorsdöntő pillanat van a 20. századi magyar zenetörténetben, mint Kodály Zoltán 1907-es párizsi hazatérése Debussy kottáival. Bartók Béla saját visszaemlékezéseiben is hangsúlyozta, hogy Debussy pentaton és modális szabadsága igazolta vissza számukra a magyar parasztzene modern európai erejét. Debussy 1910-es budapesti vendégszereplése tovább erősítette ezt a szellemi szövetséget, amely a La mer tengeri színfelhőitől Bartók 1936-os bázeli remekművéig ível.',
+    laymanSummary:
+      '1907-ben Kodály Zoltán Párizsból Debussy-kottákkal a táskájában tért haza, és megmutatta őket Bartók Bélának: elképedve látták, hogy Debussy ötfokú dallamai ugyanabból a zenei világból szólnak, mint az ősi magyar népdalok! Három évvel később pedig maga Debussy is eljött Budapestre koncertezni!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Kodály Zoltán',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

@@ -96,14 +96,14 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     expect(labBanners).toHaveLength(8);
   });
 
-  it('V4: a ConceptDiagram 16 egyedi SVG ábrát (köztük a Wave 37, Wave 42 és Wave 43 ábrákat) renderel, és minden kulcs létező KNOWLEDGE_NODES azonosító', async () => {
+  it('V4: a ConceptDiagram 17 egyedi SVG ábrát (köztük a Wave 37, Wave 42, Wave 43 és Wave 44 ábrákat) renderel, és minden kulcs létező KNOWLEDGE_NODES azonosító', async () => {
     const validNodeIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
     for (const conceptId of Object.keys(CONCEPT_DIAGRAM_MAP)) {
       expect(validNodeIds.has(conceptId)).toBe(true);
     }
     const uniqueDiagrams = new Set(Object.values(CONCEPT_DIAGRAM_MAP));
-    expect(uniqueDiagrams.size).toBe(16);
-    expect(Object.keys(CONCEPT_DIAGRAM_MAP)).toHaveLength(41);
+    expect(uniqueDiagrams.size).toBe(17);
+    expect(Object.keys(CONCEPT_DIAGRAM_MAP)).toHaveLength(44);
     expect(getConceptDiagramId('node-cuneiform-diatonic-tuning')).toBe(
       'ancient-diatonic-lyre',
     );

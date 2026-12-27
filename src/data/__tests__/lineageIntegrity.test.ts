@@ -19,9 +19,9 @@ import {
 
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
-describe('WP21-B / WP22-B / WP33 / Wave 36 / Wave 41 / Wave 42 / Wave 43: Zenetörténeti idővonal és 16 kurátori hatáslánc integritása', () => {
-  it('CHRONOLOGICAL_COMPOSERS mind az 53 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Kr. e. 1400 -> Max Richter 1966)', () => {
-    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(53);
+describe('WP21-B / WP22-B / WP33 / Wave 36 / Wave 41 / Wave 42 / Wave 43 / Wave 44: Zenetörténeti idővonal és 17 kurátori hatáslánc integritása', () => {
+  it('CHRONOLOGICAL_COMPOSERS mind az 57 zeneszerzőt születési év szerint növekvő sorrendben tartalmazza (Kr. e. 1400 -> Max Richter 1966)', () => {
+    expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(57);
     expect(CHRONOLOGICAL_COMPOSERS).toHaveLength(COMPOSERS.length);
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.id).toBe('hurrian-scribe');
     expect(CHRONOLOGICAL_COMPOSERS[0]?.composer.birthYear).toBe(-1400);
@@ -62,8 +62,8 @@ describe('WP21-B / WP22-B / WP33 / Wave 36 / Wave 41 / Wave 42 / Wave 43: Zenet�
     }
   });
 
-  it('mind a 16 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
-    expect(LINEAGE_THREADS).toHaveLength(16);
+  it('mind a 17 kurátori hatáslánc megvan, egyedi azonosítókkal és sorfolytonos lépésekkel', () => {
+    expect(LINEAGE_THREADS).toHaveLength(17);
     expect(LINEAGE_THREADS.map((thread) => thread.id)).toEqual([
       'lineage-master-pupil',
       'lineage-variation-passacaglia',
@@ -81,6 +81,7 @@ describe('WP21-B / WP22-B / WP33 / Wave 36 / Wave 41 / Wave 42 / Wave 43: Zenet�
       'lineage-fate-freedom-history',
       'lineage-concerto-soloist',
       'lineage-symphonic-storytelling',
+      'lineage-night-nature-timbre',
     ]);
 
     const seenStepIds = new Set<string>();

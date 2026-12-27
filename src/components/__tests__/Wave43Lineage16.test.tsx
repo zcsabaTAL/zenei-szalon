@@ -40,23 +40,20 @@ describe('Wave 43 (v43): Hatáslánc #16 (Szimfonikus mesemondás), 4 új mester
     delete document.documentElement.dataset.theme;
   });
 
-  it('igazolja a v43 katalógus-, dosszié- és hatáslánc-lefedettséget (74 mű, 53/53 portrés zeneszerző, 154 előadó, 165/165 dosszié, 16 aktív + 1 készülő hatáslánc)', () => {
-    expect(SALON_WORKS).toHaveLength(74);
-    expect(COMPOSERS).toHaveLength(53);
+  it('igazolja a v44 katalógus-, dosszié- és hatáslánc-lefedettséget (81 mű, 57/57 portrés zeneszerző, 166 előadó, 179/179 dosszié, 17/17 befejezett hatáslánc)', () => {
+    expect(SALON_WORKS).toHaveLength(81);
+    expect(COMPOSERS).toHaveLength(57);
     expect(COMPOSERS.every((composer) => Boolean(composer.portrait))).toBe(
       true,
     );
-    expect(PERFORMERS).toHaveLength(154);
+    expect(PERFORMERS).toHaveLength(166);
 
     const allRecordings = SALON_WORKS.flatMap((work) => work.recordings);
-    expect(allRecordings).toHaveLength(165);
-    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(165);
+    expect(allRecordings).toHaveLength(179);
+    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(179);
 
-    expect(LINEAGE_THREADS).toHaveLength(16);
-    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(1);
-    expect(UPCOMING_LINEAGE_PREVIEWS.map((preview) => preview.id)).toEqual([
-      'upcoming-night-nature-timbre',
-    ]);
+    expect(LINEAGE_THREADS).toHaveLength(17);
+    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(0);
 
     const thread16 = getLineageThreadById('lineage-symphonic-storytelling');
     expect(thread16).toBeDefined();
@@ -186,8 +183,8 @@ describe('Wave 43 (v43): Hatáslánc #16 (Szimfonikus mesemondás), 4 új mester
   });
 
   it('a ConceptDiagram rendereli a 16. SVG ábrát mindkét v43 fogalomhoz (ZERO hardcoded hex/rgb), a ComposersPillar pedig megjeleníti a #16 hatáslánc gombot Berlioz, Smetana, Holst és John Williams portréján', async () => {
-    expect(new Set(Object.values(CONCEPT_DIAGRAM_MAP)).size).toBe(16);
-    expect(Object.keys(CONCEPT_DIAGRAM_MAP)).toHaveLength(41);
+    expect(new Set(Object.values(CONCEPT_DIAGRAM_MAP)).size).toBe(17);
+    expect(Object.keys(CONCEPT_DIAGRAM_MAP)).toHaveLength(44);
 
     for (const conceptId of [
       'node-program-vs-absolute-music',

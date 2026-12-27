@@ -47,7 +47,7 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
 
     // Return to all works
     await user.click(screen.getByTestId('era-quick-filter-all'));
-    expect(screen.getAllByTestId('work-card')).toHaveLength(74);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(81);
 
     // Star Beethoven Sym 7 and Bach BWV 582 directly on WorkCard
     const beethovenCard = screen
@@ -68,7 +68,7 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
     const favCards = screen.getAllByTestId('work-card');
     expect(favCards).toHaveLength(2);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '2 / 74 mű',
+      '2 / 81 mű',
     );
 
     // Open WorkDetailModal for Bach and unstar it -> drops to 1 favorite
@@ -249,22 +249,22 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
     const libraryView = await screen.findByTestId('library-view');
     expect(libraryView).toBeInTheDocument();
 
-    // Total count is 579, but only first 24 DOM cards rendered initially!
+    // Total count is 635, but only first 24 DOM cards rendered initially!
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '579 / 579 forrás',
+      '635 / 635 forrás',
     );
     expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     expect(screen.getByTestId('library-pagination-bar')).toHaveTextContent(
-      'Megjelenítve: 24 / 579 forrás',
+      'Megjelenítve: 24 / 635 forrás',
     );
 
     // Load 24 more -> 48 cards
     await user.click(screen.getByTestId('library-load-more-btn'));
     expect(screen.getAllByTestId('library-card')).toHaveLength(48);
 
-    // Show all -> all 579 cards, pagination bar disappears
+    // Show all -> all 635 cards, pagination bar disappears
     await user.click(screen.getByTestId('library-show-all-btn'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(579);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(635);
     expect(
       screen.queryByTestId('library-pagination-bar'),
     ).not.toBeInTheDocument();

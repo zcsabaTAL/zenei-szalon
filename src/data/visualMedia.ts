@@ -1626,6 +1626,164 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 40%',
     },
   },
+  'schubert-erlkonig': {
+    coverPath: './covers/schubert-erlkonig.jpg',
+    coverAlt:
+      'Moritz von Schwind 1830-as „Der Erlkönig” (A rémkirály) című romantikus olajfestménye a bécsi Belvedere gyűjteményéből',
+    coverCaption:
+      'Moritz von Schwind: A rémkirály (Der Erlkönig, 1830, Belvedere, Bécs)',
+    coverCredit: 'Közkincs (Public Domain) · Moritz von Schwind · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Moritz_von_Schwind_-_Der_Erlk%C3%B6nig_-_615_-_%C3%96sterreichische_Galerie_Belvedere.jpg',
+    coverObjectPosition: 'center 32%',
+    galleryItem: {
+      path: './media/schubert-erlkonig-gallery.jpg',
+      alt: 'Julius Schmid 1897-es „Schubertiade” című festménye: Franz Schubert zongoránál játszik bécsi baráti köre számára',
+      title: 'Julius Schmid: Schubertiade (1897)',
+      caption:
+        'Julius Schmid híres festménye egy bécsi Schubertiádáról: Schubert baráti házikoncerteken, zongora mellett mutatta be új dalait',
+      credit: 'Közkincs (Public Domain) · Julius Schmid · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Julius_Schmid_Schubertiade.jpg',
+      objectPosition: 'center 36%',
+    },
+  },
+  'schubert-winterreise': {
+    coverPath: './covers/schubert-winterreise.jpg',
+    coverAlt:
+      'Caspar David Friedrich 1809 - 1810-es „Apátság a tölgyerdőben” (Abtei im Eichwald) című téli romantikus festménye',
+    coverCaption:
+      'Caspar David Friedrich: Apátság a tölgyerdőben (1809 - 1810), a Téli utazás vizuális párja',
+    coverCredit:
+      'Közkincs (Public Domain) · Caspar David Friedrich · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/schubert-winterreise-gallery.jpg',
+      alt: 'Caspar David Friedrich 1808-as „Téli táj az eldenai kolostor romjaival” című festménye',
+      title: 'Caspar David Friedrich: Téli táj az eldenai kolostor romjaival (1808)',
+      caption:
+        'Caspar David Friedrich 1808-as téli tájképe a hóval borított romokkal: a német romantika belső téli magányának képi tükre',
+      credit:
+        'Közkincs (Public Domain) · Caspar David Friedrich · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_Winterlandschaft_mit_der_Ruine_des_Klosters_Eldena.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'chopin-nocturnes-op9': {
+    coverPath: './covers/chopin-nocturnes-op9.jpg',
+    coverAlt:
+      'Caspar David Friedrich 1822-es „Holdkelte a tenger felett” (Mondaufgang am Meer) című romantikus olajfestménye',
+    coverCaption:
+      'Caspar David Friedrich: Holdkelte a tenger felett (1822), a romantikus noktürn éjszakai hangulatképe',
+    coverCredit:
+      'Közkincs (Public Domain) · Caspar David Friedrich · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg',
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/chopin-nocturnes-op9-gallery.jpg',
+      alt: 'Frédéric Chopin Pleyel pianínója a mallorcai valldemossai karthauzi kolostor (Cartuja de Valldemossa) múzeumában kiállítva',
+      title: 'Chopin Pleyel-zongorája a valldemossai kolostorban (Mallorca)',
+      caption:
+        'Frédéric Chopin Pleyel-zongorája a mallorcai valldemossai kolostorban: a finom, áttetsző párizsi zongoramechanika, amelyre a Noktürnök hangzása épült',
+      credit: 'CC BY-SA 3.0 · Gryffindor · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Valldemossa_028.JPG',
+      objectPosition: 'center 44%',
+    },
+  },
+  'dvorak-sym9': {
+    coverPath: './covers/dvorak-sym9.jpg',
+    coverAlt:
+      'Albert Bierstadt 1870 körüli „Napfelkelte a Yosemite-völgyben” című amerikai tájfestménye',
+    coverCaption:
+      'Albert Bierstadt: Napfelkelte a Yosemite-völgyben (1870 körül), az amerikai horizont és a „népek hajnala” hangulatképe',
+    coverCredit: 'Közkincs (Public Domain) · Albert Bierstadt · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Sunrise%2C_Yosemite_Valley_(c._1870).jpg',
+    coverObjectPosition: 'center 44%',
+    galleryItem: {
+      path: './media/dvorak-sym9-gallery.jpg',
+      alt: 'Antonín Dvořák IX. („Az Újvilágból”) szimfóniája 1893-as autográf partitúrájának saját kezű címlapja a „Z Nového světa” felirattal',
+      title: 'Dvořák IX. szimfóniájának 1893-as autográf címlapja',
+      caption:
+        'Antonín Dvořák saját kezű kéziratának címlapja (1893), amelyre a Carnegie Hall-beli ősbemutató előtt maga írta rá a „Z Nového světa” („Az Újvilágból”) alcímet',
+      credit: 'Közkincs (Public Domain) · Antonín Dvořák · Wikimedia Commons',
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:The_title_page_of_the_autograph_score_of_Dvo%C5%99%C3%A1k's_ninth_symphony.jpg",
+      objectPosition: 'center 38%',
+    },
+  },
+  'satie-gymnopedies': {
+    coverPath: './covers/satie-gymnopedies.jpg',
+    coverAlt:
+      'Pierre Puvis de Chavannes 1884 - 1889-es „A szent liget, a művészetek és a múzsák kedvelt helye” című szimbolista festménye',
+    coverCaption:
+      'Pierre Puvis de Chavannes: A szent liget (1884 - 1889, Art Institute of Chicago), az antik nyugalom és Satie 1888-as ciklusának kortárs párja',
+    coverCredit:
+      'Közkincs (Public Domain) · Pierre Puvis de Chavannes · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Pierre_Puvis_de_Chavannes_-_The_Sacred_Grove%2C_Beloved_of_the_Arts_and_the_Muses_-_1922.445_-_Art_Institute_of_Chicago.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/satie-gymnopedies-gallery.jpg',
+      alt: 'Erik Satie 1. Gymnopédie-jének 1888-as saját kezű autográf kottakézirata (Gallica / BnF)',
+      title: 'Erik Satie: 1. Gymnopédie autográf kézirat (1888)',
+      caption:
+        'Erik Satie kalligrafikus, saját kezű kottakézirata az 1. Gymnopédie-ből (1888, Bibliothèque nationale de France)',
+      credit: 'Közkincs (Public Domain) · Erik Satie · Wikimedia Commons',
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_1_d'Erik_Satie%2C_autographe.jpg",
+      objectPosition: 'center 30%',
+    },
+  },
+  'debussy-suite-bergamasque': {
+    coverPath: './covers/debussy-suite-bergamasque.jpg',
+    coverAlt:
+      'Jean-Antoine Watteau 1717-es „Indulás Cythère szigetére” (L\'Embarquement pour Cythère) című rokokó festménye',
+    coverCaption:
+      'Jean-Antoine Watteau: Indulás Cythère szigetére (1717, Louvre), a Suite bergamasque és Verlaine verseinek ihlető rokokó világa',
+    coverCredit:
+      'Közkincs (Public Domain) · Jean-Antoine Watteau · Wikimedia Commons',
+    coverSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:L'Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/debussy-suite-bergamasque-gallery.jpg',
+      alt: 'Claude Monet 1906-os „Vízililiomok” (Water Lilies) című impresszionista olajfestménye',
+      title: 'Claude Monet: Vízililiomok (1906)',
+      caption:
+        'Claude Monet 1906-os Vízililiomok festménye: a vízre vetülő fények és elmosódó kontúrok impresszionista párhuzama a Clair de lune hangzásvilágával',
+      credit: 'Közkincs (Public Domain) · Claude Monet · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg',
+      objectPosition: 'center 45%',
+    },
+  },
+  'debussy-la-mer': {
+    coverPath: './covers/debussy-la-mer.jpg',
+    coverAlt:
+      'Katsushika Hokusai 1830 - 1832 körüli „A kanagavai nagy hullám” című japán fametszete, amelyet Debussy választott a La mer 1905-ös első kiadásának címlapjára',
+    coverCaption:
+      'Katsushika Hokusai: A kanagavai nagy hullám (1830 - 1832), Debussy A tenger (1905) első kiadásának ikonikus címlap-inspirációja',
+    coverCredit: 'Közkincs (Public Domain) · Katsushika Hokusai · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/debussy-la-mer-gallery.jpg',
+      alt: 'Claude Monet 1872-es „Impresszió, a felkelő nap” (Impression, soleil levant) című kikötői tengeri festménye',
+      title: 'Claude Monet: Impresszió, a felkelő nap (1872)',
+      caption:
+        'Claude Monet 1872-es Le Havre-i kikötőképe, amely az impresszionizmus nevét adta, és közvetlen vizuális párja A tenger „Hajnaltól délig” tételének',
+      credit: 'Közkincs (Public Domain) · Claude Monet · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Monet_-_Impression%2C_Sunrise.jpg',
+      objectPosition: 'center 42%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

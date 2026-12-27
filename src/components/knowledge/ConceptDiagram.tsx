@@ -16,7 +16,8 @@ export type ConceptDiagramId =
   | 'sacre-additive-rhythm'
   | 'dies-irae-lineage-motif'
   | 'concerto-double-exposition'
-  | 'program-music-leitmotif-arc';
+  | 'program-music-leitmotif-arc'
+  | 'timbre-harmony-night-spectrum';
 
 export interface ConceptDiagramMeta {
   readonly id: ConceptDiagramId;
@@ -99,6 +100,11 @@ export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
   // 16. Wave 43: Symphonic Storytelling evolution (Program Music -> Film Leitmotif -> Adaptive Game Music)
   'node-program-vs-absolute-music': 'program-music-leitmotif-arc',
   'node-film-leitmotif-adaptive-scoring': 'program-music-leitmotif-arc',
+
+  // 17. Wave 44: Night, Nature & Timbre Spectrum (Functional Harmony -> Impressionist Cloud -> 20-21st c. Soundscape)
+  'node-impressionist-timbre-whole-tone': 'timbre-harmony-night-spectrum',
+  'node-ambient-soundscape-active-listening': 'timbre-harmony-night-spectrum',
+  'node-basel-1936-night-music': 'timbre-harmony-night-spectrum',
 };
 
 const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
@@ -245,6 +251,16 @@ const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
       'Háromszintű fejlődési ábra: 1. Programzene (1830 - 1895, Berlioz, Smetana, Richard Strauss): lineáris idővonal visszatérő idée fixe csomópontokkal; 2. Szimfonikus filmzene (1935 - 2014, Wagner, Holst, John Williams, Shore, Zimmer): párhuzamos Hős, Birodalom és Végzet vezérmotívum-sávok találkozása; 3. Adaptív játékzene (2012 - 2026, Wintory, Kondo, Uematsu): a játékos döntéseire valós időben elágazó Felfedezés, Konfliktus és Katarzis zenekari rétegek.',
     caption:
       'Három korszak szimfonikus dramaturgiája: a lineáris programzenei idővonaltól (idée fixe) a párhuzamos mozis vezérmotívum-hálón (Leitmotiv) át a játékos döntéseire reagáló, moduláris adaptív zenekarig.',
+  },
+  'timbre-harmony-night-spectrum': {
+    id: 'timbre-harmony-night-spectrum',
+    kicker: 'Hangszín-harmónia és hangtáj (1787 - 2026)',
+    title:
+      'A funkcionális harmónia-nyíltól az impresszionista színfelhőig és a 21. századi csendig',
+    ariaLabel:
+      'Háromszintű összehasonlító ábra: 1. Klasszikus funkcionális harmónia-nyíl (I -> IV -> V7 -> I, irányított feszültség-feloldás, Mozart és Schubert); 2. Impresszionista hangszín-felhő (egészhangú és pentaton skála, párhuzamos akkordok, felhangpedál, Satie és Debussy); 3. 20 - 21. századi éjszakai spektrum és hangtáj (Bartók 1936 xilofon, üstdob-glissando, celesta -> Brian Eno, R. Murray Schafer, Max Richter csend- és hangtáj-tere).',
+    caption:
+      'Három zenei térszemlélet: a célba tartó klasszikus kadencia-nyíltól (I -> IV -> V7 -> I) a súlytalan impresszionista hangszín-felhőn (Satie, Debussy) át Bartók éjszakai spektrumáig és a 21. századi hangtáj-ökológiáig.',
   },
 };
 
@@ -4510,6 +4526,433 @@ function renderProgramMusicLeitmotifArcDiagram(): ReactElement {
   );
 }
 
+function renderTimbreHarmonyNightSpectrumDiagram(): ReactElement {
+  const row1Chords = [
+    {
+      x: 204,
+      title: 'I (Tonika)',
+      sub: 'nyugalom',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--border-strong)',
+      accent: 'var(--text-primary)',
+    },
+    {
+      x: 310,
+      title: 'IV (Szubd.)',
+      sub: 'elmozdulás',
+      fill: 'var(--accent-brass-soft)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+    },
+    {
+      x: 416,
+      title: 'V7 (Dom.)',
+      sub: 'feszültség',
+      fill: 'var(--accent-burgundy-soft)',
+      stroke: 'var(--accent-burgundy)',
+      accent: 'var(--accent-burgundy)',
+    },
+    {
+      x: 522,
+      title: 'I (Zárlat)',
+      sub: 'feloldás',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+    },
+  ] as const;
+
+  const row2Clouds = [
+    {
+      cx: 252,
+      cy: 109,
+      rx: 46,
+      ry: 19,
+      title: 'Egészhangú',
+      sub: 'whole-tone',
+      fill: 'var(--lab-teal-soft)',
+      stroke: 'var(--lab-teal)',
+      accent: 'var(--lab-teal)',
+    },
+    {
+      cx: 356,
+      cy: 109,
+      rx: 50,
+      ry: 19,
+      title: 'Pentaton',
+      sub: '1889 gamelán',
+      fill: 'var(--accent-brass-soft)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+    },
+    {
+      cx: 464,
+      cy: 109,
+      rx: 50,
+      ry: 19,
+      title: 'Párhuzamos',
+      sub: 'akkord-planing',
+      fill: 'var(--lab-teal-soft)',
+      stroke: 'var(--lab-teal)',
+      accent: 'var(--lab-teal)',
+    },
+    {
+      cx: 568,
+      cy: 109,
+      rx: 46,
+      ry: 19,
+      title: 'Felhangpedál',
+      sub: 'Satie · Debussy',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+    },
+  ] as const;
+
+  const row3Stations = [
+    {
+      x: 204,
+      w: 128,
+      title: 'Bartók (1936)',
+      sub: 'Xilofon · Gliss. · Celesta',
+      fill: 'var(--accent-burgundy-soft)',
+      stroke: 'var(--accent-burgundy)',
+      accent: 'var(--accent-burgundy)',
+    },
+    {
+      x: 348,
+      w: 124,
+      title: 'Eno · Messiaen',
+      sub: 'Ambient · Madárdal',
+      fill: 'var(--lab-teal-soft)',
+      stroke: 'var(--lab-teal)',
+      accent: 'var(--lab-teal)',
+    },
+    {
+      x: 488,
+      w: 126,
+      title: 'Schafer · Richter',
+      sub: 'Hangtáj · Aktív csend',
+      fill: 'var(--accent-brass-soft)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+    },
+  ] as const;
+
+  return (
+    <>
+      <defs>
+        <marker
+          id="v44-arrow-brass"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+        <marker
+          id="v44-arrow-burgundy"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-burgundy)" />
+        </marker>
+        <marker
+          id="v44-arrow-teal"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--lab-teal)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* === ROW 1: Klasszikus funkcionális harmónia-nyíl === */}
+      <rect
+        x="16"
+        y="16"
+        width="170"
+        height="58"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="26"
+        y="33"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        1. FUNKCIONÁLIS NYÍL
+      </text>
+      <text x="26" y="47" className="concept-svg-mono" fill="var(--text-secondary)">
+        I -&gt; IV -&gt; V7 -&gt; I
+      </text>
+      <text x="26" y="63" className="concept-svg-micro" fill="var(--text-muted)">
+        Mozart · Schubert · Chopin
+      </text>
+
+      <rect
+        x="194"
+        y="16"
+        width="430"
+        height="58"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {/* Tension-resolution arc from V7 to I */}
+      <path
+        d="M 460 31 Q 513 17 566 31"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+        strokeDasharray="4 3"
+        markerEnd="url(#v44-arrow-burgundy)"
+      />
+      {row1Chords.map((chord, index) => (
+        <g key={chord.title}>
+          <rect
+            x={chord.x}
+            y="32"
+            width="88"
+            height="34"
+            rx="6"
+            fill={chord.fill}
+            stroke={chord.stroke}
+            strokeWidth="1.2"
+          />
+          <text
+            x={chord.x + 44}
+            y="46"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={chord.accent}
+          >
+            {chord.title}
+          </text>
+          <text
+            x={chord.x + 44}
+            y="59"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-muted)"
+          >
+            {chord.sub}
+          </text>
+          {index < row1Chords.length - 1 && (
+            <line
+              x1={chord.x + 89}
+              y1="49"
+              x2={row1Chords[index + 1]!.x - 2}
+              y2="49"
+              stroke="var(--accent-brass)"
+              strokeWidth="1.3"
+              markerEnd="url(#v44-arrow-brass)"
+            />
+          )}
+        </g>
+      ))}
+
+      {/* === ROW 2: Impresszionista hangszín-felhő === */}
+      <rect
+        x="16"
+        y="80"
+        width="170"
+        height="58"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="26"
+        y="97"
+        className="concept-svg-badge-text"
+        fill="var(--lab-teal)"
+      >
+        2. HANGSZÍN-FELHŐ
+      </text>
+      <text x="26" y="111" className="concept-svg-mono" fill="var(--text-secondary)">
+        1888 - 1905
+      </text>
+      <text x="26" y="127" className="concept-svg-micro" fill="var(--text-muted)">
+        Satie · Debussy (La mer)
+      </text>
+
+      <rect
+        x="194"
+        y="80"
+        width="430"
+        height="58"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {/* Gentle non-directional floating wave behind clouds */}
+      <path
+        d="M 204 109 Q 278 90 356 109 T 516 109 T 616 109"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.1"
+        strokeDasharray="3 4"
+      />
+      {row2Clouds.map((cloud) => (
+        <g key={cloud.title}>
+          <ellipse
+            cx={cloud.cx}
+            cy={cloud.cy}
+            rx={cloud.rx}
+            ry={cloud.ry}
+            fill="var(--bg-surface)"
+          />
+          <ellipse
+            cx={cloud.cx}
+            cy={cloud.cy}
+            rx={cloud.rx}
+            ry={cloud.ry}
+            fill={cloud.fill}
+            stroke={cloud.stroke}
+            strokeWidth="1.2"
+          />
+          <text
+            x={cloud.cx}
+            y={cloud.cy - 2}
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={cloud.accent}
+          >
+            {cloud.title}
+          </text>
+          <text
+            x={cloud.cx}
+            y={cloud.cy + 10}
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-muted)"
+          >
+            {cloud.sub}
+          </text>
+        </g>
+      ))}
+
+      {/* === ROW 3: 20 - 21. századi éjszakai spektrum és hangtáj === */}
+      <rect
+        x="16"
+        y="146"
+        width="170"
+        height="56"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="26"
+        y="163"
+        className="concept-svg-badge-text"
+        fill="var(--accent-burgundy)"
+      >
+        3. ÉJSZAKAI SPEKTRUM
+      </text>
+      <text x="26" y="177" className="concept-svg-mono" fill="var(--text-secondary)">
+        1936 - 2026
+      </text>
+      <text x="26" y="192" className="concept-svg-micro" fill="var(--text-muted)">
+        Bartók -&gt; Eno · Schafer · Richter
+      </text>
+
+      <rect
+        x="194"
+        y="146"
+        width="430"
+        height="56"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {row3Stations.map((station, index) => (
+        <g key={station.title}>
+          <rect
+            x={station.x}
+            y="156"
+            width={station.w}
+            height="36"
+            rx="6"
+            fill={station.fill}
+            stroke={station.stroke}
+            strokeWidth="1.2"
+          />
+          <text
+            x={station.x + station.w / 2}
+            y="170"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={station.accent}
+          >
+            {station.title}
+          </text>
+          <text
+            x={station.x + station.w / 2}
+            y="183"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-primary)"
+          >
+            {station.sub}
+          </text>
+          {index < row3Stations.length - 1 && (
+            <line
+              x1={station.x + station.w + 2}
+              y1="174"
+              x2={row3Stations[index + 1]!.x - 2}
+              y2="174"
+              stroke="var(--lab-teal)"
+              strokeWidth="1.3"
+              markerEnd="url(#v44-arrow-teal)"
+            />
+          )}
+        </g>
+      ))}
+
+      <text
+        x="320"
+        y="216"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Az irányított harmónia-nyíltól a lebegő impresszionista színfelhőn át a 20 - 21. századi csend- és hangtáj-térig
+      </text>
+    </>
+  );
+}
+
 const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> =
   {
     'sonata-architecture': renderSonataDiagram,
@@ -4528,6 +4971,7 @@ const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> 
     'dies-irae-lineage-motif': renderDiesIraeLineageDiagram,
     'concerto-double-exposition': renderConcertoDoubleExpositionDiagram,
     'program-music-leitmotif-arc': renderProgramMusicLeitmotifArcDiagram,
+    'timbre-harmony-night-spectrum': renderTimbreHarmonyNightSpectrumDiagram,
   };
 
 export interface ConceptDiagramProps {

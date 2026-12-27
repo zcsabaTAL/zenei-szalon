@@ -43,7 +43,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(53);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(57);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -78,7 +78,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(154);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(166);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -86,8 +86,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(141);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(141);
+    expect(litCards).toHaveLength(157);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(157);
 
     // Turn off layman layer via ProfileMenu -> all layman callouts disappear
     await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -164,13 +164,13 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'Amszterdami Concertgebouw szimfonikus tradíció',
     );
 
-    const openRecBtn = within(detailPanel).getByTestId(
-      'performer-open-recording-btn',
-    );
-    expect(openRecBtn).toHaveAttribute(
-      'data-recording-id',
-      'beethoven-sym7-haitink',
-    );
+    const openRecBtn = within(detailPanel)
+      .getAllByTestId('performer-open-recording-btn')
+      .find(
+        (btn) =>
+          btn.getAttribute('data-recording-id') === 'beethoven-sym7-haitink',
+      )!;
+    expect(openRecBtn).toBeDefined();
     await user.click(openRecBtn);
 
     expect(screen.getByTestId('player-view')).toBeInTheDocument();
@@ -191,7 +191,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(await screen.findByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(141);
+    expect(litCards).toHaveLength(157);
 
     expect(
       litCards.find(
@@ -475,7 +475,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(141);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(157);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -862,10 +862,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 74 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 78 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('74');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(74);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('78');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(78);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -886,7 +886,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(74);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(78);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -896,7 +896,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     await user.click(screen.getByTestId('performer-role-filter-zongoramuvesz'));
     const pianistCards = screen.getAllByTestId('performer-card');
-    expect(pianistCards).toHaveLength(17);
+    expect(pianistCards).toHaveLength(24);
     expect(pianistCards[0]).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'Vladimir Horowitz',
@@ -909,9 +909,9 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'Jean Rondeau',
     );
 
-    // Role filters: tenor (2), szoprán (11), hegedűművész (6), együttes (43)
+    // Role filters: tenor/bariton (6), szoprán (11), hegedűművész (7), együttes (43)
     await user.click(screen.getByTestId('performer-role-filter-tenor'));
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(2);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(6);
     await user.click(screen.getByTestId('performer-role-filter-szopran'));
     expect(screen.getAllByTestId('performer-card')).toHaveLength(11);
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
@@ -920,7 +920,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('performer-role-filter-hegedumuvesz'));
     expect(screen.getAllByTestId('performer-card')).toHaveLength(7);
     await user.click(screen.getByTestId('performer-role-filter-egyuttes'));
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(43);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(44);
     expect(screen.getByTestId('performer-detail-panel')).toHaveTextContent(
       'alapítva: 2007',
     );
@@ -1153,22 +1153,22 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(screen.getByTestId('nav-knowledge-graph'));
     const lineageTab = screen.getByTestId('pillar-tab-lineage');
     expect(lineageTab).toHaveTextContent('Idővonal és hatásláncok');
-    expect(lineageTab).toHaveTextContent('16');
+    expect(lineageTab).toHaveTextContent('17');
 
     await user.click(lineageTab);
     expect(lineageTab).toHaveAttribute('aria-selected', 'true');
 
-    // Chronological timeline renders all 53 composers from Ugariti hurrita írnok (Kr. e. 1400) to Max Richter (1966)
+    // Chronological timeline renders all 57 composers from Ugariti hurrita írnok (Kr. e. 1400) to Max Richter (1966)
     const timeline = screen.getByTestId('composer-chronology-timeline');
     const chips = within(timeline).getAllByTestId('chronology-composer-chip');
-    expect(chips).toHaveLength(53);
+    expect(chips).toHaveLength(57);
     expect(chips[0]).toHaveAttribute('data-composer-id', 'hurrian-scribe');
     expect(chips[0]).toHaveTextContent('Kr. e. 1400 körül');
-    expect(chips[52]).toHaveAttribute('data-composer-id', 'max-richter');
-    expect(chips[52]).toHaveTextContent('szül. 1966');
+    expect(chips[56]).toHaveAttribute('data-composer-id', 'max-richter');
+    expect(chips[56]).toHaveTextContent('szül. 1966');
 
-    // Default thread is lineage-master-pupil -> 16 thread pills, Liszt is highlighted, Corelli is not, no comparison table
-    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(16);
+    // Default thread is lineage-master-pupil -> 17 thread pills, Liszt is highlighted, Corelli is not, no comparison table
+    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(17);
     expect(
       screen.queryByTestId('lineage-comparison-table'),
     ).not.toBeInTheDocument();

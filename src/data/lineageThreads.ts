@@ -2847,26 +2847,396 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
       'vid-uematsu-ffvii-live',
     ],
   },
-];
-
-export const UPCOMING_LINEAGE_PREVIEWS: readonly UpcomingLineagePreview[] = [
+  // Wave 44: #17 Éjszaka, természet és hangszín-költészet (1717 - 2026)
   {
-    id: 'upcoming-night-nature-timbre',
-    kicker: '17. Készülő hatáslánc',
-    title: 'Éjszaka, természet és hangszín-költészet',
-    eraSpan: '1787 - 1914',
-    description:
-      'A bécsi esti szerenádtól és a romantikus dal- és noktürnköltészettől az impresszionista víz-, fény- és madárdal-hangszínekig, ahol a harmónia már önálló természeti színként lélegzik.',
-    laymanDescription:
-      'Esti fények, holdfényes kertek, hajnali madárdal és lebegő hangszínek: ez a készülő lánc a zene legintimebb, legköltőibb arcát gyűjti össze Mozarttól Debussyig.',
-    existingWorkIds: ['mozart-eine-kleine', 'vaughan-williams-lark'],
-    arrivingHighlights: [
-      'Schubert: A rémkirály / Téli utazás',
-      'Chopin: Noktürnök',
-      'Debussy: A tenger / Clair de lune',
+    id: 'lineage-night-nature-timbre',
+    kicker: '17. Éjszaka, természet és hangszín',
+    title:
+      'Éjszaka, természet és hangszín-költészet: a temzei bárkától az impresszionista tengerig és a 21. századi csendig',
+    eraSpan: '1717 - 2026',
+    thesis:
+      'Három évszázadon át nyomon követhető, hogyan alakult át a nyugati zene viszonya az éjszakához, a természethez és magához a hangszínhez. Míg Händel 1717-es temzei Vízizenéjében és Mozart 1787-es Kis éji zenéjében az éjszaka megvilágított társasági rendet jelentett, Schubert (A rémkirály, Téli utazás) és Chopin (Noktürnök) a démoni szorongás és a magányos belső szoba terévé tette. Dvořák 1893-as Újvilág-szimfóniájának „népek hajnala” átkötése után Erik Satie és Claude Debussy (Clair de lune, La mer) felszabadította a harmóniát a klasszikus kadencia-nyíl alól, hogy önálló színfelhőként lélegezzen: innen vezet egyenes út Vaughan Williams elvesztett hajnali pacsirtáján és Bartók 1936-os „Éjszaka zenéjén” át John Cage csendjéig, Brian Eno ambientjéig, Olivier Messiaen madárdaláig, Max Richter Sleep-zenéjéig, Joe Hisaishi és C418 hangtájaiig, valamint R. Murray Schafer hangtáj-ökológiájáig.',
+    laymanGuide:
+      'Egyetlen 300 éves éjszakai utazás tizenkét állomáson át! Nézd meg, hogyan válik az éjszaka Händel fáklyás temzei hajóbulijából és Mozart derűs esti kerti zenéjéből Schubert hátborzongató lázálmává és téli magányává, majd Chopin gyertyafényes zongoravallomásává. Ezután Dvořák elhoz egy szívszorító angolkürt-napkeltét, Satie és Debussy leállítja az órákat a Holdfény és A tenger varázslatos színeivel, Vaughan Williams és Bartók megmutatja a 20. századi természet és éjszaka hangjait, a végén pedig belépünk a mi korunkba: Brian Eno ambientjébe, Max Richter alvászenéjébe, a Studio Ghibli és a Minecraft csendes hangvilágába!',
+    steps: [
+      {
+        id: 'nn-handel-water',
+        order: 1,
+        yearOrPeriod: '1717',
+        title:
+          'Georg Friedrich Händel: Vízizene (Barokk szabadtéri vízi éjszaka és hajnali ébresztő a Temzén)',
+        roleBadge: 'Fáklyás folyami rend',
+        scholarlyNote:
+          '1717. július 17-én este I. György brit király díszbárkája mellett ötven zenész hajózott fel a Temzén Whitehalltól Chelsea-ig, és egészen hajnali fél ötig háromszor is eljátszotta Händel Vízizenéjét (Channan Willner, 1996). A barokk szabadtéri éjszaka még nem magányos vagy félelmetes: a vadászkürtök, trombiták és oboák nyílt vízen visszhangzó rezonanciája a királyi rend, a fáklyafény és a közösségi ünnep hangzó architektúrája.',
+        laymanNote:
+          'Az éjszakai zene története egy 1717-es londoni hajókirándulással indul: Händel kürtjei és trombitái a nyári Temze vizén visszhangozva hajnalig ünnepelték a királyi estét, tele derűvel és barokk fénnyel!',
+        composerId: 'handel',
+        performerId: 'finnish-baroque-orchestra',
+        workId: 'handel-water-music',
+        conceptId: 'node-baroque-ritornello-program-music',
+        citationId: 'willner-1996',
+        connectionToNext: {
+          relationBadge: 'Barokk királyi folyami éjszaka -> felvilágosodás kori kerti szerenád',
+          bridgeFact:
+            'Hetven évvel később Bécsben az éjszakai szabadtéri ünnep már nem királyi reprezentáció, hanem a felvilágosodás polgári eleganciájának és szimmetrikus arányrendjének tükre.',
+        },
+      },
+      {
+        id: 'nn-mozart-eine-kleine',
+        order: 2,
+        yearOrPeriod: '1787',
+        title:
+          'Wolfgang Amadeus Mozart: Kis éji zene (Eine kleine Nachtmusik, K. 525)',
+        roleBadge: 'Megvilágított kerti rend',
+        scholarlyNote:
+          'Mozart 1787. augusztus 10-én befejezett G-dúr szerenádja a felvilágosodás éjszakafelfogásának legtökéletesebb emlékműve (Ellen Bakulina, 2017; Charles Rosen, 1977). A „Nachtmusik” itt még racionálisan megvilágított, arányos társasági tér: az irányított funkcionális harmónia (I -> IV -> V7 -> I), a kristálytiszta szonátaforma és a gáláns menüett minden árnyékot felold a derűs C-dúr Románc és a G-dúr Rondó egyensúlyában.',
+        laymanNote:
+          'Mozart „éji zenéjében” még egyetlen ijesztő árnyék sincs: olyan, mint egy lámpásokkal kivilágított bécsi nyári kert, ahol minden dallam mosolyogva, tökéletes egyensúlyban talál haza.',
+        composerId: 'mozart',
+        performerId: 'gewandhaus-quartet',
+        workId: 'mozart-eine-kleine',
+        conceptId: 'node-sonata-form-architecture',
+        citationId: 'bakulina-2017',
+        connectionToNext: {
+          relationBadge: 'Felvilágosodás kerti derűje -> a démoni romantikus éjszaka betörése',
+          bridgeFact:
+            'Mindössze huszonnyolc évvel Mozart derűs szerenádja után, ugyanabban a Bécsben egy tizennyolc éves fiú, Franz Schubert darabokra törte a megvilágított éjszaka illúzióját.',
+        },
+      },
+      {
+        id: 'nn-schubert-erlkonig',
+        order: 3,
+        yearOrPeriod: '1815',
+        title:
+          'Franz Schubert: A rémkirály (Erlkönig, op. 1, D. 328)',
+        roleBadge: 'A démoni éjszaka betörése',
+        scholarlyNote:
+          'A tizennyolc éves Schubert 1815-ös Goethe-balladája a romantikus műdal (Kunstlied) születési pillanata: a strófikus ismétlés helyett radikálisan átkomponált (durchkomponiert) drámában egyetlen énekes négy szereplőt (Narrátor, Apa, Fiú, Rémkirály) kelt életre, miközben a zongora szüntelen oktávtriolái egyszerre festik meg a vágtató lovat, a téli szelet és a haldokló gyermek szívverését (Gabriela Coca, 2010). Az éjszaka többé nem biztonságos kerti díszlet, hanem a szorongás, a láz és az irracionális félelem színpada.',
+        laymanNote:
+          'Hirtelen elalszanak a lámpások! A tizennyolc éves Schubert négyperces éjszakai thrillerében a zongora megállíthatatlanul vágtat, az énekes négy szerepet játszik el egyszerre, és az éjszaka a romantikus félelem színpadává válik!',
+        composerId: 'schubert',
+        performerId: 'matthias-goerne',
+        workId: 'schubert-erlkonig',
+        conceptId: 'node-romantic-lied-durchkomponiert',
+        citationId: 'coca-2010',
+        connectionToNext: {
+          relationBadge: 'Külső vihar és démoni ballada -> a belső téli táj 24 dalos ciklusa',
+          bridgeFact:
+            'Tizenkét évvel később, élete utolsó előtti évében Schubert már külső szörnyek nélkül is képes volt feltárni a legmélyebb magányt: a téli természet maga vált a lélek tükörképévé.',
+        },
+      },
+      {
+        id: 'nn-schubert-winterreise',
+        order: 4,
+        yearOrPeriod: '1827',
+        title:
+          'Franz Schubert: Téli utazás (Winterreise, op. 89, D. 911)',
+        roleBadge: 'A természet mint belső táj',
+        scholarlyNote:
+          'Wilhelm Müller 24 versére komponált Téli utazásában Schubert a külső téli természet minden jelenségét (fagyott patak, hársfa, lidércfény, varjú, melléknapok) egzisztenciális belső tájjá változtatja (Natasha Loges, 2021). A dúr és a moll közötti szüntelen fénytörés (modal mixture) a keserű romantikus irónia nyelve, a záró „Der Leiermann” (A kintornás) csupasz A-E tekerőlant-kvintburdonja pedig másfél évszázaddal előlegezi meg a 20. századi minimalista csendet (René Rusch, 2014).',
+        laymanNote:
+          'A Téli utazásban a jég, a szél és az öreg hársfa már a magányos vándor saját gondolatait tükrözi vissza. A 24. dal végén a zongora csupán két üres, megfagyott hangot ismétel: itt már halljuk a modern csendzene előszelét!',
+        composerId: 'schubert',
+        performerId: 'thomas-quasthoff',
+        workId: 'schubert-winterreise',
+        conceptId: 'node-romantic-lied-durchkomponiert',
+        citationId: 'loges-2021',
+        connectionToNext: {
+          relationBadge: 'Énekes dalciklus -> a szólózongora magányos éjszakai szobája',
+          bridgeFact:
+            'Alig három évvel Schubert halála után Párizsban a húszéves Frédéric Chopin elhagyta a versszöveget, és a magányos éjszakai szoba minden sóhaját egyetlen hangszerre, a zongorára bízta.',
+        },
+      },
+      {
+        id: 'nn-chopin-nocturnes',
+        order: 5,
+        yearOrPeriod: '1830 - 1832',
+        title:
+          'Frédéric Chopin: Három noktürn, op. 9 (Az éjszaka belső szobája, bel canto és rubato)',
+        roleBadge: 'Zongorai bel canto és rubato',
+        scholarlyNote:
+          'John Field korai noktürnjeitől eltérően Chopin az op. 9-ben (b-moll, Esz-dúr, H-dúr) az olasz bel canto operaéneklés csipkés fioritúráit, a Pleyel-zongora felhangdús pedálrezonanciáját és a szabadon lélegző tempo rubatót egyesítette (William Rothstein, 2005; Michael Lehner, 2010). Míg a korai op. 9 a holdfényes intimitás, a kromatikus díszítés és a váratlan viharos Agitato (op. 9/3) egyensúlyát teremti meg (Levent Ünlü, Ayşegül Dinç, 2024), a későbbi c-moll op. 48/1 noktürn már komor, gyászindulós drámává mélyíti tovább ugyanezt az éjszakai műfajt.',
+        laymanNote:
+          'Chopin bezárja a szoba ajtaját, meggyújt egy gyertyát, és megmutatja, hogyan tud a zongora énekelni! A bal kéz békésen ringat, a jobb kéz szabad rubatóval lélegzik: az Esz-dúr noktürn a világ egyik legismertebb éjszakai vallomása, amely a későbbi op. 48/1-ben már viharos drámává is tud nőni.',
+        composerId: 'chopin',
+        performerId: 'grzegorz-niemczuk',
+        workId: 'chopin-nocturnes-op9',
+        conceptId: 'node-nocturne-rubato-belcanto',
+        citationId: 'rothstein-2005',
+        connectionToNext: {
+          relationBadge: 'Európai szalon-éjszaka -> a „népek hajnala” kontinensek felett',
+          bridgeFact:
+            'A 19. század végére a romantikus természetélmény kilépett az európai szalonból: 1893-ban New Yorkban Antonín Dvořák az amerikai préri, az afroamerikai spirituálék és a cseh hazavágyódás közös pentaton hajnalában hallotta meg a népek egyetemességét.',
+        },
+      },
+      {
+        id: 'nn-dvorak-sym9',
+        order: 6,
+        yearOrPeriod: '1893',
+        title:
+          'Antonín Dvořák: IX. („Az Újvilágból”) szimfónia, op. 95 (II. Largo: a „népek hajnala”)',
+        roleBadge: 'A népek hajnala és pentatónia',
+        scholarlyNote:
+          'Dvořák 1893-as New York-i szimfóniája filozófiai átkötés az európai éjszakából a közös emberi természethang felé (Veronika Vejvodová, 2019). A II. tétel (Largo) hét mély rézfúvós-akkordja után felcsendülő Desz-dúr angolkürt-szóló nem szó szerinti népdalidézet, hanem egyetemes pentaton szintézis: egyszerre egyesíti az afroamerikai spirituálék (Harry T. Burleigh) nemes dallamvilágát, Longfellow Hiawatha-eposzának természeti csendjét és Dvořák saját cseh-szláv honvágyát (Hartmut Schick, 1994).',
+        laymanNote:
+          'Hét mély, ünnepélyes rézfúvós-akkord úgy nyitja ki az eget, mint a napkelte, aztán megszólal a világ leghíresebb angolkürt-szólója! Dvořák ebben a dallamban bebizonyította, hogy az amerikai spirituálék, az ősi természeti legendák és a cseh honvágy ugyanabból az ősi, ötfokú emberi forrásból fakadnak.',
+        composerId: 'dvorak',
+        performerId: 'andres-orozco-estrada',
+        workId: 'dvorak-sym9',
+        conceptId: 'node-ethnomusicology-folk-research',
+        citationId: 'vejvodova-2019',
+        connectionToNext: {
+          relationBadge: 'Romantikus nagyzenekari pátosz -> a mozdulatlan párizsi akkord-inga',
+          bridgeFact:
+            'Ugyanebben az évtizedben Párizsban egy különc huszonegy éves kabarézongorista, Erik Satie radikálisan szembefordult a 19. századi feszültség-feloldás kényszerével, és megállította a zenei időt.',
+        },
+      },
+      {
+        id: 'nn-satie-gymnopedies',
+        order: 7,
+        yearOrPeriod: '1888 / 1920',
+        title:
+          'Erik Satie: Három Gymnopédie (1888) és a bútorzene (1920)',
+        roleBadge: 'Mozdulatlan inga és az ambient őse',
+        scholarlyNote:
+          'A mindössze huszonegy éves Erik Satie 1888-as Három Gymnopédie-je kettétörte a romantikus harmónia irányított nyilát: a bal kéz Gmaj7 és Dmaj7 nagy szeptimakkordjainak végtelenül nyugodt, funkcionális kényszertől mentes ingázása fölött modális, dór-líd dallamok úsznak szoborszerű mozdulatlanságban (Peter Dayan, 2009). Későbbi, 1920-as „bútorzene” (musique d\'ameublement) koncepciójával együtt Satie egyszerre nyitott kaput Debussy impresszionizmusának és a 20 - 21. századi ambient esztétikának (Marta García Quiñones, 2022).',
+        laymanNote:
+          'Satie egyszerűen leállította a sietséget! Két gyengéd, lebegő akkord lassan hintázik ide-oda, fölöttük pedig tiszta, áttetsző dallam úszik a csendben. Később még „bútorzenét” is kitalált, amellyel évtizedekkel megelőzte Brian Enót és a mai nyugodt ambient zenét!',
+        composerId: 'satie',
+        performerId: 'thurzo-zoltan',
+        workId: 'satie-gymnopedies',
+        conceptId: 'node-ambient-soundscape-active-listening',
+        citationId: 'dayan-2009',
+        connectionToNext: {
+          relationBadge: 'Satie lebegő szeptimakkordjai -> Debussy szimbolista Holdfénye',
+          bridgeFact:
+            'Satie közeli barátja, Claude Debussy (aki zenekarra is hangszerelte két Gymnopédie-jét) ezt az új, súlytalan akkordlebegést Paul Verlaine költészetével és a 18. századi francia festészettel ötvözte.',
+        },
+      },
+      {
+        id: 'nn-debussy-clair-de-lune',
+        order: 8,
+        yearOrPeriod: '1890 - 1905',
+        title:
+          'Claude Debussy: Suite bergamasque - Clair de lune / Holdfény',
+        roleBadge: 'Szimbolizmus és ezüstös pedálfény',
+        scholarlyNote:
+          'Paul Verlaine 1869-es „Clair de lune” verse és Watteau álarcosbáli festményei nyomán Debussy négytételes Suite bergamasque-jában a régi francia clavecin-eleganciát modális, pentaton és szinkópás 9/8-os lebegéssel alakítja át (Gregory J. Marion, 2007; Mark McFarland, 2009). A Desz-dúr Clair de lune nyitó ütemeiben az elhallgatott erős ütemrész és a lágy terc-láncok feloldják a metrikus gravitációt, a pedálrezonancia és a felhangkeveredés pedig önálló hangszín-költészetté válik (Open Music Theory: Megan Lavengood et al., 2021).',
+        laymanNote:
+          'A Clair de lune (Holdfény) olyan, mintha megszűnne a gravitáció: Debussy elrejti az erős ütemkezdéseket, így a lágy Desz-dúr akkordok és a hárfaszerű arpeggiók ezüstös holdfényként úsznak át a szobán!',
+        composerId: 'debussy',
+        performerId: 'nikolai-lugansky',
+        workId: 'debussy-suite-bergamasque',
+        conceptId: 'node-impressionist-timbre-whole-tone',
+        citationId: 'marion-2007',
+        connectionToNext: {
+          relationBadge: 'Zongorai holdfény -> a teljes szimfonikus zenekar színfelhője',
+          bridgeFact:
+            'Ugyanabban az 1905-ös évben, amikor Debussy véglegesítette a Suite bergamasque kiadását, bemutatták nagyzenekari főművét, amelyben a harmónia végleg színné, vízzé és fénnyé szabadult fel.',
+        },
+      },
+      {
+        id: 'nn-debussy-la-mer',
+        order: 9,
+        yearOrPeriod: '1905',
+        title:
+          'Claude Debussy: A tenger (La mer) - az 1889-es gamelán és Hokusai hulláma',
+        roleBadge: 'A harmónia felszabadulása színné',
+        scholarlyNote:
+          'Az 1905-ös A tenger (La mer) három szimfonikus vázlatában Debussy nem fényképszerű tengerábrázolást, hanem a víz, a fény és a szél szerkezeti játékát alkotta meg: az első kiadás borítójára maga választotta Katsushika Hokusai „A kanagavai nagy hullám” című japán fametszetét (Jessica E. Stankis, 2015). Az 1889-es párizsi világkiállítás jávai gamelánzenekarából merített pentaton rétegzés (Mark McFarland, 2009), a szimmetrikus egészhangú és oktatonikus skálák (Open Music Theory: Megan Lavengood et al., 2021), valamint a 16 szólócselló és két hárfa „szín-ellenpontja” a 20. századi zenekari gondolkodás sarokköve.',
+        laymanNote:
+          'Hokusai híres japán Nagy hulláma hangokban! A hajnali ködből a 16 szólócselló meleg kórusán és a déli nap vakító rézfúvósain át a hárfás vízpermetig és az elemi szélviharig Debussy a teljes nagyzenekart élő vízfestménnyé változtatja.',
+        composerId: 'debussy',
+        performerId: 'bernard-haitink',
+        workId: 'debussy-la-mer',
+        conceptId: 'node-impressionist-timbre-whole-tone',
+        citationId: 'stankis-2015',
+        connectionToNext: {
+          relationBadge: 'Párizsi tengeri színfelhő -> az 1914-es angol hajnali pacsirta',
+          bridgeFact:
+            'Debussy és Ravel párizsi hangszín-forradalmát Ralph Vaughan Williams (aki 1908-ban Ravelnél tanult Párizsban) az angol vidék modális népdalkincsével egyesítette, közvetlenül az I. világháború kitörése előtt.',
+        },
+      },
+      {
+        id: 'nn-vaughan-williams-lark',
+        order: 10,
+        yearOrPeriod: '1914 / 1920',
+        title:
+          'Ralph Vaughan Williams: A pacsirta röpte (The Lark Ascending)',
+        roleBadge: 'Az 1914-es elvesztett békés hajnal',
+        scholarlyNote:
+          'George Meredith verse nyomán, 1914 nyarán - hetekkel az I. világháború kirobbanása előtt - fogant meg Vaughan Williams szólóhegedűre és kiszenekarra írt románca (Michael Kennedy, 1964). A kíséret nélküli, ütemvonalakat nélkülöző pentaton-dór hegedűkadenciák a magasba emelkedő madár súlytalan szabadságát rajzolják meg: a lövészárkok pokla után, 1920-as zenekari bemutatóján a mű a 20. század egyik legmegrendítőbb mementója lett az elvesztett békés természetről.',
+        laymanNote:
+          'Az I. világháború előestéjén született, törékeny csoda: a szólóhegedű ütemvonalak nélkül, szabadon szárnyal fel a reggeli égre, mint egy pacsirta az angol mezők fölött, miközben a történelem éppen kettétörni készül a békét.',
+        composerId: 'vaughan-williams',
+        performerId: 'tasmin-little',
+        workId: 'vaughan-williams-lark',
+        conceptId: 'node-english-pastoral-modality',
+        citationId: 'kennedy-1964',
+        connectionToNext: {
+          relationBadge: 'Elvesztett pasztorális hajnal -> a 20. századi „Éjszaka zenéje”',
+          bridgeFact:
+            'A világháború után a természet többé nem érintetlen pasztorális idill: 1936-ban Bartók Béla a budapesti műhelyből megalkotta a 20. század legkülönösebb, legélesebb akusztikai éjszakáját.',
+        },
+      },
+      {
+        id: 'nn-bartok-night-music',
+        order: 11,
+        yearOrPeriod: '1936',
+        title:
+          'Bartók Béla: Zene húros hangszerekre, ütőkre és cselesztára (III. Adagio - az „Éjszaka zenéje”)',
+        roleBadge: '20. századi Nachtmusik-spektrum',
+        scholarlyNote:
+          'Bartók 1936-os bázeli főművének III. tétele (Adagio) a 20. századi „Éjszaka zenéje” (Nachtmusik) csúcspontja (Kroó György, 1980; Somfai László, 1996). A szimmetrikus hídforma (A - B - C - B\' - A\') nyitányában a xilofon gyorsuló-lassuló, Fibonacci-arányú kopogása, a pedálos üstdob kísérteties glissandója, a cseleszta és hárfa jégkristály-villanásai, valamint a kettéosztott vonóskarok sztereó susogása az éjszakai természet rovarhangjait, csillagfényét és kozmikus nyugtalanságát teszik hallhatóvá (Kovács Sándor, 2013).',
+        laymanNote:
+          'Indítsd el a III. tételt, és csukd be a szemed! A xilofon magányos kopogása, a mélyben elcsúszó üstdob, a cseleszta csillogása és a vonósok éjszakai susogása úgy hangzik, mint egy nyári éjszaka minden apró zaja egy 20. századi nagyító alatt!',
+        composerId: 'bartok',
+        performerId: 'fritz-reiner',
+        workId: 'bartok-sz106',
+        conceptId: 'node-basel-1936-night-music',
+        citationId: 'kroo-1980',
+        connectionToNext: {
+          relationBadge: 'Bartók éjszakai spektruma -> a 21. századi csend, ambient és hangtáj',
+          bridgeFact:
+            'A II. világháború után a csend és a természeti hangszín önálló filozófiai kérdéssé vált: John Cage csendjétől Brian Eno ambientjén, Messiaen madárdalán és Schafer hangtáj-ökológiáján át a mai digitális nyugalom-zenékig.',
+        },
+      },
+      {
+        id: 'nn-21st-silence-ambient-soundscape',
+        order: 12,
+        yearOrPeriod: '1952 - 2026',
+        title:
+          '21. századi csavar: A csend válsága, az ambient és a kelet-nyugati hangtáj (Cage, Eno, Messiaen, Schafer, Richter, Hisaishi, C418)',
+        roleBadge: 'Ambient, madárdal és hangtáj-ökológia',
+        scholarlyNote:
+          'A 20. század második felétől a zajszennyezett modern világ új kérdést tett fel: halljuk-e még a csendet és a természetet? John Cage 1952-es 4′33″ című kísérlete megmutatta, hogy nincs abszolút csend, csak figyelem; Olivier Messiaen a Catalogue d\'oiseaux (1956 - 1958) tizenhárom zongoratételében valódi francia madárdalokat emelt időfilozófiává (Jonas Lundblad, 2022); R. Murray Schafer pedig a hangtáj-ökológiával (soundscape ecology) az aktív hallgatás védelmére hívott fel (Hollis Taylor, Andrew Wright Hurley, 2015). Brian Eno 1978-as Ambient 1: Music for Airports albuma Satie bútorzenéjét gondolta újra azzal a kettős mércével, hogy a jó ambient egyszerre nyugodt tér és mélyrehatóan érdekes zene (Marta García Quiñones, 2022): ma ez az örökség Max Richter nyolcórás Sleep-projektjében, Joe Hisaishi pentaton-impresszionista Studio Ghibli partitúráiban és C418 (Daniel Rosenfeld) Satie-rokon Minecraft-zongorájában él tovább - miközben az algoritmikus háttér-playlistek korában rajtunk múlik, megőrizzük-e az aktív, figyelmes zenehallgatást.',
+        laymanNote:
+          'Így ér el a 300 éves éjszakai utazás egészen a mai fülhallgatónkig! Nézd meg lentebb mind a hat válogatott videót: Brian Eno elmeséli az ambient születését, Max Richter meghitt Tiny Desk koncertet ad, Joe Hisaishi Bécsben vezényli A vadon hercegnője zenéjét, élő szimfonikus zenekar játssza C418 Minecraft-zenéjét, R. Murray Schafer a világ hallgatására tanít, Olivier Messiaen zongoráján pedig valódi madarak énekelnek!',
+        conceptId: 'node-ambient-soundscape-active-listening',
+        citationId: 'garcia-quinones-2022',
+      },
+    ],
+    comparisonTableTitle:
+      'Éjszaka, természet és hangszín-költészet 300 éve: a Temzétől a 21. századi hangtájig (1717 - 2026)',
+    comparisonConnectionColumnLabel:
+      'Éjszaka-, természet- és hangszíneszmény, valamint zenei eszköz',
+    comparisonTable: [
+      {
+        artist: 'Georg Friedrich Händel',
+        workOrAlbum: 'Vízizene (Water Music), HWV 348 - 350',
+        year: '1717',
+        connection:
+          'Fáklyafényes temzei királyi este és hajnali ébresztő: a kürtök és trombiták víztükör fölötti rezonanciája mint közösségi rend',
+        genre: 'Barokk szabadtéri zenekari szvit',
+      },
+      {
+        artist: 'Wolfgang Amadeus Mozart',
+        workOrAlbum: 'Kis éji zene (Eine kleine Nachtmusik), K. 525',
+        year: '1787',
+        connection:
+          'Felvilágosodás kori megvilágított kerti rend: szimmetrikus szonátaforma és tiszta funkcionális harmónia (I -> IV -> V7 -> I)',
+        genre: 'Bécsi klasszikus vonósszerenád',
+      },
+      {
+        artist: 'Franz Schubert',
+        workOrAlbum: 'A rémkirály (Erlkönig), op. 1, D. 328',
+        year: '1815',
+        connection:
+          'A démoni éjszaka betörése: átkomponált (durchkomponiert) ballada, 4 karakter 1 énekesben, megállíthatatlan zongora-oktávtriolák',
+        genre: 'Romantikus műdal (Kunstlied)',
+      },
+      {
+        artist: 'Franz Schubert',
+        workOrAlbum: 'Téli utazás (Winterreise), op. 89, D. 911',
+        year: '1827',
+        connection:
+          'Külső téli táj mint belső fagyás: dúr-moll irónia, a hársfa nosztalgiája és a záró „Der Leiermann” minimalista kvintburdonja',
+        genre: 'Romantikus dalciklus (24 dal)',
+      },
+      {
+        artist: 'Frédéric Chopin',
+        workOrAlbum: 'Három noktürn, op. 9 (és későbbi op. 48/1 kontraszt)',
+        year: '1830 - 1832',
+        connection:
+          'Az éjszaka magányos belső szobája: olasz bel canto díszítésművészet, Pleyel-pedálfény és szabadon lélegző tempo rubato',
+        genre: 'Romantikus zongoranoktürn',
+      },
+      {
+        artist: 'Antonín Dvořák',
+        workOrAlbum: 'IX. („Az Újvilágból”) szimfónia, op. 95 (II. Largo)',
+        year: '1893',
+        connection:
+          'A „népek hajnala” átkötés: az angolkürt-szóló pentaton egyetemessége az amerikai spirituálék, Hiawatha és a cseh honvágy találkozásánál',
+        genre: 'Romantikus ciklikus szimfónia',
+      },
+      {
+        artist: 'Erik Satie',
+        workOrAlbum: 'Három Gymnopédie (1888) és Bútorzene (1920)',
+        year: '1888 / 1920',
+        connection:
+          'Megoldatlan Gmaj7 - Dmaj7 szeptimakkord-inga és antiromantikus mozdulatlanság: a 20 - 21. századi ambient esztétikai előszobája',
+        genre: 'Pre-impresszionista zongoraciklus',
+      },
+      {
+        artist: 'Claude Debussy',
+        workOrAlbum: 'Suite bergamasque (III. Clair de lune)',
+        year: '1890 - 1905',
+        connection:
+          'Paul Verlaine szimbolizmusa és 9/8-os szinkópás gravitáció-feloldás: a pedálrezonancia és modális akkord mint ezüstös holdfény',
+        genre: 'Impresszionista zongoraszvit',
+      },
+      {
+        artist: 'Claude Debussy',
+        workOrAlbum: 'A tenger (La mer) - három szimfonikus vázlat',
+        year: '1905',
+        connection:
+          'A harmónia felszabadulása színné: 1889-es jávai gamelán-pentatónia, egészhangú skála, Hokusai Nagy hulláma és 16 szólócselló',
+        genre: 'Impresszionista zenekari vázlatok',
+      },
+      {
+        artist: 'Ralph Vaughan Williams',
+        workOrAlbum: 'A pacsirta röpte (The Lark Ascending)',
+        year: '1914 / 1920',
+        connection:
+          'Ütemvonal nélküli, pentaton-dór szólóhegedű-madárdal: az I. világháború előestéjének elvesztett békés hajnala',
+        genre: 'Angol pasztorális hegedűrománc',
+      },
+      {
+        artist: 'Bartók Béla',
+        workOrAlbum: 'Zene húros hangszerekre, ütőkre és cselesztára (III. Adagio)',
+        year: '1936',
+        connection:
+          '20. századi „Éjszaka zenéje” (Nachtmusik): xilofon-kopogás, üstdob-glissando, cseleszta és antifonális vonóskari susogás hídformában',
+        genre: '20. századi kamarazenekari főmű',
+      },
+      {
+        artist: 'Cage / Messiaen / Eno / Schafer / Richter / Hisaishi / C418',
+        workOrAlbum:
+          '4′33″ / Catalogue d\'oiseaux / Music for Airports / Sleep / Mononoke / Minecraft',
+        year: '1952 - 2026',
+        connection:
+          'A csend válsága és az aktív hallgatás: valós madárdal-filozófia, hangtáj-ökológia, posztminimalista alvászene és kelet-nyugati csendtér',
+        genre: 'Ambient, ekomuzikológia, kortárs film- és játékzene',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Társasági éjszaka (Händel, Mozart) kontra romantikus szorongás (Schubert, Chopin): A 18. századi „Nachtmusik” (éjszakai szerenád) még szabad ég alatti, fáklyás vagy kerti közösségi szórakozás volt, világos funkcionális tonalitással (Ellen Bakulina, 2017; Channan Willner, 1996). Az éjszaka jelentésének gyökeres megfordulása a 19. század elején következett be: Schubert A rémkirályában (1815; Gabriela Coca, 2010) és Téli utazásában (1827; Natasha Loges, 2021; René Rusch, 2014) az éjszaka a félelem és az egzisztenciális elmagányosodás belső terévé vált, amelyet Chopin az op. 9 noktürnökben (William Rothstein, 2005) a magányos zongora gyertyafényes lírájává nemesített.',
+      '2. Dvořák 1893-as „népek hajnala” vitája: A közkeletű legendával ellentétben Dvořák a IX. („Az Újvilágból”) szimfóniában nem idézett szó szerint kész afroamerikai spirituálékat vagy őslakos dallamokat. Veronika Vejvodová (2019) és Hartmut Schick (1994) forráskritikai kutatásai rámutatnak, hogy Dvořák a Harry T. Burleigh-től megismert amerikai spirituálék pentaton, szinkópázott, leszállított 7. fokú dallamjegyeiben felismerte azok mély szerkezeti rokonságát saját cseh-szláv népzenei örökségével, és ebből alkotott egyetemes, eredeti szimfonikus témákat.',
+      '3. Debussy „impresszionizmus” címkéjének forráskritikája, a gamelán és Hokusai: Maga Claude Debussy elutasította az „impresszionista” skatulyát, mert a művei (különösen az 1905-ös La mer) szigorúan felépített, rejtett ciklikus és motivikus architektúrára épülnek (Gregory J. Marion, 2007). Mark McFarland (2009) és Jessica E. Stankis (2015) elemzései bizonyítják, hogy az 1889-es párizsi világkiállítás jávai gamelánzenekara és a japán fametszetek (Hokusai Nagy hulláma a La mer borítóján) nem puszta egzotikus díszítések voltak, hanem a nyugati funkcionális harmónia és zenekari textúra gyökeres megújítását indították el.',
+      '4. Satie bútorzenéjétől Brian Eno ambient-paradoxonáig és a figyelemgazdaságig: Erik Satie 1920-as „musique d\'ameublement” kísérlete (Peter Dayan, 2009) és Brian Eno 1978-as Ambient 1: Music for Airports kiáltványa (Marta García Quiñones, 2022) tudatosan kettős hallgatási módot célzott meg („olyan ignorálható, amilyen érdekes”). R. Murray Schafer hangtáj-ökológiája (Hollis Taylor, Andrew Wright Hurley, 2015) és Olivier Messiaen természetfigyelése (Jonas Lundblad, 2022) ugyanakkor arra figyelmeztet a 21. századi algoritmikus „alvós” lejátszási listák korában, hogy a zene legnagyobb ajándéka nem a passzív eltompulás, hanem az elmélyült, aktív figyelem visszaszerzése.',
+    ],
+    relatedVideoIds: [
+      'vid-eno-ambient-interview',
+      'vid-richter-tiny-desk',
+      'vid-hisaishi-mononoke-vienna',
+      'vid-c418-minecraft-sweden-live',
+      'vid-schafer-listen-soundscape',
+      'vid-messiaen-catalogue-oiseaux',
     ],
   },
 ];
+
+export const UPCOMING_LINEAGE_PREVIEWS: readonly UpcomingLineagePreview[] = [];
 
 export function getLineageThreadById(id: string): LineageThread | undefined {
   return LINEAGE_THREADS.find((thread) => thread.id === id);

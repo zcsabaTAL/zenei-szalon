@@ -166,12 +166,29 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'lisi-2026',
   'atkinson-2019',
   'medina-gray-2019',
+  // Wave 44: 15 live-verified Open Access scholarly citations (+ 1 Open Music Theory v2 textbook chapter below)
+  'coca-2010',
+  'loges-2021',
+  'rusch-2014',
+  'rothstein-2005',
+  'lehner-2010',
+  'unlu-dinc-2024',
+  'vejvodova-2019',
+  'schick-1994',
+  'dayan-2009',
+  'marion-2007',
+  'mcfarland-2009',
+  'stankis-2015',
+  'taylor-hurley-2015',
+  'garcia-quinones-2022',
+  'lundblad-2022',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
   'omt-sonata-theory',
   'omt-modal-mixture',
   'omt-meter-rhythm',
+  'omt-collections-2021',
 ]);
 
 const JOURNAL_CITATION_IDS = new Set<string>([
@@ -1339,6 +1356,169 @@ export const CITATION_SOURCE_LINKS: Readonly<
     {
       label: 'Teljes cikk PDF (Music Theory Online OA)',
       url: 'https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.pdf',
+      kind: 'archive',
+    },
+  ],
+  // Wave 44: 16 live-verified Open Access scholarly & Open Music Theory v2 links
+  'coca-2010': [
+    {
+      label: 'Teljes cikk (Studia UBB Musica OA)',
+      url: 'https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/view/9010',
+      kind: 'archive',
+    },
+  ],
+  'loges-2021': [
+    {
+      label: 'Teljes cikk (ZGMTH OA)',
+      url: 'https://www.gmth.de/zeitschrift/artikel/1130.aspx',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.31751/1130',
+      kind: 'doi',
+    },
+  ],
+  'rusch-2014': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.14.20.3/mto.14.20.3.rusch.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.20.3.12',
+      kind: 'doi',
+    },
+  ],
+  'rothstein-2005': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.05.11.1/mto.05.11.1.rothstein.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.11.1.3',
+      kind: 'doi',
+    },
+  ],
+  'lehner-2010': [
+    {
+      label: 'Teljes cikk (ZGMTH OA)',
+      url: 'https://www.gmth.de/zeitschrift/artikel/600.aspx',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.31751/600',
+      kind: 'doi',
+    },
+  ],
+  'unlu-dinc-2024': [
+    {
+      label: 'Teljes cikk (Studia UBB Musica OA)',
+      url: 'https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/view/7267',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.24193/subbmusica.2024.1.12',
+      kind: 'doi',
+    },
+  ],
+  'vejvodova-2019': [
+    {
+      label: 'Teljes cikk PDF (Musicalia, National Museum Prague OA)',
+      url: 'https://publikace.nm.cz/en/file/416d7564fa55bb3c51f09126dab333b5/20595/Musicalia%202019%2005%20114-149%20web.pdf',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.37520/muscz.2019.004',
+      kind: 'doi',
+    },
+  ],
+  'schick-1994': [
+    {
+      label: 'Teljes tanulmány (LMU Open Access, München)',
+      url: 'https://epub.ub.uni-muenchen.de/5755/',
+      kind: 'archive',
+    },
+  ],
+  'dayan-2009': [
+    {
+      label: 'Teljes tanulmány PDF (Edinburgh Research Explorer OA)',
+      url: 'https://www.pure.ed.ac.uk/ws/files/9197272/Truth_in_Art_and_Erik_Saties_Judgement.pdf',
+      kind: 'archive',
+    },
+  ],
+  'marion-2007': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.07.13.1/mto.07.13.1.marion.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.13.1.1',
+      kind: 'doi',
+    },
+  ],
+  'mcfarland-2009': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.09.15.2/mto.09.15.2.mcfarland.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.15.2.7',
+      kind: 'doi',
+    },
+  ],
+  'stankis-2015': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.15.21.1/mto.15.21.1.stankis.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.15.21.1.7',
+      kind: 'doi',
+    },
+  ],
+  'taylor-hurley-2015': [
+    {
+      label: 'Teljes cikk (Journal of Music Research Online OA)',
+      url: 'https://www.jmro.org.au/index.php/main/article/view/22',
+      kind: 'archive',
+    },
+  ],
+  'garcia-quinones-2022': [
+    {
+      label: 'Teljes cikk (Transposition / OpenEdition OA)',
+      url: 'https://journals.openedition.org/transposition/7314',
+      kind: 'archive',
+    },
+  ],
+  'lundblad-2022': [
+    {
+      label: 'Teljes cikk (Swedish Journal of Music Research OA)',
+      url: 'https://publicera.kb.se/stm-sjm/article/view/8896',
+      kind: 'archive',
+    },
+  ],
+  'omt-collections-2021': [
+    {
+      label: 'Collections: Pentatonic, Whole-Tone, Octatonic (Open Music Theory v2)',
+      url: 'https://viva.pressbooks.pub/openmusictheory/chapter/collections/',
+      kind: 'archive',
+    },
+    {
+      label: 'Diatonic Modes (Open Music Theory v2)',
+      url: 'https://viva.pressbooks.pub/openmusictheory/chapter/diatonic-modes/',
       kind: 'archive',
     },
   ],
@@ -7739,6 +7919,492 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['williams-star-wars-suite'],
     relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
   },
+  // Wave 44: 4 new composers, 7 new canonical works, and 9 new performers with verified Wikipedia entries
+  {
+    id: 'wiki-composer-schubert',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Franz Schubert (1797 - 1828)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1797 - 1828',
+    summary:
+      'Osztrák zeneszerző, a romantikus műdal (Kunstlied) megteremtője, több mint 600 dal (köztük A rémkirály és a Téli utazás), szimfóniák és kamarazenei főművek alkotója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Franz_Schubert',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Franz_Schubert',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-erlkonig', 'schubert-winterreise'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-composer-chopin',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Frédéric Chopin (1810 - 1849)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1810 - 1849',
+    summary:
+      'Lengyel-francia romantikus zeneszerző és zongoraművész, a „zongora költője”, a noktürn, ballada, mazurka és polonéz halhatatlan mestere.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'chopin',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto', 'node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-composer-satie',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Erik Satie (1866 - 1925)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1866 - 1925',
+    summary:
+      'Francia zeneszerző és zongoraművész, a Három Gymnopédie, a Gnossienne-ek és a „bútorzene” (musique d\'ameublement) megalkotója, a modern minimalizmus és ambient előfutára.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Erik_Satie',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Erik_Satie',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'satie',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-ambient-soundscape-active-listening',
+    ],
+  },
+  {
+    id: 'wiki-composer-debussy',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Claude Debussy (1862 - 1918)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1862 - 1918',
+    summary:
+      'Francia zeneszerző, a 20. századi hangszín-harmónia megújítója, a Suite bergamasque (Clair de lune), A tenger (La mer) és a Pelléas et Mélisande alkotója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Claude_Debussy',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Claude_Debussy',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-suite-bergamasque', 'debussy-la-mer'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'wiki-work-schubert-erlkonig',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Franz Schubert: A rémkirály (Erlkönig), op. 1, D. 328 (1815)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1815',
+    summary:
+      'Goethe balladájának keletkezése, Schubert négy kéziratos változata, a négy szereplő zenei ábrázolása és az 1821-es bécsi ősbemutató.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_r%C3%A9mkir%C3%A1ly',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Erlk%C3%B6nig_(Schubert)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: [
+      'node-romantic-lied-durchkomponiert',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'wiki-work-schubert-winterreise',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Franz Schubert: Téli utazás (Winterreise), op. 89, D. 911 (1827)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1827',
+    summary:
+      'Wilhelm Müller 24 versének kétlépcsős megzenésítése, a ciklus dalainak listája, hangnemi íve és a Der Leiermann utóélete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/T%C3%A9li_utaz%C3%A1s_(dalciklus)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Winterreise',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: [
+      'node-romantic-lied-durchkomponiert',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'wiki-work-chopin-nocturnes-op9',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Frédéric Chopin: Három noktürn, op. 9 (1830 - 1832)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1832',
+    summary:
+      'A b-moll (op. 9/1), a világhírű Esz-dúr (op. 9/2) és a H-dúr (op. 9/3) noktürn szerkezete, Marie Pleyel ajánlása és kiadástörténete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Nokt%C3%BCrn%C3%B6k,_op._9_(Chopin)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Nocturnes,_Op._9_(Chopin)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'chopin',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto', 'node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-work-dvorak-sym9',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Antonín Dvořák: IX. („Az Újvilágból”) szimfónia, op. 95 (1893)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1893',
+    summary:
+      'Az 1893-as Carnegie Hall-ősbemutató, a négy tétel elemzése, a II. tétel angolkürt-szólója és a mű amerikai-cseh ihletése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/IX._szimf%C3%B3nia_(Dvo%C5%99%C3%A1k)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-sym9'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-thematic-transformation',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-work-satie-gymnopedies',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Erik Satie: Három Gymnopédie (Trois Gymnopédies, 1888)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1888',
+    summary:
+      'A három montmartre-i zongoradarab keletkezése, antikizáló elnevezése, Debussy 1896-os zenekari átirata és 20. századi ambient-utóélete.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Gymnop%C3%A9dies',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Gymnop%C3%A9dies',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'satie',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-ambient-soundscape-active-listening',
+    ],
+  },
+  {
+    id: 'wiki-work-debussy-suite-bergamasque',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Claude Debussy: Suite bergamasque (Clair de lune, 1890 - 1905)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1905',
+    summary:
+      'A négytételes zongoraszvit (Prélude, Menuet, Clair de lune, Passepied) Verlaine-ihletése, 1905-ös átdolgozása és a Holdfény elemzése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Suite_bergamasque',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Suite_bergamasque',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-suite-bergamasque'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'wiki-work-debussy-la-mer',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Claude Debussy: A tenger (La mer, 1905)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1905',
+    summary:
+      'A három szimfonikus vázlat keletkezése Bourgogne-ban és Eastbourne-ben, Hokusai Nagy hullám borítója, 1905-ös ősbemutatója és hangszerelése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_tenger_(Debussy)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/La_mer_(Debussy)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-la-mer'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'wiki-performer-matthias-goerne',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Énekművész',
+    title: 'Matthias Goerne (szül. 1967)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1967',
+    summary:
+      'Német bariton, Dietrich Fischer-Dieskau és Elisabeth Schwarzkopf tanítványa, a harmonia mundi tizenkét lemezes Schubert-dalösszkiadásának főszereplője.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Matthias_Goerne',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'matthias-goerne',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-andreas-haefliger',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Andreas Haefliger (szül. 1962)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1962',
+    summary:
+      'Svájci zongoraművész, a bécsi klasszika és romantika nemzetközi szólistája és Matthias Goerne állandó Schubert-kamarapartnere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Andreas_Haefliger',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'andreas-haefliger',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-konstantin-krimmel',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Énekművész',
+    title: 'Konstantin Krimmel (szül. 1993)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1993',
+    summary:
+      'Német-román lírai-drámai bariton, a Bajor Állami Operaház tagja és az Alpha Classics Schubert- és balladalemezeinek ünnepelt dalénekese.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Konstantin_Krimmel',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'konstantin-krimmel',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-ammiel-bushakevitz',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Ammiel Bushakevitz (szül. 1986)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1986',
+    summary:
+      'Izraeli-dél-afrikai születésű zongoraművész, Dietrich Fischer-Dieskau egyik utolsó magántanítványa és elismert Schubert-specialista.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Ammiel_Bushakevitz',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'ammiel-bushakevitz',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-thomas-quasthoff',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Énekművész',
+    title: 'Thomas Quasthoff (szül. 1959)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1959',
+    summary:
+      'Háromszoros Grammy-díjas német basszbariton, a német Lieder- és oratóriumirodalom korszakos tolmácsolója (2005-ös élő Winterreise Daniel Barenboimmal).',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Thomas_Quasthoff',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'thomas-quasthoff',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-dietrich-fischer-dieskau',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Énekművész',
+    title: 'Dietrich Fischer-Dieskau (1925 - 2012)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1925 - 2012',
+    summary:
+      'A 20. század egyik legnagyobb hatású német bariton dalénekese, akinek Gerald Moore-ral készült 1955-ös Téli utazása generációk etalonja.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Dietrich_Fischer-Dieskau',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Dietrich_Fischer-Dieskau',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'dietrich-fischer-dieskau',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-gerald-moore',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Gerald Moore (1899 - 1987)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1899 - 1987',
+    summary:
+      'Legendás brit dalzongorista, aki a zongorakíséretet egyenrangú kamarazenei művészetté emelte Dietrich Fischer-Dieskau és a 20. század nagy énekesei oldalán.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Gerald_Moore',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'gerald-moore',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'wiki-performer-reinbert-de-leeuw',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Reinbert de Leeuw (1938 - 2020)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1938 - 2020',
+    summary:
+      'Holland zongoraművész, karmester és zeneszerző, a Schönberg Ensemble alapítója és Erik Satie zongorazenéjének korszakos tolmácsolója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Reinbert_de_Leeuw',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'reinbert-de-leeuw',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: ['node-ambient-soundscape-active-listening'],
+  },
+  {
+    id: 'wiki-performer-bruno-canino',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Bruno Canino (szül. 1935)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1935',
+    summary:
+      'Olasz zongoraművész és zeneszerző, a milánói Konzervatórium professzora és a 20. századi olasz kamarazene nagymestere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Bruno_Canino',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bruno-canino',
+    relatedWorkIds: ['debussy-suite-bergamasque'],
+    relatedConceptIds: ['node-impressionist-timbre-whole-tone'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -9099,6 +9765,166 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
       'node-film-leitmotif-adaptive-scoring',
       'node-passacaglia-ostinato',
       'node-octatonic-polytonality',
+    ],
+  },
+  // Wave 44: 7 EU public-domain IMSLP scores (Schubert d.1828, Chopin d.1849, Dvorak d.1904, Debussy d.1918, Satie d.1925; ZERO IMSLP for any protected related-video composer!)
+  {
+    id: 'imslp-schubert-erlkonig',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Franz Schubert: A rémkirály (Erlkönig), op. 1, D. 328 (kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / első kiadás és összkiadás, EU közkincs)',
+    yearLabel: '1815',
+    summary:
+      'Ének-zongora kotta és mind a négy történeti változat (Schubert halála: 1828, EU közkincs) a triolás oktáv-vágta és a négy szereplő követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Erlk%C3%B6nig%2C_D.328_(Schubert%2C_Franz)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: [
+      'node-romantic-lied-durchkomponiert',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'imslp-schubert-winterreise',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Franz Schubert: Téli utazás (Winterreise), op. 89, D. 911 (kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Haslinger 1828 és összkiadás, EU közkincs)',
+    yearLabel: '1827',
+    summary:
+      'A teljes 24 dalos ciklus eredeti magas és transzponált mély hangú kottái (Schubert halála: 1828, EU közkincs) a Gute Nachttól a Der Leiermannig.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Winterreise%2C_D.911_(Schubert%2C_Franz)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: [
+      'node-romantic-lied-durchkomponiert',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'imslp-chopin-nocturnes-op9',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Frédéric Chopin: Három noktürn, op. 9 (kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / első kiadások és zongora-összkiadás, EU közkincs)',
+    yearLabel: '1832',
+    summary:
+      'Szólózongora-kották mindhárom op. 9 noktürnhöz (b-moll, Esz-dúr, H-dúr; Chopin halála: 1849, EU közkincs) a bel canto díszítések és pedáljelzések tanulmányozásához.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Nocturnes%2C_Op.9_(Chopin%2C_Fr%C3%A9d%C3%A9ric)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'chopin',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto', 'node-rubato-agogics'],
+  },
+  {
+    id: 'imslp-dvorak-sym9',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Antonín Dvořák: IX. („Az Újvilágból”) szimfónia, op. 95 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Simrock 1894 és teljes partitúra, EU közkincs)',
+    yearLabel: '1893',
+    summary:
+      'Teljes zenekari partitúra (Dvořák halála: 1904, EU közkincs) az I. tétel kürt-főtémájának, a II. tétel angolkürt-szólójának és a IV. tétel ciklikus fináléjának követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Symphony_No.9%2C_Op.95_(Dvo%C5%99%C3%A1k%2C_Anton%C3%ADn)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-sym9'],
+    relatedConceptIds: [
+      'node-sonata-form-architecture',
+      'node-thematic-transformation',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'imslp-satie-gymnopedies',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Erik Satie: Három Gymnopédie (3 Gymnopédies, 1888, kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / zongorakotta és Debussy-átirat, EU közkincs)',
+    yearLabel: '1888',
+    summary:
+      'A három eredeti zongoradarab kottája és autográf forrásai (Satie halála: 1925, EU közkincs) a Gmaj7 - Dmaj7 akkord-inga és a modális dallamok követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie%2C_Erik)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'satie',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-ambient-soundscape-active-listening',
+    ],
+  },
+  {
+    id: 'imslp-debussy-suite-bergamasque',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Claude Debussy: Suite bergamasque, CD 82 (Clair de lune, kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Fromont 1905 első kiadás, EU közkincs)',
+    yearLabel: '1905',
+    summary:
+      'A teljes négytételes zongoraszvit kottája (Debussy halála: 1918, EU közkincs) a Prélude, a Menuet, a Desz-dúr Clair de lune és a Passepied követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Suite_bergamasque%2C_CD_82_(Debussy%2C_Claude)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-suite-bergamasque'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-modal-scales-phrygian-acoustic',
+    ],
+  },
+  {
+    id: 'imslp-debussy-la-mer',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Claude Debussy: A tenger (La mer), CD 111 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Durand 1905 és 1909 partitúra, EU közkincs)',
+    yearLabel: '1905',
+    summary:
+      'Teljes nagyzenekari partitúra (Debussy halála: 1918, EU közkincs) a 16 szólócselló, a két hárfa, a harangjáték és az egészhangú tengeri harmóniák kottakövetéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/La_mer%2C_CD_111_(Debussy%2C_Claude)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-la-mer'],
+    relatedConceptIds: [
+      'node-impressionist-timbre-whole-tone',
+      'node-timbral-blend-stratification',
     ],
   },
 ];
@@ -11315,6 +12141,189 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['williams-star-wars-suite'],
     relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
   },
+  // Wave 44: 7 new MEK OSZK entries matching hungarianConnections.ts
+  {
+    id: 'mek-schubert-erlkonig',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Schubert balladahagyománya: Arany János és Weiner Leó magyar kamaraiskolája',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar lexikonforrások a 19. századi balladaművészet párhuzamairól (Arany János) és a budapesti Zeneakadémia Schubert-kamaraiskolájáról (Weiner Leó).',
+    laymanSummary:
+      'Fedezd fel a magyar nemzeti könyvtár forrásaiban Arany János balladái és Weiner Leó kamarazenei örökségének kapcsolatát Schubert világával.',
+    externalLinks: [
+      {
+        label: 'Arany János (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC00003/00412.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Weiner Leó (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC16920/17011.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-erlkonig'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'mek-schubert-winterreise',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A Téli utazás magyar befogadása: Tóth Aladár és Dohnányi Ernő',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források Tóth Aladár zeneesztétikai írásairól és Dohnányi Ernő budapesti Schubert-hagyományáról.',
+    laymanSummary:
+      'Olvass utána a MEK lexikonban a két magyar mesternek, akik itthon megismertették a közönséggel Schubert Téli utazásának mélységét.',
+    externalLinks: [
+      {
+        label: 'Tóth Aladár (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC15363/15881.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'schubert',
+    relatedWorkIds: ['schubert-winterreise'],
+    relatedConceptIds: ['node-romantic-lied-durchkomponiert'],
+  },
+  {
+    id: 'mek-chopin-nocturnes-op9',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Chopin és Liszt Ferenc párizsi barátsága, valamint a magyar zongoraiskola',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források Liszt Ferencről (Chopin párizsi barátja és első életrajzírója) és Dohnányi Ernő zeneakadémiai Chopin-örökségéről.',
+    laymanSummary:
+      'Ismerd meg Liszt Ferenc és Chopin párizsi barátságának és a magyar Chopin-zongorajáték hagyományának hiteles magyar forrásait.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'chopin',
+    relatedWorkIds: ['chopin-nocturnes-op9'],
+    relatedConceptIds: ['node-nocturne-rubato-belcanto'],
+  },
+  {
+    id: 'mek-dvorak-sym9',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Dvořák magyar kapcsolatai: a győri Richter János és Hubay Jenő',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a győri születésű karmesteróriás, Richter János Dvořák-pártfogásáról és Hubay Jenő budapesti zenei köréről.',
+    laymanSummary:
+      'Nézd meg a MEK lexikonban a győri születésű Richter János életútját, aki elindította Dvořák nemzetközi sikertörténetét!',
+    externalLinks: [
+      {
+        label: 'Richter János (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/13015.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Hubay Jenő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC05727/06627.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-sym9'],
+    relatedConceptIds: ['node-ethnomusicology-folk-research'],
+  },
+  {
+    id: 'mek-satie-gymnopedies',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Erik Satie francia modernizmusának magyar hídja: Lajtha László és az újzenei műhelyek',
+    subtitle: 'Magyarország a XX. században és Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források a II. világháború utáni hazai kísérleti zenéről és Lajtha László párizsi kapcsolatairól.',
+    laymanSummary:
+      'Fedezd fel a magyar nemzeti könyvtár írásaiban, hogyan kapcsolódott a 20. századi magyar zene Párizs újító szelleméhez.',
+    externalLinks: [
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Lajtha László (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09075.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'satie',
+    relatedWorkIds: ['satie-gymnopedies'],
+    relatedConceptIds: ['node-ambient-soundscape-active-listening'],
+  },
+  {
+    id: 'mek-debussy-suite-bergamasque',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Verlaine, a Clair de lune és a magyar szimbolizmus: Kosztolányi Dezső és a századforduló zenéje',
+    subtitle: 'Magyar Életrajzi Lexikon és Magyarország a XX. században · MEK OSZK',
+    summary:
+      'Magyar források Kosztolányi Dezső Verlaine-fordításairól és a századforduló magyar zenéjének Debussy-ihletéséről.',
+    laymanSummary:
+      'Olvasd el a MEK OSZK forrásaiban, hogyan találkozott Kosztolányi Dezső szimbolista költészete és a századfordulós budapesti zene Debussy Holdfényével.',
+    externalLinks: [
+      {
+        label: 'Kosztolányi Dezső (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08480.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'A századforduló zenéje (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-suite-bergamasque'],
+    relatedConceptIds: ['node-impressionist-timbre-whole-tone'],
+  },
+  {
+    id: 'mek-debussy-la-mer',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Kodály Zoltán 1907-es párizsi Debussy-élménye és Bartók pentaton fordulata',
+    subtitle: 'Magyar Életrajzi Lexikon és Magyarország a XX. században · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források Kodály Zoltán 1907-es párizsi útjáról, valamint Debussy, Bartók és Kodály szellemi találkozásáról.',
+    laymanSummary:
+      'Tudd meg a magyar nemzeti könyvtár forrásaiból, hogyan változtatta meg Kodály 1907-es párizsi Debussy-kottacsomagja Bartók és a magyar zene egész 20. századát!',
+    externalLinks: [
+      {
+        label: 'Kodály Zoltán (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC07165/08165.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Bartók és Kodály pályája csúcsán (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'debussy',
+    relatedWorkIds: ['debussy-la-mer'],
+    relatedConceptIds: ['node-impressionist-timbre-whole-tone'],
+  },
 ];
 
 export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -12588,6 +13597,95 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Video game music',
       url: 'https://en.wikipedia.org/wiki/Video_game_music',
+      kind: 'wikipedia-en',
+    },
+  ],
+  // Wave 44: 4 new concepts
+  'node-romantic-lied-durchkomponiert': [
+    {
+      label: 'Magyar Wikipédia · A rémkirály',
+      url: 'https://hu.wikipedia.org/wiki/A_r%C3%A9mkir%C3%A1ly',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Téli utazás (dalciklus)',
+      url: 'https://hu.wikipedia.org/wiki/T%C3%A9li_utaz%C3%A1s_(dalciklus)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Lied',
+      url: 'https://en.wikipedia.org/wiki/Lied',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Through-composed music',
+      url: 'https://en.wikipedia.org/wiki/Through-composed_music',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-nocturne-rubato-belcanto': [
+    {
+      label: 'Magyar Wikipédia · Noktürnök, op. 9 (Chopin)',
+      url: 'https://hu.wikipedia.org/wiki/Nokt%C3%BCrn%C3%B6k,_op._9_(Chopin)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Nocturne',
+      url: 'https://en.wikipedia.org/wiki/Nocturne',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Tempo rubato',
+      url: 'https://en.wikipedia.org/wiki/Tempo_rubato',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-impressionist-timbre-whole-tone': [
+    {
+      label: 'Magyar Wikipédia · Claude Debussy',
+      url: 'https://hu.wikipedia.org/wiki/Claude_Debussy',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · A tenger (Debussy)',
+      url: 'https://hu.wikipedia.org/wiki/A_tenger_(Debussy)',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Impressionism in music',
+      url: 'https://en.wikipedia.org/wiki/Impressionism_in_music',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Whole-tone scale',
+      url: 'https://en.wikipedia.org/wiki/Whole-tone_scale',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Pentatonic scale',
+      url: 'https://en.wikipedia.org/wiki/Pentatonic_scale',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-ambient-soundscape-active-listening': [
+    {
+      label: 'Magyar Wikipédia · Erik Satie',
+      url: 'https://hu.wikipedia.org/wiki/Erik_Satie',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Gymnopédies',
+      url: 'https://hu.wikipedia.org/wiki/Gymnop%C3%A9dies',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Ambient music',
+      url: 'https://en.wikipedia.org/wiki/Ambient_music',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Acoustic ecology',
+      url: 'https://en.wikipedia.org/wiki/Acoustic_ecology',
       kind: 'wikipedia-en',
     },
   ],
