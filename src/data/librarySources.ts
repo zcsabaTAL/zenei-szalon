@@ -154,6 +154,18 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'ginsborg-sep-kant-aesthetics',
   'thornton-iep-freud',
   'bell-sep-communitarianism',
+  // Wave 43: 11 live-verified Open Access scholarly & philosophical citations
+  'kania-2017',
+  'gorodeisky-2016',
+  'fodor-2011',
+  'lee-2023',
+  'salmonson-2019',
+  'santoso-2023',
+  'doge-2018',
+  'veenstra-2017',
+  'lisi-2026',
+  'atkinson-2019',
+  'medina-gray-2019',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -1249,6 +1261,84 @@ export const CITATION_SOURCE_LINKS: Readonly<
     {
       label: 'Teljes szócikk (Stanford Encyclopedia of Philosophy OA)',
       url: 'https://plato.stanford.edu/entries/communitarianism/',
+      kind: 'archive',
+    },
+  ],
+  // Wave 43: 11 live-verified Open Access citations
+  'kania-2017': [
+    {
+      label: 'Teljes szócikk (Stanford Encyclopedia of Philosophy OA)',
+      url: 'https://plato.stanford.edu/entries/music/',
+      kind: 'archive',
+    },
+  ],
+  'gorodeisky-2016': [
+    {
+      label: 'Teljes szócikk (Stanford Encyclopedia of Philosophy OA)',
+      url: 'https://plato.stanford.edu/entries/aesthetics-19th-romantic/',
+      kind: 'archive',
+    },
+  ],
+  'fodor-2011': [
+    {
+      label: 'Teljes cikk (Studia UBB Musica OA)',
+      url: 'https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/view/8948',
+      kind: 'archive',
+    },
+  ],
+  'lee-2023': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.23.29.4/mto.23.29.4.lee.html',
+      kind: 'archive',
+    },
+  ],
+  'salmonson-2019': [
+    {
+      label: 'Teljes cikk (Nota Bene, Western University OA)',
+      url: 'https://ojs.lib.uwo.ca/index.php/notabene/article/view/8144',
+      kind: 'archive',
+    },
+  ],
+  'santoso-2023': [
+    {
+      label: 'Teljes cikk (Jurnal Seni Musik OA)',
+      url: 'https://ojs.uph.edu/index.php/JSM/article/view/6782',
+      kind: 'archive',
+    },
+  ],
+  'doge-2018': [
+    {
+      label: 'Teljes cikk (Musicologica Olomucensia OA)',
+      url: 'https://musicologica.upol.cz/artkey/mus-201801-0009.php',
+      kind: 'archive',
+    },
+  ],
+  'veenstra-2017': [
+    {
+      label: 'Teljes dolgozat (Utrecht University Repository OA)',
+      url: 'https://studenttheses.uu.nl/handle/20.500.12932/27955',
+      kind: 'archive',
+    },
+  ],
+  'lisi-2026': [
+    {
+      label: 'Teljes dolgozat (University of Auckland ResearchSpace OA)',
+      url: 'https://hdl.handle.net/2292/75666',
+      kind: 'archive',
+    },
+  ],
+  'atkinson-2019': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.19.25.2/mto.19.25.2.atkinson.html',
+      kind: 'archive',
+    },
+  ],
+  'medina-gray-2019': [
+    {
+      label: 'Teljes cikk PDF (Music Theory Online OA)',
+      url: 'https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.pdf',
       kind: 'archive',
     },
   ],
@@ -7312,6 +7402,343 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
     relatedConceptIds: ['node-virtuosity-soloist-individualism'],
   },
+  // Wave 43: 4 composers + 4 works + 6 performers (14 verified Wikipedia items)
+  {
+    id: 'wiki-composer-berlioz',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Hector Berlioz (1803 - 1869)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1803 - 1869',
+    summary:
+      'A francia romantika látnoki szimfonikusa, a modern hangszereléstan és az 1830-as Fantasztikus szimfónia idée fixe technikájának megteremtője.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Hector_Berlioz',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hector_Berlioz',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'berlioz',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'wiki-composer-smetana',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Bedřich Smetana (1824 - 1884)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1824 - 1884',
+    summary:
+      'A cseh nemzeti zeneiskola megteremtője, Az eladott menyasszony és a teljes siketségben komponált Hazám (Moldva) szimfonikus ciklus szerzője.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Bed%C5%99ich_Smetana',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'smetana',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-ethnomusicology-folk-research',
+    ],
+  },
+  {
+    id: 'wiki-composer-holst',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Gustav Holst (1874 - 1934)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1874 - 1934',
+    summary:
+      'Angol zeneszerző és zenetanár, Ralph Vaughan Williams barátja és az 1914 - 1916-os A bolygók szimfonikus szvit alkotója.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Gustav_Holst',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Gustav_Holst',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'holst',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-english-pastoral-modality',
+    ],
+  },
+  {
+    id: 'wiki-composer-john-williams',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'John Williams (szül. 1932)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1932',
+    summary:
+      'Ötszörös Oscar-díjas amerikai zeneszerző és karmester, a Star Wars-szvit, a Schindler listája, az Indiana Jones és számos koncertmű szerzője.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/John_Williams_(zeneszerz%C5%91)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/John_Williams',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'john-williams',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
+  {
+    id: 'wiki-work-berlioz-symphonie-fantastique',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Hector Berlioz: Fantasztikus szimfónia, op. 14 (1830)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1830',
+    summary:
+      'Az 1830-as párizsi bemutató, Harriet Smithson ihletése, az öt tétel programja, az idée fixe és a boszorkányszombati Dies irae története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Fantasztikus_szimf%C3%B3nia',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Symphonie_fantastique',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'berlioz',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-danse-macabre-dies-irae',
+    ],
+  },
+  {
+    id: 'wiki-work-smetana-moldau',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Bedřich Smetana: Hazám (Má vlast) - Moldva / Vltava (1874)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1874',
+    summary:
+      'A hattételes Hazám szimfonikus költemény-ciklus és második darabja, a Moldva (Vltava) kilenc tájképi jelenetének és keletkezésének áttekintése.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia · Hazám',
+        url: 'https://hu.wikipedia.org/wiki/Haz%C3%A1m',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia · Má vlast',
+        url: 'https://en.wikipedia.org/wiki/M%C3%A1_vlast',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'smetana',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'wiki-work-holst-planets',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Gustav Holst: A bolygók (The Planets), op. 32 (1914 - 1916)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1916',
+    summary:
+      'A hét asztrológiai tétel keletkezése, hatalmas hangszerelése, az 1918-as és 1920-as londoni bemutatók és a Neptunusz néma lezárása.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/A_bolyg%C3%B3k_(szvit)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/The_Planets',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'holst',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-passacaglia-ostinato',
+    ],
+  },
+  {
+    id: 'wiki-work-williams-star-wars-suite',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'John Williams: Star Wars-szvit (Csillagok háborúja filmzene, 1977 - 1980)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1977',
+    summary:
+      'Az 1977-es londoni London Symphony Orchestra-felvétel, a wagneri vezérmotívum-rendszer és az öttételes szimfonikus koncertszvit története.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Star_Wars_(soundtrack)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'john-williams',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-chromaticism-enharmony-tritone',
+    ],
+  },
+  {
+    id: 'wiki-performer-esa-pekka-salonen',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Esa-Pekka Salonen (szül. 1958)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1958',
+    summary:
+      'Világhírű finn karmester és zeneszerző, a Los Angeles Philharmonic, a Philharmonia Orchestra és a San Francisco Symphony korábbi főzeneigazgatója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Esa-Pekka_Salonen',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'esa-pekka-salonen',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: ['node-timbral-blend-stratification'],
+  },
+  {
+    id: 'wiki-performer-roland-boer',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Roland Böer (szül. 1970)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1970',
+    summary:
+      'Német karmester, a Staatsphilharmonie Nürnberg főzeneigazgatója és vezető európai operaházak vendégdirigense.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Roland_B%C3%B6er',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'roland-boer',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: ['node-program-vs-absolute-music'],
+  },
+  {
+    id: 'wiki-performer-andrew-manze',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Andrew Manze (szül. 1965)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1965',
+    summary:
+      'Brit karmester és barokk hegedűművész, az NDR Radiophilharmonie (Hannover) egykori vezető karmestere és a brit szimfonikus zene elismert tolmácsolója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Andrew_Manze',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'andrew-manze',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'wiki-performer-salvatore-di-vittorio',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Salvatore Di Vittorio (szül. 1967)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1967',
+    summary:
+      'Palermói születésű olasz karmester és zeneszerző, a Chamber Orchestra of New York zeneigazgatója és Respighi-kutató.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Salvatore_Di_Vittorio',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'salvatore-di-vittorio',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
+  {
+    id: 'wiki-performer-hugh-wolff',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Hugh Wolff (szül. 1953)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1953',
+    summary:
+      'Amerikai karmester, a frankfurti hr-Sinfonieorchester és a Belgian National Orchestra egykori vezető karmestere, a New England Conservatory professzora.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hugh_Wolff',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'hugh-wolff',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: ['node-timbral-blend-stratification'],
+  },
+  {
+    id: 'wiki-performer-bastien-stil',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester és zenekar',
+    title: 'Bastien Stil · Orchestre Philharmonique de Radio France',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'Párizs',
+    summary:
+      'A párizsi Orchestre Philharmonique de Radio France és francia vendégkarmestere, Bastien Stil 2025-ös John Williams Star Wars-estjének intézményi háttere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Orchestre Philharmonique de Radio France',
+        url: 'https://en.wikipedia.org/wiki/Orchestre_Philharmonique_de_Radio_France',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'bastien-stil',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -8600,6 +9027,78 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-russian-bell-prelude-rachmaninoff',
       'node-concerto-double-exposition-cadenza',
+    ],
+  },
+  // Wave 43: 3 EU public-domain IMSLP scores ONLY (Berlioz d.1869, Smetana d.1884, Holst d.1934; STRICTLY 0 IMSLP for living composer John Williams!)
+  {
+    id: 'imslp-berlioz-symphonie-fantastique',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Hector Berlioz: Fantasztikus szimfónia, op. 14 / H. 48 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / teljes zenekari partitúra és Liszt-zongoraátirat)',
+    yearLabel: '1830',
+    summary:
+      'Teljes zenekari partitúra (Berlioz halála: 1869, EU közkincs) mind az öt tétel, az idée fixe, a két hárfa, a négy üstdobos és a boszorkányszombati Dies irae követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Symphonie_fantastique,_H_48_(Berlioz,_Hector)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'berlioz',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-thematic-transformation',
+      'node-danse-macabre-dies-irae',
+    ],
+  },
+  {
+    id: 'imslp-smetana-moldau',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Bedřich Smetana: Hazám (Má vlast) - Moldva / Vltava, JB 1:112 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Urbánek 1880 és teljes partitúra)',
+    yearLabel: '1874',
+    summary:
+      'Teljes zenekari partitúra (Smetana halála: 1884, EU közkincs) a két forrástól a Moldva-főtémán, a polkán, a holdfényen és a Szent János-zuhatagon át a Vyšehrad-kódáig.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/M%C3%A1_vlast,_JB_1:112_(Smetana,_Bed%C5%99ich)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'smetana',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'imslp-holst-planets',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Gustav Holst: A bolygók (The Planets), op. 32 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Goodwin & Tabb 1921, EU közkincs)',
+    yearLabel: '1916',
+    summary:
+      'Teljes nagyzenekari partitúra és kétzongorás változat (Holst halála: 1934, EU közkincs) a Mars 5/4-es ostinatójának, a Jupiter himnuszának és a Neptunusz színpadon kívüli női karának kottakövetéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/The_Planets,_Op.32_(Holst,_Gustav)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'holst',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-passacaglia-ostinato',
+      'node-octatonic-polytonality',
     ],
   },
 ];
@@ -10696,6 +11195,126 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
     relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
+  // Wave 43: 4 verified MEK OSZK Hungarian connection items
+  {
+    id: 'mek-berlioz-symphonie-fantastique',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Berlioz 1846-os pesti látogatása, a Rákóczi-induló és Liszt Ferenc barátsága',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar lexikonforrások Liszt Ferenc 1830-as párizsi Berlioz-rajongásáról, Erkel Ferenc pesti korszakáról és Szabolcsi Bence zenetörténeti értékeléséről.',
+    laymanSummary:
+      'Olvasd el a Magyar Elektronikus Könyvtárban, hogyan fogadta Pest 1846-ban Berliozt és hogyan kötötte össze életre szóló barátság Liszt Ferenccel.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Erkel Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'berlioz',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: ['node-program-vs-absolute-music'],
+  },
+  {
+    id: 'mek-smetana-moldau',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Smetana Moldvája, Liszt prágai pártfogása és a magyar karmesterhagyomány',
+    subtitle: 'Magyar Életrajzi és Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar források Liszt Ferenc prágai támogatásáról, valamint Ferencsik János és Solti György legendás Smetana-interpretációiról.',
+    laymanSummary:
+      'Tudd meg a magyar lexikonokból, hogyan segítette Liszt Ferenc Smetana indulását, és kik voltak a Moldva legnagyobb magyar karmesterei.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Ferencsik János (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'smetana',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: ['node-program-vs-absolute-music'],
+  },
+  {
+    id: 'mek-holst-planets',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Gustav Holst századfordulós párhuzamai és a magyar karmesterek londoni Holst-hagyománya',
+    subtitle: 'Magyarország a XX. században és Magyar Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar források a századforduló népdal-reneszánszáról, valamint Doráti Antal és Solti György londoni szimfonikus pályájáról.',
+    laymanSummary:
+      'Ismerd meg a századforduló angol-magyar zenei párhuzamait és Doráti Antal valamint Solti György londoni szimfonikus örökségét.',
+    externalLinks: [
+      {
+        label: 'A századforduló zenéje (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Doráti Antal (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Solti György (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'holst',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: ['node-english-pastoral-modality'],
+  },
+  {
+    id: 'mek-williams-star-wars-suite',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'A közép-európai operahagyomány továbbélése és a 21. századi budapesti filmzenei élet',
+    subtitle: 'Magyarország a XX. században és Magyar Színházművészeti Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti háttér a II. világháború utáni hazai szimfonikus kultúráról és a budapesti Operaház romantikus vezérmotívum-hagyományáról.',
+    laymanSummary:
+      'Nézd meg a magyar nemzeti könyvtár forrásaiban azt a gazdag budapesti zenekari és operai hagyományt, amely John Williams filmzenéjével is rokonságban áll.',
+    externalLinks: [
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Állami Operaház (MSZL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'john-williams',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
 ];
 
 export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -11930,6 +12549,45 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Virtuoso',
       url: 'https://en.wikipedia.org/wiki/Virtuoso',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-program-vs-absolute-music': [
+    {
+      label: 'Magyar Wikipédia · Programzene',
+      url: 'https://hu.wikipedia.org/wiki/Programzene',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Magyar Wikipédia · Abszolút zene',
+      url: 'https://hu.wikipedia.org/wiki/Abszol%C3%BAt_zene',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Program music',
+      url: 'https://en.wikipedia.org/wiki/Program_music',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Absolute music',
+      url: 'https://en.wikipedia.org/wiki/Absolute_music',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-film-leitmotif-adaptive-scoring': [
+    {
+      label: 'Magyar Wikipédia · Vezérmotívum',
+      url: 'https://hu.wikipedia.org/wiki/Vez%C3%A9rmot%C3%ADvum',
+      kind: 'wikipedia-hu',
+    },
+    {
+      label: 'Angol Wikipédia · Leitmotif',
+      url: 'https://en.wikipedia.org/wiki/Leitmotif',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Angol Wikipédia · Video game music',
+      url: 'https://en.wikipedia.org/wiki/Video_game_music',
       kind: 'wikipedia-en',
     },
   ],

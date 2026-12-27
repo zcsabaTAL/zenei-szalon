@@ -40,22 +40,21 @@ describe('Wave 42 (v42): Hatáslánc #15 (A versenymű, a szólista születése 
     delete document.documentElement.dataset.theme;
   });
 
-  it('igazolja a v42 katalógus- és dosszié-lefedettséget (70 mű, 49/49 portrés zeneszerző, 148 előadó, 157/157 dosszié, 15 aktív + 2 készülő hatáslánc)', () => {
-    expect(SALON_WORKS).toHaveLength(70);
-    expect(COMPOSERS).toHaveLength(49);
+  it('igazolja a katalógus- és dosszié-lefedettséget (74 mű, 53/53 portrés zeneszerző, 154 előadó, 165/165 dosszié, 16 aktív + 1 készülő hatáslánc)', () => {
+    expect(SALON_WORKS).toHaveLength(74);
+    expect(COMPOSERS).toHaveLength(53);
     expect(COMPOSERS.every((composer) => Boolean(composer.portrait))).toBe(
       true,
     );
-    expect(PERFORMERS).toHaveLength(148);
+    expect(PERFORMERS).toHaveLength(154);
 
     const allRecordings = SALON_WORKS.flatMap((work) => work.recordings);
-    expect(allRecordings).toHaveLength(157);
-    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(157);
+    expect(allRecordings).toHaveLength(165);
+    expect(Object.keys(RECORDING_DOSSIERS)).toHaveLength(165);
 
-    expect(LINEAGE_THREADS).toHaveLength(15);
-    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(2);
+    expect(LINEAGE_THREADS).toHaveLength(16);
+    expect(UPCOMING_LINEAGE_PREVIEWS).toHaveLength(1);
     expect(UPCOMING_LINEAGE_PREVIEWS.map((preview) => preview.id)).toEqual([
-      'upcoming-symphonic-storytelling',
       'upcoming-night-nature-timbre',
     ]);
 

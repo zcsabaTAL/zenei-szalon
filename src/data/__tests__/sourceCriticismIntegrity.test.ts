@@ -8,10 +8,10 @@ import {
 
 const FORBIDDEN_DASH_REGEX = /[\u2013\u2014]/;
 
-describe('WP23-B / WP25-B / WP31-B / WP33 / WP39 / WP41 / WP42: Forrás-, kézirat- és kiadástörténeti műhely integritása (mind a 70 mű)', () => {
-  it('mind a 70 kanonikus műhöz pontosan egy forráskritikai bejegyzés tartozik árva kulcsok nélkül', () => {
+describe('WP23-B / WP25-B / WP31-B / WP33 / WP39 / WP41 / WP42 / WP43: Forrás-, kézirat- és kiadástörténeti műhely integritása (mind a 74 mű)', () => {
+  it('mind a 74 kanonikus műhöz pontosan egy forráskritikai bejegyzés tartozik árva kulcsok nélkül', () => {
     const entries = Object.entries(WORK_SOURCE_CRITICISM);
-    expect(entries).toHaveLength(70);
+    expect(entries).toHaveLength(74);
     expect(entries).toHaveLength(SALON_WORKS.length);
 
     const canonicalIds = new Set(SALON_WORKS.map((work) => work.id));

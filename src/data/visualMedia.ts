@@ -1538,6 +1538,94 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 26%',
     },
   },
+  'berlioz-symphonie-fantastique': {
+    coverPath: './covers/berlioz-symphonie-fantastique.jpg',
+    coverAlt:
+      'Francisco de Goya 1798-as „Boszorkányszombat” (El aquelarre) című olajfestménye',
+    coverCaption:
+      'Francisco de Goya: Boszorkányszombat (1798), a Fantasztikus szimfónia zárótételének vizuális párja',
+    coverCredit: 'Közkincs (Public Domain) · Francisco de Goya · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Witches_Sabbath_-_Google_Art_Project.jpg',
+    coverObjectPosition: 'center 32%',
+    galleryItem: {
+      path: './media/berlioz-symphonie-fantastique-gallery.jpg',
+      alt: 'Eugène Delacroix „A Szabadság vezeti a népet” című 1830-as festménye a párizsi Louvre-ban (2024-es restaurálás után)',
+      title: 'Eugène Delacroix: A Szabadság vezeti a népet (Párizs, 1830)',
+      caption:
+        'Eugène Delacroix 1830-as főműve (Louvre), pontosan a Fantasztikus szimfónia párizsi születésének és bemutatójának forradalmi évéből',
+      credit: 'Közkincs (Public Domain) · Eugène Delacroix · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:La_Liberté_guidant_le_peuple_-_Eugène_Delacroix_-_Musée_du_Louvre_Peintures_RF_129_-_après_restauration_2024.jpg',
+      objectPosition: 'center 30%',
+    },
+  },
+  'smetana-moldau': {
+    coverPath: './covers/smetana-moldau.jpg',
+    coverAlt:
+      'Alois Kirnig 1902-es festménye Prágáról és a Moldva folyóról a Letná-domb felől nézve',
+    coverCaption:
+      'Alois Kirnig: Prága és a Moldva a Letná-domb felől (1902)',
+    coverCredit: 'Közkincs (Public Domain) · Alois Kirnig · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Alois_Kirnig_-_Pohled_na_Malou_Stranu_z_nábřeží_pod_Letnou_(1902).jpg',
+    coverObjectPosition: 'center 42%',
+    galleryItem: {
+      path: './media/smetana-moldau-gallery.jpg',
+      alt: 'Zdenka Braunerová 1885-ös tájképe a Moldva öbléről Roztokynál',
+      title: 'Zdenka Braunerová: A Moldva öble Roztokynál (1885)',
+      caption:
+        'Zdenka Braunerová 1885-ös cseh tájképe a Moldva folyó békés, erdőszéli kanyarulatáról, egy évvel Smetana halála után',
+      credit: 'Közkincs (Public Domain) · Zdenka Braunerová · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Zdenka_Braunerová_-_Zátoka_Vltavy_v_Roztokách_(1885).jpg',
+      objectPosition: 'center 45%',
+    },
+  },
+  'holst-planets': {
+    coverPath: './covers/holst-planets.jpg',
+    coverAlt:
+      'Andreas Cellarius 1660-as Planisphaerium Copernicanum csillagtérképe a Harmonia Macrocosmica atlaszból',
+    coverCaption:
+      'Andreas Cellarius: Planisphaerium Copernicanum (Harmonia Macrocosmica, 1660)',
+    coverCredit: 'Közkincs (Public Domain) · Andreas Cellarius · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:PLANISPHÆRIVM_COPERNICANVM_(CBL_Rare_Books_AI788,_plate_22).jpg',
+    coverObjectPosition: 'center 45%',
+    galleryItem: {
+      path: './media/holst-planets-gallery.jpg',
+      alt: 'Gustav Holst egykori thaxtedi lakóháza (The Manse, 1917 - 1925 kék emléktáblával) abban az essexi kisvárosban, ahol 1914 és 1916 között A bolygók szvit született',
+      title: 'Gustav Holst thaxtedi lakóháza (1917 - 1925, Essex, Anglia)',
+      caption:
+        'Gustav Holst egykori thaxtedi lakóháza (1917 - 1925), abban az essexi kisvárosban, ahol 1914 és 1916 között A bolygók szvit (köztük a „Thaxted” Jupiter-himnusz) született',
+      credit: 'CC BY-SA 4.0 · Acabashi · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Gustav_Holst_house_Thaxted_Essex_England.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
+  'williams-star-wars-suite': {
+    coverPath: './covers/williams-star-wars-suite.jpg',
+    coverAlt:
+      'Az Európai Déli Obszervatórium (ESO) felvétele az NGC 3324 csillagkeletkezési ködről a Carina-ködben',
+    coverCaption:
+      'ESO: NGC 3324 csillagkeletkezési köd a Carina-ködben, a galaktikus szimfonikus mesemondás távlata',
+    coverCredit: 'CC BY 4.0 · ESO · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:The_star_formation_region_NGC_3324.jpg',
+    coverObjectPosition: 'center 45%',
+    galleryItem: {
+      path: './media/williams-star-wars-suite-gallery.jpg',
+      alt: 'A bostoni Symphony Hall történelmi hangversenyterme (Beyond My Ken, 2018), John Williams bostoni karmesteri évtizedeinek otthona',
+      title: 'Boston Symphony Hall (2018)',
+      caption:
+        'A bostoni Symphony Hall, ahol John Williams 1980 és 1993 között a Boston Pops Orchestra vezető karmestereként a filmzenét a hangversenytermek állandó repertoárjává emelte',
+      credit: 'CC BY-SA 4.0 · Beyond My Ken · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:2018_Symphony_Hall_Boston.jpg',
+      objectPosition: 'center 40%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

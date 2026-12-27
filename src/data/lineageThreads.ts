@@ -2522,31 +2522,334 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
       'vid-mezerg-welcome-theremin',
     ],
   },
+  {
+    id: 'lineage-symphonic-storytelling',
+    kicker: '16. Programzene, filmzene és interaktivitás',
+    title:
+      'Szimfonikus mesemondás: programzenétől a filmzenéig és az interaktív világokig',
+    eraSpan: '1725 - 2026',
+    thesis:
+      '„Tud-e a zene történetet mesélni szavak nélkül?” Ez a 300 éves zeneesztétikai és dramaturgiai ív a barokk affektustantól és Beethoven 1808-as Pastorale-elvétől („inkább érzelemkifejezés, mint hangfestés”) vezet a 19. század nagy romantikus vitájáig (Eduard Hanslick 1854-es „hangzó, mozgó formák” abszolút zene-formalizmusa szemben Berlioz idée fixe-ével, Liszt szimfonikus költeményével és Wagner pszichológiai vezérmotívumaival), majd Smetana, Muszorgszkij-Ravel, Richard Strauss és Gustav Holst nagyzenekari vízióin át a hollywoodi szimfonikus filmzenéig (Korngold, Morricone, John Williams, Howard Shore, Hans Zimmer) és a 21. századi adaptív, valós időben reagáló videójáték-zenekarig (Austin Wintory, Koji Kondo, Nobuo Uematsu).',
+    laymanGuide:
+      'Képes egy nagyzenekar egész filmeket, tájakat, sőt interaktív világokat elmesélni egyetlen kimondott szó nélkül? Ebben a 10 állomásos hatásláncban végigkövetheted a zenetörténet egyik legizgalmasabb kérdését: Vivaldi szonettekkel kísért évszakaitól Berlioz 1830-as romantikus thrillerjén, a nagy 19. századi esztétikai vitán, Smetana Moldváján, Muszorgszkij festményein, Richard Strauss mozi-vágásain és Holst A bolygók című űr-szvitjén át egészen John Williams Star Wars-világáig, Howard Shore-ig, Hans Zimmerig és a modern szimfonikus videójáték-zenékig!',
+    steps: [
+      {
+        id: 'ss-vivaldi',
+        order: 1,
+        yearOrPeriod: '1725',
+        title:
+          'Antonio Vivaldi: A négy évszak (Barokk affektustan és kottába nyomtatott szonettek)',
+        roleBadge: 'Barokk programmatikus hangfestés',
+        scholarlyNote:
+          'A kérdésre, hogy képes-e a hangszeres zene konkrét képeket és jeleneteket elmesélni, Antonio Vivaldi 1725-ös A négy évszak című ciklusa adott korszakos barokk választ (Michael Talbot, 2000). A partitúrába nyomtatott négy szonett sorait betűjelekkel közvetlenül a kotta ütemeihez rendelte: madárcsicsergés, patakcsobogás, brácsán ugató pásztorkutya, nyári vihar és téli fogvacogás szólal meg a ritornell-forma szigorú zenei rendjén belül, a barokk affektustan retorikai jelrendszerével.',
+        laymanNote:
+          'Már háromszáz éve is létezett „vászon nélküli mozi”: Vivaldi négy rövid verset nyomtatott a hegedűkotta fölé, hogy pontosan tudd, mikor ugat a brácsa-kutya, mikor csap le a nyári zivatar, és mikor csúsznak meg a korcsolyázók a téli jégen!',
+        composerId: 'vivaldi',
+        performerId: 'janine-jansen',
+        workId: 'vivaldi-four-seasons',
+        conceptId: 'node-baroque-ritornello-program-music',
+        citationId: 'talbot-2000',
+        connectionToNext: {
+          relationBadge: 'Beethoven 1808-as Pastorale-elve -> Berlioz romantikus drámája',
+          bridgeFact:
+            'Beethoven 1808-as VI. („Pastorale”) szimfóniája még óvatosan hangsúlyozta, hogy zenéje „inkább érzelemkifejezés, mint hangfestés”, ám huszonkét évvel később Párizsban a 26 éves Hector Berlioz nyomtatott történettel és visszatérő szerelmi karaktertémával áttörte ezt a határt.',
+        },
+      },
+      {
+        id: 'ss-berlioz',
+        order: 2,
+        yearOrPeriod: '1830',
+        title:
+          'Hector Berlioz: Fantasztikus szimfónia, op. 14 (Az idée fixe és a nyomtatott program)',
+        roleBadge: 'Idée fixe és szimfonikus thriller',
+        scholarlyNote:
+          'Három évvel Beethoven halála után Hector Berlioz az 1830-as Fantasztikus szimfóniában túllépett a Pastorale-elvén: a koncertteremben szétosztott irodalmi programlap egy művész ópiumvízióit mondja el, életrajzi gyökerét Harriet Smithson színésznő iránti rajongása adta (Hope Salmonson, 2019). A mű szerkezeti áttörése az idée fixe („rögeszme”) technikája, amely egyetlen dallamot tesz mind az öt tételen át alakuló karaktertémává, miközben a két hárfa, a kulisszák mögüli oboa, a négy üstdobos mennydörgése és az V. tétel col legno boszorkányszombatja új hangszerelési nyelvet teremt (Mario Santoso, 2023).',
+        laymanNote:
+          '1830-ban Párizsban Berlioz feltalálta a szimfonikus főcímdalt: az „idée fixe” szerelmi dallam minden tételben új jelmezben tér vissza, a fényűző keringő-báltól a guillotine-csapáson át egészen a csontváz-kopogásos boszorkányszombatig!',
+        composerId: 'berlioz',
+        performerId: 'andres-orozco-estrada',
+        workId: 'berlioz-symphonie-fantastique',
+        conceptId: 'node-program-vs-absolute-music',
+        citationId: 'salmonson-2019',
+        connectionToNext: {
+          relationBadge: 'Programzenei forradalom -> a 19. század nagy esztétikai vitája',
+          bridgeFact:
+            'Berlioz és Liszt programzenei áttörése kirobbantotta a zenetörténet leghíresebb filozófiai vitáját: Eduard Hanslick 1854-ben kiáltványban támadta a „történetmesélő” zenét, miközben Wagner a Trisztánban tökélyre vitte a pszichológiai vezérmotívumot.',
+        },
+      },
+      {
+        id: 'ss-hanslick-wagner',
+        order: 3,
+        yearOrPeriod: '1854 - 1859',
+        title:
+          'A nagy esztétikai vita és a vezérmotívum: Hanslick vs. Liszt és Wagner (Trisztán)',
+        roleBadge: 'Abszolút zene vs. Leitmotiv-háló',
+        scholarlyNote:
+          '1854-ben Bécsben Eduard Hanslick „A zenei szépről” (Vom Musikalisch-Schönen) című alapművében megfogalmazta az abszolút zene formalista tézisét: a zene tartalma kizárólag „hangzó, mozgó formák” (tönend bewegte Formen) rendszere, nem külső történetek illusztrálása (Attila Fodor, 2011; Gavin S. K. Lee, 2023; Andrew Kania, 2017). Ezzel szemben Liszt Ferenc a weimari szimfonikus költeményekben, Richard Wagner pedig az 1859-ben befejezett Trisztán és Izoldában megalkotta a modern szimfonikus elbeszélés motorját: az egymással kombinálható, harmóniailag átalakítható vezérmotívumok (Leitmotiv) pszichológiai hálóját, amelyben maga a zenekar mondja ki a kimondatlan belső tudattalant.',
+        laymanNote:
+          'Itt csapott össze két világnézet! Eduard Hanslick szerint a zene csak önmagáról, tiszta hangzó formákról szólhat. Liszt és Wagner viszont bebizonyította, hogy a visszatérő „vezérmotívumokkal” (mint a Trisztán sóvárgó akkordja) a zenekar mélyebb lelki drámát tud elmesélni, mint bármilyen párbeszéd!',
+        composerId: 'wagner',
+        performerId: 'daniel-barenboim',
+        workId: 'wagner-tristan',
+        conceptId: 'node-program-vs-absolute-music',
+        citationId: 'fodor-2011',
+        connectionToNext: {
+          relationBadge: 'Szimfonikus költemény és vezérmotívum -> nemzeti tájfestés',
+          bridgeFact:
+            'Liszt weimari szimfonikus költemény-modelljét Bedřich Smetana Prágában mindenki számára azonnal hallható földrajzi és nemzeti utazássá nemesítette.',
+        },
+      },
+      {
+        id: 'ss-smetana',
+        order: 4,
+        yearOrPeriod: '1874',
+        title:
+          'Bedřich Smetana: Moldva (Vltava) a Hazám ciklusból (Földrajzi és nemzeti elbeszélés)',
+        roleBadge: '9 hallható folyó-epizód',
+        scholarlyNote:
+          'Alig néhány héttel teljes megsüketülése után, 1874 őszén Smetana tizenkilenc nap alatt komponálta meg a Moldvát (Vltava), amely a programzene és a szigorú zenei forma megbékélésének mintapéldája (Klaus Döge, 2018). A Šumava-hegység két forrásától (fuvolák és klarinétok) az erdei vadászaton, a 2/4-es falusi polkán, az Asz-dúr holdfényes tündértáncon és a Szent János-zuhatagon át a Vyšehrad fellegváráig 9 egymásba fűzött tájképet hallunk, miközben a művet kőkemény rondószerű visszatérési rend és az e-moll -> E-dúr tematikus transzformáció tartja össze.',
+        laymanNote:
+          'Teljes siketségben, mindössze 19 nap alatt született meg ez a varázslatos zenei folyótérkép! Becsukott szemmel is végigkövetheted a 9 jelenetet a két csobogó forrástól a vadászkürtökön, a falusi lakodalom polkáján és a holdfényes vízen át egészen Prága büszke váráig.',
+        composerId: 'smetana',
+        performerId: 'bychkov',
+        workId: 'smetana-moldau',
+        conceptId: 'node-program-vs-absolute-music',
+        citationId: 'doge-2018',
+        connectionToNext: {
+          relationBadge: 'Folyó-tájképtől a képzőművészeti kiállítóteremig',
+          bridgeFact:
+            'Ugyanabban az 1874-es évben Szentpéterváron Modeszt Muszorgszkij egy valós festménykiállítás képeit fűzte zenei sétává, amelyet Maurice Ravel 1922-ben szimfonikus kameramozgássá hangszerelt.',
+        },
+      },
+      {
+        id: 'ss-mussorgsky',
+        order: 5,
+        yearOrPeriod: '1874 / 1922',
+        title:
+          'Muszorgszkij - Ravel: Egy kiállítás képei (Festmények és a Promenade kameramozgása)',
+        roleBadge: 'Vizuális galéria és hangszín-vágás',
+        scholarlyNote:
+          'A romantikus esztétika összművészeti törekvésének (Keren Gorodeisky, 2016) egyik legzseniálisabb alkotása Muszorgszkij 1874-es zongoraciklusa és Maurice Ravel 1922-es zenekari hangszerelése. Viktor Hartmann építész-festő képei között a visszatérő, váltakozó 5/4 - 6/4-es Séta (Promenade) tétel tölti be a látogató (és egyben a későbbi filmkamera) szerepét: minden új kép előtt megváltozik a Séta hangulata és hangszíne, a szaxofonos Ódon várkastélytól a kijevi Nagykapu harangzúgásáig.',
+        laymanNote:
+          'Képzeld el, hogy a Séta (Promenade) trombitadallama a kamera, amely egyik festménytől a másikig sétál veled egy kiállításon! Ravel minden képhez más hangszer-színt választott, így a gnómoktól a csibék táncán át a hatalmas kijevi kapuig minden jelenet szinte megelevenedik előtted.',
+        composerId: 'mussorgsky',
+        performerId: 'solti',
+        workId: 'mussorgsky-pictures',
+        conceptId: 'node-orchestration-promenade-pictures',
+        citationId: 'gorodeisky-2016',
+        connectionToNext: {
+          relationBadge: 'Statikus képtár -> mozgóképes vágástechnika (1895!)',
+          bridgeFact:
+            '1895-ben, pontosan a Lumière fivérek első párizsi mozielőadásának évében Richard Strauss már filmvágás-szerű gyors jelenetváltásokkal és közelképekkel telítette a szimfonikus költeményt.',
+        },
+      },
+      {
+        id: 'ss-strauss',
+        order: 6,
+        yearOrPeriod: '1895 - 1896',
+        title:
+          'Richard Strauss: Till Eulenspiegel vidám csínyjei és Imígyen szóla Zarathustra',
+        roleBadge: 'A szimfonikus költemény csúcsa',
+        scholarlyNote:
+          '1895 novemberében, a Lumière-mozi születésének évében bemutatott Till Eulenspiegel (op. 28) és az 1896-os Imígyen szóla Zarathustra (op. 30) a programzene technikai csúcspontja (Bianca Teodora Băilă, 2024). Strauss mesterien ötvözi a szigorú klasszikus rondóformát a filmvágásszerű gyors kontrasztokkal: a kürt és az Esz-klarinét csibész-motívumai piactéri káoszba, üldözéses jelenetbe, bírósági ítéletbe és akasztófa-kattanásba futnak bele, míg a Zarathustra kozmikus napkelte-nyitányát Stanley Kubrick 1968-ban a 2001: Űrodüsszeia ikonikus moziképévé emelte.',
+        laymanNote:
+          '1895-ben, pontosan akkor, amikor Párizsban megszületett a mozi, Richard Strauss már kész „zenekari animációs filmet” írt! A Till Eulenspiegelben hallod a csibész nevetését, a piaci felfordulást és az üldözést, a Zarathustra híres napkeltéje pedig később a 2001: Űrodüsszeia révén örökre összeforrt a mozival.',
+        composerId: 'richard-strauss',
+        performerId: 'sebastian-weigle',
+        workId: 'strauss-till-eulenspiegel',
+        conceptId: 'node-program-vs-absolute-music',
+        citationId: 'baila-2024',
+        connectionToNext: {
+          relationBadge: 'Késő romantikus költemény -> a 20. századi űr- és csatazene forráskódja',
+          bridgeFact:
+            'Alig két évtizeddel később Londonban Gustav Holst asztrológiai karakterszvitjével megalkotta azt a ritmikai és hangszínbeli nyelvet, amelyből évtizedekkel később a modern epikus és sci-fi filmzene kinőtt.',
+        },
+      },
+      {
+        id: 'ss-holst',
+        order: 7,
+        yearOrPeriod: '1914 - 1916',
+        title:
+          'Gustav Holst: A bolygók (The Planets), op. 32 (Az epikus és sci-fi filmzene forráskódja)',
+        roleBadge: '5/4-es gépezet és csillagközi fade-out',
+        scholarlyNote:
+          'Gustav Holst héttételes karakterszvitje (1914 - 1916) nem csillagászati leírás, hanem hét emberi-asztrológiai lelki archetípus nagyszabású zenekari freskója (E. J. Veenstra, 2017). A Mars 5/4-es col legno és üstdob-ostinatója a súrlódó G - Desz - C rézfúvósaival, a Merkúr bitonális szikrázása, a Jupiter ünnepi himnusza és a Neptunusz ajtóbecsukással a csöndbe halkuló (fade-out), színpadon kívüli női kara a 20. századi filmzene- és játékzene-szerzők kimeríthetetlen hangszerelési tankönyve lett.',
+        laymanNote:
+          'Ha elindítod a Mars első percét, rögtön leesik az állad: ebből a könyörtelen, 5/4-es háborús ritmusból és a Neptunusz űrbéli, csöndbe olvadó kórusából tanulta meg egész Hollywood, hogyan hangzik a világűr és a nagy csillagközi csata!',
+        composerId: 'holst',
+        performerId: 'hugh-wolff',
+        workId: 'holst-planets',
+        conceptId: 'node-film-leitmotif-adaptive-scoring',
+        citationId: 'veenstra-2017',
+        connectionToNext: {
+          relationBadge: 'Európai szimfonizmus és Holst -> Hollywood aranykora és reneszánsza',
+          bridgeFact:
+            'A Bécsből és Európából Hollywoodba menekült mesterek (Korngold, Steiner) szimfonikus nyelvéből és Ennio Morricone merész hangszín-minimalizmusából született meg 1977-ben John Williams nagy vezérmotívum-reneszánsza.',
+        },
+      },
+      {
+        id: 'ss-hollywood-williams',
+        order: 8,
+        yearOrPeriod: '1935 - 1980',
+        title:
+          'Bécsből Hollywoodba: Korngold, Morricone és John Williams (Star Wars-szvit)',
+        roleBadge: 'Vezérmotívum-szimfónia a moziban',
+        scholarlyNote:
+          'A klasszikus hollywoodi filmzenét bécsi késő romantikus operamesterek (Erich Wolfgang Korngold, Max Steiner) alapozták meg, míg az 1960-as években Ennio Morricone (Volt egyszer egy Vadnyugat, 1968) bebizonyította, hogy egyetlen harmonika-motívum és szöveg nélküli szoprán-vokalíz is képes mitikus drámát hordozni. Amikor 1977-ben John Williams a London Symphony Orchestra élén megalkotta a Star Wars partitúráját, a szintetizátor-divattal szemben teljes pompájában feltámasztotta a wagneri-holsti vezérmotívum-szimfóniát: a neo-riemanni kromatikus terckapcsolatokkal (g-moll -> esz-moll a Birodalmi indulóban) és pontos szemiotikai karakter-topikusokkal (Luke, Leia, Vader, Yoda, az Erő) valódi szöveg nélküli modern operát írt (Frank Lehman, 2013; Giancarlo Lisi, 2026).',
+        laymanNote:
+          '1977-ben John Williams visszahozta a teljes nagyromantikus szimfonikus zenekart a mozikba! A Star Wars-szvitben minden hősnek és sötét erőnek saját, felismerhető témája van, lentebb pedig Ennio Morricone Volt egyszer egy Vadnyugatának lélegzetelállító élő koncertjét is meghallgathatod!',
+        composerId: 'john-williams',
+        performerId: 'salvatore-di-vittorio',
+        workId: 'williams-star-wars-suite',
+        conceptId: 'node-film-leitmotif-adaptive-scoring',
+        citationId: 'lisi-2026',
+        connectionToNext: {
+          relationBadge: 'Klasszikus hollywoodi vezérmotívum -> a 21. századi mozi két nagy útja',
+          bridgeFact:
+            'Az ezredforduló után a szimfonikus filmzene két erőteljes irányba ágazott el: Howard Shore 90 fölötti motívumszövettel vitte tovább Wagner örökségét, míg Hans Zimmer a hangszín, az akusztikai tér és a posztminimalista lüktetés drámáját tette főhőssé.',
+        },
+      },
+      {
+        id: 'ss-shore-zimmer',
+        order: 9,
+        yearOrPeriod: '2001 - 2014',
+        title:
+          'A modern mozi két útja: Howard Shore (A Gyűrűk Ura) és Hans Zimmer (Interstellar)',
+        roleBadge: 'Motívum-kárpit és hangszín-kozmikus tér',
+        scholarlyNote:
+          'A 21. század elején két karakteres elbeszélő iskola formálta újra a szimfonikus mozizenét (Frank Lehman, 2013). Howard Shore A Gyűrűk Ura-trilógiája (2001 - 2003, lentebb 25 perces élő koncertszvittel) a wagneri Ring léptékében több mint kilencven tematikus motívumot sző kultúránként eltérő hangszínekbe (a Megye kelta fuvolájától Mordor rézfúvósaiig). Hans Zimmer 2014-es Interstellar-partitúrája ezzel szemben a tematikus szövés mellé a templomi nagyorgona, a posztminimalista arpeggio-hurkok és az időmúlás hangszíni katedrálisát állítja középpontba, visszakapcsolódva Bach orgona-örökségéhez és Holst kozmikus tereihez.',
+        laymanNote:
+          'Hallgasd össze a 21. század két legnagyobb mozi-világépítőjét! Lentebb elindíthatod Howard Shore 25 perces A Gyűrűk Ura koncertszvitjét (ahol minden népnek saját dallamvilága van), itt fent pedig Hans Zimmer Interstellar-orgonáját, amely óraműként lüktető hangtömeggel repít ki a csillagok közé.',
+        composerId: 'hans-zimmer',
+        performerId: 'anna-lapwood',
+        workId: 'zimmer-interstellar',
+        conceptId: 'node-film-leitmotif-adaptive-scoring',
+        citationId: 'lehman-2013',
+        connectionToNext: {
+          relationBadge: 'Rögzített moziszalag -> valós időben döntő, adaptív zenekar',
+          bridgeFact:
+            'Ám a 21. század legmerészebb zenei paradigmaváltása a mozin is túllépett: a videójátékokban a szimfonikus partitúra többé nem rögzített, lineáris idővonal, hanem élő, moduláris rendszer, amely másodpercről másodpercre reagál a játékos döntéseire.',
+        },
+      },
+      {
+        id: 'ss-adaptive-games',
+        order: 10,
+        yearOrPeriod: '2012 - 2026',
+        title:
+          'Interaktív és adaptív mesélés: szimfonikus videójáték-zene (Austin Wintory, Koji Kondo, Nobuo Uematsu)',
+        roleBadge: 'Moduláris, adaptív szimfonikus világok',
+        scholarlyNote:
+          'A szimfonikus mesemondás legújabb, 21. századi fejezete szakít a rögzített lineáris koncert- és filmszalaggal. Ahogy Sean Atkinson (2019) a játékzenei topikusok (repülés, felfedezés, hősiesség) vizsgálatában és Elizabeth Medina-Gray (2019) a „moduláris simaság” (modular smoothness) elméletében bizonyítja, a modern videójáték-zene párhuzamos rétegekből (vertical remixing) és zökkenőmentesen összekapcsolható zenei blokkokból (horizontal re-sequencing) épít valós időben alkalmazkodó szimfonikus narratívát. Koji Kondo The Legend of Zelda-világa, Nobuo Uematsu Final Fantasy VII romantikus karaktertémái és Austin Wintory 2012-es Journey-partitúrája (az első videójáték-zene, amelyet a legjobb vizuálismédia-partitúra Grammy-díjára jelöltek) bizonyítják, hogy a Berlioz és Wagner által elindított szimfonikus mesemondás ma a világ legnagyobb hangversenytermeiben él tovább.',
+        laymanNote:
+          'Így lép be a 300 éves szimfonikus mesemondás a 21. századba! Egy videójátékban a zeneszerző nem tudja előre, merre indulsz: a nagyzenekar rétegei valós időben simulnak a döntéseidhez! Nézd meg lentebb Austin Wintory (Journey), Koji Kondo (Zelda) és Nobuo Uematsu (Final Fantasy VII) élő nagyzenekari koncertjeit: pontosan olyan libabőrös szimfonikus költészet, mint Smetana vagy John Williams!',
+        conceptId: 'node-film-leitmotif-adaptive-scoring',
+        citationId: 'medina-gray-2019',
+      },
+    ],
+    comparisonTableTitle:
+      'Szimfonikus mesemondás 300 éve: programzenétől az adaptív játékzenéig (1725 - 2026)',
+    comparisonConnectionColumnLabel:
+      'Narratív elv, esztétikai keret és zenei eszköz',
+    comparisonTable: [
+      {
+        artist: 'Antonio Vivaldi',
+        workOrAlbum: 'A négy évszak, op. 8',
+        year: '1725',
+        connection:
+          'Barokk affektustan és kottába nyomtatott szonettek: szó szerinti természeti hangfestés a ritornell-forma szigorú rendjén belül',
+        genre: 'Barokk programmatikus hegedűverseny',
+      },
+      {
+        artist: 'Hector Berlioz',
+        workOrAlbum: 'Fantasztikus szimfónia, op. 14',
+        year: '1830',
+        connection:
+          'Túl Beethoven 1808-as Pastorale-elvén: nyomtatott programlap, öt tételen át alakuló idée fixe karaktertéma, kulissza-oboa és col legno boszorkányszombat',
+        genre: 'Romantikus programszimfónia',
+      },
+      {
+        artist: 'Eduard Hanslick vs. Liszt és Richard Wagner',
+        workOrAlbum: 'Vom Musikalisch-Schönen (1854) / Trisztán és Izolda',
+        year: '1854 - 1859',
+        connection:
+          'A nagy esztétikai vita: Hanslick „hangzó, mozgó formák” (abszolút zene) elve szemben Liszt szimfonikus költeményével és Wagner pszichológiai vezérmotívum-hálójával',
+        genre: 'Zeneesztétika / romantikus zenedráma',
+      },
+      {
+        artist: 'Bedřich Smetana',
+        workOrAlbum: 'Moldva (Vltava) a Hazám ciklusból',
+        year: '1874',
+        connection:
+          'Földrajzi és nemzeti történetmesélés teljes siketségben: 9 hallható folyó-epizód, amelyet rondószerű forma és e-moll -> E-dúr transzformáció tart össze',
+        genre: 'Nemzeti-romantikus szimfonikus költemény',
+      },
+      {
+        artist: 'Muszorgszkij - Ravel',
+        workOrAlbum: 'Egy kiállítás képei',
+        year: '1874 / 1922',
+        connection:
+          'Képzőművészeti galéria és a visszatérő Promenade (Séta) keret, amely Ravel hangszerelésében szimfonikus kameramozgássá alakítja a festményeket',
+        genre: 'Zongoraciklus / zenekari szvit',
+      },
+      {
+        artist: 'Richard Strauss',
+        workOrAlbum: 'Till Eulenspiegel (op. 28) és Zarathustra (op. 30)',
+        year: '1895 - 1896',
+        connection:
+          'A Lumière-mozi születésének évében: filmvágásszerű gyors jelenetváltások, ironikus közelképek és a 2001: Űrodüsszeia kozmikus napkelte-motívuma',
+        genre: 'Késő romantikus szimfonikus költemény',
+      },
+      {
+        artist: 'Gustav Holst',
+        workOrAlbum: 'A bolygók (The Planets), op. 32',
+        year: '1914 - 1916',
+        connection:
+          'Asztrológiai karakterszvit: a Mars 5/4-es gépesített ostinatója és a Neptunusz ajtóbecsukással csöndbe halkuló (fade-out) kórusa mint a sci-fi filmzene forráskódja',
+        genre: '20. századi nagyzenekari szvit',
+      },
+      {
+        artist: 'Korngold / Morricone / John Williams',
+        workOrAlbum:
+          'Volt egyszer egy Vadnyugat (1968) / Star Wars-szvit (1977 - 1980)',
+        year: '1935 - 1980',
+        connection:
+          'Közép-európai szimfonizmus, Morricone hangszín-drámája és John Williams wagneri-holsti vezérmotívum-reneszánsza neo-riemanni kromatikával',
+        genre: 'Szimfonikus filmzene / koncertszvit',
+      },
+      {
+        artist: 'Howard Shore és Hans Zimmer',
+        workOrAlbum: 'A Gyűrűk Ura-szvit (2001) / Interstellar-szvit (2014)',
+        year: '2001 - 2014',
+        connection:
+          'A modern mozi két útja: Shore 90+ motívumos mitológiai szövete és Zimmer katedrális-orgonás, posztminimalista textúra-dramaturgiája',
+        genre: '21. századi szimfonikus és orgonás filmzene',
+      },
+      {
+        artist: 'Austin Wintory / Koji Kondo / Nobuo Uematsu',
+        workOrAlbum: 'Journey (2012) / The Legend of Zelda / Final Fantasy VII',
+        year: '2012 - 2026',
+        connection:
+          'Interaktív, adaptív szimfonikus elbeszélés: moduláris blokkok (horizontal re-sequencing) és dinamikus hangszer-rétegek (vertical remixing) a játékos döntéseire',
+        genre: 'Adaptív szimfonikus videójáték-zene',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Beethoven 1808-as Pastorale-elve és a 19. századi programzene-vita (Hanslick vs. Liszt/Wagner): Beethoven a VI. szimfónia élére írt híres megjegyzésével („Mehr Ausdruck der Empfindung als Mahlerey” - inkább érzelemkifejezés, mint hangfestés) még óvatosan elhatárolódott a szó szerinti természetutánzástól. Eduard Hanslick 1854-es „Vom Musikalisch-Schönen” című műve ezt a formalista hagyományt vitte végletekig („tönend bewegte Formen”; Attila Fodor, 2011; Gavin S. K. Lee, 2023), míg a kortárs zenefilozófia (Andrew Kania, 2017) árnyaltabban mutatja be, hogyan képes a tiszta zenei forma és az irodalmi-szemiotikai jelentés egymást erősíteni.',
+      '2. Berlioz életrajzi programja és a szimfonikus forma feszültsége: Hope Salmonson (2019) és Mario Santoso (2023) elemzései rávilágítanak, hogy Berlioz 1830-as Fantasztikus szimfóniájának irodalmi programját maga a szerző is többször módosította, sőt későbbi kiadásaiban megjegyezte, hogy koncerttermi előadáson a programlap elhagyható, ha a tételek címei megmaradnak. A mű tartós erejét nem pusztán a Harriet Smithson-életrajz, hanem az idée fixe szigorúan zenei transzformációja és a hangszerelési találékonyság adja.',
+      '3. Holst Marsa, a hollywoodi „temp track” mítosz és John Williams valódi vezérmotívum-művészete: Gyakori internetes leegyszerűsítés, hogy John Williams Star Wars-zenéje pusztán George Lucas ideiglenes vágózenéjének (Holst Marsa, Stravinsky, Korngold) másolata volna. Frank Lehman (2013), E. J. Veenstra (2017) és Giancarlo Lisi (2026) elemzései megmutatják, hogy bár a hangszíni és ritmikai rokonság (pl. Holst 5/4-es csata-ostinatója) nyilvánvaló és tudatos műfaji párbeszéd, Williams saját, rendkívül összetett neo-riemanni harmóniai nyelvet és több tucat egymással kombinálható vezérmotívumot alkotott.',
+      '4. Rögzített filmszalag vs. moduláris, adaptív videójáték-zene: Míg egy szimfonikus koncertdarab vagy mozifilm időbeli sorrendje másodpercre rögzített, a modern videójátékok zenéje (Austin Wintory 2012-es Grammy-jelölt Journey partitúrája, Koji Kondo Zelda-világa, Nobuo Uematsu Final Fantasy VII témái) előre megkomponált, zökkenőmentesen összekapcsolható zenei modulokból és dinamikusan ki-be úszó zenekari rétegekből áll, amelyek valós időben reagálnak a játékos tetteire (Sean Atkinson, 2019; Elizabeth Medina-Gray, 2019).',
+    ],
+    relatedVideoIds: [
+      'vid-morricone-once-upon-west',
+      'vid-shore-lotr-suite',
+      'vid-wintory-journey-live',
+      'vid-zelda-orchestra-live',
+      'vid-uematsu-ffvii-live',
+    ],
+  },
 ];
 
 export const UPCOMING_LINEAGE_PREVIEWS: readonly UpcomingLineagePreview[] = [
-  {
-    id: 'upcoming-symphonic-storytelling',
-    kicker: '16. Készülő hatáslánc',
-    title: 'Szimfonikus mesemondás: programzenétől a filmzenéig',
-    eraSpan: '1725 - 2014',
-    description:
-      'Hogyan mesél történeteket, festményeket, filozófiai víziókat és kozmikus utazásokat a nagyzenekar szavak nélkül: Vivaldi szonettes évszakaitól Muszorgszkij-Ravel és Richard Strauss szimfonikus költeményein át Hans Zimmer filmzenéjéig.',
-    laymanDescription:
-      'Mozi a füledben, vászon nélkül! Nézd meg, hogyan festett képeket és egész filmjeleneteket a zenekar már háromszáz éve is: öt klasszikus már most itt vár rád a Szalonban.',
-    existingWorkIds: [
-      'vivaldi-four-seasons',
-      'mussorgsky-pictures',
-      'strauss-till-eulenspiegel',
-      'strauss-zarathustra',
-      'zimmer-interstellar',
-    ],
-    arrivingHighlights: [
-      'Berlioz: Fantasztikus szimfónia',
-      'Smetana: Moldva',
-      'Holst: A bolygók',
-    ],
-  },
   {
     id: 'upcoming-night-nature-timbre',
     kicker: '17. Készülő hatáslánc',

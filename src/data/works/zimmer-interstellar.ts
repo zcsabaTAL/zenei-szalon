@@ -95,6 +95,7 @@ export const ZIMMER_INTERSTELLAR: MusicalWork = {
   ],
   knowledgeNodeIds: [
     'node-film-organ-minimalism-zimmer',
+    'node-film-leitmotif-adaptive-scoring',
     'node-historic-organ-registration',
     'node-postminimalism-recomposition',
   ],

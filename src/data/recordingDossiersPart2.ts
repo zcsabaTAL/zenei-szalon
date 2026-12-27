@@ -960,4 +960,92 @@ export const RECORDING_DOSSIERS_PART2: Readonly<
       'Ugorj a III. tétel (22:57-nél) száguldó zongorazuhatagára és a középső fugatóra: halld meg, milyen kristálytisztán csillog minden belső szólam Sumino keze alatt!',
     sourceLabel: 'Rheingau Musik Festival, Wiesbaden / hr-Sinfonieorchester (2026)',
   },
+  'berlioz-fantastique-orozco-estrada': {
+    recordingId: 'berlioz-fantastique-orozco-estrada',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Andrés Orozco-Estrada és a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony Orchestra) 2014. december 12-i élő szimfonikus hangversenye a frankfurti Alte Oper nagyterméből (Hessischer Rundfunk közvetítés). A teljes öttételes partitúra minden különleges hangszerelési részlete (két hárfa, kulisszák mögüli oboa, négy üstdobos, Esz-klarinét, mély harangok) közeli kameranézetekből is követhető.',
+    receptionAndImpact:
+      'Rádiózenekari televíziós és digitális koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, viszont a hr-Sinfonieorchester YouTube-archívumának egyik legnépszerűbb romantikus szimfonikus koncertfelvételévé vált. A hallgatók a színházias dinamikai kontrasztokat, a telt rézfúvóshangzást és a III. tétel finom térakusztikáját emelik ki benne.',
+    listeningSpotlight:
+      'Figyeld a III. tétel végén a válasz nélkül maradó angolkürt után a négy üstdobos halk, akkordikus mennydörgését, majd a IV. tétel utolsó fél percében a guillotine-csapást!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester (2014)',
+  },
+  'berlioz-fantastique-salonen': {
+    recordingId: 'berlioz-fantastique-salonen',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Esa-Pekka Salonen karmester és az NDR Elbphilharmonie Orchester 2022. január 21-i élő koncertfelvétele a hamburgi Elbphilharmonie nagyterméből (NDR / ARD Klassik közvetítés). A világhírű Yasuhisa Toyota-féle terraszos akusztikájú hangversenyterem különösen nagy felbontásban jeleníti meg Berlioz belső fafúvós- és vonósszólamait.',
+    receptionAndImpact:
+      'Digitális közszolgálati koncertközvetítésként nem külön nyomtatott lemezrecenzió tárgya volt, ugyanakkor kiváló, feszesebb tempójú és modernista tisztaságú A/B párja Orozco-Estrada frankfurti előadásának. A hallgatók Esa-Pekka Salonen zeneszerzői-analitikus rálátását és az V. tétel (Boszorkányszombat) szikrázó kontrapunktikus fegyelmét értékelik benne.',
+    listeningSpotlight:
+      'Vesd össze az V. tétel Boszorkány-körtánc fúgáját és a Dies irae rézfúvós-kombinációját a frankfurti koncerttel: az Elbphilharmonie akusztikájában minden ütőhangszeres és col legno részlet borotvaéles!',
+    sourceLabel: 'Elbphilharmonie Hamburg / ARD Klassik (2022)',
+  },
+  'smetana-moldau-bychkov': {
+    recordingId: 'smetana-moldau-bychkov',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Semyon Bychkov főzeneigazgató és a Cseh Filharmonikus Zenekar (Česká filharmonie) 2020. november 17-i ünnepi élő koncertfelvétele a prágai Rudolfinum Dvořák-terméből, a Bársonyos Forradalom évfordulóján (DW Classical Music közvetítés). A Cseh Filharmonikusok több mint százéves, közvetlen prágai Smetana-hagyományát tükröző, kilenc pontos fejezetre bontott előadás.',
+    receptionAndImpact:
+      'Televíziós és digitális ünnepi koncertközvetítésként nem külön nyomtatott stúdiólemez-kritikákban jelent meg, de a cseh nemzeti emléknap prágai közvetítéseként kiemelt dokumentumértékű. A hallgatók a vonóskar jellegzetesen meleg, selymes cseh tónusát, a polka természetes táncosságát és a Vyšehrad-himnusz emelkedett nemességét dicsérik benne.',
+    listeningSpotlight:
+      'Figyeld a 8. és 9. fejezetben (10:55-től), ahogy a Szent János-zuhatag vihara után a Moldva-főtéma ragyogó E-dúrban, a Cseh Filharmonikusok aranyfényű rézfúvósaival érkezik meg a Vyšehrad alá!',
+    sourceLabel: 'Rudolfinum, Prága / DW Classical Music (2020)',
+  },
+  'smetana-moldau-boer': {
+    recordingId: 'smetana-moldau-boer',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Roland Böer főzeneigazgató és a Staatsphilharmonie Nürnberg 2025. július 27-i szabadtéri élő hangversenye a nürnbergi Luitpoldhain Klassik Open Air fesztiválról (BR-KLASSIK / ARD Klassik közvetítés). A nagyközönség előtti nyári szabadtéri koncertet kilenc hivatalos tematikus fejezettel tették közzé.',
+    receptionAndImpact:
+      'Közszolgálati szabadtéri fesztiválközvetítésként nem önálló nyomtatott lemezrecenzió tárgya volt, viszont Semyon Bychkov prágai hangversenytermi előadása mellé állítva remekül mutatja be a tágasabb, ráérősebb lírai felfogást. A hallgatók különösen a Holdfény-jelenet festői nyugalmát és a Szent János-zuhatag széles drámai ívét emelik ki benne.',
+    listeningSpotlight:
+      'Ugorj az 5. fejezetre (Holdfény és vízi tündérek tánca, 06:02-nél) és hasonlítsd össze a szordinált hegedűk és a hárfa tempóját a prágai koncerttel!',
+    sourceLabel: 'Klassik Open Air, Nürnberg / ARD Klassik - BR-KLASSIK (2025)',
+  },
+  'holst-planets-wolff': {
+    recordingId: 'holst-planets-wolff',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Hugh Wolff karmester, a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony) és a Tilman Michael által betanított női énekkar (Vokalensemble) 2023. február 10-i élő 4K szimfonikus koncertje a frankfurti Alte Oper nagyterméből (Hessischer Rundfunk közvetítés). A teljes héttételes ciklus a nagyorgonával, két hárfával, cselesztával és színpadon kívüli női karral szólal meg.',
+    receptionAndImpact:
+      'Rádiózenekari 4K televíziós és digitális koncertközvetítésként nem külön nyomtatott stúdiólemez-kritikákban szerepelt, de kiemelkedő hang- és képminősége miatt széles körben kedvelt digitális referenciafelvétel. A hallgatók a Mars 5/4-es gépesített erejét, az Uránusz hatalmas orgona-glissandóját és a Neptunusz különösen tágas, hipnotikus elhalkulását értékelik benne.',
+    listeningSpotlight:
+      'Hallgasd a VII. tétel (Neptunusz, 42:41-től) második felében a színpadon kívüli női kar belépését, ahogy a két lebegő akkord szó szerint eloszlik a néma csillagközi térben!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester (2023)',
+  },
+  'holst-planets-manze': {
+    recordingId: 'holst-planets-manze',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Andrew Manze vezető karmester és az NDR Radiophilharmonie 2022. szeptember 17-i élő „Hannover Proms” koncertje a Hannover Congress Centrum Kuppelsaal terméből (NDR / ARD Klassik közvetítés). A brit karmester a szigetországi szimfonikus tradíció lendületével és ritmikai pontosságával vezeti végig a hét tételt.',
+    receptionAndImpact:
+      'Közszolgálati rádió- és videóközvetítésként nem önálló nyomtatott lemezrecenzió tárgya volt, viszont Hugh Wolff nagyszabású frankfurti előadása mellé állítva izgalmas, mintegy négy perccel feszesebb brit olvasatot kínál. A hallgatók a Merkúr villámgyors áttetszőségét és a Jupiter táncos, világos artikulációját emelik ki benne.',
+    listeningSpotlight:
+      'Vesd össze a IV. tétel (Jupiter, 19:31-től) középső himnuszának (Thaxted) lélegzetét és az I. tétel (Mars) 5/4-es tempóját Hugh Wolff frankfurti koncertjével!',
+    sourceLabel: 'Hannover Proms, Kuppelsaal / ARD Klassik (2022)',
+  },
+  'williams-star-wars-di-vittorio': {
+    recordingId: 'williams-star-wars-di-vittorio',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Salvatore Di Vittorio karmester és a Teatro Massimo Opera Orchestra 2023. január 5-i élő hangversenye a palermói Teatro Massimo történelmi operaházában, amely egyben John Williams öttételes Star Wars-szvitjének első helyi operaházi előadása volt. A felvétel mind az öt kanonikus tételhez pontos, hivatalos fejezetbontást biztosít.',
+    receptionAndImpact:
+      'Élő operaházi koncertdokumentumként nem önálló nyomtatott stúdiólemez-kritikákban jelent meg, viszont ritka értékét az adja, hogy teljes, vágatlan, pontosan fejezetelt európai operazenekari koncertként mutatja be Williams mind az öt kanonikus Star Wars-koncerttételét. A hallgatók az olasz vonóskar éneklő Leia- és Yoda-líráját, valamint a ragyogó rézfúvósharmóniákat értékelik benne.',
+    listeningSpotlight:
+      'Ugorj közvetlenül a III. tételre (The Imperial March, 12:52-nél) és figyeld meg a harsonák g-moll -> esz-moll akkordfordulatát, majd válts a IV. tétel (Yoda\'s Theme, 16:28) derűs líd fényére!',
+    sourceLabel: 'Teatro Massimo, Palermo (2023)',
+  },
+  'williams-star-wars-stil': {
+    recordingId: 'williams-star-wars-stil',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Bastien Stil karmester és a párizsi Orchestre Philharmonique de Radio France 2025. december 18-i élő szimfonikus filmzenei gálája a párizsi Auditorium de Radio France nagyterméből (ARTE Concert közvetítés). A korszerű közszolgálati közvetítés ragyogó francia nagyzenekari akusztikában szólaltatja meg John Williams Star Wars-ciklusát (külön YouTube-fejezetek nélkül, ezért a tételhatárok arányosan kalibrált jelölőpontok).',
+    receptionAndImpact:
+      'Televíziós és online ARTE Concert-közvetítésként nem önálló nyomtatott lemezrecenzió tárgya volt, ugyanakkor a Radio France Filharmonikus Zenekarának világszínvonalú hangszínpalettájával lenyűgöző A/B párja a palermói előadásnak. A hallgatók a fafúvósok és kürtök francia eleganciáját, valamint a terem rendkívüli dinamikai átütőerejét dicsérik benne.',
+    listeningSpotlight:
+      'Hallgasd össze a nyitó Main Title trombitafanfárját és a záró Throne Room & End Title rézfúvós-csúcspontját a palermói Teatro Massimo előadásával!',
+    sourceLabel: 'Auditorium de Radio France, Párizs / ARTE Concert (2025)',
+  },
 };

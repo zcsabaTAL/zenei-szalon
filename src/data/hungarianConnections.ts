@@ -2252,6 +2252,129 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'berlioz-symphonie-fantastique': {
+    workId: 'berlioz-symphonie-fantastique',
+    headline:
+      'Berlioz 1846-os pesti látogatása, a Rákóczi-induló magyarországi diadala és Liszt Ferenc párizsi barátsága',
+    triviaBullets: [
+      'A tizenkilenc éves Liszt Ferenc jelen volt a Fantasztikus szimfónia 1830. december 5-i párizsi ősbemutatóján, és annyira lenyűgözte a mű, hogy 1833-ban világhírű szólózongora-átiratot készített belőle, amely Berlioz nemzetközi hírnevét megalapozta!',
+      '1846 februárjában Hector Berlioz személyesen látogatott Pestre, ahol a Nemzeti Színházban fergeteges diadallal vezényelte a Rákóczi-induló saját nagyzenekari feldolgozását (amelyet aztán a Faust elkárhozása partitúrájába is beemelt).',
+      'Berlioz látogatása és hangszerelési merészsége mély benyomást tett Erkel Ferenc reformkori magyar nemzeti operai és szimfonikus világára, Szabolcsi Bence pedig a romantikus programzene egyik kulcsfordulataként értékelte.',
+    ],
+    historicalAnalysis:
+      'Hector Berlioz és a 19. századi magyar zenekultúra kapcsolata az európai romantika egyik legizgalmasabb találkozása: Liszt Ferenc 1830-as párizsi rajongása és 1833-as zongoraátirata közvetlen hidat épített a Fantasztikus szimfónia és a weimari szimfonikus költemény között. Berlioz 1846-os pesti koncertkörútján a reformkori magyar közönség és Erkel Ferenc köre ünnepelte a francia mestert, aki a magyar szabadsághagyomány Rákóczi-dallamát világhírű szimfonikus darabbá emelte.',
+    laymanSummary:
+      'Tudtad, hogy a Fantasztikus szimfónia 1830-as bemutatóján maga Liszt Ferenc ült a nézőtéren, és azonnal barátja lett Berlioznak? 1846-ban pedig Berlioz Pestre is ellátogatott, ahol a Rákóczi-induló lenyűgöző nagyzenekari feldolgozásával elvarázsolta az egész magyar fővárost!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Erkel Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03609/03888.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'smetana-moldau': {
+    workId: 'smetana-moldau',
+    headline:
+      'Liszt Ferenc prágai pártfogása, a közép-európai nemzeti szimfonizmus és a nagy magyar karmesterek Moldva-hagyománya',
+    triviaBullets: [
+      'Bedřich Smetana pályájának elindulásában kulcsszerepet játszott Liszt Ferenc: 1848-ban Liszt segítette prágai zeneiskolája megnyitását, weimari szimfonikus költeményei pedig közvetlen mintát adtak a Hazám ciklus és a Moldva megalkotásához!',
+      'A Moldva a magyar koncertélet egyik legkedveltebb szimfonikus nyitó- és gáladarabja lett: Ferencsik János és az Állami Hangversenyzenekar évtizedeken át lenyűgöző közép-európai lírával szólaltatta meg Budapesten.',
+      'A magyar származású világhírű karmester, Solti György ugyancsak emlékezetes nemzetközi előadásokkal és felvételekkel vitte el Smetana cseh nemzeti szimfonizmusát a világ vezető zenekarainak pódiumaira.',
+    ],
+    historicalAnalysis:
+      'Smetana 1874-es Moldvája a 19. századi közép-európai nemzeti zeneiskolák testvériségének egyik legszebb példája: ugyanabból a Liszt Ferenc által inspirált programzenei és népzenei megújulásból nőtt ki, amely Magyarországon Erkel, majd Kodály és Bartók nemzeti hangját formálta. A 20. századi magyar karmester-generáció (Ferencsik János itthon, Solti György nemzetközi színpadokon) otthonos közép-európai érzékenységgel őrizte Smetana folyó-eposzának élő koncert-hagyományát.',
+    laymanSummary:
+      'Smetanát maga Liszt Ferenc segítette elindulni Prágában, a Moldva pedig hamar a magyar hangversenytermek egyik legkedveltebb darabja lett: Ferencsik János Budapesten, Solti György pedig a világ nagy színpadain vitte sikerre ezt a varázslatos közép-európai folyóutazást!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Ferencsik János',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz07/213.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'holst-planets': {
+    workId: 'holst-planets',
+    headline:
+      'Az angol és magyar századfordulós népdal-reneszánsz párhuzama, valamint Solti György és Doráti Antal londoni Holst-hagyománya',
+    triviaBullets: [
+      'Pontosan ugyanabban az évtizedben, amikor Bartók Béla és Kodály Zoltán a Kárpát-medencében elindították a tudományos népdalgyűjtést, Gustav Holst és barátja, Ralph Vaughan Williams Angliában fedezték fel újra a modális angol népdalok világát, amely A bolygók Jupiter-himnuszát is áthatja!',
+      'A 20. századi brit zenekari életben magyar származású világsztár karmesterek, mindenekelőtt Solti György (a London Philharmonic Orchestra vezetőjeként) és Doráti Antal (a Royal Philharmonic és a BBC Symphony Orchestra élén) készítettek nemzetközi hírű Holst-interpretációkat.',
+      'Holst 5/4-es ritmikai merészsége és merész bitonális hangszerelése közvetlen szellemi rokonságban áll a 20. század eleji magyar modernizmus ritmikai és hangszínbeli megújulásával.',
+    ],
+    historicalAnalysis:
+      'Gustav Holst 1914 - 1916-os főműve két izgalmas szálon is kapcsolódik a 20. századi magyar zenetörténethez. Egyrészt a századforduló európai népdal-reneszánszában az angol modális megújulás (Holst, Vaughan Williams) szoros párhuzamban haladt Bartók és Kodály magyarországi fordulatával. Másrészt a II. világháború utáni londoni szimfonikus életben a magyar karmesteriskola nagy alakjai, köztük Solti György és Doráti Antal, meghatározó szerepet játszottak A bolygók modern hangverseny- és lemezhagyományának formálásában.',
+    laymanSummary:
+      'Amikor Bartók és Kodály Magyarországon népdalokat gyűjtött, Holst és barátja, Vaughan Williams ugyanezt tette Angliában, később pedig világhírű magyar karmesterek, köztük Solti György és Doráti Antal vezényelték hatalmas sikerrel Londonban A bolygók monumentális partitúráját!',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Doráti Antal',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz05/235.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Solti György',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz23/218.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'williams-star-wars-suite': {
+    workId: 'williams-star-wars-suite',
+    headline:
+      'A közép-európai operahagyomány hollywoodi továbbélése és a 21. századi budapesti szimfonikus filmzenei központ',
+    triviaBullets: [
+      'John Williams szimfonikus filmzenei nyelve közvetlen örököse annak a közép-európai késő romantikus operai és szimfonikus hagyománynak (Wagner, Mahler, Richard Strauss, Korngold, valamint a magyar származású hollywoodi úttörő Rózsa Miklós), amelyet a budapesti Magyar Állami Operaház falai között is több mint száz éve ápolnak!',
+      'A 21. században Budapest a világ egyik legkeresettebb nagyzenekari film- és videójáték-zenei felvételi központjává vált: magyar szimfonikus együttesek és a Magyar Rádió Szimfonikus Zenekara rendszeresen telt házas koncerteken is műsorra tűzik John Williams Star Wars-szvitjét.',
+      'A Csillagok háborúja szimfonikus koncertjei ma Magyarországon is fiatal hallgatók ezrei számára jelentik az első személyes belépőt a klasszikus nagyzenekar és a hangversenytermek világába.',
+    ],
+    historicalAnalysis:
+      'John Williams Star Wars-szvitjének magyarországi kisugárzása kettős gyökerű: zenei nyelvezete a közép-európai romantikus szimfonizmus és a nagyoperai vezérmotívum-hagyomány (a bécsi és budapesti operaházi kultúra öröksége) hollywoodi továbbélése, miközben a II. világháború utáni magyar szimfonikus zenekari kultúra rendkívüli mesterségbeli színvonala a 21. századra Budapestet a nemzetközi film- és játékzenei felvételek egyik vezető európai központjává tette.',
+    laymanSummary:
+      'John Williams szimfonikus filmzenéje ugyanabból a közép-európai operai hagyományból táplálkozik, amelyet a budapesti Operaház is őriz, ma pedig Budapest a világ egyik legkedveltebb szimfonikus filmzenei városa, ahol a Star Wars-koncertek újra és újra telt házat vonzanak!',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Színházművészeti Lexikon: Magyar Állami Operaház',
+        url: 'https://mek.oszk.hu/02100/02139/html/sz15/39.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

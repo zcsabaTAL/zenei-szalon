@@ -2350,6 +2350,138 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'Érdekesség, hogy Rahmanyinov először a második és a harmadik tételt írta meg, és csak hónapokkal később találta ki a híres, nyolc harangütéssel induló első tételt! Ráadásul 1929-ben ő maga is lemezre játszotta a művet, megmutatva, hogy a valódi érzelmességhez nincs szükség túlzott lassításra.',
     citationIds: ['chung-1988', 'thornton-iep-freud'],
   },
+
+  'berlioz-symphonie-fantastique': {
+    workId: 'berlioz-symphonie-fantastique',
+    headline:
+      'Az 1830-as párizsi autográf, az átdolgozott irodalmi programlapok és a II. tétel kornett-szólamának forráskritikája',
+    autographAndPrimarySource:
+      'Hector Berlioz Fantasztikus szimfóniájának (op. 14, H. 48) teljes autográf partitúrája a párizsi Bibliothèque nationale de France gyűjteményében őrződik, tele ragasztott javításokkal és későbbi kiegészítésekkel. A zeneszerző az 1830-as ősbemutató után Rómában (1831 - 1832) alaposan átdolgozta a III. tételt és a szöveges programlapot is.',
+    editionMilestones: [
+      {
+        yearOrEra: '1830 / 1833',
+        label: 'Párizsi ősbemutató és Liszt Ferenc szólózongora-partitúrája (1833)',
+        detail:
+          'Mielőtt a teljes zenekari partitúra nyomtatásban megjelent volna, Liszt Ferenc 1833-as zongoraátirata tette széles körben hozzáférhetővé a művet Európa zenészei számára.',
+      },
+      {
+        yearOrEra: '1845',
+        label: 'Maurice Schlesinger első nyomtatott zenekari partitúrája (Párizs)',
+        detail:
+          'Tizenöt évvel az ősbemutató után jelent meg az első teljes nyomtatott partitúra, amely rögzítette az ophicleide, a négy üstdobos és a két mély harang végleges előírásait (Mario Santoso, 2023).',
+      },
+      {
+        yearOrEra: '1855 / 1972',
+        label: 'Az átdolgozott programlap és a New Berlioz Edition (Nicholas Temperley, Bärenreiter)',
+        detail:
+          'Az 1855-ös végleges programlapban Berlioz a teljes szimfóniát az ópiumálom keretébe helyezte (míg 1830-ban csak az utolsó két tételt!), a Bärenreiter kritikai kiadás pedig külön tisztázta a II. tétel később kézzel hozzátett kornett-szólójának kérdését.',
+      },
+    ],
+    interpretiveCrux:
+      'A Fantasztikus szimfónia legizgalmasabb forráskritikai kérdése maga a szöveges program státusza: Berlioz 1845-ben és 1855-ben már megjegyezte, hogy ha a szimfóniát önállóan (a Lélio folytatás nélkül) játsszák, a programlap kiosztása akár el is hagyható, csupán az öt tételcím megtartásával. Ez árnyalja a merev programzene vs. abszolút zene vitát, hiszen maga Berlioz is bízott a zene önálló szimfonikus logikájában (Hope Salmonson, 2019; Attila Fodor, 2011).',
+    laymanTakeaway:
+      'Érdekesség, hogy Berlioz évekig javítgatta a mű történetét: 1830-ban még csak az utolsó két tétel volt ópiumálom, 1855-ben viszont már mind az öt tételt álomnak nevezte, sőt megengedte, hogy a közönség akár a történet elolvasása nélkül, pusztán a zene erejéért élvezze a szimfóniát!',
+    citationIds: ['salmonson-2019', 'santoso-2023', 'fodor-2011'],
+  },
+
+  'smetana-moldau': {
+    workId: 'smetana-moldau',
+    headline:
+      'Az 1874-es prágai siketségben írt autográf, az 1880-as Urbánek kiadás és a cseh nemzeti partitúrahagyomány',
+    autographAndPrimarySource:
+      'Bedřich Smetana Moldvájának (Vltava, JB 1:112/2) autográf kézirata a prágai Bedřich Smetana Múzeumban (Národní muzeum) őrződik. A kézirat keltezése (1874. november 20. - december 8.) hitelesen bizonyítja, hogy Smetana kevesebb mint három hét alatt, immár teljes siketségében, javításoktól szinte mentes, kristálytiszta kottaképpel írta meg a teljes nagyzenekari partitúrát.',
+    editionMilestones: [
+      {
+        yearOrEra: '1875. ápr. 4.',
+        label: 'Prágai ősbemutató a Žofín-teremben (Adolf Čech)',
+        detail:
+          'A művet Adolf Čech vezényletével hatalmas lelkesedéssel fogadta a prágai közönség; a siket Smetana a nézőtéren ülve már csak a közönség tapsviharának látványából érzékelte a diadalt.',
+      },
+      {
+        yearOrEra: '1880',
+        label: 'František Augustin Urbánek első nyomtatott partitúrája (Prága)',
+        detail:
+          'A prágai Urbánek kiadó 1880-ban adta közre a Moldva első nyomtatott zenekari partitúráját, rövid német és cseh programjegyzetekkel a tájképi szakaszokhoz (Klaus Döge, 2018).',
+      },
+      {
+        yearOrEra: '1933 / 2014',
+        label: 'František Bartoš és Hugh Macdonald (Bärenreiter Praha) kritikai urtext kiadásai',
+        detail:
+          'A prágai kritikai kiadások összevetették az 1874-es autográfot, a korai zenekari szólamokat és az 1880-as nyomtatást, megtisztítva a dinamikai és frazírozási jelöléseket a későbbi önkényes karmesteri retusoktól.',
+      },
+    ],
+    interpretiveCrux:
+      'A Moldva forráskritikai és zenetudományi vitájának középpontjában két kérdés áll: egyrészt a főtéma eredete (amely nem szó szerinti cseh népdal-idézet, hanem az európai La Mantovana és svéd népdalok köréből származó, Smetana által szimfonikussá nemesített dallammodell), másrészt az egyes szakaszok tempó-összefüggése, hiszen Smetana a Falusi lakodalomra és a Holdfényre is „L\'istesso tempo” (azonos alaplüktetésű) átmenetet írt elő a folyó egységes áramlása érdekében (Klaus Döge, 2018).',
+    laymanTakeaway:
+      'A prágai múzeumban ma is látható kézirat szinte hihetetlen: a teljesen megsüketült Smetana mindössze 19 nap alatt, szinte alig javítva írta le a teljes nagyzenekari partitúrát, és a kottában gondosan arra kérte a karmestereket, hogy a polka és a holdfény között se törjék meg a folyó egységes áramlását!',
+    citationIds: ['doge-2018', 'fodor-2011', 'lee-2023'],
+  },
+
+  'holst-planets': {
+    workId: 'holst-planets',
+    headline:
+      'A kétzongorás vázlatok, az 1921-es Goodwin & Tabb kiadás és Holst saját 1926-os londoni lemezfelvétele',
+    autographAndPrimarySource:
+      'Gustav Holst A bolygók (op. 32) partitúrájának fő autográf kézirata az oxfordi Bodleian Library gyűjteményében, míg a kétzongorás munkavázlatok a londoni Royal College of Music könyvtárában maradtak fenn. Holst kezének súlyos ideggyulladása (neuritis) miatt a nagyzenekari letisztázásban kolléganői (Vally Lasker és Nora Day, a St Paul\'s Girls\' School tanárai) is segítették diktálás nyomán.',
+    editionMilestones: [
+      {
+        yearOrEra: '1918 / 1920',
+        label: 'Adrian Boult magánbemutatója és Albert Coates nyilvános premierje (London)',
+        detail:
+          'Balfour Gardiner ajándékaként Adrian Boult 1918. szeptember 29-én zárt körben vezényelte az ősbemutatót a Queen\'s Hallban, majd 1920. november 15-én Albert Coates mutatta be először a teljes ciklust a nagyközönségnek.',
+      },
+      {
+        yearOrEra: '1921',
+        label: 'Goodwin & Tabb (később Curwen / Faber) első nyomtatott teljes partitúrája',
+        detail:
+          'Az 1921-es első nyomtatás rögzítette a hét tétel végleges sorrendjét és a Neptunusz híres színpadon kívüli női karra vonatkozó ajtóbecsukásos „fade-out” utasítását (E. J. Veenstra, 2017).',
+      },
+      {
+        yearOrEra: '1926 / 1979',
+        label: 'Holst saját elektromos gramofonfelvétele (LSO) és Imogen Holst - Colin Matthews kritikai revíziója',
+        detail:
+          'Holst 1926-os saját felvétele a London Symphony Orchestrával meglepően feszes, indulós Mars-tempót dokumentál; lánya, Imogen Holst és Colin Matthews 1979-ben a Bodleian-autográf alapján javította a korai kiadás sajtóhibáit.',
+      },
+    ],
+    interpretiveCrux:
+      'A bolygók két fontos forráskritikai tanulsággal szolgál: egyrészt a Mars vázlatai 1914 tavaszán, az I. világháború kitörése előtt születtek, így a mű nem közvetlen háborús propaganda, hanem általános asztrológiai karaktertanulmány volt (E. J. Veenstra, 2017); másrészt Holst soha nem tervezett nyolcadik, „Plútó” tételt (az 1930-ban felfedezett égitestet Colin Matthews csak 2000-ben komponálta meg utólagos kiegészítésként, amely nem része Holst eredeti 1916-os ciklusának).',
+    laymanTakeaway:
+      'Két meglepő tény a kottából: Holst már hónapokkal az I. világháború kitörése előtt elkezdte a Mars félelmetes dobogását, és kézfájdalma miatt a St Paul\'s iskola két tanárnője segített neki letisztázni a hatalmas zenekari partitúrát!',
+    citationIds: ['veenstra-2017', 'kania-2017'],
+  },
+
+  'williams-star-wars-suite': {
+    workId: 'williams-star-wars-suite',
+    headline:
+      'Az 1977-es és 1980-as londoni stúdiópartitúrák, a Hal Leonard koncertszvit-kiadás és az élő szerzőség jogi-forráskritikai kerete',
+    autographAndPrimarySource:
+      'John Williams kézzel írt ceruzás vázlatpartitúrái (short scores) és Herbert W. Spencer hangszerelővel együttműködésben készült 1977-es (Csillagok háborúja) és 1980-as (A Birodalom visszavág) londoni stúdiópartitúrái a Lucasfilm és a szerző archívumában találhatók. A hangversenytermi öttételes Star Wars-szvit John Williams saját, koncertelőadásra átdolgozott és önálló lezárásokkal ellátott kiadása (Hal Leonard / Bantha Music).',
+    editionMilestones: [
+      {
+        yearOrEra: '1977. márc.',
+        label: 'A London Symphony Orchestra eredeti Anvil Studios-felvétele (Denham)',
+        detail:
+          'John Williams a London Symphony Orchestra élén rögzítette az 1977-es partitúrát, megteremtve a modern szimfonikus filmzene hangzásbeli etalonját (Frank Lehman, 2013).',
+      },
+      {
+        yearOrEra: '1980',
+        label: 'A Birodalom visszavág tételeinek beemelése a koncertszvitbe',
+        detail:
+          'A Birodalmi induló (The Imperial March) és Yoda témája az 1980-as folytatásban született, és Williams hamarosan az 1977-es tételekkel együtt egységes, öttételes koncertszvitté rendezte őket (Giancarlo Lisi, 2026).',
+      },
+      {
+        yearOrEra: '1997 - 2026',
+        label: 'Hivatalos Hal Leonard Signature Edition koncertpartitúra és szerzői jogi védelem',
+        detail:
+          'John Williams élő szerző (szül. 1932), ezért a koncertszvit partitúrája világszerte teljes körű szerzői jogi védelem alatt áll (kizárólag a hivatalos kiadón keresztül, kölcsönözhető vagy megvásárolható kiadásban érhető el, nyílt közkincs kottatárakban nem).',
+      },
+    ],
+    interpretiveCrux:
+      'A Star Wars-szvit forráskritikai érdekessége a filmzenei vágás (cue) és az önálló koncertszvit különbsége: míg a filmben a vezérmotívumok a képkockákhoz igazodva gyorsan, töredékesen váltják egymást, a koncertszvitben Williams kerek, szimfonikus zárással és belső formai arányokkal ellátott önálló koncerttételekké fejlesztette ki a Main Title, Leia, a Birodalmi induló, Yoda és a Trónterem témáit (Frank Lehman, 2013; Giancarlo Lisi, 2026).',
+    laymanTakeaway:
+      'A mozifilmben egy-egy dallam sokszor csak pár másodpercig villan fel a jelenetek alatt, ezért John Williams külön átdolgozta és kerek szimfonikus tételekké bővítette az öt főtémát, hogy a koncerttermekben filmvászon nélkül is teljes élményt adjanak!',
+    citationIds: ['lehman-2013', 'lisi-2026', 'atkinson-2019'],
+  },
 };
 
 export function getSourceCriticismForWork(

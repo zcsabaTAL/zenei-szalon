@@ -474,6 +474,7 @@ export const MUSSORGSKY_PICTURES: MusicalWork = {
   ],
   knowledgeNodeIds: [
     'node-orchestration-promenade-pictures',
+    'node-program-vs-absolute-music',
     'node-symphonic-tempo-dramaturgy',
     'node-modal-scales-phrygian-acoustic',
     'node-octatonic-polytonality',

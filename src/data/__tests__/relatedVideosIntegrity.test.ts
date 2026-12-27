@@ -20,8 +20,8 @@ import {
 
 const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 
-describe('Wave 22 / Wave 36 / Wave 42: RELATED_VIDEOS integrity (19 live-verified YouTube videos)', () => {
-  it('contains the exact 19 verified YouTube video IDs, channels, and durations', () => {
+describe('Wave 22 / Wave 36 / Wave 42 / Wave 43: RELATED_VIDEOS integrity (24 live-verified YouTube videos)', () => {
+  it('contains the exact 24 verified YouTube video IDs, channels, and durations', () => {
     const expected: Record<
       string,
       {
@@ -145,9 +145,39 @@ describe('Wave 22 / Wave 36 / Wave 42: RELATED_VIDEOS integrity (19 live-verifie
         durationLabel: '01:58',
         categoryBadge: 'Egyszemélyes elektronikus szett',
       },
+      'vid-morricone-once-upon-west': {
+        youtubeVideoId: 'efdswXXjnBA',
+        channel: 'DR Koncerthuset',
+        durationLabel: '08:49',
+        categoryBadge: 'Élő filmzenei koncert',
+      },
+      'vid-shore-lotr-suite': {
+        youtubeVideoId: 'ZT-wmtmeuQI',
+        channel: 'DR Koncerthuset',
+        durationLabel: '25:35',
+        categoryBadge: 'Élő filmzenei koncert',
+      },
+      'vid-wintory-journey-live': {
+        youtubeVideoId: 'lZkfHZAhOY4',
+        channel: 'ARD Klassik',
+        durationLabel: '09:05',
+        categoryBadge: 'Élő játékzenei koncert',
+      },
+      'vid-zelda-orchestra-live': {
+        youtubeVideoId: 'xuXHrHRZzLk',
+        channel: 'Nintendo of America',
+        durationLabel: '29:14',
+        categoryBadge: 'Élő játékzenei koncert',
+      },
+      'vid-uematsu-ffvii-live': {
+        youtubeVideoId: 'yAV1Lfkzrn8',
+        channel: 'DR Koncerthuset',
+        durationLabel: '05:06',
+        categoryBadge: 'Élő játékzenei koncert',
+      },
     };
 
-    expect(RELATED_VIDEOS).toHaveLength(19);
+    expect(RELATED_VIDEOS).toHaveLength(24);
 
     const seenIds = new Set<string>();
     const seenYoutubeIds = new Set<string>();
@@ -195,7 +225,7 @@ describe('Wave 22 / Wave 36 / Wave 42: RELATED_VIDEOS integrity (19 live-verifie
       }
     }
 
-    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(19);
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(24);
     for (const video of RELATED_VIDEOS) {
       const libItem = VIDEO_LIBRARY_ITEMS.find((item) => item.id === video.id);
       expect(libItem).toBeDefined();

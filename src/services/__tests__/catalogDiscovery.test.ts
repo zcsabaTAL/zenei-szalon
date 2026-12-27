@@ -10,20 +10,20 @@ import {
 } from '../catalogDiscovery';
 
 describe('Wave 34: catalogDiscovery pure helpers', () => {
-  it('countWorksByEra összesíti a 70 művet a 7 korszak között', () => {
+  it('countWorksByEra összesíti a 74 művet a 7 korszak között', () => {
     const counts = countWorksByEra(SALON_WORKS);
     const total = ERA_CHRONOLOGICAL_ORDER.reduce(
       (sum, eraId) => sum + counts[eraId],
       0,
     );
-    expect(total).toBe(70);
+    expect(total).toBe(74);
     expect(counts.okor).toBe(2);
     expect(counts.kozepkor).toBe(6);
     expect(counts.reneszansz).toBe(4);
     expect(counts.barokk).toBe(14);
     expect(counts.klasszika).toBe(10);
-    expect(counts.romantika).toBe(21);
-    expect(counts['huszadik-szazad']).toBe(13);
+    expect(counts.romantika).toBe(23);
+    expect(counts['huszadik-szazad']).toBe(15);
   });
 
   it('getFeaturedCatalogLineages 4 létező kurátori hatásláncot ad vissza', () => {

@@ -43,7 +43,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     const literatureTab = screen.getByTestId('pillar-tab-literature');
 
     expect(composersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('composer-card')).toHaveLength(49);
+    expect(screen.getAllByTestId('composer-card')).toHaveLength(53);
     expect(screen.getByTestId('composer-detail-panel')).toBeInTheDocument();
 
     // Layman callout is hidden by default
@@ -78,7 +78,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     // Switch to Performers tab
     await user.click(performersTab);
     expect(performersTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getAllByTestId('performer-card')).toHaveLength(148);
+    expect(screen.getAllByTestId('performer-card')).toHaveLength(154);
     expect(screen.getByTestId('performer-detail-panel')).toBeInTheDocument();
     expect(screen.getByTestId('layman-callout')).toBeInTheDocument();
 
@@ -86,8 +86,8 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(literatureTab);
     expect(literatureTab).toHaveAttribute('aria-selected', 'true');
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(130);
-    expect(screen.getAllByTestId('layman-callout')).toHaveLength(130);
+    expect(litCards).toHaveLength(141);
+    expect(screen.getAllByTestId('layman-callout')).toHaveLength(141);
 
     // Turn off layman layer via ProfileMenu -> all layman callouts disappear
     await user.click(screen.getByTestId('profile-menu-trigger'));
@@ -191,7 +191,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     await user.click(await screen.findByTestId('pillar-tab-literature'));
 
     const litCards = screen.getAllByTestId('literature-card');
-    expect(litCards).toHaveLength(130);
+    expect(litCards).toHaveLength(141);
 
     expect(
       litCards.find(
@@ -475,7 +475,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
 
     // Literature pillar: highlight a Bartók-only citation first, then filter by Bach
     await user.click(screen.getByTestId('pillar-tab-literature'));
-    expect(screen.getAllByTestId('literature-card')).toHaveLength(130);
+    expect(screen.getAllByTestId('literature-card')).toHaveLength(141);
 
     const kovacsFocusBtn = screen
       .getAllByTestId('literature-focus-btn')
@@ -862,10 +862,10 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
       'knowledge-detail-panel--full',
     );
 
-    // Concepts pillar shows all 70 concepts and supports inline accent-insensitive filtering
+    // Concepts pillar shows all 74 concepts and supports inline accent-insensitive filtering
     await user.click(screen.getByTestId('pillar-tab-concepts'));
-    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('72');
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(72);
+    expect(screen.getByTestId('pillar-tab-concepts')).toHaveTextContent('74');
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(74);
     expect(screen.getByTestId('concept-detail-panel')).toHaveClass(
       'knowledge-detail-panel--full',
     );
@@ -886,7 +886,7 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     );
 
     await user.click(screen.getByTestId('concepts-filter-clear-btn'));
-    expect(screen.getAllByTestId('concept-card')).toHaveLength(72);
+    expect(screen.getAllByTestId('concept-card')).toHaveLength(74);
 
     // Performers pillar role filter auto-switches active performer when current performer is filtered out
     await user.click(screen.getByTestId('pillar-tab-performers'));
@@ -1146,29 +1146,29 @@ describe('WP4: Négy pilléres Zenetudományi Tudásgráf, Szakirodalom és két
     ).toHaveTextContent('VF');
   });
 
-  it('Wave 21-22 / Wave 33 / Wave 36 / Wave 41 / Wave 42: az 5. pillér (Idővonal és hatásláncok) 49 időrendi zeneszerzőt, 15 hatásláncot, Bach és modernista-metál összehasonlító táblázatot, beágyazott videókat, forráskritikai jegyzeteket és 1 kattintásos kereszt-navigációt nyújt', async () => {
+  it('Wave 21-22 / Wave 33 / Wave 36 / Wave 41 / Wave 42 / Wave 43: az 5. pillér (Idővonal és hatásláncok) 53 időrendi zeneszerzőt, 16 hatásláncot, Bach és modernista-metál összehasonlító táblázatot, beágyazott videókat, forráskritikai jegyzeteket és 1 kattintásos kereszt-navigációt nyújt', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
     await user.click(screen.getByTestId('nav-knowledge-graph'));
     const lineageTab = screen.getByTestId('pillar-tab-lineage');
     expect(lineageTab).toHaveTextContent('Idővonal és hatásláncok');
-    expect(lineageTab).toHaveTextContent('15');
+    expect(lineageTab).toHaveTextContent('16');
 
     await user.click(lineageTab);
     expect(lineageTab).toHaveAttribute('aria-selected', 'true');
 
-    // Chronological timeline renders all 49 composers from Ugariti hurrita írnok (Kr. e. 1400) to Max Richter (1966)
+    // Chronological timeline renders all 53 composers from Ugariti hurrita írnok (Kr. e. 1400) to Max Richter (1966)
     const timeline = screen.getByTestId('composer-chronology-timeline');
     const chips = within(timeline).getAllByTestId('chronology-composer-chip');
-    expect(chips).toHaveLength(49);
+    expect(chips).toHaveLength(53);
     expect(chips[0]).toHaveAttribute('data-composer-id', 'hurrian-scribe');
     expect(chips[0]).toHaveTextContent('Kr. e. 1400 körül');
-    expect(chips[48]).toHaveAttribute('data-composer-id', 'max-richter');
-    expect(chips[48]).toHaveTextContent('szül. 1966');
+    expect(chips[52]).toHaveAttribute('data-composer-id', 'max-richter');
+    expect(chips[52]).toHaveTextContent('szül. 1966');
 
-    // Default thread is lineage-master-pupil -> 15 thread pills, Liszt is highlighted, Corelli is not, no comparison table
-    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(15);
+    // Default thread is lineage-master-pupil -> 16 thread pills, Liszt is highlighted, Corelli is not, no comparison table
+    expect(screen.getAllByTestId('lineage-thread-pill')).toHaveLength(16);
     expect(
       screen.queryByTestId('lineage-comparison-table'),
     ).not.toBeInTheDocument();

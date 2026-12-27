@@ -350,6 +350,96 @@ export const RELATED_VIDEOS: readonly RelatedVideoItem[] = [
       'node-concerto-double-exposition-cadenza',
     ],
   },
+  {
+    id: 'vid-morricone-once-upon-west',
+    youtubeVideoId: 'efdswXXjnBA',
+    title: 'Ennio Morricone: Volt egyszer egy Vadnyugat (Once Upon a Time in the West) - élő koncert',
+    channel: 'DR Koncerthuset',
+    durationLabel: '08:49',
+    categoryBadge: 'Élő filmzenei koncert',
+    description:
+      'A Danish National Symphony Orchestra és Tuva Semmingsen koppenhágai élő előadása Ennio Morricone 1968-as mesterművéből: a szöveg nélküli szoprán-vokalíz, a feszült harmonika-motívum és a szimfonikus hangszín-dramaturgia a 20. századi filmes karakterfestés csúcspontja.',
+    laymanHint:
+      'Hallgasd meg élőben, hogyan varázsol Ennio Morricone néhány egyszerű hangszerből és egyetlen szöveg nélküli emberi énekhangból lélegzetelállító, időtlen filmes drámát!',
+    relatedComposerIds: ['john-williams', 'berlioz'],
+    relatedWorkIds: [
+      'williams-star-wars-suite',
+      'berlioz-symphonie-fantastique',
+    ],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'vid-shore-lotr-suite',
+    youtubeVideoId: 'ZT-wmtmeuQI',
+    title: 'Howard Shore: A Gyűrűk Ura szimfonikus szvit (The Lord of the Rings Suite) - élő koncert',
+    channel: 'DR Koncerthuset',
+    durationLabel: '25:35',
+    categoryBadge: 'Élő filmzenei koncert',
+    description:
+      'A Danish National Symphony Orchestra és Tuva Semmingsen huszonöt perces koppenhágai koncertszvitje Howard Shore A Gyűrűk Ura partitúrájából: a Megye kelta-pasztorális lírája, a Szövetség hősies kürtmotívuma és Mordor sötét rézfúvósai Wagner és John Williams vezérmotívum-hálóját viszik tovább a 21. századba.',
+    laymanHint:
+      'Ha szereted a Star Wars vagy Wagner vezérmotívumait, itt 25 perc alatt hallhatod, hogyan épít Howard Shore egész mitológiai világot a Megye békés fuvolájától a hatalmas csata-rézfúvósokig!',
+    relatedComposerIds: ['john-williams', 'wagner'],
+    relatedWorkIds: ['williams-star-wars-suite', 'wagner-tristan'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'vid-wintory-journey-live',
+    youtubeVideoId: 'lZkfHZAhOY4',
+    title: 'Austin Wintory: Journey (Nascence / Apotheosis) - WDR Funkhausorchester élő koncert',
+    channel: 'ARD Klassik',
+    durationLabel: '09:05',
+    categoryBadge: 'Élő játékzenei koncert',
+    description:
+      'A WDR Funkhausorchester élő előadása Austin Wintory 2012-es Journey című interaktív partitúrájából, amely a történelem első videójáték-zenéje volt, amelyet a legjobb vizuálismédia-partitúra Grammy-díjára jelöltek: egyetlen, a játékos útjával együtt átalakuló cselló-vezérmotívum ível a sivatagi magánytól a szimfonikus apoteózisig (Elizabeth Medina-Gray, 2019).',
+    laymanHint:
+      'Ez a kilencperces élő koncert megmutatja, hogyan lépett be a videójáték-zene a komolyzenei hangversenytermekbe: a szólócselló egyetlen varázslatos témája pontosan úgy fejlődik és alakul át, mint Berlioz vagy Wagner hősmotívumai!',
+    relatedComposerIds: ['john-williams', 'holst'],
+    relatedWorkIds: ['williams-star-wars-suite', 'holst-planets'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'vid-zelda-orchestra-live',
+    youtubeVideoId: 'xuXHrHRZzLk',
+    title: 'Koji Kondo és alkotótársai: The Legend of Zelda Orchestra Concert (Nintendo Live 2024 Tokyo)',
+    channel: 'Nintendo of America',
+    durationLabel: '29:14',
+    categoryBadge: 'Élő játékzenei koncert',
+    description:
+      'A 2024-es tokiói Nintendo Live nagyszabású élő nagyzenekari koncertje Koji Kondo és alkotótársai ikonikus The Legend of Zelda témáiból: a 8-bites chiptune-korszakból kinőtt, rendkívül karakteres dallam- és helyszín-motívumok (Sean Atkinson, 2019) teljes szimfonikus pompában szólalnak meg.',
+    laymanHint:
+      'Lenyűgöző időutazás: hallgasd meg, hogyan válnak a videójátékok klasszikus kalandtémái teljes szimfonikus zenekaron ugyanolyan gazdag, színes programzenévé, mint Smetana vagy John Williams világa!',
+    relatedComposerIds: ['john-williams', 'smetana'],
+    relatedWorkIds: ['williams-star-wars-suite', 'smetana-moldau'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-program-vs-absolute-music',
+    ],
+  },
+  {
+    id: 'vid-uematsu-ffvii-live',
+    youtubeVideoId: 'yAV1Lfkzrn8',
+    title: 'Nobuo Uematsu: Final Fantasy VII szimfonikus koncertváltozat (Danish National Symphony Orchestra)',
+    channel: 'DR Koncerthuset',
+    durationLabel: '05:06',
+    categoryBadge: 'Élő játékzenei koncert',
+    description:
+      'A Danish National Symphony Orchestra koppenhágai élő előadása Nobuo Uematsu 1997-es Final Fantasy VII szimfonikus témáiból: romantikus karakter-vezérmotívumok, késő romantikus harmóniai fordulatok és kórus-zenekari dráma (Sean Atkinson, 2019; Elizabeth Medina-Gray, 2019).',
+    laymanHint:
+      'Öt perc tiszta szimfonikus varázslat Koppenhágából: Nobuo Uematsu Final Fantasy VII témái megmutatják, hogyan él tovább a romantikus szimfonikus mese a modern szerepjátékok zenéjében!',
+    relatedComposerIds: ['john-williams', 'holst'],
+    relatedWorkIds: ['williams-star-wars-suite', 'holst-planets'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
 ];
 
 export function getRelatedVideosForWork(

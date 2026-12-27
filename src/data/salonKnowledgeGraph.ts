@@ -1746,8 +1746,11 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'Nyílt hozzáférésű zeneelméleti kutatás a modern hollywoodi filmzene zárlati fordulatairól, modális-kromatika alapú kadenciáiról és érzelmi várakozás-szervezéséről, amely közvetlen elemzési keretet ad Hans Zimmer szimfonikus-orgonás ostinato-íveihez.',
     laymanSummary:
       'Ha valaha azon gondolkodtál, mitől szökik libabőr a karodra egy nagy filmzenei csúcspontnál, ez a nyílt hozzáférésű tanulmány megmutatja a modern hollywoodi akkordfordulatok és Hans Zimmer érzelmi fokozásainak titkos receptjét.',
-    relatedWorkIds: ['zimmer-interstellar'],
-    relatedConceptIds: ['node-film-organ-minimalism-zimmer'],
+    relatedWorkIds: ['zimmer-interstellar', 'williams-star-wars-suite'],
+    relatedConceptIds: [
+      'node-film-organ-minimalism-zimmer',
+      'node-film-leitmotif-adaptive-scoring',
+    ],
   },
   {
     id: 'johnston-2014',
@@ -2765,6 +2768,217 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-virtuosity-soloist-individualism',
     ],
   },
+  // Wave 43: 11 live-verified Open Access citations (program music, aesthetics, Berlioz, Smetana, Holst, Williams, video game music)
+  {
+    id: 'kania-2017',
+    author: 'Andrew Kania',
+    year: 2017,
+    title: 'The Philosophy of Music',
+    publisher:
+      'Stanford Encyclopedia of Philosophy (Stanford University, Open Access)',
+    city: 'Stanford, CA',
+    formattedCitation:
+      'Andrew Kania (2017): The Philosophy of Music. The Stanford Encyclopedia of Philosophy, Stanford University.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneesztétikai összefoglaló a zenei jelentésről, a programzene és az abszolút zene elméleti határairól, valamint arról, hogyan fejez ki érzelmeket és történeteket a szöveg nélküli hangszeres zene.',
+    laymanSummary:
+      'Ingyen olvasható, közérthető filozófiai kalauz arról a nagy kérdésről, hogyan képes egy szöveg nélküli zenekar történeteket, képeket és mély érzelmeket mesélni.',
+    relatedWorkIds: ['berlioz-symphonie-fantastique', 'holst-planets'],
+    relatedConceptIds: ['node-program-vs-absolute-music'],
+  },
+  {
+    id: 'gorodeisky-2016',
+    author: 'Keren Gorodeisky',
+    year: 2016,
+    title: '19th Century Romantic Aesthetics',
+    publisher:
+      'Stanford Encyclopedia of Philosophy (Stanford University, Open Access)',
+    city: 'Stanford, CA',
+    formattedCitation:
+      'Keren Gorodeisky (2016): 19th Century Romantic Aesthetics. The Stanford Encyclopedia of Philosophy, Stanford University.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű filozófiai enciklopédia-szócikk a 19. századi romantikus esztétikáról, a művészi képzelet szabadságáról és a hangszeres zene költői küldetéséről (Berlioz és Smetana eszmei háttere).',
+    laymanSummary:
+      'Szabadon elérhető filozófiai áttekintés arról, hogyan gondolkodtak a 19. századi romantikus művészek a képzeletről, a természetről és arról, miért válhatott a zene a költészet legmagasabb formájává.',
+    relatedWorkIds: ['berlioz-symphonie-fantastique', 'smetana-moldau'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-war-of-romantics',
+    ],
+  },
+  {
+    id: 'fodor-2011',
+    author: 'Attila Fodor',
+    year: 2011,
+    title:
+      'Eduard Hanslick: „The Beautiful in Music” - An Aesthetics of the Absolute Music',
+    publisher:
+      'Studia Universitatis Babeș-Bolyai Musica (Open Access)',
+    city: 'Kolozsvár (Cluj-Napoca)',
+    formattedCitation:
+      'Attila Fodor (2011): Eduard Hanslick: „The Beautiful in Music” - An Aesthetics of the Absolute Music. Studia Universitatis Babeș-Bolyai Musica.',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi tanulmány Eduard Hanslick 1854-es „A zenei szépről” (Vom Musikalisch-Schönen) című alapművéről, a „hangzó, mozgó formák” (tönend bewegte Formen) téziséről és a programzenével (Berlioz, Liszt, Smetana) folytatott esztétikai vitájáról.',
+    laymanSummary:
+      'Ingyen olvasható szakcikk a 19. század leghíresebb zenei vitájáról: kell-e történet a zenéhez (Berlioz, Liszt, Smetana), vagy a zene legszebb önmagában, puszta hangzó formaként (Hanslick és Brahms)?',
+    relatedWorkIds: ['berlioz-symphonie-fantastique', 'smetana-moldau'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-war-of-romantics',
+    ],
+  },
+  {
+    id: 'lee-2023',
+    author: 'Gavin S. K. Lee',
+    year: 2023,
+    title: 'Global Philosophy of Music: Ji Kang versus Hanslick',
+    publisher:
+      'Music Theory Online, 29(4) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Gavin S. K. Lee (2023): Global Philosophy of Music: Ji Kang versus Hanslick. Music Theory Online, 29(4).',
+    relevanceSummary:
+      'Friss, lektorált nyílt hozzáférésű zeneelméleti tanulmány Eduard Hanslick formalizmusának és az abszolút zene koncepciójának globális filozófiai kontextusáról, összevetve az érzelem- és programalapú zeneértelmezésekkel.',
+    laymanSummary:
+      'Modern, ingyen olvasható zeneelméleti tanulmány arról, hogyan találkozik a nyugati „abszolút zene” elmélete más kultúrák zenefilozófiájával abban a kérdésben, hogy hordoz-e külső jelentést a zene.',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: ['node-program-vs-absolute-music'],
+  },
+  {
+    id: 'salmonson-2019',
+    author: 'Hope Salmonson',
+    year: 2019,
+    title: 'Not Quite Romeo: Berlioz, Smithson and the Unspoken Truth',
+    publisher:
+      'Nota Bene: Canadian Undergraduate Journal of Musicology (Western University, Open Access)',
+    city: 'London, ON',
+    formattedCitation:
+      'Hope Salmonson (2019): Not Quite Romeo: Berlioz, Smithson and the Unspoken Truth. Nota Bene (Western University).',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi elemzés Hector Berlioz és Harriet Smithson életrajzi kapcsolatáról, a shakespeare-i képzelet szerepéről és az 1830-as Fantasztikus szimfónia idée fixe dramaturgiájáról.',
+    laymanSummary:
+      'Olvasmányos, szabadon hozzáférhető tanulmány arról a viharos párizsi szerelemről (Berlioz és az ír színésznő, Harriet Smithson), amelyből a Fantasztikus szimfónia öt álma megszületett.',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'santoso-2023',
+    author: 'Mario Santoso',
+    year: 2023,
+    title: "Evaluation of the Idiosyncratic Style in Berlioz's Music",
+    publisher:
+      'Jurnal Seni Musik (Universitas Pelita Harapan, Open Access)',
+    city: 'Tangerang',
+    formattedCitation:
+      "Mario Santoso (2023): Evaluation of the Idiosyncratic Style in Berlioz's Music. Jurnal Seni Musik.",
+    relevanceSummary:
+      'Nyílt hozzáférésű elemzés Hector Berlioz egyéni szimfonikus stílusjegyeiről, aszimmetrikus dallamszerkesztéséről, forradalmi hangszereléséről és a Fantasztikus szimfónia tematikus transzformációiról.',
+    laymanSummary:
+      'Ingyen elérhető zenei elemzés arról, miért hangzott Hector Berlioz zenekara 1830-ban olyan merésznek és különlegesnek kortársai fülében, és milyen trükkökkel festett új hangszíneket.',
+    relatedWorkIds: ['berlioz-symphonie-fantastique'],
+    relatedConceptIds: [
+      'node-thematic-transformation',
+      'node-timbral-blend-stratification',
+    ],
+  },
+  {
+    id: 'doge-2018',
+    author: 'Klaus Döge',
+    year: 2018,
+    title:
+      'Natur - Kontrapunkt - Rezeption: Zu Smetanas Symphonischer Dichtung Aus Böhmens Hain und Flur',
+    publisher:
+      'Musicologica Olomucensia (Palacký University Olomouc, Open Access)',
+    city: 'Olomouc',
+    formattedCitation:
+      'Klaus Döge (2018): Natur - Kontrapunkt - Rezeption: Zu Smetanas Symphonischer Dichtung Aus Böhmens Hain und Flur. Musicologica Olomucensia.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zenetudományi tanulmány Bedřich Smetana Hazám (Má vlast) ciklusának természetfestő programzenei nyelvezetéről, szigorú szimfonikus kontrapunktjáról és közép-európai recepciójáról.',
+    laymanSummary:
+      'Szabadon olvasható szakcikk arról, hogyan egyesíti Smetana a Hazám ciklusban (amelynek a Moldva is része) a festői cseh természetképeket a fegyelmezett, mesteri zenekari szerkezettel.',
+    relatedWorkIds: ['smetana-moldau'],
+    relatedConceptIds: [
+      'node-program-vs-absolute-music',
+      'node-war-of-romantics',
+    ],
+  },
+  {
+    id: 'veenstra-2017',
+    author: 'E. J. Veenstra',
+    year: 2017,
+    title:
+      'Het menselijke karakter van „Mars: the Bringer of War” en „Venus: the Bringer of Peace” in Gustav Holsts The Planets',
+    publisher:
+      'Utrecht University Repository (Open Access)',
+    city: 'Utrecht',
+    formattedCitation:
+      'E. J. Veenstra (2017): Het menselijke karakter van „Mars: the Bringer of War” en „Venus: the Bringer of Peace” in Gustav Holsts The Planets. Utrecht University Open Access.',
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi dolgozat Gustav Holst A bolygók című szvitjének emberi-asztrológiai karakterábrázolásáról, a Mars 5/4-es gépesített ostinatójáról és a Vénusz gyógyító harmóniai kontrasztjáról.',
+    laymanSummary:
+      'Ingyen elérhető elemzés arról, hogyan fest meg Gustav Holst A bolygók első két tételében két szélsőséges emberi archetípust: a Mars könyörtelen dobogását és a Vénusz békéjét.',
+    relatedWorkIds: ['holst-planets'],
+    relatedConceptIds: [
+      'node-film-leitmotif-adaptive-scoring',
+      'node-passacaglia-ostinato',
+    ],
+  },
+  {
+    id: 'lisi-2026',
+    author: 'Giancarlo Lisi',
+    year: 2026,
+    title:
+      'Semiotic Gender Tropes in the Musical Leitmotifs of Star Wars',
+    publisher:
+      'University of Auckland ResearchSpace (Open Access)',
+    city: 'Auckland',
+    formattedCitation:
+      'Giancarlo Lisi (2026): Semiotic Gender Tropes in the Musical Leitmotifs of Star Wars. University of Auckland ResearchSpace.',
+    relevanceSummary:
+      'Friss, nyílt hozzáférésű zeneszemiotikai kutatás John Williams Star Wars-vezérmotívumainak (Luke, Leia, Birodalmi induló, Yoda) hangszínbeli, intervallum- és harmóniai kódjairól, valamint a romantikus operahagyomány továbbéléséről.',
+    laymanSummary:
+      'Friss, ingyen olvasható kutatás arról, milyen dallamugrásokkal, hangszerekkel és harmóniai kódokkal építi fel John Williams a Star Wars legismertebb szereplőinek zenei személyiségét.',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
+  {
+    id: 'atkinson-2019',
+    author: 'Sean Atkinson',
+    year: 2019,
+    title:
+      'Soaring Through the Sky: Topics and Tropes in Video Game Music',
+    publisher:
+      'Music Theory Online, 25(2) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Sean Atkinson (2019): Soaring Through the Sky: Topics and Tropes in Video Game Music. Music Theory Online, 25(2).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneelméleti tanulmány a klasszikus szimfonikus toposzok (repülés, hősi fanfár, líd csoda-harmóniák) továbbéléséről Holst és John Williams filmzenéjétől a modern videójáték-partitúrákig (Zelda, Final Fantasy).',
+    laymanSummary:
+      'Izgalmas, szabadon olvasható cikk arról, hogyan örökölték meg a modern videójátékok szimfonikus zenéi (Zelda, Final Fantasy) a klasszikus koncerttermek és filmzenék hősi, repülős és mesebeli zenei fordulatait!',
+    relatedWorkIds: ['holst-planets', 'williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
+  {
+    id: 'medina-gray-2019',
+    author: 'Elizabeth Medina-Gray',
+    year: 2019,
+    title: 'Analyzing Modular Smoothness in Video Game Music',
+    publisher:
+      'Music Theory Online, 25(3) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Elizabeth Medina-Gray (2019): Analyzing Modular Smoothness in Video Game Music. Music Theory Online, 25(3).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű zeneelméleti elemzés a 21. századi adaptív, moduláris videójáték-partitúrák (köztük Austin Wintory Journey és modern szimfonikus játékzenék) zökkenőmentes rétegváltásairól és dinamikus vezérmotívum-hálójáról.',
+    laymanSummary:
+      'Ingyen letölthető szakcikk arról a lenyűgöző zenei technikáról, ahogyan a mai videójátékok szimfonikus zenéje valós időben, észrevétlenül alkalmazkodik a játékos minden döntéséhez.',
+    relatedWorkIds: ['williams-star-wars-suite'],
+    relatedConceptIds: ['node-film-leitmotif-adaptive-scoring'],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -2784,6 +2998,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms-sym4',
       'leontovych-carol',
       'purcell-dido-lament',
+      'holst-planets',
     ],
     relatedSectionIds: [
       'bwv582-passacaglia',
@@ -2791,6 +3006,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms4-mvt4',
       'leontovych-carol-full',
       'purcell-dido-lament-full',
+      'holst-planets-mars',
+      'holst-planets-saturn',
     ],
     citationIds: [
       'williams-2003',
@@ -2800,6 +3017,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'peach-2015',
       'ockelford-2009',
       'shea-2020',
+      'veenstra-2017',
     ],
   },
   {
@@ -3461,6 +3679,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mozart-piano-concerto-20',
       'dvorak-cello-concerto',
       'rachmaninoff-piano-concerto-2',
+      'williams-star-wars-suite',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -3486,6 +3705,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mozart-pc20-mvt1',
       'dvorak-cello-mvt2',
       'rachmaninoff-pc2-mvt2',
+      'williams-sw-imperial-march',
     ],
     citationIds: [
       'williams-2003',
@@ -3677,9 +3897,27 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Az 1850-es és 1860-as években az európai zeneélet két táborra szakadt: a weimari Újnémet iskola (Liszt Ferenc, Richard Wagner és köre, Alan Walker, 1989) a költői eszme által vezérelt programzenét, a szimfonikus költeményt és az egytételes formai megújulást hirdette, míg a lipcsei-bécsi konzervatív kör (Johannes Brahms, Joseph Joachim és Eduard Hanslick kritikus) a tisztán hangszeres, önmagában megálló abszolút zene és a klasszikus-barokk formai fegyelem mellett állt ki. Az 1860-as hírhedt kiáltvány nyílt szakítást hozott, mégis a Szalon két mesterműve bizonyítja, milyen termékeny volt mindkét út: Liszt h-moll szonátája programcím nélkül is lenyűgöző formai szigorral egyesíti a szonátát és a ciklust (Hamburger Klára, 1986), Brahms IV. szimfóniája pedig történelmi formákban (szonáta, fríg modalitás, bachi passacaglia) valósít meg mélyen modern motivikus fejlesztést (Walter Frisch, 2003).',
     laymanExplanation:
       'A 19. században heves vita folyt arról, merre haladjon tovább a zene: Liszték szerint merész, új formákra és irodalmi-költői ihletésre volt szükség, míg Brahmsék a régi nagy mesterek (Bach és Beethoven) tiszta hangszeres rendjét akarták továbbvinni. Ma már látod, hogy mindkét tábor halhatatlan remekműveket adott, és a Szalonban közvetlenül egymás mellett hallgathatod meg a két irányzat csúcspontját.',
-    relatedWorkIds: ['liszt-sonata-bminor', 'brahms-sym4'],
-    relatedSectionIds: ['liszt-s178-expo', 'brahms4-mvt1', 'brahms4-mvt4'],
-    citationIds: ['walker-1989', 'hamburger-1986', 'frisch-2003'],
+    relatedWorkIds: [
+      'liszt-sonata-bminor',
+      'brahms-sym4',
+      'berlioz-symphonie-fantastique',
+      'smetana-moldau',
+    ],
+    relatedSectionIds: [
+      'liszt-s178-expo',
+      'brahms4-mvt1',
+      'brahms4-mvt4',
+      'berlioz-fantastique-mvt1',
+      'smetana-moldau-s8',
+    ],
+    citationIds: [
+      'walker-1989',
+      'hamburger-1986',
+      'frisch-2003',
+      'gorodeisky-2016',
+      'fodor-2011',
+      'doge-2018',
+    ],
   },
   {
     id: 'node-ethnomusicology-folk-research',
@@ -3699,6 +3937,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'kodaly-galanta',
       'kodaly-hary-janos',
       'brahms-hungarian-dances',
+      'smetana-moldau',
     ],
     relatedSectionIds: [
       'sz106-mvt2',
@@ -3710,6 +3949,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'hary-3-song',
       'hary-5-intermezzo',
       'brahms-hd-no5',
+      'smetana-moldau-s4',
     ],
     citationIds: [
       'kroo-1980',
@@ -4027,6 +4267,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'mussorgsky-pictures',
       'bartok-sz106',
       'prokofiev-romeo-juliet',
+      'holst-planets',
     ],
     relatedSectionIds: [
       'sacre-p1-augurs',
@@ -4034,6 +4275,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'sacre-p2-intro',
       'pictures-babayaga',
       'sz106-mvt1',
+      'holst-planets-mercury',
+      'holst-planets-neptune',
     ],
     citationIds: [
       'taruskin-1996',
@@ -4067,6 +4310,10 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'rossini-barber-overture',
       'bizet-carmen-overture-habanera',
       'beethoven-sym9',
+      'berlioz-symphonie-fantastique',
+      'smetana-moldau',
+      'holst-planets',
+      'williams-star-wars-suite',
     ],
     relatedSectionIds: [
       'pictures-prom1',
@@ -4088,6 +4335,19 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'beethoven-sym9-mvt2',
       'beethoven-sym9-mvt3',
       'beethoven-sym9-mvt4',
+      'berlioz-fantastique-mvt2',
+      'berlioz-fantastique-mvt3',
+      'berlioz-fantastique-mvt4',
+      'smetana-moldau-s1',
+      'smetana-moldau-s3',
+      'smetana-moldau-s5',
+      'smetana-moldau-s7',
+      'holst-planets-venus',
+      'holst-planets-mercury',
+      'holst-planets-saturn',
+      'holst-planets-uranus',
+      'holst-planets-neptune',
+      'williams-sw-throne-room',
     ],
     citationIds: [
       'mcadams-2022',
@@ -4099,6 +4359,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'blaszkiewicz-2022',
       'macneil-2010',
       'pipas-2025',
+      'santoso-2023',
     ],
   },
   {
@@ -4134,8 +4395,8 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Ralph Vaughan Williams az angol népdalgyűjtésből és a Tudor-kori egyházi polifóniából olyan modális harmóniavilágot alkotott, amely tudatosan elkerüli a késő romantikus domináns-tonika kényszert (Michael Kennedy, 1964). Az Open Music Theory (Shaffer - Hughes - Moseley, 2014) modális keverésről (modal borrowing) szóló elve remekül megvilágítja a zenekari kíséret finom színváltásait is: mivel új hangnemet csak zárlat (kadencia) erősíthet meg, a kadenciát tudatosan kerülő, névrokon (azonos alaphangú) móduszokból átszűrődő kölcsönakkordok moduláció nélkül, lebegő színekként egészítik ki az e-dór és pentaton világot. A felröppenő pacsirta (The Lark Ascending) nyitó és záró szólóhegedű-kadenciája ütemvonal nélkül (senza misura), tiszta pentaton és dór fordulatokkal emelkedik a magasba: a félhang-vezetőhangok hiánya és a zárlat nélküli modális keverés együtt teremti meg a 20. századi angol pasztorális stílus súlytalan tágasságát.',
     laymanExplanation:
       'Azért érzed úgy, mintha tényleg egy madár lebegne a felhők között, mert Vaughan Williams elhagyta a sürgető zárlatokat és az ütemvonalakat is! Az ősi öthangos (pentaton) és dór népdalskálákhoz a zenekar finom, zárlat nélkül kölcsönzött modális akkordszíneket kever, így nem billen át másik hangnembe a zene, a hegedű pedig szabadon, súlytalanul kanyaroghat előtted egészen a csendig.',
-    relatedWorkIds: ['vaughan-williams-lark'],
-    relatedSectionIds: ['vaughan-williams-lark-full'],
+    relatedWorkIds: ['vaughan-williams-lark', 'holst-planets'],
+    relatedSectionIds: ['vaughan-williams-lark-full', 'holst-planets-jupiter'],
     citationIds: ['kennedy-1964', 'omt-modal-mixture'],
   },
   {
@@ -4609,8 +4870,16 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A 14. századi pestisjárványok nyomán kibontakozó Danse Macabre (Haláltánc) műfajának legkorábbi kottázott emléke az 1399-es montserrati Llibre Vermell „Ad mortem festinamus” virelai-je, amely közösségi zarándok-körtáncként dolgozta fel a mulandóságot (George D. Greenia és Xosé Manuel Sánchez Sánchez, 2021). A 19. században ez a középkori ikonográfia (a pisai Camposanto freskója és Hans Holbein metszetei) a 13. századi gregorián „Dies irae” (A harag napja) gyászszekvenciával egyesülve született újjá a romantikus koncertpódiumon, legmerészebben Liszt Ferenc 1849-es Totentanzában (Erin Brooks, 2003).',
     laymanExplanation:
       'Mi köti össze a középkori zarándokok körtáncát, a híres „Dies irae” vészjósló dallamát és Liszt Ferenc villámló Haláltáncát? Az a mélyen emberi gondolat, hogy a halál előtt mindenki egyenlő, a zene pedig képes szembeszállni a félelemmel!',
-    relatedWorkIds: ['danse-macabre-medieval', 'liszt-totentanz'],
-    relatedSectionIds: ['danse-med-full', 'liszt-totentanz-full'],
+    relatedWorkIds: [
+      'danse-macabre-medieval',
+      'liszt-totentanz',
+      'berlioz-symphonie-fantastique',
+    ],
+    relatedSectionIds: [
+      'danse-med-full',
+      'liszt-totentanz-full',
+      'berlioz-fantastique-mvt5',
+    ],
     citationIds: ['brooks-2003', 'greenia-sanchez-2021'],
   },
   {
@@ -4696,6 +4965,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'strauss-till-eulenspiegel',
       'paganini-caprice-24',
       'dvorak-cello-concerto',
+      'berlioz-symphonie-fantastique',
+      'smetana-moldau',
+      'williams-star-wars-suite',
     ],
     relatedSectionIds: [
       'liszt-totentanz-full',
@@ -4703,8 +4975,26 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'paganini-cap24-full',
       'dvorak-cello-mvt2',
       'dvorak-cello-mvt3',
+      'berlioz-fantastique-mvt1',
+      'berlioz-fantastique-mvt2',
+      'berlioz-fantastique-mvt5',
+      'smetana-moldau-s2',
+      'smetana-moldau-s6',
+      'smetana-moldau-s8',
+      'smetana-moldau-s9',
+      'williams-sw-main-title',
+      'williams-sw-leia',
+      'williams-sw-yoda',
     ],
-    citationIds: ['walker-1989', 'brooks-2003', 'macneil-2010', 'zhou-2012', 'bian-2017'],
+    citationIds: [
+      'walker-1989',
+      'brooks-2003',
+      'macneil-2010',
+      'zhou-2012',
+      'bian-2017',
+      'salmonson-2019',
+      'santoso-2023',
+    ],
   },
   // Wave 42: 2 new concepts (Concerto architecture + Soloist individualism & virtuosity)
   {
@@ -4775,6 +5065,85 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'turner-2015',
       'till-2010',
       'bell-sep-communitarianism',
+    ],
+  },
+  // Wave 43: 2 new concepts (Program vs. Absolute Music + Film Leitmotif & Adaptive Video Game Scoring)
+  {
+    id: 'node-program-vs-absolute-music',
+    pillarId: 'historical-context',
+    title: 'Programzene, idée fixe és az abszolút zene vitája (Hanslick vs. Liszt)',
+    summary:
+      'A 19. század legnagyobb zeneesztétikai vitája: mesélhet-e a szöveg nélküli szimfonikus zene konkrét történeteket és tájakat (Berlioz, Liszt, Smetana, R. Strauss), vagy lényege a tiszta „hangzó, mozgó forma” (Eduard Hanslick)?',
+    deepExplanation:
+      'Már Vivaldi 1725-ös A négy évszak szonettjei és Beethoven 1808-as VI. (Pastorale) szimfóniájának híres figyelmeztetése („inkább érzelemkifejezés, mint hangfestés”) megnyitotta a kérdést, mit és hogyan képes elmesélni a hangszeres zene (Andrew Kania, 2017). A radikális áttörést Hector Berlioz 1830-as Fantasztikus szimfóniája hozta el a nyomtatott irodalmi programlappal és az idée fixe visszatérő dallamával (Hope Salmonson, 2019), amelyet Liszt Ferenc weimari szimfonikus költeményei, Bedřich Smetana Moldvája (1874; Klaus Döge, 2018), Muszorgszkij Egy kiállítás képei és Richard Strauss Till Eulenspiegelje vittek tovább a romantikus költői esztétika jegyében (Keren Gorodeisky, 2016). Ezzel szemben a bécsi esztéta Eduard Hanslick 1854-es „A zenei szépről” (Vom Musikalisch-Schönen) című vitairatában megfogalmazta az abszolút zene klasszikus tételét: a zene tartalma kizárólag „tönend bewegte Formen” (hangzó, mozgó formák), és nem függhet irodalmi magyarázattól (Attila Fodor, 2011; Gavin S. K. Lee, 2023). A modern zenetudomány árnyaltan látja a vitát: a legjobb programzenék (mint a Moldva rondószerkezete vagy Berlioz kettősfúgája) a történet ismerete nélkül is hibátlan zenei formaként működnek.',
+    laymanExplanation:
+      'Képzeld el a 19. század legnagyobb zenei vitáját! Az egyik tábor (Berlioz, Liszt, Smetana, Wagner, Richard Strauss) azt mondta: a nagyzenekar csodálatosan el tud mesélni folyókat, álmokat, boszorkányszombatot és hősök kalandjait! A másik tábor élén Eduard Hanslick bécsi kritikus 1854-ben kijelentette: a zenének nincs szüksége mesekönyvre, mert a hangok önmagukban is gyönyörű, mozgó formák! Ma már tudjuk, hogy mindkettő igaz: a Moldvát és a Fantasztikus szimfóniát akkor is élvezed, ha ismered a történetét, és akkor is, ha csak lehunyt szemmel hagyod, hogy sodorjon a zene!',
+    relatedWorkIds: [
+      'berlioz-symphonie-fantastique',
+      'smetana-moldau',
+      'vivaldi-four-seasons',
+      'mussorgsky-pictures',
+      'strauss-till-eulenspiegel',
+      'wagner-tristan',
+    ],
+    relatedSectionIds: [
+      'berlioz-fantastique-mvt1',
+      'berlioz-fantastique-mvt3',
+      'berlioz-fantastique-mvt4',
+      'berlioz-fantastique-mvt5',
+      'smetana-moldau-s1',
+      'smetana-moldau-s2',
+      'smetana-moldau-s3',
+      'smetana-moldau-s4',
+      'smetana-moldau-s5',
+      'smetana-moldau-s6',
+      'smetana-moldau-s7',
+      'smetana-moldau-s9',
+      'till-eulenspiegel-full',
+    ],
+    citationIds: [
+      'kania-2017',
+      'gorodeisky-2016',
+      'fodor-2011',
+      'lee-2023',
+      'salmonson-2019',
+      'doge-2018',
+    ],
+  },
+  {
+    id: 'node-film-leitmotif-adaptive-scoring',
+    pillarId: 'form-architecture',
+    title: 'Vezérmotívum a szimfonikus filmzenétől az adaptív videójáték-zenekari rétegekig',
+    summary:
+      'Hogyan nőtt ki Wagner operai vezérmotívumából és Holst űrharmóniáiból John Williams Star Wars-világa, Ennio Morricone és Howard Shore filmzenéje, majd a 21. századi moduláris, játékos-vezérelt szimfonikus videójáték-zene?',
+    deepExplanation:
+      'A 19. századi programzenei idée fixe (Berlioz) és Richard Wagner sűrű, harmóniailag összefonódó operai vezérmotívum-hálója (Leitmotiv) a 20. században a mozi vásznán született újjá. Az európai emigráns aranykori mesterek (Erich Wolfgang Korngold, Max Steiner, Rózsa Miklós) és Gustav Holst A bolygók című szvitjének (1914 - 1916; E. J. Veenstra, 2017) hangszínpalettája nyomán John Williams 1977-ben a Star Wars-szvittel visszahozta a nagyromantikus szimfonikus elbeszélést a modern popkultúra közepébe: karaktertémái (Luke, Leia, Birodalmi induló, Yoda, az Erő) kromatikus terc-kapcsolatokkal, líd csoda-toposzokkal és klasszikus kadencia-várakozásokkal irányítják a néző érzelmeit (Frank Lehman, 2013; Giancarlo Lisi, 2026). Ennio Morricone emblematikus hangszínei, Howard Shore A Gyűrűk Ura-ciklusának több tucat tematikus motívuma és Hans Zimmer orgonás-minimalista építészete után a 21. század legnagyobb szerkezeti újítását a videójáték-zene hozta el: Koji Kondo (Zelda), Nobuo Uematsu (Final Fantasy) és a Grammy-jelölt Austin Wintory (Journey) moduláris, interaktív zenekari rétegeket komponálnak, amelyek valós időben, zökkenőmentesen reagálnak a hallgató-játékos döntéseire (Sean Atkinson, 2019; Elizabeth Medina-Gray, 2019).',
+    laymanExplanation:
+      'A Star Wars, A Gyűrűk Ura, a Volt egyszer egy Vadnyugat vagy a Zelda és a Journey zenéje egyenesen a 19. századi klasszikus operákból és szimfóniákból nőtt ki! Wagner és Berlioz találta ki, hogy minden hősnek és gonosznak legyen saját, átalakuló zenei témája, Holst megadta hozzá a kozmikus hangszíneket, John Williams meghódította vele a mozikat, a mai videójátékok zeneszerzői pedig még tovább léptek: olyan élő, réteges nagyzenekari zenét írnak, amely valós időben, simán átalakul attól függően, merre lépsz a játék világában!',
+    relatedWorkIds: [
+      'holst-planets',
+      'williams-star-wars-suite',
+      'zimmer-interstellar',
+      'strauss-zarathustra',
+      'wagner-tristan',
+    ],
+    relatedSectionIds: [
+      'holst-planets-mars',
+      'holst-planets-uranus',
+      'holst-planets-neptune',
+      'williams-sw-main-title',
+      'williams-sw-leia',
+      'williams-sw-imperial-march',
+      'williams-sw-yoda',
+      'williams-sw-throne-room',
+      'interstellar-suite-full',
+    ],
+    citationIds: [
+      'lehman-2013',
+      'lisi-2026',
+      'veenstra-2017',
+      'atkinson-2019',
+      'medina-gray-2019',
     ],
   },
 ];
@@ -5592,6 +5961,87 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'A romantikus zongoravirtuóz öröksége Paganinitől Rahmanyinovig',
     explanation:
       'Rahmanyinov a 20. század egyik legnagyobb koncertzongoristájaként Paganini 24. caprice-ának közvetlen örököse volt (később op. 43-as Paganini-rapszódiájában magát a témát is megörökítette), az op. 18-ban pedig a virtuóz hangszeres erőt mély belső gyógyulás szolgálatába állította.',
+  },
+  // Wave 43: 8 new knowledge edges (Program music, national tone poem, cosmic orchestration, film & game leitmotif)
+  {
+    id: 'edge-berlioz-liszt-dies-irae',
+    sourceWorkId: 'berlioz-symphonie-fantastique',
+    targetWorkId: 'liszt-totentanz',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-danse-macabre-dies-irae',
+    label: 'A Boszorkányszombattól a Haláltáncig: a Dies irae romantikus útja',
+    explanation:
+      'A tizenkilenc éves Liszt Ferenc jelen volt Berlioz Fantasztikus szimfóniájának 1830-as bemutatóján: az V. tétel groteszk Dies irae harang- és rézfúvós-paródiája közvetlenül inspirálta Liszt Totentanz (Haláltánc) variációsorozatát.',
+  },
+  {
+    id: 'edge-berlioz-smetana-program',
+    sourceWorkId: 'berlioz-symphonie-fantastique',
+    targetWorkId: 'smetana-moldau',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-program-vs-absolute-music',
+    label: 'Az idée fixe-től a szimfonikus költeményig (1830 - 1874)',
+    explanation:
+      'Berlioz öttételes programzenei szimfóniájából Liszt weimari műhelyén át nőtt ki Smetana egybefüggő szimfonikus költeménye, a Moldva, amely már egyetlen folyamatos tájképi és formai ívben mesél.',
+  },
+  {
+    id: 'edge-smetana-dvorak-bohemian',
+    sourceWorkId: 'smetana-moldau',
+    targetWorkId: 'dvorak-cello-concerto',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-ethnomusicology-folk-research',
+    label: 'Prágai mester és tanítvány: Smetana Moldvájától Dvořák csellóversenyéig',
+    explanation:
+      'A fiatal Antonín Dvořák éveken át brácsázott Bedřich Smetana prágai színházi zenekarában: Smetana nemzeti dallamvilága és népzenei táncritmusai mélyen áthatották Dvořák későbbi szimfonikus művészetét.',
+  },
+  {
+    id: 'edge-smetana-strauss-tone-poem',
+    sourceWorkId: 'smetana-moldau',
+    targetWorkId: 'strauss-till-eulenspiegel',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-program-vs-absolute-music',
+    label: 'Tájfestéstől a zenekari csínytevésig: a szimfonikus költemény csúcsa',
+    explanation:
+      'Mind Smetana Moldvája, mind Richard Strauss Till Eulenspiegelje szigorú rondó-logikával és tematikus transzformációval bizonyítja, hogy a programzene a zenei építészet legmagasabb szintjén áll.',
+  },
+  {
+    id: 'edge-holst-williams-mars-empire',
+    sourceWorkId: 'holst-planets',
+    targetWorkId: 'williams-star-wars-suite',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-film-leitmotif-adaptive-scoring',
+    label: 'A Mars 5/4-es gépezetétől a Star Wars űrcsatáiig és Birodalmi indulójáig',
+    explanation:
+      'Gustav Holst A bolygók című szvitjének (különösen a Mars könyörtelen ostinatójának és rézfúvós-fenyegetésének) hangszerelési szótára közvetlen alapmintát adott John Williams 1977 - 1980-as Star Wars-partitúrájához.',
+  },
+  {
+    id: 'edge-holst-vaughan-williams-modality',
+    sourceWorkId: 'holst-planets',
+    targetWorkId: 'vaughan-williams-lark',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-english-pastoral-modality',
+    label: 'Életre szóló angol barátság: Holst és Vaughan Williams modális világa',
+    explanation:
+      'Gustav Holst és Ralph Vaughan Williams közös népdalgyűjtései és egymás műveit véleményező „field day” találkozói közösen formálták meg a 20. századi brit pasztorális modalitást a Jupiter-himnusztól A pacsirta röptéig.',
+  },
+  {
+    id: 'edge-williams-wagner-leitmotif',
+    sourceWorkId: 'williams-star-wars-suite',
+    targetWorkId: 'wagner-tristan',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-film-leitmotif-adaptive-scoring',
+    label: 'Operai vezérmotívum-háló a 19. századból a 20. századi mozivászonra',
+    explanation:
+      'Richard Wagner végtelen dallamának és kromatikusan átalakuló vezérmotívum-hálójának közvetlen 20. századi továbbélése John Williams Star Wars-szvitjének összekapcsolódó karaktertéma-rendszere.',
+  },
+  {
+    id: 'edge-williams-zimmer-cinema',
+    sourceWorkId: 'williams-star-wars-suite',
+    targetWorkId: 'zimmer-interstellar',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-film-leitmotif-adaptive-scoring',
+    label: 'Két korszak szimfonikus űrzenéje: Williams vezérmotívumaitól Zimmer orgonájáig',
+    explanation:
+      'Míg John Williams Star Wars-szvitje a romantikus vezérmotívumos nagyzenekari mesemondás csúcsa, Hans Zimmer Interstellar-szvitje minimalista orgona-ostinatóval és zárlatkerülő modális körökkel nyit új utat a 21. századi filmzenében.',
   },
 ];
 

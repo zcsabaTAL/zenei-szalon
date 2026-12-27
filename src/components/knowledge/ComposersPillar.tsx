@@ -427,6 +427,28 @@ export function ComposersPillar({
                   </span>
                 </button>
               )}
+              {(activeComposer.id === 'berlioz' ||
+                activeComposer.id === 'smetana' ||
+                activeComposer.id === 'holst' ||
+                activeComposer.id === 'john-williams') && (
+                <button
+                  type="button"
+                  data-testid="composer-storytelling-lineage-btn"
+                  className="salon-btn salon-btn--primary knowledge-legacy-lineage-btn"
+                  onClick={() =>
+                    openKnowledgeGraph({
+                      pillarTab: 'lineage',
+                      entityId: 'lineage-symphonic-storytelling',
+                    })
+                  }
+                >
+                  <GitBranch size={16} aria-hidden="true" />
+                  <span>
+                    Szimfonikus mesemondás: programzenétől a filmzenéig és az
+                    interaktív világokig (Hatáslánc)
+                  </span>
+                </button>
+              )}
             </section>
           </div>
 

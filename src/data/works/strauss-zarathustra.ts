@@ -292,6 +292,7 @@ export const STRAUSS_ZARATHUSTRA: MusicalWork = {
   ],
   knowledgeNodeIds: [
     'node-tone-poem-bitonality-zarathustra',
+    'node-film-leitmotif-adaptive-scoring',
     'node-chromaticism-enharmony-tritone',
     'node-timbral-blend-stratification',
     'node-symphonic-tempo-dramaturgy',

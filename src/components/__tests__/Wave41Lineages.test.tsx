@@ -178,7 +178,7 @@ describe('Wave 41: Hatáslánc #13 (Az opera 300 éve), #14 (Sors, szabadság é
     consoleErrorSpy.mockRestore();
   });
 
-  it('megjeleníti a 2 megmaradó „Hamarosan” készülő hatáslánc kártyát (#16, #17), és meglévő mű gombra kattintva megnyitja a Hallgatótermet', async () => {
+  it('megjeleníti az 1 megmaradó „Hamarosan” készülő hatáslánc kártyát (#17), és meglévő mű gombra kattintva megnyitja a Hallgatótermet', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
@@ -193,30 +193,26 @@ describe('Wave 41: Hatáslánc #13 (Az opera 300 éve), #14 (Sors, szabadság é
       'upcoming-lineage-card',
     );
     expect(cards).toHaveLength(UPCOMING_LINEAGE_PREVIEWS.length);
-    expect(cards).toHaveLength(2);
+    expect(cards).toHaveLength(1);
 
     expect(cards[0]).toHaveAttribute(
       'data-upcoming-id',
-      'upcoming-symphonic-storytelling',
-    );
-    expect(cards[0]).toHaveTextContent('Hamarosan');
-    expect(cards[1]).toHaveAttribute(
-      'data-upcoming-id',
       'upcoming-night-nature-timbre',
     );
+    expect(cards[0]).toHaveTextContent('Hamarosan');
 
-    // Click an existing work pill ("vivaldi-four-seasons") to jump directly to Hallgatóterem
-    const vivaldiBtn = within(cards[0]!)
+    // Click an existing work pill ("mozart-eine-kleine") to jump directly to Hallgatóterem
+    const mozartBtn = within(cards[0]!)
       .getAllByTestId('upcoming-lineage-work-btn')
       .find(
-        (btn) => btn.getAttribute('data-work-id') === 'vivaldi-four-seasons',
+        (btn) => btn.getAttribute('data-work-id') === 'mozart-eine-kleine',
       );
-    expect(vivaldiBtn).toBeDefined();
-    await user.click(vivaldiBtn!);
+    expect(mozartBtn).toBeDefined();
+    await user.click(mozartBtn!);
 
     const playerView = screen.getByTestId('player-view');
     expect(playerView).toHaveAttribute('data-visible', 'true');
-    expect(playerView).toHaveTextContent('A négy évszak');
+    expect(playerView).toHaveTextContent('Kis éji zene');
   });
 
   it('szigorúan betartja az EU 70 éves szerzői jogi szabályt: Sosztakovicshoz 0 IMSLP bejegyzés van, az 5 közkincs v41 műnek viszont van hiteles IMSLP linkje', () => {

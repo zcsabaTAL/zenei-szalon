@@ -39,7 +39,7 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     }
   });
 
-  it('V2: mind a 19 videókártyán kattintható 16:9 YouTube előnézeti kép jelenik meg a Könyvtárban és a 12. hatásláncon', async () => {
+  it('V2: mind a 24 videókártyán kattintható 16:9 YouTube előnézeti kép jelenik meg a Könyvtárban és a 12. hatásláncon', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
@@ -48,7 +48,7 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     expect(await screen.findByTestId('library-view')).toBeInTheDocument();
     await user.click(screen.getByTestId('library-shelf-filter-videos'));
     const libThumbs = screen.getAllByTestId('library-video-thumb-btn');
-    expect(libThumbs).toHaveLength(19);
+    expect(libThumbs).toHaveLength(24);
     expect(libThumbs[0]?.querySelector('img')).toHaveAttribute(
       'src',
       expect.stringMatching(/^https:\/\/i\.ytimg\.com\/vi\/[A-Za-z0-9_-]{11}\/hqdefault\.jpg$/),
@@ -96,13 +96,14 @@ describe('Wave 37 (v37): Vizuális gazdagítás, 14 SVG ábra, közvetlen linkes
     expect(labBanners).toHaveLength(8);
   });
 
-  it('V4: a ConceptDiagram 15 egyedi SVG ábrát (köztük a Wave 37 és Wave 42 ábrákat) renderel, és minden kulcs létező KNOWLEDGE_NODES azonosító', async () => {
+  it('V4: a ConceptDiagram 16 egyedi SVG ábrát (köztük a Wave 37, Wave 42 és Wave 43 ábrákat) renderel, és minden kulcs létező KNOWLEDGE_NODES azonosító', async () => {
     const validNodeIds = new Set(KNOWLEDGE_NODES.map((n) => n.id));
     for (const conceptId of Object.keys(CONCEPT_DIAGRAM_MAP)) {
       expect(validNodeIds.has(conceptId)).toBe(true);
     }
     const uniqueDiagrams = new Set(Object.values(CONCEPT_DIAGRAM_MAP));
-    expect(uniqueDiagrams.size).toBe(15);
+    expect(uniqueDiagrams.size).toBe(16);
+    expect(Object.keys(CONCEPT_DIAGRAM_MAP)).toHaveLength(41);
     expect(getConceptDiagramId('node-cuneiform-diatonic-tuning')).toBe(
       'ancient-diatonic-lyre',
     );

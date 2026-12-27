@@ -20,6 +20,7 @@ import { BEETHOVEN_EGMONT } from './works/beethoven-egmont';
 import { BEETHOVEN_SYM5 } from './works/beethoven-sym5';
 import { BEETHOVEN_SYM7 } from './works/beethoven-sym7';
 import { BEETHOVEN_SYM9 } from './works/beethoven-sym9';
+import { BERLIOZ_SYMPHONIE_FANTASTIQUE } from './works/berlioz-symphonie-fantastique';
 import { BIZET_CARMEN_OVERTURE_HABANERA } from './works/bizet-carmen-overture-habanera';
 import { BRAHMS_HUNGARIAN_DANCES } from './works/brahms-hungarian-dances';
 import { BRAHMS_SYM4 } from './works/brahms-sym4';
@@ -36,6 +37,7 @@ import { HANDEL_MESSIAH_PART1 } from './works/handel-messiah-part1';
 import { HANDEL_WATER_MUSIC } from './works/handel-water-music';
 import { HAYDN_SYM94 } from './works/haydn-sym94';
 import { HILDEGARD_O_IGNIS } from './works/hildegard-o-ignis';
+import { HOLST_PLANETS } from './works/holst-planets';
 import { HURRIAN_HYMN_H6 } from './works/hurrian-hymn-h6';
 import { JOSQUIN_AVE_MARIA } from './works/josquin-ave-maria';
 import { KODALY_GALANTA } from './works/kodaly-galanta';
@@ -65,6 +67,7 @@ import { RAVEL_BOLERO } from './works/ravel-bolero';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
 import { ROSSINI_BARBER_OVERTURE } from './works/rossini-barber-overture';
 import { SHOSTAKOVICH_SYM5 } from './works/shostakovich-sym5';
+import { SMETANA_MOLDAU } from './works/smetana-moldau';
 import { STRAUSS_TILL_EULENSPIEGEL } from './works/strauss-till-eulenspiegel';
 import { STRAUSS_ZARATHUSTRA } from './works/strauss-zarathustra';
 import { STRAVINSKY_SACRE } from './works/stravinsky-sacre';
@@ -76,6 +79,7 @@ import { VERDI_AIDA } from './works/verdi-aida';
 import { VERDI_NABUCCO_VA_PENSIERO } from './works/verdi-nabucco-va-pensiero';
 import { VIVALDI_FOUR_SEASONS } from './works/vivaldi-four-seasons';
 import { WAGNER_TRISTAN } from './works/wagner-tristan';
+import { WILLIAMS_STAR_WARS_SUITE } from './works/williams-star-wars-suite';
 import { ZIMMER_INTERSTELLAR } from './works/zimmer-interstellar';
 import {
   COMPOSER_BIOGRAPHIES,
@@ -995,6 +999,78 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Ciklikus emlékezet és mélyen személyes, elégikus versenymű-dramaturgia',
     ],
     ...COMPOSER_BIOGRAPHIES.dvorak!,
+  },
+  {
+    id: 'berlioz',
+    fullName: 'Hector Berlioz',
+    shortName: 'Berlioz',
+    birthYear: 1803,
+    deathYear: 1869,
+    era: 'romantika',
+    portraitSummary:
+      'A francia romantika legmerészebb zenei újítója, a modern nagyzenekari hangszerelés és az 1830-as Fantasztikus szimfóniával a programzenei „idée fixe” technika megteremtője, aki látnoki térakusztikájával közvetlenül nyitott utat Liszt, Wagner, Richard Strauss és a modern filmzene felé (Hope Salmonson, 2019; Mario Santoso, 2023).',
+    laymanSummary:
+      'A 19. század zenei filmrendezője, aki 1830-ban, mindössze három évvel Beethoven halála után egy szerelemről, bálról, kivégzésről és boszorkányszombatról szóló öttételes szimfonikus thrillert írt hatalmas nagyzenekarra!',
+    stylisticHallmarks: [
+      'Idée fixe: a teljes szimfónián átvándorló és karakterében átalakuló zenei főmotívum',
+      'Korszakalkotó hangszerelés (két hárfa, Esz-klarinét, távoli oboa, négy üstdobos, col legno)',
+      'Irodalmi programzene, romantikus groteszk és monumentális térakusztika',
+    ],
+    ...COMPOSER_BIOGRAPHIES.berlioz!,
+  },
+  {
+    id: 'smetana',
+    fullName: 'Bedřich Smetana',
+    shortName: 'Smetana',
+    birthYear: 1824,
+    deathYear: 1884,
+    era: 'romantika',
+    portraitSummary:
+      'A cseh nemzeti zeneiskola megteremtője és Liszt Ferenc weimari szimfonikus költemény-eszményének legnagyobb közép-európai kiteljesítője, aki 1874-ben már teljes siketségében, belső hallásából alkotta meg a Hazám ciklust és benne a világhírű Moldvát (Klaus Döge, 2018).',
+    laymanSummary:
+      'A cseh nemzeti zene atyja, aki alig pár héttel teljes megsüketülése után, mindössze tizenkilenc nap alatt írta meg a Moldvát: egyetlen csodálatos zenekari folyóutazásban festve meg hazája erdeit, lakodalmait, holdfényét és Prága várát!',
+    stylisticHallmarks: [
+      'Liszt szimfonikus költeményének cseh nemzeti és természetfestő megújítása',
+      'Rondószerű tematikus egység, vándordallam-kincs és E-dúr apoteózis',
+      'Cseh népi táncritmusok (polka, furiant) és gazdag zenekari hangszín-költészet',
+    ],
+    ...COMPOSER_BIOGRAPHIES.smetana!,
+  },
+  {
+    id: 'holst',
+    fullName: 'Gustav Holst',
+    shortName: 'Holst',
+    birthYear: 1874,
+    deathYear: 1934,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'A 20. századi brit szimfonikus zene eredeti hangszerelési látnoka, akinek 1914 - 1916-os A bolygók című héttételes szvitje az aszimmetrikus 5/4-es ostinatóval, bitonális színekkel és a Neptunusz néma végtelenbe halkuló női karával a modern űr- és fantasy-filmzene közvetlen ősforrása lett (E. J. Veenstra, 2017).',
+    laymanSummary:
+      'Szerény londoni zenetanár, aki 1914 és 1916 között hét emberi karakterként festette meg a Naprendszer bolygóit: a Mars félelmetes dobogása és a Neptunusz földöntúli láthatatlan kórusa nélkül a mai űrfilmzenék sem így szólnának!',
+    stylisticHallmarks: [
+      'Aszimmetrikus metrumok (5/4-es Mars-ostinato) és gépesített zenekari feszültség',
+      'Angol népdal-modalitás (Jupiter-himnusz) és merész bitonalitás (Merkúr, Neptunusz)',
+      'Látnoki térhangzás: színpadon kívüli női kar és „fade-out” lezárás',
+    ],
+    ...COMPOSER_BIOGRAPHIES.holst!,
+  },
+  {
+    id: 'john-williams',
+    fullName: 'John Williams',
+    shortName: 'John Williams',
+    birthYear: 1932,
+    deathYear: undefined,
+    era: 'huszadik-szazad',
+    portraitSummary:
+      'Ötszörös Oscar-díjas amerikai zeneszerző és karmester, aki az 1977 - 1980-as Star Wars-szvittel és klasszikus koncertműveivel a wagneri vezérmotívum-hálót, Korngold és Holst nagyzenekari színvilágát a 20 - 21. század egyetemes szimfonikus elbeszélő nyelvévé emelte (Frank Lehman, 2013; Giancarlo Lisi, 2026).',
+    laymanSummary:
+      'Minden idők legismertebb élő filmzeneszerzője: a Star Wars, az Indiana Jones és a Harry Potter dallamaival megmutatta a világnak, hogy a klasszikus nagyzenekar ma is képes elvarázsolni minden nemzedéket!',
+    stylisticHallmarks: [
+      'Wagneri vezérmotívum-háló (Luke, Leia, Vader, Yoda, az Erő) szimfonikus átalakításokkal',
+      'Neo-riemanni kromatikus terc-kapcsolatok (g-moll -> esz-moll) és líd csoda-harmóniák',
+      'Ragyogó késő romantikus rézfúvós- és vonóshangszerelés koncertszvit-formában',
+    ],
+    ...COMPOSER_BIOGRAPHIES['john-williams']!,
   },
 ];
 
@@ -2627,6 +2703,72 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'A 21. század egyik legizgalmasabb fiatal zongorafenoménja: mérnöki pontossággal és sziporkázó kreativitással játssza Rahmanyinov 2. zongoraversenyét a frankfurti zenekarral!',
     ...PERFORMER_BIOGRAPHIES['hayato-sumino']!,
   },
+  {
+    id: 'esa-pekka-salonen',
+    name: 'Esa-Pekka Salonen',
+    role: 'karmester',
+    activeTradition: 'Finn modernista karmesteri és zeneszerzői iskola',
+    artisticProfile:
+      'Analitikus tisztaságú, szikrázó ritmikai élességű finn karmester és zeneszerző, aki az NDR Elbphilharmonie Orchester élén kristálytiszta 20. századi fénytörésben mutatja meg Berlioz Fantasztikus szimfóniáját.',
+    laymanProfile:
+      'Világhírű finn karmester és zeneszerző: az ő keze alatt a hamburgi Elbphilharmoniéban Berlioz minden egyes hangszerelési trükkje borotvaélesen csillog!',
+    ...PERFORMER_BIOGRAPHIES['esa-pekka-salonen']!,
+  },
+  {
+    id: 'roland-boer',
+    name: 'Roland Böer',
+    role: 'karmester',
+    activeTradition: 'Német-olasz operai és szimfonikus karmesteri tradíció',
+    artisticProfile:
+      'A Staatsphilharmonie Nürnberg főzeneigazgatója és vezető európai operaházak (Frankfurt, Milánó) karmestere, aki Smetana Moldváját színgazdag, nagy lélegzetű lírai ívekkel formálja meg.',
+    laymanProfile:
+      'Nürnberg főzeneigazgatója, aki meleg, ráérős színházi érzékkel és gyönyörű zenekari színekkel vezeti végig Smetana Moldváját a nyári szabadtéri gálán.',
+    ...PERFORMER_BIOGRAPHIES['roland-boer']!,
+  },
+  {
+    id: 'andrew-manze',
+    name: 'Andrew Manze',
+    role: 'karmester',
+    activeTradition: 'Brit historikus és modern szimfonikus karmesteri iskola',
+    artisticProfile:
+      'Barokk hegedűművészi gyökereit a brit szimfonikus tradícióval egyesítő karmester, aki a hannoveri NDR Radiophilharmonie élén friss, feszes és áttetsző olvasatot ad Gustav Holst A bolygók című szvitjének.',
+    laymanProfile:
+      'Sokoldalú brit karmester: nála Holst A bolygók tételei friss lendülettel, ropogós ritmusokkal és igazi angol nemességgel szólalnak meg.',
+    ...PERFORMER_BIOGRAPHIES['andrew-manze']!,
+  },
+  {
+    id: 'salvatore-di-vittorio',
+    name: 'Salvatore Di Vittorio',
+    role: 'karmester',
+    activeTradition: 'Olasz-amerikai szimfonikus és operaházi tradíció',
+    artisticProfile:
+      'Palermói születésű olasz karmester és zeneszerző (a Chamber Orchestra of New York vezetője), aki a Teatro Massimo Zenekara élén olasz operai kantilénával és ragyogó rézfúvósokkal vezényli John Williams Star Wars-szvitjét.',
+    laymanProfile:
+      'Szenvedélyes olasz karmester, aki a palermói Teatro Massimo gyönyörű operaházában ünnepi tűzzel és pontos tételfejezetekkel kelti életre a Star Wars-szvitet.',
+    ...PERFORMER_BIOGRAPHIES['salvatore-di-vittorio']!,
+  },
+  {
+    id: 'hugh-wolff',
+    name: 'Hugh Wolff',
+    role: 'karmester',
+    activeTradition: 'Amerikai és frankfurti rádiózenekari szimfonikus iskola',
+    artisticProfile:
+      'A frankfurti hr-Sinfonieorchester korábbi vezető karmestere, aki 2023-ban az Alte Oper színpadán monumentális dinamikai arányokkal és elsöprő hangszínerővel vezényelte Gustav Holst A bolygók című ciklusát.',
+    laymanProfile:
+      'Tapasztalt amerikai karmester, aki a frankfurti zenekarral hatalmas, mozivászon-léptékű erővel és varázslatos csendekkel tárja eléd Holst hét bolygóját.',
+    ...PERFORMER_BIOGRAPHIES['hugh-wolff']!,
+  },
+  {
+    id: 'bastien-stil',
+    name: 'Bastien Stil',
+    role: 'karmester',
+    activeTradition: 'Francia rádiózenekari és szimfonikus fúvós-zenekari iskola',
+    artisticProfile:
+      'A párizsi Orchestre de la Garde républicaine vezető karmestere, aki a Radio France Filharmonikus Zenekara élén színgazdag francia szimfonikus ragyogással tolmácsolja John Williams filmzenei szvitjét.',
+    laymanProfile:
+      'Párizsi karmester, aki a Radio France Filharmonikus Zenekarával ragyogó francia nagyzenekari eleganciával kelti életre a Star Wars legismertebb témáit.',
+    ...PERFORMER_BIOGRAPHIES['bastien-stil']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -2700,6 +2842,10 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   PAGANINI_CAPRICE_24,
   DVORAK_CELLO_CONCERTO,
   RACHMANINOFF_PIANO_CONCERTO_2,
+  BERLIOZ_SYMPHONIE_FANTASTIQUE,
+  SMETANA_MOLDAU,
+  HOLST_PLANETS,
+  WILLIAMS_STAR_WARS_SUITE,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

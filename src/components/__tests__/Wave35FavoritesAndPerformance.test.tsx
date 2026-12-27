@@ -47,7 +47,7 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
 
     // Return to all works
     await user.click(screen.getByTestId('era-quick-filter-all'));
-    expect(screen.getAllByTestId('work-card')).toHaveLength(70);
+    expect(screen.getAllByTestId('work-card')).toHaveLength(74);
 
     // Star Beethoven Sym 7 and Bach BWV 582 directly on WorkCard
     const beethovenCard = screen
@@ -68,7 +68,7 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
     const favCards = screen.getAllByTestId('work-card');
     expect(favCards).toHaveLength(2);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '2 / 70 mű',
+      '2 / 74 mű',
     );
 
     // Open WorkDetailModal for Bach and unstar it -> drops to 1 favorite
@@ -86,7 +86,7 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
 
     expect(screen.getAllByTestId('work-card')).toHaveLength(1);
     expect(favTabBtn).toHaveTextContent('(1)');
-  }, 15000);
+  });
 
   it('2. Művenként egyetlen kedvenc előadás beállítása alapértelmezettként (Quick A/B + A/B labor), megőrizve a Resume/deeplink prioritást', async () => {
     const user = userEvent.setup();
@@ -249,24 +249,24 @@ describe('Wave 35 (v35): Kedvencek, alapértelmezett kedvenc előadás, felhő-m
     const libraryView = await screen.findByTestId('library-view');
     expect(libraryView).toBeInTheDocument();
 
-    // Total count is 542, but only first 24 DOM cards rendered initially!
+    // Total count is 579, but only first 24 DOM cards rendered initially!
     expect(screen.getByTestId('library-results-count')).toHaveTextContent(
-      '542 / 542 forrás',
+      '579 / 579 forrás',
     );
     expect(screen.getAllByTestId('library-card')).toHaveLength(24);
     expect(screen.getByTestId('library-pagination-bar')).toHaveTextContent(
-      'Megjelenítve: 24 / 542 forrás',
+      'Megjelenítve: 24 / 579 forrás',
     );
 
     // Load 24 more -> 48 cards
     await user.click(screen.getByTestId('library-load-more-btn'));
     expect(screen.getAllByTestId('library-card')).toHaveLength(48);
 
-    // Show all -> all 542 cards, pagination bar disappears
+    // Show all -> all 579 cards, pagination bar disappears
     await user.click(screen.getByTestId('library-show-all-btn'));
-    expect(screen.getAllByTestId('library-card')).toHaveLength(542);
+    expect(screen.getAllByTestId('library-card')).toHaveLength(579);
     expect(
       screen.queryByTestId('library-pagination-bar'),
     ).not.toBeInTheDocument();
-  }, 15000);
+  });
 });

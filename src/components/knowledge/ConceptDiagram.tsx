@@ -15,7 +15,8 @@ export type ConceptDiagramId =
   | 'tritone-axis-symmetry'
   | 'sacre-additive-rhythm'
   | 'dies-irae-lineage-motif'
-  | 'concerto-double-exposition';
+  | 'concerto-double-exposition'
+  | 'program-music-leitmotif-arc';
 
 export interface ConceptDiagramMeta {
   readonly id: ConceptDiagramId;
@@ -94,6 +95,10 @@ export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
   // 15. Wave 42: Classical Concerto double exposition & solo cadenza dramatic arc
   'node-concerto-double-exposition-cadenza': 'concerto-double-exposition',
   'node-virtuosity-soloist-individualism': 'concerto-double-exposition',
+
+  // 16. Wave 43: Symphonic Storytelling evolution (Program Music -> Film Leitmotif -> Adaptive Game Music)
+  'node-program-vs-absolute-music': 'program-music-leitmotif-arc',
+  'node-film-leitmotif-adaptive-scoring': 'program-music-leitmotif-arc',
 };
 
 const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
@@ -231,6 +236,15 @@ const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
       'A klasszikus versenymű első tételének drámai íve: Zenekari expozíció (Tutti), Szólista belépése (Kettős expozíció), Kidolgozás (Párbeszéd), Repríz, Kadencia (I6/4 megállás, a zenekar elhallgat, az individuum egyedül beszél), majd Záró tutti.',
     caption:
       'A klasszikus versenyműben a zenekari expozíciót a szólista önálló expozíciója követi, majd a repríz I6/4 akkordján elhallgat a zenekar: a kadenciában az egyén egyedül, trilla-jelzéssel hívja vissza a záró tuttit.',
+  },
+  'program-music-leitmotif-arc': {
+    id: 'program-music-leitmotif-arc',
+    kicker: 'Szimfonikus mesemondás (1830 - 2026)',
+    title: 'Programzenétől a filmzenei vezérmotívumig és az adaptív játékzenéig',
+    ariaLabel:
+      'Háromszintű fejlődési ábra: 1. Programzene (1830 - 1895, Berlioz, Smetana, Richard Strauss): lineáris idővonal visszatérő idée fixe csomópontokkal; 2. Szimfonikus filmzene (1935 - 2014, Wagner, Holst, John Williams, Shore, Zimmer): párhuzamos Hős, Birodalom és Végzet vezérmotívum-sávok találkozása; 3. Adaptív játékzene (2012 - 2026, Wintory, Kondo, Uematsu): a játékos döntéseire valós időben elágazó Felfedezés, Konfliktus és Katarzis zenekari rétegek.',
+    caption:
+      'Három korszak szimfonikus dramaturgiája: a lineáris programzenei idővonaltól (idée fixe) a párhuzamos mozis vezérmotívum-hálón (Leitmotiv) át a játékos döntéseire reagáló, moduláris adaptív zenekarig.',
   },
 };
 
@@ -4018,6 +4032,484 @@ function renderConcertoDoubleExpositionDiagram(): ReactElement {
   );
 }
 
+function renderProgramMusicLeitmotifArcDiagram(): ReactElement {
+  const row1Nodes = [
+    {
+      x: 204,
+      title: 'Nyitány',
+      sub: 'lineáris ív',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--border-strong)',
+      accent: 'var(--text-primary)',
+    },
+    {
+      x: 310,
+      title: 'Idée fixe',
+      sub: 'karaktertéma',
+      fill: 'var(--accent-brass-soft)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+    },
+    {
+      x: 416,
+      title: 'Epizódok',
+      sub: 'táj, bál, vihar',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--border-strong)',
+      accent: 'var(--text-primary)',
+    },
+    {
+      x: 522,
+      title: "Idée fixe'",
+      sub: 'átalakulás',
+      fill: 'var(--accent-burgundy-soft)',
+      stroke: 'var(--accent-burgundy)',
+      accent: 'var(--accent-burgundy)',
+    },
+  ];
+
+  const row2Lanes = [
+    {
+      y: 94,
+      label: 'Hős',
+      stroke: 'var(--accent-brass)',
+      fill: 'var(--accent-brass-soft)',
+    },
+    {
+      y: 111,
+      label: 'Birodalom',
+      stroke: 'var(--accent-burgundy)',
+      fill: 'var(--accent-burgundy-soft)',
+    },
+    {
+      y: 128,
+      label: 'Végzet / Erő',
+      stroke: 'var(--lab-teal)',
+      fill: 'var(--lab-teal-soft)',
+    },
+  ];
+
+  const row3States = [
+    {
+      x: 308,
+      title: 'Felfedezés',
+      sub: 'szóló / halk',
+      fill: 'var(--lab-teal-soft)',
+      stroke: 'var(--lab-teal)',
+      accent: 'var(--lab-teal)',
+    },
+    {
+      x: 416,
+      title: 'Konfliktus',
+      sub: '+réz / +ütők',
+      fill: 'var(--accent-burgundy-soft)',
+      stroke: 'var(--accent-burgundy)',
+      accent: 'var(--accent-burgundy)',
+    },
+    {
+      x: 524,
+      title: 'Katarzis',
+      sub: 'tutti réteg',
+      fill: 'var(--lab-emerald-soft)',
+      stroke: 'var(--lab-emerald)',
+      accent: 'var(--lab-emerald)',
+    },
+  ];
+
+  return (
+    <>
+      <defs>
+        <marker
+          id="v43-arrow-brass"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+        <marker
+          id="v43-arrow-burgundy"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-burgundy)" />
+        </marker>
+        <marker
+          id="v43-arrow-teal"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--lab-teal)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* === ROW 1: Programzene (1830 - 1895) === */}
+      <rect
+        x="16"
+        y="16"
+        width="170"
+        height="56"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="26"
+        y="33"
+        className="concept-svg-badge-text"
+        fill="var(--accent-brass)"
+      >
+        1. PROGRAMZENE
+      </text>
+      <text x="26" y="47" className="concept-svg-mono" fill="var(--text-secondary)">
+        1830 - 1895
+      </text>
+      <text x="26" y="62" className="concept-svg-micro" fill="var(--text-muted)">
+        Berlioz · Smetana · R. Strauss
+      </text>
+
+      <rect
+        x="194"
+        y="16"
+        width="430"
+        height="56"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {/* Dashed recurrence arc from Idée fixe to transformed Idée fixe' */}
+      <path
+        d="M 354 31 Q 460 16 566 31"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+        strokeDasharray="4 3"
+        markerEnd="url(#v43-arrow-burgundy)"
+      />
+      {row1Nodes.map((node, index) => (
+        <g key={node.title}>
+          <rect
+            x={node.x}
+            y="32"
+            width="88"
+            height="33"
+            rx="6"
+            fill={node.fill}
+            stroke={node.stroke}
+            strokeWidth="1.2"
+          />
+          <text
+            x={node.x + 44}
+            y="46"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={node.accent}
+          >
+            {node.title}
+          </text>
+          <text
+            x={node.x + 44}
+            y="59"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-muted)"
+          >
+            {node.sub}
+          </text>
+          {index < row1Nodes.length - 1 && (
+            <line
+              x1={node.x + 89}
+              y1="48.5"
+              x2={row1Nodes[index + 1]!.x - 2}
+              y2="48.5"
+              stroke="var(--accent-brass)"
+              strokeWidth="1.2"
+              markerEnd="url(#v43-arrow-brass)"
+            />
+          )}
+        </g>
+      ))}
+
+      {/* === ROW 2: Szimfonikus filmzene (1935 - 2014) === */}
+      <rect
+        x="16"
+        y="80"
+        width="170"
+        height="58"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="26"
+        y="97"
+        className="concept-svg-badge-text"
+        fill="var(--accent-burgundy)"
+      >
+        2. SZIMFONIKUS FILMZENE
+      </text>
+      <text x="26" y="111" className="concept-svg-mono" fill="var(--text-secondary)">
+        1935 - 2014
+      </text>
+      <text x="26" y="127" className="concept-svg-micro" fill="var(--text-muted)">
+        Wagner -&gt; Holst -&gt; Williams
+      </text>
+
+      <rect
+        x="194"
+        y="80"
+        width="430"
+        height="58"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      {row2Lanes.map((lane) => (
+        <g key={lane.label}>
+          <rect
+            x="204"
+            y={lane.y - 7.5}
+            width="78"
+            height="14.5"
+            rx="4"
+            fill={lane.fill}
+            stroke={lane.stroke}
+            strokeWidth="1"
+          />
+          <text
+            x="243"
+            y={lane.y + 3}
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={lane.stroke}
+          >
+            {lane.label}
+          </text>
+          <path
+            d={`M 282 ${lane.y} L 420 ${lane.y} Q 452 ${lane.y} 478 111`}
+            fill="none"
+            stroke={lane.stroke}
+            strokeWidth="1.6"
+          />
+        </g>
+      ))}
+      {/* Cross-weaving Leitmotiv intersections */}
+      <circle cx="332" cy="94" r="3" fill="var(--accent-brass)" />
+      <circle cx="366" cy="111" r="3" fill="var(--accent-burgundy)" />
+      <circle cx="398" cy="128" r="3" fill="var(--lab-teal)" />
+      <line
+        x1="332"
+        y1="97"
+        x2="366"
+        y2="108"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+        strokeDasharray="2 2"
+      />
+      <line
+        x1="366"
+        y1="114"
+        x2="398"
+        y2="125"
+        stroke="var(--border-strong)"
+        strokeWidth="1"
+        strokeDasharray="2 2"
+      />
+      <rect
+        x="480"
+        y="90"
+        width="134"
+        height="39"
+        rx="6"
+        fill="var(--accent-brass-soft)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="547"
+        y="106"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--accent-brass)"
+      >
+        Leitmotiv-háló
+      </text>
+      <text
+        x="547"
+        y="120"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-primary)"
+      >
+        Williams · Shore · Zimmer
+      </text>
+
+      {/* === ROW 3: Adaptív játékzene (2012 - 2026) === */}
+      <rect
+        x="16"
+        y="146"
+        width="170"
+        height="56"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="26"
+        y="163"
+        className="concept-svg-badge-text"
+        fill="var(--lab-teal)"
+      >
+        3. ADAPTÍV JÁTÉKZENE
+      </text>
+      <text x="26" y="177" className="concept-svg-mono" fill="var(--text-secondary)">
+        2012 - 2026
+      </text>
+      <text x="26" y="192" className="concept-svg-micro" fill="var(--text-muted)">
+        Wintory · Kondo · Uematsu
+      </text>
+
+      <rect
+        x="194"
+        y="146"
+        width="430"
+        height="56"
+        rx="7"
+        fill="var(--bg-surface)"
+        stroke="var(--border-subtle)"
+        strokeWidth="1"
+      />
+      <rect
+        x="204"
+        y="156"
+        width="84"
+        height="34"
+        rx="10"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--accent-brass)"
+        strokeWidth="1.3"
+      />
+      <text
+        x="246"
+        y="170"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--accent-brass)"
+      >
+        Játékos
+      </text>
+      <text
+        x="246"
+        y="182"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-muted)"
+      >
+        élő döntés
+      </text>
+      <line
+        x1="290"
+        y1="173"
+        x2="306"
+        y2="173"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.3"
+        markerEnd="url(#v43-arrow-teal)"
+      />
+
+      {row3States.map((state, index) => (
+        <g key={state.title}>
+          <rect
+            x={state.x}
+            y="155"
+            width="82"
+            height="36"
+            rx="6"
+            fill={state.fill}
+            stroke={state.stroke}
+            strokeWidth="1.3"
+          />
+          <text
+            x={state.x + 41}
+            y="170"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={state.accent}
+          >
+            {state.title}
+          </text>
+          <text
+            x={state.x + 41}
+            y="183"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-primary)"
+          >
+            {state.sub}
+          </text>
+          {index < row3States.length - 1 && (
+            <line
+              x1={state.x + 84}
+              y1="173"
+              x2={row3States[index + 1]!.x - 2}
+              y2="173"
+              stroke="var(--lab-teal)"
+              strokeWidth="1.3"
+              markerStart="url(#v43-arrow-teal)"
+              markerEnd="url(#v43-arrow-teal)"
+            />
+          )}
+        </g>
+      ))}
+      {/* Modular feedback return dashed path */}
+      <path
+        d="M 565 192 L 565 198 L 349 198 L 349 192"
+        fill="none"
+        stroke="var(--lab-teal)"
+        strokeWidth="1.1"
+        strokeDasharray="3 3"
+      />
+
+      <text
+        x="320"
+        y="216"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Lineáris idővonaltól a párhuzamos vezérmotívum-hálón át a moduláris, interaktív zenekari rétegekig
+      </text>
+    </>
+  );
+}
+
 const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> =
   {
     'sonata-architecture': renderSonataDiagram,
@@ -4035,6 +4527,7 @@ const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> 
     'sacre-additive-rhythm': renderSacreAdditiveRhythmDiagram,
     'dies-irae-lineage-motif': renderDiesIraeLineageDiagram,
     'concerto-double-exposition': renderConcertoDoubleExpositionDiagram,
+    'program-music-leitmotif-arc': renderProgramMusicLeitmotifArcDiagram,
   };
 
 export interface ConceptDiagramProps {

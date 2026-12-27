@@ -340,6 +340,7 @@ export const VIVALDI_FOUR_SEASONS: MusicalWork = {
   ],
   knowledgeNodeIds: [
     'node-baroque-ritornello-program-music',
+    'node-program-vs-absolute-music',
     'node-concerto-grosso-pastorale',
     'node-concerto-double-exposition-cadenza',
     'node-virtuosity-soloist-individualism',

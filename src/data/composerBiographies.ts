@@ -4203,6 +4203,330 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  berlioz: {
+    portrait: {
+      fileName: 'berlioz.jpg',
+      altText: 'Hector Berlioz 1845-ös portré-litográfiája (August Prinzhofer)',
+      caption: 'August Prinzhofer litográfiája Hector Berliozról (1845)',
+      creator: 'August Prinzhofer (1845)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Hector-Berlioz-1845.png',
+      objectPosition: 'center 18%',
+    },
+    birthDateAndPlace: '1803. december 11., La Côte-Saint-André (Franciaország)',
+    deathDateAndPlace: '1869. március 8., Párizs (Franciaország)',
+    nationalityOrOrigin: 'Francia (Isère / Párizs)',
+    majorCenters: ['Párizs', 'Róma', 'Lipcse', 'Bécs', 'Pest', 'London'],
+    biographyNarrative:
+      'Louis-Hector Berlioz a francia romantika legmerészebb zenei forradalmára, a modern szimfonikus hangszerelés és a 19. századi programzene megteremtője volt. Orvos apja nyomására először Párizsban orvostanhallgatóként indult, de a párizsi Opera világa és Christoph Willibald Gluck, majd Beethoven szimfóniáinak felfedezése végleg a zeneszerzés felé fordította. 1827-ben a párizsi Odéon színházban látta Harriet Smithson ír Shakespeare-színésznőt Ophelia és Júlia szerepében; a viszonzatlan, majd 1833-ban házassághoz vezető lángoló rajongásból született 1830-ban a Fantasztikus szimfónia (op. 14), amely az idée fixe technikájával és újszerű zenekari hangszíneivel forradalmasította a szimfónia műfaját (Hope Salmonson, 2019; Mario Santoso, 2023).\n\n1830-ban elnyerte a Római Díjat (Prix de Rome), később pedig nagy európai karmesteri turnékon vezényelte műveit Németországban, Ausztriában, Oroszországban és Magyarországon is: 1846-os pesti látogatásán a Rákóczi-induló zenekari feldolgozása elsöprő diadalt aratott, és közeli szellemi barátságot ápolt Liszt Ferenccel. 1844-es Hangszereléstan című tankönyve (Grand traité d\'instrumentation) a modern nagyzenekar első rendszeres kézikönyve lett, amely Richard Strausstól a 20. századi filmzeneszerzőkig nemzedékeket tanított meg a hangszínek drámai erejére.\n\nÉlete utolsó évtizedeiben megalkotta monumentális operáját, A trójaiakat (Les Troyens), miközben párizsi zenekritikusként is élesen formálta kora ízlését. 1869-ben Párizsban hunyt el; látnoki hangszerelése, térakusztikája és irodalmi programzenei képzelete közvetlenül nyitotta meg az utat Liszt, Wagner, Mahler, Richard Strauss és a modern filmzene felé.',
+    biographyTimeline: [
+      {
+        period: '1803 - 1826',
+        place: 'La Côte-Saint-André és Párizs',
+        title: 'Orvosi tanulmányoktól a párizsi Konzervatóriumig',
+        detail:
+          'Gyerekként fuvolán és gitáron tanult (zongorázni soha nem tanult meg!), majd az orvosi kart elhagyva a párizsi Konzervatóriumban Jean-François Le Sueur és Anton Reicha tanítványa lett.',
+      },
+      {
+        period: '1827 - 1830',
+        place: 'Párizs',
+        title: 'Harriet Smithson, a Római Díj és a Fantasztikus szimfónia',
+        detail:
+          '1830 tavaszán megkomponálta a Fantasztikus szimfóniát (op. 14), amelynek december 5-i bemutatóján a fiatal Liszt Ferenc is lelkesen tapsolt.',
+        highlightsSalonWorkId: 'berlioz-symphonie-fantastique',
+      },
+      {
+        period: '1834 - 1846',
+        place: 'Párizs, Németország, Pest',
+        title: 'Harold Itáliában, Hangszereléstan és az 1846-os pesti Rákóczi-diadal',
+        detail:
+          'Megírta a Harold Itáliában és a Rómeó és Júlia szimfóniát, kiadta korszakalkotó Hangszereléstanát (1844), 1846 februárjában pedig Pesten fergeteges sikerrel mutatta be a Rákóczi-indulót.',
+      },
+      {
+        period: '1856 - 1869',
+        place: 'Párizs',
+        title: 'A trójaiak és kései párizsi örökség',
+        detail:
+          'Vergilius Aeneise nyomán megalkotta élete nagy operai főművét (Les Troyens); 1869. március 8-án hunyt el Párizsban.',
+      },
+    ],
+    historicalInfluences: [
+      'Ludwig van Beethoven szimfonikus drámaisága (különösen a VI. Pastorale és a IX. szimfónia)',
+      'Christoph Willibald Gluck és Carl Maria von Weber operai-zenekari kifejezőereje',
+      'William Shakespeare, Goethe és a francia romantikus irodalom színházi képzelete',
+    ],
+    historicalLegacy:
+      'A modern nagyzenekari hangszerelés és a romantikus programzene atyja: az idée fixe technikája közvetlenül vezetett Liszt szimfonikus költeményeihez, Wagner vezérmotívumaihoz és a 20 - 21. századi szimfonikus filmzenéhez.',
+    keyWorks: [
+      {
+        title: 'Fantasztikus szimfónia (Symphonie fantastique)',
+        catalogOrYear: 'Op. 14, H. 48 (1830)',
+        significance:
+          'A romantikus programzene és az idée fixe technika korszakalkotó nyitánya, a modern zenekari színfestés alapköve.',
+      },
+      {
+        title: 'Faust elkárhozása (La Damnation de Faust)',
+        catalogOrYear: 'Op. 24, H. 111 (1846)',
+        significance:
+          'Drámai legenda szimfonikus zenekarra és énekhangokra, benne az 1846-os pesti bemutató világhírű Rákóczi-indulójával.',
+      },
+      {
+        title: 'Nagy hangszereléstan (Grand traité d\'instrumentation)',
+        catalogOrYear: 'Op. 10 (1844)',
+        significance:
+          'A modern szimfonikus hangszerelés első rendszeres tankönyve, amelyet később Richard Strauss is kibővített.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hector_Berlioz',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Hector_Berlioz',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  smetana: {
+    portrait: {
+      fileName: 'smetana.jpg',
+      altText: 'Bedřich Smetana archív portréfotója (Bain News Service)',
+      caption: 'Bedřich Smetana archív portréfotója (Bain News Service)',
+      creator: 'Bain News Service',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Smetana_LCCN2014716851_(cropped).jpg',
+      objectPosition: 'center 16%',
+    },
+    birthDateAndPlace: '1824. március 2., Litomyšl (Cseh Királyság)',
+    deathDateAndPlace: '1884. május 12., Prága (Osztrák-Magyar Monarchia)',
+    nationalityOrOrigin: 'Cseh (Litomyšl / Prága / Göteborg)',
+    majorCenters: ['Prága', 'Göteborg', 'Weimar', 'Jabkenice'],
+    biographyNarrative:
+      'Bedřich Smetana a cseh nemzeti zeneiskola megteremtője, az első világszerte ünnepelt cseh operák és szimfonikus költemények szerzője volt. Sörfőző mester fiaként már gyermekkorában csodagyerek zongorista volt, 1848-ban pedig Prágában Liszt Ferenc anyagi és erkölcsi támogatásával nyitotta meg zeneiskoláját. 1856 és 1861 között Svédországban, Göteborgban működött karmesterként és zongoraművészként, ahol Liszt weimari szimfonikus költeményeinek hatására írta első nagyszabású programzenéit.\n\n1861-es prágai hazatérése után a cseh nemzeti művelődés élére állt: a prágai Ideiglenes Színház (Prozatímní divadlo) első karmestereként megalkotta a cseh nemzeti vígopera máig legkedveltebb klasszikusát, Az eladott menyasszonyt (Prodaná nevěsta, 1866), zenekarában pedig a fiatal Antonín Dvořák is brácsázott. 1874 októberében azonban tragédia sújtotta: súlyos fülzúgás után néhány hét alatt teljesen és végérvényesen megsüketült.\n\nDöbbenetes művészi erővel, teljes siketségében, kizárólag belső hallására hagyatkozva komponálta meg élete főművét, a hat szimfonikus költeményből álló Hazám (Má vlast, 1874 - 1879) ciklust, benne a mindössze tizenkilenc nap alatt megírt Moldvával (Vltava), valamint az Életemből című e-moll vonósnégyest (Klaus Döge, 2018). 1884-ben Prágában hunyt el; a Moldva a közép-európai szimfonikus mesemondás örök jelképe lett.',
+    biographyTimeline: [
+      {
+        period: '1824 - 1855',
+        place: 'Litomyšl és Prága',
+        title: 'Zongoravirtuóz ifjúság és Liszt Ferenc prágai pártfogása',
+        detail:
+          '1848-ban Liszt Ferencnek ajánlotta op. 1-es darabjait, aki segítette prágai zeneiskolája és zongoraművészi pályája elindítását.',
+      },
+      {
+        period: '1856 - 1861',
+        place: 'Göteborg és Weimar',
+        title: 'Svédországi karmesteri évek és a szimfonikus költemény felfedezése',
+        detail:
+          'Göteborgban vezető karmesterként működött, és weimari látogatásai során magáévá tette Liszt szimfonikus költemény-eszményét.',
+      },
+      {
+        period: '1862 - 1874',
+        place: 'Prága',
+        title: 'Az eladott menyasszony és a prágai cseh operahagyomány megteremtése',
+        detail:
+          '1866-ban bemutatta Az eladott menyasszonyt és a prágai Ideiglenes Színház vezető karmestere lett; 1874 októberében teljesen megsüketült.',
+      },
+      {
+        period: '1874 - 1884',
+        place: 'Prága és Jabkenice',
+        title: 'A Hazám-ciklus és a Moldva (teljes siketségben megalkotott főmű)',
+        detail:
+          '1874 november-decemberében 19 nap alatt megírta a Moldvát (Vltava), majd 1879-ig befejezte a teljes hattételes Hazám ciklust.',
+        highlightsSalonWorkId: 'smetana-moldau',
+      },
+    ],
+    historicalInfluences: [
+      'Liszt Ferenc weimari szimfonikus költemény-formája és személyes barátsága',
+      'Hector Berlioz színes programzenei hangszerelése és Robert Schumann lírája',
+      'A cseh népzene táncritmusai (polka, furiant) és a közép-európai nemzeti ébredés',
+    ],
+    historicalLegacy:
+      'A cseh nemzeti szimfonizmus és opera alapító atyja: Dvořák, Janáček és Martinů nemzedékei mind Smetana dallamvilágából és programzenei mesemondásából indultak ki.',
+    keyWorks: [
+      {
+        title: 'Hazám (Má vlast) - 2. tétel: Moldva (Vltava)',
+        catalogOrYear: 'JB 1:112 (1874 - 1879)',
+        significance:
+          'A világirodalom legismertebb tájfestő szimfonikus költeménye, amelyet Smetana már teljes siketségében alkotott meg.',
+      },
+      {
+        title: 'Az eladott menyasszony (Prodaná nevěsta)',
+        catalogOrYear: 'JB 1:100 (1866)',
+        significance:
+          'A cseh nemzeti vígopera szikrázó nyitányú, táncos remekműve.',
+      },
+      {
+        title: 'I. (e-moll, „Életemből”) vonósnégyes',
+        catalogOrYear: 'JB 1:105 (1876)',
+        significance:
+          'Megrázó önéletrajzi kamarazene, amelynek fináléjában a magas, kitartott e hang Smetana süketségét jelző fülzúgását idézi meg.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Bed%C5%99ich_Smetana',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  holst: {
+    portrait: {
+      fileName: 'holst.jpg',
+      altText: 'Gustav Holst portréfotója (Herbert Lambert)',
+      caption: 'Herbert Lambert portréfotója Gustav Holstról',
+      creator: 'Herbert Lambert',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Gustav_Holst.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1874. szeptember 21., Cheltenham (Anglia)',
+    deathDateAndPlace: '1934. május 25., London (Anglia)',
+    nationalityOrOrigin: 'Brit / angol (Cheltenham / London / Thaxted)',
+    majorCenters: ['London', 'Cheltenham', 'Thaxted (Essex)', 'Cambridge (MA)'],
+    biographyNarrative:
+      'Gustav Theodore Holst (született von Holst) a 20. századi brit szimfonikus zene egyik legeredetibb látnoka, Ralph Vaughan Williams életre szóló barátja és A bolygók (op. 32) zeneszerzője volt. A londoni Royal College of Music növendékeként Charles Villiers Stanfordnál tanult, miközben profi harsonásként zenekarokban játszott, innen származott a rézfúvósok és a nagyzenekari akusztika rendkívüli, gyakorlati ismerete.\n\n1905-től haláláig a nyugat-londoni St Paul\'s Girls\' School zenetanára volt, ahol hangszigetelt zeneszobájában, valamint essexi otthonában, Thaxtedben komponálta legfőbb műveit. Érdeklődése rendkívül szerteágazó volt: az angol népdaloktól (Vaughan Williamsszel közös gyűjtőmunka) a szanszkrit irodalmon és indiai filozófián át az asztrológiai archetípusokig terjedt. Ez utóbbi ihlette 1914 és 1916 között héttételes szimfonikus főművét, A bolygókat (E. J. Veenstra, 2017).\n\nBár Holst szerény, visszahúzódó tanárként ambivalensen viszonyult A bolygók elsöprő világsikeréhez (későbbi műveiben, mint az Egdon Heath, szikárabb, befelé forduló nyelvet keresett), a Mars 5/4-es gépesített ostinatója, a Jupiter nemzeti himnusza és a Neptunusz néma végtelenbe oszló női kara kitörölhetetlen nyomot hagyott a 20 - 21. századi film- és videójáték-zenén (John Williamstől Hans Zimmerig). 1934-ben Londonban hunyt el; művei az Európai Unióban közkincsek.',
+    biographyTimeline: [
+      {
+        period: '1874 - 1898',
+        place: 'Cheltenham és London',
+        title: 'Royal College of Music, harsonás évek és Vaughan Williams barátsága',
+        detail:
+          'A londoni Royal College of Music-on életre szóló barátságot kötött Ralph Vaughan Williamsszel, miközben zenekari harsonásként tanulta meg a nagyzenekar belső működését.',
+      },
+      {
+        period: '1905 - 1913',
+        place: 'London',
+        title: 'St Paul\'s Girls\' School, indiai szövegek és angol népdal',
+        detail:
+          'A St Paul\'s Girls\' School zenetanáraként megalkotta a St Paul\'s Suite-et, miközben szanszkrit himnuszokat és angol népdalokat dolgozott fel.',
+      },
+      {
+        period: '1914 - 1920',
+        place: 'Thaxted (Essex) és London',
+        title: 'A bolygók (op. 32) megkomponálása és londoni bemutatói',
+        detail:
+          '1914 és 1916 között megírta héttételes nagyzenekari főművét, amelyet Adrian Boult 1918-ban magánbemutatón, Albert Coates pedig 1920-ban nyilvánosan mutatott be Londonban.',
+        highlightsSalonWorkId: 'holst-planets',
+      },
+      {
+        period: '1921 - 1934',
+        place: 'London és Harvard',
+        title: 'Kései szikár mesterművek (Egdon Heath) és nemzetközi tanítás',
+        detail:
+          'Megkomponálta a Thomas Hardy ihlette Egdon Heath zenekari művet (1927), tanított a Harvard Egyetemen, és 1934. május 25-én hunyt el Londonban.',
+      },
+    ],
+    historicalInfluences: [
+      'Ralph Vaughan Williams és az angol népdal-reneszánsz modális világa',
+      'Igor Stravinsky, Arnold Schönberg és Maurice Ravel korai 20. századi hangszerelési újításai',
+      'Richard Wagner rézfúvós-dramaturgiája és a keleti (szanszkrit) filozófia',
+    ],
+    historicalLegacy:
+      'A bolygók hangszerelése, 5/4-es ostinatója, bitonális színei és „fade-out” zárása a modern űr- és fantasy-filmzene (John Williams, Howard Shore, Hans Zimmer) közvetlen zenekari szótárává vált.',
+    keyWorks: [
+      {
+        title: 'A bolygók (The Planets)',
+        catalogOrYear: 'Op. 32, H. 125 (1914 - 1916)',
+        significance:
+          'A 20. századi szimfonikus hangszínfestészet világhírű mérföldköve hét asztrológiai karaktertételben.',
+      },
+      {
+        title: 'St Paul\'s Suite vonószenekarra',
+        catalogOrYear: 'Op. 29 Nr. 2 (1912 - 1913)',
+        significance:
+          'Angol népi táncritmusokkal és modális frissességgel átszőtt, közkedvelt vonószenekari szvit.',
+      },
+      {
+        title: 'Egdon Heath',
+        catalogOrYear: 'Op. 47, H. 172 (1927)',
+        significance:
+          'Holst legérettebb, szikár, poétikus kései zenekari műve Thomas Hardy regényvilága nyomán.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Gustav_Holst',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Gustav_Holst',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  'john-williams': {
+    portrait: {
+      fileName: 'john-williams.jpg',
+      altText:
+        'John Williams zeneszerző és karmester portréfotója (Lindseysharpe, 2024)',
+      caption: 'Lindseysharpe portréfotója John Williamsről (2024)',
+      creator: 'Lindseysharpe',
+      license: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:John_Williams_2024.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1932. február 8., Floral Park, New York (Egyesült Államok)',
+    deathDateAndPlace: undefined,
+    nationalityOrOrigin: 'Amerikai (New York / Los Angeles / Boston)',
+    majorCenters: ['Los Angeles (Hollywood)', 'Boston', 'London', 'Bécs'],
+    biographyNarrative:
+      'John Towner Williams minden idők egyik legnagyobb hatású és legtöbbet díjazott szimfonikus filmzeneszerzője és karmestere (ötszörös Oscar- és huszonhatszoros Grammy-díjas, több mint ötven Oscar-jelöléssel). Zenész családban született New Yorkban, Los Angelesben a UCLA-n és Mario Castelnuovo-Tedescónál tanult zeneszerzést, majd a New York-i Juilliard Schoolban Rosina Lhévinne zongoranövendéke volt, miközben stúdió-dzsesszzongoristaként is tapasztalatot szerzett.\n\nSteven Spielberggel és George Lucasszal való évtizedes alkotói szövetsége során (A cápa, Star Wars, Superman, Indiana Jones, E.T., Schindler listája, Jurassic Park, Harry Potter) John Williams feltámasztotta és a 20 - 21. század globális tömegkultúrájának szívébe emelte a 19. századi nagyromantikus szimfonikus zenekart és a wagneri vezérmotívum-hálót (Frank Lehman, 2013; Giancarlo Lisi, 2026). Az 1977-es Star Wars és az 1980-as A Birodalom visszavág szimfonikus koncertszvitje közvetlenül kapcsolja össze Berlioz, Wagner, Richard Strauss, Korngold és Gustav Holst (A bolygók) örökségét a modern film- és videójáték-zenével.\n\n1980 és 1993 között a Boston Pops Orchestra vezető karmestere volt, több koncertversenyművet (hegedűre, csellóra, trombitára, kürtre) is írt, és kilencvenes éveiben is hatalmas ovációval vezényelte a Bécsi és a Berlini Filharmonikusokat. Élő szerzőként művei teljes körű szerzői jogi védelem alatt állnak.',
+    biographyTimeline: [
+      {
+        period: '1932 - 1956',
+        place: 'New York és Los Angeles',
+        title: 'Juilliard School, Castelnuovo-Tedesco és hollywoodi stúdióévek',
+        detail:
+          'Klasszikus zongoristaként és zeneszerzőként végzett New Yorkban és Los Angelesben, miközben a hollywoodi aranykor nagy mestereinek (Franz Waxman, Bernard Herrmann, Alfred Newman) zenekaraiban zongorázott.',
+      },
+      {
+        period: '1975 - 1982',
+        place: 'London és Los Angeles',
+        title: 'A cápa, a Star Wars-szvit és a szimfonikus filmzene újjászületése',
+        detail:
+          '1977-ben a London Symphony Orchestrával rögzítette a Star Wars partitúráját, majd 1980-ban A Birodalom visszavág (Birodalmi induló, Yoda témája) tételeivel tette teljessé az ikonikus koncertszvitet.',
+        highlightsSalonWorkId: 'williams-star-wars-suite',
+      },
+      {
+        period: '1980 - 1993',
+        place: 'Boston',
+        title: 'A Boston Pops Orchestra vezető karmestere',
+        detail:
+          'Tizenhárom évadon át vezette a legendás bostoni zenekart a Symphony Hallban, a szimfonikus filmzenét állandó hangversenytermi repertoárrá emelve.',
+      },
+      {
+        period: '1993 - napjainkig',
+        place: 'Los Angeles, Bécs, Berlin',
+        title: 'Schindler listája, Harry Potter, versenyművek és európai filharmonikus koncertek',
+        detail:
+          'Itzhak Perlmannel megalkotta a Schindler listája főtémáját, több szóló-versenyművet írt, 2020-ban és 2021-ben pedig a Bécsi és a Berlini Filharmonikusok élén ünnepelte őt a világ.',
+      },
+    ],
+    historicalInfluences: [
+      'Richard Wagner vezérmotívum-hálója és Erich Wolfgang Korngold hollywoodi szimfonizmusa',
+      'Gustav Holst (A bolygók), Szergej Prokofjev és Igor Stravinsky zenekari hangszerelése',
+      'Csajkovszkij, Edward Elgar és az amerikai dzsessz-bigband ritmikai rugalmassága',
+    ],
+    historicalLegacy:
+      'A 20 - 21. század legismertebb élő szimfonikus zeneszerzője, aki nemzedékek millióival szerettette meg a nagyzenekar hangját, és közvetlenül kijelölte a modern film- és videójáték-zenekari mesemondás útját.',
+    keyWorks: [
+      {
+        title: 'Star Wars-szvit (Csillagok háborúja / A Birodalom visszavág)',
+        catalogOrYear: 'Koncertszvit (1977 - 1980)',
+        significance:
+          'A modern szimfonikus vezérmotívum-technika világszerte ismert etalonja öt koncerttételben.',
+      },
+      {
+        title: 'Schindler listája (főtéma szólóhegedűre és zenekarra)',
+        catalogOrYear: '1993',
+        significance:
+          'Itzhak Perlman hegedűjátékára írt, megrendítően bensőséges 20. századi gyászdallam.',
+      },
+      {
+        title: 'Indiana Jones, E.T., Jurassic Park és Harry Potter koncertszvitek',
+        catalogOrYear: '1981 - 2004',
+        significance:
+          'A világ hangversenytermeinek leggyakrabban játszott kortárs szimfonikus programzenéi.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/John_Williams',
+    wikipediaHuUrl:
+      'https://hu.wikipedia.org/wiki/John_Williams_(zeneszerz%C5%91)',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -6776,5 +7100,119 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       '2026 júniusában a Rheingau Musik Festival színpadán Alain Altinoglu és a frankfurti hr-Sinfonieorchester partnereként aratott nagy sikert Rahmanyinov 2. zongoraversenyével.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Hayato_Sumino',
+  },
+
+  'esa-pekka-salonen': {
+    portrait: {
+      fileName: 'esa-pekka-salonen.jpg',
+      altText:
+        'Esa-Pekka Salonen finn karmester és zeneszerző portréfotója (Tuomas Jääskeläinen)',
+      caption: 'Tuomas Jääskeläinen portréfotója Esa-Pekka Salonenről',
+      creator: 'Tuomas Jääskeläinen',
+      license: 'CC BY 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Esa-Pekka-Salonen-1997c_(cropped).jpg',
+      objectPosition: '42% 20%',
+    },
+    birthYear: 1958,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Finnország (Helsinki)',
+    careerHighlights: [
+      '1958-ban Helsinkiben született világhírű finn karmester és zeneszerző, Jorma Panula növendéke a Sibelius Akadémián.',
+      'A Los Angeles Philharmonic (1992 - 2009), a londoni Philharmonia Orchestra (2008 - 2021) és a San Francisco Symphony korábbi főzeneigazgatója.',
+      'Analitikus tisztaságú, modernista szemléletű 2022-es hamburgi Elbphilharmonie-koncertje Berlioz Fantasztikus szimfóniájának lenyűgözően éles olvasatát nyújtja.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Esa-Pekka_Salonen',
+  },
+
+  'roland-boer': {
+    portrait: {
+      fileName: 'roland-boer.jpg',
+      altText: 'Roland Böer német karmester portréfotója (Cantiereinternazionale)',
+      caption: 'Cantiereinternazionale portréfotója Roland Böerről',
+      creator: 'Cantiereinternazionale',
+      license: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Roland_Böer.jpg',
+      objectPosition: '36% 20%',
+    },
+    birthYear: 1970,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Bad Homburg)',
+    careerHighlights: [
+      '1970-ben született német karmester, aki az Oper Frankfurt kapellmeistereként, majd a milánói Teatro alla Scala és vezető európai operaházak vendégdirigenseként szerzett nemzetközi hírnevet.',
+      '2023-tól a Staatsphilharmonie Nürnberg és a Staatstheater Nürnberg főzeneigazgatója (Generalmusikdirektor).',
+      '2025 júliusában a nürnbergi Luitpoldhain Klassik Open Air gálán színgazdag, tágas lírával vezényelte Smetana Moldváját.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Roland_B%C3%B6er',
+  },
+
+  'andrew-manze': {
+    portrait: {
+      fileName: 'andrew-manze.jpg',
+      altText: 'Andrew Manze brit karmester és hegedűművész portréfotója (helsingborgskonserthus)',
+      caption: 'helsingborgskonserthus portréfotója Andrew Manze-ról',
+      creator: 'helsingborgskonserthus',
+      license: 'CC BY 2.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Andrew_Manze.jpg',
+      objectPosition: '62% 18%',
+    },
+    birthYear: 1965,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Egyesült Királyság (Beckenham / London)',
+    careerHighlights: [
+      '1965-ben született brit karmester és barokk hegedűművész, az English Concert egykori művészeti vezetője és a Royal Liverpool Philharmonic Orchestra első vendégkarmestere.',
+      '2014 és 2023 között a hannoveri NDR Radiophilharmonie vezető karmestereként a klasszikus és a brit szimfonikus repertoár (Vaughan Williams, Holst) elismert tolmácsolója.',
+      '2022-es Hannover Proms-koncertjén ropogós brit ritmikával és áttetsző zenekari színekkel vezényelte Gustav Holst A bolygók című szvitjét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Andrew_Manze',
+  },
+
+  'salvatore-di-vittorio': {
+    portrait: {
+      fileName: 'salvatore-di-vittorio.jpg',
+      altText: 'Salvatore Di Vittorio olasz karmester és zeneszerző portréfotója (Pecoraros)',
+      caption: 'Pecoraros portréfotója Salvatore Di Vittorióról (2008)',
+      creator: 'Pecoraros',
+      license: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Salvatore_Di_Vittorio,_2008,_hi-res.JPG',
+      objectPosition: '44% 16%',
+    },
+    birthYear: 1967,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Olaszország / Amerikai Egyesült Államok (Palermo / New York)',
+    careerHighlights: [
+      '1967-ben Palermóban született olasz karmester és zeneszerző, a Chamber Orchestra of New York zeneigazgatója és Ottorino Respighi korai műveinek elismert kutatója.',
+      'Vezényelte többek között a London Philharmonic Orchestra, a Teatro Massimo Orchestra és vezető olasz operazenekarok koncertjeit.',
+      '2023. január 5-én a palermói Teatro Massimóban vezényelte John Williams Star Wars-szvitjének első helyi operaházi előadását.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Salvatore_Di_Vittorio',
+  },
+
+  'hugh-wolff': {
+    portrait: undefined,
+    birthYear: 1953,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Amerikai Egyesült Államok (Neuilly-sur-Seine / Boston)',
+    careerHighlights: [
+      '1953-ban született amerikai karmester, a Harvard Egyetem és a párizsi Konzervatórium egykori növendéke, Msztyiszlav Rosztropovics volt asszisztense Washingtonban.',
+      '1997 és 2006 között a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony), később a Belgian National Orchestra vezető karmestere, a New England Conservatory professzora.',
+      '2023 februárjában a frankfurti Alte Oper színpadán monumentális 4K koncerten vezényelte Gustav Holst A bolygók című ciklusát.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hugh_Wolff',
+  },
+
+  'bastien-stil': {
+    portrait: undefined,
+    birthYear: undefined,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Franciaország (Párizs)',
+    careerHighlights: [
+      'Francia karmester és tubaművész, 2024 szeptembere óta a párizsi Orchestre de la Garde républicaine vezető karmestere.',
+      'Rendszeres vendégdirigense a francia szimfonikus zenekaroknak (köztük az Orchestre Philharmonique de Radio France-nak) klasszikus és szimfonikus filmzenei programokban.',
+      '2025. december 18-án a párizsi Auditorium de Radio France-ban, az ARTE Concert kamerái előtt vezényelte John Williams Star Wars-estjét.',
+    ],
+    wikipediaUrl:
+      'https://en.wikipedia.org/wiki/Orchestre_Philharmonique_de_Radio_France',
   },
 };

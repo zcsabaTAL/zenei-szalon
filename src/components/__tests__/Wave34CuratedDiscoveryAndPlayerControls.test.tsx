@@ -47,14 +47,14 @@ describe('Wave 34 (v34): Kurátori főoldal és Hallgatóterem gyorsvezérlés',
     await user.click(okorBtn);
     expect(okorBtn).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '2 / 70 mű',
+      '2 / 74 mű',
     );
     expect(screen.getAllByTestId('work-card')).toHaveLength(2);
 
-    // Clicking active era toggles back to all 70 works
+    // Clicking active era toggles back to all 74 works
     await user.click(okorBtn);
     expect(screen.getByTestId('catalog-results-count')).toHaveTextContent(
-      '70 / 70 mű',
+      '74 / 74 mű',
     );
 
     // Sort selector switches chronological -> duration-asc -> title
@@ -94,7 +94,7 @@ describe('Wave 34 (v34): Kurátori főoldal és Hallgatóterem gyorsvezérlés',
     expect(screen.getByTestId('lineage-thread-detail')).toHaveTextContent(
       'Haláltánc',
     );
-  }, 15000);
+  });
 
   it('2. Főoldali „Folytasd a hallgatást” kártya 1 kattintással pontos másodpercről folytatja a legutóbbi félbehagyott művet', async () => {
     const user = userEvent.setup();

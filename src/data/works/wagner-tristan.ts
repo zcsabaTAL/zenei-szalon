@@ -96,6 +96,8 @@ export const WAGNER_TRISTAN: MusicalWork = {
   ],
   knowledgeNodeIds: [
     'node-tristan-chord-chromaticism',
+    'node-program-vs-absolute-music',
+    'node-film-leitmotif-adaptive-scoring',
     'node-chromaticism-enharmony-tritone',
     'node-rubato-agogics',
   ],

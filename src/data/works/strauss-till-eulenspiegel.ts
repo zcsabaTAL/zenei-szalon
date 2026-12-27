@@ -97,6 +97,7 @@ export const STRAUSS_TILL_EULENSPIEGEL: MusicalWork = {
   ],
   knowledgeNodeIds: [
     'node-thematic-transformation',
+    'node-program-vs-absolute-music',
     'node-tone-poem-bitonality-zarathustra',
     'node-timbral-blend-stratification',
     'node-symphonic-tempo-dramaturgy',
