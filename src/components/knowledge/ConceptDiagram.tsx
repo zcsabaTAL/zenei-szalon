@@ -14,7 +14,8 @@ export type ConceptDiagramId =
   | 'baroque-ritornello-map'
   | 'tritone-axis-symmetry'
   | 'sacre-additive-rhythm'
-  | 'dies-irae-lineage-motif';
+  | 'dies-irae-lineage-motif'
+  | 'concerto-double-exposition';
 
 export interface ConceptDiagramMeta {
   readonly id: ConceptDiagramId;
@@ -89,6 +90,10 @@ export const CONCEPT_DIAGRAM_MAP: Readonly<Record<string, ConceptDiagramId>> = {
   'node-danse-macabre-dies-irae': 'dies-irae-lineage-motif',
   'node-goliard-carmina-burana': 'dies-irae-lineage-motif',
   'node-russian-bell-prelude-rachmaninoff': 'dies-irae-lineage-motif',
+
+  // 15. Wave 42: Classical Concerto double exposition & solo cadenza dramatic arc
+  'node-concerto-double-exposition-cadenza': 'concerto-double-exposition',
+  'node-virtuosity-soloist-individualism': 'concerto-double-exposition',
 };
 
 const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
@@ -217,6 +222,15 @@ const DIAGRAM_META: Readonly<Record<ConceptDiagramId, ConceptDiagramMeta>> = {
       'Négyhangos gregorián Dies irae dallamkontúr (F - E - F - D) idővonallal: 13. századi szekvencia és 1399-es haláltánc, 1849 Liszt Totentanz variációk, 1892 Rahmanyinov harang-prelűd.',
     caption:
       'Egyetlen ereszkedő négyhangos középkori gyászmotívum hét évszázadon át kísért: a pestiskor haláltáncától Liszt démoni zongoraversenyéig és Rahmanyinov komor harangjaiig.',
+  },
+  'concerto-double-exposition': {
+    id: 'concerto-double-exposition',
+    kicker: 'Versenymű-dramaturgia',
+    title: 'Kettős expozíció és a magányos szólókadencia íve (Egyén vs. Zenekar)',
+    ariaLabel:
+      'A klasszikus versenymű első tételének drámai íve: Zenekari expozíció (Tutti), Szólista belépése (Kettős expozíció), Kidolgozás (Párbeszéd), Repríz, Kadencia (I6/4 megállás, a zenekar elhallgat, az individuum egyedül beszél), majd Záró tutti.',
+    caption:
+      'A klasszikus versenyműben a zenekari expozíciót a szólista önálló expozíciója követi, majd a repríz I6/4 akkordján elhallgat a zenekar: a kadenciában az egyén egyedül, trilla-jelzéssel hívja vissza a záró tuttit.',
   },
 };
 
@@ -3780,6 +3794,230 @@ function renderDiesIraeLineageDiagram(): ReactElement {
   );
 }
 
+function renderConcertoDoubleExpositionDiagram(): ReactElement {
+  const blocks = [
+    {
+      x: 20,
+      w: 94,
+      code: 'R1 · TUTTI',
+      line1: 'Zenekari',
+      line2: 'expozíció [I]',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--border-strong)',
+      accent: 'var(--text-secondary)',
+      solo: false,
+    },
+    {
+      x: 122,
+      w: 102,
+      code: 'S1 · SZÓLÓ',
+      line1: 'Kettős expozíció',
+      line2: '[I -> V / III]',
+      fill: 'var(--accent-brass-soft)',
+      stroke: 'var(--accent-brass)',
+      accent: 'var(--accent-brass)',
+      solo: true,
+    },
+    {
+      x: 232,
+      w: 92,
+      code: 'PÁRBESZÉD',
+      line1: 'Kidolgozás',
+      line2: 'Szólista <-> Tutti',
+      fill: 'var(--lab-teal-soft)',
+      stroke: 'var(--lab-teal)',
+      accent: 'var(--lab-teal)',
+      solo: false,
+    },
+    {
+      x: 332,
+      w: 72,
+      code: 'REPRÍZ',
+      line1: 'Visszatérés',
+      line2: '[I -> I6/4]',
+      fill: 'var(--bg-surface-elevated)',
+      stroke: 'var(--border-strong)',
+      accent: 'var(--text-secondary)',
+      solo: false,
+    },
+    {
+      x: 412,
+      w: 126,
+      code: 'KADENCIA',
+      line1: 'Zenekar elhallgat:',
+      line2: 'az egyén egyedül!',
+      fill: 'var(--accent-burgundy-soft)',
+      stroke: 'var(--accent-burgundy)',
+      accent: 'var(--accent-burgundy)',
+      solo: true,
+    },
+    {
+      x: 546,
+      w: 74,
+      code: 'ZÁRÓ TUTTI',
+      line1: 'Trilla -> V',
+      line2: 'Kóda [I]',
+      fill: 'var(--lab-emerald-soft)',
+      stroke: 'var(--lab-emerald)',
+      accent: 'var(--lab-emerald)',
+      solo: false,
+    },
+  ];
+
+  return (
+    <>
+      <defs>
+        <marker
+          id="v42-arrow-concerto"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent-brass)" />
+        </marker>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="624"
+        height="214"
+        rx="10"
+        fill="var(--lab-svg-bg)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+
+      {/* Top narrative arc from Solo Entry to Cadenza */}
+      <path
+        d="M 173 68 Q 324 14 475 60"
+        fill="none"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.6"
+        strokeDasharray="5 4"
+        markerEnd="url(#v42-arrow-concerto)"
+      />
+      <circle cx="173" cy="68" r="3" fill="var(--accent-brass)" />
+      <rect
+        x="194"
+        y="16"
+        width="260"
+        height="20"
+        rx="10"
+        fill="var(--bg-surface-elevated)"
+        stroke="var(--brass-hairline)"
+        strokeWidth="1"
+      />
+      <text
+        x="324"
+        y="29.5"
+        textAnchor="middle"
+        className="concept-svg-badge-text"
+        fill="var(--accent-burgundy)"
+      >
+        Az individuum íve: önálló hang -&gt; magányos kadencia
+      </text>
+
+      {blocks.map((block, index) => (
+        <g key={block.code}>
+          <rect
+            x={block.x}
+            y={block.code === 'KADENCIA' ? 62 : 70}
+            width={block.w}
+            height={block.code === 'KADENCIA' ? 92 : 84}
+            rx="7"
+            fill={block.fill}
+            stroke={block.stroke}
+            strokeWidth={block.solo ? '1.8' : '1.2'}
+          />
+          <text
+            x={block.x + block.w / 2}
+            y={block.code === 'KADENCIA' ? 84 : 92}
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={block.accent}
+          >
+            {block.code}
+          </text>
+          <text
+            x={block.x + block.w / 2}
+            y="114"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill="var(--text-primary)"
+          >
+            {block.line1}
+          </text>
+          <text
+            x={block.x + block.w / 2}
+            y="134"
+            textAnchor="middle"
+            className="concept-svg-micro"
+            fill={block.solo ? block.accent : 'var(--text-muted)'}
+          >
+            {block.line2}
+          </text>
+          {index < blocks.length - 1 && (
+            <line
+              x1={block.x + block.w + 1}
+              y1="112"
+              x2={blocks[index + 1]!.x - 2}
+              y2="112"
+              stroke="var(--accent-brass)"
+              strokeWidth="1.3"
+              markerEnd="url(#v42-arrow-concerto)"
+            />
+          )}
+        </g>
+      ))}
+
+      {/* Fermata highlight under I6/4 -> Cadenza */}
+      <rect
+        x="388"
+        y="164"
+        width="174"
+        height="22"
+        rx="11"
+        fill="var(--accent-burgundy-soft)"
+        stroke="var(--accent-burgundy)"
+        strokeWidth="1.1"
+      />
+      <text
+        x="475"
+        y="178.5"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--accent-burgundy)"
+      >
+        I6/4 korona: zenekar csendben (tr -&gt; V7)
+      </text>
+
+      <text
+        x="190"
+        y="178"
+        textAnchor="middle"
+        className="concept-svg-micro"
+        fill="var(--text-secondary)"
+      >
+        Mozart K. 466: a zongora saját, önálló témával felel
+      </text>
+
+      <text
+        x="320"
+        y="206"
+        textAnchor="middle"
+        className="concept-svg-legend"
+        fill="var(--text-muted)"
+      >
+        Késő romantika (Dvořák op. 104, Rahmanyinov op. 18): a kettős expozíció és a kadencia szabadon átalakul
+      </text>
+    </>
+  );
+}
+
 const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> =
   {
     'sonata-architecture': renderSonataDiagram,
@@ -3796,6 +4034,7 @@ const DIAGRAM_RENDERERS: Readonly<Record<ConceptDiagramId, () => ReactElement>> 
     'tritone-axis-symmetry': renderTritoneAxisDiagram,
     'sacre-additive-rhythm': renderSacreAdditiveRhythmDiagram,
     'dies-irae-lineage-motif': renderDiesIraeLineageDiagram,
+    'concerto-double-exposition': renderConcertoDoubleExpositionDiagram,
   };
 
 export interface ConceptDiagramProps {

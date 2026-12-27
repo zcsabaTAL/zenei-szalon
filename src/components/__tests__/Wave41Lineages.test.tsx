@@ -178,7 +178,7 @@ describe('Wave 41: Hatáslánc #13 (Az opera 300 éve), #14 (Sors, szabadság é
     consoleErrorSpy.mockRestore();
   });
 
-  it('megjeleníti a 3 „Hamarosan” készülő hatáslánc kártyát, és meglévő mű gombra kattintva megnyitja a Hallgatótermet', async () => {
+  it('megjeleníti a 2 megmaradó „Hamarosan” készülő hatáslánc kártyát (#16, #17), és meglévő mű gombra kattintva megnyitja a Hallgatótermet', async () => {
     const user = userEvent.setup();
     render(<App playerControllerFactory={manualPlayerFactory} />);
 
@@ -193,20 +193,14 @@ describe('Wave 41: Hatáslánc #13 (Az opera 300 éve), #14 (Sors, szabadság é
       'upcoming-lineage-card',
     );
     expect(cards).toHaveLength(UPCOMING_LINEAGE_PREVIEWS.length);
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(2);
 
     expect(cards[0]).toHaveAttribute(
       'data-upcoming-id',
-      'upcoming-concerto-soloist',
-    );
-    expect(cards[0]).toHaveTextContent('A versenymű és a szólista születése');
-    expect(cards[0]).toHaveTextContent('Hamarosan');
-
-    expect(cards[1]).toHaveAttribute(
-      'data-upcoming-id',
       'upcoming-symphonic-storytelling',
     );
-    expect(cards[2]).toHaveAttribute(
+    expect(cards[0]).toHaveTextContent('Hamarosan');
+    expect(cards[1]).toHaveAttribute(
       'data-upcoming-id',
       'upcoming-night-nature-timbre',
     );

@@ -405,6 +405,28 @@ export function ComposersPillar({
                   </span>
                 </button>
               )}
+              {(activeComposer.id === 'paganini' ||
+                activeComposer.id === 'dvorak' ||
+                activeComposer.id === 'mozart' ||
+                activeComposer.id === 'rachmaninoff') && (
+                <button
+                  type="button"
+                  data-testid="composer-concerto-soloist-lineage-btn"
+                  className="salon-btn salon-btn--primary knowledge-legacy-lineage-btn"
+                  onClick={() =>
+                    openKnowledgeGraph({
+                      pillarTab: 'lineage',
+                      entityId: 'lineage-concerto-soloist',
+                    })
+                  }
+                >
+                  <GitBranch size={16} aria-hidden="true" />
+                  <span>
+                    A versenymű, a szólista születése és az individuum útja
+                    (Hatáslánc)
+                  </span>
+                </button>
+              )}
             </section>
           </div>
 

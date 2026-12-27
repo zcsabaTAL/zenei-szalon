@@ -176,6 +176,7 @@ export const LISZT_SONATA_BMINOR: MusicalWork = {
     'node-chromaticism-enharmony-tritone',
     'node-rubato-agogics',
     'node-war-of-romantics',
+    'node-virtuosity-soloist-individualism',
   ],
   citationIds: [
     'hamburger-1986',

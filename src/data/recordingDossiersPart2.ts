@@ -872,4 +872,92 @@ export const RECORDING_DOSSIERS_PART2: Readonly<
       'Ugorj a IV. tétel kezdetére mindkét felvételen: Bychkov acélosan feszes tempójában egészen más, feszülten sürgető drámai élt kap a szimfónia kétértelmű D-dúr zárása!',
     sourceLabel: 'Kölner Philharmonie / WDR Sinfonieorchester (2020)',
   },
+  'mozart-pc20-ax-afkham': {
+    recordingId: 'mozart-pc20-ax-afkham',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Emanuel Ax zongoraművész, David Afkham karmester és a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony) 2019. december 13-i élő hangversenyfelvétele az Alte Oper Frankfurt nagyterméből. A Hessischer Rundfunk teljes háromtételes koncertközvetítése tágas, meleg szimfonikus hangzásképpel és közeli billentyű- és zenekari képekkel mutatja be a d-moll versenyművet.',
+    receptionAndImpact:
+      'Online rádiózenekari koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, hanem a hr-Sinfonieorchester digitális koncertarchívumának egyik népszerű klasszikus versenymű-előadásaként ismert. A hallgatók Emanuel Ax bársonyos billentését, a II. tétel (Romanze) nemes egyensúlyát és a Beethoven-kadencia drámai feszültségét értékelik benne.',
+    listeningSpotlight:
+      'Figyeld az I. tétel nyitó szinkópás d-moll indulása után Emanuel Ax önálló, csendes belépését, majd a tétel vége előtti viharos szólókadenciát!',
+    sourceLabel: 'Alte Oper Frankfurt / hr-Sinfonieorchester (2019)',
+  },
+  'mozart-pc20-vladar-haenchen': {
+    recordingId: 'mozart-pc20-vladar-haenchen',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Stefan Vladar zongoraművész, Hartmut Haenchen karmester és a berlini Kammerorchester Carl Philipp Emanuel Bach 2005-ös élő hangversenyfelvétele a berlini Konzerthausból (DW Classical Music közvetítés). A karcsúbb létszámú kamarazenekar és a feszesebb klasszikus tempók éles, Sturm und Drang karaktert adnak Mozart 1785-ös partitúrájának.',
+    receptionAndImpact:
+      'Televíziós és digitális koncertközvetítésként nem külön nyomtatott lemezrecenzió tárgya volt, viszont kiváló kontrasztpárja a nagyobb szabású szimfonikus Mozart-előadásoknak. A hallgatók a tiszta fafúvós-egyensúlyt, a ropogós artikulációt és a III. tétel lendületes, alig több mint hétperces száguldását emelik ki benne.',
+    listeningSpotlight:
+      'Vesd össze a III. tétel d-moll „mannheimi rakéta” indítását és a záró D-dúr fordulatot Emanuel Ax frankfurti koncertjével: azonnal érzed a kamarazenekari gyorsaság villamos erejét!',
+    sourceLabel: 'Konzerthaus Berlin / DW Classical Music (2005)',
+  },
+  'paganini-cap24-hahn': {
+    recordingId: 'paganini-cap24-hahn',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Hilary Hahn hegedűművész élő koncertelőadására szinkronizált partitúravideó (Virtual Sheet Music), amely valós időben mutatja Paganini 24. (a-moll) caprice-ának teljes kottaképét a témától mind a tizenegy variáción át a Fináléig. A kottaszinkron segítségével minden technikai jelölés (oktávok, decimák, balkezes pizzicato keresztek) pontosan követhető.',
+    receptionAndImpact:
+      'Online oktatási-koncert kottavideóként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, ám világszerte hegedűnövendékek és zenebarátok százezrei használják a 24. caprice szerkezetének megismerésére. A hallgatók Hilary Hahn sebészi intonációs pontosságát és nyugodt, kristálytiszta formai áttekinthetőségét dicsérik benne.',
+    listeningSpotlight:
+      'Kövesd szemmel a kottán a 9. variáció apró „+” jeleit: pontosan ott hallod a legendás balkezes pizzicatót, ahol a bal kéz ujjai pengetve válaszolnak a vonónak!',
+    sourceLabel: 'Virtual Sheet Music / Koncertfelvétel partitúrával',
+  },
+  'paganini-cap24-garrett': {
+    recordingId: 'paganini-cap24-garrett',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'David Garrett 2015. május 30-i milánói élő koncertfelvétele, nagyközönség előtt, közvetlen színpadi felvezetéssel és közeli kameraállásokkal a szólóhegedűs bal kezéről és vonótechnikájáról. A felvétel Paganini olaszországi turnéinak látványos, közönséggel interakcióba lépő showman-hagyományát idézi meg.',
+    receptionAndImpact:
+      'Online koncertfelvételként nem önálló nyomtatott stúdiólemez-kritikákban jelent meg, értékét a nagyközönség előtti pódium-energia és a technikai részletek látványos közeli megmutatása adja. Hilary Hahn kottakövetős felvétele mellé állítva remekül mutatja meg a klasszikus etűd-tisztaság és a karizmatikus pódium-színház különbségét.',
+    listeningSpotlight:
+      'Nézd közelről a 3. variáció oktávfogásait, a 9. variáció balkezes pengetését és a Finálé akkord-arpeggióinak közönséget felpezsdítő zárását!',
+    sourceLabel: 'Milánó, élő koncert (2015. május 30.)',
+  },
+  'dvorak-cello-kobekina-jarvi': {
+    recordingId: 'dvorak-cello-kobekina-jarvi',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Anastasia Kobekina csellóművész, Paavo Järvi karmester és a Tonhalle-Orchester Zürich 2023. szeptember 1-i élő fesztiválkoncertje a bonni Beethovenfest nyitányáról, a Bonni Operaházból (DW Classical Music közvetítés). A korszerű közvetítés áttetsző zenekari egyensúllyal és közeli kamara-párbeszédekkel mutatja be Dvořák op. 104-es csellóversenyét.',
+    receptionAndImpact:
+      'Online fesztiválközvetítésként nem külön nyomtatott lemezrecenzió tárgya volt, viszont a DW Classical Music és a Beethovenfest 2023-as szezonjának egyik kiemelt digitális koncertdokumentuma. A hallgatók Anastasia Kobekina finoman árnyalt, emberi hanghoz közeli líráját és Paavo Järvi kristálytiszta fafúvós- és kürtegyensúlyát értékelik benne.',
+    listeningSpotlight:
+      'Figyeld a III. tétel legutolsó perceiben a szólócselló és a koncertmester hegedűjének bensőséges, suttogó búcsúduettjét a „Lasst mich allein” dallamára!',
+    sourceLabel: 'Beethovenfest Bonn / DW Classical Music (2023)',
+  },
+  'dvorak-cello-hecker-kreizberg': {
+    recordingId: 'dvorak-cello-hecker-kreizberg',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Marie-Elisabeth Hecker csellóművész, Yakov Kreizberg karmester és az Orchestre Philharmonique de Monte-Carlo 2009-es szabadtéri élő hangversenyfelvétele a monacói Hercegi Palota udvaráról (DW Classical Music közvetítés). Különleges dokumentumértékű koncert Yakov Kreizberg 2011-es korai halála előtti utolsó éveiből.',
+    receptionAndImpact:
+      'Televíziós és digitális koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, ám a monacói palotaudvar egyedi atmoszférája és Marie-Elisabeth Hecker mély, sötéten zengő csellóhangja miatt emlékezetes A/B párja Kobekina 2023-as bonni előadásának. A hallgatók különösen a II. tétel (Adagio) tágas, melankolikus lélegzetét emelik ki benne.',
+    listeningSpotlight:
+      'Hallgasd össze a II. tétel g-moll középrészének fájdalmas felkiáltását és a három kürt korál-visszatérését Kobekina és Järvi felvételével!',
+    sourceLabel: 'Monaco, Hercegi Palota / DW Classical Music (2009)',
+  },
+  'rachmaninoff-pc2-fedorova-panteleev': {
+    recordingId: 'rachmaninoff-pc2-fedorova-panteleev',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Anna Fedorova zongoraművész, Martin Panteleev karmester és a Nordwestdeutsche Philharmonie 2013. szeptember 1-i élő koncertfelvétele az amszterdami Koninklijk Concertgebouw nagyterméből, a híres Het Zondagochtend Concert (AVROTROS Klassiek) sorozatból. A világ egyik legjobb akusztikájú hangversenytermében rögzített vasárnap délelőtti koncert telt, meleg romantikus hangzást kínál.',
+    receptionAndImpact:
+      'Online rádiós-televíziós koncertközvetítésként nem önálló nyomtatott stúdiólemez-kritikákban szerepelt, ugyanakkor a YouTube történetének egyik legnézettebb klasszikus zenei élő felvételévé vált, több tízmilliós nemzetközi nézettséggel. A hallgatók Anna Fedorova őszinte, túlzásoktól mentes líráját, a nyitó harangakkordok súlyát és a II. tétel megható lélegzését szeretik benne.',
+    listeningSpotlight:
+      'Figyeld a legelső nyolc szólóakkord fokozódó harangzúgását a Concertgebouw aranyló akusztikájában, majd a II. tétel fuvola- és klarinétszólói alatti selymes zongorahullámokat!',
+    sourceLabel: 'Koninklijk Concertgebouw, Amszterdam / AVROTROS Klassiek (2013)',
+  },
+  'rachmaninoff-pc2-sumino-altinoglu': {
+    recordingId: 'rachmaninoff-pc2-sumino-altinoglu',
+    recordingKind: 'live-broadcast',
+    occasionAndContext:
+      'Hayato Sumino (Cateen) zongoraművész, Alain Altinoglu karmester és a frankfurti hr-Sinfonieorchester (Frankfurt Radio Symphony) 2026. június 21-i élő fesztiválkoncertje a Rheingau Musik Festival keretében, a wiesbadeni Kurhaus nagyterméből. A Hessischer Rundfunk teljes fejezetbontású közvetítése friss, 21. századi virtuóz szemlélettel mutatja be az op. 18-at.',
+    receptionAndImpact:
+      'Élő fesztivál- és rádiózenekari közvetítésként nem külön nyomtatott lemezrecenzió tárgya volt, viszont kiváló kortárs A/B párja Anna Fedorova 2013-as amszterdami előadásának. A hallgatók Hayato Sumino rendkívüli polifonikus tisztaságát, borotvaéles ritmikai kontúrjait és Alain Altinoglu energikus, színgazdag zenekari kíséretét emelik ki benne.',
+    listeningSpotlight:
+      'Ugorj a III. tétel (22:57-nél) száguldó zongorazuhatagára és a középső fugatóra: halld meg, milyen kristálytisztán csillog minden belső szólam Sumino keze alatt!',
+    sourceLabel: 'Rheingau Musik Festival, Wiesbaden / hr-Sinfonieorchester (2026)',
+  },
 };

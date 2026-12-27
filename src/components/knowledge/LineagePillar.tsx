@@ -746,114 +746,116 @@ export function LineagePillar({
         </article>
       </section>
 
-      <section
-        className="upcoming-lineages-section"
-        data-testid="upcoming-lineage-previews"
-        aria-labelledby="upcoming-lineages-heading"
-      >
-        <div className="upcoming-lineages-section__header">
-          <div className="upcoming-lineages-section__intro">
-            <span className="salon-kicker">Következő bővítések</span>
-            <h3
-              id="upcoming-lineages-heading"
-              className="upcoming-lineages-section__title"
-            >
-              Készülőben lévő hatásláncok (Hamarosan)
-            </h3>
-            <p className="upcoming-lineages-section__lead">
-              A következő kurátori körökben ezekkel az ívekkel bővül a Szalon. A
-              már katalógusban lévő műveket egy kattintással máris
-              meghallgathatod a Hallgatóteremben!
-            </p>
-          </div>
-          <span className="salon-badge salon-badge--era tabular-nums">
-            <Sparkles size={14} aria-hidden="true" />
-            <span>{UPCOMING_LINEAGE_PREVIEWS.length} készülő ív</span>
-          </span>
-        </div>
-
-        <div className="upcoming-lineages-grid">
-          {UPCOMING_LINEAGE_PREVIEWS.map((preview) => {
-            const existingWorks = preview.existingWorkIds
-              .map((workId) => getWorkById(workId))
-              .filter(
-                (work): work is NonNullable<ReturnType<typeof getWorkById>> =>
-                  Boolean(work),
-              );
-
-            return (
-              <article
-                key={preview.id}
-                data-testid="upcoming-lineage-card"
-                data-upcoming-id={preview.id}
-                className="upcoming-lineage-card"
+      {UPCOMING_LINEAGE_PREVIEWS.length > 0 && (
+        <section
+          className="upcoming-lineages-section"
+          data-testid="upcoming-lineage-previews"
+          aria-labelledby="upcoming-lineages-heading"
+        >
+          <div className="upcoming-lineages-section__header">
+            <div className="upcoming-lineages-section__intro">
+              <span className="salon-kicker">Következő bővítések</span>
+              <h3
+                id="upcoming-lineages-heading"
+                className="upcoming-lineages-section__title"
               >
-                <div className="upcoming-lineage-card__top">
-                  <span className="upcoming-lineage-card__kicker">
-                    {preview.kicker}
-                  </span>
-                  <span className="upcoming-lineage-card__badge">
-                    Hamarosan
-                  </span>
-                </div>
+                Készülőben lévő hatásláncok (Hamarosan)
+              </h3>
+              <p className="upcoming-lineages-section__lead">
+                A következő kurátori körökben ezekkel az ívekkel bővül a Szalon.
+                A már katalógusban lévő műveket egy kattintással máris
+                meghallgathatod a Hallgatóteremben!
+              </p>
+            </div>
+            <span className="salon-badge salon-badge--era tabular-nums">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>{UPCOMING_LINEAGE_PREVIEWS.length} készülő ív</span>
+            </span>
+          </div>
 
-                <div className="upcoming-lineage-card__heading-row">
-                  <h4 className="upcoming-lineage-card__title">
-                    {preview.title}
-                  </h4>
-                  <span className="salon-badge salon-badge--genre tabular-nums">
-                    {preview.eraSpan}
-                  </span>
-                </div>
+          <div className="upcoming-lineages-grid">
+            {UPCOMING_LINEAGE_PREVIEWS.map((preview) => {
+              const existingWorks = preview.existingWorkIds
+                .map((workId) => getWorkById(workId))
+                .filter(
+                  (work): work is NonNullable<ReturnType<typeof getWorkById>> =>
+                    Boolean(work),
+                );
 
-                <p className="upcoming-lineage-card__description">
-                  {showLaymanLayer
-                    ? preview.laymanDescription
-                    : preview.description}
-                </p>
-
-                <div className="upcoming-lineage-card__group">
-                  <span className="upcoming-lineage-card__group-label">
-                    Már meghallgatható művek ({existingWorks.length})
-                  </span>
-                  <div className="upcoming-lineage-card__pills">
-                    {existingWorks.map((work) => (
-                      <button
-                        key={work.id}
-                        type="button"
-                        data-testid="upcoming-lineage-work-btn"
-                        data-work-id={work.id}
-                        className="knowledge-chip-btn knowledge-chip-btn--work upcoming-lineage-card__work-btn"
-                        onClick={() => onOpenWork(work.id)}
-                      >
-                        <Headphones size={13} aria-hidden="true" />
-                        <span>{work.shortTitle}</span>
-                        <ArrowRight size={12} aria-hidden="true" />
-                      </button>
-                    ))}
+              return (
+                <article
+                  key={preview.id}
+                  data-testid="upcoming-lineage-card"
+                  data-upcoming-id={preview.id}
+                  className="upcoming-lineage-card"
+                >
+                  <div className="upcoming-lineage-card__top">
+                    <span className="upcoming-lineage-card__kicker">
+                      {preview.kicker}
+                    </span>
+                    <span className="upcoming-lineage-card__badge">
+                      Hamarosan
+                    </span>
                   </div>
-                </div>
 
-                <div className="upcoming-lineage-card__group">
-                  <span className="upcoming-lineage-card__group-label">
-                    Következő bővítéssel érkezik
-                  </span>
-                  <div className="upcoming-lineage-card__arriving">
-                    {preview.arrivingHighlights.map((highlight) => (
-                      <span
-                        key={highlight}
-                        className="upcoming-lineage-card__arriving-chip"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
+                  <div className="upcoming-lineage-card__heading-row">
+                    <h4 className="upcoming-lineage-card__title">
+                      {preview.title}
+                    </h4>
+                    <span className="salon-badge salon-badge--genre tabular-nums">
+                      {preview.eraSpan}
+                    </span>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+
+                  <p className="upcoming-lineage-card__description">
+                    {showLaymanLayer
+                      ? preview.laymanDescription
+                      : preview.description}
+                  </p>
+
+                  <div className="upcoming-lineage-card__group">
+                    <span className="upcoming-lineage-card__group-label">
+                      Már meghallgatható művek ({existingWorks.length})
+                    </span>
+                    <div className="upcoming-lineage-card__pills">
+                      {existingWorks.map((work) => (
+                        <button
+                          key={work.id}
+                          type="button"
+                          data-testid="upcoming-lineage-work-btn"
+                          data-work-id={work.id}
+                          className="knowledge-chip-btn knowledge-chip-btn--work upcoming-lineage-card__work-btn"
+                          onClick={() => onOpenWork(work.id)}
+                        >
+                          <Headphones size={13} aria-hidden="true" />
+                          <span>{work.shortTitle}</span>
+                          <ArrowRight size={12} aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="upcoming-lineage-card__group">
+                    <span className="upcoming-lineage-card__group-label">
+                      Következő bővítéssel érkezik
+                    </span>
+                    <div className="upcoming-lineage-card__arriving">
+                      {preview.arrivingHighlights.map((highlight) => (
+                        <span
+                          key={highlight}
+                          className="upcoming-lineage-card__arriving-chip"
+                        >
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {isPresentationOpen && (
         <Suspense

@@ -4043,6 +4043,166 @@ export const COMPOSER_BIOGRAPHIES: Readonly<
     wikipediaAttribution:
       'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
   },
+
+  paganini: {
+    portrait: {
+      fileName: 'paganini.jpg',
+      altText: 'Niccolò Paganini romantikus portréfestménye',
+      caption: 'Niccolò Paganini portréja (Wikimedia Commons)',
+      creator: 'Történeti 19. századi portré (Wikimedia Commons)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Paganini.jpeg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1782. október 27., Genova (Genovai Köztársaság)',
+    deathDateAndPlace: '1840. május 27., Nizza (Szárd Királyság)',
+    nationalityOrOrigin: 'Olasz (Genova / Lucca / Európa koncerttermei)',
+    majorCenters: ['Genova', 'Lucca', 'Milánó', 'Bécs', 'Párizs', 'London'],
+    biographyNarrative:
+      'Niccolò Paganini a 19. századi hangszeres virtuozitás és a romantikus művészmítosz megteremtője, minden idők leghíresebb hegedűművésze volt. Genovában született, gyermekkorától apja szigorú irányítása alatt tanult mandolinozni és hegedülni, majd már kamaszkorában önálló olaszországi hangversenykörutakra indult. 1805 és 1809 között Napóleon húga, Elisa Bonaparte luccai udvarában szolgált, ekkor formálódtak ki az op. 1-es 24 caprice első vázlatai és rendkívüli egyhúros (G-húros) előadásai.\n\n1820-ban a milánói Giovanni Ricordi kiadónál megjelent 24 caprice szólóhegedűre (op. 1) azonnal a hegedűirodalom legnagyobb technikai kihívásává vált: különösen a záró 24., a-moll caprice variációsorozata vált két évszázadon át Liszt, Brahms, Rahmanyinov és Lutosławski alkotó fantáziájának ihletőjévé (Wenli Zhou, 2012). 1828 és 1834 között Paganini diadalmas európai koncertkörúton hódította meg Bécset, Prágát, Berlint, Párizst és Londont: rendkívüli kettősfogásai, balkezes pizzicatói, üveghangjai és szuggesztív színpadi jelenléte nyomán „az ördög hegedűsének” nevezték. 1832-es párizsi fellépése közvetlenül inspirálta a húszéves Liszt Ferencet arra, hogy a „zongora Paganinijévé” váljon.\n\nEgészsége az 1830-as évek közepére megrendült, 1840-ben Nizzában hunyt el. Kedvenc 1743-as Guarneri del Gesù hegedűjét („Il Cannone”) szülővárosára, Genovára hagyományozta, ahol ma is a Palazzo Doria-Tursi őrzi. Művei Európában régóta közkincsek, technikai forradalma pedig a modern hegedűjátéktól a 20 - 21. századi elektromos gitárvirtuozitásig máig élő hagyományt teremtett (George Edgar Turner, 2015).',
+    biographyTimeline: [
+      {
+        period: '1782 - 1801',
+        place: 'Genova és Észak-Olaszország',
+        title: 'Csodagyermek-évek és korai hegedűvirtuozitás',
+        detail:
+          '1782-ben született Genovában; apja szigorú gyakoroltatása után tizenévesen már önálló koncerteket adott Észak-Itáliában, és hozzájutott híres 1743-as Guarneri del Gesù („Il Cannone”) hegedűjéhez.',
+      },
+      {
+        period: '1802 - 1820',
+        place: 'Lucca és Milánó',
+        title: 'A 24 caprice (op. 1) születése és 1820-as Ricordi-kiadása',
+        detail:
+          'Luccai udvari éveiben és itáliai turnéin dolgozta ki a 24 caprice szólóhegedűre írt variációit és etűdjeit; a ciklus 1820-ban jelent meg Milánóban a 24. (a-moll) caprice-szal a csúcsán.',
+        highlightsSalonWorkId: 'paganini-caprice-24',
+      },
+      {
+        period: '1828 - 1834',
+        place: 'Bécs, Párizs, London',
+        title: 'Európai diadalút és a romantikus virtuózmítosz születése',
+        detail:
+          'Bécsben császári kamaraművész lett, Párizsban 1832-ben mélyen megihlette az ifjú Liszt Ferencet, Londonban pedig a modern sztárkultusz első nemzetközi példájává vált.',
+      },
+      {
+        period: '1835 - 1840',
+        place: 'Parma, Párizs, Nizza',
+        title: 'Kései évek, a genovai „Il Cannone” hagyaték és halála',
+        detail:
+          'Betegsége miatt visszavonult a pódiumtól, kedvenc Guarneri hegedűjét szülővárosára hagyta, majd 1840. május 27-én Nizzában hunyt el.',
+      },
+    ],
+    historicalInfluences: [
+      'Pietro Locatelli 1733-as L\'arte del violino caprice-hagyománya',
+      'Az olasz bel canto operai dallamvezetés (Rossini, Bellini)',
+      'A 18. századi itáliai hegedűiskola (Tartini, Viotti) és a gitár-kamarazene',
+    ],
+    historicalLegacy:
+      'A modern hangszeres szólista és sztárvirtuóz archetípusának megteremtője: 24. caprice-a közvetlen láncszem a romantikus zongora- (Liszt, Brahms, Rahmanyinov) és a modern rockgitár-virtuozitás felé.',
+    keyWorks: [
+      {
+        title: '24 caprice szólóhegedűre (különösen a 24., a-moll caprice)',
+        catalogOrYear: 'Op. 1 (kiadva: 1820)',
+        significance:
+          'A szólóhegedű-technika enciklopédiája és a zenetörténet legtöbbet feldolgozott variációs témája.',
+      },
+      {
+        title: '1. (D-dúr) és 2. (h-moll, „La Campanella”) hegedűverseny',
+        catalogOrYear: 'Op. 6 (1817) / Op. 7 (1826)',
+        significance:
+          'Ragyogó operai dallamosságot és szédítő szólótechnikát egyesítő romantikus hegedűversenyek.',
+      },
+      {
+        title: 'Le Streghe (Boszorkánytánc) és Mózes-fantázia a G-húrra',
+        catalogOrYear: 'Op. 8 (1813) / MS 23 (1818 - 1819)',
+        significance:
+          'Színházi színpadi variációk és egyetlen mély G-húron játszott operai parafrázis, amelyek a 19. századi pódiummítoszt megalapozták.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Niccol%C3%B2_Paganini',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Niccol%C3%B2_Paganini',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
+
+  dvorak: {
+    portrait: {
+      fileName: 'dvorak.jpg',
+      altText: 'Antonín Dvořák archív portréfotója',
+      caption: 'Antonín Dvořák portréfotója (Wikimedia Commons)',
+      creator: 'Történeti 19. századi fénykép (Wikimedia Commons)',
+      license: 'Közkincs (Public Domain)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Dvorak.jpg',
+      objectPosition: 'center 20%',
+    },
+    birthDateAndPlace: '1841. szeptember 8., Nelahozeves (Cseh Királyság)',
+    deathDateAndPlace: '1904. május 1., Prága (Osztrák-Magyar Monarchia)',
+    nationalityOrOrigin: 'Cseh (Nelahozeves / Prága / New York)',
+    majorCenters: ['Prága', 'Bécs', 'London', 'New York', 'Vysoká u Příbramě'],
+    biographyNarrative:
+      'Antonín Leopold Dvořák a 19. századi romantika egyik leggazdagabb dallamvilágú szimfonikusa és a cseh nemzeti zenekultúra világhírű klasszikusa volt. Egy Prága melletti faluban, mészáros és fogadós fiaként született, majd a prágai orgonaiskolában tanult, és éveken át brácsásként játszott Bedřich Smetana vezénylete alatt a cseh Ideiglenes Színház zenekarában. Pályájának nagy fordulatát Johannes Brahms baráti támogatása hozta el az 1870-es években: Brahms ajánlotta őt berlini kiadójának, Fritz Simrocknak, akinél a Szláv táncok (op. 46) 1878-ban azonnali európai hírnevet szerzett Dvořáknak.\n\n1892 és 1895 között meghívásra a New York-i National Conservatory of Music of America igazgatója lett. Amerikai évei alatt született a világhírű IX. („Az Újvilágból”) szimfónia (1893), az „Amerikai” vonósnégyes (op. 96), valamint utolsó nagy amerikai remekműve, a h-moll csellóverseny (op. 104, 1894 - 1895). A csellóversenyt mély hazavágyás és egykori szerelme, sógornője, Josefina Kaunitzová betegsége, majd 1895. májusi halála formálta megrendítő, személyes vallomássá (Zhuojun Bian, 2017).\n\n1895-ben visszatért Csehországba, a Prágai Konzervatórium professzora és igazgatója lett, és megalkotta kései szimfonikus költeményeit, valamint a Ruszalka című mesés operáját (1901). 1904-ben Prágában hunyt el; művei Európában közkincsek, és a klasszikus forma tiszta egyensúlyát egyesítik a közép-európai népzene meleg emberi szívével.',
+    biographyTimeline: [
+      {
+        period: '1841 - 1873',
+        place: 'Nelahozeves és Prága',
+        title: 'Falusi gyerekkor, orgonaiskola és prágai zenekari évek',
+        detail:
+          '1841-ben született Nelahozevesben; prágai tanulmányai után Smetana zenekarában brácsázott, miközben kialakította önálló, romantikus szimfonikus stílusát.',
+      },
+      {
+        period: '1875 - 1891',
+        place: 'Prága, Bécs, London',
+        title: 'Brahms barátsága, Szláv táncok és nemzetközi hírnév',
+        detail:
+          'Brahms közbenjárásával megjelentek a Szláv táncok (1878), majd a Stabat Mater, a VII. és VIII. szimfónia meghódította Bécset és Angliát; 1891-ben a Cambridge-i Egyetem díszdoktora lett.',
+      },
+      {
+        period: '1892 - 1895',
+        place: 'New York és Vysoká u Příbramě',
+        title: 'Amerikai évek, „Az Újvilágból” szimfónia és a h-moll csellóverseny',
+        detail:
+          'A New York-i National Conservatory igazgatójaként komponálta a IX. szimfóniát és a h-moll csellóversenyt (op. 104), amelynek zárókódáját 1895 nyarán Josefina Kaunitzová halála után elégikus emlékművé írta át.',
+        highlightsSalonWorkId: 'dvorak-cello-concerto',
+      },
+      {
+        period: '1896 - 1904',
+        place: 'Prága',
+        title: 'Kései szimfonikus költemények, Ruszalka és prágai örökség',
+        detail:
+          'A Prágai Konzervatórium igazgatójaként megírta a Ruszalka operát (1901) és nemzedékeket nevelt fel; 1904. május 1-jén hunyt el Prágában.',
+      },
+    ],
+    historicalInfluences: [
+      'Johannes Brahms klasszikus-romantikus szimfonikus építészete és barátsága',
+      'Bedřich Smetana és a cseh-morva népzenei dallam- és táncvilág (furiant, dumka)',
+      'Franz Schubert lírai harmóniai színei és az amerikai spirituálék világa',
+    ],
+    historicalLegacy:
+      'A 19. századi szimfonikus és kamarazenei irodalom egyik legmelegebb, legemberibb hangja, akinek h-moll csellóversenye a szólócselló és a nagyzenekar kapcsolatának máig felülmúlhatatlan etalonja.',
+    keyWorks: [
+      {
+        title: 'h-moll csellóverseny',
+        catalogOrYear: 'Op. 104, B. 191 (1894 - 1895)',
+        significance:
+          'A csellóirodalom legnagyobb hatású szimfonikus versenyműve, Josefina emlékének szentelt elégikus fináléval.',
+      },
+      {
+        title: 'IX. (e-moll, „Az Újvilágból”) szimfónia',
+        catalogOrYear: 'Op. 95 (1893)',
+        significance:
+          'Az amerikai évek világszerte ünnepelt szimfonikus főműve az angol kürt legendás Largo dallamával.',
+      },
+      {
+        title: 'Szláv táncok és Ruszalka',
+        catalogOrYear: 'Op. 46 / Op. 72 (1878, 1886) · Op. 114 (1901)',
+        significance:
+          'A közép-európai táncenergia és a költői cseh romantikus opera időtlen remekművei.',
+      },
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k',
+    wikipediaAttribution:
+      'Életrajzi adatok forrása: angol és magyar Wikipédia (CC BY-SA 4.0) alapján szerkesztve.',
+  },
 };
 
 export const PERFORMER_BIOGRAPHIES: Readonly<
@@ -6393,5 +6553,223 @@ export const PERFORMER_BIOGRAPHIES: Readonly<
       'A frankfurti hr-Sinfonieorchester élén az Alte Oper nagytermében rögzített 2017-es Sosztakovics V. szimfónia előadása mély drámai súlyával és áttetsző zenekari egyensúlyával tűnik ki.',
     ],
     wikipediaUrl: 'https://en.wikipedia.org/wiki/David_Afkham',
+  },
+
+  'emanuel-ax': {
+    portrait: {
+      fileName: 'emanuel-ax.jpg',
+      altText: 'Emanuel Ax zongoraművész portréfotója',
+      caption: 'Emanuel Ax zongoraművész portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Emanuel_Ax',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1949,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Lengyelország / Amerikai Egyesült Államok (Lviv / New York)',
+    careerHighlights: [
+      '1949-ben született amerikai zongoraművész, az 1974-es első Arthur Rubinstein Nemzetközi Zongoraverseny győztese és a Juilliard School elismert professzora.',
+      'Több évtizedes kamarazenei együttműködése Yo-Yo Ma csellóművésszel, valamint klasszikus és romantikus (Mozart, Beethoven, Brahms, Chopin) lemezei hét Grammy-díjat hoztak számára.',
+      '2019 decemberében David Afkham és a frankfurti hr-Sinfonieorchester partnereként az Alte Oper színpadán szólaltatta meg Mozart 20. (d-moll) zongoraversenyét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Emanuel_Ax',
+  },
+
+  'stefan-vladar': {
+    portrait: {
+      fileName: 'stefan-vladar.jpg',
+      altText: 'Stefan Vladar zongoraművész és karmester portréfotója',
+      caption: 'Stefan Vladar portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Stefan_Vladar',
+      objectPosition: '25% 20%',
+    },
+    birthYear: 1965,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Ausztria (Bécs)',
+    careerHighlights: [
+      '1965-ben Bécsben született osztrák zongoraművész és karmester, aki 1985-ben húszévesen megnyerte a bécsi Nemzetközi Beethoven Zongoraversenyt.',
+      '2008 és 2018 között a Bécsi Kamarazenekar (Wiener KammerOrchester) vezető karmestere, 2019 óta a lübecki színház főzeneigazgatója.',
+      'A berlini Konzerthausban Hartmut Haenchen és a Kammerorchester C. P. E. Bach partnereként karcsú, szikrázó lendülettel játszotta Mozart d-moll zongoraversenyét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Stefan_Vladar',
+  },
+
+  'hartmut-haenchen': {
+    portrait: {
+      fileName: 'hartmut-haenchen.jpg',
+      altText: 'Hartmut Haenchen karmester portréfotója',
+      caption: 'Hartmut Haenchen karmester portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Hartmut_Haenchen',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1943,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Drezda)',
+    careerHighlights: [
+      '1943-ban Drezdában született német karmester, a berlini Kammerorchester Carl Philipp Emanuel Bach hosszú évtizedeken át (1980 - 2014) meghatározó művészeti vezetője.',
+      '1986 és 1999 között a Holland Nemzeti Opera és a Nederlands Philharmonisch Orkest zeneigazgatója, valamint a Bayreuthi Ünnepi Játékok és vezető európai operaházak keresett vendégdirigense.',
+      'A 18. századi forráskritika és historikus artikuláció szakértőjeként C. P. E. Bach, Haydn és Mozart versenyműveinek elismert tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hartmut_Haenchen',
+  },
+
+  'david-garrett': {
+    portrait: {
+      fileName: 'david-garrett.jpg',
+      altText: 'David Garrett hegedűművész portréfotója',
+      caption: 'David Garrett hegedűművész portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:David_Garrett',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1980,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország / Amerikai Egyesült Államok (Aachen / New York)',
+    careerHighlights: [
+      '1980-ban Aachenben született német-amerikai hegedűművész, aki tizenhárom évesen a Deutsche Grammophon történetének legfiatalabb szerződtetett művésze lett, majd Itzhak Perlman növendékeként végzett a Juilliard Schoolban.',
+      'A 2013-as „The Devil\'s Violinist” című mozifilmben magát Niccolò Paganinit alakította, és a klasszikus virtuóz hegedűrepertoárt nagyközönség előtt is látványos színpadi jelenléttel népszerűsíti.',
+      '2015. május 30-án Milánóban rögzített élő koncertjén a romantikus showman-hagyományt idézve adta elő Paganini 24. caprice-át.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/David_Garrett',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/David_Garrett',
+  },
+
+  'anastasia-kobekina': {
+    portrait: {
+      fileName: 'anastasia-kobekina.jpg',
+      altText: 'Anastasia Kobekina csellóművész portréfotója',
+      caption: 'Anastasia Kobekina csellóművész portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Anastasia_Kobekina',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1994,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Oroszország / Svájc (Jekatyerinburg)',
+    careerHighlights: [
+      '1994-ben Jekatyerinburgban született csellóművész, a Kronberg Academy, a berlini Universität der Künste és a Párizsi Konzervatórium növendéke.',
+      'A 2019-es Nemzetközi Csajkovszkij Verseny bronzérmese, a BBC New Generation Artist program díjazottja és a 2024-es Leonard Bernstein-díj kitüntetettje.',
+      '2023 szeptemberében a bonni Beethovenfest nyitókoncertjén Paavo Järvi és a Tonhalle-Orchester Zürich partnereként szólaltatta meg Dvořák h-moll csellóversenyét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Anastasia_Kobekina',
+  },
+
+  'paavo-jarvi': {
+    portrait: {
+      fileName: 'paavo-jarvi.jpg',
+      altText: 'Paavo Järvi karmester portréfotója',
+      caption: 'Paavo Järvi karmester portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Paavo_J%C3%A4rvi',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1962,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Észtország / Amerikai Egyesült Államok (Tallinn / Zürich)',
+    careerHighlights: [
+      '1962-ben Tallinnban született észt-amerikai karmester, Neeme Järvi fia, a Tonhalle-Orchester Zürich főzeneigazgatója és a Deutsche Kammerphilharmonie Bremen művészeti vezetője.',
+      'Korábban a frankfurti hr-Sinfonieorchester, az Orchestre de Paris, a Cincinnati Symphony Orchestra és a tokiói NHK Symphony Orchestra vezető karmestere volt.',
+      'Precíz ritmikai tisztasága és áttetsző zenekari egyensúlya a bonni Beethovenfest 2023-as Dvořák csellóverseny-előadásában is ragyogóan érvényesül.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Paavo_J%C3%A4rvi',
+    wikipediaHuUrl: 'https://hu.wikipedia.org/wiki/Paavo_J%C3%A4rvi',
+  },
+
+  'marie-elisabeth-hecker': {
+    portrait: {
+      fileName: 'marie-elisabeth-hecker.jpg',
+      altText: 'Marie-Elisabeth Hecker csellóművész portréfotója',
+      caption: 'Marie-Elisabeth Hecker csellóművész portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/Category:Marie-Elisabeth_Hecker',
+      objectPosition: '62% 22%',
+    },
+    birthYear: 1987,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Németország (Zwickau)',
+    careerHighlights: [
+      '1987-ben Zwickauban született német csellóművész, aki 2005-ben mindössze tizennyolc évesen megnyerte a párizsi Rostropovich Nemzetközi Csellóverseny első díját és két különdíját.',
+      'Peter Bruns, Heinrich Schiff és Frans Helmerson tanítványa, a drezdai Zeneművészeti Főiskola professzora és vezető európai zenekarok keresett szólistája.',
+      '2009-ben Monacóban, a Hercegi Palota udvarán Yakov Kreizberg vezényletével adott mélyen átélt előadást Dvořák h-moll csellóversenyéből.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Marie-Elisabeth_Hecker',
+  },
+
+  'yakov-kreizberg': {
+    portrait: undefined,
+    birthYear: 1959,
+    deathYear: 2011,
+    nationalityOrOrigin: 'Oroszország / Amerikai Egyesült Államok (Leningrád / Monaco)',
+    careerHighlights: [
+      '1959-ben Leningrádban született amerikai-orosz karmester (Semyon Bychkov öccse), aki Ilja Muszinnál és Leonard Bernsteinnél is tanult.',
+      'A berlini Komische Oper (1994 - 2001), a Bournemouth Symphony Orchestra, a Nederlands Philharmonisch Orkest és 2009-től haláláig az Orchestre Philharmonique de Monte-Carlo főzeneigazgatója volt.',
+      '2009-es monacói szabadtéri koncertfelvétele Marie-Elisabeth Heckerrel korai, 2011-es halála előtti utolsó nagy művészi dokumentumainak egyike.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Yakov_Kreizberg',
+  },
+
+  'anna-fedorova': {
+    portrait: {
+      fileName: 'anna-fedorova.jpg',
+      altText: 'Anna Fedorova zongoraművész portréfotója',
+      caption: 'Anna Fedorova zongoraművész portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Anna_Fedorova',
+      objectPosition: '32% 20%',
+    },
+    birthYear: 1990,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Ukrajna / Hollandia (Kijev / Amszterdam)',
+    careerHighlights: [
+      '1990-ben Kijevben született ukrán zongoraművész, aki a kijevi Liszenko Iskola, az imolai Akadémia és a londoni Royal College of Music növendékeként nyert nemzetközi versenyeket (köztük a Rubinstein in Memoriam versenyt).',
+      '2013. szeptember 1-jén az amszterdami Koninklijk Concertgebouw-ban rögzített Rahmanyinov 2. zongoraverseny-előadása (AVROTROS Klassiek) a klasszikus zene történetének egyik legnézettebb YouTube-koncertje lett.',
+      'A hágai Davidsbündler Zeneakadémia társalapítója és elkötelezett kamaramuzsikusa, aki a nagyromantikus orosz zongorarepertoár kiemelkedő tolmácsolója.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Anna_Fedorova',
+  },
+
+  'martin-panteleev': {
+    portrait: undefined,
+    birthYear: 1976,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Bulgária (Szófia)',
+    careerHighlights: [
+      '1976-ban Szófiában született bolgár karmester, hegedűművész és zeneszerző, a Szófiai Filharmonikusok korábbi főzeneigazgatója.',
+      'A német Nordwestdeutsche Philharmonie, a Württembergische Philharmonie Reutlingen és több nemzetközi szimfonikus zenekar vendégkarmestereként működött.',
+      '2013 szeptemberében az amszterdami Concertgebouw színpadán vezényelte a Nordwestdeutsche Philharmonie élén Anna Fedorova világhírű Rahmanyinov 2. zongoraverseny-koncertjét.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Nordwestdeutsche_Philharmonie',
+  },
+
+  'hayato-sumino': {
+    portrait: {
+      fileName: 'hayato-sumino.jpg',
+      altText: 'Hayato Sumino zongoraművész portréfotója',
+      caption: 'Hayato Sumino (Cateen) zongoraművész portréja (Wikimedia Commons)',
+      creator: 'Wikimedia Commons',
+      license: 'CC BY-SA (Wikimedia Commons)',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/Category:Hayato_Sumino',
+      objectPosition: 'center 20%',
+    },
+    birthYear: 1995,
+    deathYear: undefined,
+    nationalityOrOrigin: 'Japán (Tokió)',
+    careerHighlights: [
+      '1995-ben született japán zongoraművész és zeneszerző (online nevén Cateen), a Tokiói Egyetem informatikai és hangfeldolgozási mérnök-kutatója, aki a 2021-es varsói Nemzetközi Chopin Zongoraverseny középdöntőseként hódította meg a világot.',
+      '2024-től a Sony Classical exkluzív művésze, aki a klasszikus mesterműveket kristálytiszta polifóniával, dzsesszes ritmikai szabadsággal és közvetlen 21. századi energiával szólaltatja meg.',
+      '2026 júniusában a Rheingau Musik Festival színpadán Alain Altinoglu és a frankfurti hr-Sinfonieorchester partnereként aratott nagy sikert Rahmanyinov 2. zongoraversenyével.',
+    ],
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Hayato_Sumino',
   },
 };

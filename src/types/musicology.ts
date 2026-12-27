@@ -91,6 +91,7 @@ export type PerformerRole =
   | 'tenor'
   | 'szoprán'
   | 'hegedűművész'
+  | 'csellóművész'
   | 'együttes';
 
 export interface PerformerProfile {

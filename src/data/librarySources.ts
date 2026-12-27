@@ -142,6 +142,18 @@ const OPEN_ACCESS_JOURNAL_IDS = new Set<string>([
   'bonomi-2013',
   'hussey-2003',
   'brown-2009',
+  // Wave 42: 11 live-verified Open Access scholarly & philosophical citations
+  'maliniak-2025',
+  'leitmeir-2023',
+  'zhou-2012',
+  'bian-2017',
+  'chung-1988',
+  'turner-2015',
+  'till-2010',
+  'bristow-sep-enlightenment',
+  'ginsborg-sep-kant-aesthetics',
+  'thornton-iep-freud',
+  'bell-sep-communitarianism',
 ]);
 
 const OPEN_TEXTBOOK_CITATION_IDS = new Set<string>([
@@ -1151,6 +1163,93 @@ export const CITATION_SOURCE_LINKS: Readonly<
       label: 'Eredeti cikk (Journal of Musicology / DOI)',
       url: 'https://doi.org/10.1525/jm.2018.35.3.336',
       kind: 'doi',
+    },
+  ],
+  'maliniak-2025': [
+    {
+      label: 'Teljes cikk (Music Theory Online OA)',
+      url: 'https://mtosmt.org/issues/mto.25.31.3/mto.25.31.3.maliniak.html',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.30535/mto.31.3.5',
+      kind: 'doi',
+    },
+  ],
+  'leitmeir-2023': [
+    {
+      label: 'Teljes cikk (Cambridge Core OA)',
+      url: 'https://www.cambridge.org/core/journals/nineteenth-century-music-review/article/creativity-performance-and-problems-of-authorship-clara-schumanns-cadenzas-for-mozarts-d-minor-concerto-k466/0CD8C283163A239709A7A788DCF86F39',
+      kind: 'archive',
+    },
+    {
+      label: 'Hivatalos DOI',
+      url: 'https://doi.org/10.1017/S1479409823000046',
+      kind: 'doi',
+    },
+  ],
+  'zhou-2012': [
+    {
+      label: 'Teljes dolgozat PDF (Rice University Digital Scholarship OA)',
+      url: 'https://repository.rice.edu/bitstreams/4240fb70-c51d-4d49-89aa-74ad714d3442/download',
+      kind: 'archive',
+    },
+  ],
+  'bian-2017': [
+    {
+      label: 'Teljes dolgozat (UBC cIRcle OA)',
+      url: 'https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0355143',
+      kind: 'archive',
+    },
+  ],
+  'chung-1988': [
+    {
+      label: 'Teljes disszertáció (OhioLINK ETD OA)',
+      url: 'https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=osu1487591658173218',
+      kind: 'archive',
+    },
+  ],
+  'turner-2015': [
+    {
+      label: 'Teljes disszertáció (White Rose eTheses OA)',
+      url: 'https://etheses.whiterose.ac.uk/id/eprint/12685/',
+      kind: 'archive',
+    },
+  ],
+  'till-2010': [
+    {
+      label: 'Teljes cikk PDF (University of Huddersfield Repository OA)',
+      url: 'https://eprints.hud.ac.uk/id/eprint/13251/1/TillPrince_Iconography_RT.pdf',
+      kind: 'archive',
+    },
+  ],
+  'bristow-sep-enlightenment': [
+    {
+      label: 'Teljes szócikk (Stanford Encyclopedia of Philosophy OA)',
+      url: 'https://plato.stanford.edu/entries/enlightenment/',
+      kind: 'archive',
+    },
+  ],
+  'ginsborg-sep-kant-aesthetics': [
+    {
+      label: 'Teljes szócikk (Stanford Encyclopedia of Philosophy OA)',
+      url: 'https://plato.stanford.edu/entries/kant-aesthetics/',
+      kind: 'archive',
+    },
+  ],
+  'thornton-iep-freud': [
+    {
+      label: 'Teljes szócikk (Internet Encyclopedia of Philosophy OA)',
+      url: 'https://iep.utm.edu/freud/',
+      kind: 'archive',
+    },
+  ],
+  'bell-sep-communitarianism': [
+    {
+      label: 'Teljes szócikk (Stanford Encyclopedia of Philosophy OA)',
+      url: 'https://plato.stanford.edu/entries/communitarianism/',
+      kind: 'archive',
     },
   ],
 };
@@ -2692,7 +2791,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedPerformerId: 'altinoglu',
-    relatedWorkIds: ['mussorgsky-pictures'],
+    relatedWorkIds: ['mussorgsky-pictures', 'rachmaninoff-piano-concerto-2'],
     relatedConceptIds: ['node-orchestration-promenade-pictures'],
   },
   {
@@ -2771,6 +2870,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       'mozart-eine-kleine',
       'mozart-zauberflote-overture',
       'mozart-zauberflote-queen',
+      'mozart-piano-concerto-20',
     ],
     relatedConceptIds: [
       'node-classical-motet-sotto-voce',
@@ -2985,7 +3085,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedPerformerId: 'hilary-hahn',
-    relatedWorkIds: ['vaughan-williams-lark'],
+    relatedWorkIds: ['vaughan-williams-lark', 'paganini-caprice-24'],
     relatedConceptIds: ['node-english-pastoral-modality'],
   },
   {
@@ -4250,7 +4350,7 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       },
     ],
     relatedComposerId: 'rachmaninoff',
-    relatedWorkIds: ['rachmaninoff-op3-2'],
+    relatedWorkIds: ['rachmaninoff-op3-2', 'rachmaninoff-piano-concerto-2'],
     relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
   },
   {
@@ -6825,6 +6925,393 @@ export const WIKIPEDIA_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
       'node-axis-system-chromatic-diatonic',
     ],
   },
+  // Wave 42: 2 new composers + 4 new works + 11 new performers (Wikipedia EN/HU)
+  {
+    id: 'wiki-composer-paganini',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Niccolò Paganini (1782 - 1840)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1782 - 1840',
+    summary:
+      'A 19. századi hegedűvirtuozitás és a romantikus pódium-hős megteremtőjének életútja Genovától a 24 caprice-on át párizsi és európai diadalútjáig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Niccol%C3%B2_Paganini',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Niccol%C3%B2_Paganini',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'paganini',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'wiki-composer-dvorak',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zeneszerző',
+    title: 'Antonín Dvořák (1841 - 1904)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1841 - 1904',
+    summary:
+      'A cseh nemzeti romantika világhírű mesterének élete és életműve a Szláv táncoktól a New York-i évekig, „Az Újvilágból” szimfóniáig és a h-moll csellóversenyig.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'wiki-work-mozart-piano-concerto-20',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Wolfgang Amadeus Mozart: 20. (d-moll) zongoraverseny, K. 466 (1785)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1785',
+    summary:
+      'Az 1785-ös bécsi Mehlgrube-ősbemutató, a viharos d-moll dramaturgia, a három tétel szerkezete és Beethoven (WoO 58) kadenciáinak története.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/20._zongoraverseny_(Mozart)',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Piano_Concerto_No._20_(Mozart)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'wiki-work-paganini-caprice-24',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Niccolò Paganini: 24. (a-moll) caprice, op. 1 Nr. 24 (1820)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1820',
+    summary:
+      'A tizenhat ütemes a-moll téma, a tizenegy technikai variáció (oktávok, decimák, balkezes pizzicato) és Liszt, Brahms, valamint Rahmanyinov híres feldolgozásai.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Caprice_No._24_(Paganini)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'paganini',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-string-techniques',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'wiki-work-dvorak-cello-concerto',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Antonín Dvořák: h-moll csellóverseny, op. 104 (1895)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1895',
+    summary:
+      'Az 1894 - 1895-ös New York-i komponálás, a „Lasst mich allein” idézet Josefina Kaunitzová emlékére és az átdolgozott elégikus finálékóda története.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Cello_Concerto_(Dvo%C5%99%C3%A1k)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-thematic-transformation',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'wiki-work-rachmaninoff-piano-concerto-2',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zenemű',
+    title: 'Szergej Rahmanyinov: 2. (c-moll) zongoraverseny, op. 18 (1901)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1901',
+    summary:
+      'A hároméves alkotói válság utáni újjászületés dr. Nyikolaj Dahl hipnoterápiájával, a nyitó orosz harangakkordok, az E-dúr Adagio és a diadalmas C-dúr finálé.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Piano_Concerto_No._2_(Rachmaninoff)',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: [
+      'node-russian-bell-prelude-rachmaninoff',
+      'node-concerto-double-exposition-cadenza',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'wiki-performer-emanuel-ax',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Emanuel Ax (szül. 1949)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1949',
+    summary:
+      'Hét Grammy-díjas amerikai zongoraművész és a Juilliard School professzora, Mozart, Beethoven, Brahms és Chopin műveinek elismert tolmácsolója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Emanuel_Ax',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'emanuel-ax',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: ['node-concerto-double-exposition-cadenza'],
+  },
+  {
+    id: 'wiki-performer-stefan-vladar',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Stefan Vladar (szül. 1965)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1965',
+    summary:
+      'Bécsi zongoraművész és karmester, a bécsi Beethoven-verseny győztese és a Bécsi Kamarazenekar egykori vezető dirigense.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Stefan_Vladar',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'stefan-vladar',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: ['node-concerto-double-exposition-cadenza'],
+  },
+  {
+    id: 'wiki-performer-hartmut-haenchen',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Hartmut Haenchen (szül. 1943)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1943',
+    summary:
+      'Német karmester, a berlini Kammerorchester C. P. E. Bach sokéves művészeti vezetője és a 18. századi forráskritika elismert szakértője.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hartmut_Haenchen',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'hartmut-haenchen',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: ['node-concerto-double-exposition-cadenza'],
+  },
+  {
+    id: 'wiki-performer-david-garrett',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Hegedűművész',
+    title: 'David Garrett (szül. 1980)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1980',
+    summary:
+      'Német-amerikai hegedűművész, Itzhak Perlman Juilliard-növendéke és a 2013-as Paganini-film főszereplője.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/David_Garrett',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/David_Garrett',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'david-garrett',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
+  {
+    id: 'wiki-performer-anastasia-kobekina',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Csellóművész',
+    title: 'Anastasia Kobekina (szül. 1994)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1994',
+    summary:
+      'A Kronberg Academy növendéke, a Csajkovszkij Verseny bronzérmese és a 2024-es Leonard Bernstein-díj kitüntetett csellóművésze.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Anastasia_Kobekina',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'anastasia-kobekina',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: ['node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-performer-paavo-jarvi',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Paavo Järvi (szül. 1962)',
+    subtitle: 'Magyar és angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1962',
+    summary:
+      'Észt-amerikai karmester, a Tonhalle-Orchester Zürich főzeneigazgatója és a Deutsche Kammerphilharmonie Bremen művészeti vezetője.',
+    externalLinks: [
+      {
+        label: 'Magyar Wikipédia',
+        url: 'https://hu.wikipedia.org/wiki/Paavo_J%C3%A4rvi',
+        kind: 'wikipedia-hu',
+      },
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Paavo_J%C3%A4rvi',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'paavo-jarvi',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: ['node-sonata-form-architecture'],
+  },
+  {
+    id: 'wiki-performer-marie-elisabeth-hecker',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Csellóművész',
+    title: 'Marie-Elisabeth Hecker (szül. 1987)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1987',
+    summary:
+      'A 2005-ös párizsi Rostropovich Nemzetközi Csellóverseny győztese, Heinrich Schiff tanítványa és a drezdai Zeneművészeti Főiskola professzora.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Marie-Elisabeth_Hecker',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'marie-elisabeth-hecker',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: ['node-rubato-agogics'],
+  },
+  {
+    id: 'wiki-performer-yakov-kreizberg',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester',
+    title: 'Yakov Kreizberg (1959 - 2011)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: '1959 - 2011',
+    summary:
+      'Leningrádi születésű amerikai-orosz karmester, a berlini Komische Oper, a Nederlands Philharmonisch Orkest és az Orchestre Philharmonique de Monte-Carlo egykori főzeneigazgatója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Yakov_Kreizberg',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'yakov-kreizberg',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: ['node-sonata-form-architecture'],
+  },
+  {
+    id: 'wiki-performer-anna-fedorova',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Anna Fedorova (szül. 1990)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1990',
+    summary:
+      'Kijevi születésű ukrán zongoraművész, akinek 2013-as amszterdami Concertgebouw-beli Rahmanyinov 2. zongoraverseny-előadása világszerte közönségkedvenccé vált.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Anna_Fedorova',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'anna-fedorova',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
+  {
+    id: 'wiki-performer-martin-panteleev',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Karmester és zenekar',
+    title: 'Martin Panteleev · Nordwestdeutsche Philharmonie',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1976',
+    summary:
+      'A német Nordwestdeutsche Philharmonie és bolgár vendégkarmestere, Martin Panteleev közös amszterdami Rahmanyinov-koncertjének intézményi háttere.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia · Nordwestdeutsche Philharmonie',
+        url: 'https://en.wikipedia.org/wiki/Nordwestdeutsche_Philharmonie',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'martin-panteleev',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: ['node-concerto-double-exposition-cadenza'],
+  },
+  {
+    id: 'wiki-performer-hayato-sumino',
+    shelf: 'wikipedia',
+    categoryBadge: 'Wikipédia · Zongoraművész',
+    title: 'Hayato Sumino / Cateen (szül. 1995)',
+    subtitle: 'Angol enciklopédia-szócikk (CC BY-SA 4.0)',
+    yearLabel: 'szül. 1995',
+    summary:
+      'Japán zongoraművész, a Tokiói Egyetem végzett hangmérnök-kutatója és a 2021-es Chopin-verseny középdöntőse, Rahmanyinov op. 18 kortárs tolmácsolója.',
+    externalLinks: [
+      {
+        label: 'Angol Wikipédia',
+        url: 'https://en.wikipedia.org/wiki/Hayato_Sumino',
+        kind: 'wikipedia-en',
+      },
+    ],
+    relatedPerformerId: 'hayato-sumino',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
 ];
 
 export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
@@ -8020,6 +8507,99 @@ export const IMSLP_SCORE_ITEMS: readonly LibrarySourceItem[] = [
     relatedConceptIds: [
       'node-verismo-aria-dramaturgy',
       'node-baroque-oratorio-chorus-handel',
+    ],
+  },
+  // Wave 42: 4 verified EU public-domain IMSLP scores (Mozart d.1791, Paganini d.1840, Dvorak d.1904, Rachmaninoff d.1943)
+  {
+    id: 'imslp-mozart-piano-concerto-20',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Wolfgang Amadeus Mozart: 20. (d-moll) zongoraverseny, K. 466 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / AMA összkiadás és Beethoven WoO 58 kadenciák)',
+    yearLabel: '1785',
+    summary:
+      'Teljes zenekari és zongorapartitúra, szólamok és Beethoven híres WoO 58 kadenciái Mozart d-moll zongoraversenyének kottából történő követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Piano_Concerto_No.20_in_D_minor,_K.466_(Mozart,_Wolfgang_Amadeus)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'imslp-paganini-caprice-24',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs kotta',
+    title: 'Niccolò Paganini: 24 caprice szólóhegedűre, op. 1 (Nr. 24 a-moll kotta)',
+    subtitle: 'Petrucci Music Library (IMSLP / Ricordi első kiadás és urtext kották)',
+    yearLabel: '1820',
+    summary:
+      'A 24 caprice teljes szólóhegedű-kottája, benne a 24. (a-moll) caprice témájával, mind a tizenegy technikai variációval (oktávok, balkezes pizzicato) és a Fináléval.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/24_Caprices_for_Solo_Violin,_Op.1_(Paganini,_Niccol%C3%B2)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'paganini',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'imslp-dvorak-cello-concerto',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Antonín Dvořák: h-moll csellóverseny, op. 104 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Simrock 1896 és teljes partitúra)',
+    yearLabel: '1895',
+    summary:
+      'Teljes zenekari partitúra és szólócselló-szólam az I. tétel kürtszólójának, a II. tétel „Lasst mich allein” idézetének és az 1895 nyarán átdolgozott finálékódának követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Cello_Concerto,_Op.104_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'imslp-rachmaninoff-piano-concerto-2',
+    shelf: 'scores',
+    categoryBadge: 'IMSLP · Közkincs partitúra',
+    title: 'Szergej Rahmanyinov: 2. (c-moll) zongoraverseny, op. 18 (partitúra)',
+    subtitle: 'Petrucci Music Library (IMSLP / Gutheil 1901 első kiadás, EU közkincs)',
+    yearLabel: '1901',
+    summary:
+      'Teljes zenekari partitúra és kétzongorás kivonat (Rahmanyinov halála: 1943, EU-ban közkincs) a nyitó harangakkordok, az E-dúr Adagio és a C-dúr finálé követéséhez.',
+    externalLinks: [
+      {
+        label: 'Partitúra megnyitása (IMSLP)',
+        url: 'https://imslp.org/wiki/Piano_Concerto_No.2,_Op.18_(Rachmaninoff,_Sergei)',
+        kind: 'imslp',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: [
+      'node-russian-bell-prelude-rachmaninoff',
+      'node-concerto-double-exposition-cadenza',
     ],
   },
 ];
@@ -10007,6 +10587,115 @@ export const MEK_LIBRARY_ITEMS: readonly LibrarySourceItem[] = [
     relatedWorkIds: ['shostakovich-sym5'],
     relatedConceptIds: ['node-symphonic-tempo-dramaturgy'],
   },
+  {
+    id: 'mek-mozart-piano-concerto-20',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Mozart d-moll zongoraversenye (K. 466) a magyar zongoraiskolában: Dohnányi Ernő és Szabolcsi Bence',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti források Dohnányi Ernő Mozart-hagyományáról és Szabolcsi Bence felvilágosodás-kori bécsi klasszika értelmezéséről.',
+    laymanSummary:
+      'Tudd meg, miért vált Mozart viharos d-moll zongoraversenye a budapesti Zeneakadémia zongoristáinak egyik legfontosabb próbakövévé.',
+    externalLinks: [
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Szabolcsi Bence (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'mozart',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: ['node-concerto-double-exposition-cadenza'],
+  },
+  {
+    id: 'mek-paganini-caprice-24',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Paganini 24. caprice-ának magyar visszhangja: Liszt Ferenc, Joachim József és Reményi Ede',
+    subtitle: 'Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar lexikonforrások Liszt Ferenc 1832-es párizsi Paganini-élményéről és a 19. századi magyar hegedűvirtuóz-iskola (Joachim, Reményi) örökségéről.',
+    laymanSummary:
+      'Olvass utána, hogyan változtatta meg Paganini hegedűjátéka Liszt Ferenc életét és a 19. századi magyar hegedűművészetet.',
+    externalLinks: [
+      {
+        label: 'Liszt Ferenc (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Joachim József (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Reményi Ede (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12878.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'paganini',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
+  {
+    id: 'mek-dvorak-cello-concerto',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Dvořák és a századforduló magyar hangversenyélete (közép-európai párhuzamok)',
+    subtitle: 'Magyarország a XX. században és Magyar Életrajzi Lexikon · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti háttér a századforduló budapesti koncertéletéről, Dvořák magyarországi fogadtatásáról és Dohnányi kortársi közegéről.',
+    laymanSummary:
+      'Ismerd meg azt a századfordulós budapesti zenei világot, ahol Dvořák h-moll csellóversenye azonnal a hazai csellóiskola kedvence lett.',
+    externalLinks: [
+      {
+        label: 'A századforduló zenéje (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Dohnányi Ernő (MEL, MEK OSZK)',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'dvorak',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: ['node-concerto-double-exposition-cadenza'],
+  },
+  {
+    id: 'mek-rachmaninoff-piano-concerto-2',
+    shelf: 'mek',
+    categoryBadge: 'MEK OSZK · Magyar forrás',
+    title: 'Rahmanyinov 2. zongoraversenye a 20. századi magyar koncertéletben',
+    subtitle: 'Magyarország a XX. században · MEK OSZK',
+    summary:
+      'Magyar zenetörténeti áttekintés a 20. századi budapesti hangversenyéletről és a Liszt-hagyományból kinövő magyar zongoraiskola Rahmanyinov-befogadásáról.',
+    laymanSummary:
+      'Tudd meg, hogyan lett Rahmanyinov c-moll 2. zongoraversenye a 20. századi budapesti zongoraestek egyik legünnepeltebb darabja.',
+    externalLinks: [
+      {
+        label: 'Bartók és Kodály pályája csúcsán (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        kind: 'mek-oszk',
+      },
+      {
+        label: 'Magyar zene a II. világháború után (MEK OSZK)',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        kind: 'mek-oszk',
+      },
+    ],
+    relatedComposerId: 'rachmaninoff',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: ['node-russian-bell-prelude-rachmaninoff'],
+  },
 ];
 
 export const VIDEO_LIBRARY_ITEMS: readonly LibrarySourceItem[] =
@@ -11222,6 +11911,25 @@ export const CONCEPT_WIKIPEDIA_LINKS: Readonly<
     {
       label: 'Angol Wikipédia · Totentanz (Liszt)',
       url: 'https://en.wikipedia.org/wiki/Totentanz_(Liszt)',
+      kind: 'wikipedia-en',
+    },
+  ],
+  'node-concerto-double-exposition-cadenza': [
+    {
+      label: 'Angol Wikipédia · Cadenza',
+      url: 'https://en.wikipedia.org/wiki/Cadenza',
+      kind: 'wikipedia-en',
+    },
+    {
+      label: 'Magyar Wikipédia · Szonátaforma',
+      url: 'https://hu.wikipedia.org/wiki/Szon%C3%A1taforma',
+      kind: 'wikipedia-hu',
+    },
+  ],
+  'node-virtuosity-soloist-individualism': [
+    {
+      label: 'Angol Wikipédia · Virtuoso',
+      url: 'https://en.wikipedia.org/wiki/Virtuoso',
       kind: 'wikipedia-en',
     },
   ],

@@ -88,6 +88,11 @@ const PERFORMER_ROLE_FILTERS: readonly RoleFilterOption[] = [
     label: 'Hegedűművész',
   },
   {
+    id: 'csellóművész',
+    testId: 'performer-role-filter-csellomuvesz',
+    label: 'Csellóművész',
+  },
+  {
     id: 'együttes',
     testId: 'performer-role-filter-egyuttes',
     label: 'Együttes',

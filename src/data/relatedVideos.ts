@@ -260,6 +260,96 @@ export const RELATED_VIDEOS: readonly RelatedVideoItem[] = [
       'node-hemiola-polyrhythm',
     ],
   },
+  {
+    id: 'vid-hendrix-woodstock-anthem',
+    youtubeVideoId: '_319kQ_GKgc',
+    title: 'Jimi Hendrix: The Star-Spangled Banner (Woodstock, 1969)',
+    channel: 'Jimi Hendrix',
+    durationLabel: '04:26',
+    categoryBadge: 'Élő koncert (1969)',
+    description:
+      'Az 1969-es woodstocki fesztivál világtörténelmi szólója: Jimi Hendrix egyetlen elektromos gitárral, visszacsatolással (feedback), tremolókarral és torzítással a 19. századi Paganini-féle szólóhegedű-hős (George Edgar Turner, 2015) 20. századi, háborúellenes politikai kiáltványává emeli a hangszeres kadenciát.',
+    laymanHint:
+      'Nézd meg ezt a négy és fél perces 1969-es felvételt Paganini 24. caprice-a után: egyetlen ember áll a színpadon a hangszerével, és visszhanggal, sikító gitárhangokkal egész történelmi drámát fest eléd!',
+    relatedComposerIds: ['paganini'],
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-concerto-double-exposition-cadenza',
+    ],
+  },
+  {
+    id: 'vid-santana-live-black-magic',
+    youtubeVideoId: 'vDZ_tej4eJ0',
+    title: 'Carlos Santana: Black Magic Woman és korai 1970-es élő koncertválogatás',
+    channel: 'Carlos Santana',
+    durationLabel: '23:25',
+    categoryBadge: 'Élő koncert (1970)',
+    description:
+      'Korai 1970-es évekbeli élő koncertfelvétel a Black Magic Woman éneklő, hosszú kitartású (sustain) elektromos gitárdallamaival és latin ütőhangszeres párbeszédeivel: a romantikus versenymű (Dvořák, Rahmanyinov) lírai éneklése és a jazz-rock improvizatív szabadsága találkozik benne.',
+    laymanHint:
+      'Hallgasd, ahogy Carlos Santana gitárja úgy énekel, hajlít és lélegzik a dobok fölött, akár egy romantikus cselló- vagy hegedűszóló egy élő versenyműben!',
+    relatedComposerIds: ['dvorak', 'paganini'],
+    relatedWorkIds: ['dvorak-cello-concerto', 'paganini-caprice-24'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-rubato-agogics',
+    ],
+  },
+  {
+    id: 'vid-prince-purple-rain-london',
+    youtubeVideoId: 'VgGaAX3m438',
+    title: 'Prince: Purple Rain (élő koncert, London, Earls Court, 1992. június 24.)',
+    channel: 'Prince',
+    durationLabel: '08:02',
+    categoryBadge: 'Élő koncert (1992)',
+    description:
+      'Prince 1992. június 24-i londoni (Earls Court) élő előadása a Purple Rainből: a romantikus pódium-sztárkultusz (Rupert Till, 2010), a végtelen feszültségű szólógitár-kadencia és a tömeget magával ragadó közösségi katarzis tökéletes 20. század végi szintézise.',
+    laymanHint:
+      'Figyeld a nyolcperces előadás második felében Prince gitárszólóját: pontosan ugyanazt a lélegzetvisszafojtott, magányos kadencia-drámát és felszabadító katarzist éled át, mint Liszt vagy Rahmanyinov koncerttermeiben!',
+    relatedComposerIds: ['paganini', 'rachmaninoff'],
+    relatedWorkIds: ['paganini-caprice-24', 'rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-concerto-double-exposition-cadenza',
+    ],
+  },
+  {
+    id: 'vid-manuel-gardner-fernandes-age',
+    youtubeVideoId: 'IOT7n-vnvyY',
+    title: 'Manuel Gardner Fernandes: Age (Volume II, 2022)',
+    channel: 'Manuel Gardner Fernandes',
+    durationLabel: '02:07',
+    categoryBadge: '21. századi gitárvirtuozitás',
+    description:
+      'A német kortárs gitárvirtuóz (Unprocessed) 2022-es Volume II szólódarabja, amelynek nyitó motívumvilága és karakteres kontrasztjai Modeszt Muszorgszkij Egy kiállítás képei örökségét idézik meg, a klasszikus motívumépítést a 21. századi kétkezes tapping, thumping és perkusszív elektromos gitártechnikával ötvözve.',
+    laymanHint:
+      'Két perc tiszta 21. századi varázslat! Manuel Gardner Fernandes Muszorgszkij Egy kiállítás képei hangulatából indul ki, de Paganini 24. caprice-ának mai leszármazottjaként ütve, pengetve és két kézzel egyszerre szólaltat meg egész dallam- és ritmusvilágot egyetlen gitáron!',
+    relatedComposerIds: ['mussorgsky', 'paganini'],
+    relatedWorkIds: ['mussorgsky-pictures', 'paganini-caprice-24'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-string-techniques',
+    ],
+  },
+  {
+    id: 'vid-mezerg-welcome-theremin',
+    youtubeVideoId: 'l-rlFaSBLg8',
+    title: 'MEZERG: WELCOME THEREMIN (zongora, theremin, lábdob, élő loopolás)',
+    channel: 'MEZERG',
+    durationLabel: '01:58',
+    categoryBadge: 'Egyszemélyes elektronikus szett',
+    description:
+      'A francia MEZERG hivatalos élő videója: zongorán, érintés nélkül megszólaltatott thereminen és lábdobokon, valós idejű loopolással épít fel egyedül teljes táncklub-hangzást, megmutatva, hogyan tér vissza a magányos zongoravirtuóz (Liszt, Rahmanyinov) a 21. században a közösségi táncélményhez.',
+    laymanHint:
+      'Nézd, hogyan zárul be a 300 éves kör! Egyetlen zenész egyidejűleg zongorázik, a levegőben intve thereminen játszik és lábbal dobol, mégis nem elszigetelt szoborként, hanem az egész közönséget megtáncoltató közösségi energiával!',
+    relatedComposerIds: ['liszt', 'rachmaninoff'],
+    relatedWorkIds: ['liszt-sonata-bminor', 'rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-concerto-double-exposition-cadenza',
+    ],
+  },
 ];
 
 export function getRelatedVideosForWork(

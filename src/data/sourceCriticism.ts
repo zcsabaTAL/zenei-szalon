@@ -2218,6 +2218,138 @@ export const WORK_SOURCE_CRITICISM: Readonly<
       'Elképesztő kottatörténeti rejtély áll az V. szimfónia híres befejezése mögött! Egyetlen kottabeli tempójelzés-eltérés miatt egyes karmesterek kétszer gyorsabban, mámoros diadalként, mások pedig fojtogatóan lassú, fogcsikorgató menetelésként vezénylik a záró D-dúr akkordokat. Hallgasd össze David Afkham és Semyon Bychkov felvételét a Szalonban!',
     citationIds: ['hussey-2003', 'brown-2009', 'fairclough-2018'],
   },
+
+  'mozart-piano-concerto-20': {
+    workId: 'mozart-piano-concerto-20',
+    headline:
+      'Az 1785-ös bécsi autográf, az eltűnt Mozart-kadenciák és Beethoven (WoO 58) / Clara Schumann szerzői párbeszéde',
+    autographAndPrimarySource:
+      'Mozart 1785. február 10-én datált K. 466-os autográf partitúrája a bécsi Gesellschaft der Musikfreunde gyűjteményében maradt fenn. A kézirat érdekessége, hogy a szólózongora szólamában számos díszítés és a két nagy kadencia helye üresen maradt (csupán fermáták jelzik), mert Mozart az 1785. február 11-i bemutatón maga rögtönözte őket.',
+    editionMilestones: [
+      {
+        yearOrEra: '1785. febr. 11.',
+        label: 'Bécsi ősbemutató (Mehlgrube) és Leopold Mozart beszámolója',
+        detail:
+          'Leopold Mozart leveléből tudjuk, hogy a másoló még a bemutató napján fejezte be a finálé szólamait, így Wolfgang a próbán már nem is tudta eljátszani a rondót, mégis elsöprő sikert aratott.',
+      },
+      {
+        yearOrEra: '1796 / 1809',
+        label: 'André első nyomtatott kiadása és Beethoven kadenciái (WoO 58)',
+        detail:
+          'Johann Anton André 1796-ban adta ki az első nyomtatott szólamokat, majd 1809 körül Ludwig van Beethoven két legendás, drámai kadenciát (WoO 58) írt az I. és III. tételhez saját tanítványa, Ferdinand Ries számára.',
+      },
+      {
+        yearOrEra: '1861 / 1961',
+        label: 'Clara Schumann, Johannes Brahms kadenciái és a Neue Mozart-Ausgabe (NMA)',
+        detail:
+          'A 19. században Clara Schumann és Johannes Brahms is saját kadenciákkal gazdagította a mű előadástörténetét (Christian Thomas Leitmeir, 2023), a Bärenreiter Neue Mozart-Ausgabe (NMA V/15/6) pedig 1961-ben adta közre a kritikai urtext szöveget.',
+      },
+    ],
+    interpretiveCrux:
+      'A K. 466 központi forráskritikai kérdése a kadencia szerzősége és stílusa (Omer Maliniak, 2025; Christian Thomas Leitmeir, 2023): mivel Mozart saját d-moll kadenciái nem maradtak fenn, minden előadónak választania kell a romantikus hősiesség felé nyitó Beethoven-kadencia (WoO 58), Clara Schumann vagy Brahms 19. századi válasza, illetve saját klasszikus rögtönzés között.',
+    laymanTakeaway:
+      'Tudtad, hogy Mozart annyira sietett az 1785-ös bemutatóra, hogy a két nagy zongoraszólót (kadenciát) nem is írta le a kottába, hanem élőben rögtönözte? Évtizedekkel később maga Beethoven írt hozzájuk zseniális kadenciákat, és a koncerteken ma legtöbbször ezt a két géniusz közötti időutazó párbeszédet hallod!',
+    citationIds: ['maliniak-2025', 'leitmeir-2023', 'bristow-sep-enlightenment'],
+  },
+
+  'paganini-caprice-24': {
+    workId: 'paganini-caprice-24',
+    headline:
+      'Az 1820-as milánói Ricordi első kiadás, az autográf kézirat és a variációs utóélet forráskritikája',
+    autographAndPrimarySource:
+      'Niccolò Paganini 24 caprice-ának (op. 1) teljes autográf kézirata a milánói Archivio Storico Ricordi gyűjteményében őrződik. A darabokat Paganini több mint egy évtizeden át (1802 - 1817 körül) formálta és csiszolta itáliai utazásai során, mielőtt 1820-ban „Dedicati agli artisti” ajánlással kiadta őket.',
+    editionMilestones: [
+      {
+        yearOrEra: '1820',
+        label: 'Giovanni Ricordi első nyomtatott kiadása (Milánó)',
+        detail:
+          'A milánói első kiadás rögzítette a 24 caprice végleges sorrendjét és technikai jelöléseit (köztük a 24. caprice 9. variációjának balkezes pizzicato „+” jeleit és a 11 variáció + Finale szerkezetet).',
+      },
+      {
+        yearOrEra: '1838 - 1934',
+        label: 'Liszt, Brahms és Rahmanyinov híres variációs válaszai',
+        detail:
+          'Liszt (1838/1851), Brahms (op. 35, 1863) és Rahmanyinov (op. 43, 1934) mind az 1820-as Ricordi-kiadás 16 ütemes a-moll témájából indultak ki (Wenli Zhou, 2012).',
+      },
+      {
+        yearOrEra: '1974 / 1990',
+        label: 'G. Henle és kritikai Edizione Nazionale urtext kiadások',
+        detail:
+          'A modern urtext kiadások eltávolították a 19. századi (pl. Ferdinand David és Carl Flesch-féle) önkényes vonás- és ujjrendi átírásokat, visszaállítva Paganini eredeti 1820-as artikulációját.',
+      },
+    ],
+    interpretiveCrux:
+      'A 24. caprice forráskritikai érdekessége az eredeti Ricordi-kiadás puritán, szinte szikár kottaképe és a 19 - 20. századi előadói hagyomány közötti feszültség: Paganini szándékosan kevés dinamikai és ujjrendi utasítást rögzített, nagy szabadságot hagyva a szólista egyéni virtuóz megoldásainak, miközben a későbbi romantikus kiadások túlzsúfolták a szöveget.',
+    laymanTakeaway:
+      'Paganini közel tizenöt évig csiszolgatta titokban a 24 caprice-t, mielőtt 1820-ban Milánóban kinyomtatta őket „A művészeknek” ajánlva! A kézirata ma is megvan Milánóban, és olyan rövid, tömör jelölésekkel dolgozik, hogy minden hegedűművésznek saját bátorságával és stílusával kell életre keltenie.',
+    citationIds: ['zhou-2012', 'turner-2015', 'ginsborg-sep-kant-aesthetics'],
+  },
+
+  'dvorak-cello-concerto': {
+    workId: 'dvorak-cello-concerto',
+    headline:
+      'A New York-i autográf, Hanuš Wihan kadencia-vitája és az 1895 nyarán újraírt elégikus finálékóda',
+    autographAndPrimarySource:
+      'Antonín Dvořák h-moll csellóversenyének (op. 104) autográf partitúrája a prágai Cseh Zenei Múzeumban (Národní muzeum) maradt fenn. A kézirat pontosan dokumentálja a mű két történeti rétegét: a New Yorkban 1895. február 9-én befejezett első verziót és az 1895. június 11-én Csehországban (Vysokában), Josefina Kaunitzová halála után hozzáírt új, elégikus zárókódát.',
+    editionMilestones: [
+      {
+        yearOrEra: '1895. febr. / jún.',
+        label: 'New York-i befejezés, majd Josefina halála utáni új finálékóda',
+        detail:
+          'Dvořák eredetileg rövidebb, harsányabb befejezést tervezett, de 1895. májusi hazatérése és Josefina halála után hatvan ütemmel kibővítette a kódát a „Lasst mich allein” idézetével és a cselló-hegedű búcsúduettel (Zhuojun Bian, 2017).',
+      },
+      {
+        yearOrEra: '1895 - 1896',
+        label: 'A Hanuš Wihan-féle kadencia elutasítása és az 1896-os Simrock első kiadás',
+        detail:
+          'A mű ajánlottja, Hanuš Wihan csellóművész egy látványos, virtuóz szólókadenciát akart beszúrni a fináléba; Dvořák határozott levélben tiltotta meg ezt kiadójának, Fritz Simrocknak („Nem engedek meg semmilyen változtatást, különösen a fináléban nem!”).',
+      },
+      {
+        yearOrEra: '1955 / 2011',
+        label: 'Otakar Šourek (Supraphon) és Jonathan Del Mar (Bärenreiter) kritikai urtext kiadásai',
+        detail:
+          'A modern Bärenreiter urtext kiadás tiszta határt húzott Dvořák saját kéziratos jelölései és Wihan korai előadói kiegészítései (ujjrendek, vonásnemek) között.',
+      },
+    ],
+    interpretiveCrux:
+      'A h-moll csellóverseny forráskritikája egyben esztétikai hitvallás is: Dvořák kiadója felé intézett határozott tilalma Hanuš Wihan finálé-kadenciája ellen bizonyítja, hogy 1895-re a zeneszerző számára a személyes gyász és a csendes búcsú fontosabbá vált a külsőséges szólista-tűzijátéknál (Zhuojun Bian, 2017).',
+    laymanTakeaway:
+      'Dvořák eredetileg barátjának, Hanuš Wihan csellóművésznek ajánlotta a művet, aki egy hangos, látványos szólókadenciát akart a finálé végére tenni. Dvořák azonban szigorú levélben megtiltotta ezt: „A művet úgy kell játszani, ahogy megírtam!” Így maradt meg a világ legszebb, csendesen búcsúzó cselló-hegedű fináléja!',
+    citationIds: ['bian-2017', 'ginsborg-sep-kant-aesthetics'],
+  },
+
+  'rachmaninoff-piano-concerto-2': {
+    workId: 'rachmaninoff-piano-concerto-2',
+    headline:
+      'Az 1900 - 1901-es moszkvai autográf, az 1901-es Gutheil kiadás és Rahmanyinov 1929-es saját lemezének tempóhagyománya',
+    autographAndPrimarySource:
+      'Szergej Rahmanyinov 2. (c-moll) zongoraversenyének (op. 18) autográf kézirata a moszkvai Orosz Nemzeti Zenei Múzeumban (Glinka Múzeum) őrződik. A címlapon olvasható a híres francia ajánlás: „À Monsieur N. Dahl”, hálából dr. Nyikolaj Dahl 1900 tavaszi hipnoterápiás kezeléséért.',
+    editionMilestones: [
+      {
+        yearOrEra: '1900. dec. 2. / 1901. nov. 9.',
+        label: 'A II - III. tétel előbemutatója és a teljes mű moszkvai ősbemutatója',
+        detail:
+          'Rahmanyinov először a II. és III. tételt fejezte be és mutatta be Moszkvában 1900 decemberében, majd 1901 áprilisára komponálta meg a híres harangütéses I. tételt, és november 9-én Alekszandr Sziloti vezényletével aratott elsöprő diadalt.',
+      },
+      {
+        yearOrEra: '1901',
+        label: 'A. Gutheil első nyomtatott partitúrája és kétzongorás kivonata (Moszkva)',
+        detail:
+          'A Gutheil kiadó 1901-es első kiadása (később Boosey & Hawkes gondozásában) rögzítette a ma is világszerte használt partitúraszöveget (So-Ham Kim Chung, 1988).',
+      },
+      {
+        yearOrEra: '1929',
+        label: 'Rahmanyinov saját stúdiófelvétele Leopold Stokowskival (Philadelphia Orchestra)',
+        detail:
+          'A zeneszerző 1929-es philadelphiai gramofonfelvétele felbecsülhetetlen előadástörténeti forrás: megmutatja, hogy maga Rahmanyinov feszesebb, kevésbé szentimentális, rendkívül tiszta szerkezetű tempókban játszotta a művet, mint a későbbi túlromantizált hagyomány.',
+      },
+    ],
+    interpretiveCrux:
+      'Az op. 18 központi előadástörténeti kérdése a tempó és a rubato aránya (So-Ham Kim Chung, 1988): míg a késő 20. századi koncertgyakorlat hajlamos elnyújtani a II. tételt és a III. tétel lírai melléktémáját, Rahmanyinov saját 1929-es felvétele és a partitúra pontos metronómjelzései szikárabb, lendületesebb, nagyívű formai egységet támogatnak. Ezt a különbséget ragyogóan hallhatod Anna Fedorova tágasabb és Hayato Sumino feszesebb előadása között.',
+    laymanTakeaway:
+      'Érdekesség, hogy Rahmanyinov először a második és a harmadik tételt írta meg, és csak hónapokkal később találta ki a híres, nyolc harangütéssel induló első tételt! Ráadásul 1929-ben ő maga is lemezre játszotta a művet, megmutatva, hogy a valódi érzelmességhez nincs szükség túlzott lassításra.',
+    citationIds: ['chung-1988', 'thornton-iep-freud'],
+  },
 };
 
 export function getSourceCriticismForWork(

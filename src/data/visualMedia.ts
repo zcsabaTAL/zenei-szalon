@@ -1450,6 +1450,94 @@ export const WORK_VISUAL_MEDIA: Readonly<Record<string, WorkVisualMedia>> = {
       objectPosition: 'center 42%',
     },
   },
+  'mozart-piano-concerto-20': {
+    coverPath: './covers/mozart-piano-concerto-20.jpg',
+    coverAlt:
+      'A bécsi Mozarthaus (Domgasse 5) történelmi homlokzata, ahol Mozart 1785 februárjában a 20. (d-moll) zongoraversenyt befejezte',
+    coverCaption:
+      'Mozarthaus Bécs (Domgasse 5), ahol Mozart 1785-ben a d-moll zongoraversenyt komponálta',
+    coverCredit: 'CC BY-SA · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Wien.Mozarthouse02.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/mozart-k466-autograph.jpg',
+      alt: 'Wolfgang Amadeus Mozart 20. (d-moll) zongoraversenyének (K. 466) 1785-ös autográf kéziratának első oldala',
+      title: 'Mozart: d-moll zongoraverseny (K. 466) autográf kézirata (1785)',
+      caption:
+        'Mozart d-moll zongoraversenyének (K. 466) 1785-ös autográf kéziratának első oldala a nyitó szinkópás vonóslüktetéssel',
+      credit: 'Közkincs (Public Domain) · W. A. Mozart · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:PC_20_autograph.jpg',
+      objectPosition: 'center 35%',
+    },
+  },
+  'paganini-caprice-24': {
+    coverPath: './covers/paganini-caprice-24.jpg',
+    coverAlt:
+      'Niccolò Paganini 1743-as Guarneri del Gesù „Il Cannone” hegedűje a genovai Palazzo Doria-Tursi múzeumban',
+    coverCaption:
+      'Paganini 1743-as Guarneri del Gesù „Il Cannone” hegedűje, Palazzo Doria-Tursi, Genova',
+    coverCredit: 'CC BY-SA · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Cannone_paganini_Palazzo_Doria-Tursi.jpg',
+    coverObjectPosition: 'center 40%',
+    galleryItem: {
+      path: './media/paganini-caprice-portrait.jpg',
+      alt: 'Jean-Auguste-Dominique Ingres 1819-es római ceruzarajza Niccolò Paganiniről (Louvre)',
+      title: 'J.-A.-D. Ingres: Niccolò Paganini portrérajza (Róma, 1819)',
+      caption:
+        'Jean-Auguste-Dominique Ingres 1819-es római ceruzarajza Paganiniről (Louvre), közvetlenül a 24 caprice 1820-as kiadása előtt',
+      credit: 'Közkincs (Public Domain) · J.-A.-D. Ingres · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:NiccoloPaganini.jpeg',
+      objectPosition: 'center 24%',
+    },
+  },
+  'dvorak-cello-concerto': {
+    coverPath: './covers/dvorak-cello-concerto.jpg',
+    coverAlt:
+      'A prágai Rudolfinum neoreneszánsz homlokzata Antonín Dvořák szobrával',
+    coverCaption:
+      'A prágai Rudolfinum homlokzata Dvořák szobrával, a cseh szimfonikus élet központja',
+    coverCredit: 'CC BY-SA · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Praha_Rudolfinum_front.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/dvorak-nyc-conservatory.jpg',
+      alt: 'A New York-i National Conservatory of Music of America korabeli fényképe, ahol Dvořák az op. 104 csellóversenyt komponálta',
+      title: 'National Conservatory of Music of America, New York',
+      caption:
+        'A New York-i National Conservatory of Music of America korabeli fotója, ahol Dvořák igazgatóként 1894 - 1895-ben az op. 104 csellóversenyt komponálta',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:The_National_Conservatory_of_Music_of_America_building.jpg',
+      objectPosition: 'center 36%',
+    },
+  },
+  'rachmaninoff-piano-concerto-2': {
+    coverPath: './covers/rachmaninoff-piano-concerto-2.jpg',
+    coverAlt:
+      'A Moszkvai Konzervatórium történelmi épülete, Rahmanyinov tanulmányainak és moszkvai sikereinek központja',
+    coverCaption:
+      'A Moszkvai Konzervatórium épülete, Rahmanyinov művészi otthona',
+    coverCredit: 'CC BY-SA · Wikimedia Commons',
+    coverSourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Moscow_05-2017_img41_Conservatory.jpg',
+    coverObjectPosition: 'center 38%',
+    galleryItem: {
+      path: './media/rachmaninoff-1900.jpg',
+      alt: 'Szergej Rahmanyinov zongoránál 1900-ban, a 2. (c-moll) zongoraverseny komponálásának évében',
+      title: 'Szergej Rahmanyinov zongoránál (1900)',
+      caption:
+        'Szergej Rahmanyinov zongoránál 1900-ban, pontosan az op. 18 komponálásának és dr. Nyikolaj Dahl terápiájának évében',
+      credit: 'Közkincs (Public Domain) · Wikimedia Commons',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Rachmaninoff_1900.jpg',
+      objectPosition: 'center 26%',
+    },
+  },
 };
 
 export function getWorkVisualMedia(workId: string): WorkVisualMedia | null {

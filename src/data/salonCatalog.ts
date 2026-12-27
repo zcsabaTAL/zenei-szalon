@@ -28,6 +28,7 @@ import { CORELLI_OP6_4 } from './works/corelli-op6-4';
 import { CORELLI_OP6_8 } from './works/corelli-op6-8';
 import { DANSE_MACABRE_MEDIEVAL } from './works/danse-macabre-medieval';
 import { DUBROVAY_FELLINI } from './works/dubrovay-fellini';
+import { DVORAK_CELLO_CONCERTO } from './works/dvorak-cello-concerto';
 import { GRECO_ROMAN_SEIKILOS_MESOMEDES } from './works/greco-roman-seikilos-mesomedes';
 import { GRUBER_SILENT_NIGHT } from './works/gruber-silent-night';
 import { HANDEL_MESSIAH } from './works/handel-messiah';
@@ -47,16 +48,19 @@ import { MAHLER_SYM5 } from './works/mahler-sym5';
 import { MONTEVERDI_ORFEO } from './works/monteverdi-orfeo';
 import { MOZART_AVE_VERUM } from './works/mozart-ave-verum';
 import { MOZART_EINE_KLEINE } from './works/mozart-eine-kleine';
+import { MOZART_PIANO_CONCERTO_20 } from './works/mozart-piano-concerto-20';
 import { MOZART_ZAUBERFLOTE_OVERTURE } from './works/mozart-zauberflote-overture';
 import { MOZART_ZAUBERFLOTE_QUEEN } from './works/mozart-zauberflote-queen';
 import { MUSSORGSKY_PICTURES } from './works/mussorgsky-pictures';
 import { ORFF_CARMINA_BURANA } from './works/orff-carmina-burana';
+import { PAGANINI_CAPRICE_24 } from './works/paganini-caprice-24';
 import { PALESTRINA_MISSA_PAPAE_MARCELLI } from './works/palestrina-missa-papae-marcelli';
 import { PEROTIN_VIDERUNT_OMNES } from './works/perotin-viderunt-omnes';
 import { PROKOFIEV_ROMEO_JULIET } from './works/prokofiev-romeo-juliet';
 import { PUCCINI_TOSCA } from './works/puccini-tosca';
 import { PURCELL_DIDO_LAMENT } from './works/purcell-dido-lament';
 import { RACHMANINOFF_OP3_2 } from './works/rachmaninoff-op3-2';
+import { RACHMANINOFF_PIANO_CONCERTO_2 } from './works/rachmaninoff-piano-concerto-2';
 import { RAVEL_BOLERO } from './works/ravel-bolero';
 import { RICHTER_RECOMPOSED } from './works/richter-recomposed';
 import { ROSSINI_BARBER_OVERTURE } from './works/rossini-barber-overture';
@@ -955,6 +959,42 @@ export const COMPOSERS: readonly ComposerProfile[] = [
       'Kétértelmű diadalkódák, néma gyász-Largók és ciklikus önidézetek',
     ],
     ...COMPOSER_BIOGRAPHIES.shostakovich!,
+  },
+  {
+    id: 'paganini',
+    fullName: 'Niccolò Paganini',
+    shortName: 'Paganini',
+    birthYear: 1782,
+    deathYear: 1840,
+    era: 'romantika',
+    portraitSummary:
+      'A romantikus hangszeres virtuozitás és a modern szólista-mítosz megteremtője, akinek 24 caprice-a (különösen a 24., a-moll variációsorozat) a hegedűtechnika határait kitágítva közvetlenül inspirálta Liszt, Brahms, Rahmanyinov és a 20 - 21. századi rockgitár-hősök világát (Wenli Zhou, 2012; George Edgar Turner, 2015).',
+    laymanSummary:
+      'Minden idők leghíresebb hegedűvirtuóza, akiről kortársai azt suttogták, hogy az ördöggel kötött alkut: egyetlen hegedűn olyan gyorsan, tüzesen és merészen játszott (balkezes pengetéssel és kettősfogásokkal), hogy ő lett a zenetörténet első igazi szupersztárja!',
+    stylisticHallmarks: [
+      'Határátlépő hegedűtechnika: balkezes pizzicato, kettősfogásos oktávok és decimák, extrém fekvések',
+      'Olasz operai bel canto dallamosság és drámai karaktervariációk',
+      'A romantikus pódium-hős és a modern szólista-kultusz megteremtése',
+    ],
+    ...COMPOSER_BIOGRAPHIES.paganini!,
+  },
+  {
+    id: 'dvorak',
+    fullName: 'Antonín Dvořák',
+    shortName: 'Dvořák',
+    birthYear: 1841,
+    deathYear: 1904,
+    era: 'romantika',
+    portraitSummary:
+      'A 19. századi szimfonikus romantika és a cseh nemzeti zenekultúra egyik legnagyobb dallam- és formamestere, aki Brahms klasszikus arányérzékét, a cseh-morva népzene ritmikai frissességét és az 1895-ös h-moll csellóverseny mély, befelé forduló személyes líráját egyesítette (Zhuojun Bian, 2017).',
+    laymanSummary:
+      'Közép-Európa egyik legmelegebb szívű romantikus zeneszerzője, aki Amerikában, mély honvággyal a szívében írta meg „Az Újvilágból” szimfóniát és a világ legkedveltebb, szívbemarkoló h-moll csellóversenyét.',
+    stylisticHallmarks: [
+      'Kimeríthetetlen, éneklő dallaminvenció és klasszikus-romantikus nagyforma',
+      'Cseh-morva népzenei táncritmusok és fafúvós-kürt hangszínköltészet',
+      'Ciklikus emlékezet és mélyen személyes, elégikus versenymű-dramaturgia',
+    ],
+    ...COMPOSER_BIOGRAPHIES.dvorak!,
   },
 ];
 
@@ -2466,6 +2506,127 @@ export const PERFORMERS: readonly PerformerProfile[] = [
       'Kiváló német sztárkarmester, aki a frankfurti zenekarral rendkívül mély, megrendítő csendekkel és félelmetesen súlyos záróindulóval bontja ki Sosztakovics V. szimfóniájának drámáját.',
     ...PERFORMER_BIOGRAPHIES['david-afkham']!,
   },
+  {
+    id: 'emanuel-ax',
+    name: 'Emanuel Ax',
+    role: 'zongoraművész',
+    activeTradition: 'Amerikai-közép-európai klasszikus és romantikus zongorahagyomány (Juilliard / New York)',
+    artisticProfile:
+      'Meleg, bársonyos hangszínéről és nemes arányérzékéről ismert amerikai zongoraművész, aki Mozart d-moll zongoraversenyében a drámai feszültséget áttetsző, éneklő klasszikus lírával egyensúlyozza ki.',
+    laymanProfile:
+      'Világhírű, hét Grammy-díjas amerikai zongoraművész: keze alatt Mozart sötét d-moll zongoraversenye egyszerre viharos, emberi és szívhez szólóan meleg.',
+    ...PERFORMER_BIOGRAPHIES['emanuel-ax']!,
+  },
+  {
+    id: 'stefan-vladar',
+    name: 'Stefan Vladar',
+    role: 'zongoraművész',
+    activeTradition: 'Bécsi klasszikus zongora- és kamarazenekari hagyomány',
+    artisticProfile:
+      'Bécsi zongoraművész és karmester, aki borotvaéles artikulációval, feszes ritmikával és viharos Sturm und Drang lendülettel szólaltatja meg Mozart d-moll zongoraversenyét Berlinben.',
+    laymanProfile:
+      'Lendületes bécsi zongoraművész, aki villámgyors, szikrázó energiával és tűpontos klasszikus stílusérzékkel kelti életre Mozart drámai zongoraversenyét.',
+    ...PERFORMER_BIOGRAPHIES['stefan-vladar']!,
+  },
+  {
+    id: 'hartmut-haenchen',
+    name: 'Hartmut Haenchen',
+    role: 'karmester',
+    activeTradition: 'Német forráskritikai és berlini kamarazenekari hagyomány (Kammerorchester C. P. E. Bach)',
+    artisticProfile:
+      'A berlini Kammerorchester C. P. E. Bach sokéves művészeti vezetője, aki a 18. századi forrásismeretet feszes, drámai zenekari párbeszéddel ötvözi Mozart versenyműveiben.',
+    laymanProfile:
+      'Nagy tudású német karmester, aki a berlini kamarazenekarral karcsú, ropogós és izgalmasan feszült klasszikus Mozart-hangzást varázsol a terembe.',
+    ...PERFORMER_BIOGRAPHIES['hartmut-haenchen']!,
+  },
+  {
+    id: 'david-garrett',
+    name: 'David Garrett',
+    role: 'hegedűművész',
+    activeTradition: 'Modern pódium-virtuóz és klasszikus hegedűiskola (Juilliard / Itzhak Perlman)',
+    artisticProfile:
+      'A Juilliard Schoolban képzett német-amerikai hegedűművész, aki Paganini színpadi showman-örökségét és technikai tűzijátékát nagyközönség előtti élő koncerteken is közvetlen karizmával kelti életre.',
+    laymanProfile:
+      'Karizmatikus világsztár hegedűművész, aki a mozivásznon is eljátszotta Paganinit, milánói élő koncertjén pedig igazi rocksztár-energiával mutatja be a 24. caprice varázstrükkjeit!',
+    ...PERFORMER_BIOGRAPHIES['david-garrett']!,
+  },
+  {
+    id: 'anastasia-kobekina',
+    name: 'Anastasia Kobekina',
+    role: 'csellóművész',
+    activeTradition: 'Kortárs európai szólista- és kamarazenei csellóiskola (Kronberg Academy)',
+    artisticProfile:
+      'Kivételes hangszíngazdagságú és érzékeny kamarazenei figyelmű fiatal csellóművész, aki a bonni Beethovenfesten áttetsző, izzó vallomássá formálja Dvořák h-moll csellóversenyét.',
+    laymanProfile:
+      'Fiatal csellócsillag, akinek hangszerén szinte emberi hangként énekel, sóhajt és búcsúzik Dvořák gyönyörű h-moll csellóversenye.',
+    ...PERFORMER_BIOGRAPHIES['anastasia-kobekina']!,
+  },
+  {
+    id: 'paavo-jarvi',
+    name: 'Paavo Järvi',
+    role: 'karmester',
+    activeTradition: 'Észt-európai szimfonikus és kamarazenekari hagyomány (Tonhalle-Orchester Zürich)',
+    artisticProfile:
+      'A Tonhalle-Orchester Zürich főzeneigazgatója, aki kristálytiszta belső szólamvezetéssel, finom fafúvós-színekkel és természetes zenei lélegzettel vezényli Dvořák csellóversenyét.',
+    laymanProfile:
+      'Világsztár észt karmester, aki a zürichi zenekarral olyan tisztán és érzékenyen kíséri a szólócsellót, hogy a halk fafúvóspárbeszédek minden apró rezdülését hallod.',
+    ...PERFORMER_BIOGRAPHIES['paavo-jarvi']!,
+  },
+  {
+    id: 'marie-elisabeth-hecker',
+    name: 'Marie-Elisabeth Hecker',
+    role: 'csellóművész',
+    activeTradition: 'Német-európai klasszikus és romantikus csellóhagyomány (Heinrich Schiff iskola)',
+    artisticProfile:
+      'A párizsi Rostropovich-verseny győztese, aki mély, sötéten zengő csellóhangjával és méltóságteljes, tágas íveivel bontja ki Dvořák op. 104-es versenyművének elégikus drámáját.',
+    laymanProfile:
+      'Kivételes német csellóművész: meleg, mélyen búgó hangszíne és nyugodt, szívből jövő játéka felejthetetlenné teszi Dvořák csellóversenyét a monacói éjszakában.',
+    ...PERFORMER_BIOGRAPHIES['marie-elisabeth-hecker']!,
+  },
+  {
+    id: 'yakov-kreizberg',
+    name: 'Yakov Kreizberg',
+    role: 'karmester',
+    activeTradition: 'Leningrádi és nemzetközi szimfonikus karmesteriskola (Ilja Muszin / Leonard Bernstein)',
+    artisticProfile:
+      'Kivételes arányérzékű, korán elhunyt orosz-amerikai karmester, aki az Orchestre Philharmonique de Monte-Carlo élén mély romantikus pátosszal és éneklő zenekari textúrával formálta Dvořák h-moll csellóversenyét.',
+    laymanProfile:
+      'Nagy tiszteletnek örvendő, korán elhunyt karmester, aki Monacóban tágas, meleg és nemes szimfonikus kísérettel emeli magasba Marie-Elisabeth Hecker csellóhangját.',
+    ...PERFORMER_BIOGRAPHIES['yakov-kreizberg']!,
+  },
+  {
+    id: 'anna-fedorova',
+    name: 'Anna Fedorova',
+    role: 'zongoraművész',
+    activeTradition: 'Kijevi és európai nagyromantikus zongoraiskola',
+    artisticProfile:
+      'Szenvedélyes, selymes billentésű ukrán zongoraművész, akinek 2013-as amszterdami Concertgebouw-beli Rahmanyinov 2. zongoraverseny-előadása világszerte milliókat hódított meg.',
+    laymanProfile:
+      'Világhírű ukrán zongoraművész, akinek amszterdami Rahmanyinov-koncertjét több tízmillióan hallgatták meg: bársonyos hangszínnel és elsöprő szívvel kelti életre a c-moll versenyművet!',
+    ...PERFORMER_BIOGRAPHIES['anna-fedorova']!,
+  },
+  {
+    id: 'martin-panteleev',
+    name: 'Martin Panteleev',
+    role: 'karmester',
+    activeTradition: 'Bolgár-német szimfonikus karmesteri hagyomány',
+    artisticProfile:
+      'Bolgár karmester, hegedűművész és zeneszerző, aki a Nordwestdeutsche Philharmonie élén tágas, éneklő zenekari lélegzettel támogatta Anna Fedorova legendás 2013-as Concertgebouw-koncertjét.',
+    laymanProfile:
+      'Érzékeny, nagyívű bolgár karmester, aki Amszterdamban telt, meleg romantikus zenekari hullámokkal kíséri Anna Fedorova Rahmanyinov-játékát.',
+    ...PERFORMER_BIOGRAPHIES['martin-panteleev']!,
+  },
+  {
+    id: 'hayato-sumino',
+    name: 'Hayato Sumino',
+    role: 'zongoraművész',
+    activeTradition: '21. századi japán-nemzetközi klasszikus és modern virtuóz zongoraiskola',
+    artisticProfile:
+      'Rendkívüli polifonikus tisztaságú és ritmikai precizitású japán zongoraművész (Cateen), aki a 2026-os Rheingau Fesztiválon friss, szikrázóan áttetsző belső szólamokkal ragyogtatja fel Rahmanyinov op. 18-át.',
+    laymanProfile:
+      'A 21. század egyik legizgalmasabb fiatal zongorafenoménja: mérnöki pontossággal és sziporkázó kreativitással játssza Rahmanyinov 2. zongoraversenyét a frankfurti zenekarral!',
+    ...PERFORMER_BIOGRAPHIES['hayato-sumino']!,
+  },
 ];
 
 export const SALON_WORKS: readonly MusicalWork[] = [
@@ -2535,6 +2696,10 @@ export const SALON_WORKS: readonly MusicalWork[] = [
   BEETHOVEN_SYM9,
   VERDI_NABUCCO_VA_PENSIERO,
   SHOSTAKOVICH_SYM5,
+  MOZART_PIANO_CONCERTO_20,
+  PAGANINI_CAPRICE_24,
+  DVORAK_CELLO_CONCERTO,
+  RACHMANINOFF_PIANO_CONCERTO_2,
 ];
 
 export function getWorkById(workId: string): MusicalWork | undefined {

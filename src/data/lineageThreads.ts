@@ -2209,31 +2209,322 @@ export const LINEAGE_THREADS: readonly LineageThread[] = [
       '3. Sosztakovics V. szimfóniája és a Testimony-vita: Pauline Fairclough (2018) hangsúlyozza, hogy Szolomon Volkov 1979-es emlékiratának (Testimony) hitelessége vitatott, a finálé tragikus kétértelműsége azonban vitatott utólagos idézetek nélkül is egyértelműen kiolvasható az 1937-es leningrádi valóságból és a partitúra belső szerkezetéből (William Hussey, 2003; Stephen C. Brown, 2009).',
     ],
   },
+  {
+    id: 'lineage-concerto-soloist',
+    kicker: '15. Szólista és individuum',
+    title: 'A versenymű, a szólista születése és az individuum útja',
+    eraSpan: '1690 - 2026',
+    thesis:
+      'Háromszázharminc év zenei, filozófiai és lélektani spirálja: hogyan lépett ki az egyéni hang a barokk kollektív rendből (Corelli, Vivaldi) a felvilágosodás autonómiájába (Kant 1784 és Mozart 1785-ös d-moll zongoraversenye), csapott át romantikus zsenikultuszba (Kant 1790, Paganini 24. caprice-a, Liszt 1840-es szólóestje és a Lisztománia), fordult befelé a századfordulós szubjektum-válságban és a mélylélektan születésekor (Dvořák 1895-ös csellóversenye, Freud 1895/1900, valamint dr. Nyikolaj Dahl 1900-as hipnoterápiája Rahmanyinov 2. zongoraversenyéhez), majd hogyan vitte tovább a 20. századi elektromos gitárhős (Hendrix, Santana, Prince) és a 21. századi hálószoba-virtuóz (Manuel Gardner Fernandes), végül pedig hogyan tér vissza a magányos virtuóz élő loopolással a közösségi ritmusba (Mezerg).',
+    laymanGuide:
+      'Képzelj el egy háromszáz éves időutazást, amelyben egyetlen ember kilép a zenekar soraiból, meghódítja a koncerttermeket és a stadionokat, megmutatja a legmélyebb belső sérülékenységét, majd a 21. században visszatér a közösségbe! Ebben a 10 állomásos hatásláncban Corellitől, Vivalditól, Mozarttól, Paganinitől, Liszttől, Dvořáktól és Rahmanyinovtól egészen Jimi Hendrixig, Santanáig, Prince-ig, Manuel Gardner Fernandesig és Mezerg élő loopolásáig követheted az individuum nagy zenei történetét.',
+    steps: [
+      {
+        id: 'cs-corelli-op6-4',
+        order: 1,
+        yearOrPeriod: '1690 - 1714',
+        title: 'Arcangelo Corelli: D-dúr concerto grosso, op. 6 Nr. 4 (Barokk kollektív rend)',
+        roleBadge: 'Concertino a ripieno közösségében',
+        scholarlyNote:
+          'A barokk zenei világkép középpontjában még nem a magányos hős, hanem az összehangolt, céhes rend áll. Corelli római concerto grossóiban a háromfős kamaraszólista-csoport (concertino: két hegedű és cselló) finoman kiemelkedik ugyan a nagy vonóskar (ripieno) hangzásából, de a két réteg egyetlen közös barokk harmóniai és társadalmi rendben lélegzik (Iryna Grebneva, 2018).',
+        laymanNote:
+          'Itt még nincs egyetlen színpadi szupersztár: a három vezető vonós (concertino) olyan természetesen beszélget a nagy zenekarral (ripieno), mint egy közös római ünnepségen, ahol mindenki a harmónia egészét szolgálja.',
+        composerId: 'corelli',
+        workId: 'corelli-op6-4',
+        conceptId: 'node-concerto-grosso-pastorale',
+        citationId: 'grebneva-2018',
+        connectionToNext: {
+          relationBadge: 'Csoportos concertino -> az első szólóhegedű kilépése',
+          bridgeFact:
+            'Két évtizeddel később Velencében Antonio Vivaldi (és Németországban Telemann a barokk clarino-trombitával) már egyetlen szólóhangszert állított szembe a visszatérő zenekari refrénnel.',
+        },
+      },
+      {
+        id: 'cs-vivaldi-seasons',
+        order: 2,
+        yearOrPeriod: '1725',
+        title: 'Antonio Vivaldi: A négy évszak (Az első szólóhegedű kilépése)',
+        roleBadge: 'Ritornell és szólóepizód',
+        scholarlyNote:
+          'Vivaldi 1725-ben kiadott A négy évszak ciklusában (a barokk szólóverseny egyidejű német párhuzamával, Telemann D-dúr trombitaversenyével együtt) megszilárdítja a háromtételes szólóversenyművet és a ritornell-formát (Michael Talbot, 2000). A szólóhegedű itt már virtuóz viharokat, madárdalt és jégszelet fest egyedül, de az állandóan visszatérő zenekari refrén (ritornell) mindig visszahívja a barokk kozmosz közös rendjébe.',
+        laymanNote:
+          'Vivaldinál már kilép az első bátor hegedűs a zenekar elé, hogy viharokat, ugató kutyát és nyári záport fessen egyedül, de a zenekar visszatérő dallama még mindig biztos keretben tartja a történetet.',
+        composerId: 'vivaldi',
+        workId: 'vivaldi-four-seasons',
+        conceptId: 'node-baroque-ritornello-program-music',
+        citationId: 'talbot-2000',
+        connectionToNext: {
+          relationBadge: 'Barokk ritornell-rend -> a felvilágosodás önálló egyénisége',
+          bridgeFact:
+            'Hatvan évvel később, egyetlen évvel Immanuel Kant 1784-es „Mi a felvilágosodás?” esszéje után Bécsben Mozart már öntudatos, a zenekarral vitázó és egyedül kérdező főhőssé tette a zongoraszólistát.',
+        },
+      },
+      {
+        id: 'cs-mozart-pc20',
+        order: 3,
+        yearOrPeriod: '1785',
+        title:
+          'W. A. Mozart: 20. (d-moll) zongoraverseny, K. 466 (Felvilágosodás és a magányos kadencia)',
+        roleBadge: 'Kettős expozíció és kanti autonómia',
+        scholarlyNote:
+          'Alig hónapokkal Immanuel Kant 1784-es „Mi a felvilágosodás?” („Sapere aude!”) autonómiakiáltványa után (William Bristow, 2023) Mozart 1785 februárjában a bécsi polgári koncertteremben megteremtette a modern szólista-individuumot. A kettős expozícióban a zongora nem ismétli meg a zenekar sötét d-moll témáját, hanem önálló, kérdező hangon felel, a feszült I6/4 megállásnál pedig a zenekar elhallgat, hogy a szólista a magányos kadenciában rögtönözve álljon ki magáért (Omer Maliniak, 2025). Mivel Mozart kadenciái nem maradtak fenn, Beethoven (WoO 58) és Clara Schumann későbbi kadenciái évszázados alkotói párbeszédet nyitottak (Christian Thomas Leitmeir, 2023).',
+        laymanNote:
+          'Ez a nagy fordulópont! 1785-ben Bécsben Mozart zongoristája már nem udvari szolgáló: saját, független dallammal válaszol a sötét zenekarnak, a kadenciánál pedig teljesen elcsendesedik a terem, és egyetlen ember viszi tovább a drámát.',
+        composerId: 'mozart',
+        performerId: 'emanuel-ax',
+        workId: 'mozart-piano-concerto-20',
+        conceptId: 'node-concerto-double-exposition-cadenza',
+        citationId: 'maliniak-2025',
+        connectionToNext: {
+          relationBadge: 'Felvilágosult párbeszéd -> a romantikus zsenikultusz kirobbanása',
+          bridgeFact:
+            'A 19. század elején Kant 1790-es esztétikájának „eredeti zseni” eszménye és Lord Byron lázadó magánya Niccolò Paganini hegedűjén démoni, kíséret nélküli szupervirtuozitássá robbant.',
+        },
+      },
+      {
+        id: 'cs-paganini-cap24',
+        order: 4,
+        yearOrPeriod: '1802 - 1820',
+        title:
+          'Niccolò Paganini: 24. (a-moll) caprice, op. 1 Nr. 24 (A romantikus zsenikultusz)',
+        roleBadge: 'Kíséret nélküli hipervirtuozitás',
+        scholarlyNote:
+          'Immanuel Kant 1790-es „Az ítélőerő kritikája” című művében megfogalmazott szabályalkotó zseni-eszme és a byroni romantikus hős ideálja Paganini 1820-ban kiadott 24. caprice-ában válik teljes színpadi valósággá (Hannah Ginsborg, 2022; Wenli Zhou, 2012). Zenekari kíséret nélkül, egyetlen szólóhegedűn sűríti össze az oktávokat, kettős- és hármasfogásokat, extrém fekvésváltásokat és a balkezes pizzicatót: kortársai az „ördögi alku” mítoszával próbálták megmagyarázni az emberfelettinek tűnő magányos teljesítményt.',
+        laymanNote:
+          'Itt már nincs is zenekar a háttérben: egyetlen magányos hegedűs áll a színpadon, aki két kézzel, pengetve és vonózva egyszerre egész tűzijátékot robbant ki! Paganini volt az első igazi zenei szupersztár, akiről az emberek azt suttogták, hogy az ördöggel kötött alkut.',
+        composerId: 'paganini',
+        performerId: 'hilary-hahn',
+        workId: 'paganini-caprice-24',
+        conceptId: 'node-virtuosity-soloist-individualism',
+        citationId: 'zhou-2012',
+        connectionToNext: {
+          relationBadge: 'Hegedű-mítosz -> a szólóest (recital) és a Lisztománia születése',
+          bridgeFact:
+            '1832. április 20-án Párizsban a húszéves Liszt Ferenc hallotta Paganinit játszani, és elhatározta, hogy „a zongora Paganinijévé” válik, örökre megteremtve a modern szólókoncert rituáléját.',
+        },
+      },
+      {
+        id: 'cs-liszt-recital',
+        order: 5,
+        yearOrPeriod: '1832 - 1853',
+        title:
+          'Liszt Ferenc: a szólóest (1840) feltalálása, a Lisztománia és a h-moll szonáta',
+        roleBadge: 'A modern pódiumhős rituáléja',
+        scholarlyNote:
+          'Paganini 1832. április 20-i párizsi koncertjének sokkszerű hatása után Liszt Ferenc 1840-ben Londonban feltalálta a modern szólóestet (recital): először adott egész estés hangversenyt egyedül, kotta nélkül, oldalra fordított zongorával, hogy a közönség láthassa az arcát és a kezeit. A közönség rajongására Heinrich Heine 1844-ben alkotta meg a „Lisztománia” szót (Hannah Ginsborg, 2022). Miközben a Totentanz versenymű-parafrázisa a démoni virtuozitást vitte tovább, az 1853-as h-moll szonáta egyetlen megszakítás nélküli zongoradrámába sűrítette a romantikus egyén belső küzdelmét.',
+        laymanNote:
+          'Ma természetesnek vesszük, hogy egy zongorista egyedül, kotta nélkül, oldalról láthatóan ül a színpadon, pedig ezt Liszt Ferenc találta ki 1840-ben Londonban! Rajongói úgy megőrültek érte, mint később a rocksztárokért: innen ered a híres Lisztománia.',
+        composerId: 'liszt',
+        workId: 'liszt-sonata-bminor',
+        conceptId: 'node-virtuosity-soloist-individualism',
+        citationId: 'ginsborg-sep-kant-aesthetics',
+        connectionToNext: {
+          relationBadge: 'Hódító romantikus zseni -> a századvég sebezhető, gyászoló szubjektuma',
+          bridgeFact:
+            'A 19. század végén, pontosan Freud és Breuer 1895-ös „Tanulmányok a hisztériáról” című könyvének évében a hódító hős helyébe a gyászoló, emlékekbe mélyedő, sebezhető egyén lépett.',
+        },
+      },
+      {
+        id: 'cs-dvorak-cello',
+        order: 6,
+        yearOrPeriod: '1894 - 1895',
+        title:
+          'Antonín Dvořák: h-moll csellóverseny, op. 104 (A sebezhető századvégi szubjektum)',
+        roleBadge: 'Befelé forduló vallomás és gyász',
+        scholarlyNote:
+          'Az 1895-ös év (amelyben Bécsben Sigmund Freud és Josef Breuer kiadta a „Tanulmányok a hisztériáról” kötetet) a versenymű történetében is mély fordulatot hozott. Dvořák h-moll csellóversenyében a szólista már nem külsőséges diadalt hajszol: elutasítja a hagyományos kadencia-parádét, a II. tételbe és a Josefina Kaunitzová 1895. májusi halála után átdolgozott finálékódába pedig beleszövi szerelme kedvenc dalát, a „Lasst mich allein” („Hagyj egyedül”, op. 82/1) dallamát (Zhuojun Bian, 2017).',
+        laymanNote:
+          'Dvořáknál a szólista leveszi a csillogó páncélt: a finálé végén a nagy tűzijáték helyett megáll az idő, a szólócselló és a koncertmester hegedűje csendben elbúcsúzik a halott Josefinától. A hős itt már esendő, gyászoló ember.',
+        composerId: 'dvorak',
+        performerId: 'anastasia-kobekina',
+        workId: 'dvorak-cello-concerto',
+        conceptId: 'node-concerto-double-exposition-cadenza',
+        citationId: 'bian-2017',
+        connectionToNext: {
+          relationBadge: 'Századvégi gyász -> 1900, a mélylélektan és a hipnoterápiás gyógyulás',
+          bridgeFact:
+            'Öt évvel később, 1900-ban, Sigmund Freud „Álomfejtés” című művének megjelenésével egy időben Moszkvában egy orvos hipnoterápiája gyógyította ki a súlyos depresszióból Szergej Rahmanyinovot.',
+        },
+      },
+      {
+        id: 'cs-rachmaninoff-pc2',
+        order: 7,
+        yearOrPeriod: '1900 - 1901',
+        title:
+          'Szergej Rahmanyinov: 2. (c-moll) zongoraverseny, op. 18 (1900: lélektan és újjászületés)',
+        roleBadge: 'Válság, terápia és katarzis',
+        scholarlyNote:
+          '1900-ban, pontosan Sigmund Freud „Álomfejtés” („Die Traumdeutung”) című könyvének megjelenésekor (Stephen Thornton, 2024) Szergej Rahmanyinov hároméves, alkotói bénultsággal járó depresszióját dr. Nyikolaj Dahl napi moszkvai szuggesztív hipnoterápiája (a francia Bernheim-féle Nancy-iskola módszere) oldotta fel. A gyógyulás gyümölcsét, a 2. zongoraversenyt a zeneszerző „À Monsieur N. Dahl” ajánlással látta el: a nyolc sötét harang-akkordból kibontakozó mű a szorongó c-mollból az E-dúr megnyugváson át ujjongó C-dúr újjászületésig vezeti az egyént (So-Ham Kim Chung, 1988).',
+        laymanNote:
+          '1900-ban két párhuzamos csoda történt: Bécsben Freud megnyitotta a lélektan új korszakát, Moszkvában pedig dr. Nyikolaj Dahl napi hipnoterápiája visszaadta Rahmanyinov alkotóerejét! A hálából az orvosnak ajánlott mű nyitó harangütéseiben maga a lélek gyógyulása szólal meg.',
+        composerId: 'rachmaninoff',
+        performerId: 'anna-fedorova',
+        workId: 'rachmaninoff-piano-concerto-2',
+        conceptId: 'node-russian-bell-prelude-rachmaninoff',
+        citationId: 'thornton-iep-freud',
+        connectionToNext: {
+          relationBadge: 'Koncerttermi virtuóz -> az arénák elektromos gitárhősei',
+          bridgeFact:
+            'A 20. század második felében Paganini és Liszt karizmatikus pódium-mítosza a hangversenyteremből a fesztiválok és arénák elektromos gitárhőseire szállt át.',
+        },
+      },
+      {
+        id: 'cs-guitar-gods',
+        order: 8,
+        yearOrPeriod: '1967 - 1992',
+        title:
+          'Az arénák „gitáristenei”: Jimi Hendrix, Carlos Santana, Prince és a Paganini-örökség',
+        roleBadge: 'Elektromos kadencia és sztárkultusz',
+        scholarlyNote:
+          'A 20. századi rockzene szólógitárosa közvetlen esztétikai és technikai örököse a 19. századi hegedű- és zongoravirtuóznak (George Edgar Turner, 2015). Jimi Hendrix 1969-es woodstocki „The Star-Spangled Banner” szólója a visszacsatolással (feedback) politikai kiáltvánnyá tette a magányos kadenciát; Carlos Santana éneklő kitartása (sustain) és latin-afro poliritmiája spirituális szólóhangot teremtett; Prince az 1978-as „For You” debütáló albumán 27 hangszeren mindent egyedül rögzített és produkált, 1992-es londoni (Earls Court) „Purple Rain” szólójával pedig a totális színpadi szuverenitást testesítette meg (Rupert Till, 2010), miközben Eddie Van Halen („Eruption”) és Yngwie Malmsteen közvetlenül Paganini-technikákat ültetett elektromos gitárra.',
+        laymanNote:
+          'Ha Woodstockban Jimi Hendrix gitárját, Santana éneklő hangját vagy Prince londoni Purple Rain-szólóját nézed (lentebb mindhármat elindíthatod!), pontosan Paganini és Liszt 20. századi örököseit látod! Prince már 1978-as első lemezén 27 hangszeren mindent egyedül játszott fel: itt ér csúcsra a szuverén művész.',
+        conceptId: 'node-virtuosity-soloist-individualism',
+        citationId: 'turner-2015',
+        connectionToNext: {
+          relationBadge: 'Stadionszínpad -> a 21. századi demokratizált hálószoba-szólóest',
+          bridgeFact:
+            'A 21. században az internet eltörölte az impresszáriók és lemezkiadók kapuőri szerepét: a hipervirtuóz immár egyetlen hálószobából, közvetlenül szólít meg milliókat.',
+        },
+      },
+      {
+        id: 'cs-bedroom-virtuoso-mgf',
+        order: 9,
+        yearOrPeriod: '2022',
+        title:
+          'A 21. századi hálószoba-virtuóz: Manuel Gardner Fernandes - Age (Muszorgszkij nyomán)',
+        roleBadge: 'Demokratizált digitális szólóest',
+        scholarlyNote:
+          'A késő modern hiper-individualizmus új terepe a közvetlen online videó-szólóest: a német kortárs gitárvirtuóz, Manuel Gardner Fernandes (Unprocessed) 2022-es „Age” (Volume II) című darabjában Modeszt Muszorgszkij „Egy kiállítás képei” című klasszikus ciklusának zenei világából merítve egyesíti a klasszikus motívumkultúrát a kétkezes tapping, thumping és perkusszív elektromos gitártechnikával (George Edgar Turner, 2015). Intézményi kapuőrök nélkül, egyetlen szobából, egyetlen hangszerrel ér el milliós globális közönséget.',
+        laymanNote:
+          'Liszt 1840-es londoni szólóestje ma már egy hálószobában, egyetlen kamera előtt történik! Nézd meg lentebb Manuel Gardner Fernandes kétperces „Age” videóját: Muszorgszkij Egy kiállítás képei örökségéből indul ki, és egyetlen gitáron olyan technikai tűzijátékot varázsol eléd, amitől Paganini is elismerően bólintana.',
+        conceptId: 'node-virtuosity-soloist-individualism',
+        citationId: 'turner-2015',
+        connectionToNext: {
+          relationBadge: 'Magányos digitális virtuóz -> élő loopolás és visszatérés a közösségbe',
+          bridgeFact:
+            'De mi történik az individuum 330 éves spiráljának végén? Egyetlen zenész saját magát loopolva egyszemélyes zenekarrá válik, és újra visszaviszi a hallgatót a közös, eksztatikus kollektív ritmusba.',
+        },
+      },
+      {
+        id: 'cs-mezerg-return-collective',
+        order: 10,
+        yearOrPeriod: '2016 - 2026',
+        title:
+          'A kör bezárul: Mezerg (Marc Mezergue) és az élő loopolás visszatérése a kollektívbe',
+        roleBadge: 'Visszatérés a közösségi ritmusba',
+        scholarlyNote:
+          'A bordeaux-i konzervatórium egykori növendéke, Marc Mezergue (Mezerg, „PianoBoomBoom”, aki 2017-ben pianínót vontatva stoppolt el Bordeaux-ból a budapesti Sziget Fesztiválra) váratlan kommunitárius fordulattal zárja be a 330 éves kört (Daniel Bell, 2024). Kezeivel egyszerre játszik akusztikus zongorán, szintetizátoron és érintés nélküli thereminen, lábaival lábdobot és ritmust üt, miközben élőben mintázza és loopolja saját játékát: a Liszt-féle magányos pódium-virtuóz így egyszerre lesz egyszemélyes zenekar és közösségi táncklub-motor, visszakapcsolva az individuumot a kollektív élménybe.',
+        laymanNote:
+          'Így zárul be a 330 éves spirál! Mezerg (aki 2017-ben még egy pianínót is magával húzva stoppolt el a budapesti Sziget Fesztiválra) egyszerre zongorázik, a levegőben intve thereminen játszik, lábbal dobol és élőben loopolja önmagát: a magányos virtuóz itt nem elzárkózik, hanem újra közös táncba és közösségbe hív mindenkit!',
+        conceptId: 'node-virtuosity-soloist-individualism',
+        citationId: 'bell-sep-communitarianism',
+      },
+    ],
+    comparisonTableTitle:
+      'A szólista és az individuum 330 éves útja (1690 - 2026)',
+    comparisonConnectionColumnLabel:
+      'Filozófiai, társadalmi és lélektani párhuzam',
+    comparisonTable: [
+      {
+        artist: 'Arcangelo Corelli',
+        workOrAlbum: 'D-dúr concerto grosso, op. 6 Nr. 4',
+        year: '1690 - 1714',
+        connection:
+          'Barokk kollektív rend: a 3 tagú concertino a ripieno közösségébe ágyazva, céhes-udvari harmóniában szólal meg',
+        genre: 'Barokk concerto grosso',
+      },
+      {
+        artist: 'Antonio Vivaldi',
+        workOrAlbum: 'A négy évszak, op. 8',
+        year: '1725',
+        connection:
+          'Az első szólóhegedű kilépése a ritornell rendjéből (Telemann barokk clarino-trombitaversenyével párhuzamosan)',
+        genre: 'Barokk szólóverseny',
+      },
+      {
+        artist: 'Wolfgang Amadeus Mozart',
+        workOrAlbum: '20. (d-moll) zongoraverseny, K. 466',
+        year: '1785',
+        connection:
+          'Felvilágosodás és Kant 1784-es „Sapere aude!” autonómiája: kettős expozíció, önálló szólóhang és magányos kadencia (Beethoven WoO 58, Clara Schumann)',
+        genre: 'Bécsi klasszikus zongoraverseny',
+      },
+      {
+        artist: 'Niccolò Paganini',
+        workOrAlbum: '24. (a-moll) caprice, op. 1 Nr. 24',
+        year: '1802 - 1820',
+        connection:
+          'Romantikus zsenikultusz (Kant 1790, Byron): kíséret nélküli hipervirtuozitás, balkezes pizzicato és az „ördögi alku” mítosza',
+        genre: 'Romantikus szólóhegedű-variáció',
+      },
+      {
+        artist: 'Liszt Ferenc',
+        workOrAlbum: 'Londoni szólóest (recital) és h-moll szonáta',
+        year: '1832 - 1853',
+        connection:
+          '1832-es Paganini-élmény -> 1840-es londoni szólóest (oldalra fordított zongora, kotta nélküli játék) és Heine 1844-es „Lisztománia” jelensége',
+        genre: 'Romantikus szólózongora / recital',
+      },
+      {
+        artist: 'Antonín Dvořák',
+        workOrAlbum: 'h-moll csellóverseny, op. 104',
+        year: '1894 - 1895',
+        connection:
+          '1895 (Freud és Breuer: Tanulmányok a hisztériáról): sebezhető, gyászoló, befelé forduló szubjektum és a „Lasst mich allein” búcsúidézet',
+        genre: 'Késő romantikus csellóverseny',
+      },
+      {
+        artist: 'Szergej Rahmanyinov',
+        workOrAlbum: '2. (c-moll) zongoraverseny, op. 18',
+        year: '1900 - 1901',
+        connection:
+          '1900 (Freud: Álomfejtés és dr. Nyikolaj Dahl napi moszkvai hipnoterápiája): alkotói válságból gyógyulás, „À Monsieur N. Dahl” ajánlás',
+        genre: 'Késő romantikus zongoraverseny',
+      },
+      {
+        artist: 'Jimi Hendrix / Carlos Santana / Prince',
+        workOrAlbum:
+          'Woodstock (1969) / Black Magic Woman / For You (1978) & Purple Rain (1992)',
+        year: '1967 - 1992',
+        connection:
+          'Paganini-örökség az arénákban: elektromos feedback-kadencia, éneklő sustain, Prince 27 hangszeres stúdió-autonómiája és karizmatikus pódiumkultusz',
+        genre: 'Rock / funk / elektromos gitár',
+      },
+      {
+        artist: 'Manuel Gardner Fernandes',
+        workOrAlbum: 'Age (Volume II, Muszorgszkij nyomán)',
+        year: '2022',
+        connection:
+          'Késő modern hálószoba-virtuóz és demokratizált digitális szólóest: Muszorgszkij Egy kiállítás képei öröksége kapuőrök nélkül, millióknak',
+        genre: 'Kortárs progresszív szólógitár',
+      },
+      {
+        artist: 'Mezerg (Marc Mezergue)',
+        workOrAlbum: 'WELCOME THEREMIN / PianoBoomBoom',
+        year: '2016 - 2026',
+        connection:
+          'Kommunitárius fordulat: élő loopolás zongorával, thereminnel és lábdobbal, amely a magányos virtuózt visszavezeti a kollektív táncritmusba',
+        genre: 'Egyszemélyes élő elektronika',
+      },
+    ],
+    scholarlyFootnotes: [
+      '1. Kant (1784/1790) és a K. 466 kadencia-hagyománya: Immanuel Kant „Mi a felvilágosodás?” (1784; William Bristow, 2023) és „Az ítélőerő kritikája” (1790; Hannah Ginsborg, 2022) nem közvetlen zenei tankönyvei voltak Mozartnak vagy Paganininek, hanem annak a közös európai eszmetörténeti fordulatnak a filozófiai tükrei, amelyben a szólista önálló szubjektummá vált. Mozart K. 466-os saját kadenciái elvesztek, ezért Beethoven (WoO 58) és Clara Schumann kadenciái többgenerációs szerzői válaszokként élnek tovább (Christian Thomas Leitmeir, 2023; Omer Maliniak, 2025).',
+      '2. A Paganini-féle „ördögi alku” mítosza és a rockgitár technikai folytonossága: A 19. századi sajtó és anekdotakincs démonizálta Paganini játékát, valójában azonban fegyelmezett hegedűtechnikai újításokról (kettős- és hármasfogások, balkezes pizzicato, extrém fekvésváltások) van szó. George Edgar Turner (2015) elemzése rámutat, hogy a 20. századi elektromos gitárhősök (Jimi Hendrixtől Eddie Van Halenen át Yngwie Malmsteenig) egyszerre örökölték meg ezt a technikai határátlépést és a romantikus színpadi hőskultuszt.',
+      '3. Dr. Nyikolaj Dahl hipnoterápiája vs. Sigmund Freud pszichoanalízise (1900): Tudománytörténeti pontosságként rögzítendő, hogy dr. Nyikolaj Dahl nem freudi pszichoanalízist, hanem a francia Nancy-iskola (Hippolyte Bernheim) szuggesztív hipnoterápiáját alkalmazta Rahmanyinovnál 1900 tavaszán (So-Ham Kim Chung, 1988). Freud 1900-as „Álomfejtés” című művével való párhuzam (Stephen Thornton, 2024) így nem iskolaazonosságot, hanem a századfordulós lélektani fordulat egyidejűségét mutatja meg.',
+      '4. A totális egyéni autonómiától a kollektív visszacsatolásig: Prince 1978-as „For You” albumának 27 hangszeres egyszemélyes rögzítése (Rupert Till, 2010) és Manuel Gardner Fernandes 2022-es hálószobai szólóestje az individuális művészi szuverenitás két modern csúcspontja, míg Mezerg (Marc Mezergue) valós idejű loopolása (zongora, theremin, lábdob) a 330 éves spirál végén a kommunitárius visszatérés (Daniel Bell, 2024) hangzó példájaként újra közösségi táncélménnyé formálja a szólóvirtuozitást.',
+    ],
+    relatedVideoIds: [
+      'vid-hendrix-woodstock-anthem',
+      'vid-santana-live-black-magic',
+      'vid-prince-purple-rain-london',
+      'vid-manuel-gardner-fernandes-age',
+      'vid-mezerg-welcome-theremin',
+    ],
+  },
 ];
 
 export const UPCOMING_LINEAGE_PREVIEWS: readonly UpcomingLineagePreview[] = [
-  {
-    id: 'upcoming-concerto-soloist',
-    kicker: '15. Készülő hatáslánc',
-    title: 'A versenymű és a szólista születése',
-    eraSpan: '1690 - 1914',
-    description:
-      'A római barokk concerto grosso csoportos concertino-ripieno párbeszédétől (Corelli) a szólóhangszer (Telemann, Vivaldi) kiemelkedésén át a romantikus zongora- és vonósvirtuózok születéséig.',
-    laymanDescription:
-      'Hogyan lépett ki a zenekar soraiból egyetlen magányos szólista, aki ma a koncerttermek sztárja? Hat remekművet már most meghallgathatsz ehhez a készülő történethez!',
-    existingWorkIds: [
-      'corelli-op6-4',
-      'telemann-trumpet-d',
-      'handel-water-music',
-      'vivaldi-four-seasons',
-      'liszt-sonata-bminor',
-      'vaughan-williams-lark',
-    ],
-    arrivingHighlights: [
-      'Mozart: Zongoraverseny (K. 466 / K. 467)',
-      'Dvořák: h-moll csellóverseny vagy Rahmanyinov: II. zongoraverseny',
-    ],
-  },
   {
     id: 'upcoming-symphonic-storytelling',
     kicker: '16. Készülő hatáslánc',

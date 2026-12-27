@@ -2139,6 +2139,119 @@ export const HUNGARIAN_CONNECTIONS: Readonly<
       },
     ],
   },
+
+  'mozart-piano-concerto-20': {
+    workId: 'mozart-piano-concerto-20',
+    headline:
+      'Dohnányi Ernő és a budapesti Zeneakadémia Mozart-hagyománya, valamint Szabolcsi Bence bécsi klasszika-képe',
+    triviaBullets: [
+      'Dohnányi Ernő a 20. század első felében nemcsak Budapesten és világszerte játszotta nagy sikerrel Mozart zongoraversenyeit (köztük a d-moll K. 466-ot), hanem saját kadenciákkal és zeneakadémiai tanítványai révén generációkra formálta a magyar Mozart-játékot!',
+      'Szabolcsi Bence zenetörténeti írásaiban a bécsi klasszika és Mozart 1785-ös drámai fordulatát a felvilágosodás polgári öntudatának és a zeneművészet szabadságvágyának magyar szempontból is kulcsfontosságú mérföldköveként értelmezte.',
+      'A budapesti Zeneakadémia nagytermében Fischer Annie, Kocsis Zoltán, Ránki Dezső és Schiff András egyaránt a K. 466 d-moll zongoraversennyel írta be nevét a hazai koncerttörténetbe.',
+    ],
+    historicalAnalysis:
+      'Mozart 1785-ös d-moll zongoraversenye a magyar zongoraiskola egyik legfontosabb próbaköve: a bécsi és a pesti koncertélet 19. századi szoros összefonódása után a 20. században Dohnányi Ernő, majd a budapesti Zeneakadémia világhírű zongoraművész-nemzedékei ápolták tovább a K. 466 egyszerre drámai és kamarazeneien áttetsző előadásmódját. Szabolcsi Bence magyar zenetörténeti kutatásai pedig az európai felvilágosodás és a klasszikus versenymű-dráma összefüggéseit tették közkinccsé itthon.',
+    laymanSummary:
+      'Tudtad, hogy Mozart d-moll zongoraversenye a budapesti Zeneakadémia zongoraművészeinek egyik legnagyobb kedvence? Dohnányi Ernőtől Fischer Annie-n át a mai magyar sztárzongoristákig generációk adták tovább ennek a viharos bécsi remekműnek a titkait!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Szabolcsi Bence',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC14240/14379.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'paganini-caprice-24': {
+    workId: 'paganini-caprice-24',
+    headline:
+      'Liszt Ferenc 1832-es párizsi villámcsapása, a Paganini-etűdök és a magyar hegedűiskola (Joachim József, Reményi Ede)',
+    triviaBullets: [
+      '1832 tavaszán Párizsban a húszéves Liszt Ferenc élőben hallotta Paganinit játszani, és a találkozás egész életét megváltoztatta: megfogadta, hogy ő lesz „a zongora Paganinije”, és megírta a 24. caprice-ot is feldolgozó Paganini-etűdöket (S. 140 / S. 141)!',
+      'A 19. századi magyar hegedűművészet világsztárjai, köztük a köpcsényi születésű Joachim József és a pesti Reményi Ede közvetlenül Paganini technikai forradalmának örököseiként hódították meg Európa és Amerika színpadait.',
+      'A budapesti Zeneakadémián Hubay Jenő és növendékei nemzedékein át egészen a mai magyar hegedűművészekig Paganini 24. caprice-a a virtuóz mesterfok legfőbb vizsgadarabja maradt.',
+    ],
+    historicalAnalysis:
+      'Paganini 24. caprice-ának magyar kapcsolata zenetörténeti fordulópont: Liszt Ferenc párizsi Paganini-élménye (1832) közvetlenül elindította a romantikus zongoratechnika forradalmát, amely a budapesti Zeneakadémia alapításán keresztül máig meghatározza a magyar zenei oktatást. Ugyanebben a korszakban Joachim József a német-magyar klasszikus hegedűiskola etikai-formai mércéjét emelte Paganini virtuozitása fölé, míg Reményi Ede a magyar verbunkos tüzével párosította a 19. századi pódium-hegedűművészetet.',
+    laymanSummary:
+      'Paganini nélkül talán Liszt Ferenc sem vált volna a zongora varázslójává! Amikor a húszéves Liszt 1832-ben Párizsban meghallotta Paganinit hegedülni, elhatározta, hogy ugyanezt a földöntúli tüzet varázsolja a zongorára is, és a 24. caprice-ból világhírű zongoraetűdöt írt!',
+    sources: [
+      {
+        label: 'Magyar Életrajzi Lexikon: Liszt Ferenc',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC09006/09539.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Joachim József',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC06879/07060.htm',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Reményi Ede',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC12527/12878.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'dvorak-cello-concerto': {
+    workId: 'dvorak-cello-concerto',
+    headline:
+      'Dvořák 1900-as budapesti diadala, a századforduló magyar csellóiskolája és a közép-európai népzenei rokonság',
+    triviaBullets: [
+      'Antonín Dvořák személyesen is vezényelt Budapesten: 1900-ban a Magyar Királyi Operaházban és a fővárosi hangversenyéletben nagy ünnepléssel fogadták a cseh mestert, akinek művei szoros közép-európai szellemi rokonságot mutattak a századforduló magyar zenekultúrájával!',
+      'A h-moll csellóverseny hamar a budapesti csellóiskola (Popper Dávid növendékei és a Zeneakadémia későbbi mesterei, köztük Starker János és Perényi Miklós) egyik legnagyobb presztízsű alapművévé vált.',
+      'Dvořák népzenei gyökerű szimfonikus nyelvezete fontos előzménye volt annak a közép-európai korszaknak, amelyben a fiatal Bartók Béla és Kodály Zoltán elindultak első népdalgyűjtő útjaikra.',
+    ],
+    historicalAnalysis:
+      'A századforduló magyar hangversenyélete (az Osztrák-Magyar Monarchia közös közép-európai kulturális terében) rendkívül fogékony volt Dvořák zenéjére: a cseh mester 1895-ös h-moll csellóversenye a prágai és bécsi bemutatók után hamarosan a budapesti Zeneakadémia világhírű gordonka-tanszakának is alapműve lett. A nemzeti dallamosság és a szigorú brahmsi szimfonikus forma összekapcsolása közvetlenül előkészítette a századforduló magyar zenei megújulását.',
+    laymanSummary:
+      'Dvořák zenéjét a századfordulón Budapesten is hatalmas szeretettel fogadták, a h-moll csellóversenye pedig a világhírű magyar csellóiskola (Starker Jánostól Perényi Miklósig) egyik legkedveltebb szívügye lett!',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: A századforduló zenéje',
+        url: 'https://mek.oszk.hu/02100/02185/html/539.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyar Életrajzi Lexikon: Dohnányi Ernő',
+        url: 'https://mek.oszk.hu/00300/00355/html/ABC03014/03419.htm',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
+
+  'rachmaninoff-piano-concerto-2': {
+    workId: 'rachmaninoff-piano-concerto-2',
+    headline:
+      'A 20. századi magyar zongoraiskola, Dohnányi Ernő kortársai és Rahmanyinov budapesti koncerttörténete',
+    triviaBullets: [
+      'A c-moll 2. zongoraverseny az 1901-es moszkvai ősbemutató után gyorsan eljutott a budapesti hangversenytermekbe is, és a magyar zongoraiskola nagy mesterei (a Zeneakadémia Liszt- és Dohnányi-hagyományából kinövő generációk) egyik legnépszerűbb szimfonikus próbakövévé tették.',
+      'A II. világháború utáni magyar koncertéletben Cziffra György, Vásáry Tamás, Kocsis Zoltán és a fiatalabb nemzedékek világszerte ünnepelt Rahmanyinov-előadásai tették a budapesti zongoraművészetet az orosz késő romantikus repertoár egyik kiemelkedő központjává.',
+      'Magyarországon a századforduló szellemi élete (az Osztrák-Magyar Monarchia és a budapesti pszichoanalitikus iskola születése) párhuzamosan élte át azt a lélektani fordulatot, amely Rahmanyinov 1900-as gyógyulását és az op. 18 megszületését is keretezte.',
+    ],
+    historicalAnalysis:
+      'Rahmanyinov 1901-es 2. zongoraversenye a Liszt Ferenc által alapított budapesti Zeneakadémia nagyromantikus zongorahagyományában otthonos közegre talált: a monumentális akkordtechnika, a polifonikus belső szólamvezetés és a hosszú lélegzetű éneklő líra a 20. század elején Dohnányi Ernő nemzedékétől, majd a II. világháború utáni magyar zongoraművész-iskolán (Cziffra, Vásáry, Kocsis) át napjainkig a hazai koncertélet egyik legkedveltebb versenyművévé avatta az op. 18-at.',
+    laymanSummary:
+      'Liszt Ferenc budapesti zongoraiskolájának köszönhetően a magyar zongoraművészek mindig is különleges tűzzel és mély érzéssel játszották Rahmanyinov 2. zongoraversenyét: a Zeneakadémia színpadán több mint száz éve a közönség egyik legnagyobb kedvence!',
+    sources: [
+      {
+        label: 'Magyarország a XX. században: Bartók és Kodály pályája csúcsán',
+        url: 'https://mek.oszk.hu/02100/02185/html/541.html',
+        sourceType: 'mek-oszk',
+      },
+      {
+        label: 'Magyarország a XX. században: Magyar zene a II. világháború után',
+        url: 'https://mek.oszk.hu/02100/02185/html/543.html',
+        sourceType: 'mek-oszk',
+      },
+    ],
+  },
 };
 
 export function getHungarianConnectionForWork(

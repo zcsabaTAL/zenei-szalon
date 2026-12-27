@@ -1481,7 +1481,7 @@
 
 .upcoming-lineages-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: var(--space-4);
   min-width: 0;
 }
@@ -1608,7 +1608,7 @@
   overflow-wrap: break-word;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
   .upcoming-lineages-grid {
     grid-template-columns: 1fr;
   }

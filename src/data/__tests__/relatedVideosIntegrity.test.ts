@@ -20,8 +20,8 @@ import {
 
 const FORBIDDEN_DASH_PATTERN = /[\u2013\u2014]/;
 
-describe('Wave 22 / Wave 36: RELATED_VIDEOS integrity (14 live-verified YouTube videos)', () => {
-  it('contains the exact 14 verified YouTube video IDs, channels, and durations', () => {
+describe('Wave 22 / Wave 36 / Wave 42: RELATED_VIDEOS integrity (19 live-verified YouTube videos)', () => {
+  it('contains the exact 19 verified YouTube video IDs, channels, and durations', () => {
     const expected: Record<
       string,
       {
@@ -115,9 +115,39 @@ describe('Wave 22 / Wave 36: RELATED_VIDEOS integrity (14 live-verified YouTube 
         durationLabel: '18:16',
         categoryBadge: 'Ritmuselemzés (EN)',
       },
+      'vid-hendrix-woodstock-anthem': {
+        youtubeVideoId: '_319kQ_GKgc',
+        channel: 'Jimi Hendrix',
+        durationLabel: '04:26',
+        categoryBadge: 'Élő koncert (1969)',
+      },
+      'vid-santana-live-black-magic': {
+        youtubeVideoId: 'vDZ_tej4eJ0',
+        channel: 'Carlos Santana',
+        durationLabel: '23:25',
+        categoryBadge: 'Élő koncert (1970)',
+      },
+      'vid-prince-purple-rain-london': {
+        youtubeVideoId: 'VgGaAX3m438',
+        channel: 'Prince',
+        durationLabel: '08:02',
+        categoryBadge: 'Élő koncert (1992)',
+      },
+      'vid-manuel-gardner-fernandes-age': {
+        youtubeVideoId: 'IOT7n-vnvyY',
+        channel: 'Manuel Gardner Fernandes',
+        durationLabel: '02:07',
+        categoryBadge: '21. századi gitárvirtuozitás',
+      },
+      'vid-mezerg-welcome-theremin': {
+        youtubeVideoId: 'l-rlFaSBLg8',
+        channel: 'MEZERG',
+        durationLabel: '01:58',
+        categoryBadge: 'Egyszemélyes elektronikus szett',
+      },
     };
 
-    expect(RELATED_VIDEOS).toHaveLength(14);
+    expect(RELATED_VIDEOS).toHaveLength(19);
 
     const seenIds = new Set<string>();
     const seenYoutubeIds = new Set<string>();
@@ -165,7 +195,7 @@ describe('Wave 22 / Wave 36: RELATED_VIDEOS integrity (14 live-verified YouTube 
       }
     }
 
-    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(14);
+    expect(VIDEO_LIBRARY_ITEMS).toHaveLength(19);
     for (const video of RELATED_VIDEOS) {
       const libItem = VIDEO_LIBRARY_ITEMS.find((item) => item.id === video.id);
       expect(libItem).toBeDefined();
@@ -216,6 +246,7 @@ describe('Wave 22 / Wave 36: RELATED_VIDEOS integrity (14 live-verified YouTube 
     ]);
     expect(getRelatedVideosForComposer('liszt').map((v) => v.id)).toEqual([
       'vid-liszt-eszmelet',
+      'vid-mezerg-welcome-theremin',
     ]);
     expect(getRelatedVideosForWork('non-existent-work')).toEqual([]);
   });

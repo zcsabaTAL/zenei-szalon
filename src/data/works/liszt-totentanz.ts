@@ -121,6 +121,7 @@ export const LISZT_TOTENTANZ: MusicalWork = {
     'node-danse-macabre-dies-irae',
     'node-thematic-transformation',
     'node-chromaticism-enharmony-tritone',
+    'node-concerto-double-exposition-cadenza',
   ],
   citationIds: ['brooks-2003', 'walker-1989'],
 };

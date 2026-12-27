@@ -2545,6 +2545,226 @@ export const LITERATURE_CITATIONS: readonly LiteratureCitation[] = [
       'node-symphonic-tempo-dramaturgy',
     ],
   },
+  // Wave 42: 11 live-verified Open Access scholarly & philosophical citations
+  {
+    id: 'maliniak-2025',
+    author: 'Omer Maliniak',
+    year: 2025,
+    title:
+      'The Classical Concerto First-Movement Cadenza: Origins, Growth, Facilitating Factors and the Eventual Decline',
+    publisher:
+      'Music Theory Online, 31(3) (Society for Music Theory, Open Access)',
+    city: 'Bloomington, IN',
+    formattedCitation:
+      'Omer Maliniak (2025): The Classical Concerto First-Movement Cadenza: Origins, Growth, Facilitating Factors and the Eventual Decline. Music Theory Online, 31(3), doi:10.30535/mto.31.3.5.',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneelméleti tanulmány a klasszikus versenymű-kadencia keletkezéséről, a kadenciális 6/4-es megállás dramaturgiájáról, a szólista improvizációs szabadságának csúcspontjáról Mozartnál, majd a 19. századi leírt és elhagyott kadenciák (Dvořák, Rahmanyinov) irányáról.',
+    laymanSummary:
+      'Ingyen olvasható elemzés arról a mágikus pillanatról, amikor egy versenyműben elhallgat a zenekar, és a szólista egyedül marad a színpadon (kadencia): hogyan született, miért volt Mozartnál szabad rögtönzés, és hogyan alakult át a romantikában.',
+    relatedWorkIds: [
+      'mozart-piano-concerto-20',
+      'dvorak-cello-concerto',
+      'rachmaninoff-piano-concerto-2',
+    ],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-sonata-form-architecture',
+    ],
+  },
+  {
+    id: 'leitmeir-2023',
+    author: 'Christian Thomas Leitmeir',
+    year: 2023,
+    title:
+      "Creativity, Performance and Problems of Authorship: Clara Schumann's Cadenzas for Mozart's D minor Concerto, K466",
+    publisher:
+      'Nineteenth-Century Music Review (Cambridge University Press, Open Access)',
+    city: 'Cambridge',
+    formattedCitation:
+      "Christian Thomas Leitmeir (2023): Creativity, Performance and Problems of Authorship: Clara Schumann's Cadenzas for Mozart's D minor Concerto, K466. Nineteenth-Century Music Review, doi:10.1017/S1479409823000046.",
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi tanulmány Mozart d-moll zongoraversenyének (K. 466) eltűnt saját kadenciáiról, valamint Beethoven (WoO 58), Clara Schumann és Johannes Brahms későbbi kadencia-válaszainak szerzői és előadástörténeti kérdéseiről.',
+    laymanSummary:
+      'Szabadon olvasható zenetörténeti nyomozás arról, miért nem maradtak fenn Mozart saját d-moll kadenciái, és hogyan válaszolt rájuk Beethoven, Clara Schumann és Brahms saját szólókkal.',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-virtuosity-soloist-individualism',
+    ],
+  },
+  {
+    id: 'zhou-2012',
+    author: 'Wenli Zhou',
+    year: 2012,
+    title:
+      'Piano Variations by Liszt, Lutoslawski, Brahms, and Rachmaninoff on a Theme by Paganini',
+    publisher:
+      'Rice University Digital Scholarship Archive (Open Access)',
+    city: 'Houston, TX',
+    formattedCitation:
+      'Wenli Zhou (2012): Piano Variations by Liszt, Lutoslawski, Brahms, and Rachmaninoff on a Theme by Paganini. Rice University Digital Scholarship Archive.',
+    relevanceSummary:
+      'Nyílt hozzáférésű doktori elemzés Paganini 24. (a-moll) caprice-ának tizenhat ütemes témájáról és annak két évszázados variációs utóéletéről Liszt Ferenc, Johannes Brahms, Szergej Rahmanyinov és Witold Lutosławski műhelyében.',
+    laymanSummary:
+      'Ingyen letölthető tanulmány arról, hogyan vált Paganini egyetlen rövid, pattogós a-moll hegedűdallama kétszáz éven át Liszt, Brahms és Rahmanyinov leghíresebb variációinak alapjává.',
+    relatedWorkIds: ['paganini-caprice-24', 'rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: [
+      'node-virtuosity-soloist-individualism',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'bian-2017',
+    author: 'Zhuojun Bian',
+    year: 2017,
+    title:
+      "A Pedagogical Analysis of Dvořák's Cello Concerto in B Minor, Op. 104",
+    publisher:
+      'University of British Columbia, cIRcle Institutional Repository (Open Access)',
+    city: 'Vancouver',
+    formattedCitation:
+      "Zhuojun Bian (2017): A Pedagogical Analysis of Dvořák's Cello Concerto in B Minor, Op. 104. University of British Columbia (UBC cIRcle).",
+    relevanceSummary:
+      'Nyílt hozzáférésű zenetudományi és előadóművészi elemzés Dvořák h-moll csellóversenyének formai szerkezetéről, a „Lasst mich allein” (op. 82/1) dal idézetéről, Josefina Kaunitzová emlékének szentelt átdolgozott finálékódáról és Hanuš Wihan kadencia-vitájáról.',
+    laymanSummary:
+      'Szabadon elérhető egyetemi dolgozat Dvořák h-moll csellóversenyének titkairól: hogyan szőtte bele Dvořák beteg szerelme kedvenc dalát, és miért írt csendes, szívszorító búcsút a finálé végére.',
+    relatedWorkIds: ['dvorak-cello-concerto'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-thematic-transformation',
+    ],
+  },
+  {
+    id: 'chung-1988',
+    author: 'So-Ham Kim Chung',
+    year: 1988,
+    title:
+      "An Analysis of Rachmaninoff's Concerto No. 2 in C Minor, Opus 18: Aids Towards Performance",
+    publisher:
+      'The Ohio State University / OhioLINK ETD Center (Open Access)',
+    city: 'Columbus, OH',
+    formattedCitation:
+      "So-Ham Kim Chung (1988): An Analysis of Rachmaninoff's Concerto No. 2 in C Minor, Opus 18: Aids Towards Performance. The Ohio State University (OhioLINK ETD).",
+    relevanceSummary:
+      'Nyílt hozzáférésű strukturális és előadóművészi elemzés Rahmanyinov 2. (c-moll) zongoraversenyéről: a nyolc harangütéses nyitány harmóniai logikájáról, a II. tétel c-moll -> E-dúr terc-modulációjáról, a III. tétel fugatójáról és Rahmanyinov saját 1929-es tempóhagyományáról.',
+    laymanSummary:
+      'Ingyen elérhető elemzés Rahmanyinov 2. zongoraversenyének felépítéséről: megmutatja, hogyan kötődnek össze a nyitó harangütések, az E-dúr éjszakai lassú tétel és a diadalmas C-dúr finálé.',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: [
+      'node-russian-bell-prelude-rachmaninoff',
+      'node-concerto-double-exposition-cadenza',
+    ],
+  },
+  {
+    id: 'turner-2015',
+    author: 'George Edgar Turner',
+    year: 2015,
+    title:
+      'Electric Guitar Performance Techniques: Meaning and Identity in Written Discourse',
+    publisher:
+      'University of Leeds / White Rose eTheses Online (Open Access)',
+    city: 'Leeds',
+    formattedCitation:
+      'George Edgar Turner (2015): Electric Guitar Performance Techniques: Meaning and Identity in Written Discourse. University of Leeds (White Rose eTheses Online).',
+    relevanceSummary:
+      'Nyílt hozzáférésű populáriszenei és előadástudományi doktori disszertáció az elektromos gitár virtuóz játékmódjainak kulturális jelentéséről, közvetlenül összekötve a 19. századi Paganini-féle szólóhegedű-virtuozitást Jimi Hendrix, a rockgitár-hősök és a modern „shredding” identitásával.',
+    laymanSummary:
+      'Szabadon olvasható angol egyetemi kutatás arról, hogyan örökölte meg a modern elektromos gitár (Jimi Hendrixtől a mai gitárvirtuózokig) Paganini 200 éves romantikus színpadi hős-szerepét és technikáját.',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
+  {
+    id: 'till-2010',
+    author: 'Rupert Till',
+    year: 2010,
+    title:
+      'Pop Stars and Idolatry: An Investigation of the Worship of Popular Music Icons, and the Music and Cult of Prince',
+    publisher:
+      'University of Huddersfield Repository (Open Access)',
+    city: 'Huddersfield',
+    formattedCitation:
+      'Rupert Till (2010): Pop Stars and Idolatry: An Investigation of the Worship of Popular Music Icons, and the Music and Cult of Prince. University of Huddersfield Repository.',
+    relevanceSummary:
+      'Nyílt hozzáférésű zeneszociológiai tanulmány a modern sztárkultusz, a karizmatikus szólóelőadói ikonográfia és Prince hangszeres-színpadi kultuszának rituális gyökereiről.',
+    laymanSummary:
+      'Ingyen letölthető tanulmány arról, hogyan működik a modern koncerttermi és popzenei sztárkultusz (például Prince esetében), amelynek gyökerei egészen Paganini és Liszt 19. századi pódium-varázslatáig nyúlnak vissza.',
+    relatedWorkIds: ['paganini-caprice-24'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
+  {
+    id: 'bristow-sep-enlightenment',
+    author: 'William Bristow',
+    year: 2023,
+    title: 'Enlightenment',
+    publisher:
+      'Stanford Encyclopedia of Philosophy (Stanford University, Open Access)',
+    city: 'Stanford, CA',
+    formattedCitation:
+      'William Bristow (2023): Enlightenment. The Stanford Encyclopedia of Philosophy (Fall 2023 Edition), Stanford University.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű filozófiai enciklopédia-szócikk a 18. századi felvilágosodás eszmetörténetéről, köztük Immanuel Kant 1784-es „Sapere aude!” autonómiakiáltványáról, amely pontosan egy évvel Mozart d-moll zongoraversenyének (1785) bécsi bemutatója előtt fogalmazta meg a modern egyén önállóságát.',
+    laymanSummary:
+      'Hiteles, szabadon olvasható filozófiai összefoglaló a felvilágosodás koráról és Kant 1784-es szabadság-gondolatáról: segít megérteni, miért éppen 1785-ben vált Mozart zongoristája önálló, kérdező hőssé!',
+    relatedWorkIds: ['mozart-piano-concerto-20'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-virtuosity-soloist-individualism',
+    ],
+  },
+  {
+    id: 'ginsborg-sep-kant-aesthetics',
+    author: 'Hannah Ginsborg',
+    year: 2022,
+    title: "Kant's Aesthetics and Teleology",
+    publisher:
+      'Stanford Encyclopedia of Philosophy (Stanford University, Open Access)',
+    city: 'Stanford, CA',
+    formattedCitation:
+      "Hannah Ginsborg (2022): Kant's Aesthetics and Teleology. The Stanford Encyclopedia of Philosophy (Fall 2022 Edition), Stanford University.",
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű filozófiai szócikk Immanuel Kant esztétikájáról (Az ítélőerő kritikája, 1790), a fenséges élményéről és az eredeti zseni fogalmáról, amely a 19. századi romantikus virtuózkultusz (Paganini, Liszt) és a késő romantikus szubjektivitás (Dvořák) elméleti alapját adta.',
+    laymanSummary:
+      'Ingyen olvasható filozófiai kalauz arról, hogyan született meg 1790 körül a „zseni” és a szubjektív művészi szabadság modern gondolata, amely Paganini és Dvořák korát is áthatotta.',
+    relatedWorkIds: ['paganini-caprice-24', 'dvorak-cello-concerto'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
+  {
+    id: 'thornton-iep-freud',
+    author: 'Stephen Thornton',
+    year: 2024,
+    title: 'Sigmund Freud',
+    publisher:
+      'Internet Encyclopedia of Philosophy (Open Access)',
+    city: 'Martin, TN',
+    formattedCitation:
+      'Stephen Thornton (2024): Sigmund Freud. Internet Encyclopedia of Philosophy (ISSN 2161-0002).',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű filozófiai-tudománytörténeti szócikk Sigmund Freud munkásságáról, a századforduló mélylélektani fordulatáról (1900, Álomfejtés) és a korai hipnózis-terápiák (Nancy-iskola / Bernheim) kontextusáról, párhuzamban dr. Nyikolaj Dahl Rahmanyinovot meggyógyító 1900-as kezelésével.',
+    laymanSummary:
+      'Szabadon olvasható áttekintés Freud 1900-as Álomfejtéséről és a lélektan születéséről: segít megérteni azt az izgalmas századfordulós korszakot, amikor Rahmanyinovot hipnoterápia segítette vissza a 2. zongoraverseny megírásához.',
+    relatedWorkIds: ['rachmaninoff-piano-concerto-2'],
+    relatedConceptIds: ['node-virtuosity-soloist-individualism'],
+  },
+  {
+    id: 'bell-sep-communitarianism',
+    author: 'Daniel Bell',
+    year: 2024,
+    title: 'Communitarianism',
+    publisher:
+      'Stanford Encyclopedia of Philosophy (Stanford University, Open Access)',
+    city: 'Stanford, CA',
+    formattedCitation:
+      'Daniel Bell (2024): Communitarianism. The Stanford Encyclopedia of Philosophy (Spring 2024 Edition), Stanford University.',
+    relevanceSummary:
+      'Lektorált, nyílt hozzáférésű társadalomfilozófiai enciklopédia-szócikk az egyéni autonómia és a közösségi beágyazottság feszültségéről: értelmezési keretet ad a versenymű (egyén vs. zenekari közösség) és a 21. századi egyszemélyes elektronikus loopolás -> kollektív táncparkett visszacsatolásához.',
+    laymanSummary:
+      'Hiteles filozófiai háttér az egyén és a közösség örök egyensúlyáról: megvilágítja, hogyan kanyarodik vissza a magányos színpadi hős útja a közös zenélés és a közösségi élmény felé.',
+    relatedWorkIds: ['mozart-piano-concerto-20', 'dvorak-cello-concerto'],
+    relatedConceptIds: [
+      'node-concerto-double-exposition-cadenza',
+      'node-virtuosity-soloist-individualism',
+    ],
+  },
 ];
 
 export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
@@ -3008,6 +3228,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'rossini-barber-overture',
       'beethoven-sym9',
       'shostakovich-sym5',
+      'mozart-piano-concerto-20',
+      'dvorak-cello-concerto',
+      'rachmaninoff-piano-concerto-2',
     ],
     relatedSectionIds: [
       'sym7-mvt1',
@@ -3029,6 +3252,11 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'beethoven-sym9-mvt4',
       'shostakovich-sym5-mvt1',
       'shostakovich-sym5-mvt4',
+      'mozart-pc20-mvt1',
+      'mozart-pc20-mvt3',
+      'dvorak-cello-mvt1',
+      'rachmaninoff-pc2-mvt1',
+      'rachmaninoff-pc2-mvt3',
     ],
     citationIds: [
       'rosen-1977',
@@ -3046,6 +3274,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'milella-2022',
       'stayer-1995',
       'fairclough-2018',
+      'maliniak-2025',
     ],
   },
   {
@@ -3229,6 +3458,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'bizet-carmen-overture-habanera',
       'verdi-nabucco-va-pensiero',
       'shostakovich-sym5',
+      'mozart-piano-concerto-20',
+      'dvorak-cello-concerto',
+      'rachmaninoff-piano-concerto-2',
     ],
     relatedSectionIds: [
       'bwv582-fuga',
@@ -3251,6 +3483,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'shostakovich-sym5-mvt2',
       'shostakovich-sym5-mvt3',
       'shostakovich-sym5-mvt4',
+      'mozart-pc20-mvt1',
+      'dvorak-cello-mvt2',
+      'rachmaninoff-pc2-mvt2',
     ],
     citationIds: [
       'williams-2003',
@@ -3341,6 +3576,9 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms-hungarian-dances',
       'bizet-carmen-overture-habanera',
       'verdi-nabucco-va-pensiero',
+      'mozart-piano-concerto-20',
+      'dvorak-cello-concerto',
+      'rachmaninoff-piano-concerto-2',
     ],
     relatedSectionIds: [
       'sym7-mvt2',
@@ -3354,6 +3592,11 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'brahms-hd-no5',
       'bizet-carmen-habanera-full',
       'verdi-nabucco-va-pensiero-full',
+      'mozart-pc20-mvt2',
+      'dvorak-cello-mvt1',
+      'dvorak-cello-mvt2',
+      'dvorak-cello-mvt3',
+      'rachmaninoff-pc2-mvt2',
     ],
     citationIds: [
       'repp-1990',
@@ -3385,6 +3628,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'richter-recomposed',
       'mozart-eine-kleine',
       'corelli-op6-4',
+      'paganini-caprice-24',
     ],
     relatedSectionIds: [
       'mahler5-mvt1',
@@ -3411,6 +3655,7 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'corelli4-mvt1',
       'corelli4-mvt2',
       'corelli4-mvt4',
+      'paganini-cap24-full',
     ],
     citationIds: [
       'zychowicz-2011',
@@ -4203,9 +4448,14 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Szergej Rahmanyinov 1892-es cisz-moll prelűdje (op. 3 No. 2) az orosz romantikus zongorairodalom egyik legmarkánsabb harang-imitációja, közvetlen akusztikai és kulturális rokonságban Muszorgszkij Egy kiállítás képei zárótételének („A kijevi nagykapu”) ünnepi harangozásával. A mű nyitó három hangja (A - Gisz - Cisz) mély harangütésként határozza meg a sötét, modális színezetű retorikai teret (Blair Johnston, 2014). Az izgatott, triolás Agitato középrész után a visszatérés (Tempo primo) olyan hatalmas akkordtömeget igényel, hogy Rahmanyinov négy kottasorra (kétszer két sorra) írta ki a sfff dinamikájú, harangzúgásszerű csúcspontot, amelyet csak nagy pedálkultúrával és a belső szólamok tiszta kiemelésével lehet hitelesen megszólaltatni.',
     laymanExplanation:
       'Rahmanyinov olyan hatalmas, mély harangzúgást írt bele ebbe a mindössze négyperces zongoradarabba, hogy a csúcsponton a szokásos kettő helyett négy kottasorra volt szükség a hangjegyek leírásához! Ha behunyod a szemed, a három sorszerű mély nyitóhangban szinte hallod a régi moszkvai tornyok kongását.',
-    relatedWorkIds: ['rachmaninoff-op3-2'],
-    relatedSectionIds: ['rach-op3-2-full'],
-    citationIds: ['johnston-2014'],
+    relatedWorkIds: ['rachmaninoff-op3-2', 'rachmaninoff-piano-concerto-2'],
+    relatedSectionIds: [
+      'rach-op3-2-full',
+      'rachmaninoff-pc2-mvt1',
+      'rachmaninoff-pc2-mvt2',
+      'rachmaninoff-pc2-mvt3',
+    ],
+    citationIds: ['johnston-2014', 'chung-1988'],
   },
   // Wave 33: 13 new concepts (+ node-thematic-transformation for liszt-totentanz symmetry)
   {
@@ -4441,9 +4691,91 @@ export const KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A weimari években (1848 - 1861) Liszt Ferenc a variáció és a szonáta elvét egyesítve tökéletesítette a tematikus transzformáció módszerét (Alan Walker, 1989). A Totentanz (S. 126) zongoraversenyben a 13. századi Dies irae nyolcsoros dallama ritmusának, tempójának, artikulációjának és harmóniai környezetének radikális átalakításával jár be szélsőséges karaktervilágokat a nyers, klaszterszerű ütőhangszeres nyitánytól és a szatirikus glissando-variációktól a meditatív IV. kánon-fúgáig és a diadalmasan démoni fináléig (Erin Brooks, 2003).',
     laymanExplanation:
       'A tematikus transzformáció olyan, mint egy zenei kaméleon: Liszt ugyanazt a régi, sötét „Dies irae” dallamot hol rémisztő csontváz-tánccá, hol meghatóan szép templomi imává változtatja át a füled hallatára!',
-    relatedWorkIds: ['liszt-totentanz', 'strauss-till-eulenspiegel'],
-    relatedSectionIds: ['liszt-totentanz-full', 'till-eulenspiegel-full'],
-    citationIds: ['walker-1989', 'brooks-2003', 'macneil-2010'],
+    relatedWorkIds: [
+      'liszt-totentanz',
+      'strauss-till-eulenspiegel',
+      'paganini-caprice-24',
+      'dvorak-cello-concerto',
+    ],
+    relatedSectionIds: [
+      'liszt-totentanz-full',
+      'till-eulenspiegel-full',
+      'paganini-cap24-full',
+      'dvorak-cello-mvt2',
+      'dvorak-cello-mvt3',
+    ],
+    citationIds: ['walker-1989', 'brooks-2003', 'macneil-2010', 'zhou-2012', 'bian-2017'],
+  },
+  // Wave 42: 2 new concepts (Concerto architecture + Soloist individualism & virtuosity)
+  {
+    id: 'node-concerto-double-exposition-cadenza',
+    pillarId: 'form-architecture',
+    title: 'Kettős expozíció, szólókadencia és a versenymű-dráma',
+    summary:
+      'A klasszikus és romantikus versenymű (concerto) szerkezeti motorja: az egyéni szólista és a zenekari közösség párbeszéde a kettős expozíciótól a kadenciális 6/4-es megállásig.',
+    deepExplanation:
+      'A barokk ritornell-versenymű (Vivaldi) örökségéből Mozart az 1780-as évek Bécsében tökéletesítette a klasszikus versenymű-szonátaformát, amelynek két alappillére a kettős expozíció és a szólókadencia (Omer Maliniak, 2025). Az első (zenekari) expozíció az alaphangnemben vázolja fel a közösség világát, majd a második (szóló) expozícióban belép az egyén: Mozart 1785-ös d-moll zongoraversenyében (K. 466) a zongora már teljesen önálló dallammal válaszol a zenekar viharos sötétségére, a felvilágosodás kanti autonómiájának zenei tükörképeként (William Bristow, 2023). A repríz végén a zenekar a feszült I6/4-es (kadenciális kvartszext) akkordon megáll, és átadja a teret a kíséret nélküli szólókadenciának, amely hagyományosan egy domináns trillával hívja vissza a zenekart. Mivel Mozart kadenciái elvesztek, Beethoven (WoO 58) és Clara Schumann későbbi kadenciái élő nemzedéki párbeszéddé tették a művet (Christian Thomas Leitmeir, 2023). A 19. század végére a forma tovább alakult: Dvořák az op. 104-es csellóversenyben elutasította Wihan külsőséges finálé-kadenciáját a bensőséges gyászkóda kedvéért (Zhuojun Bian, 2017), Rahmanyinov pedig az op. 18-ban már a nyitó nyolc szóló-harangakkorddal elhagyta a kettős expozíciót, azonnal a lélek belső terébe vezetve a hallgatót (So-Ham Kim Chung, 1988).',
+    laymanExplanation:
+      'A versenymű olyan, mint egy színházi dráma két főszereplővel: az egyik az egyetlen szólista (zongora, hegedű vagy cselló), a másik az egész nagyzenekar, vagyis a közösség! A klasszikus versenyműben először a zenekar mesél (kettős expozíció), aztán belép a szólista a saját hangján, a tétel vége előtt pedig eljön a lélegzetelállító pillanat, a kadencia: a zenekar hirtelen elhallgat, a szólista teljesen egyedül marad a reflektorfényben, és egyetlen hosszú trillával int vissza a zenekarnak a közös befejezéshez!',
+    relatedWorkIds: [
+      'mozart-piano-concerto-20',
+      'dvorak-cello-concerto',
+      'rachmaninoff-piano-concerto-2',
+      'vivaldi-four-seasons',
+      'liszt-totentanz',
+    ],
+    relatedSectionIds: [
+      'mozart-pc20-mvt1',
+      'mozart-pc20-mvt2',
+      'mozart-pc20-mvt3',
+      'dvorak-cello-mvt1',
+      'dvorak-cello-mvt3',
+      'rachmaninoff-pc2-mvt1',
+      'rachmaninoff-pc2-mvt3',
+    ],
+    citationIds: [
+      'maliniak-2025',
+      'leitmeir-2023',
+      'bian-2017',
+      'chung-1988',
+      'bristow-sep-enlightenment',
+      'bell-sep-communitarianism',
+    ],
+  },
+  {
+    id: 'node-virtuosity-soloist-individualism',
+    pillarId: 'historical-context',
+    title: 'Virtuozitás, szólista-individualizmus és visszatérés a közösségbe',
+    summary:
+      'A nyugati egyén 300 éves zenei és filozófiai útja a barokk céhes mesterségtől a kanti felvilágosodáson, Paganini és Liszt romantikus zsenikultuszán, a freudi befelé forduláson és a rockgitár-hősökön át a 21. századi kollektív táncparkettig.',
+    deepExplanation:
+      'A hangszeres szólista felemelkedése nem pusztán technikatörténet, hanem a nyugati modern egyén eszmetörténetének hangzó tükre. A barokk műhelyekben (Corelli, Vivaldi) a szólóhangszer még a közösségi ritornell-rendszer szerves része maradt. Az 1780-as években Immanuel Kant felvilágosodás-programja (1784; William Bristow, 2023) és a polgári hangversenyélet Mozart d-moll zongoraversenyében már önálló, kérdező egyéniséget állított a zenekarral szembe. A 19. század első felében Kant „eredeti zseni” esztétikája (Hannah Ginsborg, 2022) Niccolò Paganini 24. caprice-ában és Liszt Ferenc zongoraestjein átcsapott a megközelíthetetlen, szinte démoni pódium-hős mítoszába (Wenli Zhou, 2012). A századfordulón (Dvořák 1895-ös csellóversenye és Rahmanyinov 1900 - 1901-es, dr. Dahl hipnoterápiájából született 2. zongoraversenye, párhuzamban Freud 1900-as Álomfejtésével; Stephen Thornton, 2024) a hősi individualizmus befelé fordult, sebezhető és gyógyulást kereső emberi hanggá mélyült. A 20. század második felében Paganini színpadi örökségét az elektromos gitárhősök (Jimi Hendrix, Carlos Santana, Prince; George Edgar Turner, 2015; Rupert Till, 2010) vitték stadionléptékbe, míg a 21. században az egyszemélyes elektronikus loopolás (pl. MEZERG) és a kommunitárius fordulat (Daniel Bell, 2024) meglepő módon újra a közösségi táncélménybe oldja fel a magányos virtuóz figuráját.',
+    laymanExplanation:
+      'Gondoltál már arra, hogy Jimi Hendrix woodstocki gitárszólója vagy Prince színpadi varázslata egyenesen Paganini 1820-as hegedűjétől és Liszt Ferenc zongorájától származik? Háromszáz éve a szólista még a zenekar egyik zenésze volt, aztán Mozartnál önálló hangot kapott, Paganininél és Lisztnél igazi szupersztárrá nőtt, Dvořáknál és Rahmanyinovnál megmutatta a sérülékeny lelkét, a 20. században elektromos gitárt ragadott, ma pedig az elektronikus loopokkal újra visszaviszi a hallgatókat a közös tánc és közösség élményébe!',
+    relatedWorkIds: [
+      'mozart-piano-concerto-20',
+      'paganini-caprice-24',
+      'liszt-sonata-bminor',
+      'dvorak-cello-concerto',
+      'rachmaninoff-piano-concerto-2',
+      'vivaldi-four-seasons',
+    ],
+    relatedSectionIds: [
+      'mozart-pc20-mvt1',
+      'paganini-cap24-full',
+      'dvorak-cello-mvt3',
+      'rachmaninoff-pc2-mvt1',
+    ],
+    citationIds: [
+      'bristow-sep-enlightenment',
+      'ginsborg-sep-kant-aesthetics',
+      'leitmeir-2023',
+      'zhou-2012',
+      'thornton-iep-freud',
+      'turner-2015',
+      'till-2010',
+      'bell-sep-communitarianism',
+    ],
   },
 ];
 
@@ -5179,6 +5511,87 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     label: 'Két V. szimfónia, két D-dúr finálé: Mahler (1902) és Sosztakovics (1937)',
     explanation:
       'Sosztakovics mélyen tanulmányozta Mahler V. szimfóniájának groteszk scherzóját és gyász-diadal ívét, ám 1937 Leningrádjában a sztálini terror közepette tragikus, 252 ütésnyi sikító A-hanggal megkérdőjelezett D-dúr finálévá fordította át a beethoveni-mahleri örökséget.',
+  },
+  // Wave 42: 8 new knowledge edges (Soloist, Concerto & Individualism arc)
+  {
+    id: 'edge-vivaldi-mozart-concerto-birth',
+    sourceWorkId: 'vivaldi-four-seasons',
+    targetWorkId: 'mozart-piano-concerto-20',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-concerto-double-exposition-cadenza',
+    label: 'A barokk ritornelltől a klasszikus kettős expozícióig',
+    explanation:
+      'Vivaldi háromtételes barokk ritornell-versenyművéből (1725) Mozart hatvan évvel később Bécsben (K. 466, 1785) drámai kettős expozíciójú és szólókadenciájú egyén-közösség párbeszédet formált.',
+  },
+  {
+    id: 'edge-mozart-pc20-beethoven-sym5-cadenza',
+    sourceWorkId: 'mozart-piano-concerto-20',
+    targetWorkId: 'beethoven-sym5',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-concerto-double-exposition-cadenza',
+    label: 'Sötét mollból diadalmas dúrba: Mozart K. 466 és Beethoven világa',
+    explanation:
+      'Beethoven mélyen csodálta Mozart d-moll zongoraversenyét (1809 körül híres WoO 58 kadenciákat is írt hozzá): a sötét moll nyitánytól a felszabadult dúr fináléig tartó ív közvetlenül termékenyítette meg Beethoven drámai stílusát.',
+  },
+  {
+    id: 'edge-paganini-liszt-sonata-virtuosity',
+    sourceWorkId: 'paganini-caprice-24',
+    targetWorkId: 'liszt-sonata-bminor',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-virtuosity-soloist-individualism',
+    label: '1832 Párizs: Paganini hegedűjétől Liszt „zongora-Paganini” forradalmáig',
+    explanation:
+      'Paganini 1832-es párizsi koncertje villámcsapásként érte a húszéves Liszt Ferencet: a 24. caprice határátlépő szólótechnikája közvetlenül indította el Liszt romantikus zongoraforradalmát.',
+  },
+  {
+    id: 'edge-paganini-liszt-totentanz-variation',
+    sourceWorkId: 'paganini-caprice-24',
+    targetWorkId: 'liszt-totentanz',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-thematic-transformation',
+    label: 'Démoni virtuozitás és karaktervariáció: Caprice 24 és Haláltánc',
+    explanation:
+      'Mindkét mű egyetlen tömör moll dallammagra épít szélsőséges karaktervariációkat, a romantikus „ördögi virtuóz” színpadi mítoszát a hangszeres technika végső határáig feszítve.',
+  },
+  {
+    id: 'edge-dvorak-brahms-symphonic-concerto',
+    sourceWorkId: 'dvorak-cello-concerto',
+    targetWorkId: 'brahms-sym4',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-sonata-form-architecture',
+    label: 'Brahms barátsága és a szimfonikus csellóverseny csúcspontja',
+    explanation:
+      'Johannes Brahms Dvořák legfontosabb támogatója volt, a h-moll csellóverseny partitúráját olvasva pedig ámulva ismerte el, hogy barátja a klasszikus szimfonikus formát a cselló legmélyebb emberi hangjával egyesítette.',
+  },
+  {
+    id: 'edge-dvorak-mozart-cadenza-evolution',
+    sourceWorkId: 'dvorak-cello-concerto',
+    targetWorkId: 'mozart-piano-concerto-20',
+    relationType: 'tonalis-architektura',
+    bridgeNodeId: 'node-concerto-double-exposition-cadenza',
+    label: 'A szabad kadenciától a személyes gyászkódáig (1785 - 1895)',
+    explanation:
+      'Míg Mozart 1785-ös K. 466-os művében a szabad szólókadencia a felvilágosult egyén diadalmas szabadsága volt, Dvořák 1895-ben tudatosan elutasította a külsőséges finálé-kadenciát Josefina emlékének csendes duettje kedvéért.',
+  },
+  {
+    id: 'edge-rachmaninoff-pc2-op3-bells',
+    sourceWorkId: 'rachmaninoff-piano-concerto-2',
+    targetWorkId: 'rachmaninoff-op3-2',
+    relationType: 'eloadoi-hagyomany',
+    bridgeNodeId: 'node-russian-bell-prelude-rachmaninoff',
+    label: 'Orosz harang-akusztika: a cisz-moll prelűdtől a 2. zongoraversenyig',
+    explanation:
+      'A tizenkilenc éves Rahmanyinov 1892-es cisz-moll prelűdjének három mély harangütése kilenc évvel később a 2. (c-moll) zongoraverseny nyolc hatalmas nyitó akkordjában nő szimfonikus léptékű lélektani újjászületéssé.',
+  },
+  {
+    id: 'edge-rachmaninoff-pc2-paganini-lineage',
+    sourceWorkId: 'rachmaninoff-piano-concerto-2',
+    targetWorkId: 'paganini-caprice-24',
+    relationType: 'zenetorteneti-hatas',
+    bridgeNodeId: 'node-virtuosity-soloist-individualism',
+    label: 'A romantikus zongoravirtuóz öröksége Paganinitől Rahmanyinovig',
+    explanation:
+      'Rahmanyinov a 20. század egyik legnagyobb koncertzongoristájaként Paganini 24. caprice-ának közvetlen örököse volt (később op. 43-as Paganini-rapszódiájában magát a témát is megörökítette), az op. 18-ban pedig a virtuóz hangszeres erőt mély belső gyógyulás szolgálatába állította.',
   },
 ];
 
